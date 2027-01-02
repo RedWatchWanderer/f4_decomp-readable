@@ -98,7 +98,6 @@ struct SrcTable {
     uint32_t uiFree;
 };
 
-
 struct CombatPathingSearchPolicyCharge {
     uint64_t pSearch, pRequest, c;
     Ref* spTargetLocationSearch;
@@ -1807,7 +1806,6 @@ inline void UnlockSpinLock(BSSpinLock* lock) {
     }
 }
 
-
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -3447,7 +3445,6 @@ NiPointer* NiPointer_CombatTargetSelectorPreferred_operator_assign(NiPointer* se
 
 // @f4 0x140864180
 namespace ns_CombatPathingGoalPolicyCharge_operator_assign {
-
 
 class CombatPathingGoalPolicyCharge;
 struct CombatTargetLocationSearch;
@@ -7541,7 +7538,6 @@ struct CombatDisableAimController
     int m_uiRefCount; // +0x8
 };
 
-
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
@@ -7626,7 +7622,6 @@ struct CombatPath
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -8147,7 +8142,6 @@ struct Ctx {
     char pad[0x150];
     uint32_t Flags;
 };
-
 
 struct CombatBehaviorDynamicSelector_ConditionalChildSelector {
     char pad[8];
@@ -8925,19 +8919,6 @@ uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayPar
     return iindex;
 }
 
-// @f4 0x140868db0  bspathfinding/astarsearch.h:372
-uint64_t BSTObjectArena_Allocate_CombatBehaviorChargingMovement(uint64_t);
-uint64_t AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(uint64_t, uint64_t);
-
-uint64_t AStarSearch_AddGoalNode(uint64_t self, uint64_t aNodeData, float afCost, float afHeuristic)
-{
-    const uint64_t callResult1 = BSTObjectArena_Allocate_CombatBehaviorChargingMovement((self + 16));
-    *reinterpret_cast<float*>(callResult1) = afCost;
-    *reinterpret_cast<float*>(callResult1 + 0x4) = afHeuristic;
-    AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(self + 0x68, callResult1);
-    return callResult1;
-}
-
 // @f4 0x140869810  bspathfinding/astarqueue.h:101
 namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode {
 struct CombatNavmeshSearchNode
@@ -8971,7 +8952,6 @@ struct AStarQueue
 
     void AddNode(AStarNode<TNode, TEdge>* apNode);
 };
-
 
 // src: PC_PDB_2019 0x140869810
 void AStarQueue<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>::AddNode(AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* apNode)
@@ -9009,447 +8989,6 @@ void AStarQueue<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>::AddNode(AStarN
     *slot = apNode;
 }
 }   // namespace ns_AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode
-
-// @f4 0x140869890  bspathfinding/astarsearch.h:338
-namespace ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode {
-struct BSNavmeshTriangleHandle {
-    void *pNavmesh;
-    unsigned short usTriangle;
-};
-
-class CombatNavmeshSearchNode {
-public:
-    BSNavmeshTriangleHandle triangle;
-    NiPoint3 position;
-    unsigned positionState;
-    float distance;
-    unsigned short edge;
-    unsigned char depth, flags;
-};
-
-struct BSFastNavmeshEdgeHandle {
-    BSNavmeshTriangleHandle triangle;
-    unsigned edge;
-};
-
-template <class Location, class Edge>
-class AStarNode {
-public:
-    float fCost;
-    float fHeuristic;
-    Location NodeData;
-    Edge ParentLink;
-    unsigned __int64 iKey;
-    AStarNode *pParentAStarNode;
-    AStarNode **ppPrevNode;
-    AStarNode *pNextNode;
-
-    void Unlink() {
-        if (ppPrevNode)
-            *ppPrevNode = pNextNode;
-        if (pNextNode)
-            pNextNode->ppPrevNode = ppPrevNode;
-        ppPrevNode = 0;
-        pNextNode = 0;
-    }
-};
-
-
-template <class T, class Alloc, unsigned int N>
-class BSTObjectArena {
-public:
-    template <class U> T *Allocate(const U &arU);
-
-    char arenaData[0x38];
-};
-
-template <class Location, class Edge, int N>
-class AStarNodeHeap : public BSTObjectArena<AStarNode<Location, Edge>, BSTObjectArenaHeapAlloc, N> {
-};
-
-template <class Key, class Value, class Entry, class Alloc, int NodeSize, int Flags>
-class BSTBTreePolicy {
-public:
-    struct Node {
-        Entry Entries[84];
-        Node *pNodes[85];
-        unsigned int uiUsedEntries;
-    };
-
-    bool GetAtImpl(const Key &akKey, Value &arValue) const {
-        Node *pNode = pRoot;
-        while (pNode) {
-            unsigned int uiCount = pNode->uiUsedEntries;
-            unsigned int uiLow = 0;
-            unsigned int uiHigh = uiCount;
-            while (uiLow < uiHigh) {
-                unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (akKey <= pNode->Entries[uiMid].key)
-                    uiHigh = uiMid;
-                else
-                    uiLow = uiMid + 1;
-            }
-            if (uiHigh < uiCount && pNode->Entries[uiHigh].key == akKey) {
-                arValue = pNode->Entries[uiHigh].value;
-                return true;
-            }
-            pNode = pNode->pNodes[uiHigh];
-        }
-        return false;
-    }
-    bool SetAtImpl(const Key &akKey, const Value &arValue);
-
-    void *pAllocator;
-    Node *pRoot;
-    unsigned int uiSize;
-};
-
-template <class Key, class Value, class Entry, class Alloc, int NodeSize, int Flags>
-class BSTBTree {
-public:
-    bool Find(const Key &akKey, Value &arValue) const { return Policy.GetAtImpl(akKey, arValue); }
-
-    void *pArena;
-    BSTBTreePolicy<Key, Value, Entry, Alloc, NodeSize, Flags> Policy;
-};
-
-template <class Location, class Edge>
-class AStarQueue {
-public:
-    void AddNode(AStarNode<Location, Edge> *apNode);
-
-    char queueData[0xa8];
-};
-
-
-template <class Location, class Edge, int N>
-class AStarSearch : public AStarSearchBase {
-public:
-    struct MapEntry {
-        unsigned __int64 key;
-        AStarNode<Location, Edge> *value;
-    };
-
-    virtual ~AStarSearch();
-    AStarNode<Location, Edge> *AddNode(unsigned __int64 aiKey, const Location &aNodeData, float afCost, float afHeuristic);
-
-    enum NodeResult { Added, Improved, Rejected };
-
-    AStarNodeHeap<Location, Edge, 512> NodeHeap;
-    BSTBTree<unsigned __int64, AStarNode<Location, Edge> *, MapEntry, BSTObjectArenaHeapAlloc, 2048, 0> AStarNodeMap;
-    AStarQueue<Location, Edge> SearchQueue;
-};
-
-template <>
-// src: PC_PDB_2019 0x140869890
-AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *
-AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(unsigned __int64 aiKey, const CombatNavmeshSearchNode &aNodeData, float afCost, float afHeuristic)
-{
-    AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *pastarNode = 0;
-    auto &queue = SearchQueue;
-    auto &policy = AStarNodeMap.Policy;
-    unsigned __int64 key = aiKey;
-    NodeResult result;
-    if (AStarNodeMap.Find(key, pastarNode)) {
-        if (afCost >= pastarNode->fCost) {
-            result = Rejected;
-        } else {
-            pastarNode->Unlink();
-            pastarNode->fCost = afCost;
-            result = Improved;
-        }
-    } else {
-        pastarNode = NodeHeap.Allocate(aNodeData);
-        pastarNode->iKey = key;
-        pastarNode->fCost = afCost;
-        policy.SetAtImpl(key, pastarNode);
-        result = Added;
-    }
-    switch (result) {
-    case Added:
-        pastarNode->fHeuristic = afHeuristic;
-        queue.AddNode(pastarNode);
-        break;
-    case Improved:
-        break;
-    default:
-        pastarNode = 0;
-    }
-    return pastarNode;
-}
-}   // namespace ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode
-
-// @f4 0x140869fa0  bspathfinding/astarsearch.h:323
-namespace ns_AStarSearch_AddStartNode_CombatNavmeshSearchNode {
-// src: reasoned name. An object that remembers the first result it built, at +0x120.
-struct FirstResultKeeper {
-    char unk000[0x120];
-    void* firstResult;  // 120
-};
-
-void* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(FirstResultKeeper* keeper, void* a, void* b, void* c, float d);  // builds a result
-
-// src: reasoned name (a forwarder). Builds a result and keeps it when it is the first.
-void AStarSearch_AddStartNode_CombatNavmeshSearchNode(FirstResultKeeper* keeper, void* aiKey, void* aNodeData, void* afCost, float afHeuristic)
-{
-    void* result = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(keeper, aiKey, aNodeData, afCost, afHeuristic);
-    if (!keeper->firstResult) {
-        keeper->firstResult = result;
-    }
-}
-}   // namespace ns_AStarSearch_AddStartNode_CombatNavmeshSearchNode
-
-// @f4 0x14086a280  game/ai/combat/CombatPathBuilder.inl:219
-namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
-struct BSNavmesh;
-
-struct __declspec(align(8)) BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
-
-struct __declspec(align(8)) BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
-{
-    NiPoint3 Location;
-};
-
-template<typename T> struct CombatFlagsT
-{
-    T Flags;
-};
-
-struct AStarNode;
-
-struct CombatNavmeshSearchNode : BSFastNavmeshTriLocation
-{
-    float fDistance;
-    unsigned short usUserData;
-    unsigned char ucGoalIndex;
-    CombatFlagsT<char> Flags;
-};
-
-class CombatPathingSearchArea;
-struct CombatPathingRequest
-{
-    uint8_t pad00[0xC0];
-    float fRadius;
-    uint8_t padC4[0x94];
-    CombatPathingSearchArea* spSearchArea;
-};
-
-struct CombatNavmeshSearch
-{
-    uint8_t pad00[0x120];
-    AStarNode* pStartAStarNode;
-    uint8_t pad128[0x48];
-    CombatPathingRequest* pRequest;
-};
-
-struct BSNavmeshVtbl
-{
-    void* slot0;
-    unsigned int (*QNavmeshID)(void* self);
-};
-
-struct BSNavmesh
-{
-    BSNavmeshVtbl* vtbl;
-};
-
-extern "C" bool CombatPathingSearchArea_CheckPreferredLocation(const void* area, const NiPoint3& location, float radius);
-extern "C" AStarNode* AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(void* self, unsigned __int64 key, const CombatNavmeshSearchNode& node,
-    float cost, float heuristic);
-
-// src: PC_PDB_2019 0x14086a280
-AStarNode* CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw(CombatNavmeshSearch* self, const BSFastNavmeshTriLocation& arStartNode, float afCost)
-{
-    CombatPathingRequest* pPtr = self->pRequest;
-    void* pArea = (&pPtr->spSearchArea)[0];
-    int bPreferred = (pArea != nullptr && CombatPathingSearchArea_CheckPreferredLocation(pArea, arStartNode.Location, pPtr->fRadius)) ? 1 : 0;
-
-    BSNavmesh* __restrict pNavMesh = arStartNode.pNavMesh;
-    unsigned short usTriangle = arStartNode.usTriangle;
-    float x = arStartNode.Location.x;
-
-    CombatNavmeshSearchNode node;
-    node.pNavMesh = pNavMesh;
-    node.usTriangle = usTriangle;
-    node.Location.x = x;
-    node.Location.y = arStartNode.Location.y;
-    node.fDistance = 0.0f;
-    node.usUserData = 0;
-    node.Location.z = arStartNode.Location.z;
-    (&node.Flags.Flags)[0] = (unsigned char)bPreferred ? 4 : 0;
-
-    BSNavmeshVtbl* vtbl = pNavMesh->vtbl;
-    node.ucGoalIndex = 0;
-    unsigned int id = vtbl->QNavmeshID(pNavMesh);
-    unsigned int key = usTriangle | (id << 16);
-    AStarNode* result = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(self, key, node, afCost, 0.0f);
-    if (self->pStartAStarNode == nullptr)
-        self->pStartAStarNode = result;
-    return result;
-}
-}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
-
-// @f4 0x14086a480  game/ai/combat/CombatPathBuilder.inl:229
-namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel {
-// Hands each 32-byte element of the given list's array to this object's handler (vtable slot 3) with a weight
-// of zero.
-
-
-struct Element
-{
-    unsigned char unknown000[0x20];
-};
-
-// A BSTArray of elements; a private stand-in until include/ has the BSTArray template.
-struct ElementArray
-{
-    bool empty() const { return items.size == 0; }
-    Element* begin() const { return empty() ? 0 : static_cast<Element*>(allocator.data); }
-    Element* end() const { return empty() ? 0 : static_cast<Element*>(allocator.data) + items.size; }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase items;
-};
-
-struct ElementList
-{
-    unsigned char unknown000[8];
-    ElementArray elements;
-};
-
-class ElementHandler
-{
-public:
-    // Slots 0-2 are not used here and their purpose is not known.
-    virtual void FirstFunction();
-    virtual void SecondFunction();
-    virtual void ThirdFunction();
-    virtual void Handle(const Element& element, float weight);
-
-    void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(const ElementList& list);
-};
-
-void ElementHandler::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(const ElementList& arStartNodeArray)
-{
-    for (const Element& element : arStartNodeArray.elements)
-        Handle(element, 0.0f);
-}
-}   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel
-
-// @f4 0x14086a4e0  game/ai/combat/CombatPathBuilder.inl:229
-namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
-struct Elem { char data[0x20]; };
-
-struct BSScrapArray_BSFastNavmeshTriLocation {
-    void* pScrapHeap;
-    Elem* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;
-    Elem* begin() { return iSize == 0 ? 0 : pBuffer; }
-    Elem* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
-};
-
-struct Search {
-    virtual void v0();
-    virtual void GetNodeConnections();
-    virtual void IsGoalNode();
-    virtual void AddStartNode(Elem* e, float f);
-};
-
-void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(Search* self, BSScrapArray_BSFastNavmeshTriLocation* arStartNodeArray) {
-    Elem* it = arStartNodeArray->begin();
-    Elem* last = arStartNodeArray->end();
-    for (; it != last; ++it)
-        self->AddStartNode(it, 0.0f);
-}
-}   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
-
-// @f4 0x14086a540  game/ai/combat/CombatPathBuilder.inl:229
-namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel {
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-};
-
-struct ElementArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Element* begin() const
-    {
-        return base.size == 0 ? 0 : static_cast<Element*>(allocator.data);
-    }
-    Element* end() const
-    {
-        return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size;
-    }
-};
-
-struct Container {
-    uint64_t pScrapHeap;
-    ElementArray elements;
-};
-
-struct Handler {
-    virtual void slot_0();
-    virtual void GetNodeConnections();
-    virtual void IsGoalNode();
-    virtual void AddStartNode(Element* element, float value);
-};
-
-// Calls a virtual function on the handler for every element of the container.
-void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(Handler* handler, Container* arStartNodeArray)
-{
-    for (Element& element : arStartNodeArray->elements)
-        handler->AddStartNode(&element, 0.0f);
-}
-}   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel
-
-// @f4 0x14086a5a0  game/ai/combat/CombatPathBuilder.inl:229
-namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
-// A 32-byte item.
-struct Item
-{
-    uint64_t unk00[4];
-};
-
-struct BSScrapArray_BSFastNavmeshTriLocation
-{
-    Item* begin() { return iSize == 0 ? NULL : pBuffer; }
-    Item* end() { return iSize == 0 ? NULL : pBuffer + iSize; }
-
-    uint64_t        pScrapHeap;
-    Item* pBuffer; // 0x08
-    uint64_t        unk10;
-    uint32_t        iSize;  // 0x18
-};
-
-struct Builder
-{
-    virtual void unk00();
-    virtual void GetNodeConnections();
-    virtual void IsGoalNode();
-    virtual void Add(const Item& item, float weight); // slot 3
-
-    void CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(BSScrapArray_BSFastNavmeshTriLocation& list);
-};
-
-// Adds every item of the list with weight 0.
-void Builder::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(BSScrapArray_BSFastNavmeshTriLocation& arStartNodeArray)
-{
-    for (Item& item : arStartNodeArray)
-    {
-        Add(item, 0.0f);
-    }
-}
-}   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
 // @f4 0x14086a600  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
@@ -10496,7 +10035,6 @@ struct Page {
     Page* pNext;
 };
 
-
 struct BSTObjectArena {
     Page* pHead;
     Page** ppTail;
@@ -10509,7 +10047,6 @@ struct BSTObjectArena {
     // src: reasoned name
     void Clear(bool freeChunks);
 };
-
 
 extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* q, Page* page);
 
@@ -10685,7 +10222,6 @@ struct CombatMovementRequest
     int m_uiRefCount; // +0x8
 };
 
-
 void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);
 
 void CombatSharedPathT_CombatCoveredPath_ClearCurrentPartner(CombatSharedPathT_CombatCoveredPath* apArg1)
@@ -10788,7 +10324,6 @@ struct CombatMovementRequest
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);
 
@@ -10916,7 +10451,6 @@ struct BSTObjectArenaHeapAlloc
     void Deallocate(void* apBlock) const;
 };
 
-
 // The open list of an A* search.  src: PC_PDB_2019 (name, 0xa8 bytes)
 template <class T, class E>
 class AStarQueue {
@@ -11003,7 +10537,6 @@ public:
 template <class K, class V, class E, class A, unsigned int SIZE, unsigned int FLAGS>
 class BSTBTree : public BSTBTreeArena, public BSTBTreePolicy<K, V, E, A, SIZE, FLAGS> {
 };
-
 
 // src: PC_PDB_2019 (layout)
 template <class T, class E, unsigned int N>
@@ -11471,7 +11004,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void CombatPathingRequest_ctor(void* request);
 extern const void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyWithdraw[];
 
-
 class CombatPathingRequest
 {
 public:
@@ -11540,7 +11072,6 @@ WithdrawRequest* BSTDerivedCreator<WithdrawRequest, BSPathingRequest>::Create()
 namespace ns_BSTDerivedCreator_CombatChargingSearchData_CombatObjectBase_Create {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-
 
 extern long NiRefObject_ms_uiObjects;
 void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -11629,194 +11160,6 @@ AStarNode* DefaultConstructNodeHelper::Create() const
 }
 }   // namespace ns_DefaultConstructNodeHelper_Create_CombatNavmeshSearchNode
 
-// @f4 0x14086d4a0  game/ai/combat/combatpathingrequestgeneric.h:63
-namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyCharge {
-class CombatPathingGoalPolicyCharge {};
-class CombatPathingSearchPolicyCharge
-{
-};
-
-template <class TGoalPolicy, class TSearchPolicy>
-class CombatPathingRequestGeneric
-{
-    unsigned char pad[0x144];
-    volatile unsigned int Flags;
-
-public:
-    void* CreateBuilder(void* arg1);
-};
-
-void* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge(void* arg0, void* arg1);
-
-void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateBuilder(void* arspSolution)
-{
-    unsigned char bit = (this->Flags >> 1) & 1;
-    if (bit)
-        return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge(this, arspSolution);
-    return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge(this, arspSolution);
-}
-}   // namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyCharge
-
-// @f4 0x14086d4b0  game/ai/combat/combatpathingrequestgeneric.h:63
-namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyWithdraw {
-class CombatPathingGoalPolicyCharge {};
-class CombatPathingSearchPolicyCharge
-{
-};
-
-template <class TGoalPolicy, class TSearchPolicy>
-class CombatPathingRequestGeneric
-{
-    unsigned char pad[0x144];
-    volatile unsigned int Flags;
-
-public:
-    void* CreateBuilder(void* arg1);
-};
-
-void* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw(void* arg0, void* arg1);
-
-void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateBuilder(void* arspSolution)
-{
-    unsigned char bit = (this->Flags >> 1) & 1;
-    if (bit)
-        return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw(this, arspSolution);
-    return CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw(this, arspSolution);
-}
-}   // namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatPathingGoalPolicyWithdraw
-
-// @f4 0x14086d4c0  game/ai/combat/CombatPathBuilder.inl:162
-namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyWithdraw {
-// CombatPathBuilderT, virtual slot 6: makes the navmesh search for this
-// builder. Mode 0 makes the plain search; modes 1-3 make the tunnel search.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-// vtable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>
-extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyWithdraw;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-struct CombatPathingRequest
-{
-    char pad[0x144];
-    int Flags;
-};
-
-struct CombatPathBuilderT
-{
-    void* vtbl;
-    CombatPathingRequest* spRequest;
-};
-
-struct CombatNavmeshSearch
-{
-    void* vtbl;
-};
-
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(void* memory, CombatPathBuilderT* builder, CombatPathingRequest** owner);
-CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(void* memory, CombatPathBuilderT* builder, CombatPathingRequest** owner);
-
-CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyWithdraw(CombatPathBuilderT* self)
-{
-    switch ((self->spRequest->Flags >> 30) & 3)
-    {
-    case 0:
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x218, 0, false);
-            if (memory)
-                return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw(memory, self, &self->spRequest);
-            return 0;
-        }
-    case 1:
-    case 2:
-    case 3:
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x220, 0, false);
-            if (search)
-            {
-                CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
-                search->vtbl = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyWithdraw;
-                return search;
-            }
-            return 0;
-        }
-    }
-    return 0;
-}
-}   // namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyWithdraw
-
-// @f4 0x14086d5d0  game/ai/combat/CombatPathBuilder.inl:162
-namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCharge {
-// CombatPathBuilderT, virtual slot 6: makes the navmesh search for this
-// builder. Mode 0 makes the plain search; modes 1-3 make the tunnel search.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-// vtable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>
-extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-struct CombatPathingRequest
-{
-    char pad[0x144];
-    int Flags;
-};
-
-struct CombatPathBuilderT
-{
-    void* vtbl;
-    CombatPathingRequest* spRequest;
-};
-
-struct CombatNavmeshSearch
-{
-    void* vtbl;
-};
-
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(void* memory, CombatPathBuilderT* builder, CombatPathingRequest** owner);
-CombatNavmeshSearch* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(void* memory, CombatPathBuilderT* builder, CombatPathingRequest** owner);
-
-CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCharge(CombatPathBuilderT* self)
-{
-    switch ((self->spRequest->Flags >> 30) & 3)
-    {
-    case 0:
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x260, 0, false);
-            if (memory)
-                return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(memory, self, &self->spRequest);
-            return 0;
-        }
-    case 1:
-    case 2:
-    case 3:
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x268, 0, false);
-            if (search)
-            {
-                CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
-                search->vtbl = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyCharge;
-                return search;
-            }
-            return 0;
-        }
-    }
-    return 0;
-}
-}   // namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCharge
-
 // @f4 0x14086e570  game/ai/combat/CombatPath.h:478
 template CombatPathingRequest* CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateRequest();
 
@@ -11851,7 +11194,6 @@ template CombatPathingRequest* CombatPathT<CombatPath, CombatPathRequestGeneric<
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatNavmeshSearch_CreateSearchNode_BSFastNavmeshTriLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
 
 class CombatPathingSearchArea // src: PC_PDB_2019
 {
@@ -11987,7 +11329,6 @@ CombatNavmeshSearchNode CombatNavmeshSearch::CreateSearchNode(const BSFastNavmes
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_CombatNavmeshSearch_CreateSearchNode_BSPathingLocation {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
 
 BSNavmesh* BSPathingLocation_GetNavMesh(const BSPathingLocation* location);
 

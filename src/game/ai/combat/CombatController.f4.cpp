@@ -3205,8 +3205,6 @@ class BGSLoadFormBuffer;
 class CombatController;
 enum COMBAT_STANCE { COMBAT_STANCE_NONE };
 
-class BSFixedStringCS : public BSFixedString {};
-
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
@@ -3296,7 +3294,7 @@ extern bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator *self, unsigned
 extern bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator *self, unsigned aiMinNewSizeInItems, unsigned aiFrontCopyCount, unsigned aiShiftCount, unsigned aiBackCopyCount, unsigned aiElemSize);
 extern bool BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
 extern bool BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
-extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer *self, BSFixedStringCS &arFixedString);
+extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer *self, BSFixedString &arFixedString);
 extern CombatBehaviorTreeManager &BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance();
 extern const CombatBehaviorTree *CombatBehaviorTreeManager_FindTree(const CombatBehaviorTreeManager *self, const BSFixedString &arTreeName);
 extern void BSTScatterTableBase_Rehash_CombatController(void *self);
@@ -3515,9 +3513,9 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
   unsigned uisaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
   for (unsigned i = 0; i < uisaveGameCount; ++i) {
-    BSFixedStringCS treeName;
+    BSFixedString treeName;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, treeName);
-    BSFixedStringCS overrideTreeName;
+    BSFixedString overrideTreeName;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, overrideTreeName);
     const CombatBehaviorTree *tree = CombatBehaviorTreeManager_FindTree(&BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance(), overrideTreeName);
     if (tree)

@@ -346,7 +346,9 @@ struct BSNavmeshGrid {
     void GetTriangleData(const NiPoint3& location, const BSTArray<unsigned short>*& triangles) const;
 };
 
-class BSNavmeshVertex : public NiPoint3 {};
+struct BSNavmeshVertex {
+    NiPoint3 Location;
+};
 
 struct BSNavmeshTriangle {
     unsigned short vertices[3];
@@ -418,9 +420,9 @@ bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& arLocation, FindT
                 continue;
             }
             const BSNavmeshTriangle& triangle = Triangles[itriIndex];
-            NiPoint3 center(Vertices[triangle.vertices[0]]);
-            center += Vertices[triangle.vertices[1]];
-            center += Vertices[triangle.vertices[2]];
+            NiPoint3 center(Vertices[triangle.vertices[0]].Location);
+            center += Vertices[triangle.vertices[1]].Location;
+            center += Vertices[triangle.vertices[2]].Location;
             center *= 0.333333f;
             const float distance = (center - arLocation).SqrLength();
             if (distance < closestDistance && arFilter(arLocation, *this, itriIndex, center)) {
@@ -436,9 +438,9 @@ bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& arLocation, FindT
         const unsigned short triangleCount = static_cast<unsigned short>(Triangles.size);
         for (unsigned short itriIndex = 0; itriIndex < triangleCount; ++itriIndex) {
             const BSNavmeshTriangle& triangle = Triangles[itriIndex];
-            NiPoint3 center(Vertices[triangle.vertices[0]]);
-            center += Vertices[triangle.vertices[1]];
-            center += Vertices[triangle.vertices[2]];
+            NiPoint3 center(Vertices[triangle.vertices[0]].Location);
+            center += Vertices[triangle.vertices[1]].Location;
+            center += Vertices[triangle.vertices[2]].Location;
             center *= 0.333333f;
             const float distance = (center - arLocation).SqrLength();
             if (distance < closestDistance && arFilter(arLocation, *this, itriIndex, center)) {

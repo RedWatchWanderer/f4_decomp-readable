@@ -78,7 +78,9 @@ public:
     bool GetNavMesh(BSNavmesh*& mesh) const;
 };
 
-struct BSNavmeshVertex : NiPoint3 {};
+struct BSNavmeshVertex {
+    NiPoint3 Location;
+};
 
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];
@@ -100,9 +102,9 @@ public:
 
     NiPoint3 GetTriangleCenter(unsigned short triangleIndex) const {
         const BSNavmeshTriangle& triangle = Triangles_pBuffer[triangleIndex];
-        NiPoint3 center = Vertices_pBuffer[triangle.Vertices[0]];
-        center += Vertices_pBuffer[triangle.Vertices[1]];
-        center += Vertices_pBuffer[triangle.Vertices[2]];
+        NiPoint3 center = Vertices_pBuffer[triangle.Vertices[0]].Location;
+        center += Vertices_pBuffer[triangle.Vertices[1]].Location;
+        center += Vertices_pBuffer[triangle.Vertices[2]].Location;
         center *= 0.333333f;
         return center;
     }
@@ -175,7 +177,7 @@ bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation aStartLocation, BSPath
         const BSNavmeshEdgeVertices verts = pmesh->GetEdgeVertices(usTriIndex, iedge);
         const NiPoint3 center = pmesh->GetTriangleCenter(usTriIndex);
         NiPoint3 loc = center;
-        if (BSNavmeshMath::Find2DIntersection(aStartLocation.Location, center, *verts.first, *verts.second, &loc)) {
+        if (BSNavmeshMath::Find2DIntersection(aStartLocation.Location, center, verts.first->Location, verts.second->Location, &loc)) {
             loc += (center - loc) * 0.1f;
         }
 

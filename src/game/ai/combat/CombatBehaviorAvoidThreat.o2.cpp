@@ -26,52 +26,6 @@ void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
 
 void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
 
-// @f4 0x1410f1250  game/ai/combat/CombatPathBuilder.inl:361
-namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel {
-struct CombatPathingRequest {
-    virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
-    virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
-    virtual void U8();
-    virtual bool StartSearch(void* parent);
-};
-struct CombatNavmeshSearchT {
-    uint64_t pad0[0x118 / 8];
-    void* pLastSearchedNode;
-    uint64_t pad1[(0x170 - 0x120) / 8];
-    CombatPathingRequest* spRequest;
-};
-bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self) {
-    bool bresult = (self->pLastSearchedNode != 0);
-    if (!bresult && self->spRequest->StartSearch(self)) {
-        bresult = true;
-    }
-    return bresult;
-}
-}   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel
-
-// @f4 0x1410f12a0  game/ai/combat/CombatPathBuilder.inl:361
-namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat {
-struct CombatPathingRequest {
-    virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
-    virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
-    virtual void U8();
-    virtual bool StartSearch(void* parent);
-};
-struct CombatNavmeshSearchT {
-    uint64_t pad0[0x118 / 8];
-    void* pLastSearchedNode;
-    uint64_t pad1[(0x170 - 0x120) / 8];
-    CombatPathingRequest* spRequest;
-};
-bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat(CombatNavmeshSearchT* self) {
-    bool bresult = (self->pLastSearchedNode != 0);
-    if (!bresult && self->spRequest->StartSearch(self)) {
-        bresult = true;
-    }
-    return bresult;
-}
-}   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyAvoidThreat
-
 // @f4 0x1410f1300  game/ai/combat/CombatBehaviorFlowControl.inl:134
 namespace ns_CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update {
 // src: PC_PDB_2019 0x1410f1300 (declaration types; members are read and written at byte offsets)

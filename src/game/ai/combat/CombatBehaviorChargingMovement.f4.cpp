@@ -248,8 +248,6 @@ public:
     Handle m_handle;
 };
 
-
-
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer
@@ -749,13 +747,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-
-
-
-
-
-
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -955,10 +946,8 @@ float CombatAIFormulas_CalcSideswipeProbability(Actor* apActor);
 
 class CombatTrackTargetAimController;
 
-
 class CombatTargetLocation;
 class CombatTargetSelectorPreferred;
-
 
 class CombatBehaviorContextChargingMovement : public CombatBehaviorContextCloseMovement,
     public CombatBehaviorEventSink<CombatBehaviorContextChargingMovement, const CombatActorHitEvent>,
@@ -1237,7 +1226,6 @@ struct CombatHandlePtrProxy {
         : pObject(cached)
         , handle(cached ? BSUntypedPointerHandle_21_5_hNull : fallback) {}
 };
-
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -1743,7 +1731,6 @@ class CombatPathController {};
 // without hitting it for less than the charging go-close time; once the target has moved further
 // than the two actors' widths allow, a new path is built.
 
-
 // gamebryo/corelibs/nimain/nirefobject.h
 class NiRefObject
 {
@@ -1785,7 +1772,6 @@ public:
 
     unsigned int QHandleIndex() const { return m_uiRefCount >> 11; }
 };
-
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -1832,9 +1818,7 @@ public:
     unsigned int iBits;
 };
 
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
 
 // src: reasoned layout (an entry of the handle table: the handle bits, then the object)
 class BSPointerHandleManagerEntry
@@ -1917,9 +1901,6 @@ public:
     T Flags;
 };
 
-
-
-
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
 {
@@ -1930,7 +1911,6 @@ public:
     virtual void Update();
     virtual void Queue();
 };
-
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatPath : public CombatObject
@@ -1992,7 +1972,6 @@ public:
     }
 };
 
-
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>
 class BSTTuple
@@ -2030,7 +2009,6 @@ public:
 
     unsigned int uiSize;
 };
-
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread
@@ -2127,14 +2105,10 @@ class CombatBehaviorContextAction
 {
 };
 
-
-
 class CombatTargetLocation;
 class CombatTrackTargetAimController;
 class CombatTargetSelectorPreferred;
 class CombatAimController;
-
-
 
 // src: PC_PDB_2019 CombatBehaviorContextChargingMovement
 class CombatBehaviorContextChargingMovement
@@ -2477,7 +2451,6 @@ public:
   }
 };
 
-
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -2641,7 +2614,6 @@ struct CombatBehaviorThread {
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
-
 extern const float fCombatChargingFlipThrowRadiusPadding_uValue_str;
 class CombatBehaviorFlipDynamicObject {
 public:
@@ -2681,7 +2653,6 @@ class TESObjectREFR;
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
 
-
 // src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in the low bits, the age above it
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -2694,7 +2665,6 @@ public:
 
     unsigned int iBits;
 };
-
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -2717,7 +2687,6 @@ public:
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5>>::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
 
 // src: PDB 1.10.155 (GetSmartPointer and its parameters)
 template <class T, class Manager>
@@ -2759,7 +2728,6 @@ public:
         Interface::GetSmartPointer(ahHandle, *this);
     }
 };
-
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2918,7 +2886,6 @@ extern CombatBlackboardFlag InitialFlourishBlackboardFlag;
 
 // Time between roars.
 extern float fCombatChargingChargePastRoarDelay_uValue_str;
-
 
 // A second base, so that pointers to members of the charging context carry an adjustment.
 class CombatBehaviorContextChargingTimer {
@@ -3379,7 +3346,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-
 // The chance: an expression that calls a float const member function of the context with one bool argument, and
 // that argument.
 struct ChargingMovementBoolConstChanceExpression
@@ -3413,7 +3379,6 @@ struct ChargingMovementBoolConstRandomConditionalNode : CombatBehaviorTreeNode
 	ChargingMovementBoolConstRandomCondition m_condition;  // 28
 	bool m_flag48;                             // 48
 };
-
 
 struct TreeBuilder;
 
@@ -3502,7 +3467,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-
 // The chance: an expression that calls a float member function of the context.
 struct ChargingMovementChanceExpression
 {
@@ -3534,7 +3498,6 @@ struct ChargingMovementRandomConditionalNode : CombatBehaviorTreeNode
 	ChargingMovementRandomCondition m_condition;  // 28
 	bool m_flag40;                             // 40
 };
-
 
 struct TreeBuilder;
 
@@ -3623,7 +3586,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-
 // The chance: an expression that calls a float const member function of the context.
 struct ChargingMovementConstChanceExpression
 {
@@ -3655,7 +3617,6 @@ struct ChargingMovementConstRandomConditionalNode : CombatBehaviorTreeNode
 	ChargingMovementConstRandomCondition m_condition;  // 28
 	bool m_flag40;                             // 40
 };
-
 
 struct TreeBuilder;
 
@@ -3744,7 +3705,6 @@ class CombatBehaviorContextChargingMovementSecondBase
 {
 };
 
-
 // The chance: an expression that calls a float const member function of the context.
 struct ChargingMovementConstChanceExpression
 {
@@ -3776,7 +3736,6 @@ struct ChargingMovementConstRandomConditionalNode : CombatBehaviorTreeNode
 	ChargingMovementConstRandomCondition m_condition;  // 28
 	bool m_flag40;                             // 40
 };
-
 
 struct TreeBuilder;
 
@@ -3950,7 +3909,6 @@ class CombatBehaviorContextChargingMovementFirstBase
 class CombatBehaviorContextChargingMovementSecondBase
 {
 };
-
 
 // The value expression: context.Function(argument), a bool member function of the context taking one bool, and
 // that argument.
@@ -4254,7 +4212,6 @@ public:
 // src: modding community (Buffout 4 PDB)
 
 typedef CombatBehaviorStaticBlackboardBase<CombatBehaviorContextCloseMovement, CombatBehaviorContextBase> ContextBlackboard;
-
 
 // The singleton holding the context's blackboard layout.  src: modding community (Buffout 4 PDB)
 template <>
@@ -4668,126 +4625,6 @@ template void BSTArray<CombatProblematicTargets::Target>::ConditionalRemove<lamb
     const lambda_d091133fb807b55d699b411de508aae8& aFunctor, bool abRemoveFast);
 }   // namespace ns_BSTArray_ConditionalRemove_CombatProblematicTargets
 
-// @f4 0x1408570e0  game/ai/combat/CombatPathBuilder.inl:53
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge {
-class CombatPathingGoalPolicyCharge {};
-class CombatPathingSearchPolicyCharge {
-public:
-    uint8_t unk00[0x20];
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
-// src: RTTI
-class Actor : public NiRefObject {};
-template<class T> struct NiPointer {
-    T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
-    template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
-};
-void CombatPathBuilderStandard_ctor(void* self, const NiPointer<NiRefObject>& actor, void* data);
-// src: RTTI
-class __declspec(novtable) CombatPathBuilderStandard {
-public:
-    CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
-    virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
-    static void operator delete(void* p);
-    char pad[0x1c8];
-};
-// src: RTTI
-template<class B, class G, class S> class CombatPathBuilderT : public B {
-public:
-    CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
-    virtual ~CombatPathBuilderT();
-};
-// src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge(Actor* apRequest, void* arspSolution)
-{
-    return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>(NiPointer<Actor>(apRequest), arspSolution);
-}
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyCharge
-
-// @f4 0x1408571e0  game/ai/combat/CombatPathBuilder.inl:53
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw {
-class BGSSaveGameBuffer;
-class CombatNavmeshSearch;
-class CombatNavmeshSearchNode;
-class NiPoint3;
-class BGSLoadGameBuffer;
-class CombatPathingGoalPolicyWithdraw {
-public:
-    void* owner;
-    float x;
-    float y;
-    float z;
-    float minDistance;
-    float maxDistance;
-    float angle;
-    float weight;
-    CombatPathingGoalPolicyWithdraw(const CombatPathingGoalPolicyWithdraw& other)
-        : owner(other.owner), x(other.x), y(other.y), z(other.z), minDistance(other.minDistance),
-          maxDistance(other.maxDistance), angle(other.angle), weight(other.weight) {}
-public:
-    bool IsGoal(const CombatNavmeshSearchNode &);
-    bool GetGoalLocation(NiPoint3 &);
-    void Setup(CombatNavmeshSearch *);
-    void SaveGame(BGSSaveGameBuffer *) const;
-public:
-    void LoadGame(BGSLoadGameBuffer *);
-    static unsigned int GetClassType();
-};
-class BGSSaveGameBuffer;
-struct BSFastNavmeshEdgeHandle;
-class CombatNavmeshSearchNode;
-class BGSLoadGameBuffer;
-class CombatPathingSearchPolicyWithdraw {
-public:
-    uint8_t unk00[0x20];
-public:
-    float CalculateCost(const CombatNavmeshSearchNode &, const CombatNavmeshSearchNode &, const BSFastNavmeshEdgeHandle &, float);
-    void SaveGame(BGSSaveGameBuffer *) const;
-public:
-    void LoadGame(BGSLoadGameBuffer *);
-    static unsigned int GetClassType();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
-// src: RTTI
-class Actor : public NiRefObject {};
-template<class T> struct NiPointer {
-    T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
-    template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
-};
-void CombatPathBuilderOpen_ctor(void* self, const NiPointer<NiRefObject>& actor, void* data);
-// src: RTTI
-class __declspec(novtable) CombatPathBuilderOpen {
-public:
-    CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
-    virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
-    static void operator delete(void* p);
-    char pad[0x110];
-};
-// src: RTTI
-template<class B, class G, class S> class CombatPathBuilderT : public B {
-public:
-    CombatPathBuilderT(const NiPointer<NiRefObject>& actor, void* data) : B(actor, data) {}
-    virtual ~CombatPathBuilderT();
-};
-// src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw(Actor* apRequest, void* arspSolution)
-{
-    return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>(NiPointer<Actor>(apRequest), arspSolution);
-}
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyWithdraw
-
 // @f4 0x140857880  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorChargingMovement_2 {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
@@ -4825,14 +4662,12 @@ public:
     void* b;
 };
 
-
 template <class Context, class Function>
 class CombatBehaviorMemberFunc
 {
 public:
     Function function;
 };
-
 
 template <class Expression>
 class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeNode_ctor_
@@ -4876,8 +4711,6 @@ inline long AtomicDecrement(volatile long* v)
     long count = _InterlockedDecrement(v);
     return count;
 }
-
-
 
 class CombatBehaviorAnimate
 {
@@ -5163,367 +4996,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyChar
 }
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 
-// @f4 0x14085ecf0  game/ai/combat/CombatPathBuilder.inl:203
-namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw {
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager>
-class BSTSmartPointer
-{
-public:
-    T* operator->() const { return pPtr; }
-
-    T* pPtr;
-};
-
-class CombatNavmeshSearch;
-
-class CombatPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-    virtual void GetType();
-    virtual void CopyTo();
-    virtual void Write();
-    virtual void Read();
-    virtual void CheckValid();
-    virtual void PrintDebugText();
-    virtual void UpdateRequest();
-    virtual bool SetupSearch(CombatNavmeshSearch* apSearch) const = 0;
-
-    uint64_t unk08;
-    NiPoint3 Start_Location_Location;
-    uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3C;
-    uint32_t Start_Tangent;
-    uint32_t unk44;
-    uint32_t Goal_TargetPoint_x;
-    uint32_t Goal_TargetPoint_y;
-    uint32_t Goal_TargetPoint_z;
-    uint32_t Goal_fTargetAngleTolerance;
-    NiPoint3 Goal_Location_Location;
-};
-
-struct BSPathingSolution
-{
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
-    uint8_t unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0A;
-    uint8_t unk0B;
-    uint8_t unk0C;
-    uint8_t unk0D;
-    uint8_t unk0E;
-    uint8_t unk0F;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
-    uint8_t unk13;
-    uint8_t unk14;
-    uint8_t unk15;
-    uint8_t unk16;
-    uint8_t unk17;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t unk1A;
-    uint8_t unk1B;
-    uint8_t unk1C;
-    uint8_t unk1D;
-    uint8_t unk1E;
-    uint8_t unk1F;
-    uint8_t unk20;
-    uint8_t unk21;
-    uint8_t unk22;
-    uint8_t unk23;
-    uint8_t unk24;
-    uint8_t unk25;
-    uint8_t unk26;
-    uint8_t unk27;
-    uint8_t unk28;
-    uint8_t unk29;
-    uint8_t unk2A;
-    uint8_t unk2B;
-    uint8_t unk2C;
-    uint8_t unk2D;
-    uint8_t unk2E;
-    uint8_t unk2F;
-    uint8_t unk30;
-    uint8_t unk31;
-    uint8_t unk32;
-    uint8_t unk33;
-    uint8_t unk34;
-    uint8_t unk35;
-    uint8_t unk36;
-    uint8_t unk37;
-    uint8_t unk38;
-    uint8_t unk39;
-    uint8_t unk3A;
-    uint8_t unk3B;
-    uint8_t unk3C;
-    uint8_t unk3D;
-    uint8_t unk3E;
-    uint8_t unk3F;
-    uint8_t unk40;
-    uint8_t unk41;
-    uint8_t unk42;
-    uint8_t unk43;
-    uint8_t unk44;
-    uint8_t unk45;
-    uint8_t unk46;
-    uint8_t unk47;
-    uint8_t unk48;
-    uint8_t unk49;
-    uint8_t unk4A;
-    uint8_t unk4B;
-    uint8_t unk4C;
-    uint8_t unk4D;
-    uint8_t unk4E;
-    uint8_t unk4F;
-    uint8_t unk50;
-    uint8_t unk51;
-    uint8_t unk52;
-    uint8_t unk53;
-    uint8_t unk54;
-    uint8_t unk55;
-    uint8_t unk56;
-    uint8_t unk57;
-    uint8_t unk58;
-    uint8_t unk59;
-    uint8_t unk5A;
-    uint8_t unk5B;
-    uint8_t unk5C;
-    uint8_t unk5D;
-    uint8_t unk5E;
-    uint8_t unk5F;
-    uint8_t unk60;
-    uint8_t unk61;
-    uint8_t unk62;
-    uint8_t unk63;
-    uint8_t unk64;
-    uint8_t unk65;
-    uint8_t unk66;
-    uint8_t unk67;
-    uint8_t unk68;
-    uint8_t unk69;
-    uint8_t unk6A;
-    uint8_t unk6B;
-    uint8_t unk6C;
-    uint8_t unk6D;
-    uint8_t unk6E;
-    uint8_t unk6F;
-    uint8_t unk70;
-    uint8_t unk71;
-    uint8_t unk72;
-    uint8_t unk73;
-    uint8_t unk74;
-    uint8_t unk75;
-    uint8_t unk76;
-    uint8_t unk77;
-    uint8_t unk78;
-    uint8_t unk79;
-    uint8_t unk7A;
-    uint8_t unk7B;
-    uint8_t unk7C;
-    uint8_t unk7D;
-    uint8_t unk7E;
-    uint8_t unk7F;
-    uint8_t unk80;
-    uint8_t unk81;
-    uint8_t unk82;
-    uint8_t unk83;
-    uint8_t unk84;
-    uint8_t unk85;
-    uint8_t unk86;
-    uint8_t unk87;
-    uint8_t unk88;
-    uint8_t unk89;
-    uint8_t unk8A;
-    uint8_t unk8B;
-    uint8_t unk8C;
-    uint8_t unk8D;
-    uint8_t unk8E;
-    uint8_t unk8F;
-    uint8_t unk90;
-    uint8_t unk91;
-    uint8_t unk92;
-    uint8_t unk93;
-    uint8_t unk94;
-    uint8_t unk95;
-    uint8_t unk96;
-    uint8_t unk97;
-    uint8_t unk98;
-    uint8_t unk99;
-    uint8_t unk9A;
-    uint8_t unk9B;
-    uint8_t unk9C;
-    uint8_t unk9D;
-    uint8_t unk9E;
-    uint8_t unk9F;
-    uint8_t unkA0;
-    uint8_t unkA1;
-    uint8_t unkA2;
-    uint8_t unkA3;
-    uint8_t unkA4;
-    uint8_t unkA5;
-    uint8_t unkA6;
-    uint8_t unkA7;
-    uint8_t unkA8;
-    uint8_t unkA9;
-    uint8_t unkAA;
-    uint8_t unkAB;
-    uint8_t bIncompletePath;
-    bool bRequestGoalUnused;
-};
-
-struct CombatPathBuilder
-{
-    uint64_t unk00;
-    uint64_t spRequest;
-    BSPathingSolution* spSolution;
-};
-
-class CombatNavmeshSearch
-{
-public:
-    CombatNavmeshSearch(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest);
-    virtual ~CombatNavmeshSearch();
-
-    uint64_t unk008;
-    uint64_t NodeHeap_Arena_pHead;
-    uint64_t NodeHeap_Arena_ppTail;
-    uint64_t NodeHeap_Arena_pCurr;
-    uint64_t NodeHeap_Arena_pAvail;
-    uint64_t NodeHeap_Arena_pCurrAddPos;
-    uint64_t NodeHeap_Arena_pCurrHeadPos;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t AStarNodeMap_pRoot;
-    uint64_t AStarNodeMap_pAvailNodes;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t pBestNodeSoFar;
-    uint64_t pLastSearchedNode;
-    uint64_t pStartAStarNode;
-    uint64_t SearchTimer_iStartTime;
-    uint64_t SearchTimer_iTargetTime;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    CombatPathBuilder* pContext;
-    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
-    uint64_t NodeArray_pBuffer;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t LinkArray_pBuffer;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t WaypointArray_pBuffer;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t pAlternateGoalNode;
-    int32_t eSearchState;
-    uint32_t unk1CC;
-};
-
-class CombatPathingGoalPolicyWithdraw
-{
-public:
-    CombatPathingGoalPolicyWithdraw() : pSearch(0) {}
-
-    // Takes the withdraw locations from the search's request.
-    void Setup(CombatNavmeshSearch* apSearch)
-    {
-        pSearch = apSearch;
-        const CombatPathingRequest* pRequest = apSearch->spRequest.pPtr;
-        StartLocation = pRequest->Start_Location_Location;
-        GoalLocation = pRequest->Goal_Location_Location;
-    }
-
-    CombatNavmeshSearch* pSearch;
-    NiPoint3 StartLocation;
-    NiPoint3 GoalLocation;
-    uint64_t unk20;
-};
-
-class CombatPathingSearchPolicyStandard
-{
-public:
-    CombatPathingSearchPolicyStandard() : pSearch(0), pPath(0), bUnk10(false), bUnk11(false), bAllowPartial(true), bUnk13(false), bUnk14(false), iUnk18(0) {}
-
-    void Setup(CombatNavmeshSearch* apSearch);
-
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pPath;
-    bool bUnk10;
-    bool bUnk11;
-    bool bAllowPartial;
-    bool bUnk13;
-    bool bUnk14;
-    int32_t iUnk18;
-};
-
-class CombatPathingSearchPolicyWithdraw : public CombatPathingSearchPolicyStandard
-{
-};
-
-template <class GoalPolicy, class SearchPolicy>
-class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy
-{
-public:
-    CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest);
-    virtual ~CombatNavmeshSearchT();
-};
-
-// src: PC_PDB_2019 0x14085ecf0
-template <>
-CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest)
-    : CombatNavmeshSearch(apBuilder, arspRequest)
-{
-    if (!spRequest->SetupSearch(this))
-        eSearchState = 2;
-    CombatPathingGoalPolicyWithdraw::Setup(this);
-    pContext->spSolution->bRequestGoalUnused = true;
-    CombatPathingSearchPolicyWithdraw::Setup(this);
-}
-}   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
-
 // @f4 0x140863280
 namespace ns_CombatAnimation_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -5533,8 +5005,6 @@ struct BSTArrayBaseOwner : BSTArrayBase
 {
     ~BSTArrayBaseOwner() { BSTArrayBase_dtor(this); }
 };
-
-
 
 template <class T>
 class BSScrapArray
@@ -5966,9 +5436,6 @@ public:
     Handle kHandle;
 };
 
-
-
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -5976,7 +5443,6 @@ class BSPointerHandleManagerInterface
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
-
 
 // An actor looked up from its handle, held while the holder lives.
 class ActorPtr
@@ -6105,9 +5571,6 @@ public:
     Handle kHandle;
 };
 
-
-
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -6115,7 +5578,6 @@ class BSPointerHandleManagerInterface
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
-
 
 // An actor looked up from its handle, held while the holder lives.
 class ActorPtr
@@ -6345,7 +5807,6 @@ struct CombatBehaviorTreeNodeObject3
     uint32_t arg2;
     bool arg3;
 };
-
 
 void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorWithdraw(CombatBehaviorTreeNodeObject3* self, CombatBehaviorThread* apThread)
 {
@@ -6910,7 +6371,6 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorWithdraw>::Enter(CombatBehaviorT
 // @f4 0x14086fea0  game/ai/combat/CombatBehaviorTreeNode.inl:25
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Exit {
 
-
 // A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -7082,11 +6542,6 @@ const BSFixedString& CombatBehaviorTreeValueNode<float>::GetClassType()
 // @f4 0x140876fd0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextChargingMovement {
 
-
-
-
-
-
 class CombatRefBase {
 public:
     virtual ~CombatRefBase();
@@ -7131,7 +6586,6 @@ public:
     CombatBehaviorContextChargingMovement();
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
-
 
 class CombatBehaviorThread {
 public:
@@ -7185,10 +6639,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>:
 
 // @f4 0x1408770f0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorDynamicSelector {
-
-
-
-
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -7301,7 +6751,6 @@ public:
     float fStartTime;
     float fTargetTime;
 };
-
 
 // A selector that re-picks its child on an interval.  src: PC_PDB_2019 CombatBehaviorDynamicSelector
 template <class Selector>
@@ -7826,7 +7275,6 @@ class CombatObject : public NiRefObject {};
 class CombatPath : public CombatObject {};
 class CombatMovementRequest : public CombatObject {};
 
-
 template <class T> class BSTSmartPointer {
 public:
   T *pPtr;
@@ -7939,7 +7387,6 @@ public:
 };
 class CombatMovementRequest : public CombatObject {};
 
-
 template <class T> class BSTSmartPointer {
 public:
   T *pPtr;
@@ -7985,7 +7432,6 @@ extern bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLo
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *self, void *apData, unsigned int auiSize, unsigned int auiElementSize) throw();
 extern void CombatFlagsT_int_LoadGame(void *self, BGSLoadGameBuffer *apLoadGameBuffer) throw();
 extern void AITimer_LoadGame(AITimer *self, BGSLoadGameBuffer *apLoadGameBuffer) throw();
-
 
 template <class T> struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
   T &operator[](unsigned int i) { return static_cast<T *>(data)[i]; }
@@ -8089,7 +7535,6 @@ public:
     long m_uiRefCount;
 };
 
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -8184,7 +7629,6 @@ public:
         return aspObject != 0;
     }
 };
-
 
 template<class T>
 class CombatHandlePtr
@@ -8262,7 +7706,6 @@ public:
     long m_uiRefCount;
 };
 
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -8357,7 +7800,6 @@ public:
         return aspObject != 0;
     }
 };
-
 
 template<class T>
 class CombatHandlePtr

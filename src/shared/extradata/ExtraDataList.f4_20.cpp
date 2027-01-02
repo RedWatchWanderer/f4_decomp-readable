@@ -1154,7 +1154,17 @@ public:
     int eCauseofDeath;
     int eLastHitLimb;
 };
-class ActorCause : public BSHandleRefObject { public: static ActorCause* GetActorCauseByID(int aiID); };
+class ActorCause {
+public:
+    static ActorCause* GetActorCauseByID(int aiID);
+    void IncRefCount();
+    void DecRefCount();
+
+    BSPointerHandle<Actor> hActor;
+    NiPoint3 kOrigin;
+    int iActorCauseID;
+    int iRefCount;
+};
 template <> NiPointer<ActorCause>& NiPointer<ActorCause>::operator=(ActorCause* apObject);
 class ExtraActorCause : public BSExtraData
 {

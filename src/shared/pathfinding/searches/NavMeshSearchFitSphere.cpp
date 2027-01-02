@@ -516,7 +516,6 @@ public:
 
 typedef LocalAStarSearch<LocalBSFastNavmeshTriLocation, void*, 3> NavSearch;
 
-
 CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_3_DefaultConstructNodeHelper(NavSearch* apThis, unsigned __int64 aiKey, float afCost,
     const DefaultConstructNodeHelper_BSFastNavmeshTriLocation_void_ptr& arHelper, NavNode*& arpRetNode)
 {
@@ -1014,7 +1013,6 @@ void* AStarQueue_BSFastNavmeshTriLocation_void_ctor(void* self) {
 // @f4 0x140787200  bspathfinding/astarsearch.h:281
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_ctor {
 struct BSTArrayBase_ctor_ : BSTArrayBase { BSTArrayBase_ctor_() throw(); };
-
 
 // AStarNodeHeap<..., 512>
 struct NodeHeapType
@@ -1831,227 +1829,6 @@ void AStarQueue_BSFastNavmeshTriLocation_void_ptr::AStarQueue_BSFastNavmeshTriLo
 }
 }   // namespace ns_AStarQueue_BSFastNavmeshTriLocation_void_AddNode
 
-// @f4 0x140787d50  bspathfinding/astarsearch.h:338
-namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddNode {
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
-
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
-{
-    NiPoint3 Location;
-    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other)
-    {
-        pNavMesh = other.pNavMesh;
-        usTriangle = other.usTriangle;
-        Location = other.Location;
-    }
-};
-
-template<class Data, class Link>
-class AStarNode
-{
-public:
-    float fCost, fHeuristic;
-    Data NodeData;
-    Link ParentLink;
-    uint64_t iKey;
-    AStarNode* pParentAStarNode;
-    AStarNode** ppPrevNode;
-    AStarNode* pNextNode;
-
-    explicit AStarNode(const Data& data)
-        : fCost(0.0f), fHeuristic(0.0f), NodeData(data), iKey(0),
-          pParentAStarNode(nullptr), ppPrevNode(nullptr), pNextNode(nullptr) {}
-
-};
-
-template<class Item, class Alloc, int Capacity>
-class BSTObjectArena : public Alloc
-{
-    template<class, class, int> friend class AStarNodeHeap;
-    struct Page;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned Size;
-    void* Reserve();
-};
-
-template<class Data, class Link, int Capacity>
-class AStarNodeHeap
-{
-    typedef AStarNode<Data, Link> Node;
-    BSTObjectArena<Node, BSTObjectArenaHeapAlloc, Capacity> Arena;
-public:
-    Node* AllocateNode(const Data& data)
-    {
-        return new (Arena.Reserve()) Node(data);
-    }
-};
-
-template<class Data, class Link>
-struct CopyConstructNodeHelper
-{
-    AStarNodeHeap<Data, Link, 512>& rHeap;
-    const Data& rNodeData;
-    CopyConstructNodeHelper(AStarNodeHeap<Data, Link, 512>& arHeap, const Data& arNodeData)
-        : rHeap(arHeap), rNodeData(arNodeData) {}
-
-    AStarNode<Data, Link>* Create() const { return rHeap.AllocateNode(rNodeData); }
-};
-
-enum CREATE_ASTARNODE_RESULT
-{
-    ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER
-};
-
-template<class Key, class Value, class Entry, class Alloc, int PageSize, int Flags>
-class BSTBTreePolicy : public Alloc
-{
-public:
-    struct Node
-    {
-        Entry Entries[84];
-        Node* pNodes[85];
-        unsigned uiUsedEntries;
-    };
-    unsigned uiActiveEntry, uiAllocatedSize;
-    Node* pRoot;
-    Node* pAvailNodes;
-    struct ExtractValueFunctor
-    {
-        Value& rValueStore;
-        void operator()(const Value& value) { rValueStore = value; }
-    };
-
-    template<class Functor>
-    static bool Search(const Node* branch, const Key& key, Functor& extract)
-    {
-        do
-        {
-            unsigned count = branch->uiUsedEntries;
-            unsigned low = 0, high = count;
-            while (low < high)
-            {
-                unsigned middle = (low + high) / 2;
-                if (key <= branch->Entries[middle].key)
-                    high = middle;
-                else
-                    low = middle + 1;
-            }
-
-            if (high < count && branch->Entries[high].key == key)
-            {
-                extract(branch->Entries[high].value);
-                return true;
-            }
-            branch = branch->pNodes[high];
-        } while (branch);
-        return false;
-    }
-    template<class Functor>
-    bool SearchAtRoot(const Key& key, Functor& extract) const
-    {
-        return pRoot && Search(pRoot, key, extract);
-    }
-    bool GetAtImpl(const Key& key, Value& out) const
-    {
-        ExtractValueFunctor extract = { out };
-        return SearchAtRoot(key, extract);
-    }
-    bool SetAtImpl(const Key&, const Value&);
-};
-
-template<class Key, class Value, class Policy>
-struct BSTHashMapTraits {};
-
-template<class Traits, class Policy>
-class BSTHashMapBase : public Traits, public Policy {};
-
-template<class Data, class Link>
-class AStarQueue
-{
-public:
-    void RemoveNode(AStarNode<Data, Link>* node)
-    {
-        if (node->ppPrevNode)
-            *node->ppPrevNode = node->pNextNode;
-        if (node->pNextNode)
-            node->pNextNode->ppPrevNode = node->ppPrevNode;
-        node->ppPrevNode = nullptr;
-        node->pNextNode = nullptr;
-    }
-    void AddNode(AStarNode<Data, Link>*);
-};
-
-
-template<class Data, class Link, int N>
-class AStarSearch : public AStarSearchBase
-{
-public:
-    virtual ~AStarSearch();
-    typedef AStarNode<Data, Link> Node;
-    struct MapEntry
-    {
-        uint64_t key;
-        Node* value;
-    };
-    typedef BSTBTreePolicy<uint64_t, Node*, MapEntry, BSTObjectArenaHeapAlloc, 2048, 0> Policy;
-    AStarNodeHeap<Data, Link, 512> NodeHeap;
-    BSTHashMapBase<BSTHashMapTraits<uint64_t, Node*, Policy>, Policy> AStarNodeMap;
-    AStarQueue<Data, Link> SearchQueue;
-    template<class Helper>
-    CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(uint64_t aiKey, float afCost,
-                                                 const Helper& arHelper, Node*& arpRetNode)
-    {
-        if (AStarNodeMap.GetAtImpl(aiKey, arpRetNode))
-        {
-            if (afCost >= arpRetNode->fCost)
-                return ASTAR_OLD_COST_IS_BETTER;
-            SearchQueue.RemoveNode(arpRetNode);
-            arpRetNode->fCost = afCost;
-            return ASTAR_MUST_SET_LINKDATA;
-        }
-
-        arpRetNode = arHelper.Create();
-        arpRetNode->iKey = aiKey;
-        arpRetNode->fCost = afCost;
-        AStarNodeMap.SetAtImpl(aiKey, arpRetNode);
-        return ASTAR_CREATED_NEW_NODE;
-    }
-    Node* AddNode(uint64_t, const Data&, float, float);
-};
-
-// src: PC_PDB_2019 0x140787d50
-template<>
-AStarNode<BSFastNavmeshTriLocation, void*>*
-AStarSearch<BSFastNavmeshTriLocation, void*, 3>::AddNode(
-    uint64_t aiKey, const BSFastNavmeshTriLocation& aNodeData, float afCost, float afHeuristic)
-{
-    Node* pastarNode = nullptr;
-    switch (GetOrCreateAStarNode(aiKey, afCost,
-        CopyConstructNodeHelper<BSFastNavmeshTriLocation, void*>(NodeHeap, aNodeData), pastarNode))
-    {
-    case ASTAR_CREATED_NEW_NODE:
-        pastarNode->fHeuristic = afHeuristic;
-        SearchQueue.AddNode(pastarNode);
-        break;
-    case ASTAR_MUST_SET_LINKDATA:
-        break;
-    default:
-        pastarNode = nullptr;
-        break;
-    }
-    return pastarNode;
-}
-}   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddNode
-
 // @f4 0x140787f10  bspathfinding/astarsearch.h:312
 namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddStartNode_NavMeshSearchFitSphere {
 // Creates the object from the position.  src: traced callee
@@ -2076,24 +1853,6 @@ void AStarSearch_BSFastNavmeshTriLocation_void_3_AddStartNode_NavMeshSearchFitSp
         self->m_pField120 = pObject;
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddStartNode_NavMeshSearchFitSphere
-
-// @f4 0x140787f40  bspathfinding/astarsearch.h:323
-namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddStartNode_NavMeshSearchFitSphere_2 {
-struct Object
-{
-    uint8_t unknown000[0x120];
-    void* unknown120;
-};
-
-void* AStarSearch_BSFastNavmeshTriLocation_void_3_AddNode(Object* object, void* second, void* third, void* fourth, float value);
-
-void AStarSearch_BSFastNavmeshTriLocation_void_3_AddStartNode_NavMeshSearchFitSphere_2(Object* object, void* aiKey, void* aNodeData, void* afCost, float afHeuristic)
-{
-    void* result = AStarSearch_BSFastNavmeshTriLocation_void_3_AddNode(object, aiKey, aNodeData, afCost, afHeuristic);
-    if (object->unknown120 == nullptr)
-        object->unknown120 = result;
-}
-}   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_AddStartNode_NavMeshSearchFitSphere_2
 
 // @f4 0x140787f80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AStarNode_BSFastNavmeshTriLocation {
