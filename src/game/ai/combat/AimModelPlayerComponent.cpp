@@ -135,7 +135,7 @@ public:
     bool bPrevInIronSights;            // 0x0f4
 };
 
-AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : rAimModel(owner)
+AimModelPlayerComponent::AimModelPlayerComponent(void* arAimModel) : rAimModel(arAimModel)
 {
     AimModelPlayerComponent_ActorTargetCollector_ctor(&aimModel);
     spSnapTarget = 0;
@@ -660,16 +660,16 @@ struct ProcessLists
     uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unknown048[0x8];
     uint32_t HighActorHandleArray_iSize;
-    void ForHighProcessArray(void* destination);
+    void ForHighProcessArray(void* aVisitor);
 };
 
 bool AimModelPlayerComponent_ActorTargetCollector_operator_call(void* destination, uint32_t* element, uint32_t* items);
 
-void ProcessLists::ForHighProcessArray(void* destination)
+void ProcessLists::ForHighProcessArray(void* aVisitor)
 {
     bool keepGoing = true;
     for (uint32_t j = 0; j < HighActorHandleArray_iSize && keepGoing; ++j)
-        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(destination, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
+        keepGoing = AimModelPlayerComponent_ActorTargetCollector_operator_call(aVisitor, &HighActorHandleArray_pBuffer[j], HighActorHandleArray_pBuffer);
 }
 
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336

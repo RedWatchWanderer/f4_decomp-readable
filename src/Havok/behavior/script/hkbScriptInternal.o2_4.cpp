@@ -5152,9 +5152,9 @@ struct SlotIndex
     uint8_t m_slotPosIndex;
 };
 
-void hkbInternal_hks_StructInst_setValue(hkbInternal::hks::StructInst* table, SlotIndex* key, uint64_t value)
+void hkbInternal_hks_StructInst_setValue(hkbInternal::hks::StructInst* table, SlotIndex* slot, uint64_t value)
 {
-    table->slots[key->m_slotPosIndex] = value;
+    table->slots[slot->m_slotPosIndex] = value;
 }
 
 // @f4 0x141a5cc70  Havok/script/vm/virtualmachine/kstable/table.h:112

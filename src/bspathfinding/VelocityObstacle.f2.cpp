@@ -102,20 +102,20 @@ public:
     uint32_t Vertices_iSize;
 };
 
-bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& point)
+bool VelocityObstacle_Polygon_GetSide(Polygon* self, const NiPoint3& arPointToTest)
 {
     float bestDist = FLT_MAX;
     unsigned int iclosestEdge = 0xFFFFFFFF;
     for (uint32_t i = 0; i < self->Vertices_iSize - 1; ++i)
     {
-        float dist = BSNavmeshMath::DistanceFromSegment(point, self->m_points[i], self->m_points[i + 1], 0, 0);
+        float dist = BSNavmeshMath::DistanceFromSegment(arPointToTest, self->m_points[i], self->m_points[i + 1], 0, 0);
         if (dist < bestDist)
         {
             bestDist = dist;
             iclosestEdge = i;
         }
     }
-    return BSNavmeshMath::IsPointLeft(self->m_points[iclosestEdge], self->m_points[iclosestEdge + 1], point);
+    return BSNavmeshMath::IsPointLeft(self->m_points[iclosestEdge], self->m_points[iclosestEdge + 1], arPointToTest);
 }
 
 // @f4 0x142563670  bspathfinding/VelocityObstacle.cpp:189

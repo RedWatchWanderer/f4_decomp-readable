@@ -224,24 +224,24 @@ struct Output {
 };
 
 // Skins four vertices: each blends four weighted 4x4 matrices and stores the xyz result.
-void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_FourBlendEntryBlock(const __m128* input, const uint16_t* indices, const __m128* palette, Output** output,
+void hclBoneSpaceDeformer_boneSpaceDeformBlock_FloatComponent_FourBlendEntryBlock(const __m128* currentBlendValues, const uint16_t* currentBlendBlock, const __m128* compositeMatrices, Output** positionAccess,
     const hclNSBoneSpaceDeformer::IgnoreComponent& normalAccess, const hclNSBoneSpaceDeformer::IgnoreComponent& tangentAccess,
     const hclNSBoneSpaceDeformer::IgnoreComponent& biTangentAccess)
 {
-    _mm_prefetch((const char*)indices, _MM_HINT_NTA);
-    const uint16_t* matrixIndex = indices + 4;
+    _mm_prefetch((const char*)currentBlendBlock, _MM_HINT_NTA);
+    const uint16_t* matrixIndex = currentBlendBlock + 4;
     for (int vertex = 0; vertex < 4; ++vertex) {
         __m128 sum = _mm_setzero_ps();
-        uint32_t outIndex = indices[vertex];
-        for (int bone = 0; bone < 4; ++bone, ++input, ++matrixIndex) {
-            const __m128* m = palette + (uint64_t)*matrixIndex * 4;
-            __m128 v = *input;
+        uint32_t outIndex = currentBlendBlock[vertex];
+        for (int bone = 0; bone < 4; ++bone, ++currentBlendValues, ++matrixIndex) {
+            const __m128* m = compositeMatrices + (uint64_t)*matrixIndex * 4;
+            __m128 v = *currentBlendValues;
             __m128 t = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), m[1]), _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), m[0]));
             t = _mm_add_ps(t, _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), m[2]));
             t = _mm_add_ps(t, _mm_mul_ps(_mm_shuffle_ps(v, v, 0xff), m[3]));
             sum = _mm_add_ps(sum, t);
         }
-        Output* out = *output;
+        Output* out = *positionAccess;
         float* dst = (float*)(out->data + outIndex * out->stride);
         _mm_store_sd((double*)dst, _mm_castps_pd(sum));
         _mm_store_ss(dst + 2, _mm_movehl_ps(sum, sum));

@@ -522,14 +522,14 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<uint32_t>(uint32_t* elements, int numElements)
+void hkDeallocateStack<uint32_t>(uint32_t* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(uint32_t)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_unsigned_int
 

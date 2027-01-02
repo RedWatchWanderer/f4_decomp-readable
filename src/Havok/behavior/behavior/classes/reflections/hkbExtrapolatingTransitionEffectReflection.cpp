@@ -16,10 +16,10 @@
 
 void hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbExtrapolatingTransitionEffect(void* apThis)
+void finishLoadedObjecthkbExtrapolatingTransitionEffect(void* p)
 {
-	if (apThis)
-		hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de35b0  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectReflection.cpp:87
@@ -154,14 +154,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbExtrapolatingTransitionEffect_operator_delete(GameObject* object, uint64_t index)
+void hkbExtrapolatingTransitionEffect_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141de3870

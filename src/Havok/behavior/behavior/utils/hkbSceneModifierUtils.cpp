@@ -932,14 +932,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAttachmentFixupSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbAttachmentFixupSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419b8860  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:45
@@ -947,14 +947,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAttachmentSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbAttachmentSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419b88b0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:94
@@ -962,14 +962,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterControllerSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterControllerSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419b8900  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:76
@@ -977,14 +977,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRagdollSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbRagdollSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419b8950

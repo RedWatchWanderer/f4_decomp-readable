@@ -1077,18 +1077,18 @@ public:
 class TerminalMenu {
 public:
     // TerminalMenu::PushResponseLog  // src: modding community (Buffout 4 PDB)
-    void PushResponseLog(const char* text, bool fromPlayer);
+    void PushResponseLog(const char* apText, bool abPushResponseText);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
     Scaleform::GFx::Value MenuObj;
 };
 
 // Adds a line to the terminal's response log.
-void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
+void TerminalMenu::PushResponseLog(const char* apText, bool abPushResponseText)
 {
     Scaleform::GFx::Value args[2];
-    args[0].SetString(text);
-    args[1].SetBoolean(fromPlayer);
+    args[0].SetString(apText);
+    args[1].SetBoolean(abPushResponseText);
     MenuObj.Invoke("PushResponseLog", 0, args, 2);
 }
 

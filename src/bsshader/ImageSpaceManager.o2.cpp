@@ -2308,7 +2308,7 @@ class Unknown {
 public:
     void ImageSpaceEffect_SetTexture(uint32_t slot, Unknown_Target* target, uint32_t value);
     void BSImagespaceShader_Render(Unknown_Arg* arg, Unknown_Constants* constants);
-    void BSImagespaceShaderFXAA_Render(Unknown_Arg* arg);
+    void BSImagespaceShaderFXAA_Render(Unknown_Arg* apGeometry);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -2351,7 +2351,7 @@ public:
 };
 
 // Binds the targets, then sets the texel size and three scaled offsets from the screen size.
-void Unknown::BSImagespaceShaderFXAA_Render(Unknown_Arg* arg)
+void Unknown::BSImagespaceShaderFXAA_Render(Unknown_Arg* apGeometry)
 {
     ImageSpaceTexture_SetFilterMode(unk48->unk08, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     ImageSpaceEffect_SetTexture(2, unk48->unk08, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
@@ -2363,7 +2363,7 @@ void Unknown::BSImagespaceShaderFXAA_Render(Unknown_Arg* arg)
     constants.ImageSpaceShaderParam_SetPixelConstant_2(1, texelX * -0.5f, texelY * -0.5f, texelX * 0.5f, texelY * 0.5f);
     constants.ImageSpaceShaderParam_SetPixelConstant_2(2, texelX * -2.0f, texelY * -2.0f, texelX * 2.0f, texelY * 2.0f);
     constants.ImageSpaceShaderParam_SetPixelConstant_2(3, texelX * 8.0f, texelY * 8.0f, texelX * -4.0f, texelY * -4.0f);
-    BSImagespaceShader_Render(arg, &constants);
+    BSImagespaceShader_Render(apGeometry, &constants);
 }
 
 // @f4 0x142804cd0  bsshader/shaders/bsimagespaceshadersslrblur.h:121

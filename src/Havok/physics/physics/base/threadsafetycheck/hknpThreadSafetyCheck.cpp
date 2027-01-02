@@ -272,9 +272,9 @@ struct Object2
 };
 
 
-Object2* hknpThreadSafetyCheck_State_operator_assign(Object2* apArg1, Object* apArg2)
+Object2* hknpThreadSafetyCheck_State_operator_assign(Object2* apArg1, Object* other)
 {
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = other->m0;
     return apArg1;
 }
 

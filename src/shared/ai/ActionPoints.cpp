@@ -268,9 +268,9 @@ bool ActionPoints_IsMeleeAttackAction(unsigned int aeAction)
 
 // @f4 0x140699540  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ActionPoints_lambda_2d731dcd_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ActionPoints_lambda_2d731dcd_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -306,9 +306,9 @@ bool ActionPoints_lambda_6826f20d_operator_call(uint32_t* key, layout::BSResourc
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool ActionPoints_lambda_beb25cb6_operator_call(void*, void* entry)
+bool ActionPoints_lambda_beb25cb6_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

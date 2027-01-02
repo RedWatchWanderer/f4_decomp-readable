@@ -1856,7 +1856,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<GameScript::`anonymous_namespace'::SaveItemsDoneFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_SaveItemsDoneFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_SaveItemsDoneFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1878,7 +1878,7 @@ struct SaveItemsDoneFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void DoneTable::BSTScatterTableBase_ForEachImpl_SaveItemsDoneFunctor<GameScript::SaveItemsDoneFunctor>(GameScript::SaveItemsDoneFunctor& functor)
+void DoneTable::BSTScatterTableBase_ForEachImpl_SaveItemsDoneFunctor<GameScript::SaveItemsDoneFunctor>(GameScript::SaveItemsDoneFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1897,7 +1897,7 @@ void DoneTable::BSTScatterTableBase_ForEachImpl_SaveItemsDoneFunctor<GameScript:
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2300,14 +2300,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue);
 };
 
 // src: PC_PDB_2019 0x14134e500
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2324,11 +2324,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_WaitingOnProcessEventScripts(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_WaitingOnProcessEventScripts(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -2581,14 +2581,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue);
 };
 
 // src: PC_PDB_2019 0x14134ea00
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2605,11 +2605,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStartScripts(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -5716,21 +5716,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageItemSc
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptQuestCallbackMgr_6(ScatterTable* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageItemScripts(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageItemScripts(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

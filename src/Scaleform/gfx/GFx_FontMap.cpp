@@ -2222,10 +2222,10 @@ struct StackObj20
 
 void Scaleform_HashSetBase_Set_FontMap(void*, void*, void*);
 
-void Scaleform_StringHashLH_Set_GFx(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_StringHashLH_Set_GFx(void* apArg1, void* key, void* value)
 {
     StackObj20 tmp;
-    tmp.pSecond = apArg3;
-    tmp.pFirst = apArg2;
+    tmp.pSecond = value;
+    tmp.pFirst = key;
     Scaleform_HashSetBase_Set_FontMap(apArg1, apArg1, &tmp);
 }

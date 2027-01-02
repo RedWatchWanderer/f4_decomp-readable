@@ -470,12 +470,12 @@ struct OrphanedModifierCheck {
 
 namespace MagicUtilities {
 // MagicUtilities::CleanupOrphanedModifiers  // src: modding community (Buffout 4 PDB)
-void CleanupOrphanedModifiers(Actor& actor);
+void CleanupOrphanedModifiers(Actor& arActor);
 
 // Removes the actor's modifiers that no longer have a source.
-void CleanupOrphanedModifiers(Actor& actor)
+void CleanupOrphanedModifiers(Actor& arActor)
 {
-    OrphanedModifierCheck check = { actor };
+    OrphanedModifierCheck check = { arActor };
     for (TESForm* form : BSTSingletonSDMBase_pinstanceS_TESDataHandler->forms) {
         if (form && !form->IsSkipped() && !check.MagicUtilities_lambda_676bdbe2_operator_call(form)) {
             break;
@@ -1760,18 +1760,18 @@ struct CountActorValueEffects { const layout::ActorValueInfo* pActorValue; bool 
 
 layout::EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
 
-bool CountActorValueEffects_operator_call(CountActorValueEffects* arg1, layout::BSTSmartPointer_ActiveEffect* arg2)
+bool CountActorValueEffects_operator_call(CountActorValueEffects* arg1, layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    if (arg2->pPtr != 0) {
-        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(arg2->pPtr));
+    if (arspEffect->pPtr != 0) {
+        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(arspEffect->pPtr));
         if (callResult241 != 0) {
-            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(arg2->pPtr);
+            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
             if ((static_cast<uint8_t>((callResult371->data.iFlags >> 1)) & 1) != 0) {
-                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(arg2->pPtr);
+                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
                 if (callResult551->data.pPrimaryAV == arg1->pActorValue) {
                     arg1->bFound = true;
                 } else {
-                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(arg2->pPtr);
+                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
                     if (callResult751->data.pSecondaryAV == arg1->pActorValue) {
                         arg1->bFound = true;
                     }

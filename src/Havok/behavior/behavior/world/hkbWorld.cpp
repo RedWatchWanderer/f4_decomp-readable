@@ -943,12 +943,12 @@ struct SubObject
 void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(Owner* owner);
 void hkbBehaviorLinkingUtils_removeAnnotationTriggers(SubObject* sub);
 
-void hkbWorld_unlink(void* unused, Owner* owner)
+void hkbWorld_unlink(void* unused, Owner* character)
 {
-    SubObject* sub = owner->m_behaviorGraph;
+    SubObject* sub = character->m_behaviorGraph;
     if (sub != 0 && sub->m_isLinked != 0)
     {
-        hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(owner);
+        hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(character);
         hkbBehaviorLinkingUtils_removeAnnotationTriggers(sub);
     }
 }
@@ -1709,26 +1709,26 @@ struct SceneCharacterInfo
 
 }
 
-template <class T> void hkDeallocateStack(T* memory, int count);
+template <class T> void hkDeallocateStack(T* ptr, int count);
 
 // src: PC_PDB_2019 0x1418c46e0
 template <>
-void hkDeallocateStack<hkbSceneCharacters::SceneCharacterInfo>(hkbSceneCharacters::SceneCharacterInfo* memory, int count)
+void hkDeallocateStack<hkbSceneCharacters::SceneCharacterInfo>(hkbSceneCharacters::SceneCharacterInfo* ptr, int count)
 {
     int bytes = (count * (int)sizeof(hkbSceneCharacters::SceneCharacterInfo) + 127) & ~127;
     void* allocator = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (bytes + 15) & ~15;
     if (bytes <= *(int*)((char*)allocator + 0x10))
     {
-        void* newTop = (char*)memory + aligned;
+        void* newTop = (char*)ptr + aligned;
         if (newTop == *(void**)((char*)allocator + 0x18) &&
-            *(void**)((char*)allocator + 0x28) != memory)
+            *(void**)((char*)allocator + 0x28) != ptr)
         {
-            *(void**)((char*)allocator + 0x18) = memory;
+            *(void**)((char*)allocator + 0x18) = ptr;
             return;
         }
     }
-    hkLifoAllocator_slowBlockFree(allocator, memory, aligned);
+    hkLifoAllocator_slowBlockFree(allocator, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hkbSceneCharacters_SceneCharacterInfo
 
@@ -2773,14 +2773,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbDockingSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbDockingSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418c57a0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:113
@@ -2805,14 +2805,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbHandIkFixupSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbHandIkFixupSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418c5840  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:123
@@ -2837,14 +2837,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbSceneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbSceneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418c58e0  Havok/behavior/behavior/event/hkbSharedEventQueue.h:24

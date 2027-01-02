@@ -767,9 +767,9 @@ void hkThreadMemory::initLookupTables()
 
 // @f4 0x141e21990  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
 // The smaller of two integers.
-int32_t hkMath_min2_int_int_hkThreadMemory(int32_t a, int32_t b)
+int32_t hkMath_min2_int_int_hkThreadMemory(int32_t x, int32_t y)
 {
-    return a < b ? a : b;
+    return x < y ? x : y;
 }
 
 // @f4 0x141e219a0  Havok/common/base/memory/allocator/thread/hkThreadMemory.h:40
@@ -831,16 +831,16 @@ struct LookupTable
     uint32_t unk198[0x3a];
 };
 
-int hkThreadMemory_getRow(LookupTable* table, int index)
+int hkThreadMemory_getRow(LookupTable* table, int nbytes)
 {
-    if (index <= 0x280)
+    if (nbytes <= 0x280)
     {
-        int shifted = (index + 0xf) >> 4;
+        int shifted = (nbytes + 0xf) >> 4;
         return table->smallTable[shifted];
     }
     else
     {
-        int shifted = (index - 1) >> 10;
+        int shifted = (nbytes - 1) >> 10;
         return (int)table->unk198[shifted];
     }
 }

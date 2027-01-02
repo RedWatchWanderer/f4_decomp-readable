@@ -606,13 +606,13 @@ public:
 };
 
 template <typename T>
-T* hkpConstraintDataUtils_copyAtoms(const T* data);
+T* hkpConstraintDataUtils_copyAtoms(const T* constraintIn);
 
 // src: PC_PDB_2019 0x1417c16a0
 template <>
-hkpHingeLimitsData* hkpConstraintDataUtils_copyAtoms<hkpHingeLimitsData>(const hkpHingeLimitsData* data) {
+hkpHingeLimitsData* hkpConstraintDataUtils_copyAtoms<hkpHingeLimitsData>(const hkpHingeLimitsData* constraintIn) {
     hkpHingeLimitsData* newData = new hkpHingeLimitsData();
-    hkString_memCpy(newData->m_atoms, data->m_atoms, sizeof(newData->m_atoms));
+    hkString_memCpy(newData->m_atoms, constraintIn->m_atoms, sizeof(newData->m_atoms));
     return newData;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpHingeLimitsData

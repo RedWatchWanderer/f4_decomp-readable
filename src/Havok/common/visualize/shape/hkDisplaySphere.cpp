@@ -51,7 +51,7 @@ extern uint8_t g_vectorfConstants_32_m128_f32_0;
 void hkRotationf_set(Shape* shape, uint8_t* data);
 }
 
-Object* hkDisplaySphere_ctor(Object* object, const __m128* vec, uint32_t value)
+Object* hkDisplaySphere_ctor(Object* object, const __m128* sphere, uint32_t subdivisions)
 {
     object->m_memSizeAndRefCount = 0xffff0001;
     object->m_geometry = 0;
@@ -68,13 +68,13 @@ Object* hkDisplaySphere_ctor(Object* object, const __m128* vec, uint32_t value)
 
     object->vtable = sphereVtable;
 
-    __m128 incoming = *vec;
-    shape->field60 = value;
+    __m128 incoming = *sphere;
+    shape->field60 = subdivisions;
     memcpy(&shape->field50, &incoming, 16);
 
     hkRotationf_set(shape, &g_vectorfConstants_32_m128_f32_0);
 
-    shape->field30 = *vec;
+    shape->field30 = *sphere;
     return object;
 }
 
@@ -345,14 +345,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDisplaySphere_operator_delete(GameObject* object, uint64_t index)
+void hkDisplaySphere_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141928e00

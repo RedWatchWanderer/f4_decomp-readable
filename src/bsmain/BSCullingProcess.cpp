@@ -1576,17 +1576,17 @@ struct Holder {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_SetAccumulator(NiAccumulator* other);
+    void BSCullingProcess_SetAccumulator(NiAccumulator* apAccumulator);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* other)
+void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* apAccumulator)
 {
     NiAccumulator* old = spAccumulator;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->m_uiRefCount);
-        spAccumulator = other;
+    if (old != apAccumulator) {
+        if (apAccumulator)
+            _InterlockedIncrement(&apAccumulator->m_uiRefCount);
+        spAccumulator = apAccumulator;
         if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }

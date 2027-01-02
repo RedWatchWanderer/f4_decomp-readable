@@ -117,8 +117,8 @@ private:
     bool CurrentLabelText_hasValue;
 };
 
-HUDMeterBase::HUDMeterBase(const GFxValue& parent, void* context, void* options) throw()
-    : HUDComponentBase_ctor_(parent, context, options),
+HUDMeterBase::HUDMeterBase(const GFxValue& arFlashObject, void* apMemberPath, void* arHUDModeParams) throw()
+    : HUDComponentBase_ctor_(arFlashObject, apMemberPath, arHUDModeParams),
       DisplayText(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "DisplayText_tf")),
       BarMC(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "MeterBar_mc")),
       BracketMC(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Bracket_mc"))
@@ -190,9 +190,9 @@ void BSGFxDisplayObject_GotoAndPlay(void* part, void* setting);  // enables
 void BSGFxDisplayObject_GotoAndStopI(void* part, uint32_t value);  // disables
 
 // src: reasoned name. Enables the part at +0x1a8 with str_Flashing, or disables it.
-void HUDMeterBase_SetMeterFlashing(Record* record, bool enable)
+void HUDMeterBase_SetMeterFlashing(Record* record, bool abFlashing)
 {
-    if (enable) {
+    if (abFlashing) {
         BSGFxDisplayObject_GotoAndPlay(&record->part, "Flashing");
     } else {
         BSGFxDisplayObject_GotoAndStopI(&record->part, 1);
@@ -296,15 +296,15 @@ struct HUDCriticalMeter {
     char unknown[0x320];
     unsigned eHUDMeterType;
 
-    bool HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& event);
+    bool HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& arHUDDataBase);
 };
 
-bool HUDCriticalMeter::HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& event)
+bool HUDCriticalMeter::HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& arHUDDataBase)
 {
-    if (event.MessageType != HUDCRC32_HDT_SET_FORCE_SHOW_METER || event.meterId != eHUDMeterType) {
+    if (arHUDDataBase.MessageType != HUDCRC32_HDT_SET_FORCE_SHOW_METER || arHUDDataBase.meterId != eHUDMeterType) {
         return false;
     }
-    SetState(event.state);
+    SetState(arHUDDataBase.state);
     return true;
 }
 
@@ -417,13 +417,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -552,12 +552,12 @@ struct ResetOwningHolder {
 
 // src: reasoned name (an owning pointer's reset, one instance of the template, written out as a free function).
 // Deletes the old object and takes the new one unless they are the same.
-void std_unique_ptr_reset_BSGFxShaderFXTarget(ResetOwningHolder* holder, ResetOwnedObject* object)
+void std_unique_ptr_reset_BSGFxShaderFXTarget(ResetOwningHolder* holder, ResetOwnedObject* _Ptr)
 {
     ResetOwnedObject* old = holder->_Myptr;
-    if (object != old) {
+    if (_Ptr != old) {
         delete old;
-        holder->_Myptr = object;
+        holder->_Myptr = _Ptr;
     }
 }
 

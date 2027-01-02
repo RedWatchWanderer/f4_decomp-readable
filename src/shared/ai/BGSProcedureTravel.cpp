@@ -57,10 +57,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureTravel_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureTravel_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -74,25 +74,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureTravel_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureTravel_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureTravel_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureTravel_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1407020a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureTravel_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureTravel_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -850,11 +850,11 @@ unsigned __int64 BGSProcedureTravelExecState_ProcessLow(unsigned __int64, BGSPro
 unsigned __int64 BGSProcedureTravelExecState_ProcessMiddleHigh(unsigned __int64, BGSProcessContext*, unsigned int);
 unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, BGSProcessContext*, unsigned int);
 
-unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, BGSProcessContext* apArg1, unsigned char auiArg2)
+unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, BGSProcessContext* arContext, unsigned char abRideHorse)
 {
-	Type2_0* ractor = apArg1->rParams->rProcessingActor;
-	unsigned __int64 v1 = (unsigned __int64)apArg1->rParams;
-	if (apArg1->rParams->rProcessingActor->pCurrentProcess)
+	Type2_0* ractor = arContext->rParams->rProcessingActor;
+	unsigned __int64 v1 = (unsigned __int64)arContext->rParams;
+	if (arContext->rParams->rProcessingActor->pCurrentProcess)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel(ractor);
 	if (processLevel)
@@ -865,11 +865,11 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, B
 	{
 	return processLevel + 0xfffffffe;
 	}
-	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, auiArg2);
+	return BGSProcedureTravelExecState_ProcessLow(auiArg0, arContext, abRideHorse);
 	}
-	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, auiArg2);
+	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, arContext, abRideHorse);
 	}
-	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, auiArg2);
+	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, arContext, abRideHorse);
 	v1 = processHigh;
 	}
 	return v1;
@@ -1611,9 +1611,9 @@ bool BGSProcedureTravel_lambda_b127f499_operator_call(uint32_t* key, layout::BSR
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSProcedureTravel_lambda_d99b9e2f_operator_call(void*, void** handle)
+bool BGSProcedureTravel_lambda_d99b9e2f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2321,9 +2321,9 @@ struct Entry18b
 };
 extern Entry18b kProcedureTravelParamTypes_0_bRequired[];
 
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureTravelParamTypes(void* apThis, unsigned int auiIndex)
+unsigned char BGSProcedureTyped_GetParamRequired_kProcedureTravelParamTypes(void* apThis, unsigned int iparamIndex)
 {
-	return kProcedureTravelParamTypes_0_bRequired[auiIndex].ucValue;
+	return kProcedureTravelParamTypes_0_bRequired[iparamIndex].ucValue;
 }
 
 // @f4 0x140705630  shared/ai/BGSProcedure.h:342
@@ -2331,8 +2331,8 @@ extern "C" {
     extern void* kProcedureTravelParamTypes[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureTravelParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureTravelParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureTravelParamTypes[index];
 }
 
@@ -2341,8 +2341,8 @@ extern "C" {
     extern void* kProcedureTravelParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureTravelParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureTravelParamTypes_0_pTypeCheck[index];
 }
 
@@ -2436,15 +2436,15 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_QTypeS()
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_QTypeS
 
 // @f4 0x1407056c0  shared/pathfinding/searches/PathingRequestFly.h:167
-void PathingRequestFly_SetHeightOffsetMax(void* self, float value)
+void PathingRequestFly_SetHeightOffsetMax(void* self, float afOffset)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x158) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x158) = afOffset;
 }
 
 // @f4 0x1407056d0  shared/pathfinding/searches/PathingRequestFly.h:154
-void PathingRequestFly_SetHeightOffsetMin(void* self, float value)
+void PathingRequestFly_SetHeightOffsetMin(void* self, float afOffset)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = afOffset;
 }
 
 // @f4 0x1407056e0  shared/ai/BGSProcessContext.h:106
@@ -2466,10 +2466,10 @@ void BGSVisitProceduresInitActorLocation_SetRandomizeLocationAtPerimeter(BGSVisi
 struct PathingRequestFly {
     char m_pad[0x15c];
     unsigned char bUseHeightOffset;
-    void SetUseHeightOffset(bool v);
+    void SetUseHeightOffset(bool abUseOffset);
 };
 
-void PathingRequestFly::SetUseHeightOffset(bool v) { bUseHeightOffset = v; }
+void PathingRequestFly::SetUseHeightOffset(bool abUseOffset) { bUseHeightOffset = abUseOffset; }
 
 // @f4 0x142a5fe50  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTravel {

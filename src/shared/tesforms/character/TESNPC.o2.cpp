@@ -441,7 +441,7 @@ public:
 
     ~BSTObjectArena();
 
-    void ClearFront(bool freePages);
+    void ClearFront(bool abFreeMemory);
     void Clear(bool freePages);
 
     // src: reasoned (the field offsets are read from the code)
@@ -524,7 +524,7 @@ inline void BSTObjectArena<T, Allocator, N>::Clear(bool freePages)
 
 // src: PC_PDB_2019 0x1405cedf0
 template <>
-void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::ClearFront(bool freePages)
+void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::ClearFront(bool abFreeMemory)
 {
     pCurrHeadPos->~value_type();
     ++pCurrHeadPos;
@@ -540,7 +540,7 @@ void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::ClearFront(bool f
         } else {
             pCurrHeadPos = next->cBuffer;
         }
-        if (freePages) {
+        if (abFreeMemory) {
             this->Deallocate(page);
             pHead = next;
         } else {
@@ -780,13 +780,13 @@ struct HashTableLarge {
     HashEntryLarge* pTerminator;
 };
 
-HashEntryLarge* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Transform_TESNPC_2(HashTableLarge* table, HashEntryLarge* buckets, uint32_t hash, const uint32_t* key)
+HashEntryLarge* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSCharacterMorph_Transform_TESNPC_2(HashTableLarge* table, HashEntryLarge* apTable, uint32_t aHashValue, const uint32_t* aKey)
 {
     HashEntryLarge* presult = 0;
-    if (buckets != 0) {
-        HashEntryLarge* pentry = &buckets[(table->uiSize - 1) & hash];
+    if (apTable != 0) {
+        HashEntryLarge* pentry = &apTable[(table->uiSize - 1) & aHashValue];
         if (pentry != 0 && pentry->pNext != 0) {
-            uint32_t wanted = *key;
+            uint32_t wanted = *aKey;
             do {
                 if (pentry->Key == wanted) {
                     presult = pentry;
@@ -927,15 +927,15 @@ struct BSFlattenedBoneTree_GetBoneRotate_Entry
 // Reasoned: the part (0x30) of an entry's data, or the entry itself without data.
 struct BSFlattenedBoneTree_GetBoneRotate_Object
 {
-    void* BSFlattenedBoneTree_GetBoneRotate(int32_t index) const;
+    void* BSFlattenedBoneTree_GetBoneRotate(int32_t aiBone) const;
 
     uint8_t              unk00[0x148];
     BSFlattenedBoneTree_GetBoneRotate_Entry* pBoneA; // 0x148
 };
 
-void* BSFlattenedBoneTree_GetBoneRotate_Object::BSFlattenedBoneTree_GetBoneRotate(int32_t index) const
+void* BSFlattenedBoneTree_GetBoneRotate_Object::BSFlattenedBoneTree_GetBoneRotate(int32_t aiBone) const
 {
-    BSFlattenedBoneTree_GetBoneRotate_Entry* entry = &pBoneA[index];
+    BSFlattenedBoneTree_GetBoneRotate_Entry* entry = &pBoneA[aiBone];
     void* result = entry;
     if (entry->spGBNode)
         result = entry->spGBNode->part;
@@ -1121,16 +1121,16 @@ bool BSTScrapSet_BGSCharacterMorph_Group_GetIsElement(void)
 // Reasoned: whether bit 1 or bit 2 of the signed flag byte at 0x70 is clear, chosen by the argument.
 struct BGSHeadPart_GetIsValidForSex_Object
 {
-    bool BGSHeadPart_GetIsValidForSex(int32_t which) const;
+    bool BGSHeadPart_GetIsValidForSex(int32_t aeSex) const;
     bool IsBit(int n) const { return (((uint32_t)flags >> n) & 1) ? true : false; }
 
     uint8_t unk00[0x70];
     char    flags; // 0x70
 };
 
-bool BGSHeadPart_GetIsValidForSex_Object::BGSHeadPart_GetIsValidForSex(int32_t which) const
+bool BGSHeadPart_GetIsValidForSex_Object::BGSHeadPart_GetIsValidForSex(int32_t aeSex) const
 {
-    if (which == 0)
+    if (aeSex == 0)
         return IsBit(2) ? false : true;
     return IsBit(1) ? false : true;
 }
@@ -1146,10 +1146,10 @@ struct TESRace_GetNeckFatFacialBoneRegion_Data {
     void* unk48;
 };
 
-extern "C" void* TESRace_GetNeckFatFacialBoneRegion(TESRace_GetNeckFatFacialBoneRegion_Struct* self, int32_t index)
+extern "C" void* TESRace_GetNeckFatFacialBoneRegion(TESRace_GetNeckFatFacialBoneRegion_Struct* self, int32_t aeSex)
 {
     void** array = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x698);
-    void* ptr = array[index];
+    void* ptr = array[aeSex];
 
     if (ptr != nullptr)
     {
@@ -1415,8 +1415,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pDisplayName[];
 }
 
-void* BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyDisplayNameGS(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyDisplayNameGS(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pDisplayName[offset];
 }
@@ -1503,8 +1503,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName[];
 }
 
-void* BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyName(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyName(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName[offset];
 }
@@ -1736,9 +1736,9 @@ struct PointerCollection
     }
 };
 
-bool BGSHeadPart_IsHeadPartInList(const PointerCollection* collection, const void* key)
+bool BGSHeadPart_IsHeadPartInList(const PointerCollection* collection, const void* apPart)
 {
-    return collection->Find(key) != uint32_t(-1);
+    return collection->Find(apPart) != uint32_t(-1);
 }
 
 // @f4 0x1405d0880  shared/tesforms/character/TESActorBase.h:107
@@ -1764,14 +1764,14 @@ template void BSTArray<TESBoundObject*, BSTArrayHeapAllocator>::MoveItems(unsign
 
 // @f4 0x1405d0950  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BGSCharacterMorph(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BGSCharacterMorph(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 
@@ -1849,13 +1849,13 @@ struct KeyTree {
     void* unk08;
     KeyTreeNode* pRoot;
 
-    bool QContainsKeyImpl(const uint64_t& key) const;
+    bool QContainsKeyImpl(const uint64_t& arKey) const;
 };
 
 // description (ours): (a bisecting membership test that returns found/not found)
 // Returns whether the tree holds the key, bisecting each node's sorted keys and descending into the child that
 // would hold it.
-bool KeyTree::QContainsKeyImpl(const uint64_t& key) const
+bool KeyTree::QContainsKeyImpl(const uint64_t& arKey) const
 {
     if (pRoot) {
         KeyTreeNode* node = pRoot;
@@ -1866,13 +1866,13 @@ bool KeyTree::QContainsKeyImpl(const uint64_t& key) const
             uint32_t high = count;
             while (low < high) {
                 uint32_t middle = (low + high) >> 1;
-                if (key <= node->Entries[middle]) {
+                if (arKey <= node->Entries[middle]) {
                     high = middle;
                 } else {
                     low = middle + 1;
                 }
             }
-            if (high < count && node->Entries[high] == key) {
+            if (high < count && node->Entries[high] == arKey) {
                 found = true;
                 break;
             }
@@ -2441,20 +2441,20 @@ inline BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* C2950TakeF
 // Inserts a new entry under its hash: into an empty home entry directly; otherwise into a free entry chained after
 // the home entry (when the entry there belongs to that chain) or into the home entry after moving the displaced
 // entry to the free one. Returns false only when there are no entries.
-bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_BSTScatterTableHeapAllocator(BSTScatterTableKernel* map, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* entries, uint32_t auiHashValue, const BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Transform_BSTScatterTableHeapAllocator(BSTScatterTableKernel* map, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* apEntry)
 {
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* phead = &entries[auiHashValue & (map->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* phead = &apTable[auiHashValue & (map->uiSize - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform), apEntry, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform));
             phead->pNext = map->pTerminator;
             --map->uiFree;
             return true;
         }
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = C2950TakeFree(map, entries);
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* freeEntry = C2950TakeFree(map, apTable);
         uint32_t homeHash;
         BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* home = &entries[homeHash & (map->uiSize - 1)];
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform* home = &apTable[homeHash & (map->uiSize - 1)];
         if (phead == home) {
             memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform), apEntry, sizeof(BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Transform));
             freeEntry->pNext = phead->pNext;
@@ -2723,16 +2723,16 @@ struct Container
     uint64_t unknown030[1];
 };
 
-void BSTBTreePolicy_Node_SetFromAccum_BGSCharacterMorph(Container* container, uint32_t index, const ValuePair* pair)
+void BSTBTreePolicy_Node_SetFromAccum_BGSCharacterMorph(Container* container, uint32_t auiIndex, const ValuePair* arAccum)
 {
-    uint64_t* slot = container->unknown000 + index;
+    uint64_t* slot = container->unknown000 + auiIndex;
     if (slot != nullptr)
     {
-        *slot = pair->Entry;
+        *slot = arAccum->Entry;
     }
-    uint64_t value = pair->pNode;
-    ++index;
-    container->unknown030[index] = value;
+    uint64_t value = arAccum->pNode;
+    ++auiIndex;
+    container->unknown030[auiIndex] = value;
 }
 
 // @f4 0x1405d35d0  game/ai/PlayerCharacter.h:809
@@ -2789,9 +2789,9 @@ void TESNPC_SetObjectVoiceType(TESNPC* self, BGSVoiceType* apType) { self->pVoic
 }   // namespace ns_TESNPC_SetObjectVoiceType
 
 // @f4 0x1405d3650  bscore/bstbtree.h:186
-void BSTBTreePolicy_Node_SetRightEntryNode_BGSCharacterMorph(unsigned __int64* values, unsigned int index, unsigned __int64 value)
+void BSTBTreePolicy_Node_SetRightEntryNode_BGSCharacterMorph(unsigned __int64* values, unsigned int auiEntryIndex, unsigned __int64 apNode)
 {
-    values[static_cast<unsigned __int64>(index + 1u) + 6] = value;
+    values[static_cast<unsigned __int64>(auiEntryIndex + 1u) + 6] = apNode;
 }
 
 // @f4 0x1405d3660  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:568
@@ -2907,14 +2907,14 @@ template bool BSTArray<TESBoundObject*, BSTArrayHeapAllocator>::SetSize(unsigned
 
 // @f4 0x1405d3a10  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
-void BSTBTreePolicy_ShiftRight_BGSCharacterMorph(uint64_t* items, uint32_t index, uint32_t last)
+void BSTBTreePolicy_ShiftRight_BGSCharacterMorph(uint64_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - index;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0)
         return;
 
-    memmove_s(items + index + 1, count * sizeof(uint64_t), items + index, count * sizeof(uint64_t));
-    memmove_s(items + index + 8, count * sizeof(uint64_t), items + index + 7, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 1, count * sizeof(uint64_t), apNode + auiStart, count * sizeof(uint64_t));
+    memmove_s(apNode + auiStart + 8, count * sizeof(uint64_t), apNode + auiStart + 7, count * sizeof(uint64_t));
 }
 
 // @f4 0x1405d3ad0  bscore/bstevent.h:166

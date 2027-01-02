@@ -63,15 +63,15 @@ extern void* NiAnimationKey_ms_fillderived[];
 extern char NiFloatKey_FillDerivedVals_address[];
 void NiFloatKey_Equal();
 
-void NiFloatKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiFloatKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiFloatKey_Interpolate_address;
-	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiFloatKey_Equal;
-	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiFloatKey_FillDerivedVals_address;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiFloatKey_Interpolate_address;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiFloatKey_Equal;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiFloatKey_FillDerivedVals_address;
 }
 
 // @f4 0x141c2d0a0  gamebryo/corelibs/nianimation/NiFloatKey.cpp:154

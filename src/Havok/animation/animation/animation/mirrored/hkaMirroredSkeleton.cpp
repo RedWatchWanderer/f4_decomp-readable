@@ -124,19 +124,19 @@ void hkaMirroredSkeleton_dtor(uint64_t *self)
 // @f4 0x141986e20  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:162
 void hkaMirroredSkeleton_mirrorPairedBone(void*, void*, int, unsigned char);
 
-void hkaMirroredSkeleton_mirrorExtractedMotion(void* apArg1, void* apArg2)
+void hkaMirroredSkeleton_mirrorExtractedMotion(void* apArg1, void* qInOut)
 {
-    hkaMirroredSkeleton_mirrorPairedBone(apArg1, apArg2, 0, 1);
+    hkaMirroredSkeleton_mirrorPairedBone(apArg1, qInOut, 0, 1);
 }
 
 // @f4 0x141987280  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:377
 void* hkaPose_getSyncedPoseModelSpace(void* arg);
 void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(void* self, void* a, float b, void* c);
 
-void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkaPose(void* self, void* a, float b, void* c)
+void hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkaPose(void* self, void* worldAxis, float tolerance, void* pose)
 {
-    void* result = hkaPose_getSyncedPoseModelSpace(c);
-    hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(self, a, b, *(void**)result);
+    void* result = hkaPose_getSyncedPoseModelSpace(pose);
+    hkaMirroredSkeleton_setAllBoneInvariantsFromSymmetricPose_hkQsTransformf(self, worldAxis, tolerance, *(void**)result);
 }
 
 // @f4 0x1419872d0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:382
@@ -219,9 +219,9 @@ struct Table
     void* m_boneInvariants;
 };
 
-void* hkaMirroredSkeleton_getBoneInvariant(const Table* table, int index)
+void* hkaMirroredSkeleton_getBoneInvariant(const Table* table, int bone)
 {
-    return (uint8_t*)table->m_boneInvariants + (int64_t)(index + 1) * 16;
+    return (uint8_t*)table->m_boneInvariants + (int64_t)(bone + 1) * 16;
 }
 
 // @f4 0x141987600  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:482
@@ -550,7 +550,7 @@ void hkaMirroredSkeleton::getDataChunks(hkaAnimation::DataChunk* dataOut) const 
 void hkaMirroredSkeleton::mirrorBonesNormal(
     hkQsTransformf* qInOut,
     const hkInt16* parentIndices,
-    const hkQuaternionf* qInvariants,
+    const hkQuaternionf* invariants,
     const hkInt16* bonePairMap,
     int numBones)
 {
@@ -558,11 +558,11 @@ void hkaMirroredSkeleton::mirrorBonesNormal(
         for (unsigned int i = 0; i < static_cast<unsigned int>(numBones); ++i, ++parentIndices) {
             int p = *parentIndices;
             hkQuaternionf qTmp;
-            qTmp.setMulInverse(qInOut[i].m_rotation, qInvariants[i + 1]);
-            qInOut[i].m_rotation.setMul(qInvariants[p + 1], qTmp);
+            qTmp.setMulInverse(qInOut[i].m_rotation, invariants[i + 1]);
+            qInOut[i].m_rotation.setMul(invariants[p + 1], qTmp);
 
             hkVector4f t = qInOut[i].m_translation;
-            t._setRotatedDir(qInvariants[p + 1], t);
+            t._setRotatedDir(invariants[p + 1], t);
             qInOut[i].m_translation.setNeg<4>(t);
         }
     }
@@ -579,7 +579,7 @@ void hkaMirroredSkeleton::mirrorBonesNormal(
 void hkaMirroredSkeleton::mirrorBonesAdditive(
     hkQsTransformf* qInOut,
     const hkInt16* parentIndices,
-    const hkQuaternionf* qInvariants,
+    const hkQuaternionf* invariants,
     const hkInt16* bonePairMap,
     int numBones)
 {
@@ -587,11 +587,11 @@ void hkaMirroredSkeleton::mirrorBonesAdditive(
         for (unsigned int i = 0; i < static_cast<unsigned int>(numBones); ++i, ++parentIndices) {
             int p = *parentIndices;
             hkQuaternionf qTmp;
-            qTmp.setMulInverse(qInOut[i].m_rotation, qInvariants[p + 1]);
-            qInOut[i].m_rotation.setMul(qInvariants[p + 1], qTmp);
+            qTmp.setMulInverse(qInOut[i].m_rotation, invariants[p + 1]);
+            qInOut[i].m_rotation.setMul(invariants[p + 1], qTmp);
 
             hkVector4f t = qInOut[i].m_translation;
-            t._setRotatedDir(qInvariants[p + 1], t);
+            t._setRotatedDir(invariants[p + 1], t);
             qInOut[i].m_translation.setNeg<4>(t);
         }
     }
@@ -693,10 +693,10 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* target, int index, int value);
 
-void hkAlignedAllocate_short(int value, int index)
+void hkAlignedAllocate_short(int alignment, int numberOfObjects)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), index * 2, value);
+    hkMemoryRouter_alignedAlloc(*(void**)((char*)tls + 0x58), numberOfObjects * 2, alignment);
 }
 
 // @f4 0x141988230  Havok/common/base/memory/router/hkMemoryRouter.h:304
@@ -896,14 +896,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaMirroredSkeleton_operator_delete(GameObject* object, uint64_t index)
+void hkaMirroredSkeleton_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141988610
@@ -949,12 +949,12 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkQsTransformf_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkQsTransformf_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x30);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x30);
     }
     else
     {

@@ -590,14 +590,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkPackfileData_operator_delete(GameObject* object, uint64_t index)
+void hkPackfileData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141940110  Havok/common/base/container/array/hkarray.inl:583
@@ -855,8 +855,8 @@ struct Object2
 };
 
 
-Object2* hkPointerMap_void_char_hkContainerHeapAllocator_isValid(Object* apArg1, Object2* apArg2, int apArg3)
+Object2* hkPointerMap_void_char_hkContainerHeapAllocator_isValid(Object* apArg1, Object2* apArg2, int i)
 {
-    apArg2->m_bool = (apArg3 <= apArg1->m_map_m_hashMod);
+    apArg2->m_bool = (i <= apArg1->m_map_m_hashMod);
     return apArg2;
 }

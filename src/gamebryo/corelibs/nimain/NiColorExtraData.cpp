@@ -57,9 +57,9 @@ extern "C" {
 }
 
 
-void NiColorExtraData_LoadBinary(NiExtraData* self, void* stream) {
-    NiExtraData_LoadBinary(self, stream);
-    NiColorA_LoadBinary((uint8_t*)self + 0x18, stream);
+void NiColorExtraData_LoadBinary(NiExtraData* self, void* kStream) {
+    NiExtraData_LoadBinary(self, kStream);
+    NiColorA_LoadBinary((uint8_t*)self + 0x18, kStream);
 }
 
 // @f4 0x141bd0f00  gamebryo/corelibs/nimain/NiColorExtraData.cpp:73

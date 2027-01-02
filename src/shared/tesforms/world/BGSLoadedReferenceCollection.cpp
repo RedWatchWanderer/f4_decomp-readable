@@ -82,16 +82,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSLoadedReferenceCollection_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -200,7 +200,7 @@ struct FindObjectIterator {
     float fSearchRadius;
 };
 
-extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIterator* self, uint32_t aeFormType, TESObjectREFR* apActivatingRef, void* arSearchCenter, float f)
+extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIterator* self, uint32_t aeFormType, TESObjectREFR* apActivatingRef, void* arSearchCenter, float afSearchRadius)
 {
     self->eFormType = aeFormType;
     uint64_t zero = 0;
@@ -215,7 +215,7 @@ extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIt
     self->SearchCenter_x = *reinterpret_cast<uint32_t*>(arSearchCenter);
     self->SearchCenter_y = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arSearchCenter) + 4);
     (&self->SearchCenter_z)[0] = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(arSearchCenter) + 8);
-    self->fSearchRadius = f;
+    self->fSearchRadius = afSearchRadius;
     uint32_t eax;
     if (apActivatingRef != nullptr && (apActivatingRef->m_uiRefCount & 0x3ffU) == 0) {
         eax = BSUntypedPointerHandle_21_5_hNull;
@@ -285,8 +285,8 @@ struct FindObjectIterator {
     float fSearchRadius;
 };
 
-FindObjectIterator::FindObjectIterator(TESForm* form, TESObjectREFR* apActivatingRef, const NiPoint3& position, float radius)
-    : eFormType(form->cFormType), pObject(form), hCurrentRef(0), fCurrentDistanceSquared(-3.402823466e+38F), SearchCenter(position), fSearchRadius(radius) {
+FindObjectIterator::FindObjectIterator(TESForm* apObject, TESObjectREFR* apActivatingRef, const NiPoint3& arSearchCenter, float afSearchRadius)
+    : eFormType(apObject->cFormType), pObject(apObject), hCurrentRef(0), fCurrentDistanceSquared(-3.402823466e+38F), SearchCenter(arSearchCenter), fSearchRadius(afSearchRadius) {
     hActivatingRef = GetHandle(apActivatingRef);
 }
 }   // namespace ns_FindObjectIterator_ctor_TESBoundObject
@@ -1378,17 +1378,17 @@ template unsigned int ArrayPartitionRecursive<FindObjectIterator::ObjectData, Ob
 uint32_t ArrayPartitionRecursive_FindObjectIterator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_FindObjectIterator(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_FindObjectIterator(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivotPosition = ArrayPartitionRecursive_FindObjectIterator(sorter, data, low, high);
+            uint32_t pivotPosition = ArrayPartitionRecursive_FindObjectIterator(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivotPosition != 0)
-                ArrayQuickSortRecursive_FindObjectIterator(sorter, data, low, pivotPosition - 1);
-            if (pivotPosition >= sorter->count - 1)
+                ArrayQuickSortRecursive_FindObjectIterator(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            low = pivotPosition + 1;
-        } while (low < high);
+            aiLowIndex = pivotPosition + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 

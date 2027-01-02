@@ -57,10 +57,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESObject_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESObject_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -74,16 +74,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESObject_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -167,11 +167,11 @@ struct Owner {
 
 void BSModelDB_HandleListHead_Clear(void* child);
 
-void TESObject_ClearRequesterHandle(void* unused, Owner* owner)
+void TESObject_ClearRequesterHandle(void* unused, Owner* apRequester)
 {
-    if (owner != nullptr)
+    if (apRequester != nullptr)
     {
-        void* child = owner->pLoadedData;
+        void* child = apRequester->pLoadedData;
         if (child != nullptr)
         {
             BSModelDB_HandleListHead_Clear(child);
@@ -930,35 +930,35 @@ void TESBoundObject_CalcBoundingBoxRecursive(SceneObject* root, Point3& minimum,
                  bool& skippedGeometry, const Point3& translation, const NiMatrix3& rotation,
                  float scale, bool includeNamedGeometry);
 
-bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root, Point3& minimum, Point3& maximum,
-                  const Point3& translation, const NiMatrix3& rotation, const float& scale)
+bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* pObject, Point3& pMin, Point3& pMax,
+                  const Point3& rPos, const NiMatrix3& rRot, const float& rfScale)
 {
     const bool badditionalMarkersVisible = provider->operations->GetAttachedMarkersVisible(provider);
     if (badditionalMarkersVisible)
-        provider->operations->SetAttachedMarkersVisible(provider, root, false);
+        provider->operations->SetAttachedMarkersVisible(provider, pObject, false);
 
     bool btri = false;
     bool bpart = false;
     const bool bincludemarkers = provider->operations->IsMarker(provider);
-    TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, btri, bpart, translation, rotation, scale,
+    TESBoundObject_CalcBoundingBoxRecursive(pObject, pMin, pMax, btri, bpart, rPos, rRot, rfScale,
                  bincludemarkers);
     if (!btri && bpart)
     {
         if (!bincludemarkers)
-            TESBoundObject_CalcBoundingBoxRecursive(root, minimum, maximum, btri, bpart, translation, rotation, scale, true);
+            TESBoundObject_CalcBoundingBoxRecursive(pObject, pMin, pMax, btri, bpart, rPos, rRot, rfScale, true);
         if (!btri && bpart)
         {
-            minimum.x = -32768.0f;
-            minimum.y = -32768.0f;
-            minimum.z = -32768.0f;
-            maximum.x = 32767.0f;
-            maximum.y = 32767.0f;
-            maximum.z = 32767.0f;
+            pMin.x = -32768.0f;
+            pMin.y = -32768.0f;
+            pMin.z = -32768.0f;
+            pMax.x = 32767.0f;
+            pMax.y = 32767.0f;
+            pMax.z = 32767.0f;
         }
     }
 
     if (badditionalMarkersVisible)
-        provider->operations->SetAttachedMarkersVisible(provider, root, true);
+        provider->operations->SetAttachedMarkersVisible(provider, pObject, true);
 
     return btri || bpart;
 }
@@ -1061,10 +1061,10 @@ struct Record
 extern void BGSPreviewTransform_Load(void* member, void* source);
 
 // src: reasoned - forwards a nonnull source to the embedded member's loader.
-void TESBoundObject_LoadPreviewTransform(Record* record, void* source)
+void TESBoundObject_LoadPreviewTransform(Record* record, void* apFile)
 {
-    if (source)
-        BGSPreviewTransform_Load(record->PreviewTransform, source);
+    if (apFile)
+        BGSPreviewTransform_Load(record->PreviewTransform, apFile);
 }
 
 // @f4 0x140325290  shared/tesforms/objects/TESObject.cpp:2797
@@ -1867,9 +1867,9 @@ bool TESBoundAnimObject_SyncThreadMemoryContext() { etMemContextS = etMemContext
 
 // @f4 0x140326d20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1895,10 +1895,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool TESObject_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool TESObject_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);

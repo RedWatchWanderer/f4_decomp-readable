@@ -892,14 +892,14 @@ extern "C" bool FilePathUtilities_SplitExt(void* path, void* name, LookupInfo* o
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void* name, const char* extension);
 
 // Finds the .hkx beside the requested asset.  src: reasoned name
-bool AnimationSystemUtils_GetProjectFromModel(void* path, void* name)
+bool AnimationSystemUtils_GetProjectFromModel(void* apModel, void* arstrProject)
 {
     LookupInfo info;
     memset(&info.point, 0, sizeof(info.point));
 
-    if (FilePathUtilities_SplitExt(path, name, &info))
+    if (FilePathUtilities_SplitExt(apModel, arstrProject, &info))
     {
-        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(name, ".hkx");
+        BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arstrProject, ".hkx");
         return true;
     }
 
@@ -2039,10 +2039,10 @@ struct BSTSmartPointer_BSAnimationGraphManager {
 void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(ElementWalker* walker, BSTSmallArray_SubgraphHandle_2*** element);  // walks the element
 
 // src: reasoned name (one instance of a functor template). Hands non-empty elements to the walker.
-void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManager* arspGraphManager, BSTSmallArray_SubgraphHandle_2* element)
+void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManager* arspGraphManager, BSTSmallArray_SubgraphHandle_2* arSubGraphHandleA)
 {
-    if (element->iSize) {
-        BSTSmallArray_SubgraphHandle_2* held = element;
+    if (arSubGraphHandleA->iSize) {
+        BSTSmallArray_SubgraphHandle_2* held = arSubGraphHandleA;
         BSTSmallArray_SubgraphHandle_2** myhkbVisitor = &held;
         BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(arspGraphManager->pPtr, &myhkbVisitor);
     }
@@ -2208,9 +2208,9 @@ void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, Registry
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool AnimationSystemUtils_lambda_46833101_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
@@ -2521,7 +2521,7 @@ struct WalkedEntryArray20 {
 
 // src: reasoned name (one instance of a BSTArray walk template). Hands each entry to the walker until it asks to
 // stop, and returns its last answer (1 when the walk reached the end).
-uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker20* walker)
+uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker20* functor)
 {
     WalkedEntry20* end = 0;
     WalkedEntry20* it = 0;
@@ -2531,7 +2531,7 @@ uint32_t BSTArray_ForEach_lambda_9f7e6d3f(WalkedEntryArray20* array, EntryWalker
     }
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = walker->AnimationSystemUtils_lambda_9f7e6d3f_operator_call(it);
+        result = functor->AnimationSystemUtils_lambda_9f7e6d3f_operator_call(it);
         if (result != 1) {
             break;
         }

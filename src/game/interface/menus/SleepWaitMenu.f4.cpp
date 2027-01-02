@@ -739,10 +739,10 @@ public:
 };
 
 // src: RTTI SleepWaitMenu; ProcessMessage from the decorated symbol.
-UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
+UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result = UIMR_HANDLED;
-    switch (message.eType) {
+    switch (arMessage.eType) {
     case kUpdate:
         if (bResting && menuObject.IsObject() && !bPauseUpdate) {
             fElapsedRestingSecs += appTimer_fDelta;
@@ -777,8 +777,8 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         }
         break;
     case kShow:
-        if (message.QData()) {
-            const BSUIMessageData* data = static_cast<const BSUIMessageData*>(message.QData());
+        if (arMessage.QData()) {
+            const BSUIMessageData* data = static_cast<const BSUIMessageData*>(arMessage.QData());
             const SleepWaitMenuData* pparams = static_cast<const SleepWaitMenuData*>(data->payload);
             hFurnitureRef = pparams->bed;
             bSleeping = pparams->sleeping;
@@ -803,7 +803,7 @@ UI_MESSAGE_RESULTS SleepWaitMenu::ProcessMessage(UIMessage& message)
         break;
     default:
         if (GetCurrentThreadId() == appMain->threadID) {
-            result = IMenu::ProcessMessage(message);
+            result = IMenu::ProcessMessage(arMessage);
         }
         break;
     }

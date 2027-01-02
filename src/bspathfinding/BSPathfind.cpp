@@ -511,11 +511,11 @@ void BSPathingLocation_ctor(void*, void*, void*);
 void BSPathingLocation_dtor(void*);
 unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind(void*, void*, void*, float, void*, void*, void*, unsigned char);
 
-unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* apArg2, void* apArg3, float apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
+unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* arStartLocation, void* arGoalLocation, float afRadius, void* apCenterFilter, void* apSideFilter, unsigned char abAllowExtraRaycasts)
 {
     unsigned char tmp[40];
-    BSPathingLocation_ctor(tmp, apArg2, apArg3);
-    unsigned char result2 = BSPathing_CheckLineOfSightRadius_BSPathfind(apArg1, apArg2, apArg3, apArg4, tmp, apArg5, apArg6, apArg7);
+    BSPathingLocation_ctor(tmp, arStartLocation, arGoalLocation);
+    unsigned char result2 = BSPathing_CheckLineOfSightRadius_BSPathfind(apArg1, arStartLocation, arGoalLocation, afRadius, tmp, apCenterFilter, apSideFilter, abAllowExtraRaycasts);
     BSPathingLocation_dtor(tmp);
     return result2;
 }
@@ -2779,22 +2779,22 @@ struct ArrayQuickSortFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Allocator>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, T& key);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, T& arValue);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<float, BSScrapArrayAllocator>(BSTArray<float, BSScrapArrayAllocator>& array, float& key)
+uint32_t FindFirstGreaterEqualSorted<float, BSScrapArrayAllocator>(BSTArray<float, BSScrapArrayAllocator>& arArray, float& arValue)
 {
     ArrayQuickSortFunctor<float> compare;
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            float& item = static_cast<float*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            float& item = static_cast<float*>(arArray.data)[mid];
+            int32_t order = compare(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {

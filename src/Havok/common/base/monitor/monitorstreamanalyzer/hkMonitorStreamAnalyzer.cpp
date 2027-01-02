@@ -1967,12 +1967,12 @@ bool saveToTGA(void* data, void* s, int width, int height)
 struct Glyph { uint32_t rows[7]; };
 extern const Glyph* numbers[];
 
-void drawDigit(int glyphIndex, int height, int stride, uint32_t* pixels) {
+void drawDigit(int glyphIndex, int currentY, int outputPixelWidth, uint32_t* texture) {
     const Glyph* glyph = numbers[glyphIndex];
     for (int column = 0; column < 8; ++column) {
         for (int row = 0; row < 7; ++row) {
             if ((glyph->rows[6 - row] << (4 * column)) & 0xf0000000u)
-                pixels[column + ptrdiff_t(row) * stride] = 0xff000000u;
+                texture[column + ptrdiff_t(row) * outputPixelWidth] = 0xff000000u;
         }
     }
 }
@@ -2100,25 +2100,25 @@ void _rebase(MonitorStreamNodeList* rootNodes, double hdt, double dt)
 // @f4 0x141aa52e0  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2749
 inline int64_t item_at(int64_t *arr, int i) { return ((int64_t *)*arr)[i]; }
 
-bool needsRebase(int64_t *a1,double a2,double *a3)
+bool needsRebase(int64_t *rootNodes,double halfRange,double *maxSoFar)
 {
     double v1;
     char v2;
     double v5;
 
-    for (int index = 0; index < (int)a1[1]; ++index) {
-        if (*(short *)(item_at(a1,index) + 0x90) != 2) {
-            v1 = *(double *)(item_at(a1,index) + 0x70);
-            if (!(v1 >= a2) && (a2 < *a3 - v1)) {
+    for (int index = 0; index < (int)rootNodes[1]; ++index) {
+        if (*(short *)(item_at(rootNodes,index) + 0x90) != 2) {
+            v1 = *(double *)(item_at(rootNodes,index) + 0x70);
+            if (!(v1 >= halfRange) && (halfRange < *maxSoFar - v1)) {
                 return true;
             }
-            v5 = *a3;
-            if (!(v1 < *a3)) {
+            v5 = *maxSoFar;
+            if (!(v1 < *maxSoFar)) {
                 v5 = v1;
             }
-            *a3 = v5;
+            *maxSoFar = v5;
         }
-        v2 = needsRebase((int64_t *)(item_at(a1,index) + 0x60),a2,a3);
+        v2 = needsRebase((int64_t *)(item_at(rootNodes,index) + 0x60),halfRange,maxSoFar);
         if (v2 != '\0') {
             return true;
         }

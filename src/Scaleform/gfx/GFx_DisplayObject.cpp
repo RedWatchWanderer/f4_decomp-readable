@@ -5965,18 +5965,18 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, 322>
     float LastHitTestX, LastHitTestY;
     Ptr<Render::TreeNode> pRenNode;
 public:
-    bool Is3D(bool inherit) const;
+    bool Is3D(bool bInherit) const;
 };
 
 // src: PC_PDB_2019 0x1421e71c0
-bool DisplayObjectBase::Is3D(bool inherit) const
+bool DisplayObjectBase::Is3D(bool bInherit) const
 {
     bool is3D = pRenNode.GetPtr() && pRenNode.GetPtr()->Is3D();
-    if (inherit) {
+    if (bInherit) {
         if (is3D)
             return true;
         if (pParentChar)
-            return pParentChar->Is3D(inherit);
+            return pParentChar->Is3D(bInherit);
     }
     return is3D;
 }
@@ -7490,12 +7490,12 @@ void DisplayObjectBase::SetFOV(double fovdeg)
 void* Scaleform_Render_TreeNode_SetFilters(void*, void*);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void*);
 
-void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* apArg2)
+void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* filters)
 {
     void* result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
     if (result != 0)
     {
-        Scaleform_Render_TreeNode_SetFilters(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1), apArg2);
+        Scaleform_Render_TreeNode_SetFilters(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1), filters);
     }
 }
 

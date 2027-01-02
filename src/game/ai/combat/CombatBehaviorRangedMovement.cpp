@@ -74,10 +74,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorRangedMovement_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorRangedMovement_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -91,25 +91,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorRangedMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorRangedMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorRangedMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorRangedMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14118b080  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorRangedMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorRangedMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -3334,12 +3334,12 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x141191f10  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* entries, const uint16_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindWordKeyAt8Stride18FromIndex(const BSTArrayHeapAllocator* arArray, const uint16_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 12 + 4] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint16_t* data = static_cast<const uint16_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 12 + 4] == *arValue) {
             result = i;
         }
     }
@@ -6352,12 +6352,12 @@ public:
         virtual int virtual_0();
     };
 
-    void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorMovementIdle(BehaviorObject *object);
+    void CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorMovementIdle(BehaviorObject *apThread);
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorComposite_MovementIdle_CheckRangedTarget::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorMovementIdle(BehaviorObject *object)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorComposite_MovementIdle_CheckRangedTarget::CombatBehaviorTreeNodeObjectBase_Exit_CombatBehaviorMovementIdle(BehaviorObject *apThread)
 {
-    object->Stack_uiSize -= 0x10;
+    apThread->Stack_uiSize -= 0x10;
 }
 
 // @f4 0x141194740  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -6538,10 +6538,10 @@ struct ObjectStackEntry {
 
 // src: reasoned name (one instance of a template; the first parameter is the unused owner). Destroys the top
 // 0x20-byte entry, which releases the object it holds, then pops it.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(void* owner, EntryByteStackTop* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMaintainOptimalRange_Exit(void* owner, EntryByteStackTop* apThread)
 {
-    reinterpret_cast<ObjectStackEntry*>(stack->Stack_pBuffer + (stack->Stack_uiSize - 0x20))->~ObjectStackEntry();
-    stack->Stack_uiSize -= 0x20;
+    reinterpret_cast<ObjectStackEntry*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x20))->~ObjectStackEntry();
+    apThread->Stack_uiSize -= 0x20;
 }
 
 // @f4 0x141194840  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -7301,17 +7301,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadGame(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_LoadGame(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -7404,20 +7404,20 @@ void AITimer_LoadGame(void* target, Source* source);
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(Source* source);
 void BGSLoadGameBuffer_LoadDataEndian(Source* source, void* target, uint32_t size, uint32_t count);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRange(void* unused, CombatBehaviorThread* block, Source* apLoadGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRange(void* unused, CombatBehaviorThread* apThread, Source* apLoadGameBuffer)
 {
-    uint32_t newSize = block->Stack_uiSize + 0x20;
-    CombatBehaviorStack_CheckBuffer(block, newSize);
-    uint32_t oldSize = block->Stack_uiSize;
-    block->Stack_uiSize = newSize;
-    Record* record = (Record*)(block->Stack_pBuffer + oldSize);
+    uint32_t newSize = apThread->Stack_uiSize + 0x20;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newSize;
+    Record* record = (Record*)(apThread->Stack_pBuffer + oldSize);
     if (record)
     {
         record->link = 0;
         record->low = -3.402823466e+38f;
         record->high = -3.402823466e+38f;
     }
-    Entry* entry = (Entry*)(block->Stack_pBuffer + block->uiStackPosition);
+    Entry* entry = (Entry*)(apThread->Stack_pBuffer + apThread->uiStackPosition);
     AITimer_LoadGame(&entry->unk08, apLoadGameBuffer);
     NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     NiRefObject* old = entry->object;
@@ -7450,17 +7450,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -7819,9 +7819,9 @@ struct LookupSource
 void CombatBehaviorChangeResourcePriority_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePriority(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePriority(void* unused, LookupSource* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorChangeResourcePriority_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorChangeResourcePriority_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x141195aa0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -8258,9 +8258,9 @@ struct CombatBehaviorTreeNodeObjectBase {
 };
 
 // Updates the behavior object that is current on the thread.
-void CombatBehaviorTreeNodeObjectBase::Update(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObjectBase::Update(CombatBehaviorThread* apThread)
 {
-    thread->GetCurrentObject<CombatBehaviorAdjustRange>()->Update();
+    apThread->GetCurrentObject<CombatBehaviorAdjustRange>()->Update();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_Update
 

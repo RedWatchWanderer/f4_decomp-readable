@@ -35,9 +35,9 @@ void GameScript_mem_ShaderParticleGeometry_Remove(void* apVM, void* auiStackID, 
 // @f4 0x1413b7300  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:47
 // src: STRING "ShaderParticleGeometry" (the script object type name it passes); reasoned name. It forwards the type id 0x3B and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
+void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x3B, "ShaderParticleGeometry");
 }
 
@@ -205,11 +205,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(const void* var, BSScript::IVirtualMachine& arVM) {
+void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->HandleIsType(0x3bu, BSScript_Object_GetHandle(obj));
         } else {
@@ -217,7 +217,7 @@ void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(cons
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {

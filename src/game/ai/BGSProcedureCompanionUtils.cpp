@@ -338,10 +338,10 @@ float Actor_GetRadius(MeasuredWithPart* object);  // the measured value
 void CompanionWarpUtil_CheckSphereOutOfLos(void* owner, void* part, float value);  // the call
 
 // src: reasoned name (one instance of a template). Measures the object and passes its part and the value on.
-void CompanionWarpUtil_CheckIsOutOfLos(void* owner, MeasuredWithPart* object)
+void CompanionWarpUtil_CheckIsOutOfLos(void* owner, MeasuredWithPart* aLOSTarget)
 {
-    float value = Actor_GetRadius(object);
-    CompanionWarpUtil_CheckSphereOutOfLos(owner, object->part, value);
+    float value = Actor_GetRadius(aLOSTarget);
+    CompanionWarpUtil_CheckSphereOutOfLos(owner, aLOSTarget->part, value);
 }
 
 // @f4 0x1408389c0  game/ai/BGSProcedureCompanionUtils.cpp:619
@@ -600,7 +600,7 @@ struct ProcessLists {
     uint32_t HighActorHandleArray_iSize;
 };
 
-extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor(ProcessLists* self, void* arg)
+extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor(ProcessLists* self, void* aVisitor)
 {
     uint32_t j = 0;
     bool ok = true;
@@ -610,7 +610,7 @@ extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFu
                 break;
             }
             uint32_t value = self->HighActorHandleArray_pBuffer[j];
-            ok = Pathing_AddAvoidNodesForActorFunctor_operator_call(arg, &value);
+            ok = Pathing_AddAvoidNodesForActorFunctor_operator_call(aVisitor, &value);
             ++j;
         } while (j < self->HighActorHandleArray_iSize);
     }

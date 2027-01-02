@@ -81,7 +81,7 @@ struct Container {
 
 int hkString_strCmp(uint64_t key, void* context);
 
-int32_t* hknpPhysicsSystemData_findBodyByName(Container* container, int32_t* result, void* context)
+int32_t* hknpPhysicsSystemData_findBodyByName(Container* container, int32_t* result, void* name)
 {
     int index = 0;
     if (container->m_bodyCinfos_m_size > 0)
@@ -92,13 +92,13 @@ int32_t* hknpPhysicsSystemData_findBodyByName(Container* container, int32_t* res
             int compare;
             if (key != 0)
             {
-                if (context != 0)
-                    compare = hkString_strCmp(key, context);
+                if (name != 0)
+                    compare = hkString_strCmp(key, name);
                 else
                     compare = 1;
             }
             else
-                compare = context ? -1 : 0;
+                compare = name ? -1 : 0;
             if (compare == 0)
             {
                 *result = index;
@@ -1749,17 +1749,17 @@ template void hkArrayUtil::construct<hknpMotionProperties>(hknpMotionProperties*
 // @f4 0x1414df610  Havok/common/base/container/array/hkArrayUtil.inl:52
 void hknpMaterial_ctor_2(unsigned __int64, unsigned __int64);
 
-void hkArrayUtil_constructWithArray_hknpMaterial(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
+void hkArrayUtil_constructWithArray_hknpMaterial(unsigned __int64 t, int n, unsigned __int64 tcopy)
 {
-    if (apArg2 > 0)
+    if (n > 0)
     {
-        unsigned __int64 cur = apArg1;
-        unsigned __int64 cur2 = (unsigned int)apArg2;
+        unsigned __int64 cur = t;
+        unsigned __int64 cur2 = (unsigned int)n;
         do
         {
             if (cur != 0)
             {
-                hknpMaterial_ctor_2(cur, (apArg3 - apArg1) + cur);
+                hknpMaterial_ctor_2(cur, (tcopy - t) + cur);
             }
             cur += 0x50;
             --cur2;
@@ -2331,14 +2331,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpPhysicsSystem_operator_delete(GameObject* object, uint64_t index)
+void hknpPhysicsSystem_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1414e05c0  Havok/common/base/container/array/hkarray.inl:583

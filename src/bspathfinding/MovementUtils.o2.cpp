@@ -15,15 +15,15 @@
 // @f4 0x1424e9ac0  bspathfinding/MovementUtils.cpp:56
 
 // Wraps angle into the principal range, then divides by duration; 0 when duration <= 0.
-float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
+float MovementUtils_ComputeRotationFromDelta_2(float afAngleDelta, float afTimeDelta)
 {
-    if (duration > 0.0f)
+    if (afTimeDelta > 0.0f)
     {
-        if (angle > 3.1415927f)
-            angle = fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
-        else if (!(angle >= -3.1415927f))
-            angle = fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
-        return angle / duration;
+        if (afAngleDelta > 3.1415927f)
+            afAngleDelta = fmodf(afAngleDelta - -3.1415927f, 6.2831855f) - 3.1415927f;
+        else if (!(afAngleDelta >= -3.1415927f))
+            afAngleDelta = fmodf(afAngleDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
+        return afAngleDelta / afTimeDelta;
     }
     return 0.0f;
 }
@@ -166,17 +166,17 @@ struct MaxSpeeds { int f00; int f04; int f08; int f0c; int f10; int f14;
 float MovementUtils_DenormalizeAcceleration(float afAcceleration, Movement::MaxSpeeds* arCurrentMaxSpeeds) { return afAcceleration * arCurrentMaxSpeeds->value28; }
 
 // @f4 0x1424ebe50  bspathfinding/MovementUtils.cpp:914
-bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)
+bool MovementUtils_ComputeTimeAndDistanceToStop(float afCurrentSpeed, float afDeceleration, float* arfOutTime, float* arfOutDistance)
 {
-    float t = -a;
-    if (b > 0.0f) {
-        float ratio = (t < 0.0f ? -t : t) / b;
-        *outRatio = ratio;
-        *outValue = (t * 0.5f + a) * ratio;
+    float t = -afCurrentSpeed;
+    if (afDeceleration > 0.0f) {
+        float ratio = (t < 0.0f ? -t : t) / afDeceleration;
+        *arfOutTime = ratio;
+        *arfOutDistance = (t * 0.5f + afCurrentSpeed) * ratio;
         return true;
     }
-    *outRatio = FLT_MAX;
-    *outValue = FLT_MAX;
+    *arfOutTime = FLT_MAX;
+    *arfOutDistance = FLT_MAX;
     return false;
 }
 

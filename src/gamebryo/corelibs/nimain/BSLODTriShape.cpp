@@ -17,12 +17,12 @@ struct Obj {
     uint32_t unk158;
 };
 
-extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
+extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* pkDest)
 {
-    NiTriShape_CopyMembers(self, other);
-    other->uiNumPrimitivesA_0 = self->uiNumPrimitivesA_0;
-    other->uiNumPrimitivesA_1 = self->uiNumPrimitivesA_1;
-    other->unk158 = self->unk158;
+    NiTriShape_CopyMembers(self, pkDest);
+    pkDest->uiNumPrimitivesA_0 = self->uiNumPrimitivesA_0;
+    pkDest->uiNumPrimitivesA_1 = self->uiNumPrimitivesA_1;
+    pkDest->unk158 = self->unk158;
 }
 
 // @f4 0x141bd8940  gamebryo/corelibs/nimain/BSLODTriShape.cpp:46

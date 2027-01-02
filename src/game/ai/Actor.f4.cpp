@@ -1280,9 +1280,9 @@ namespace {
 } // namespace
 
 // src: PC_PDB_2019 0x140d70010
-void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
+void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& arData)
 {
-    if (data.bChangeMotionOnAttachments != 0)
+    if (arData.bChangeMotionOnAttachments != 0)
     {
         ChangeMotionFunctor changeMotionFunc;
         changeMotionFunc.eType = 1;
@@ -1293,7 +1293,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
             BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(motionGraph.object, &changeMotionFunc);
     }
 
-    if (data.bSetUnlockedBoneConstraintsEnabled != 0)
+    if (arData.bSetUnlockedBoneConstraintsEnabled != 0)
     {
         BoneConstraintFunctor enanbleUnlockedConstraints;
         enanbleUnlockedConstraints.unk00 = 0;
@@ -1308,7 +1308,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
     inputData.unk00 = 0.0f;
     ActionData actionData;
     ActionInputData* pInput = &inputData;
-    ActionInput_ctor(&actionData, ActionInput::AP_TRY, actor, defaults->action, data.pTarget, *pInput);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, actor, defaults->action, arData.pTarget, *pInput);
     BSFixedString_ctor(&actionData.firstString);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.unk40 = _mm_castps_si128(_mm_setzero_ps());
@@ -26100,7 +26100,7 @@ enum FLY_STATE { FLY_STATE_TAKEOFF = 1 };
 
 class Actor : public TESObjectREFR {
 public:
-    void StartFlight(FLY_STATE newState);
+    void StartFlight(FLY_STATE aeState);
     bool SetFlyState(FLY_STATE newState);
     ActorMover* GetCurrentActorMover() const;
 
@@ -26109,10 +26109,10 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140dac770
-void Actor::StartFlight(FLY_STATE newState)
+void Actor::StartFlight(FLY_STATE aeState)
 {
-    if (newState != FLY_STATE_TAKEOFF)
-        SetFlyState(newState);
+    if (aeState != FLY_STATE_TAKEOFF)
+        SetFlyState(aeState);
 
     BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
     const ActionInput::Data input;
@@ -27713,8 +27713,8 @@ public:
 class AIProcess;
 class Actor {
 public:
-    bool SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& request,
-                                      BSTSmartPointer<BSPathingSolution>& solution, bool spliceStart);
+    bool SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
+                                      BSTSmartPointer<BSPathingSolution>& aspPath, bool abDoSplice);
     ActorMover* GetCurrentActorMover() const;
 
 private:
@@ -27725,12 +27725,12 @@ private:
 };
 
 // src: PC_PDB_2019 0x140dae740
-bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& request,
+bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
                                         BSTSmartPointer<BSPathingSolution>& aspPath, bool abDoSplice)
 {
     AutoMemContext context(kPathingContext);
-    if (request && aspPath && pCurrentProcess)
-        request->GetRestrictions().SetAvoidNodes(request->GetRestrictions().GetAvoidNodes());
+    if (aspRequest && aspPath && pCurrentProcess)
+        aspRequest->GetRestrictions().SetAvoidNodes(aspRequest->GetRestrictions().GetAvoidNodes());
 
     if (abDoSplice) {
         BSTSmartPointer<BSPathingSolution> oldSolution;
@@ -27741,7 +27741,7 @@ bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>
                 aspPath->SpliceStart(path->GetPathProgress(), oldSolution, false);
         }
     }
-    return GetCurrentActorMover()->SetRequestAndPath(request, aspPath);
+    return GetCurrentActorMover()->SetRequestAndPath(aspRequest, aspPath);
 }
 }   // namespace ns_Actor_SetPathfindingRequestAndPath
 
@@ -29976,7 +29976,7 @@ public:
 
 class Actor : public TESObjectREFR {
 public:
-    bool InitiateMountPackage(Actor* mount);
+    bool InitiateMountPackage(Actor* apMount);
     ActorMover* GetCurrentActorMover() const;
     void ClearPath();
     bool IsMountable(const Actor*, bool);
@@ -30043,15 +30043,15 @@ extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 0x140db5250
-bool Actor::InitiateMountPackage(Actor* requestedMount)
+bool Actor::InitiateMountPackage(Actor* apMount)
 {
-    Actor* pmount = requestedMount;
+    Actor* pmount = apMount;
     bool initiated = false;
     {
         AutoMemContext context(kClearPathMemory);
         GetCurrentActorMover()->ClearPath();
     }
-    if (!requestedMount) {
+    if (!apMount) {
         unsigned int savedMountHandle;
         const unsigned int* handle = CopyExtraData7BValue(extraList, &savedMountHandle);
         BSPointerHandleSmartPointer spmount;

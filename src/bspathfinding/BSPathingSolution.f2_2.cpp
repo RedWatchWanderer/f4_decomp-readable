@@ -236,7 +236,7 @@ static inline float curvatureRadius(const PathVector &first, const PathVector &s
 // src: PC_PDB_2019 0x1424a2490
 template <>
 void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRadiusFunctor>(
-    FindMinimumTurnRadiusFunctor &arFunctor, float parameter, float distance) {
+    FindMinimumTurnRadiusFunctor &arFunctor, float afParameter, float afMaxLookAheadDistance) {
   const BSPathingSolution &path = *this;
   float &minimumRadius = arFunctor.fOutRadius;
   float maxStep = 1.0f / iFindMaxSpeedMinIterationCountSC_uValue_str;
@@ -248,12 +248,12 @@ void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRad
   bool found = hasPoints;
   if (hasPoints) {
     PathVector origin;
-    path.ComputeLocationFromParameter(parameter, origin);
-    found = path.FindPointOnPathImpl(&origin, parameter, distance, true, sampled, end,
+    path.ComputeLocationFromParameter(afParameter, origin);
+    found = path.FindPointOnPathImpl(&origin, afParameter, afMaxLookAheadDistance, true, sampled, end,
                                1.0f);
   }
   if (found) {
-    float value = (sampled - parameter) * maxStep;
+    float value = (sampled - afParameter) * maxStep;
     step = BSMIN(value, maxStep);
   } else if (hasPoints) {
     step = sampled;
@@ -262,12 +262,12 @@ void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRad
     step = maxStep;
   else if (step < minStep)
     step = minStep;
-  float current = parameter;
+  float current = afParameter;
   PathVector position;
   path.ComputeLocationFromParameter(current, position);
   bool finished = false;
   float fdistance = 0;
-  while (fdistance <= distance && !finished) {
+  while (fdistance <= afMaxLookAheadDistance && !finished) {
     PathVector first(NiPoint3::ZERO), second(NiPoint3::ZERO);
     path.FindTangentAndAccelerationOnPath(current, first, second);
     float radius = curvatureRadius(first, second);

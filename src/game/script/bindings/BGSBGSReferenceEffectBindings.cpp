@@ -20,9 +20,9 @@
 // @f4 0x1413b4c40  game/script/bindings/BGSBGSReferenceEffectBindings.cpp:94
 // src: STRING "VisualEffect" (the script object type name it passes); reasoned name. It forwards the type id 0x3C and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSReferenceEffectTypeToScript(void** owner)
+void GameScript_BindBGSReferenceEffectTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x3C, "VisualEffect");
 }
 

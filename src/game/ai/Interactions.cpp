@@ -587,13 +587,13 @@ struct Cls {
     void* unk100;
 };
 
-extern "C" void MountInteraction_AssignInteractionImpl(Cls* self, void* arg)
+extern "C" void MountInteraction_AssignInteractionImpl(Cls* self, void* arspInteraction)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk14, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        ExtraDataList_SetInteraction(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x100), arg);
+        ExtraDataList_SetInteraction(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x100), arspInteraction);
         reinterpret_cast<TESObjectREFR*>(ptr)->AddChange(0x80000000U);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
@@ -1503,7 +1503,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_Interactions(RefCountedArray* array, bool freeMemory)
+void BSTArray_Clear_Interactions(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -1518,7 +1518,7 @@ void BSTArray_Clear_Interactions(RefCountedArray* array, bool freeMemory)
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;

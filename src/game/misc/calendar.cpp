@@ -515,7 +515,7 @@ void Date_dtor(int* obj);
 void Date_operator_assign(__int64 target, __int64 value);
 void Date_operator_add_assign(__int64 target, int value);
 
-void Calendar_GetDateFromDaysPassed(__int64 target, float value)
+void Calendar_GetDateFromDaysPassed(__int64 arOutDate, float afDaysPassed)
 {
     TuningTable* settings = *(TuningTable**)BSTSingletonSDMBase_pinstanceS_Calendar_global;
     TuningValue* s = settings->first;
@@ -526,12 +526,12 @@ void Calendar_GetDateFromDaysPassed(__int64 target, float value)
     float third = s ? s->value : *(float*)real_41880000_global;
     {   // Q14: address-taken local lives in a block that ends before the final call
         int obj;
-        Date_operator_assign(target, Date_ctor_ushort(&obj, (signed char)(int)third, (unsigned short)second, (unsigned short)first));
+        Date_operator_assign(arOutDate, Date_ctor_ushort(&obj, (signed char)(int)third, (unsigned short)second, (unsigned short)first));
         Date_dtor(&obj);
     }
     s = (*(TuningTable**)BSTSingletonSDMBase_pinstanceS_Calendar_global)->offset;
     float offset = s ? s->value : *(float*)real_3f800000_global;
-    Date_operator_add_assign(target, (int)(value - offset));
+    Date_operator_add_assign(arOutDate, (int)(afDaysPassed - offset));
 }
 
 // @f4 0x140d1df80  game/misc/Calendar.cpp:514

@@ -1527,14 +1527,14 @@ void std_Func_class_Do_alloc_lambda_b868380e(CallbackOwner* owner, const Callbac
 extern char std_Func_impl_vftable_lambda_d63480f7;
 
 // Stores a new callback implementation holding a copy of the capture.
-void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, const CallbackCapture* capture)
+void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, const CallbackCapture* _Val)
 {
     CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d63480f7;
-    impl->field_08 = capture->field_00;
-    impl->field_10 = capture->field_08;
+    impl->field_08 = _Val->field_00;
+    impl->field_10 = _Val->field_08;
     owner->impl = impl;
 }
 

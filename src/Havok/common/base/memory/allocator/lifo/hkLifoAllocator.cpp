@@ -374,13 +374,13 @@ struct Lifo {
     hkMemoryAllocator* m_largeAllocator;
     hkMemoryAllocator* m_internalAllocator;
 
-    void* hkLifoAllocator_allocateFromNewSlab(int nbytes);
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
 };
 
-void* Lifo::hkLifoAllocator_allocateFromNewSlab(int nbytes) {
-    if (nbytes > m_slabSize) {
+void* Lifo::hkLifoAllocator_allocateFromNewSlab(int numBytes) {
+    if (numBytes > m_slabSize) {
         m_impl->m_numExternalAllocations++;
-        return m_largeAllocator->blockAlloc(nbytes);
+        return m_largeAllocator->blockAlloc(numBytes);
     }
     void* slab;
     if (m_cachedEmptySlab) {
@@ -402,7 +402,7 @@ void* Lifo::hkLifoAllocator_allocateFromNewSlab(int nbytes) {
         m_firstNonLifoEnd = slab;
     }
     m_end = (char*)slab + m_slabSize;
-    m_cur = (char*)slab + nbytes;
+    m_cur = (char*)slab + numBytes;
     m_impl->m_slabPtrs._pushBack(*m_internalAllocator, slab);
     return slab;
 }
@@ -604,7 +604,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -612,7 +612,7 @@ HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTab
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x18);
     }
     else
     {
@@ -622,9 +622,9 @@ HashSlot* hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_reserve(HashTab
 }
 
 // @f4 0x1415077f0  Havok/common/base/memory/allocator/lifo/hkLifoAllocator.h:48
-int hkLifoAllocator_getAllocatedSize(__int64, __int64, int p)
+int hkLifoAllocator_getAllocatedSize(__int64, __int64, int nbytes)
 {
-    return p;
+    return nbytes;
 }
 
 // @f4 0x141507800  Havok/common/base/container/array/hkarray.inl:47

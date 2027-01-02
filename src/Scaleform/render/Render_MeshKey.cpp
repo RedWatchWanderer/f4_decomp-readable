@@ -76,40 +76,40 @@ void Scaleform_SIMD_SSE_InstructionSet_PrefetchObj_Scaleform_Render_MeshBase(Mes
 
 // @f4 0x14236d760  Scaleform/kernel/sf_simd_sse.h:280
 // Prefetch the second cache line of an object, then its first, ahead of use.
-void PrefetchObject(const char* data) // src: reasoned
+void PrefetchObject(const char* obj) // src: reasoned
 {
-    _mm_prefetch(data + 0x20, _MM_HINT_T1);
-    _mm_prefetch(data, _MM_HINT_T1);
+    _mm_prefetch(obj + 0x20, _MM_HINT_T1);
+    _mm_prefetch(obj, _MM_HINT_T1);
 }
 
 // @f4 0x14236d770  Scaleform/kernel/sf_simd_sse.h:141
 // Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3: 8 bytes.
 
-__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3(__m128* a, __m128* b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_0_2_3(__m128* r0, __m128* r1)
 {
-    return _mm_shuffle_ps(*a, *b, 0xE1);
+    return _mm_shuffle_ps(*r0, *r1, 0xE1);
 }
 
 // @f4 0x14236d780  Scaleform/kernel/sf_simd_sse.h:141
 // Builds (a.z, a.z, b.x, b.x) from two aligned four-float vectors.
-__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_2_2_0_0(const float* a, const float* b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_2_2_0_0(const float* r0, const float* r1)
 {
-    return _mm_shuffle_ps(_mm_load_ps(a), _mm_load_ps(b), 0x0A);
+    return _mm_shuffle_ps(_mm_load_ps(r0), _mm_load_ps(r1), 0x0A);
 }
 
 // @f4 0x14236d790  Scaleform/kernel/sf_simd_sse.h:141
 // Builds (a.w, a.w, b.x, b.w) from two aligned four-float vectors.
-__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_0_3(const float* a, const float* b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_3_3_0_3(const float* r0, const float* r1)
 {
-    return _mm_shuffle_ps(_mm_load_ps(a), _mm_load_ps(b), _MM_SHUFFLE(3, 0, 3, 3));
+    return _mm_shuffle_ps(_mm_load_ps(r0), _mm_load_ps(r1), _MM_SHUFFLE(3, 0, 3, 3));
 }
 
 // @f4 0x14236d7a0  Scaleform/kernel/sf_simd_sse.h:141
 // Builds a four-float vector from two inputs: x and z of the first,
 // x and y of the second.
-__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_1(const float* a, const float* b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_0_2_0_1(const float* r0, const float* r1)
 {
-    return _mm_shuffle_ps(_mm_load_ps(a), _mm_load_ps(b), 0x48);
+    return _mm_shuffle_ps(_mm_load_ps(r0), _mm_load_ps(r1), 0x48);
 }
 
 // @f4 0x14236d7b0  Scaleform/kernel/sf_list.h:133
@@ -547,16 +547,16 @@ struct Result0
 Result0* Scaleform_Render_MeshKeySet_findMatchingKey(unsigned __int64, unsigned int, unsigned int, unsigned __int64, unsigned __int64);
 void Scaleform_Render_MeshKeySet_CreateKey(unsigned __int64, unsigned __int64, unsigned int);
 
-void Scaleform_Render_MeshKeyManager_CreateMatchingKey(void*, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void Scaleform_Render_MeshKeyManager_CreateMatchingKey(void*, unsigned __int64 keySet, unsigned int layer, unsigned int flags, unsigned __int64 keyData, unsigned __int64 cfg)
 {
-	Result0* findMatchingKey = Scaleform_Render_MeshKeySet_findMatchingKey(auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	Result0* findMatchingKey = Scaleform_Render_MeshKeySet_findMatchingKey(keySet, layer, flags, keyData, cfg);
 	Result0* v0 = findMatchingKey;
 	if (v0)
 	{
 	++v0->UseCount;
 	return;
 	}
-	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, auiArg3);
+	Scaleform_Render_MeshKeySet_CreateKey(keySet, keyData, flags);
 }
 
 // @f4 0x14236e190  Scaleform/render/Render_MeshKey.cpp:386

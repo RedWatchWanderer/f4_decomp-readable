@@ -404,7 +404,7 @@ struct hkbBehaviorClient
     uint64_t unk00;
     uint64_t unk08;
     uint64_t field10;
-    void setVariableValueWordForAll(void* name, const hkbVariableValue* value, uint32_t flag);
+    void setVariableValueWordForAll(void* variableName, const hkbVariableValue* value, uint32_t type);
 };
 
 extern uint8_t hkbSetWordVariableCommand_vftable;
@@ -414,7 +414,7 @@ void hkStringPtr_operator_assign_char(StringHolder* holder, void* name);
 void hkStringPtr_dtor(void*);
 void hkRemoteObjectClientSideListener_sendObject(CommandBuffer*,CommandData*);
 
-void hkbBehaviorClient::setVariableValueWordForAll(void* name, const hkbVariableValue* value, uint32_t type)
+void hkbBehaviorClient::setVariableValueWordForAll(void* variableName, const hkbVariableValue* value, uint32_t type)
 {
     hkbSetWordVariableCommand cmd;
     cmd.vtable = &hkbSetWordVariableCommand_vftable;
@@ -422,7 +422,7 @@ void hkbBehaviorClient::setVariableValueWordForAll(void* name, const hkbVariable
     hkStringPtr_ctor(&cmd.m_variableName);
     cmd.m_characterId = 0;
     cmd.m_global = 1;
-    hkStringPtr_operator_assign_char(&cmd.m_variableName, name);
+    hkStringPtr_operator_assign_char(&cmd.m_variableName, variableName);
     cmd.m_value = static_cast<uint32_t>(value->m_value);
     cmd.m_type = (uint8_t)type;
     hkRemoteObjectClientSideListener_sendObject((CommandBuffer*)&field10, (CommandData*)&cmd);
@@ -1152,11 +1152,11 @@ public:
 
 
 // src: PC_PDB_2019 0x141f45030
-void hkbBehaviorClient::computeWorldSpaceTransform(hkUint64 characterId, unsigned short boneIndex, hkQsTransformf &out) {
+void hkbBehaviorClient::computeWorldSpaceTransform(hkUint64 characterId, unsigned short boneIndex, hkQsTransformf &transform) {
   hkbClientCharacterState *state = getCharacterStateById(characterId);
-  out.setIdentity();
+  transform.setIdentity();
   if (state && boneIndex < state->m_poseModelSpace.getSize())
-    out.setMul(state->m_worldFromModel, state->m_poseModelSpace[boneIndex]);
+    transform.setMul(state->m_worldFromModel, state->m_poseModelSpace[boneIndex]);
 }
 #pragma pop_macro("g_vectorfConstants")
 
@@ -1994,14 +1994,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBehaviorClient_operator_delete(GameObject* object, uint64_t index)
+void hkbBehaviorClient_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f47d30  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.h:77

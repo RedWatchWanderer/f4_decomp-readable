@@ -203,10 +203,10 @@ struct BSGamepadDevice {
 };
 
 // Scales the two inputs and forwards them to the looked-up object.
-extern "C" void PlatformRumble(float x, float y)
+extern "C" void PlatformRumble(float afBig, float afSmall)
 {
-    uint16_t a = (uint16_t)((float)uiLeftMotorMax * x);
-    uint16_t b = (uint16_t)((float)uiRightMotorMax * y);
+    uint16_t a = (uint16_t)((float)uiLeftMotorMax * afBig);
+    uint16_t b = (uint16_t)((float)uiRightMotorMax * afSmall);
 
     Object* pgamepad = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     if (pgamepad != 0)
@@ -247,13 +247,13 @@ struct PairArray
 };
 
 // Tracks the maximum value and ages every entry, dropping the ones that run out.
-void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* maxValue, PairArray* array)
+void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* aRumble, PairArray* arPatterns)
 {
-    Pair* it = array->base.size == 0 ? 0 : array->pBuffer;
-    while (it != (array->base.size == 0 ? 0 : array->pBuffer + array->base.size))
+    Pair* it = arPatterns->base.size == 0 ? 0 : arPatterns->pBuffer;
+    while (it != (arPatterns->base.size == 0 ? 0 : arPatterns->pBuffer + arPatterns->base.size))
     {
         float v = it->value;
-        *maxValue = *maxValue > v ? *maxValue : v;
+        *aRumble = *aRumble > v ? *aRumble : v;
         if (it->time > *decay)
         {
             it->time -= *decay;
@@ -261,7 +261,7 @@ void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* maxValue,
         }
         else
         {
-            it = array->Erase(it);
+            it = arPatterns->Erase(it);
         }
     }
 }
@@ -598,9 +598,9 @@ void BSTArray_Pattern_BSTArrayHeapAllocator_DestructItems()
 }
 
 // @f4 0x141b273e0  bscore/BSTArray.inl:865
-int64_t BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_Discrete_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -612,9 +612,9 @@ struct BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element
 };
 
 // Reasoned: the number of 20-byte elements between two iterators.
-ptrdiff_t BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex(BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element* const* first, BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element* const* last)
+ptrdiff_t BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex(BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element* const* first, BSTArray_Pattern_BSTArrayHeapAllocator_GetIndex_Element* const* aWhere)
 {
-    return *last - *first;
+    return *aWhere - *first;
 }
 
 // @f4 0x141b27420  bscore/BSTArray.inl:1478
@@ -659,7 +659,7 @@ struct Iterator {
 };
 
 struct PointerArray {
-    Iterator BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    Iterator BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
@@ -668,9 +668,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
+Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
     uint32_t moved = 1;
     if (count < moved) {
@@ -684,18 +684,18 @@ Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArr
 }
 
 // @f4 0x141b27510  bscore/BSTArray.inl:1146
-void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x141b27570  bscore/BSTArray.inl:1121
@@ -710,9 +710,9 @@ struct Arr {
     BSTArrayBase base;
 };
 
-Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* arr, Item** out, Item** pos) {
+Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* arr, Item** out, Item** aWhere) {
     uint32_t size = arr->base.size;
-    intptr_t idx = *pos - arr->pBuffer;
+    intptr_t idx = *aWhere - arr->pBuffer;
     uint32_t moveCount = 1;
     if (size - (uint32_t)idx - 1 < moveCount) {
         moveCount = size - (uint32_t)idx - 1;
@@ -728,18 +728,18 @@ Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* a
 }
 
 // @f4 0x141b27620  bscore/BSTArray.inl:1146
-void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
+void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 20);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x142aed060  bsdevices/BSRumble.cpp:65

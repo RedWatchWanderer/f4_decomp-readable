@@ -2798,9 +2798,9 @@ void TextFormat::SetFontSize(float fontSize)
 
 // @f4 0x142271880  Scaleform/render/text/Text_Core.h:276
 // src: PC_PDB_2019 0x142271880
-void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(layout::Text_TextFormat* self, unsigned int value) {
+void Scaleform_Render_Text_TextFormat_SetFontSizeInFixp(layout::Text_TextFormat* self, unsigned int fontSize) {
     unsigned short out = 0xffff;
-    if (value <= 0x10000) out = (unsigned short)value;
+    if (fontSize <= 0x10000) out = (unsigned short)fontSize;
     self->PresentMask |= 8;
     self->FontSize = out;
 }

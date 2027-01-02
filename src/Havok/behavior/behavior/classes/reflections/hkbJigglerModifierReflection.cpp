@@ -12,10 +12,10 @@
 
 void hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbJigglerModifier(void* apThis)
+void finishLoadedObjecthkbJigglerModifier(void* p)
 {
-	if (apThis)
-		hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbJigglerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de4a00  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierReflection.cpp:140

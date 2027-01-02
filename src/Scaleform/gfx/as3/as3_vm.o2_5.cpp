@@ -1176,13 +1176,13 @@ struct DisplayInfo
 {
     uint8_t pad0[0xd4];
     unsigned short VarsSet; // +0xd4
-    bool IsFlagSet(unsigned int apArg2);
+    bool IsFlagSet(unsigned int flag);
 };
 
 
-bool DisplayInfo::IsFlagSet(unsigned int apArg2)
+bool DisplayInfo::IsFlagSet(unsigned int flag)
 {
-    return ((apArg2 & VarsSet) != 0);
+    return ((flag & VarsSet) != 0);
 }
 
 // @f4 0x1420b3b20  Scaleform/gfx/as3/as3_avmbutton.h:112
@@ -2331,9 +2331,9 @@ bool TreeNode::IsMaskNode()
 }   // namespace ns_Scaleform_Render_TreeNode_IsMaskNode
 
 // @f4 0x1420b3fd0  Scaleform/kernel/sf_alg.h:86
-bool Scaleform_Alg_IsMax(void* apArg1)
+bool Scaleform_Alg_IsMax(void* v)
 {
-    return ((unsigned __int64)apArg1 == -1);
+    return ((unsigned __int64)v == -1);
 }
 
 // @f4 0x1420b3fe0  Scaleform/gfx/as3/as3_slot.h:187
@@ -7533,9 +7533,9 @@ bool Scaleform_GFx_AS3_IsXMLObject_Object(Object* obj)
 // @f4 0x1420b6010  Scaleform/gfx/as3/as3_tracer.cpp:5588
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Tracer_JoinSNodesAssign(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_AS3_Tracer_JoinSNodesAssign(void* apArg1, void* to, void* from)
 {
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(apArg2, apArg3, apArg3);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(to, from, from);
 }
 
 // @f4 0x1420b6020  Scaleform/gfx/as3/as3_tracer.cpp:5489
@@ -7708,9 +7708,9 @@ void Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, S
 bool Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits(void *object);
 bool Scaleform_GFx_AS3_VMAbcFile_RegisterScrips(void *object, uint8_t flag);
 
-bool *Scaleform_GFx_AS3_VMAbcFile_Load(void *object, bool *result, uint8_t flag)
+bool *Scaleform_GFx_AS3_VMAbcFile_Load(void *object, bool *result, uint8_t to_execute)
 {
-    if (Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits(object) && Scaleform_GFx_AS3_VMAbcFile_RegisterScrips(object, flag))
+    if (Scaleform_GFx_AS3_VMAbcFile_RegisterUserDefinedClassTraits(object) && Scaleform_GFx_AS3_VMAbcFile_RegisterScrips(object, to_execute))
         *result = true;
     else
         *result = false;
@@ -8914,10 +8914,10 @@ struct VMAbcFile { char pad00[0x28]; VM* VMRef; char pad30[0x68]; Scaleform_Ptr_
 layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint8_t*, uint64_t, uint32_t);
 
-uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(VMAbcFile* self, uint8_t* a1, uint32_t a2)
+uint8_t* Scaleform_GFx_AS3_VMAbcFile_MakeInternedString(VMAbcFile* self, uint8_t* a1, uint32_t strIndex)
 {
     uint64_t l18[2];
-    Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data) + ((uint64_t)a2 * (uint64_t)8)), ((uint8_t*)l18), reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data), a2);
+    Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr((reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data) + ((uint64_t)strIndex * (uint64_t)8)), ((uint8_t*)l18), reinterpret_cast<uint64_t>(self->File.pObject->Const_Pool.ConstStr.Data.Data), strIndex);
     VM* t0 = self->VMRef;
     uint64_t t1 = *(uint64_t*)((uint8_t*)l18 + 0x8);
     layout::AS3_StringManager* t2 = t0->StringManagerRef;
@@ -10705,9 +10705,9 @@ uint32_t MethodInfo::NeedRest() const
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_AS3_All
 
 // @f4 0x1420b9410  Scaleform/gfx/as3/abc/AS3_Abc.h:385
-uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar(uint8_t value)
+uint32_t Scaleform_GFx_AS3_Abc_MethodInfo_NeedRest_uchar(uint8_t flags)
 {
-    return (value >> 2) & 1;
+    return (flags >> 2) & 1;
 }
 
 // @f4 0x1420b9420  Scaleform/gfx/as3/as3_flashui.h:80
@@ -11173,7 +11173,7 @@ struct UserDataHolder
 {
     void* pMovieView; // +0x0
     ASUserData* pUserData; // +0x8
-    void NotifyDestroy(void* apArg2);
+    void NotifyDestroy(void* pthis);
 };
 
 struct ASUserData
@@ -11184,12 +11184,12 @@ struct ASUserData
 
 void Scaleform_GFx_ASUserData_SetLastObjectValue(void*, int, int, int);
 
-void UserDataHolder::NotifyDestroy(void* apArg2)
+void UserDataHolder::NotifyDestroy(void* pthis)
 {
     if (pUserData != 0)
     {
         Scaleform_GFx_ASUserData_SetLastObjectValue(pUserData, 0, 0, 0);
-        pUserData->OnDestroy(pMovieView, apArg2);
+        pUserData->OnDestroy(pMovieView, pthis);
         pUserData = 0;
     }
 }

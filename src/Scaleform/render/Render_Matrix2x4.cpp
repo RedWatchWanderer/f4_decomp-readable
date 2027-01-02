@@ -22,9 +22,9 @@ __m128 Scaleform_SIMD_SSE_InstructionSet_Constant_4294967295_0()
 
 // @f4 0x1421ad620  Scaleform/kernel/sf_simd_sse.h:141
 // Takes lane 1 of a twice and lane 1 of b twice: { a.y, a.y, b.y, b.y }.
-__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1(__m128 a, __m128 b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Shuffle_1_1_1_1(__m128 r0, __m128 r1)
 {
-    return _mm_shuffle_ps(a, b, _MM_SHUFFLE(1, 1, 1, 1));
+    return _mm_shuffle_ps(r0, r1, _MM_SHUFFLE(1, 1, 1, 1));
 }
 
 // @f4 0x1421ad630  Scaleform/kernel/sf_simd_sse.h:141
@@ -269,10 +269,10 @@ __m128 InstructionSet::LoadAligned(float const* p)
 
 // @f4 0x1421ad790  Scaleform/kernel/sf_simd_sse.h:203
 // src: PC_PDB_2019 0x1421ad790
-__m128 Scaleform_SIMD_SSE_InstructionSet_Max(const __m128* a, const __m128* b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Max(const __m128* r0, const __m128* r1)
 {
-    return _mm_max_ps(_mm_load_ps(reinterpret_cast<const float*>(a)),
-                      _mm_load_ps(reinterpret_cast<const float*>(b)));
+    return _mm_max_ps(_mm_load_ps(reinterpret_cast<const float*>(r0)),
+                      _mm_load_ps(reinterpret_cast<const float*>(r1)));
 }
 
 // @f4 0x1421ad7a0  Scaleform/kernel/sf_simd_sse.h:197
@@ -295,9 +295,9 @@ __m128 Scaleform::SIMD::SSE::InstructionSet::Min(__m128 r0, __m128 r1)
 
 // @f4 0x1421ad7b0  Scaleform/kernel/sf_simd_sse.h:159
 // Multiplies two four-component vectors held in memory.
-__m128 Scaleform_SIMD_SSE_InstructionSet_Multiply(const __m128* a, const __m128* b)
+__m128 Scaleform_SIMD_SSE_InstructionSet_Multiply(const __m128* r0, const __m128* r1)
 {
-    return _mm_mul_ps(*a, *b);
+    return _mm_mul_ps(*r0, *r1);
 }
 
 // @f4 0x1421ad7c0  Scaleform/kernel/sf_simd_sse.h:191

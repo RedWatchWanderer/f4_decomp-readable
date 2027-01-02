@@ -80,11 +80,11 @@ void ReleaseInternalHandle_uint(uint32_t id);  // releases the old id
 uint32_t RetrieveInternalHandle_FaceEmotionalIdles();         // takes a new id
 
 // src: reasoned name. Replaces the id with a fresh one; 0 on success, -1 when none was available.
-int32_t FaceEmotionalIdles_RequestInstanceHandle(layout::FaceEmotionalIdles_InstanceData* id)
+int32_t FaceEmotionalIdles_RequestInstanceHandle(layout::FaceEmotionalIdles_InstanceData* arData)
 {
-    ReleaseInternalHandle_uint(id->uiInstanceHandle);
+    ReleaseInternalHandle_uint(arData->uiInstanceHandle);
     uint32_t uihandle = RetrieveInternalHandle_FaceEmotionalIdles();
-    id->uiInstanceHandle = uihandle;
+    arData->uiInstanceHandle = uihandle;
     return (uihandle != 0xffffffff) - 1;
 }
 
@@ -116,12 +116,12 @@ typedef void (*TransitionFn)(unsigned, const void *, GraphState *);
 extern TransitionFn pEnterStatesA[8];
 extern void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer *, size_t, size_t);
 extern void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer *);
-int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const unsigned &stateIndex,
+int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const unsigned &arData,
                   float afTransitionTime) {
   GraphTransitions &table = state;
   int result = -1;
-  if (stateIndex != ~0u) {
-    GraphState &realdata = pInternalDataA[stateIndex];
+  if (arData != ~0u) {
+    GraphState &realdata = pInternalDataA[arData];
     result = -3;
     for (unsigned i = 0; i < table.count; ++i) {
       if (table.names[i] == arState.pData) {
@@ -918,18 +918,18 @@ union ChannelValue {
 };
 extern float *state_pStateDataA;
 
-void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, float *apResult) {
-    const ChannelValue &tension = *channel++;
+void CatmullRomInterpolate(ChannelValue *apTransitionData, unsigned auiCurrentState, float afDeltaTime, float *apResult) {
+    const ChannelValue &tension = *apTransitionData++;
     const float s = tension.scalar;
-    ChannelValue &pcurrTime = *channel++;
+    ChannelValue &pcurrTime = *apTransitionData++;
     const float time = pcurrTime.scalar;
-    const float duration = (channel++)->scalar;
-    unsigned uiP0 = (channel++)->frame;
-    unsigned start = (channel++)->frame;
-    unsigned uiP3 = channel->frame;
+    const float duration = (apTransitionData++)->scalar;
+    unsigned uiP0 = (apTransitionData++)->frame;
+    unsigned start = (apTransitionData++)->frame;
+    unsigned uiP3 = apTransitionData->frame;
 
     const float negative = -s;
-    const float t = (time + delta) / duration;
+    const float t = (time + afDeltaTime) / duration;
     const float tp2 = t * t;
     const float twice = 2.0f * s;
     const float tangent = tension.scalar * t;
@@ -940,7 +940,7 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
     float i3 = tension.scalar * tp3 - tension.scalar * tp2;
 
     if (uiP0 == ~0u) {
-        uiP0 = end;
+        uiP0 = auiCurrentState;
         i0 = -i0;
     } else if (uiP3 == ~0u) {
         uiP3 = start;
@@ -950,11 +950,11 @@ void CatmullRomInterpolate(ChannelValue *channel, unsigned end, float delta, flo
     const float *frames = state_pStateDataA;
     const float *pp0 = frames + 54 * uiP0;
     const float *pp1 = frames + 54 * start;
-    const float *pp2 = frames + 54 * end;
+    const float *pp2 = frames + 54 * auiCurrentState;
     const float *d = frames + 54 * uiP3;
     for (unsigned i = 0; i < 54; ++i)
         *apResult++ = i0 * *pp0++ + i1 * *pp1++ + i2 * *pp2++ + i3 * *d++;
-    pcurrTime.scalar = time + delta;
+    pcurrTime.scalar = time + afDeltaTime;
 }
 }   // namespace ns_CatmullRomInterpolate
 

@@ -622,10 +622,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSMultiStreamInstanceTriShape(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSMultiStreamInstanceTriShape(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1024,18 +1024,18 @@ struct GroupAttachTask {
 template void BSTArray<ns_BSTArray_MoveItems_BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141cc5820  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BSMultiStreamInstanceTriShape(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 24);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x142af4980  bsmain/BSMultiStreamInstanceTriShape.cpp:239

@@ -279,10 +279,10 @@ struct Target
 	hclSimClothData::TransferMotionData m_transferMotionData;
 };
 
-void hclSimClothData_enableTransferMotion(Target* self, const hclSimClothData::TransferMotionData* src)
+void hclSimClothData_enableTransferMotion(Target* self, const hclSimClothData::TransferMotionData* transferMotionData)
 {
 	self->m_simulationInfo_m_transferMotionEnabled = true;
-	self->m_transferMotionData = *src;
+	self->m_transferMotionData = *transferMotionData;
 }
 
 // @f4 0x141ec2c90  Havok/cloth/cloth/simcloth/hclSimClothData.cpp:325
@@ -386,26 +386,26 @@ struct hkArray_hclSimClothData_ParticleData
     int m_size;                   // 0x08
     uint32_t m_capacityAndFlags;  // 0x0c
 
-    void hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize);
+    void hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int size);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(void* result, void* info, hkArray_hclSimClothData_ParticleData* self, int newCapacity, int elemSize);
 void hclSimClothData_ParticleData_ctor(ParticleData* e);
 
-void hkArray_hclSimClothData_ParticleData::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize)
+void hkArray_hclSimClothData_ParticleData::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int size)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize)
+    if (capacity < size)
     {
         int grown = capacity * 2;
-        int wanted = newSize;
-        if (newSize < grown)
+        int wanted = size;
+        if (size < grown)
             wanted = grown;
         bool result;
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, wanted, 0x10);
     }
-    int count = newSize - m_size;
+    int count = size - m_size;
     ParticleData* e = &m_data[m_size];
     for (int i = 0; i < count; ++i)
     {
@@ -413,6 +413,6 @@ void hkArray_hclSimClothData_ParticleData::hkArray_hclSimClothData_ParticleData_
             hclSimClothData_ParticleData_ctor(e);
         ++e;
     }
-    m_size = newSize;
+    m_size = size;
 }
 }   // namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize

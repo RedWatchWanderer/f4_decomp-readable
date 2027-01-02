@@ -55,10 +55,10 @@ float hkbBlendCurveUtils::evaluateBlendCurve(int blendCurve, float t)
 
 
 // src: PC_PDB_2019 0x14172a910
-float hkbBlendCurveUtils::computeFractionOfRemaining(int curve, float tPrevious, float t) {
-    const float previous = evaluateBlendCurve(curve, tPrevious);
+float hkbBlendCurveUtils::computeFractionOfRemaining(int blendCurve, float tPrevious, float t1) {
+    const float previous = evaluateBlendCurve(blendCurve, tPrevious);
     if (!hkMath::equal(previous, 1.0f))
-        return (evaluateBlendCurve(curve, t) - previous) / (1.0f - previous);
+        return (evaluateBlendCurve(blendCurve, t1) - previous) / (1.0f - previous);
     return 1.0f;
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

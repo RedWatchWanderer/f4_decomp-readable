@@ -9,31 +9,31 @@
 // @f4 0x1423e74b0  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_HighlightDesc(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_HighlightDesc(void** arr, void* val, void* less)
 {
-	Scaleform_Alg_LowerBoundSliced_HighlightDesc(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_HighlightDesc(arr, 0, arr[1], val, less);
 }
 
 // @f4 0x1423e74d0  Scaleform/kernel/sf_alg.h:515
-extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int));
+extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* arr, int64_t start, int64_t end, int* val, int (*less)(void*, int));
 
-extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_t first, int64_t last, int* value, int (*comp)(void*, int))
+extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* arr, int64_t start, int64_t end, int* val, int (*less)(void*, int))
 {
-    int64_t count = last - first;
+    int64_t count = end - start;
     if (count > 0) {
         do {
             int64_t half = count >> 1;
-            int64_t mid = half + first;
-            void* elem = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + (mid << 6);
-            if (comp(elem, *value)) {
-                first = mid + 1;
+            int64_t mid = half + start;
+            void* elem = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(arr)) + (mid << 6);
+            if (less(elem, *val)) {
+                start = mid + 1;
                 count += -1 - half;
             } else {
                 count = half;
             }
         } while (count > 0);
     }
-    return reinterpret_cast<void*>(first);
+    return reinterpret_cast<void*>(start);
 }
 
 // @f4 0x1423e76e0  Scaleform/render/text/Text_Highlight.cpp:100
@@ -284,14 +284,14 @@ struct Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign_Object
     void* NumGlyphs;
 };
 
-extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign_Object* rcx, uint64_t rdx)
+extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign_Object* rcx, uint64_t p)
 {
     void* rax = rcx->CurAdjStartPos;
     if (rax < rcx->NumGlyphs)
     {
-        if (rdx != 0)
+        if (p != 0)
         {
-            void* new_ptr = (void*)((uintptr_t)rax + rdx);
+            void* new_ptr = (void*)((uintptr_t)rax + p);
             rcx->CurAdjStartPos = new_ptr;
             Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(rcx);
         }
@@ -986,11 +986,11 @@ HighlightDesc*Highlighter::GetHighlighterPtr(int32_t id)
 
 extern void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(uint64_t);
 
-uint64_t * Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t argument1,uint64_t * argument2,uint64_t argument3,uint64_t argument4)
+uint64_t * Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t argument1,uint64_t * argument2,uint64_t startPos,uint64_t len)
 {
   *argument2 = argument1;
-  *(argument2 + 1) = argument3;
-  *(argument2 + 2) = argument4;
+  *(argument2 + 1) = startPos;
+  *(argument2 + 2) = len;
   argument2[3] = 0xffffffffffffffff;
   argument2[5] = 0xffffffffffffffff;
   argument2[4u] = 0;
@@ -3043,7 +3043,7 @@ struct Record {
 
 // Array of records with two state bytes after it.
 struct RecordList {
-    void Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t& value);
+    void Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t& color);
 
     Record* Highlighters_Data_Data;
     size_t Highlighters_Data_Size;
@@ -3056,11 +3056,11 @@ struct RecordList {
 };
 
 // Stores value into every record, then clears both state bytes.
-void RecordList::Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t& value)
+void RecordList::Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t& color)
 {
     size_t total = Highlighters_Data_Size;
     for (size_t i = 0; i < total; ++i)
-        Highlighters_Data_Data[i].Info_BackgroundColor = value;
+        Highlighters_Data_Data[i].Info_BackgroundColor = color;
     Valid = 0;
     HasUnderline = 0;
 }

@@ -834,14 +834,14 @@ extern "C" {
 }
 
 // hkbRagdollDriver_scalePose: copy an array of stride-48 records, then scale them by a factor.
-void hkbRagdollDriver_scalePose(bool cond, uint32_t count, void* src, void* dst, float factor)
+void hkbRagdollDriver_scalePose(bool abToPhysics, uint32_t aiNumTransf, void* apUnscaledTransfAC, void* apScaleTransfA, float afCharacterScale)
 {
-    if (!dst) return;
-    if (!src) return;
-    float scale = cond ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
-    hkString_memCpy(dst, src, count * 48);
-    scale *= factor;
-    hkaSampleAndCombineUtils_scaleTranslations(scale, dst, count);
+    if (!apScaleTransfA) return;
+    if (!apUnscaledTransfAC) return;
+    float scale = abToPhysics ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
+    hkString_memCpy(apScaleTransfA, apUnscaledTransfAC, aiNumTransf * 48);
+    scale *= afCharacterScale;
+    hkaSampleAndCombineUtils_scaleTranslations(scale, apScaleTransfA, aiNumTransf);
 }
 
 // @f4 0x1416ff820  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:126
@@ -1054,17 +1054,17 @@ struct Cls {
     uint8_t m_firstGenerateAfterRagdollIsAddedToWorld;
 };
 
-extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* arg)
+extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* context)
 {
     if (self->m_firstGenerateAfterRagdollIsAddedToWorld != 0) {
         if (self->m_autoAddRemoveRagdollToWorld != 0) {
             if (!reinterpret_cast<hkbRagdollInterface*>(self->m_ragdollInterface)->isInWorld()) {
-                hkbContext_markPhysicsForWrite(arg);
-                void* r = hkbContext_getPhysicsInterface(arg);
+                hkbContext_markPhysicsForWrite(context);
+                void* r = hkbContext_getPhysicsInterface(context);
                 void** vtbl2 = *reinterpret_cast<void***>(self->m_ragdollInterface);
                 void* out;
                 reinterpret_cast<void(*)(void*, void**, void*)>(vtbl2[0x14])(self->m_ragdollInterface, &out, r);
-                hkbContext_unmarkPhysicsForWrite(arg);
+                hkbContext_unmarkPhysicsForWrite(context);
             }
         }
         self->m_firstGenerateAfterRagdollIsAddedToWorld = 0;
@@ -1343,14 +1343,14 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<float>(float* elements, int numElements)
+void hkDeallocateStack<float>(float* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(float)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_float
 

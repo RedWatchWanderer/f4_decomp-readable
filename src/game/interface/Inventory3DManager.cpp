@@ -4048,11 +4048,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_925c7cc0(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_925c7cc0(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(object, &holderPtr);
 }
@@ -4730,9 +4730,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_015c529c {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_015c529c(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_015c529c(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_015c529c
@@ -5522,16 +5522,16 @@ struct TraversalVisitor;
 int Inventory3DManager_lambda_c6c95ac0_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a econtrol of 1; a econtrol of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

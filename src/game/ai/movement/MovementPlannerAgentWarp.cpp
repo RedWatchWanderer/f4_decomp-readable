@@ -33,10 +33,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f3c9d0  bsmain/BSModelDB.h:365
-TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -50,16 +50,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -68,8 +68,8 @@ bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(layout::
 // MovementPlannerAgentWarp_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
-    self->value = other->value;
+Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* _AeNewPriority) {
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -596,22 +596,22 @@ struct MovementPlannerAgentWarp
     }
 };
 
-void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& buffer)
+void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& arStream)
 {
-    state->LoadBase(&buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &buffer);
-    buffer.ReadFloat(state->FieldAt<float>(0x88));
+    state->LoadBase(&arStream);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &arStream);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &arStream);
+    arStream.ReadFloat(state->FieldAt<float>(0x88));
 
     uint32_t myID;
-    buffer.ReadFormId(myID);
+    arStream.ReadFormId(myID);
     Form* pactorForm = TESForm_GetFormByNumericID(myID);
     state->FieldAt<Form*>(0x90) = pactorForm ? (pactorForm->cFormType == 0x41 ? pactorForm : 0) : 0;
 
     uint32_t mode;
-    buffer.ReadWord(mode);
+    arStream.ReadWord(mode);
     state->FieldAt<uint32_t>(0xb0) = mode;
-    buffer.ReadWord(state->FieldAt<uint32_t>(0xb4));
+    arStream.ReadWord(state->FieldAt<uint32_t>(0xb4));
 
     Form* owner = state->FieldAt<Form*>(0x90);
     if (owner)

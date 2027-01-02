@@ -169,13 +169,13 @@ static inline void ConstructElement(ArrayElement* element, PointerHandle a_first
     }
 }
 
-uint32_t BSTArray_Add_Manager(ElementArray* array, const PointerHandle& value, float f)
+uint32_t BSTArray_Add_Manager(ElementArray* array, const PointerHandle& value, float aP1)
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, capacity, sizeof(ArrayElement));
     if (iindex != 0xFFFFFFFF) {
-        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + iindex, value, f);
+        ConstructElement(static_cast<ArrayElement*>(array->allocator.data) + iindex, value, aP1);
     }
     return iindex;
 }
@@ -197,9 +197,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const layout::BSPointerHandle_Explosion* value)
+uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const layout::BSPointerHandle_Explosion* aValue)
 {
-	return array->PushBack(value->iBits);
+	return array->PushBack(aValue->iBits);
 }
 
 // @f4 0x140fb5900  bscore/BSTArray.inl:584

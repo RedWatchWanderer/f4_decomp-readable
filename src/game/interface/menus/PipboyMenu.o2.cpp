@@ -159,16 +159,16 @@ struct HandleArray {
         return HandleIterator(pData + uiSize);
     }
 
-    int BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& arFunctor) const;
+    int BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& functor) const;
 };
 
-int HandleArray::BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& arFunctor) const
+int HandleArray::BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& functor) const
 {
     HandleIterator kIter = begin();
     HandleIterator kEnd = end();
     for (; kIter != kEnd; ++kIter) {
         HandleIterator& rIter = kIter;
-        arFunctor(*rIter.pCurrent);
+        functor(*rIter.pCurrent);
     }
     return BSContainer::Continue;
 }
@@ -190,13 +190,13 @@ struct HashTable16 {
     HashEntry16* pTerminator;
 };
 
-bool BSTScatterTableKernel_GetAt_ushort_char(HashTable16* table, HashEntry16* buckets, uint32_t hash, const uint16_t* key, uint64_t* out)
+bool BSTScatterTableKernel_GetAt_ushort_char(HashTable16* table, HashEntry16* apTable, uint32_t auiHashValue, const uint16_t* aKey, uint64_t* aValue)
 {
     HashEntry16* found = 0;
-    if (buckets != 0) {
-        HashEntry16* entry = &buckets[(table->uiSize - 1) & hash];
+    if (apTable != 0) {
+        HashEntry16* entry = &apTable[(table->uiSize - 1) & auiHashValue];
         if (entry != 0 && entry->pNext != 0) {
-            uint16_t wanted = *key;
+            uint16_t wanted = *aKey;
             do {
                 if (entry->Key == wanted) {
                     found = entry;
@@ -208,7 +208,7 @@ bool BSTScatterTableKernel_GetAt_ushort_char(HashTable16* table, HashEntry16* bu
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->Value;
+        *aValue = found->Value;
     return ok;
 }
 

@@ -1174,14 +1174,14 @@ void* BSStaticStringT_1024_operator_assign(void* apArg1, void* apString)
 
 struct RefCountedPtr
 {
-    RefCountedPtr& BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const RefCountedPtr& a_rhs);
+    RefCountedPtr& BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const RefCountedPtr& aRhs);
 
     RefCountedObject* object;
 };
 
-RefCountedPtr& RefCountedPtr::BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const RefCountedPtr& a_rhs)
+RefCountedPtr& RefCountedPtr::BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const RefCountedPtr& aRhs)
 {
-    RefCountedObject* newObject = a_rhs.object;
+    RefCountedObject* newObject = aRhs.object;
     RefCountedObject* ptmp = object;
     if (newObject != ptmp) {
         if (newObject) {
@@ -1308,7 +1308,7 @@ struct Settings
     uint32_t extraB;                        // 0x34
     BSFixedString_operator_assign_ tail;       // 0x38
 
-    Settings& BSScript_PropertyTypeInfo_operator_assign(const Settings& other);
+    Settings& BSScript_PropertyTypeInfo_operator_assign(const Settings& arOther);
 };
 
 static void Assign(RefObject*& dst, RefObject* src)
@@ -1327,17 +1327,17 @@ static void Assign(RefObject*& dst, RefObject* src)
     }
 }
 
-Settings& Settings::BSScript_PropertyTypeInfo_operator_assign(const Settings& other)
+Settings& Settings::BSScript_PropertyTypeInfo_operator_assign(const Settings& arOther)
 {
-    name = other.name;
-    group = other.group;
-    value = other.value;
-    flags = other.flags;
-    Assign(first, other.first);
-    Assign(second, other.second);
-    extraA = other.extraA;
-    extraB = other.extraB;
-    tail = other.tail;
+    name = arOther.name;
+    group = arOther.group;
+    value = arOther.value;
+    flags = arOther.flags;
+    Assign(first, arOther.first);
+    Assign(second, arOther.second);
+    extraA = arOther.extraA;
+    extraB = arOther.extraB;
+    tail = arOther.tail;
     return *this;
 }
 
@@ -1764,12 +1764,12 @@ NiPoint3 NiPoint3::NiColor_operator_div(float fScalar) const
 }
 
 // @f4 0x14054b9e0  bscore/bsttuple.h:128
-int TupleUtils_FirstObjectSortingFunctor_operator_call(void* object, const float& left, const float& right)
+int TupleUtils_FirstObjectSortingFunctor_operator_call(void* object, const float& arP0, const float& arP1)
 {
     int iret = 0;
-    if (left > right)
+    if (arP0 > arP1)
         return 1;
-    if (right > left)
+    if (arP1 > arP0)
         iret = -1;
     return iret;
 }
@@ -5262,12 +5262,12 @@ extern EventHandler BSGeometrySegmentFlagData_SegmentBoneDefaultC;
 void BSGeometrySegmentFlagData_SetAllSegmentBoneNames(EventBinding* binding, EventSource* source);
 void BSGeometrySegmentFlagData_SetSegmentBoneName(EventBinding* binding, uint32_t eventCode, EventHandler* handler);
 
-void VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(EventRegistration* registration, uint32_t event)
+void VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(EventRegistration* registration, uint32_t auiPart)
 {
     if (!registration->bPartiallyLit)
         BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&registration->binding, &BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 
-    BSGeometrySegmentFlagData_SetSegmentBoneName(&registration->binding, (static_cast<uint32_t>(static_cast<uint8_t>(event)) << 16) | 0xff00,
+    BSGeometrySegmentFlagData_SetSegmentBoneName(&registration->binding, (static_cast<uint32_t>(static_cast<uint8_t>(auiPart)) << 16) | 0xff00,
                   &BSGeometrySegmentFlagData_SegmentBoneDefaultC);
     registration->bPartiallyLit = true;
 }
@@ -5482,7 +5482,7 @@ struct LockedQueue {
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_NiTexture(LockedQueue* queue, QueueNode** out)
+bool BSResource_EntryQueue_Pop_NiTexture(LockedQueue* queue, QueueNode** arpEntry)
 {
     unsigned int spins = 0;
     while (_InterlockedCompareExchange(&queue->Lock, 1, 0) != 0) {
@@ -5497,7 +5497,7 @@ bool BSResource_EntryQueue_Pop_NiTexture(LockedQueue* queue, QueueNode** out)
     bool popped;
     QueueNode* pentry = queue->pHead;
     if (pentry) {
-        *out = pentry;
+        *arpEntry = pentry;
         queue->pHead = pentry->pNext;
         pentry->pNext = 0;
         popped = true;
@@ -6921,12 +6921,12 @@ struct BSBitReader
     uint64_t uiBitOffset;
 };
 
-uint64_t BSBitReader_Read(BSBitReader* cursor, uint64_t bitCount)
+uint64_t BSBitReader_Read(BSBitReader* cursor, uint64_t auiBitCount)
 {
     uint64_t bitPos = cursor->uiBitOffset;
     uint64_t* words = cursor->pPtr;
     uint64_t uiresult = words[0] >> bitPos;
-    uint64_t uinewOffset = bitPos + bitCount;
+    uint64_t uinewOffset = bitPos + auiBitCount;
 
     if (uinewOffset > 64)
     {
@@ -6937,7 +6937,7 @@ uint64_t BSBitReader_Read(BSBitReader* cursor, uint64_t bitCount)
     cursor->uiBitOffset = uinewOffset & 63;
     cursor->pPtr = words + (uinewOffset >> 6);
 
-    uint64_t mask = (1ULL << bitCount) - 1;
+    uint64_t mask = (1ULL << auiBitCount) - 1;
     return uiresult & mask;
 }
 

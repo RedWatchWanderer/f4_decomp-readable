@@ -1528,16 +1528,16 @@ struct ChainNode
 };
 
 // The same walk for the parent's type; the linker folded its identical code into this function's.
-bool CheckTimeControllers(ChainParent* a_node, bool a_walk);
+bool CheckTimeControllers(ChainParent* apCont, bool abExcludeManagerControlled);
 
-bool CheckTimeControllers(ChainNode* a_node, bool a_walk)
+bool CheckTimeControllers(ChainNode* apCont, bool abExcludeManagerControlled)
 {
-	if (a_node)
+	if (apCont)
 	{
-		if (a_walk)
+		if (abExcludeManagerControlled)
 		{
-			if (a_node->PassesThrough() || a_node->IsNiControllerManager())
-				return CheckTimeControllers(a_node->m_parent, a_walk);
+			if (apCont->PassesThrough() || apCont->IsNiControllerManager())
+				return CheckTimeControllers(apCont->m_parent, abExcludeManagerControlled);
 		}
 		return true;
 	}
@@ -5405,10 +5405,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESObjectREFR_lambda_c964a0fa_operator_call(const uint32_t& key, void* const& item)
+bool TESObjectREFR_lambda_c964a0fa_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -5586,9 +5586,9 @@ bool TESObjectREFR_lambda_705518d7_helper_func_cdecl(ManagedObject* const& aHand
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool TESObjectREFR_lambda_93352f54_operator_call(void*, void** handle)
+bool TESObjectREFR_lambda_93352f54_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -7132,12 +7132,12 @@ struct LocalDebugNameFunctor {
 };
 void BSInputEnableManager_AllocateNewLayerImpl(void* a, void* b, LocalDebugNameFunctor* functor);
 
-void BSInputEnableManager_AllocateNewLayer_lambda_9011be17(void* a, void* b, void* capture)
+void BSInputEnableManager_AllocateNewLayer_lambda_9011be17(void* a, void* arpNewLayer, void* arFunctor)
 {
     LocalDebugNameFunctor functor;
     functor.vftable = BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable;
-    functor.capture = capture;
-    BSInputEnableManager_AllocateNewLayerImpl(a, b, &functor);
+    functor.capture = arFunctor;
+    BSInputEnableManager_AllocateNewLayerImpl(a, arpNewLayer, &functor);
 }
 
 // @f4 0x14041a3a0  bscore/BSCRC32.h:107
@@ -7203,15 +7203,15 @@ struct HandleMap
 void BSTScatterTableKernel_DestructEntry_TESObjectREFR(HandleMapEntry* entry);
 
 // description (ours): (removes the entry with the given key from a chained hash map)
-bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(HandleMap* map, HandleMapEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        HandleMapEntry* pentry = &entries[hash & (map->capacity - 1)];
+    if (apTable) {
+        HandleMapEntry* pentry = &apTable[auiHashValue & (map->capacity - 1)];
         if (pentry->pNext) {
             HandleMapEntry* previous = 0;
             do {
-                if (pentry->Key == *key) {
+                if (pentry->Key == *arKey) {
                     removed = true;
                     HandleMapEntry* pfree = pentry->pNext;
                     if (pfree == map->sentinel) {
@@ -7591,15 +7591,15 @@ int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR(BSTArray
 }   // namespace ns_Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR
 
 // @f4 0x14041b0b0  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -9419,10 +9419,10 @@ struct ElemArray {  // src: reasoned
     uint32_t unk14;
     uint32_t iSize;
 
-    int32_t BSTArray_ForEach_CALCED_OBJECT(void* visitor) const;  // src: reasoned
+    int32_t BSTArray_ForEach_CALCED_OBJECT(void* functor) const;  // src: reasoned
 };
 
-int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* visitor) const {
+int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* functor) const {
     const Elem88* last = nullptr;
     const Elem88* it = nullptr;
     if (iSize != 0) {
@@ -9431,7 +9431,7 @@ int32_t ElemArray::BSTArray_ForEach_CALCED_OBJECT(void* visitor) const {
     }
     int32_t res = 1;
     for (; it != last; ++it) {
-        res = AddCalcedObjectToInventoryFunctor_operator_call(visitor, it);
+        res = AddCalcedObjectToInventoryFunctor_operator_call(functor, it);
         if (res != 1) {
             break;
         }
@@ -18149,14 +18149,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* value);
+    bool BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* aValue);
 };
 
 // src: PC_PDB_2019 0x140422bd0
-bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -18173,11 +18173,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntr
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrAudioUtils(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrAudioUtils(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -18552,16 +18552,16 @@ struct TraversalVisitor;
 int TESObjectREFR_lambda_6436565b_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = TESObjectREFR_lambda_6436565b_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = TESObjectREFR_lambda_6436565b_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -21117,7 +21117,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-BGSDecalGroup::BGSDecalGroup(bool permanent, bool skinned) : bPermanentGroup(permanent), bManualSaveLoad(skinned)
+BGSDecalGroup::BGSDecalGroup(bool abPermanent, bool abManualSaveLoad) : bPermanentGroup(abPermanent), bManualSaveLoad(abManualSaveLoad)
 {
 }
 }   // namespace ns_BGSDecalGroup_ctor

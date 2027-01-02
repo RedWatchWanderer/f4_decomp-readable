@@ -6802,9 +6802,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1421c2340
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_NetConnection(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_NetConnection(UnboxArgV2* self, VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -13735,15 +13735,15 @@ struct Dest
 
 void Scaleform_GFx_AS3_Value_Convert2String_ASString(Dest* dest, uint32_t* unused, uint32_t* source);
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_AS3Constructor(URLRequestHeader* source, uint32_t count, Dest* argv)
+void Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_AS3Constructor(URLRequestHeader* source, uint32_t argc, Dest* argv)
 {
-    if (count < 1)
+    if (argc < 1)
         return;
 
     uint32_t unused;
     Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &unused, &source->field40);
 
-    if (count >= 2)
+    if (argc >= 2)
         Scaleform_GFx_AS3_Value_Convert2String_ASString((Dest*)((uint8_t*)argv + 0x20), &unused, &source->field48);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_AS3Constructor
@@ -16303,9 +16303,9 @@ struct Range
 
 void Scaleform_ArrayData_Resize_Object(void* self, uint64_t value);
 
-void Scaleform_ArrayBase_PopBack_Instances(Range* range, uint64_t value)
+void Scaleform_ArrayBase_PopBack_Instances(Range* range, uint64_t count)
 {
-    Scaleform_ArrayData_Resize_Object(range, range->Data_Size - value);
+    Scaleform_ArrayData_Resize_Object(range, range->Data_Size - count);
 }
 
 // @f4 0x1421c7e10  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:201

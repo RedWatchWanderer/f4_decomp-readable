@@ -3460,7 +3460,7 @@ template void BSTDefaultScatterTable<TESObjectREFR*, BSTArray<BSTTuple3<TESObjec
 template void BSTSet<PowerUtils::GridConnection>::TableBase::Rehash();
 
 // @f4 0x14024a470  bscore/BSTArray.inl:1040
-void BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3468,13 +3468,13 @@ void BSTArray_unsigned_int_BSTArrayHeapAllocator_Remove(void* storage, uint32_t 
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 4);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 4);
+        array->elements.size -= aiHowMany;
     }
 }
 
@@ -9517,9 +9517,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* apArg2, unsigned __int64)
+void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(apArg2, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 
 // @f4 0x1402531b0  VC/xmemory0:585

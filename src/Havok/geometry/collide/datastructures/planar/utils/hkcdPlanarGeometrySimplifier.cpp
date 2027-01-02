@@ -913,9 +913,9 @@ struct PolyMtlPair {
 template void hkArray<ns_hkArray_clearAndDeallocate_PolyMtlPair::PolyMtlPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ff0e10  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:81
-bool hkndPlanarSimplificationImpl_EdgePolyPair_edgeLess(const unsigned* left, const unsigned* right)
+bool hkndPlanarSimplificationImpl_EdgePolyPair_edgeLess(const unsigned* pairA, const unsigned* pairB)
 {
-    return (*left & ~(1u << 28)) < (*right & ~(1u << 28));
+    return (*pairA & ~(1u << 28)) < (*pairB & ~(1u << 28));
 }
 
 // @f4 0x141ff0e30  Havok/common/base/container/array/hkarray.h:351

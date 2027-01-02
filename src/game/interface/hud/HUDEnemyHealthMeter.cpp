@@ -257,10 +257,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisp
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDEnemyHealthDisplayEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDEnemyHealthDisplayEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEnemyHealthDisplayEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDEnemyHealthDisplayEvent, aArg1);
     }
 }
 

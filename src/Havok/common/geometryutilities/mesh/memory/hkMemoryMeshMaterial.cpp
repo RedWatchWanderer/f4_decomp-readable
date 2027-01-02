@@ -129,9 +129,9 @@ struct Object
 
 void hkVertexFormat_operator_assign(void*, void*, void*, void*);
 
-void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* apArg2, void* apArg3, void* apArg4)
+void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* apArg2, void* format, void* compatibleFormat)
 {
-    hkVertexFormat_operator_assign(apArg4, apArg3, apArg3, apArg4);
+    hkVertexFormat_operator_assign(compatibleFormat, format, format, compatibleFormat);
     apArg2->m_enum = 0;
     return apArg2;
 }
@@ -323,12 +323,12 @@ struct Matrix
     __m128 m_emissiveColor;
 };
 
-void hkMemoryMeshMaterial_getColors(const Matrix* src, __m128* out0, __m128* out1, __m128* out2, __m128* out3)
+void hkMemoryMeshMaterial_getColors(const Matrix* src, __m128* diffuse, __m128* ambient, __m128* specular, __m128* emissive)
 {
-    *out0 = src->m_diffuseColor;
-    *out1 = src->m_ambientColor;
-    *out2 = src->m_specularColor;
-    *out3 = src->m_emissiveColor;
+    *diffuse = src->m_diffuseColor;
+    *ambient = src->m_ambientColor;
+    *specular = src->m_specularColor;
+    *emissive = src->m_emissiveColor;
 }
 
 // @f4 0x141f59fb0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:134
@@ -340,13 +340,13 @@ struct Target {
     __m128 m_emissiveColor;
 };
 
-void hkMemoryMeshMaterial_setColors(Target* target, const __m128* a, const __m128* b,
-                   const __m128* c, const __m128* d)
+void hkMemoryMeshMaterial_setColors(Target* target, const __m128* diffuse, const __m128* ambient,
+                   const __m128* specular, const __m128* emissive)
 {
-    target->m_diffuseColor = *a;
-    target->m_ambientColor = *b;
-    target->m_specularColor = *c;
-    target->m_emissiveColor = *d;
+    target->m_diffuseColor = *diffuse;
+    target->m_ambientColor = *ambient;
+    target->m_specularColor = *specular;
+    target->m_emissiveColor = *emissive;
 }
 
 // @f4 0x141f5a1f0  Havok/common/base/container/array/hkArrayUtil.inl:52
@@ -540,14 +540,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkMemoryMeshMaterial_operator_delete(GameObject* object, uint64_t index)
+void hkMemoryMeshMaterial_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f5a630  Havok/common/geometryutilities/mesh/hkMeshShape.h:43
@@ -555,14 +555,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkMeshMaterial_operator_delete(GameObject* object, uint64_t index)
+void hkMeshMaterial_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f5a680  Havok/common/base/types/hkrefptr.inl:109
@@ -727,7 +727,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkRefPtr_hkMeshTexture_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkRefPtr_hkMeshTexture_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -735,7 +735,7 @@ LocalHashSlot* hkArrayBase_hkRefPtr_hkMeshTexture_reserve(LocalHashTable* table,
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 8);
     }
     else
     {
@@ -849,9 +849,9 @@ int BGSActionData::hkMeshMaterial_getUserData() {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkRefPtr_hkMeshTexture_insertAt(void*, void*, int, void*);
 
-void hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt(void* apArg1, int apArg2, void* apArg3)
+void hkArray_hkRefPtr_hkMeshTexture_hkContainerHeapAllocator_insertAt(void* apArg1, int i, void* e)
 {
-    hkArrayBase_hkRefPtr_hkMeshTexture_insertAt(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
+    hkArrayBase_hkRefPtr_hkMeshTexture_insertAt(apArg1, hkContainerHeapAllocator_s_alloc, i, e);
 }
 
 // @f4 0x141f5b0c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.h:84

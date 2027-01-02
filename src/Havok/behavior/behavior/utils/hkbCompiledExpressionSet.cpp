@@ -940,13 +940,13 @@ struct hkStringBuf
     uint32_t m_string_m_size;
 };
 
-bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* self, const hkStringBuf& expression, int32_t index)
+bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* self, const hkStringBuf& expression, int32_t currIndex)
 {
     int32_t limit = (int32_t)expression.m_string_m_size - 2;
-    if (index > limit)
+    if (currIndex > limit)
         return false;
 
-    uint8_t ch = expression.m_string_m_data[index];
+    uint8_t ch = expression.m_string_m_data[currIndex];
     uint8_t bytes[2];
     bytes[1] = 0;
     bytes[0] = ch;
@@ -1319,16 +1319,16 @@ void hkArrayUtil_destruct_hkbCompiledExpressionSet_Token()
 
 // @f4 0x141a65a50  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkbCompiledExpressionSet_Token: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_hkbCompiledExpressionSet_Token(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_hkbCompiledExpressionSet_Token(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x141a65a60  Havok/common/base/algorithm/sort/hkSort.h:20
-void hkAlgorithm_swap_float(float* a, float* b)
+void hkAlgorithm_swap_float(float* x, float* y)
 {
-    float temp = *a;
-    *a = *b;
-    *b = temp;
+    float temp = *x;
+    *x = *y;
+    *y = temp;
 }
 
 // @f4 0x141a65a70  Havok/common/base/container/array/hkarray.h:308
@@ -1507,14 +1507,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCompiledExpressionSet_operator_delete(GameObject* object, uint64_t index)
+void hkbCompiledExpressionSet_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a65cf0
@@ -1603,7 +1603,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -1611,7 +1611,7 @@ LocalHashSlot* hkArrayBase_hkbCompiledExpressionSet_Token_reserve(LocalHashTable
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 8);
     }
     else
     {

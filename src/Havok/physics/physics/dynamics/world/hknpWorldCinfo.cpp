@@ -220,13 +220,13 @@ struct PhysicsConfiguration
     ResourceReference m_collisionFilter;
     ResourceReference m_shapeTagCodec;
 
-    PhysicsConfiguration* hknpWorldCinfo_ctor_2(const PhysicsConfiguration& source);
+    PhysicsConfiguration* hknpWorldCinfo_ctor_2(const PhysicsConfiguration& other);
 };
 
 void hknpWorldCinfo_ctor(PhysicsConfiguration* configuration);
 void hknpWorldCinfo_operator_assign(PhysicsConfiguration* configuration, const PhysicsConfiguration& source);
 
-PhysicsConfiguration* PhysicsConfiguration::hknpWorldCinfo_ctor_2(const PhysicsConfiguration& source)
+PhysicsConfiguration* PhysicsConfiguration::hknpWorldCinfo_ctor_2(const PhysicsConfiguration& other)
 {
     m_materialLibrary = ResourceReference();
     m_motionPropertiesLibrary = ResourceReference();
@@ -235,7 +235,7 @@ PhysicsConfiguration* PhysicsConfiguration::hknpWorldCinfo_ctor_2(const PhysicsC
     m_collisionFilter = ResourceReference();
     m_shapeTagCodec = ResourceReference();
     hknpWorldCinfo_ctor(this);
-    hknpWorldCinfo_operator_assign(this, source);
+    hknpWorldCinfo_operator_assign(this, other);
     return this;
 }
 
@@ -294,13 +294,13 @@ struct hknpWorldCinfo {
     __m128 m_broadPhaseAabb_m_min;
     __m128 m_broadPhaseAabb_m_max;
 
-    void setBroadPhaseSize(float afSide);
+    void setBroadPhaseSize(float side);
 };
 
 // src: PC_PDB_2019 0x1416a44e0
-void hknpWorldCinfo::setBroadPhaseSize(float afSide)
+void hknpWorldCinfo::setBroadPhaseSize(float side)
 {
-    float fHalf = afSide * 0.5f;
+    float fHalf = side * 0.5f;
     float fNegHalf = -fHalf;
     m_broadPhaseAabb_m_min = _mm_setr_ps(fNegHalf, fNegHalf, fNegHalf, 0.0f);
     m_broadPhaseAabb_m_max = _mm_setr_ps(fHalf, fHalf, fHalf, 0.0f);

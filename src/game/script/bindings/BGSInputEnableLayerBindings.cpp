@@ -594,9 +594,9 @@ void GameScript_mem_InputEnableLayer_IsSneakingEnabled(void*, void*, const BSInp
 // @f4 0x1413d0680  game/script/bindings/BGSInputEnableLayerBindings.cpp:460
 // src: STRING "InputEnableLayer" (the script object type name it passes); reasoned name. It forwards the type id 0xA4 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
+void GameScript_BindBSInputEnableLayerTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA4, "InputEnableLayer");
 }
 
@@ -1215,9 +1215,9 @@ bool BGSInputEnableLayerBindings_lambda_3c72d18f_operator_call(unsigned int* apV
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSInputEnableLayerBindings_lambda_ed76cdc4_operator_call(void*, void** handle)
+bool BGSInputEnableLayerBindings_lambda_ed76cdc4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

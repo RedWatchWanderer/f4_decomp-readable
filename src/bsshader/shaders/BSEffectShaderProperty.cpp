@@ -455,11 +455,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void BSShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* stream) throw();
 
-void BSEffectShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* stream) {
+void BSEffectShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* kStream) {
     const unsigned int kShaderPropertyContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderPropertyContext;
-    BSShaderProperty_PostLinkObject(property, stream);
+    BSShaderProperty_PostLinkObject(property, kStream);
     etMemContextS = previousContext;
 }
 

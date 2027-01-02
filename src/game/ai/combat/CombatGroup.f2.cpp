@@ -569,12 +569,12 @@ struct CombatTarget
 unsigned __int64 Actor_GetActorHandle(unsigned __int64, void*);
 CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(unsigned __int64, unsigned __int64);
 
-unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsigned __int64 apTarget)
 {
 	Local10 kLocal10;
-	if (auiArg1)
+	if (apTarget)
 	{
-	unsigned __int64 actorHandle = Actor_GetActorHandle(auiArg1, &kLocal10);
+	unsigned __int64 actorHandle = Actor_GetActorHandle(apTarget, &kLocal10);
 	CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
 	if (pcombatTarget)
 	{
@@ -702,15 +702,15 @@ class CombatGroup
 {
 public:
     CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* key);
-    bool CombatGroup_GetTargetIdentified(Source* source);
+    bool CombatGroup_GetTargetIdentified(Source* apTarget);
 };
 
-bool CombatGroup::CombatGroup_GetTargetIdentified(Source* source)
+bool CombatGroup::CombatGroup_GetTargetIdentified(Source* apTarget)
 {
-    if (source)
+    if (apTarget)
     {
         uint32_t tmp;
-        CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(source, &tmp));
+        CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(apTarget, &tmp));
         if (pcombatTarget && real_ff7fffff != pcombatTarget->fLastDetectedTimeStamp)
             return true;
     }
@@ -723,14 +723,14 @@ extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" layout::CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* arg);
 extern "C" float real_ff7fffff;
 
-extern "C" bool CombatGroup_GetTargetHostile(void* self, void* arg)
+extern "C" bool CombatGroup_GetTargetHostile(void* self, void* apTarget)
 {
-    if (arg == nullptr) {
+    if (apTarget == nullptr) {
         return false;
     }
     {
         void* out;
-        void* r = Actor_GetActorHandle(arg, &out);
+        void* r = Actor_GetActorHandle(apTarget, &out);
         layout::CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, r);
         if (pcombatTarget == nullptr || -FLT_MAX == pcombatTarget->fLastAttackTimeStamp.fTimeStamp) return false;
     }
@@ -2176,9 +2176,9 @@ struct SquaredLengthOwner {
 float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source, const NiPoint3&);   // a squared length
 
 // src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_NiPoint3 for the owner's source.
-float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner, const NiPoint3& arArg2)
+float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* arArg1, const NiPoint3& arArg2)
 {
-    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source, arArg2));
+    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(arArg1->source, arArg2));
 }
 
 // @f4 0x141034950  bscore/bstarrayalg.h:197

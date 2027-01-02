@@ -62,9 +62,9 @@ namespace BSResource { struct ID; }
 
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -3108,27 +3108,27 @@ void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext*
 
 // @f4 0x14066e160  bscore/bstintrusiverbtree.h:45
 // src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* node) {
+const uintptr_t* BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(const uintptr_t* apNode) {
     const uintptr_t* result = nullptr;
-    if (node) {
-        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[3]);
+    if (apNode) {
+        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(apNode[3]);
         if (branch) {
             const uintptr_t* child = reinterpret_cast<const uintptr_t*>(branch[2]);
             if (child) {
                 do {
-                    node = child;
+                    apNode = child;
                     child = reinterpret_cast<const uintptr_t*>(child[2]);
                 } while (child);
-                return node;
+                return apNode;
             }
             return branch;
         }
-        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(node[5] & ~uintptr_t(1));
+        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(apNode[5] & ~uintptr_t(1));
         while (parent && !result) {
-            if (parent[2] == reinterpret_cast<uintptr_t>(node)) {
+            if (parent[2] == reinterpret_cast<uintptr_t>(apNode)) {
                 result = parent;
             } else {
-                node = parent;
+                apNode = parent;
                 parent = reinterpret_cast<const uintptr_t*>(parent[5] & ~uintptr_t(1));
             }
         }
@@ -3399,22 +3399,22 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleTy
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2
 
 // @f4 0x14066e630  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_right;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_right;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_right) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_right) {
         RbNode* y = n->m_right;
         RbNode* middle = y->m_left;
         unsigned __int64 parent = n->m_parentColor;
@@ -3428,38 +3428,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_left == n)
             ((RbNode*)parent)->m_left = y;
         else
             ((RbNode*)parent)->m_right = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_left;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_left;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_right;
-    l->m_right = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_right = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_left = lr;
+    apGrandparent->m_left = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_right == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_right == apGrandparent)
         ((RbNode*)parent2)->m_right = l;
     else
         ((RbNode*)parent2)->m_left = l;
@@ -3469,22 +3469,22 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x14066e780  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_left;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BSFaceGenDB_2(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_left;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_left) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_left) {
         RbNode* y = n->m_left;
         RbNode* middle = y->m_right;
         unsigned __int64 parent = n->m_parentColor;
@@ -3498,38 +3498,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_right == n)
             ((RbNode*)parent)->m_right = y;
         else
             ((RbNode*)parent)->m_left = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_right;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_right;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_left;
-    l->m_left = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_left = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_right = lr;
+    apGrandparent->m_right = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_left == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_left == apGrandparent)
         ((RbNode*)parent2)->m_left = l;
     else
         ((RbNode*)parent2)->m_right = l;
@@ -3549,25 +3549,25 @@ struct TaggedTreeNode {
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
+void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pnewRotationRoot = node->right;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->ParentAndBlack & ~colorMask);
+    TaggedTreeNode* pnewRotationRoot = apNode->right;
+    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->ParentAndBlack & ~colorMask);
     TaggedTreeNode* middle = pnewRotationRoot->left;
 
-    pnewRotationRoot->left = node;
-    node->ParentAndBlack &= colorMask;
-    node->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
-    node->right = middle;
+    pnewRotationRoot->left = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    apNode->right = middle;
     if (middle) {
         middle->ParentAndBlack &= colorMask;
-        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(node);
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        root = pnewRotationRoot;
-    } else if (parent->left == node) {
+        arpTreeRoot = pnewRotationRoot;
+    } else if (parent->left == apNode) {
         parent->left = pnewRotationRoot;
     } else {
         parent->right = pnewRotationRoot;
@@ -3589,23 +3589,23 @@ struct StreamRequest   // the members used here
 };
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
-    StreamRequest* pnewRotationRoot = node->pLeft;
-    const uintptr_t oldParentAndColor = node->ParentAndBlack;
+void RotateTreeRightWithParentTagAt28(uintptr_t* arpTreeRoot, StreamRequest* apNode) {
+    StreamRequest* pnewRotationRoot = apNode->pLeft;
+    const uintptr_t oldParentAndColor = apNode->ParentAndBlack;
     StreamRequest* moved = pnewRotationRoot->pRight;
-    pnewRotationRoot->pRight = node;
-    node->ParentAndBlack = (node->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->pRight = apNode;
+    apNode->ParentAndBlack = (apNode->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->pLeft = moved;
+    apNode->pLeft = moved;
     if (moved) {
         StreamRequest* child = moved;
-        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->ParentAndBlack = (child->ParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     StreamRequest* replacement = pnewRotationRoot;
-    StreamRequest* original = node;
+    StreamRequest* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
         parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -7450,14 +7450,14 @@ struct FR2Vect3TCFloat;  // FR2Vect3TC<float>
 
 // BSTArray<FR2Vect3TC<float>, BSTArrayHeapAllocator>
 struct FR2Vect3TCFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+    void Clear(bool abFreeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
 };
 
 // Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void FR2Vect3TCFloatArray::Clear(bool freeMemory)
+void FR2Vect3TCFloatArray::Clear(bool abFreeMemory)
 {
     if (data) {
-        if (freeMemory) {
+        if (abFreeMemory) {
             Deallocate();
         }
         size = 0;
@@ -8715,7 +8715,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_e1fd40ef(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_CoordData(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_CoordData(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -8732,7 +8732,7 @@ bool BSResource_EntryDBBase_GetEntry_CoordData(Owner* owner, void* arNameID, voi
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_CoordData
@@ -8771,10 +8771,10 @@ struct ResourceLoader
         return reinterpret_cast<ResourceCache*>(reinterpret_cast<uint8_t*>(this) + 0x80);
     }
 
-    bool BSResource_EntryDBBase_GetEntry_TRI(const ResourceId& id, Resource*& result, bool queueLoad);
+    bool BSResource_EntryDBBase_GetEntry_TRI(const ResourceId& arNameID, Resource*& arpEntry, bool abCreateIfNotExist);
 };
 
-bool ResourceLoader::BSResource_EntryDBBase_GetEntry_TRI(const ResourceId& arNameID, Resource*& result, bool abCreateIfNotExist)
+bool ResourceLoader::BSResource_EntryDBBase_GetEntry_TRI(const ResourceId& arNameID, Resource*& arpEntry, bool abCreateIfNotExist)
 {
     Resource* pentry;
     if (abCreateIfNotExist)
@@ -8797,7 +8797,7 @@ bool ResourceLoader::BSResource_EntryDBBase_GetEntry_TRI(const ResourceId& arNam
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(lock.registry);
         }
     }
-    result = pentry;
+    arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_TRI
@@ -9817,27 +9817,27 @@ struct EntryDBBase {
     uint8_t pad0[0x100];
     uint8_t kStreamer[8];
 
-    uint32_t QueueToStreamer(const char* apPath, Entry* apEntry, uint32_t auiPriority, const CArgs& arArgs);
+    uint32_t QueueToStreamer(const char* apNameText, Entry* apEntry, uint32_t aPriority, const CArgs& arUserArgs);
 };
 
 // Queues a resource entry to the streamer or loads it synchronously if the streamer queue is full.
 // src: PC_PDB_2019 0x140675760
-uint32_t EntryDBBase::QueueToStreamer(const char* apPath, Entry* apEntry, uint32_t auiPriority, const CArgs& arArgs) {
+uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, uint32_t aPriority, const CArgs& arUserArgs) {
     BSFixedString tmp;
-    BSFixedString* pTmp = BSFixedString_ctor_char(&tmp, apPath);
+    BSFixedString* pTmp = BSFixedString_ctor_char(&tmp, apNameText);
 
     CArgs local;
-    BSFixedString_ctor_2(&local.str0, &arArgs.str0);
-    local.f8 = arArgs.f8;
-    local.bC = arArgs.bC;
-    local.bD = arArgs.bD;
-    local.bE = arArgs.bE;
+    BSFixedString_ctor_2(&local.str0, &arUserArgs.str0);
+    local.f8 = arUserArgs.f8;
+    local.bC = arUserArgs.bC;
+    local.bD = arUserArgs.bD;
+    local.bE = arUserArgs.bE;
     BSFixedString_ctor_2(&local.str, pTmp);
     BSFixedString_dtor(&tmp);
 
-    uint32_t popPriority = auiPriority ? (auiPriority - 1) : 0;
+    uint32_t popPriority = aPriority ? (aPriority - 1) : 0;
     uint32_t eresult = 6;
-    while (!BSResource_Streamer_Request_TRI(kStreamer, apEntry, auiPriority, &local)) {
+    while (!BSResource_Streamer_Request_TRI(kStreamer, apEntry, aPriority, &local)) {
         if (!BSResource_EntryDBBase_PopIfSameOrBetter_TRI(this, popPriority, true)) {
             BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(this, apEntry, &local, 0);
             eresult = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;

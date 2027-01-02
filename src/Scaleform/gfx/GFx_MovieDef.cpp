@@ -2669,7 +2669,7 @@ struct Node {
     uint32_t unk14;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_uint_FixedSizeHash(void** containerPtr, uint32_t* keyPtr, uint64_t hashValue)
+int64_t Scaleform_HashSetBase_findIndexCore_uint_FixedSizeHash(void** containerPtr, uint32_t* key, uint64_t hashValue)
 {
     uint64_t* entries = (uint64_t*)*containerPtr;
     int64_t result = hashValue;
@@ -2679,7 +2679,7 @@ int64_t Scaleform_HashSetBase_findIndexCore_uint_FixedSizeHash(void** containerP
     {
         for (;;)
         {
-            if (node->key == hashValue && node->value == *keyPtr)
+            if (node->key == hashValue && node->value == *key)
                 return result;
 
             int64_t next = node->next;
@@ -5292,13 +5292,13 @@ struct Handle
     TargetObject* pLoadData;
 };
 
-Handle* Scaleform_GFx_MovieDataDef_LoadTaskData_ResourceLocker_ctor(Handle* handle, TargetObject* target)
+Handle* Scaleform_GFx_MovieDataDef_LoadTaskData_ResourceLocker_ctor(Handle* handle, TargetObject* ploadData)
 {
     handle->pLoadData = 0;
-    if (target->LoadState < 2)
+    if (ploadData->LoadState < 2)
     {
-        handle->pLoadData = target;
-        EnterCriticalSection(&target->ResourceLock);
+        handle->pLoadData = ploadData;
+        EnterCriticalSection(&ploadData->ResourceLock);
     }
     return handle;
 }
@@ -8741,9 +8741,9 @@ int64_t Scaleform_FixedSizeHash_Scaleform_GFx_ResourceId_operator_call(uint64_t 
 }
 
 // @f4 0x1421f5630  Scaleform/gfx/GFx_Resource.h:157
-uint64_t Scaleform_GFx_ResourceId_HashOp_operator_call(void* unused, layout::ResourceId* value)
+uint64_t Scaleform_GFx_ResourceId_HashOp_operator_call(void* unused, layout::ResourceId* idref)
 {
-    uint32_t v = value->Id;
+    uint32_t v = idref->Id;
     return (v >> 8) ^ (uint64_t)v;
 }
 
@@ -13796,10 +13796,10 @@ struct UnkObject {
     uint32_t Value_First;
 };
 
-uint64_t Scaleform_HashsetNodeEntry_GetCachedHash_GFx(UnkObject* obj, uint64_t mask)
+uint64_t Scaleform_HashsetNodeEntry_GetCachedHash_GFx(UnkObject* obj, uint64_t maskValue)
 {
     uint32_t value = obj->Value_First;
-    return ((uint64_t)value >> 8 ^ value) & mask;
+    return ((uint64_t)value >> 8 ^ value) & maskValue;
 }
 
 // @f4 0x1421f95a0  Scaleform/kernel/sf_array.h:100
@@ -17758,9 +17758,9 @@ bool Scaleform_GFx_GFxMovieDefImplKeyInterface_KeyEquals(void* key, Node* hdata,
 // @f4 0x1421fc020  Scaleform/kernel/SF_Atomic.h:722
 // Scaleform_AtomicOps_unsigned_int_Load_Acquire: reads a 32-bit value at the object's first field and
 // returns it.
-int Scaleform_AtomicOps_unsigned_int_Load_Acquire(int* self)
+int Scaleform_AtomicOps_unsigned_int_Load_Acquire(int* p)
 {
-    return *self;
+    return *p;
 }
 
 // @f4 0x1421fc030  Scaleform/kernel/SF_Atomic.h:722

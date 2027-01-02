@@ -86,28 +86,28 @@ struct ContainerMenuBase {
     char unknown[0x40];
     Scaleform::GFx::Movie* pUIMovie;
 
-    int IMenu_ProcessMessage(ContainerMessage* message);
+    int IMenu_ProcessMessage(ContainerMessage* arMessage);
 };
 
 void IMenu_RefreshPlatform(ContainerMenuBase* menu, ContainerMessage* message);
 int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, Scaleform::GFx::Movie* movie,
                    IUIMessageData* data);
 
-int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
+int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* arMessage)
 {
-    switch (message->eType) {
+    switch (arMessage->eType) {
     case 1:
     case 3:
         return UIMR_HANDLED;
     case 5: {
         Scaleform::GFx::Movie* view = pUIMovie;
-        IUIMessageData* data = message->QData();
+        IUIMessageData* data = arMessage->QData();
         return IMenu_ProcessScaleformEvent(this, view, data);
     }
     case 7:
         return UIMR_PASS_ON;
     case 11:
-        IMenu_RefreshPlatform(this, message);
+        IMenu_RefreshPlatform(this, arMessage);
         return UIMR_PASS_ON;
     default:
         return UIMR_PASS_ON;

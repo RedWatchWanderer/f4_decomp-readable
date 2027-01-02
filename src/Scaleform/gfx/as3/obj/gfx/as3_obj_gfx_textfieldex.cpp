@@ -4664,9 +4664,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x14240d460
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_ASString(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_ASString(UnboxArgV2* self, VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -4780,9 +4780,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x14240d9b0
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ASString(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ASString(UnboxArgV2* self, VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -4849,13 +4849,13 @@ struct Scaleform_GFx_AS3_UnboxArgV2 {
     void* a0;         // 0x10
     uint32_t a1;      // 0x18
 
-    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(Scaleform::GFx::AS3::VM& vm, Value& result, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defaults);
+    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(Scaleform::GFx::AS3::VM& vm, Value& result, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da);
 };
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(Scaleform::GFx::AS3::VM& machine, Value& out, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(Scaleform::GFx::AS3::VM& machine, Value& result, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da)
 {
     Vm = &machine;
-    r = &out;
+    r = &result;
     a0 = da.a0;
     if (argc != 0) {
         Value converted;
@@ -4912,14 +4912,14 @@ struct Scaleform_GFx_AS3_UnboxArgV2
     void* value;                // 0x10
     char* member;               // 0x18
 
-    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Instances_fl_text_TextField(void* ownerIn, void* secondIn, uint32_t count, Value* extra, Settings* settings);
+    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Instances_fl_text_TextField(void* vm, void* result, uint32_t argc, Value* argv, Settings* da);
 };
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_Instances_fl_text_TextField(void* vm, void* secondIn, uint32_t argc, Value* argv, Settings* da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_Instances_fl_text_TextField(void* vm, void* result, uint32_t argc, Value* argv, Settings* da)
 {
     Value* e = argv;
     Vm = vm;
-    r = secondIn;
+    r = result;
     value = da->value;
     if (argc)
     {
@@ -5033,9 +5033,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x14240dc60
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_ASString(UnboxArgV2* self, Scaleform_GFx_AS3_VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_ASString(UnboxArgV2* self, Scaleform_GFx_AS3_VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -6287,9 +6287,9 @@ struct Scaleform_GFx_AS3_UnboxArgV3
 void Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(Scaleform_GFx_AS3_UnboxArgV3* self, VM* a, void* b, uint32_t c, LocalC* d, Scaleform_GFx_AS3_DefArgs3_double_double_bool* e);
 uint8_t Scaleform_GFx_AS3_Value_Convert2Boolean(void* sub);
 
-Scaleform_GFx_AS3_UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_DisplayObject(Scaleform_GFx_AS3_UnboxArgV3* self, VM* vm, void* b, uint32_t argc, LocalC* argv, Scaleform_GFx_AS3_DefArgs3_double_double_bool* da)
+Scaleform_GFx_AS3_UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_DisplayObject(Scaleform_GFx_AS3_UnboxArgV3* self, VM* vm, void* result, uint32_t argc, LocalC* argv, Scaleform_GFx_AS3_DefArgs3_double_double_bool* da)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(self, vm, b, argc, argv, da);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(self, vm, result, argc, argv, da);
     self->result = da->value;
     if (!vm->HandleException && argc > 2)
         self->result = Scaleform_GFx_AS3_Value_Convert2Boolean(argv->sub);

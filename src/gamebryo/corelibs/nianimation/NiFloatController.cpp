@@ -90,10 +90,10 @@ void NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* p
 void NiTimeController_LoadBinary(void*, void*);
 void NiStream_ReadLinkID(void*);
 
-void NiFloatController_LoadBinary(void* apArg1, void* apArg2)
+void NiFloatController_LoadBinary(void* apArg1, void* stream)
 {
-    NiTimeController_LoadBinary(apArg1, apArg2);
-    NiStream_ReadLinkID(apArg2);
+    NiTimeController_LoadBinary(apArg1, stream);
+    NiStream_ReadLinkID(stream);
 }
 
 // @f4 0x141c56740  gamebryo/corelibs/nianimation/NiFloatController.cpp:101

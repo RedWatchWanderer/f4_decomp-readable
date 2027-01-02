@@ -284,12 +284,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    bool NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* pkInterpolator);
 };
 
-bool Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiBlendFloatInterpolator_InterpolatorIsCorrectType(Inner* pkInterpolator)
 {
-    return a_object->IsFloatValueSupported();
+    return pkInterpolator->IsFloatValueSupported();
 }
 
 // @f4 0x141c256d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155

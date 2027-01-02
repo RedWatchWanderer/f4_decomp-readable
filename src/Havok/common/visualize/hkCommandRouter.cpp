@@ -24,11 +24,11 @@ struct Target;
 
 void hkMultiMap_insert_uint64_hkMultiMapOperations(Target* target, uint8_t value, Source* source);
 
-void hkCommandRouter_registerProcess(Target* target, Source* source)
+void hkCommandRouter_registerProcess(Target* target, Source* handler)
 {
     void* data = 0;
     uint32_t count = 0;
-    source->getConsumableCommands(&data, &count);
+    handler->getConsumableCommands(&data, &count);
 
     int i = 0;
     if ((int)count > 0)
@@ -36,7 +36,7 @@ void hkCommandRouter_registerProcess(Target* target, Source* source)
         do
         {
             uint8_t value = ((uint8_t*)data)[i];
-            hkMultiMap_insert_uint64_hkMultiMapOperations((Target*)((char*)target + 0x10), value, source);
+            hkMultiMap_insert_uint64_hkMultiMapOperations((Target*)((char*)target + 0x10), value, handler);
             ++i;
         } while (i < (int)count);
     }
@@ -178,14 +178,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkReplayStreamReader_operator_delete(GameObject* object, uint64_t index)
+void hkReplayStreamReader_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a91d80
@@ -347,8 +347,8 @@ int hkReplayStreamReader::read(void* buf, int nbytes)
 // @f4 0x141a92030  Havok/common/base/container/pointermultimap/hkpointermultimap.h:168
 void hkMultiMap_remove_uint64_hkMultiMapOperations(void*, void*, int);
 
-void* hkPointerMultiMap_unsigned_char_hkProcess_remove(void* apArg1, void* apArg2, unsigned char apArg3)
+void* hkPointerMultiMap_unsigned_char_hkProcess_remove(void* apArg1, void* apArg2, unsigned char key)
 {
-    hkMultiMap_remove_uint64_hkMultiMapOperations(apArg1, apArg2, apArg3);
+    hkMultiMap_remove_uint64_hkMultiMapOperations(apArg1, apArg2, key);
     return apArg2;
 }

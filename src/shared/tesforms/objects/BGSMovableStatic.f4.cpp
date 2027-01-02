@@ -138,85 +138,85 @@ struct Form {
     uint8_t f120[0x10];
 
     // src: reasoned name
-    bool __fastcall Load(File* file);
+    bool __fastcall Load(File* apFile);
 };
 
-bool __fastcall Form::Load(File* file) {
-    TESForm_LoadForm(this, file);
-    for (int32_t chunkid = TESFile_GetTESChunk(file); chunkid != 0; chunkid = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
+bool __fastcall Form::Load(File* apFile) {
+    TESForm_LoadForm(this, apFile);
+    for (int32_t chunkid = TESFile_GetTESChunk(apFile); chunkid != 0; chunkid = TESFile_NextChunk(apFile) ? TESFile_GetTESChunk(apFile) : 0) {
         switch (chunkid) {
         case 0x44444f4d:
         case 0x44534f4d:
         case 0x4c444f4d:
         case 0x54444f4d:
-            TESModel_LoadModelChunk(this ? &modl : 0, file);
+            TESModel_LoadModelChunk(this ? &modl : 0, apFile);
             break;
         case 0x44414d56:
-            TESForm_LoadVMData(this, file);
+            TESForm_LoadVMData(this, apFile);
             break;
         case 0x43444f4d: {
             float fval = 0.0f;
-            TESFile_GetChunkData_uint(file, &fval, 4);
+            TESFile_GetChunkData_uint(apFile, &fval, 4);
             Model* m = this ? &modl : 0;
             m->fColorRemappingIndex = fval;
             break;
         }
         case 0x44494445: {
             TlsGuard guard(0x62);
-            Buf buf(file->m_actualChunkSize);
+            Buf buf(apFile->m_actualChunkSize);
             void* p = buf.pPtr;
-            TESFile_GetChunkData_uint(file, p, file->m_actualChunkSize);
+            TESFile_GetChunkData_uint(apFile, p, apFile->m_actualChunkSize);
             Call1D8(p);
             break;
         }
         case 0x444e424f:
-            Call158(file);
+            Call158(apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:
         case 0x544c424f: {
             void* ptemplate = Call220();
-            if (ptemplate) BGSMod_Template_Items_Load(ptemplate, file);
+            if (ptemplate) BGSMod_Template_Items_Load(ptemplate, apFile);
             break;
         }
         case 0x4e525450:
-            Call168(file);
+            Call168(apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(this, file);
+            TESForm_LoadSoundTagComponent(this, apFile);
             break;
         case 0x53444f4d: {
             uint32_t v = 0;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            TESFile_GetChunkData_uint(apFile, &v, 4);
             Model* m = this ? &modl : 0;
             m->pSwapForm = v;
             break;
         }
         case 0x41544144:
-            TESForm_LoadData(this, file, f120, 1);
+            TESForm_LoadData(this, apFile, f120, 1);
             break;
         case 0x434d4144:
         case 0x44545344:
         case 0x54534544:
-            BGSDestructibleObjectForm_LoadChunk(this ? fE8 : 0, file);
+            BGSDestructibleObjectForm_LoadChunk(this ? fE8 : 0, apFile);
             break;
         case 0x4c4c5546: {
             FullStr s;
-            BGSLocalizedString_LoadChunk(&s, file);
+            BGSLocalizedString_LoadChunk(&s, apFile);
             TESFullName_SetSparseFullName(this, &s);
             break;
         }
         case 0x4d414e53: {
             uint32_t v = 0;
-            TESFile_GetChunkData_uint(file, &v, 4);
+            TESFile_GetChunkData_uint(apFile, &v, 4);
             pSoundLoop = v;
             break;
         }
         case 0x53505250:
-            BGSPropertySheet_Load(this ? fA8 : 0, file);
+            BGSPropertySheet_Load(this ? fA8 : 0, apFile);
             break;
         case 0x5a49534b:
-            BGSKeywordForm_Load(fF8, file);
+            BGSKeywordForm_Load(fF8, apFile);
             break;
         }
     }

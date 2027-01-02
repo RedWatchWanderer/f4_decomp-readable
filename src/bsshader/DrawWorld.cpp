@@ -83,10 +83,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* DrawWorld_lambda_466e87fd_ctor(PairB220* self, void* first, void* second)
+PairB220* DrawWorld_lambda_466e87fd_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -3667,9 +3667,9 @@ void DrawWorld_SetAnyActorsVisible(char aAnyActorsVisible)
 
 // @f4 0x142857c50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* DrawWorld_lambda_50bb07ff_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* DrawWorld_lambda_50bb07ff_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -4080,7 +4080,7 @@ class NiNode : public NiAVObject {
 public:
     // NiNode::ForEachChild<_lambda_e531183cf5a275a93cf716eba281f0df_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    BSContainer::ForEachResult NiNode_ForEachChild_lambda_e531183c(F& functor);
+    BSContainer::ForEachResult NiNode_ForEachChild_lambda_e531183c(F& aFunctor);
 
     uint8_t pad108[0x18];
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
@@ -4106,13 +4106,13 @@ struct AddToGroupE531183c {
 
 // Calls the lambda on each child until it says to stop.
 template <>
-BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_e531183c<AddToGroupE531183c>(AddToGroupE531183c& functor)
+BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_e531183c<AddToGroupE531183c>(AddToGroupE531183c& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i) {
         NiAVObject* child = m_kChildren.m_pBase[i];
         if (child) {
-            result = functor(child);
+            result = aFunctor(child);
         }
     }
     return result;
@@ -4193,7 +4193,7 @@ template <class T, class Functor, class Allocator, class Key>
 unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>& arArray, const Key& arValue, Functor& arFunctor);
 
 template <class T, class Functor, class Allocator>
-unsigned int SortedInsertLast(BSTArray<T, Allocator>& arArray, const T& arValue, Functor& arFunctor);
+unsigned int SortedInsertLast(BSTArray<T, Allocator>& arArray, const T& aValue, Functor& aFunctor);
 
 typedef int DecalCompare(BSDeferredDecal::BSDFDecal*, BSDeferredDecal::BSDFDecal*);
 
@@ -4201,9 +4201,9 @@ typedef int DecalCompare(BSDeferredDecal::BSDFDecal*, BSDeferredDecal::BSDFDecal
 template <>
 unsigned int SortedInsertLast<BSDeferredDecal::BSDFDecal*, DecalCompare, BSScrapArrayAllocator>(
     BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>& arArray, BSDeferredDecal::BSDFDecal* const& aValue,
-    DecalCompare& arFunctor)
+    DecalCompare& aFunctor)
 {
-    unsigned int uiIndex = FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal*, DecalCompare, BSScrapArrayAllocator, BSDeferredDecal::BSDFDecal*>(arArray, aValue, arFunctor);
+    unsigned int uiIndex = FindFirstGreaterThanSorted<BSDeferredDecal::BSDFDecal*, DecalCompare, BSScrapArrayAllocator, BSDeferredDecal::BSDFDecal*>(arArray, aValue, aFunctor);
     if (uiIndex == (unsigned int)-1) {
         return arArray.Add(aValue);
     }
@@ -5383,10 +5383,10 @@ struct CullingQueues {
     WorkList lists[3];
     BSCompoundFrustum* pCompoundFrustum;
 
-    void BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* newContext);
+    void BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* apCompoundFrustum);
 };
-void CullingQueues::BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* newContext) {
-    pCompoundFrustum = newContext;
+void CullingQueues::BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* apCompoundFrustum) {
+    pCompoundFrustum = apCompoundFrustum;
     for (CullingWork& item : lists[0].work)
         item.context = pCompoundFrustum;
     for (CullingWork& item : lists[1].work)

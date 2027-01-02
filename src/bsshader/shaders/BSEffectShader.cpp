@@ -705,9 +705,9 @@ unsigned int BSEffectShader_GetBonesVertexConstant(const BSEffectShader*)
 
 // @f4 0x142888b30  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSEffectShader_lambda_438ac3e3_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSEffectShader_lambda_438ac3e3_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -729,9 +729,9 @@ bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSEffectShader_lambda_ec22a14b_operator_call(void*, void** handle)
+bool BSEffectShader_lambda_ec22a14b_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

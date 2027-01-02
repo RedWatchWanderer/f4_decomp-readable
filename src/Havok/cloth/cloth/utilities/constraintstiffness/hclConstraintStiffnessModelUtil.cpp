@@ -7,15 +7,15 @@
 // @f4 0x141dd9c90  Havok/cloth/cloth/utilities/constraintstiffness/hclConstraintStiffnessModelUtil.cpp:58
 
 
-void hclConstraintStiffnessModelUtil::setStiffnessModel(hclSimClothInstance* params, int mode, float valueA, float valueB)
+void hclConstraintStiffnessModelUtil::setStiffnessModel(hclSimClothInstance* simClothInstance, int stiffnessModel, float slowMotionFactor, float worldSteppingFactor)
 {
-    params->m_constraintStiffnessModelType = mode;
-    if (mode == 1) {
-        params->m_slowMotionFactor = 1.0f;
-        params->m_worldSteppingFactor = 1.0f;
+    simClothInstance->m_constraintStiffnessModelType = stiffnessModel;
+    if (stiffnessModel == 1) {
+        simClothInstance->m_slowMotionFactor = 1.0f;
+        simClothInstance->m_worldSteppingFactor = 1.0f;
     } else {
-        params->m_slowMotionFactor = valueA;
-        params->m_worldSteppingFactor = valueB;
+        simClothInstance->m_slowMotionFactor = slowMotionFactor;
+        simClothInstance->m_worldSteppingFactor = worldSteppingFactor;
     }
 }
 

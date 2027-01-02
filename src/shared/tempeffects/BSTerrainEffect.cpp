@@ -85,13 +85,13 @@ class TES;
 extern "C" TES* tes;
 extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
 
-extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(BoneAdjustment* self, float value)
+extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(BoneAdjustment* self, float afModelBaseHeight)
 {
     BoneAdjustment* p = self;
     void* rdx = p->pBone;
     float result;
     TES_GetLandHeight(tes, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
-    p->fZOffset = result - value;
+    p->fZOffset = result - afModelBaseHeight;
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight
 
@@ -979,11 +979,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent>*,BSTEventSink<PositionPlayerEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1745,7 +1745,7 @@ int BSTerrainEffect_GetType(const BSTerrainEffect*)
 }   // namespace ns_BSTerrainEffect_GetType
 
 // @f4 0x14073d460  gamebryo/corelibs/nimain/NiMatrix3.inl:137
-struct Point{float x,y,z;};struct Matrix{void NiMatrix3_MakeRotation_utility(float,float,float,float);void NiMatrix3_MakeRotation_NiPoint3(float,const Point&);};void Matrix::NiMatrix3_MakeRotation_NiPoint3(float angle,const Point& axis){NiMatrix3_MakeRotation_utility(angle,axis.x,axis.y,axis.z);}
+struct Point{float x,y,z;};struct Matrix{void NiMatrix3_MakeRotation_utility(float,float,float,float);void NiMatrix3_MakeRotation_NiPoint3(float,const Point&);};void Matrix::NiMatrix3_MakeRotation_NiPoint3(float fAngle,const Point& axis){NiMatrix3_MakeRotation_utility(fAngle,axis.x,axis.y,axis.z);}
 
 // @f4 0x14073d490  bscore/BSTArray.inl:1478
 template void BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);

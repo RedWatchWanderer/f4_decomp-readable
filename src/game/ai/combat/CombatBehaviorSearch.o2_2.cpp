@@ -69,9 +69,9 @@ struct BGSSaveFormBuffer;
 void CombatBehaviorSearchInvestigateDoor_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateDoor(Context* context, Blob* blob, BGSSaveFormBuffer* arg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorSearchInvestigateDoor(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    CombatBehaviorSearchInvestigateDoor_SaveGame(blob->base + blob->offset, arg);
+    CombatBehaviorSearchInvestigateDoor_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
 
 // @f4 0x1411b67a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -207,9 +207,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchTakeCover_SaveGame(Sav
 // @f4 0x1411b6870  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatObjectT_Save_CombatObject(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatObjectT_Save_CombatObject(apArg, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition));
+	CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition));
 }
 
 // @f4 0x1411b6890  game/ai/combat/CombatPath.inl:175

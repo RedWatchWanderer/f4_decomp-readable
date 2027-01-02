@@ -112,13 +112,13 @@ struct ConstructFormData { TESForm* pForm; unsigned lowFlags : 16; unsigned init
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData&); };
 // src: PC_PDB_2019 0x140cd7c10
-BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
-    TESObjectREFR* pref = data.pForm->methods->IsReference(data.pForm);
+BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& arFormData) {
+    TESObjectREFR* pref = arFormData.pForm->methods->IsReference(arFormData.pForm);
     if (pref) {
         Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
         if (pactor) {
             pSaveLoadGame->QueueInitPackageLocations(pactor);
-            if (data.initializeWorn && pactor->methods->getEquipment(pactor))
+            if (arFormData.initializeWorn && pactor->methods->getEquipment(pactor))
                 pactor->InitDefaultWorn(true, true);
         }
     }

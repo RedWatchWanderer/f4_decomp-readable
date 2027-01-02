@@ -2672,9 +2672,9 @@ Object* Object::Scaleform_GFx_AS3_Value_operator_assign_TextSnapshot()
 // @f4 0x1423a9040  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_fl_text(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 pobj, unsigned __int64 gname, unsigned int argc, unsigned __int64 argv)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, argc, argv);
 	return auiArg1;
 }
 
@@ -4218,11 +4218,11 @@ struct Scaleform_GFx_AS3_UnboxArgV1 {
     uint32_t value;
 };
 
-Scaleform_GFx_AS3_UnboxArgV1::Scaleform_GFx_AS3_UnboxArgV1(void* owner, void* context, uint32_t registerIt, Registry* registry, const uint32_t& value)
-    : Vm(owner), Result(context), r(0), value(value)
+Scaleform_GFx_AS3_UnboxArgV1::Scaleform_GFx_AS3_UnboxArgV1(void* owner, void* result, uint32_t argc, Registry* argv, const uint32_t& value)
+    : Vm(owner), Result(result), r(0), value(value)
 {
-    if (registerIt) {
-        registry->Scaleform_GFx_AS3_Value_Convert2Int32(RegistrationTag(), this->value);
+    if (argc) {
+        argv->Scaleform_GFx_AS3_Value_Convert2Int32(RegistrationTag(), this->value);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Rectangle_long
@@ -4903,26 +4903,26 @@ struct Scaleform_GFx_AS3_UnboxArgV2_long_double_double {
     double first;
     double second;
 
-    Scaleform_GFx_AS3_UnboxArgV2_long_double_double* Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor(VM* context, CallbackObject* target,
-                                    uint32_t argumentCount, const Value* arguments,
-                                    const Scaleform_GFx_AS3_DefArgs2_double_double* defaults);
+    Scaleform_GFx_AS3_UnboxArgV2_long_double_double* Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor(VM* vm, CallbackObject* result,
+                                    uint32_t argc, const Value* argv,
+                                    const Scaleform_GFx_AS3_DefArgs2_double_double* da);
 };
 
 Scaleform_GFx_AS3_UnboxArgV2_long_double_double* Scaleform_GFx_AS3_UnboxArgV2_long_double_double::Scaleform_GFx_AS3_UnboxArgV2_long_double_double_ctor(VM* vm, CallbackObject* result,
-                                                   uint32_t argumentCount, const Value* argv,
+                                                   uint32_t argc, const Value* argv,
                                                    const Scaleform_GFx_AS3_DefArgs2_double_double* da)
 {
     Vm = vm;
     Result = result;
     r = 0;
     first = da->_0;
-    if (argumentCount > 0) {
+    if (argc > 0) {
         bool converted;
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &converted, &first);
     }
 
     second = da->_1;
-    if (!vm->HandleException && argumentCount > 1) {
+    if (!vm->HandleException && argc > 1) {
         bool converted;
         Scaleform_GFx_AS3_Value_Convert2Number(argv + 1, &converted, &second);
     }
@@ -5239,7 +5239,7 @@ struct VM
 extern "C" void Scaleform_GFx_AS3_Value_Convert2Int32(void* object, bool* out, uint32_t* value);
 
 Scaleform_GFx_AS3_UnboxArgV2_bool_long_long* Scaleform_GFx_AS3_UnboxArgV2_bool_long_long_ctor(Scaleform_GFx_AS3_UnboxArgV2_bool_long_long* holder, VM* vm, void* result,
-                           uint32_t mode, void* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
+                           uint32_t argc, void* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
 {
     holder->Vm = vm;
     holder->Result = result;
@@ -5247,11 +5247,11 @@ Scaleform_GFx_AS3_UnboxArgV2_bool_long_long* Scaleform_GFx_AS3_UnboxArgV2_bool_l
 
     bool scratch;
     holder->valueA = da->first;
-    if (mode != 0)
+    if (argc != 0)
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &scratch, &holder->valueA);
 
     holder->valueB = da->second;
-    if (!vm->HandleException && mode > 1)
+    if (!vm->HandleException && argc > 1)
         Scaleform_GFx_AS3_Value_Convert2Int32((unsigned char*)argv + 0x20, &scratch, &holder->valueB);
 
     return holder;
@@ -5569,12 +5569,12 @@ void Scaleform_GFx_AS3_UnboxArgV2_long_long_Scaleform_GFx_ASString_ctor(ResultOb
 bool Scaleform_GFx_AS3_Value_Convert2Boolean(BSSpinLock* lock);
 }
 
-ResultObject* Scaleform_GFx_AS3_UnboxArgV3_long_long_Scaleform_GFx_ASString_bool_ctor(ResultObject* a, SourceObject* b, void* c, uint32_t d, ExtraObject* e, FlagObject* f)
+ResultObject* Scaleform_GFx_AS3_UnboxArgV3_long_long_Scaleform_GFx_ASString_bool_ctor(ResultObject* a, SourceObject* vm, void* result, uint32_t argc, ExtraObject* argv, FlagObject* da)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_long_long_Scaleform_GFx_ASString_ctor(a, b, c, d, e, f);
-    a->updated = f->flag;
-    if (!b->HandleException && d > 2)
-        a->updated = Scaleform_GFx_AS3_Value_Convert2Boolean(&e->lock);
+    Scaleform_GFx_AS3_UnboxArgV2_long_long_Scaleform_GFx_ASString_ctor(a, vm, result, argc, argv, da);
+    a->updated = da->flag;
+    if (!vm->HandleException && argc > 2)
+        a->updated = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv->lock);
     return a;
 }
 
@@ -11487,22 +11487,22 @@ struct TextLineMetrics {
 
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Value* slot, uint32_t* scratch, uint64_t* value);
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_AS3Constructor(TextLineMetrics* owner, uint32_t count, Value* argv)
+void Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_AS3Constructor(TextLineMetrics* owner, uint32_t argc, Value* argv)
 {
     uint32_t scratch;
-    if (count == 0)
+    if (argc == 0)
         return;
-    if (count >= 1)
+    if (argc >= 1)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->ascent);
-    if (count >= 2)
+    if (argc >= 2)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->descent);
-    if (count >= 3)
+    if (argc >= 3)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->height);
-    if (count >= 4)
+    if (argc >= 4)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[3], &scratch, &owner->leading);
-    if (count >= 5)
+    if (argc >= 5)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[4], &scratch, &owner->width);
-    if (count >= 6)
+    if (argc >= 6)
         Scaleform_GFx_AS3_Value_Convert2Number(&argv[5], &scratch, &owner->x);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextLineMetrics_AS3Constructor
@@ -12544,9 +12544,9 @@ bool Scaleform_GFx_TextField_HasMaxLength_Owner::Scaleform_GFx_TextField_HasMaxL
 // @f4 0x1423b07c0  Scaleform/gfx/as3/obj/text/as3_obj_text_font.cpp:136
 extern bool Scaleform_GFx_AS3_Instances_fl_text_Font_CreateLibraryObject(void* context);
 
-void Scaleform_GFx_AS3_Instances_fl_text_Font_InitInstance(void* context, bool enabled)
+void Scaleform_GFx_AS3_Instances_fl_text_Font_InitInstance(void* context, bool extCall)
 {
-    if (!enabled)
+    if (!extCall)
         Scaleform_GFx_AS3_Instances_fl_text_Font_CreateLibraryObject(context);
 }
 
@@ -13092,12 +13092,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_Font_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_text_Font_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x1423b0d50  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:88
@@ -13513,12 +13513,12 @@ void Scaleform_HashSetBase_Set_GFx_PlayerImpl(void* aTarget, void* aTarget2, uns
 
 // Forwards the value when the source reports the expected kind.
 // src: reasoned name
-void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts___l2_FontsVisitor* aOwner, void* aArg2, KindSource* aSource)
+void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts___l2_FontsVisitor* aOwner, void* aArg2, KindSource* presource)
 {
-    if ((aSource->m_pVtable->m_pGetKind(aSource) & 0xFF00) != 0x200)
+    if ((presource->m_pVtable->m_pGetKind(presource) & 0xFF00) != 0x200)
         return;
 
-    unsigned long long value = aSource->m_uiField18;
+    unsigned long long value = presource->m_uiField18;
     Scaleform_HashSetBase_Set_GFx_PlayerImpl(aOwner->m_pField8, aOwner->m_pField8, &value);
 }
 
@@ -14272,9 +14272,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_blockIndentSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -14325,9 +14325,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_boldSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -14597,9 +14597,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_bulletSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
@@ -14720,9 +14720,9 @@ struct Binding
     Scaleform::GFx::AS3::Value value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& source)
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet(Binding* self, void*, const Scaleform::GFx::AS3::Value& value)
 {
-    self->value.Assign(source);
+    self->value.Assign(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_colorSet
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")

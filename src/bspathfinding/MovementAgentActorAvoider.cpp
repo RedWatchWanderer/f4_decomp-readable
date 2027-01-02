@@ -362,9 +362,9 @@ struct ResourceBinding
 
 void BSPathingRequest_RemoveAvoidNodes(RenderResource* resource, uint32_t state);
 
-void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const ResourcePtr& source)
+void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const ResourcePtr& aspRequest)
 {
-    binding->current.Assign(source.resource);
+    binding->current.Assign(aspRequest.resource);
     BSPathingRequest_RemoveAvoidNodes(binding->current.resource, BSPathingAvoidNode::AVOID_NODE_SPHERE_ACTOR);
 }
 
@@ -2077,12 +2077,12 @@ struct SavedRecordArray
 	uint32_t iSize;      // 10
 };
 
-bool BSPathingStream_Trait_Write_AvoidActorInfo(BSPathingStreamWrite* a_stream, SavedRecordArray* a_records)
+bool BSPathingStream_Trait_Write_AvoidActorInfo(BSPathingStreamWrite* arStream, SavedRecordArray* arVal)
 {
-	uint32_t isize = a_records->iSize;
-	a_stream->DoWrite(isize);
+	uint32_t isize = arVal->iSize;
+	arStream->DoWrite(isize);
 	for (uint32_t i = 0; i < isize; ++i)
-		a_records->pBuffer[i].AvoidActorInfo_Write(a_stream);
+		arVal->pBuffer[i].AvoidActorInfo_Write(arStream);
 	return true;
 }
 

@@ -160,7 +160,7 @@ struct hkbModifierList {
 
 void hkStringPtr_operator_assign_char(void* log, const char* message);
 
-bool hkbModifierList_isValid(hkbModifierList* list, void* unused, void* log)
+bool hkbModifierList_isValid(hkbModifierList* list, void* character, void* errorString)
 {
     int64_t count = list->count;
     int64_t i = 0;
@@ -168,7 +168,7 @@ bool hkbModifierList_isValid(hkbModifierList* list, void* unused, void* log)
         void** modifier = list->m_modifiers_m_data;
         do {
             if (*modifier == 0) {
-                hkStringPtr_operator_assign_char(log, "There is a null modifier in a modifier list.");
+                hkStringPtr_operator_assign_char(errorString, "There is a null modifier in a modifier list.");
                 return false;
             }
             ++i;
@@ -601,14 +601,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbModifierList_operator_delete(GameObject* object, uint64_t index)
+void hkbModifierList_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef0bc0  Havok/common/base/container/array/hkarray.inl:583

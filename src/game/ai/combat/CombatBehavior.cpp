@@ -237,28 +237,28 @@ struct Self {
 };
 
 // src: reasoned — true when the dword field at 0x20 is non-zero
-bool CombatBehaviorNode_Validate(Self* self)
+bool CombatBehaviorNode_Validate(Self* apNode)
 {
-    return self->uiChildCount > 0;
+    return apNode->uiChildCount > 0;
 }
 
 // @f4 0x1410bf210  game/ai/combat/CombatBehavior.cpp:93
 // CombatBehaviorBranch_Validate: true if the dword at 0x20 of self equals 1.
 // src: reasoned â€” cmp immediate + sete bool test (Q4).
-bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* self) { return self->uiChildCount == 1; }
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410bf220  game/ai/combat/CombatBehavior.cpp:105
 // src: reasoned - negated dword field test at 0x20
-bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* self)
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode)
 {
-    return !(static_cast<int>(self->uiChildCount));
+    return !(static_cast<int>(apNode->uiChildCount));
 }
 
 // @f4 0x1410bf230  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehavior_lambda_adf0a914_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehavior_lambda_adf0a914_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -279,10 +279,10 @@ bool CombatBehavior_lambda_adf0a914_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehavior_lambda_64543b26_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool CombatBehavior_lambda_64543b26_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

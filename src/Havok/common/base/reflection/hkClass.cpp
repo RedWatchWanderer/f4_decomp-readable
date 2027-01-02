@@ -120,9 +120,9 @@ extern "C" void* hkClass_getName(void* self);
 extern "C" int hkString_strCmp(void* a, void* b);
 extern "C" void* hkClass_getParent(void* self);
 
-extern "C" uint8_t* hkClass_isSuperClass(void* a, uint8_t* out, void* b)
+extern "C" uint8_t* hkClass_isSuperClass(void* a, uint8_t* out, void* k)
 {
-    void* rbx = b;
+    void* rbx = k;
     if (rbx != nullptr) {
         do {
             void* rdi = hkClass_getName(a);
@@ -214,13 +214,13 @@ extern "C" int hkClass_getNumEnums(void* self);
 extern "C" void* hkClass_getEnum(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
 
-extern "C" void* hkClass_getEnumByName(void* self, void* key)
+extern "C" void* hkClass_getEnumByName(void* self, void* name)
 {
     int index = 0;
     if (hkClass_getNumEnums(self) > 0) {
         do {
             void* elem = hkClass_getEnum(self, index);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
+            if (hkString_strCmp(*(void**)elem, name) == 0) {
                 return elem;
             }
             ++index;
@@ -399,14 +399,14 @@ extern "C" int hkClass_getNumMembers(void* self);
 extern "C" void* hkClass_getMember(void* self, uint32_t index);
 extern "C" int hkString_strCasecmp(void* a, void* b);
 
-extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key)
+extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* name)
 {
     int32_t i = 0;
     int32_t count = hkClass_getNumMembers(self);
     if (count > 0) {
         do {
             void* elem = hkClass_getMember(self, (uint32_t)i);
-            if (hkString_strCasecmp(*(void**)elem, key) == 0) {
+            if (hkString_strCasecmp(*(void**)elem, name) == 0) {
                 return i;
             }
             ++i;
@@ -497,14 +497,14 @@ extern "C" int hkClass_getNumDeclaredMembers(void* self);
 extern "C" void* hkClass_getDeclaredMember(void* self, uint32_t index);
 extern "C" int hkString_strCmp(void* a, void* b);
 
-extern "C" int hkClass_getDeclaredMemberIndexByName(void* self, void* key)
+extern "C" int hkClass_getDeclaredMemberIndexByName(void* self, void* name)
 {
     int32_t i = 0;
     int32_t count = hkClass_getNumDeclaredMembers(self);
     if (count > 0) {
         do {
             void* elem = hkClass_getDeclaredMember(self, (uint32_t)i);
-            if (hkString_strCmp(*(void**)elem, key) == 0) {
+            if (hkString_strCmp(*(void**)elem, name) == 0) {
                 return i;
             }
             ++i;
@@ -528,9 +528,9 @@ int hkClass::getObjectSize() const
 // @f4 0x1414ffa90  Havok/common/base/reflection/hkClass.cpp:322
 
 // Sets the 32-bit field at offset 0x10.
-void hkClass::setObjectSize(int value)
+void hkClass::setObjectSize(int size)
 {
-    m_objectSize = value;
+    m_objectSize = size;
 }
 
 // @f4 0x1414ffaa0  Havok/common/base/reflection/hkClass.cpp:327

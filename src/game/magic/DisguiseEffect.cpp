@@ -328,14 +328,14 @@ struct Effect {
 
 // Allocates, constructs, and initializes an active effect instance under guarded TLS tag 0x5c.
 // src: PC_PDB_2019 0x140c5b4f0
-void* DisguiseEffect_Instantiate(void* a, void* b, void* c) {
+void* DisguiseEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect) {
     AutoTag guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Effect* peffect = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, false));
     if (peffect) {
-        ActiveEffect_ctor(peffect, a, b, c);
+        ActiveEffect_ctor(peffect, apCaster, apSpell, apEffect);
         peffect->eState = 0;
         peffect->vtbl = DisguiseEffect_vftable;
     } else {

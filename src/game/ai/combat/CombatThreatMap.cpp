@@ -715,15 +715,15 @@ public:
 // Reasoned: hands this object's data (0x5c) to the target.
 struct CombatThreat_CalculateCachedLinearVelocity_Owner
 {
-    void CombatThreat_CalculateCachedLinearVelocity(CombatThreat_CalculateCachedLinearVelocity_Target* target);
+    void CombatThreat_CalculateCachedLinearVelocity(CombatThreat_CalculateCachedLinearVelocity_Target* apThreat);
 
     uint8_t unk00[0x5c];
     uint8_t CachedLinearVelocity_x[4]; // 0x5c
 };
 
-void CombatThreat_CalculateCachedLinearVelocity_Owner::CombatThreat_CalculateCachedLinearVelocity(CombatThreat_CalculateCachedLinearVelocity_Target* target)
+void CombatThreat_CalculateCachedLinearVelocity_Owner::CombatThreat_CalculateCachedLinearVelocity(CombatThreat_CalculateCachedLinearVelocity_Target* apThreat)
 {
-    target->GetLinearVelocity(CachedLinearVelocity_x);
+    apThreat->GetLinearVelocity(CachedLinearVelocity_x);
 }
 
 // @f4 0x1410a76d0  game/ai/combat/CombatThreatMap.cpp:381
@@ -5008,14 +5008,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* entries, uint32_t hash, const uint32_t* key, const NiPointer_CombatThreat* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* apTable, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_CombatThreat* aValue);
 };
 
 // src: PC_PDB_2019 0x1410ab570
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_CombatThreat* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* apTable, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_CombatThreat* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, sentinel);
             --freeCount;
@@ -5032,11 +5032,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CombatThrea
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreat(this, entries);
+                BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreat(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -7894,14 +7894,14 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat(const uint32_t& aKey, void* aValue);
 };
-void Owner::BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat(const uint32_t& aKey, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat(const uint32_t& aKey, void* aValue)
 {
 	Table* t = &table;
 	uint32_t hash;
 	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-	void* value = a_value;
+	void* value = aValue;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat
@@ -8023,9 +8023,9 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat_BSTSca
 struct Table { uint64_t a,b,c,d; void* entries; };
 void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
 void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(Table*, void*, uint32_t, uint32_t*, void**);
-void BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat(Table* table, uint32_t* aKey, void* value) {
+void BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat(Table* table, uint32_t* aKey, void* aValue) {
  uint32_t hash; BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
- void* copy = value; BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(table, table->entries, hash, aKey, &copy);
+ void* copy = aValue; BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(table, table->entries, hash, aKey, &copy);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator
 
@@ -8045,21 +8045,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatThreat(BSTScatterTa
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatThreat(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatThreat(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -8092,11 +8092,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_CombatThreat(map);
     }

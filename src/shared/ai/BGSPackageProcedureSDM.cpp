@@ -50,10 +50,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSPackageProcedureSDM_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSPackageProcedureSDM_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -67,25 +67,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSPackageProcedureSDM_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSPackageProcedureSDM_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSPackageProcedureSDM_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSPackageProcedureSDM_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406b2e00  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSPackageProcedureSDM_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSPackageProcedureSDM_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1066,7 +1066,7 @@ void BGSPackageProcedureSDM_KillSDM()
 }   // namespace ns_BGSPackageProcedureSDM_KillSDM
 
 // @f4 0x1406b54c0  game/ai/AIProcess.h:1380
-void* BGSPackageProcedureSDM_lambda_132ad914_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSPackageProcedureSDM_lambda_132ad914_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1406b54d0  game/ai/AIProcess.h:1380
 namespace ns_BGSPackageProcedureSDM_lambda_132ad914_operator_call {
@@ -1265,13 +1265,13 @@ struct HashTable {
     HashEntry* pTerminator;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(HashTable* table, HashEntry* buckets, uint32_t hash, BSFixedString* key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, BSFixedString* aKey, void** aValue)
 {
     HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->uiSize - 1) & hash];
+    if (apTable != 0) {
+        HashEntry* entry = &apTable[(table->uiSize - 1) & auiHashValue];
         if (entry != 0 && entry->pNext != 0) {
-            void* wanted = key->pData;
+            void* wanted = aKey->pData;
             do {
                 if (entry->Key == wanted) {
                     found = entry;
@@ -1283,7 +1283,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->Value;
+        *aValue = found->Value;
     return ok;
 }
 
@@ -1475,15 +1475,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -1494,11 +1494,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -1573,15 +1573,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_2(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -1592,11 +1592,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IProcedureTreeExecState(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -1671,15 +1671,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -1690,11 +1690,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IProcedureTreeItem(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;

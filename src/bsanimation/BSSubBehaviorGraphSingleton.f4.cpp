@@ -1215,14 +1215,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const FixedStr* key, const ValPtr* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue);
 };
 
 // src: PC_PDB_2019 0x141712710
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -1238,11 +1238,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(phead->pNext, *aKey, *aValue);
                         phead->pNext = freeEntry;

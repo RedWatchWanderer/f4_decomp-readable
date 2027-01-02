@@ -100,16 +100,16 @@ extern "C" BSSystemFile* BSSystemFile_operator_assign_BSSystemFile_Win32(BSSyste
 // Reasoned: swaps the contents with another (id, pointer); returns this.
 struct BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle
 {
-    BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* BSSystemFile_operator_assign_BSSystemFile_Win32_2(BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* other);
+    BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* BSSystemFile_operator_assign_BSSystemFile_Win32_2(BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* aRhs);
 
     uint32_t uiFlags;    // 0x00
     void*    value; // 0x08
 };
 
-BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle::BSSystemFile_operator_assign_BSSystemFile_Win32_2(BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* other)
+BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle::BSSystemFile_operator_assign_BSSystemFile_Win32_2(BSSystemFile_operator_assign_BSSystemFile_Win32_2_Handle* aRhs)
 {
-    std::swap(uiFlags, other->uiFlags);
-    std::swap(value, other->value);
+    std::swap(uiFlags, aRhs->uiFlags);
+    std::swap(value, aRhs->value);
     return this;
 }
 

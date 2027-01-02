@@ -671,11 +671,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // description (ours): (unpack Papyrus object variable to form pointer for form type 0x5d)
-void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const void* var) {
+void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const void* akVar) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->HandleIsType(0x5du, BSScript_Object_GetHandle(obj));
         } else {
@@ -683,7 +683,7 @@ void* BSScript_TypeTraits_TESImageSpaceModifier_ptr_ExtractFromVariable(const vo
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {

@@ -101,17 +101,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x141c95ac0
-void DBTraits::Create(TextureStreamPtr& arpStream, const char* path, const ArgsType& aArgs, NiPointer<NiTexture>& arpTexture)
+void DBTraits::Create(TextureStreamPtr& arpStream, const char* apNameText, const ArgsType& aArgs, NiPointer<NiTexture>& arpTexture)
 {
     AutoMemContext context(kTextureContext, false, __FILE__, __LINE__);
     const unsigned int uiloadLevel = NiTexture::QLoadLevel();
     NiTexture::SetLoadLevel(aArgs.GetLoadLevel());
-    if (!path || !*path) {
+    if (!apNameText || !*apNameText) {
         BSFixedString name;
         if (arpStream->DoGetName(name))
-            path = name.QString();
+            apNameText = name.QString();
     }
-    arpTexture = NiTexture::Create(arpStream, path, aArgs.IsDefaultFormat(), aArgs.IsStreamable(), aArgs.IsDeferredLoadingAllowed());
+    arpTexture = NiTexture::Create(arpStream, apNameText, aArgs.IsDefaultFormat(), aArgs.IsStreamable(), aArgs.IsDeferredLoadingAllowed());
     NiTexture::SetLoadLevel(uiloadLevel);
 }
 }

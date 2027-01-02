@@ -5883,11 +5883,11 @@ template class DICommand_SourceRectImpl<DICommand_Threshold>;
 // @f4 0x1422d3a50  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -5937,23 +5937,23 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot
 // @f4 0x1422d3b60  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x1422d3ba0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -13615,13 +13615,13 @@ namespace Scaleform
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_TreeRoot(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_TreeRoot_ptr_AllocatorLH_TreeRoot_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_TreeRoot_ptr_AllocatorLH_TreeRoot_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_TreeRoot(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_TreeRoot(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_TreeRoot(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_TreeRoot(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

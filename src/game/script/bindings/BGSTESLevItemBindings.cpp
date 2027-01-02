@@ -20,9 +20,9 @@ struct Holder {
 };
 
 // Reports entry 56 as "LeveledItem".  src: STRING "LeveledItem"
-void GameScript_BindTESLevItemTypeToScript(Holder* holder)
+void GameScript_BindTESLevItemTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(56, "LeveledItem");
+    apVM->pPtr->RegisterObjectType(56, "LeveledItem");
 }
 
 // @f4 0x1413f2ea0  game/script/bindings/BGSTESLevItemBindings.cpp:54

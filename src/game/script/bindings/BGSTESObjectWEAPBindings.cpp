@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSTESObjectWEAPBindings_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSTESObjectWEAPBindings_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -47,19 +47,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSTESObjectWEAPBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSTESObjectWEAPBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x141446850  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSTESObjectWEAPBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTESObjectWEAPBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -112,9 +112,9 @@ struct Record
     unsigned __int64 WeaponData_pAmmo;
 };
 
-unsigned __int64 GameScript_mem_Weapon_GetAmmo(void*, void*, const Record* self)
+unsigned __int64 GameScript_mem_Weapon_GetAmmo(void*, void*, const Record* apSelf)
 {
-    return self->WeaponData_pAmmo;
+    return apSelf->WeaponData_pAmmo;
 }
 
 // @f4 0x141446a80  game/script/bindings/BGSTESObjectWEAPBindings.cpp:63
@@ -123,9 +123,9 @@ struct Holder {
 };
 
 // Reports entry 43 as "Weapon".  src: STRING "Weapon"
-void GameScript_BindTESObjectWEAPTypeToScript(Holder* holder)
+void GameScript_BindTESObjectWEAPTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(43, "Weapon");
+    apVM->pPtr->RegisterObjectType(43, "Weapon");
 }
 
 // @f4 0x141446c70  bsmain/BSQueuedResourceCollection.h:216
@@ -553,20 +553,20 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESAmmo(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+void BSScript_Internal_BindCObject_TESAmmo(PayloadLink** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
     int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
-    if ((*self)->payload) {
-        held = (*self)->payload;
+    if ((*apScriptObj)->payload) {
+        held = (*apScriptObj)->payload;
         _InterlockedIncrement(&held->references);
     }
 
     if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x2c, akCObj);
         if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, handle);
         }
     }
 

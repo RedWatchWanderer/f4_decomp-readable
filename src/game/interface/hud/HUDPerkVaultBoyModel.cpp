@@ -627,11 +627,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 void* BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingVATSCritAnim(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ShowingVATSCritAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingVATSCritAnim, aArg1);
     }
 }
 

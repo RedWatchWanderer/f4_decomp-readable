@@ -50,10 +50,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureWander_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureWander_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -67,25 +67,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140714c70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1573,9 +1573,9 @@ struct RefCounted : public BSIntrusiveRefCounted
 	virtual ~RefCounted();
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* ptmp = *apThis;
 	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
 	if (ptmp && !ptmp->DecRef())
@@ -2015,7 +2015,7 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWanderParamTypes(void
 // @f4 0x140716b60  shared/ai/BGSProcedure.h:342
 extern "C" char kProcedureWanderParamTypes[];
 
-void* BGSProcedureTyped_QExpectedParamName_kProcedureWanderParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWanderParamTypes + (unsigned __int64)i * 24); }
+void* BGSProcedureTyped_QExpectedParamName_kProcedureWanderParamTypes(void* self, unsigned iparamIndex) { return *(void**)(kProcedureWanderParamTypes + (unsigned __int64)iparamIndex * 24); }
 
 // @f4 0x140716b80  shared/ai/BGSProcedure.h:336
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWanderParamTypes {

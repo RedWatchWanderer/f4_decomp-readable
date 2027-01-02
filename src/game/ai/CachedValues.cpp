@@ -335,15 +335,15 @@ struct ActorValueInfo
 // Reasoned: marks the item's slot dirty (slots at 0x30) when it has one.
 struct CachedValues_SetActorValueDirty_Table
 {
-    void CachedValues_SetActorValueDirty(const ActorValueInfo* item);
+    void CachedValues_SetActorValueDirty(const ActorValueInfo* arInfo);
 
     uint8_t        unk00[0x30];
     CachedValues_SetActorValueDirty_Slot* pActorValueCache_pBuffer; // 0x30
 };
 
-void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(const ActorValueInfo* item)
+void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(const ActorValueInfo* arInfo)
 {
-    int32_t slot = item->iFullCacheIndex;
+    int32_t slot = arInfo->iFullCacheIndex;
     if (slot >= 0)
         pActorValueCache_pBuffer[(uint32_t)slot].bDirty = true;
 }
@@ -364,15 +364,15 @@ struct CachedValues_IsPermanentActorValueDirty_Item
 // Reasoned: whether the item's slot (slots at 0x48) is dirty (false without a slot).
 struct CachedValues_IsPermanentActorValueDirty_Table
 {
-    bool CachedValues_IsPermanentActorValueDirty(const CachedValues_IsPermanentActorValueDirty_Item* item) const;
+    bool CachedValues_IsPermanentActorValueDirty(const CachedValues_IsPermanentActorValueDirty_Item* arInfo) const;
 
     uint8_t             unk00[0x48];
     CachedValues_IsPermanentActorValueDirty_Slot* pPermanentActorValueCache_pBuffer; // 0x48
 };
 
-bool CachedValues_IsPermanentActorValueDirty_Table::CachedValues_IsPermanentActorValueDirty(const CachedValues_IsPermanentActorValueDirty_Item* item) const
+bool CachedValues_IsPermanentActorValueDirty_Table::CachedValues_IsPermanentActorValueDirty(const CachedValues_IsPermanentActorValueDirty_Item* arInfo) const
 {
-    int32_t slot = item->iPermanentCacheIndex;
+    int32_t slot = arInfo->iPermanentCacheIndex;
     if (slot >= 0)
         return pPermanentActorValueCache_pBuffer[(uint32_t)slot].bDirty;
     return false;
@@ -394,15 +394,15 @@ struct CachedValues_SetPermanentActorValueDirty_Item
 // Reasoned: marks the item's slot dirty (slots at 0x48) when it has one.
 struct CachedValues_SetPermanentActorValueDirty_Table
 {
-    void CachedValues_SetPermanentActorValueDirty(const CachedValues_SetPermanentActorValueDirty_Item* item);
+    void CachedValues_SetPermanentActorValueDirty(const CachedValues_SetPermanentActorValueDirty_Item* arInfo);
 
     uint8_t        unk00[0x48];
     CachedValues_SetPermanentActorValueDirty_Slot* pPermanentActorValueCache_pBuffer; // 0x48
 };
 
-void CachedValues_SetPermanentActorValueDirty_Table::CachedValues_SetPermanentActorValueDirty(const CachedValues_SetPermanentActorValueDirty_Item* item)
+void CachedValues_SetPermanentActorValueDirty_Table::CachedValues_SetPermanentActorValueDirty(const CachedValues_SetPermanentActorValueDirty_Item* arInfo)
 {
-    int32_t slot = item->iPermanentCacheIndex;
+    int32_t slot = arInfo->iPermanentCacheIndex;
     if (slot >= 0)
         pPermanentActorValueCache_pBuffer[(uint32_t)slot].bDirty = true;
 }
@@ -427,9 +427,9 @@ struct ValueOwner {
 };
 
 // src: reasoned name — returns the slot selected by the argument's index, or 0.
-float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arg)
+float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arInfo)
 {
-    int32_t index = arg->iFullCacheIndex;
+    int32_t index = arInfo->iFullCacheIndex;
     if (index >= 0)
     {
         uint32_t slot = (uint32_t)index;
@@ -473,10 +473,10 @@ bool CachedValues::GetCachedActorValue(ActorValueInfo& arInfo, float& arfValue)
 }   // namespace ns_CachedValues_GetCachedActorValue_float
 
 // @f4 0x140e92430  game/ai/CachedValues.cpp:242
-void CachedValues_SetCachedActorValue(char* self, const ActorValueInfo* info, float val) {
-    int32_t idx = info->iFullCacheIndex;
+void CachedValues_SetCachedActorValue(char* self, const ActorValueInfo* arInfo, float afValue) {
+    int32_t idx = arInfo->iFullCacheIndex;
     if (idx >= 0) {
-        *(float*)(*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer + (uint32_t)idx * 8ULL) = val;
+        *(float*)(*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer + (uint32_t)idx * 8ULL) = afValue;
         (*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer)[(uint32_t)idx * 8ULL + 4] = 0;
     }
 }
@@ -497,15 +497,15 @@ struct CachedValues_GetCachedPermanentActorValue_Item
 // Reasoned: the value of the item's slot (slots at 0x48), or 0.
 struct CachedValues_GetCachedPermanentActorValue_Table
 {
-    float CachedValues_GetCachedPermanentActorValue(const CachedValues_GetCachedPermanentActorValue_Item* item) const;
+    float CachedValues_GetCachedPermanentActorValue(const CachedValues_GetCachedPermanentActorValue_Item* arInfo) const;
 
     uint8_t             unk00[0x48];
     CachedValues_GetCachedPermanentActorValue_Slot* pPermanentActorValueCache_pBuffer; // 0x48
 };
 
-float CachedValues_GetCachedPermanentActorValue_Table::CachedValues_GetCachedPermanentActorValue(const CachedValues_GetCachedPermanentActorValue_Item* item) const
+float CachedValues_GetCachedPermanentActorValue_Table::CachedValues_GetCachedPermanentActorValue(const CachedValues_GetCachedPermanentActorValue_Item* arInfo) const
 {
-    int32_t slot = item->iPermanentCacheIndex;
+    int32_t slot = arInfo->iPermanentCacheIndex;
     if (slot >= 0)
         return pPermanentActorValueCache_pBuffer[(uint32_t)slot].fValue;
     return 0.0f;

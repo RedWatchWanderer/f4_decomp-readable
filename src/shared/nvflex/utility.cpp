@@ -485,9 +485,9 @@ const char* GetBipedPartName(BIPED_PART part)
 
 // @f4 0x14027cf40  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* utility_lambda_1677e483_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* utility_lambda_1677e483_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -676,7 +676,7 @@ void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&>(
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
 
-void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -685,11 +685,11 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
         for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
             void*& next = *reinterpret_cast<void**>(entry + 16);
             if (next) {
-                destroy(entry, entry + 12);
+                aFunctor(entry, entry + 12);
                 next = nullptr;
             }
         }
-        if (releaseStorage) {
+        if (abFreeMemory) {
             unsigned char* storage = entries;
             ourFree(storage);
             counts.capacity = 0;

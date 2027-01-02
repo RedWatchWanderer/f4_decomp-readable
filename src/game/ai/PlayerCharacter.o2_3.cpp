@@ -1543,7 +1543,7 @@ struct TESObjectLIGH
 {
     unsigned char space[0x150];
     unsigned int data_color;
-    void SetColor(unsigned char low, unsigned char middle, unsigned char high);
+    void SetColor(unsigned char aiRed, unsigned char aiGreen, unsigned char aiBlue);
 };
 
 // Packs three bytes into one word and stores it: the first byte lands in bits 0-7, the second
@@ -1553,16 +1553,16 @@ struct TESObjectLIGH
 // src: TESObjectLIGH_SetColor - nothing in the executable names it: no symbol at this address, no string
 // or fourcc loaded here, no cross-reference of any kind to the address (so neither a caller nor
 // a vtable), no unwind record for it either, and no named symbol anywhere in its page block.
-void TESObjectLIGH::SetColor(unsigned char low, unsigned char middle, unsigned char high)
+void TESObjectLIGH::SetColor(unsigned char aiRed, unsigned char aiGreen, unsigned char aiBlue)
 {
-    data_color = (middle * 0x100) | (high * 0x10000) | low;
+    data_color = (aiGreen * 0x100) | (aiBlue * 0x10000) | aiRed;
 }
 
 // @f4 0x140ef54b0  game/ai/PlayerCharacter.h:720
 // src: reasoned - set qword at 0xc78
-void PlayerCharacter_SetCombatGroup(layout::PlayerCharacter* self, long long value)
+void PlayerCharacter_SetCombatGroup(layout::PlayerCharacter* self, long long apGroup)
 {
-    self->pCombatGroup = reinterpret_cast<CombatGroup*>(value);
+    self->pCombatGroup = reinterpret_cast<CombatGroup*>(apGroup);
 }
 
 // @f4 0x140ef54c0  game/ai/PlayerCharacter.h:704

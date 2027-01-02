@@ -114,26 +114,26 @@ struct ScrapStreamer {
     }
 };
 
-void AttackData_LoadFrom(AttackData& attack, ScrapStreamer& reader) {
+void AttackData_LoadFrom(AttackData& attack, ScrapStreamer& arStreamer) {
     unsigned uiattackSpell = 0;
     unsigned uiattackType = 0;
-    reader.read(attack.damageMultiplier);
-    reader.read(attack.attackChance);
-    reader.read(uiattackSpell);
-    reader.read(attack.flags);
-    reader.read(attack.attackAngle);
-    reader.read(attack.strikeAngle);
-    if (reader.usVersion < 87)
-        reader.pLoc += 4;
-    reader.read(uiattackType);
-    reader.read(attack.knockdown);
-    reader.read(attack.recoveryTime);
-    reader.read(attack.actionPointsMultiplier);
+    arStreamer.read(attack.damageMultiplier);
+    arStreamer.read(attack.attackChance);
+    arStreamer.read(uiattackSpell);
+    arStreamer.read(attack.flags);
+    arStreamer.read(attack.attackAngle);
+    arStreamer.read(attack.strikeAngle);
+    if (arStreamer.usVersion < 87)
+        arStreamer.pLoc += 4;
+    arStreamer.read(uiattackType);
+    arStreamer.read(attack.knockdown);
+    arStreamer.read(attack.recoveryTime);
+    arStreamer.read(attack.actionPointsMultiplier);
     attack.attackSpell = uiattackSpell;
     attack.attackType = uiattackType;
     attack.staggerOffset = 0;
-    if (reader.usVersion >= 87)
-        reader.read(attack.staggerOffset);
+    if (arStreamer.usVersion >= 87)
+        arStreamer.read(attack.staggerOffset);
 }
 }   // namespace ns_AttackData_LoadFrom
 

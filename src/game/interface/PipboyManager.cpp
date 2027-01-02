@@ -2795,7 +2795,7 @@ struct ByteValueList
 // src: reasoned - forwards a byte value to the list member at +0x1C8.
 struct ByteValueOwner
 {
-	void PipboyManager_SetPipboyActive(uint8_t a_value);
+	void PipboyManager_SetPipboyActive(uint8_t aActive);
 
 	uint64_t      unk000;   // 000
 	uint64_t      unk008;   // 008
@@ -2857,9 +2857,9 @@ struct ByteValueOwner
 	ByteValueList values;   // 1C8
 };
 
-void ByteValueOwner::PipboyManager_SetPipboyActive(uint8_t a_value)
+void ByteValueOwner::PipboyManager_SetPipboyActive(uint8_t aActive)
 {
-	values.BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(a_value);
+	values.BSTValueEventSource_IsPipboyActiveEvent_SetValueIfDifferent(aActive);
 }
 
 // @f4 0x140c21820  game/interface/PipboyManager.cpp:483

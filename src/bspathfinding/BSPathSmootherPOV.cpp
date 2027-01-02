@@ -1429,15 +1429,15 @@ struct PointerArray {
     uint32_t iSize;
 };
 
-int Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh(PointerArray* array, LookupKey* key)
+int Find_BSNavmesh_BSScrapArrayAllocator_BSNavmesh(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->iSize; ++index)
+    for (unsigned int index = 0; index < arArray->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->pBuffer + index;
-        if (*slot == key->object)
+        const void** slot = arArray->pBuffer + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;
@@ -3944,15 +3944,15 @@ struct BufferHolder
     int unk14;
     int iSize;
     void BSScrapArrayAllocator_Deallocate();
-    void BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear(bool release);
+    void BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear(bool abFreeMemory);
 };
 
 // Empties the holder when it has a buffer: frees the buffer first when release is set, then clears the count.
-void BufferHolder::BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear(bool release)
+void BufferHolder::BSTArray_PathEdgeVert_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
     if (pBuffer)
     {
-        if (release)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate();
         iSize = 0;
     }
@@ -4588,9 +4588,9 @@ uint64_t AStarSearch_MapEntry_QKey(const AStarSearch_MapEntry* object)
 
 // @f4 0x1424d5ac0  bscore/bstbtree.h:180
 // Returns pointer `index` of the pointer table at offset 0x540 of the object.
-void* BSTBTreePolicy_Node_QLeftEntryNode_uint64(void* object, unsigned int index)
+void* BSTBTreePolicy_Node_QLeftEntryNode_uint64(void* object, unsigned int auiEntryIndex)
 {
-    return reinterpret_cast<void**>(static_cast<char*>(object) + 0x540)[index];
+    return reinterpret_cast<void**>(static_cast<char*>(object) + 0x540)[auiEntryIndex];
 }
 
 // @f4 0x1424d5ad0  bspathfinding/bspathsmootherpovdata.h:60
@@ -4645,9 +4645,9 @@ void* AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QParentLink_2(UnkObj
 
 // @f4 0x1424d5b10  bscore/bstbtree.h:184
 // Returns the pointer that follows entry `index` in the pointer table at offset 0x540 of the object.
-void* BSTBTreePolicy_Node_QRightEntryNode_uint64(void* object, unsigned int index)
+void* BSTBTreePolicy_Node_QRightEntryNode_uint64(void* object, unsigned int auiIndex)
 {
-    return reinterpret_cast<void**>(static_cast<char*>(object) + 0x540)[index + 1];
+    return reinterpret_cast<void**>(static_cast<char*>(object) + 0x540)[auiIndex + 1];
 }
 
 // @f4 0x1424d5b20  bspathfinding/bspathsmootherpovdata.h:61

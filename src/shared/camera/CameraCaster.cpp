@@ -221,12 +221,12 @@ struct PackedWordHandle {
 };
 
 // src: reasoned name. Sets the high half of the held object's packed word, if there is an object.
-void CameraCollisionRig_SetCollisionGroup(PackedWordHandle* handle, uint32_t value)
+void CameraCollisionRig_SetCollisionGroup(PackedWordHandle* handle, uint32_t auiGroup)
 {
     PackedWordOwner* object = handle->pImpl;
     if (object) {
         object->halves.high = 0;
-        object->packed |= value << 16;
+        object->packed |= auiGroup << 16;
     }
 }
 
@@ -710,9 +710,9 @@ void hknpClosestPointFuncs_convexVsExternMesh_CameraCaster(void* queryContext, v
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_convexVsHeightField_CameraCaster(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_convexVsHeightField_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpHeightFieldShape_getClosestPointsImpl(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpHeightFieldShape_getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x140825180  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:512
@@ -756,9 +756,9 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster(void* que
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
-void hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH)
+void hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped)
 {
-	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(apA, apB, apC, apD, apE, apF, apG, abH);
+	hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped);
 }
 
 // @f4 0x140825200  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:572
@@ -2300,29 +2300,29 @@ public:
 	virtual bool isCollisionEnabled(unsigned int, unsigned char, void*, void*);
 };
 
-unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
+unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* query, Arg1* queryShapeInfo, unsigned __int64 targetShape, Arg3* targetShapeFilterData, Arg4* targetShapeInfo, unsigned char queryAndTargetSwapped)
 {
 	Localm78 kLocalm78;
-	Type5_0* filter = apThis->m_filter;
+	Type5_0* filter = query->m_filter;
 	if (filter)
 	{
-	kLocalm78.u38 = apThis->m_filterData_m_materialId;
-	kLocalm78.u3c = apThis->m_filterData_m_collisionFilterInfo;
-	kLocalm78.u40 = apThis->m_filterData_m_userData;
-	kLocalm78.u48 = apArg1->m_body;
-	kLocalm78.u50 = apArg1->m_rootShape;
-	kLocalm78.u58 = apArg1->m_parentShape;
-	kLocalm78.u60 = apArg1->m_shapeKeyPath_m_key;
-	kLocalm78.u68 = apThis->m_shape;
-	kLocalm78.u0 = apArg3->m_materialId;
-	kLocalm78.u4 = apArg3->m_collisionFilterInfo;
-	kLocalm78.u8 = apArg3->m_userData;
-	kLocalm78.u10 = apArg4->m_body;
-	kLocalm78.u18 = apArg4->m_rootShape;
-	kLocalm78.u20 = apArg4->m_parentShape;
-	kLocalm78.u28 = apArg4->m_shapeKeyPath_m_key;
-	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = filter->isCollisionEnabled(4, !auiArg5, &kLocalm78.u38, &kLocalm78);
+	kLocalm78.u38 = query->m_filterData_m_materialId;
+	kLocalm78.u3c = query->m_filterData_m_collisionFilterInfo;
+	kLocalm78.u40 = query->m_filterData_m_userData;
+	kLocalm78.u48 = queryShapeInfo->m_body;
+	kLocalm78.u50 = queryShapeInfo->m_rootShape;
+	kLocalm78.u58 = queryShapeInfo->m_parentShape;
+	kLocalm78.u60 = queryShapeInfo->m_shapeKeyPath_m_key;
+	kLocalm78.u68 = query->m_shape;
+	kLocalm78.u0 = targetShapeFilterData->m_materialId;
+	kLocalm78.u4 = targetShapeFilterData->m_collisionFilterInfo;
+	kLocalm78.u8 = targetShapeFilterData->m_userData;
+	kLocalm78.u10 = targetShapeInfo->m_body;
+	kLocalm78.u18 = targetShapeInfo->m_rootShape;
+	kLocalm78.u20 = targetShapeInfo->m_parentShape;
+	kLocalm78.u28 = targetShapeInfo->m_shapeKeyPath_m_key;
+	kLocalm78.u30 = targetShape;
+	unsigned char r0 = filter->isCollisionEnabled(4, !queryAndTargetSwapped, &kLocalm78.u38, &kLocalm78);
 	if (!r0)
 	{
 	return r0;
@@ -2335,7 +2335,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 void hknpCompressedMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector,
                    void* startCollector)
 {
     hknpCompressedMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
@@ -2381,7 +2381,7 @@ void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster(void* qu
 void hknpStaticCompoundShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector,
                    void* startCollector)
 {
     hknpStaticCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);

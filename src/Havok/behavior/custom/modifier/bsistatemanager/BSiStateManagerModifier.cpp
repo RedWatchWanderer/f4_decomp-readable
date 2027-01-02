@@ -230,17 +230,17 @@ struct Cls_b {
     void* m_rootBehavior;
 };
 
-extern "C" void BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImplementation(Cls* self, Cls_b* b, void* d)
+extern "C" void BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImplementation(Cls* self, Cls_b* arContext, void* arStateMachine)
 {
-    void* rcx = b->m_rootBehavior;
+    void* rcx = arContext->m_rootBehavior;
     if (rcx == nullptr) {
-        rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(b->m_character) + 0x80);
+        rcx = *reinterpret_cast<void**>(static_cast<uint8_t*>(arContext->m_character) + 0x80);
     }
     void* rdx = self->m_pStateManager;
     if (rdx != nullptr && rcx != nullptr) {
         void* rax = hkbBehaviorGraph_getNodeClone(rcx, rdx);
         if (rax != nullptr && *(static_cast<uint8_t*>(rax) + 0x42) == 2) {
-            BSIStateManagerModifier_OnStateEntry(rax, b, d);
+            BSIStateManagerModifier_OnStateEntry(rax, arContext, arStateMachine);
         }
     }
 }

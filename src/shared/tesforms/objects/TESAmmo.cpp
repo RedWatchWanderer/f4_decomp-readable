@@ -57,16 +57,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESAmmo_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESAmmo_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESAmmo_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESAmmo_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -671,23 +671,23 @@ void bhkUtilFunctions_MoveFirstCollisionObjectToRoot(NiAVObject* root, void* unu
 
 struct ModelLoader {
     void TESBoundObject_Clone3D_bool(ActorBase* base, NiAVObject** root);
-    void TESAmmo_Clone3D(ActorBase* base, NiAVObject** root);
+    void TESAmmo_Clone3D(ActorBase* apRequester, NiAVObject** arsp3d);
 
     uint8_t unk00[0x16c];
     uint8_t flags;
 };
 
 // Finishes the loaded model and detaches the named sub-node.
-void ModelLoader::TESAmmo_Clone3D(ActorBase* base, NiAVObject** root) {
-    TESBoundObject_Clone3D_bool(base, root);
-    if ((flags & 4) && *root) {
-        NiAVObject* pchild = (*root)->GetObjectByName(base && ExtraDataList_GetCount(base->race) != 1 ? FixedStrings_strAmmoSingle : FixedStrings_strAmmoMultiple);
-        if (pchild && pchild != *root) {
+void ModelLoader::TESAmmo_Clone3D(ActorBase* apRequester, NiAVObject** arsp3d) {
+    TESBoundObject_Clone3D_bool(apRequester, arsp3d);
+    if ((flags & 4) && *arsp3d) {
+        NiAVObject* pchild = (*arsp3d)->GetObjectByName(apRequester && ExtraDataList_GetCount(apRequester->race) != 1 ? FixedStrings_strAmmoSingle : FixedStrings_strAmmoMultiple);
+        if (pchild && pchild != *arsp3d) {
             pchild->m_pkParent->DetachChild(pchild);
-            NiAVObject* object = *root;
+            NiAVObject* object = *arsp3d;
             bhkUtilFunctions_RecalcPhysicsSystem_NiAVObject_1(&object);
         }
-        bhkUtilFunctions_MoveFirstCollisionObjectToRoot(*root, 0);
+        bhkUtilFunctions_MoveFirstCollisionObjectToRoot(*arsp3d, 0);
     }
 }
 
@@ -1200,12 +1200,12 @@ public:
     void* ptr3;
 };
 
-void* TESAmmo_lambda_6d0ff646_ctor(void* rcx, void* rdx, void* r8, void* r9)
+void* TESAmmo_lambda_6d0ff646_ctor(void* rcx, void* _UitotalAmmo, void* _ApAmmo, void* _FammoHealthMult)
 {
     StandIn* obj = static_cast<StandIn*>(rcx);
-    obj->ptr1 = rdx;
-    obj->ptr2 = r8;
-    obj->ptr3 = r9;
+    obj->ptr1 = _UitotalAmmo;
+    obj->ptr2 = _ApAmmo;
+    obj->ptr3 = _FammoHealthMult;
     return rcx;
 }
 

@@ -344,14 +344,14 @@ public:
     virtual void bufFree(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* alloc)
 {
     int32_t count = buffer->m_capacityAndFlags;
     buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->bufFree(buffer->m_data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

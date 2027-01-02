@@ -1169,13 +1169,13 @@ static Entry* Find(uint32_t hash, uint64_t key)
     return result;
 }
 
-void* BGSRelationship_GetRelationship(const TESNPC* a, const TESNPC* apNPC2)
+void* BGSRelationship_GetRelationship(const TESNPC* apNPC1, const TESNPC* apNPC2)
 {
     void* result = 0;
-    if (a && apNPC2)
+    if (apNPC1 && apNPC2)
     {
         uint32_t lo = apNPC2->iFormID;
-        uint32_t hi = a->iFormID;
+        uint32_t hi = apNPC1->iFormID;
         if (hi < lo)
         {
             uint32_t t = lo;
@@ -1227,9 +1227,9 @@ bool BGSRelationship_lambda_d6f5579a_operator_call(uint32_t* key, layout::BSReso
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSRelationship_lambda_a46d01c5_operator_call(void*, void* entry)
+bool BGSRelationship_lambda_a46d01c5_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

@@ -419,20 +419,20 @@ void BSAnimationGraphManager_Load(BSAnimationGraphManager* target, IAnimationStr
 void BSAnimationGraphManager_ctor(BSAnimationGraphManager* target);
 void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 
-bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& object, BSTSmartPointer_BSAnimationGraphManager* aspGraphManagerToLoad)
+bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& arReadFrom, BSTSmartPointer_BSAnimationGraphManager* aspGraphManagerToLoad)
 {
     bool battemptGraphManagerRead = true;
-    object.ReadImpl(&battemptGraphManagerRead);
+    arReadFrom.ReadImpl(&battemptGraphManagerRead);
     if (battemptGraphManagerRead)
     {
         BSAnimationGraphManager* target = aspGraphManagerToLoad->pPtr;
         if (target)
-            BSAnimationGraphManager_Load(target, &object);
+            BSAnimationGraphManager_Load(target, &arReadFrom);
         else
         {
             BSAnimationGraphManager tempAnimManager;
             BSAnimationGraphManager_ctor(&tempAnimManager);
-            BSAnimationGraphManager_Load(&tempAnimManager, &object);
+            BSAnimationGraphManager_Load(&tempAnimManager, &arReadFrom);
             BSAnimationGraphManager_dtor(&tempAnimManager);
         }
     }
@@ -1806,7 +1806,7 @@ void IAnimationGraphManagerLoadingTask_ReportTaskFinished()
 }
 
 // @f4 0x14081eb20  shared/animation/IAnimationGraphManagerHolder.cpp:382
-void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* value) { *self = value; return self; }
+void* IAnimationGraphManagerHolder_lambda_181c3e48_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x14081eb30  shared/animation/IAnimationGraphManagerHolder.cpp:379
 namespace ns_IAnimationGraphManagerHolder_lambda_181c3e48_operator_call {
@@ -3365,7 +3365,7 @@ bool BShkbAnimationGraph_SetVariableImpl_int(Source* source, Check* check, uint3
 
 struct Check
 {
-    uint32_t AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* source);
+    uint32_t AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* aspGraph);
 
     uint64_t VariableName;
     uint32_t Variable;  // 0x08
@@ -3373,11 +3373,11 @@ struct Check
 };
 
 // Records whether any source passed so far; always returns 1.
-uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* source)
+uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(Source* const* aspGraph)
 {
-    if (*source)
+    if (*aspGraph)
     {
-        passed = BShkbAnimationGraph_SetVariableImpl_int(*source, this, Variable) || passed;
+        passed = BShkbAnimationGraph_SetVariableImpl_int(*aspGraph, this, Variable) || passed;
     }
     return BSContainer::Continue;
 }

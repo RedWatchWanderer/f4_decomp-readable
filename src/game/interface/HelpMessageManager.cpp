@@ -689,13 +689,13 @@ int Find_BGSMessage(BSTArray_HelpMessageManager_Data* arArray, SearchValue* arVa
 }   // namespace ns_Find_BGSMessage
 
 // @f4 0x141277a60  bscore/bstarrayalg.h:197
-uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_HelpMessageManager_Data(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 16);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 16);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arr + 0) + i * 64ULL;
-        if (*reinterpret_cast<const uint64_t*>(p + 8) == *key) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(arArray + 0) + i * 64ULL;
+        if (*reinterpret_cast<const uint64_t*>(p + 8) == *arValue) {
             idx = i;
         }
     }
@@ -989,13 +989,13 @@ Data* HelpMessageManager_Data_ctor_2(Data* record)
 extern void BSTArray_ConstructItems_HelpMessageManager(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t BSTArray_Data_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
+uint32_t BSTArray_Data_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x40);
     if (iindex != UINT32_MAX) {
-        BSTArray_ConstructItems_HelpMessageManager(fields, iindex, 1, value);
+        BSTArray_ConstructItems_HelpMessageManager(fields, iindex, 1, aValue);
     }
     return iindex;
 }

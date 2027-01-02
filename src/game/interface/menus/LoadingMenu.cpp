@@ -1147,12 +1147,12 @@ struct LoadingProbe
     Source* __this;
     Holder* holder;
 
-    int LoadingMenu_lambda_bb8dd456_operator_call(float a2);
+    int LoadingMenu_lambda_bb8dd456_operator_call(float aDelta);
 };
 
-int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float self)
+int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float aDelta)
 {
-    float offset = self + __this->HorizontalBound;
+    float offset = aDelta + __this->HorizontalBound;
     float extentY = testPt->y;
     float extentX = offset + testPt->x;
     float extentZ = testPt->z;
@@ -1337,9 +1337,9 @@ bool LoadingMenu_lambda_33ab9c54_helper_func_cdecl(void* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool LoadingMenu_lambda_90fcb259_operator_call(void*, void** handle)
+bool LoadingMenu_lambda_90fcb259_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 
@@ -1522,17 +1522,17 @@ unsigned ArrayPartitionRecursive<ItemPtr, LoadScreenSortFunc, BSTArrayHeapAlloca
 uint32_t ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(Sorter* arArray, void* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
-    if (low < high) {
+    if (aiLowIndex < aiHighIndex) {
         do {
-            uint32_t pivotPosition = ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(sorter, data, low, high);
+            uint32_t pivotPosition = ArrayPartitionRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(arArray, arFunctor, aiLowIndex, aiHighIndex);
             if (pivotPosition != 0)
-                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(sorter, data, low, pivotPosition - 1);
-            if (pivotPosition >= sorter->count - 1)
+                ArrayQuickSortRecursive_TESLoadScreen_LoadScreenSortFunc_BSScrapArrayAllocator(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
+            if (pivotPosition >= arArray->count - 1)
                 break;
-            low = pivotPosition + 1;
-        } while (low < high);
+            aiLowIndex = pivotPosition + 1;
+        } while (aiLowIndex < aiHighIndex);
     }
 }
 

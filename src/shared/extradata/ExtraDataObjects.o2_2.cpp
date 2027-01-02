@@ -3285,19 +3285,19 @@ template bool CompareArrays(const Links&, const Links&);
 
 // @f4 0x1400cbfa0  bscore/bstarrayalg.inl:495
 // src: PDB 1.10.155 name CompareArrays.
-bool CompareArrays_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(const BSTArrayHeapAllocator* left,
-                          const BSTArrayHeapAllocator* right,
+bool CompareArrays_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(const BSTArrayHeapAllocator* arArray,
+                          const BSTArrayHeapAllocator* arOtherArray,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
-    const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(left + 1)->size;
-    if (reinterpret_cast<const BSTArrayBase*>(right + 1)->size == isize) {
+    const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(arArray + 1)->size;
+    if (reinterpret_cast<const BSTArrayBase*>(arOtherArray + 1)->size == isize) {
         bool equal = true;
         for (uint32_t i = 0; i < isize; ++i) {
             if (!equal)
                 break;
 
-            equal = static_cast<const uint32_t*>(left->data)[i] ==
-                    static_cast<const uint32_t*>(right->data)[i];
+            equal = static_cast<const uint32_t*>(arArray->data)[i] ==
+                    static_cast<const uint32_t*>(arOtherArray->data)[i];
         }
         return equal;
     }
@@ -3306,16 +3306,16 @@ bool CompareArrays_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHand
 
 // @f4 0x1400cc000  bscore/bstarrayalg.inl:511
 // src: PDB 1.10.155 name CompareArrays.
-bool CompareArrays_BSPointerHandle_TESObjectREFR_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* left, const BSTArrayHeapAllocator* right)
+bool CompareArrays_BSPointerHandle_TESObjectREFR_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* arArray, const BSTArrayHeapAllocator* arOtherArray)
 {
-    const uint32_t count = reinterpret_cast<const BSTArrayBase*>(left + 1)->size;
+    const uint32_t count = reinterpret_cast<const BSTArrayBase*>(arArray + 1)->size;
     bool equal = false;
 
-    if (reinterpret_cast<const BSTArrayBase*>(right + 1)->size == count) {
+    if (reinterpret_cast<const BSTArrayBase*>(arOtherArray + 1)->size == count) {
         equal = true;
         for (uint32_t i = 0; i < count && equal; ++i) {
-            equal = static_cast<const uint32_t*>(left->data)[i] ==
-                    static_cast<const uint32_t*>(right->data)[i];
+            equal = static_cast<const uint32_t*>(arArray->data)[i] ==
+                    static_cast<const uint32_t*>(arOtherArray->data)[i];
         }
     }
 
@@ -5953,20 +5953,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_ExtraDataObjects(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_ExtraDataObjects(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -5983,11 +5983,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_ExtraDataObjects(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -6078,14 +6078,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, const BSTSmartPointer_ExtraAnimSounds_SoundData* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_ExtraAnimSounds_SoundData* aValue);
 };
 
 // src: PC_PDB_2019 0x1400d01f0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_ExtraAnimSounds_SoundData* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_ExtraAnimSounds_SoundData* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -6101,11 +6101,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_ExtraAnimSounds(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

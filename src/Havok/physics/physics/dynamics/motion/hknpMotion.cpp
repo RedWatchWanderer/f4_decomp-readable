@@ -49,7 +49,7 @@ struct Source
 void hkRotationf_set(void* matrix, const void* source);
 void hkMatrix3f_setMulInverse(void* destination, const Matrix* scaled, const Matrix* matrix);
 
-void hknpMotion_getInverseInertiaWorld(Source* source, void* destination)
+void hknpMotion_getInverseInertiaWorld(Source* source, void* invInertiaOut)
 {
     Matrix matrix;
     Matrix scaled;
@@ -72,7 +72,7 @@ void hknpMotion_getInverseInertiaWorld(Source* source, void* destination)
     scaled.rows[1] = r1;
     scaled.rows[2] = r2;
 
-    hkMatrix3f_setMulInverse(destination, &scaled, &matrix);
+    hkMatrix3f_setMulInverse(invInertiaOut, &scaled, &matrix);
 }
 
 // @f4 0x14174ec70  Havok/physics/physics/dynamics/motion/hknpMotion.cpp:127

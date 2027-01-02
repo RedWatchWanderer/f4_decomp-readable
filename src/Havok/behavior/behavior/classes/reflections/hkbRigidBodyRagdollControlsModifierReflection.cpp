@@ -10,10 +10,10 @@
 
 void hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* apThis)
+void finishLoadedObjecthkbRigidBodyRagdollControlsModifier(void* p)
 {
-	if (apThis)
-		hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbRigidBodyRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de6150  Havok/behavior/behavior/classes/reflections/hkbRigidBodyRagdollControlsModifierReflection.cpp:124

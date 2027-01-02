@@ -497,7 +497,7 @@ struct TESObjectCELL {
 
 class BGSGrassManager {
 public:
-    void BGSGrassManager_ShowCellGrass(TESObjectCELL& source, bool flag);
+    void BGSGrassManager_ShowCellGrass(TESObjectCELL& arCell, bool abShow);
     bool Lookup(const CellGrassData* item, uint32_t hash, SlotTable**& binding);
 
     uint64_t unk00;
@@ -534,9 +534,9 @@ bool BGSGrassManager::Lookup(const CellGrassData* item, uint32_t hash, SlotTable
     return ok;
 }
 
-void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL& source, bool abShow)
+void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL& arCell, bool abShow)
 {
-    BSTArray_CellGrassData_ptr* pcellDataA = ExtraDataList_GetGrassHandleArray(source.spExtraList, 0);
+    BSTArray_CellGrassData_ptr* pcellDataA = ExtraDataList_GetGrassHandleArray(arCell.spExtraList, 0);
     if (!pcellDataA)
         return;
     for (uint32_t i = 0; i < pcellDataA->iSize; ++i) {
@@ -3522,7 +3522,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_94f3b8e4(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -3539,7 +3539,7 @@ bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, voi
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB
@@ -4290,12 +4290,12 @@ void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassM
 int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
-int BSResource_EntryDBBase_RequestEntry_BSModelDB(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
+int BSResource_EntryDBBase_RequestEntry_BSModelDB(void* object, void* apNameText, uint64_t apEntry, void* arResult, int aPriority, void* arUserArgs) {
     int status = 0;
-    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(other, key);
+    int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, apEntry, &status, aPriority);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult, apEntry);
     if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_BSModelDB(object, first, key, value, extra);
+        return BSResource_EntryDBBase_QueueToStreamer_BSModelDB(object, apNameText, apEntry, aPriority, arUserArgs);
     }
     return result;
 }
@@ -4518,18 +4518,18 @@ void BSMultiStreamInstanceTriShape_SetMaxFar(BSMultiStreamInstanceTriShape* self
 // Reasoned: four points stored by component (x at 0x00, y at 0x10, z at 0x20); sets point i.
 struct NiMatrix3_SetRow_Points
 {
-    void NiMatrix3_SetRow(uint32_t index, float x, float y, float z);
+    void NiMatrix3_SetRow(uint32_t uiRow, float f0, float f1, float f2);
 
     float x[4]; // 0x00
     float y[4]; // 0x10
     float z[4]; // 0x20
 };
 
-void NiMatrix3_SetRow_Points::NiMatrix3_SetRow(uint32_t index, float px, float py, float pz)
+void NiMatrix3_SetRow_Points::NiMatrix3_SetRow(uint32_t uiRow, float f0, float f1, float f2)
 {
-    z[index] = pz;
-    x[index] = px;
-    y[index] = py;
+    z[uiRow] = f2;
+    x[uiRow] = f0;
+    y[uiRow] = f1;
 }
 
 // @f4 0x140198a50  bscore/BSTScatterTable.h:221

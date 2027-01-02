@@ -151,12 +151,12 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee(Pol
 // @f4 0x14079b230  bspathfinding/BSPathingSolution.h:338
 extern "C" void BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* self, float* value);
 
-extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, float* value)
+extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, float* arLocation)
 {
     float v[3];
-    v[0] = value[0];
-    v[1] = value[1];
-    v[2] = value[2];
+    v[0] = arLocation[0];
+    v[1] = arLocation[1];
+    v[2] = arLocation[2];
     BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(reinterpret_cast<uint8_t*>(self) + 8, v);
 }
 

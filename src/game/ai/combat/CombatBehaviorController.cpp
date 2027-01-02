@@ -1012,17 +1012,17 @@ struct CombatBehaviorResource { char unk00[0x18]; uint64_t ResourceID; };
 struct CombatBehaviorController {
     char unk00[8];
     struct Buckets { char unk00[0x20]; void* table; } buckets;
-    void RemoveResource(CombatBehaviorResource* key);
+    void RemoveResource(CombatBehaviorResource* apResource);
 };
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(void* self, void* table, uint32_t tag, void* key, void* context);
 }
-void CombatBehaviorController::RemoveResource(CombatBehaviorResource* key) {
+void CombatBehaviorController::RemoveResource(CombatBehaviorResource* apResource) {
     char ctx; uint32_t tag;
     CombatBehaviorController::Buckets* buckets = &this->buckets;
-    BSCRC32_GenerateCRC_uint64(&tag, key->ResourceID, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->ResourceID, &ctx);
+    BSCRC32_GenerateCRC_uint64(&tag, apResource->ResourceID, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &apResource->ResourceID, &ctx);
 }
 }   // namespace ns_CombatBehaviorController_RemoveResource
 
@@ -1930,10 +1930,10 @@ bool CombatBehaviorController_lambda_59d9ef57_operator_call(HandleOwner* owner, 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorController_lambda_ae229ba8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool CombatBehaviorController_lambda_ae229ba8_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

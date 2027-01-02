@@ -190,9 +190,9 @@ void hknpMultithreadedSimulation::solve(hknpSimulationContext& simulationContext
 // @f4 0x1417790b0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:89
 void hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(void*, int, int);
 
-void hknpMultithreadedSimulation_checkConsistency(void* apArg1, void* apArg2, int apArg3)
+void hknpMultithreadedSimulation_checkConsistency(void* apArg1, void* world, int checkFlags)
 {
-    hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(apArg2, apArg3, 0);
+    hknpMultithreadedSimulation_checkConsistencyOfCollisionCaches(world, checkFlags, 0);
 }
 
 // @f4 0x141779f70  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:561

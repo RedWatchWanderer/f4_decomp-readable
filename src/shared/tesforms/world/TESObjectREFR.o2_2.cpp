@@ -8943,8 +8943,8 @@ void MenuTopicManager::SetDialogueMenuSlow(bool abflag) { bMenuSlow = abflag; }
 
 // @f4 0x14042edf0  game/ai/Actor.h:1864
 // src: PDB 1.10.155 name Actor::SetDisableQueued; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetDisableQueued(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetDisableQueued(uint32_t* fields, bool abValue) {
+    if (abValue) {
         reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x400;
     } else {
         reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x400;

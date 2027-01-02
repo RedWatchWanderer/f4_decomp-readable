@@ -1385,14 +1385,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkVersionPatchManager_ClassWrapper_operator_delete(GameObject* object, uint64_t index)
+void hkVersionPatchManager_ClassWrapper_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417f8660  Havok/common/serialize/version/hkVersionPatchManager.h:230
@@ -1416,14 +1416,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDefaultClassWrapper_operator_delete(GameObject* object, uint64_t index)
+void hkDefaultClassWrapper_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417f86f0  Havok/common/serialize/version/hkVersionPatchManager.h:24
@@ -1431,14 +1431,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkVersionPatchManager_operator_delete(GameObject* object, uint64_t index)
+void hkVersionPatchManager_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417f8810
@@ -2723,12 +2723,12 @@ public:
 
     // Adds v to the front of the chain of k.
     // src: PC_PDB_2019 0x1417f9870
-    hkBool32 insert(K k, const V& v)
+    hkBool32 insert(K k, const V& value)
     {
         int next = m_indexMap.getWithDefault(k, -1);
         int i = getFreeIndex();
         Value& slot = m_valueChain[i];
-        slot.value = v;
+        slot.value = value;
         slot.next = next;
         return m_indexMap.insert(k, i);
     }
@@ -2821,12 +2821,12 @@ public:
 
     // Adds v to the front of the chain of k.
     // src: PC_PDB_2019 0x1417f98f0
-    hkBool32 insert(K k, const V& v)
+    hkBool32 insert(K k, const V& value)
     {
         int next = m_indexMap.getWithDefault(k, -1);
         int i = getFreeIndex();
         Value& slot = m_valueChain[i];
-        slot.value = v;
+        slot.value = value;
         slot.next = next;
         return m_indexMap.insert(k, i);
     }
@@ -2921,12 +2921,12 @@ public:
 
     // Adds v to the front of the chain of k.
     // src: PC_PDB_2019 0x1417f9970
-    hkBool32 insert(K k, const V& v)
+    hkBool32 insert(K k, const V& value)
     {
         int next = m_indexMap.getWithDefault(k, -1);
         int i = getFreeIndex();
         Value& slot = m_valueChain[i];
-        slot.value = v;
+        slot.value = value;
         slot.next = next;
         return m_indexMap.insert(k, i);
     }

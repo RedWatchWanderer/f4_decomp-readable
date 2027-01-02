@@ -73,7 +73,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
 
 // @f4 0x141fae520  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:367
 // Same code as 0x142302720 (matched). Original: hkbCpuBehaviorJob::processGenerateNodesJob
-int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
+int hkbCpuBehaviorJob_processGenerateNodesJob(void* jobQueue) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
 
 // @f4 0x141fae530  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:1082
 namespace ns_hkbCpuBehaviorJob_processUpdateCharacterJob {
@@ -404,14 +404,14 @@ class hkbModifier;
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<hkbModifier*>(hkbModifier** elements, int numElements)
+void hkDeallocateStack<hkbModifier*>(hkbModifier** ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkbModifier*)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkbModifier
 

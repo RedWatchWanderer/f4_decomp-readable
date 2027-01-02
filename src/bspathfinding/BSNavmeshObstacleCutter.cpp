@@ -1768,7 +1768,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1795,7 +1795,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x142560240
 template <>
-unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>, BSScrapArrayAllocator, ObstacleCoverEdgeSegment>(const BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>& arArray, const ObstacleCoverEdgeSegment& arKey, const ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>, BSScrapArrayAllocator, ObstacleCoverEdgeSegment>(const BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>& arArray, const ObstacleCoverEdgeSegment& arValue, const ArrayQuickSortFunctor<ObstacleCoverEdgeSegment>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -1806,7 +1806,7 @@ unsigned int FindFirstGreaterEqualSorted<ObstacleCoverEdgeSegment, ArrayQuickSor
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else
@@ -3350,13 +3350,13 @@ void BSCRC32_GenerateCRC_2(ScatterTableKey* out, uint16_t id, unsigned int flags
 bool BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(ScatterTable* table, void* entries, unsigned int hash, ScatterTableEntry* entry, void* removed);
 
 // Removes one entry from a scatter table; the key is built from the entry's id.
-bool BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData(ScatterTable* table, ScatterTableEntry* entry)
+bool BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData(ScatterTable* table, ScatterTableEntry* aKey)
 {
     ScatterTableKey key;
     uint8_t removed;
 
-    BSCRC32_GenerateCRC_2(&key, entry->id, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(table, table->entries, key.hash, entry, &removed);
+    BSCRC32_GenerateCRC_2(&key, aKey->id, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSNavmeshObstacleData(table, table->entries, key.hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_ushort_BSNavmeshObstacleData
 

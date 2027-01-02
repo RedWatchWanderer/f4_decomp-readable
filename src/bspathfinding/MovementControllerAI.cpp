@@ -3646,10 +3646,10 @@ struct PtrArray
     unsigned int count;       // 0x10
     RefObj** Data() { return (flags >> 31) ? &storage : (RefObj**)storage; }
     void BSTSmallArrayHeapAllocatorCore_Deallocate();
-    void BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage);
+    void BSTArray_Clear_ActiveAgentSmartPtr(bool abFreeMemory);
 };
 
-void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage)
+void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool abFreeMemory)
 {
     if (Data())
     {
@@ -3663,7 +3663,7 @@ void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage)
             if (p && _InterlockedDecrement(&p->refCount) == 0)
                 p->DeleteThis(1);
         }
-        if (freeStorage) BSTSmallArrayHeapAllocatorCore_Deallocate();
+        if (abFreeMemory) BSTSmallArrayHeapAllocatorCore_Deallocate();
         count = 0;
     }
 }
@@ -4043,14 +4043,14 @@ struct RefObjectArray
     void* pScrapHeap;
     RefObjectPointer* items;  // 0x08
 
-    void BSTArray_DestructItems_MovementArbiter(uint32_t first, uint32_t count);
+    void BSTArray_DestructItems_MovementArbiter(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
 // Releases count elements starting at first.
-void RefObjectArray::BSTArray_DestructItems_MovementArbiter(uint32_t first, uint32_t count)
+void RefObjectArray::BSTArray_DestructItems_MovementArbiter(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefObjectPointer* item = &items[first];
-    for (uint32_t i = 0; i < count; ++i)
+    RefObjectPointer* item = &items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
         item[i].~RefObjectPointer();
 }
 
@@ -4068,14 +4068,14 @@ struct HkArray
     uint32_t pad04;
     uint64_t slots[1];              // 0x08 (inline storage, or a pointer when the top bit of flags is clear)
 
-    void BSTArray_DestructItems_MovementControllerAI(uint32_t first, uint32_t count);
+    void BSTArray_DestructItems_MovementControllerAI(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
-void HkArray::BSTArray_DestructItems_MovementControllerAI(uint32_t first, uint32_t count)
+void HkArray::BSTArray_DestructItems_MovementControllerAI(uint32_t aiStartIndex, uint32_t aiCount)
 {
     uint64_t* base = (flags & 0x80000000) ? slots : *(uint64_t**)&slots[0];
-    uint64_t* p = base + first;
-    for (uint32_t i = 0; i < count; ++i)
+    uint64_t* p = base + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         *p &= ~1ULL;
         HkObject* o = (HkObject*)*p;

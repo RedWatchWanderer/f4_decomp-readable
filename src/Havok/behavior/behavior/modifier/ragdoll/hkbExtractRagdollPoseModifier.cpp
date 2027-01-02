@@ -314,14 +314,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbExtractRagdollPoseModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbExtractRagdollPoseModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ed5240
@@ -368,7 +368,7 @@ private:
 
 // src: PC_PDB_2019 0x141ed52a0 (function name)
 // src: PDB 1.10.155 (parameter names)
-void hkbRagdollDriver::extractRagdollPose(const hkbContext& context, hkbGeneratorOutput& out, bool computeWorldFromModel, int poseMatchingBone0, int poseMatchingBone1, int poseMatchingBone2)
+void hkbRagdollDriver::extractRagdollPose(const hkbContext& context, hkbGeneratorOutput& inOut, bool computeWorldFromModel, int poseMatchingBone0, int poseMatchingBone1, int poseMatchingBone2)
 {
-    extractRagdollPoseInternal(context, out, 0.0, 0.0, false, computeWorldFromModel, poseMatchingBone0, poseMatchingBone1, poseMatchingBone2);
+    extractRagdollPoseInternal(context, inOut, 0.0, 0.0, false, computeWorldFromModel, poseMatchingBone0, poseMatchingBone1, poseMatchingBone2);
 }

@@ -897,16 +897,16 @@ public:
     virtual ~BSPathingLOSGrid();
 
     // src: PC_PDB_2019 0x14251c580
-    bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap);
+    bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap);
 
     BSTArray<BSPathingLOSGridCell*> LOSGridCells;  // 08
 };
 
 // src: PC_PDB_2019 0x14251c580
-bool BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& losMap)
+bool BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& aspLOSMap)
 {
     for (uint32_t i = 0; i < LOSGridCells.size; ++i) {
-        LOSGridCells[i]->SetSeenTrianglesFromLOSMap(losMap);
+        LOSGridCells[i]->SetSeenTrianglesFromLOSMap(aspLOSMap);
     }
     return true;
 }

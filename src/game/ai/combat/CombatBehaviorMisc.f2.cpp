@@ -1886,11 +1886,11 @@ struct Cls_b {
     float unk44;
 };
 
-extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatAreaChangedEvent(Cls* self)
+extern "C" void CombatBehaviorEventSink_EvalBehaviorFunction_CombatAreaChangedEvent(Cls* arObjectPtr)
 {
     uint8_t local[8];
-    AutoSetCurrentCombatBehaviorThread_ctor(local, self->pPointer);
-    Cls_b* obj = static_cast<Cls_b*>(CombatPtr_GetObjectA(self));
+    AutoSetCurrentCombatBehaviorThread_ctor(local, arObjectPtr->pPointer);
+    Cls_b* obj = static_cast<Cls_b*>(CombatPtr_GetObjectA(arObjectPtr));
     if (-FLT_MAX < obj->unk44) {
         obj->unk44 = -1.0f;
     }

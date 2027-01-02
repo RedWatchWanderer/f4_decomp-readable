@@ -31,10 +31,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESFlora_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESFlora_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -48,25 +48,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESFlora_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESFlora_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESFlora_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESFlora_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140313550  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESFlora_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESFlora_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -448,13 +448,13 @@ extern PlayerCharacter* pPlayer;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
-uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled, uint32_t mode, float value)
+uint32_t TESFlora_CalculateDoFavor(void* object, Source* apActor, uint8_t abOwned, uint32_t mode, float afMoralityMult)
 {
-    if (enabled != 0)
+    if (abOwned != 0)
     {
-        if (value > 2.0f)
+        if (afMoralityMult > 2.0f)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->pCurrentProcess, source, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, nullptr, 0, 0, 1, 0);
             return COMMAND_REFUSAL_MORAL;
         }
     }
@@ -521,10 +521,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESFlora_lambda_7e22c62b_operator_call(const uint32_t& key, void* const& item)
+bool TESFlora_lambda_7e22c62b_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }

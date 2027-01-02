@@ -124,7 +124,7 @@ public:
 
     bool CheckForHostileTarget(CombatController* controller, bool flag);
     bool CheckForIncomingProjectile(CombatController* controller);
-    bool CheckStopCast(CombatController* controller);
+    bool CheckStopCast(CombatController* apCombatController);
 
     uint64_t unk08;
     uint64_t spMagicItem_m_pObject;
@@ -135,11 +135,11 @@ public:
 // Returns true when Actor_GetActorValuePercentage for the target is below the first setting, or when the delay timer has run out
 // while CheckForHostileTarget and CheckForIncomingProjectile both fail. Either of those succeeding stops the timer; a stopped timer is
 // started with the second setting's value.
-bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
+bool CombatMagicCasterWard::CheckStopCast(CombatController* apCombatController)
 {
     bool result = false;
-    uint32_t targetHandle = controller->GetTargetHandle();
-    TESObjectREFR* cached = controller->GetTarget();
+    uint32_t targetHandle = apCombatController->GetTargetHandle();
+    TESObjectREFR* cached = apCombatController->GetTarget();
     const uint32_t* handle = cached ? &BSUntypedPointerHandle_21_5_hNull : &targetHandle;
 
     TargetRef spattacker;
@@ -160,7 +160,7 @@ bool CombatMagicCasterWard::CheckStopCast(CombatController* controller)
     if (Actor_GetActorValuePercentage(ref, other) < threshold) {
         result = true;
     } else if (!CooldownTimer.IsStarted() || CooldownTimer.IsExpired()) {
-        if (CheckForHostileTarget(controller, true) || CheckForIncomingProjectile(controller)) {
+        if (CheckForHostileTarget(apCombatController, true) || CheckForIncomingProjectile(apCombatController)) {
             CooldownTimer.Stop();
         } else if (CooldownTimer.IsStarted()) {
             result = true;

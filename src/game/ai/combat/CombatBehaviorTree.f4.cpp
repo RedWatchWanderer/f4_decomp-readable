@@ -39,9 +39,9 @@ public:
     BSFixedString name;     // 0x28
 };
 
-CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor* CombatBehaviorTree_CreateLink(const char* name)
+CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor* CombatBehaviorTree_CreateLink(const char* apLinkName)
 {
-    return new CombatBehaviorTreeLinkNode(BSFixedString(name));
+    return new CombatBehaviorTreeLinkNode(BSFixedString(apLinkName));
 }
 
 // @f4 0x1410c97a0  game/ai/combat/CombatBehaviorTree.cpp:145

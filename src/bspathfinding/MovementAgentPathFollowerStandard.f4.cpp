@@ -1905,7 +1905,7 @@ private:
 class MovementAgentPathFollowerStandard {
     enum State { MovingTowardsHalfwayPoint = 4 };
 
-    void StartMovingTowardsHalfwayPoint(const PathFollowerStateUpdateData& data);
+    void StartMovingTowardsHalfwayPoint(const PathFollowerStateUpdateData& arUpdateData);
 
     unsigned char baseData[0x90];
     PathFollowerStateFollowPathToParameter followPath;
@@ -1927,21 +1927,21 @@ class MovementAgentPathFollowerStandard {
 };
 
 // src: PC_PDB_2019 0x142507c50
-void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const PathFollowerStateUpdateData& data) {
+void MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayPoint(const PathFollowerStateUpdateData& arUpdateData) {
     float fhalfwayParameter = (fNextActionParameter + fLastParameter) * 0.2f;
     if (spPath->IsValidNodeIndex(uiNextNodeWithAction)) {
         const BSPathingNode& node = spPath->GetNode(uiNextNodeWithAction);
         BSTSmartPointer<MovementMessage> spaction;
         if (node.GetActionAtNode(spaction)) {
             if (IPathFollowerAction* action = spaction->GetPathFollowerAction())
-                action->Init(data, static_cast<float>(uiNextNodeWithAction), fhalfwayParameter);
+                action->Init(arUpdateData, static_cast<float>(uiNextNodeWithAction), fhalfwayParameter);
         }
     }
 
     ParameterReachedFunctor_fParameter = fhalfwayParameter;
-    followPath.Init(data, data.spRequest ? data.spRequest->spDefaultParameters->GetMaxSpeed() : 0.0f,
+    followPath.Init(arUpdateData, arUpdateData.spRequest ? arUpdateData.spRequest->spDefaultParameters->GetMaxSpeed() : 0.0f,
         true, fhalfwayParameter, halfwayEndCheck, false);
-    ShortcutState.Init(data);
+    ShortcutState.Init(arUpdateData);
     pCurrentState = &followPath;
     eState = MovingTowardsHalfwayPoint;
 }
@@ -2215,7 +2215,7 @@ class MovementAgentPathFollowerStandard {
             spPath.get() && spPath->nodes.size != 0;
     }
 
-    void PrepareActionAtNode(const PathFollowerStateUpdateData& update, unsigned int nodeIndex);
+    void PrepareActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int auiNodeIndex);
 
     unsigned char followerData[0x1a8];
     State eState;
@@ -2228,14 +2228,14 @@ class MovementAgentPathFollowerStandard {
 };
 
 // src: PDB 1.10.155 (name), confirmed by the registered symbol
-void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int nodeIndex)
+void MovementAgentPathFollowerStandard::PrepareActionAtNode(const PathFollowerStateUpdateData& arUpdateData, unsigned int auiNodeIndex)
 {
     const BSPathingSolution& path = *spPath.get();
     bNextActionNormalized = true;
     BSTSmartPointer<MovementMessage> spactionAtNode;
-    if (nodeIndex < path.nodes.size) {
+    if (auiNodeIndex < path.nodes.size) {
         const BSPathingNode* pathNodes = static_cast<const BSPathingNode*>(path.nodes.data);
-        if (pathNodes[nodeIndex].GetActionAtNode(spactionAtNode)) {
+        if (pathNodes[auiNodeIndex].GetActionAtNode(spactionAtNode)) {
             IPathFollowerAction* paction = spactionAtNode->GetPathFollowerActionInterface();
             PathFollowerActionPrepareData data = { 0.0f };
             if (paction && paction->Prepare(arUpdateData, data)) {

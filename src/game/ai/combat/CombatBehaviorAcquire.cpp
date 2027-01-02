@@ -6404,14 +6404,14 @@ void CombatBehaviorContext_CombatBehaviorContextAcquireObject_Abort(void* object
 
 // Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
 struct BehaviorTreeNode1410d70a0 {
-    void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAcquireObject(BehaviorThread1410d70a0* thread);
+    void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAcquireObject(BehaviorThread1410d70a0* apThread);
 };
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode1410d70a0::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAcquireObject(BehaviorThread1410d70a0* thread)
+void BehaviorTreeNode1410d70a0::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAcquireObject(BehaviorThread1410d70a0* apThread)
 {
-    CombatBehaviorContext_CombatBehaviorContextAcquireObject_Abort(thread->Stack_pBuffer + thread->frameOffset);
+    CombatBehaviorContext_CombatBehaviorContextAcquireObject_Abort(apThread->Stack_pBuffer + apThread->frameOffset);
 }
 
 // @f4 0x1410d70b0  game/ai/combat/CombatBehaviorTreeNode.inl:48
@@ -6728,13 +6728,13 @@ struct Array_1410d77d0
 {
     Elem_1410d77d0* data;
 
-    void BSTArray_DestructItems_CombatAcquireSearchDebugData(uint32_t first, uint32_t count);
+    void BSTArray_DestructItems_CombatAcquireSearchDebugData(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
-void Array_1410d77d0::BSTArray_DestructItems_CombatAcquireSearchDebugData(uint32_t first, uint32_t count)
+void Array_1410d77d0::BSTArray_DestructItems_CombatAcquireSearchDebugData(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Elem_1410d77d0* e = data + first;
-    for (uint32_t i = 0; i < count; ++i)
+    Elem_1410d77d0* e = data + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
         e[i].~Elem_1410d77d0();
 }
 
@@ -6770,10 +6770,10 @@ struct Array_1410d7840
     Element_1410d7840* pBuffer;    // 0x00
 };
 
-void BSTArray_DestructItems_CombatBehaviorFindObject(Array_1410d7840* array, uint32_t first, uint32_t count)
+void BSTArray_DestructItems_CombatBehaviorFindObject(Array_1410d7840* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element_1410d7840* element = &array->pBuffer[first];
-    for (uint32_t i = 0; i < count; ++i)
+    Element_1410d7840* element = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
         element[i].~Element_1410d7840();
 }
 
@@ -7121,16 +7121,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorUseTurret>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorUseTurret>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorUseTurret))) CombatBehaviorUseTurret;
-    thread->GetObject<CombatBehaviorUseTurret>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorUseTurret))) CombatBehaviorUseTurret;
+    apThread->GetObject<CombatBehaviorUseTurret>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_Enter
 
@@ -7390,9 +7390,9 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Exit(void* apArg1, CombatBehaviorThread* apArg2)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Exit(void* apArg1, CombatBehaviorThread* apThread)
 {
-    Object2* sub = (Object2*)((uint8_t*)apArg2->Stack_pBuffer + ((unsigned __int64)(unsigned int)(apArg2->Stack_uiSize - 0x48)));
+    Object2* sub = (Object2*)((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)(apThread->Stack_uiSize - 0x48)));
     if (sub->m18 != 0)
     {
         TBO_InstanceData* value2 = sub->m18;
@@ -7410,7 +7410,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Exit(void* apArg
             value3->DeleteThis();
         }
     }
-    apArg2->Stack_uiSize += -0x48;
+    apThread->Stack_uiSize += -0x48;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Exit
 
@@ -8461,9 +8461,9 @@ struct LookupSource
 void CombatBehaviorFindObject_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame(void* unused, LookupSource* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorFindObject_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorFindObject_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x1410d8fd0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -8799,17 +8799,17 @@ void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAcqu
 // @f4 0x1410d9510  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_AIProcess: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410d9520  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410d9530  game/ai/combat/CombatBehaviorTreeNode.inl:319
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410d9540  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate {

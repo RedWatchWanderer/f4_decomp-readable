@@ -327,12 +327,12 @@ Scaleform_HashsetCachedNodeEntry* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movi
 // @f4 0x1422e2630  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 

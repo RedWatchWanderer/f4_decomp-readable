@@ -5981,7 +5981,7 @@ struct UnkArgument
 
 struct UnkOwner
 {
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, UnkArgument* argument);
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* result, UnkArgument* value);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -5998,7 +5998,7 @@ struct UnkOwner
     UnkNode* pDispObj;  // 60
 };
 
-void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, UnkArgument* argument)
+void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* result, UnkArgument* value)
 {
     UnkNode* node = this->pDispObj;
     if (node->Scaleform_GFx_TextField_HasStyleSheet())
@@ -6006,7 +6006,7 @@ void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSe
 
     UnkValueA source(pTraits->pVM->level3->provider->GetSource());
     UnkValueB extra;
-    argument->Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(extra, source);
+    value->Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(extra, source);
 
     UnkTarget* target = node->holder->pDocument;
     UnkConverterA* converterA = target->pDefaultTextFormat;

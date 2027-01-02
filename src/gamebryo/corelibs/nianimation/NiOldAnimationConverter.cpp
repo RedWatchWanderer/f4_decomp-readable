@@ -175,7 +175,7 @@ struct NiFloatInterpolator
     uint8_t pad0[0x20];
     NiFloatData* m_spFloatData; // +0x20
     int m_uiLastIdx; // +0x28
-    void SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4);
+    void SetKeys(NiFloatKey* pkKeys, unsigned int uiNumKeys, int eType);
 };
 
 struct Object2
@@ -206,15 +206,15 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_SetAnim(void*, void*, int, int);
 
-void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int eType)
+void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int uiNumKeys, int eType)
 {
-    if (apArg3 != 0)
+    if (uiNumKeys != 0)
     {
         if (m_spFloatData == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, uiNumKeys, eType);
             }
             Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
@@ -252,7 +252,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
                 }
             }
         }
-        NiFloatData_SetAnim(m_spFloatData, pkKeys, apArg3, eType);
+        NiFloatData_SetAnim(m_spFloatData, pkKeys, uiNumKeys, eType);
         m_uiLastIdx = 0;
         return;
     }
@@ -274,7 +274,7 @@ struct NiPoint3Interpolator
     uint8_t pad0[0x28];
     NiPosData* m_spPoint3Data; // +0x28
     int m_uiLastIdx; // +0x30
-    void SetKeys(NiPosKey* apArg2, unsigned int apArg3, int apArg4);
+    void SetKeys(NiPosKey* pkKeys, unsigned int uiNumKeys, int eType);
 };
 
 struct Object2
@@ -305,15 +305,15 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiPosData_SetAnim(void*, void*, int, int);
 
-void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eType)
+void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int uiNumKeys, int eType)
 {
-    if (apArg3 != 0)
+    if (uiNumKeys != 0)
     {
         if (m_spPoint3Data == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, uiNumKeys, eType);
             }
             Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
@@ -351,7 +351,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
                 }
             }
         }
-        NiPosData_SetAnim(m_spPoint3Data, pkKeys, apArg3, eType);
+        NiPosData_SetAnim(m_spPoint3Data, pkKeys, uiNumKeys, eType);
         m_uiLastIdx = 0;
         return;
     }
@@ -375,9 +375,9 @@ struct Cls_141c31170 {
     void* m_pkLookAt;
 };
 
-extern "C" void NiLookAtInterpolator_SetLookAt(Cls_141c31170* self, void* arg)
+extern "C" void NiLookAtInterpolator_SetLookAt(Cls_141c31170* self, void* pkLookAt)
 {
-    self->m_pkLookAt = arg;
+    self->m_pkLookAt = pkLookAt;
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;

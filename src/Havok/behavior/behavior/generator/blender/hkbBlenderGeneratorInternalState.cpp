@@ -135,7 +135,7 @@ public:
 class hkbBlenderGenerator : public hkbGenerator
 {
 public:
-    virtual void setInternalState(const hkReferencedObject& state);
+    virtual void setInternalState(const hkReferencedObject& internalStateIn);
 
 private:
     hkUint8 m_blenderConfiguration[0x30];
@@ -150,9 +150,9 @@ private:
 };
 
 // src: PDB 1.10.155
-void hkbBlenderGenerator::setInternalState(const hkReferencedObject& state)
+void hkbBlenderGenerator::setInternalState(const hkReferencedObject& internalStateIn)
 {
-    const hkbBlenderGeneratorInternalState& blenderState = static_cast<const hkbBlenderGeneratorInternalState&>(state);
+    const hkbBlenderGeneratorInternalState& blenderState = static_cast<const hkbBlenderGeneratorInternalState&>(internalStateIn);
     m_sortedChildren = blenderState.m_sortedChildren;
     m_activeChildren = blenderState.m_activeChildren;
     m_endIntervalWeight = blenderState.m_endIntervalWeight;
@@ -261,14 +261,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBlenderGeneratorInternalState_operator_delete(GameObject* object, uint64_t index)
+void hkbBlenderGeneratorInternalState_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419ba4b0  Havok/common/base/container/array/hkarray.inl:583

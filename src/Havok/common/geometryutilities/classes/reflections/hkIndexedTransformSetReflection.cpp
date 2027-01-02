@@ -10,10 +10,10 @@
 
 void hkIndexedTransformSet_ctor(void* apThis);
 
-void finishLoadedObjecthkIndexedTransformSet(void* apThis)
+void finishLoadedObjecthkIndexedTransformSet(void* p)
 {
-	if (apThis)
-		hkIndexedTransformSet_ctor(apThis);
+	if (p)
+		hkIndexedTransformSet_ctor(p);
 }
 
 // @f4 0x141a99130  Havok/common/geometryutilities/classes/reflections/hkIndexedTransformSetReflection.cpp:83

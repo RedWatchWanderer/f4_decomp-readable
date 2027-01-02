@@ -610,29 +610,29 @@ struct SearchKey
     uint16_t value;
 };
 
-int Find_ushort_BSScrapArrayAllocator(SearchObject* object, SearchKey* target, uint32_t startIndex,
+int Find_ushort_BSScrapArrayAllocator(SearchObject* arArray, SearchKey* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex] == target->value)
-            result = startIndex;
+        if (arArray->entries[aiStartIndex] == arValue->value)
+            result = aiStartIndex;
     }
     return result;
 }
 
 // @f4 0x14074adc0  bscore/bstarrayalg.h:220
-uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(layout::BSTArray_unsigned_short* arr, const uint16_t* key)
+uint32_t Find_unsigned_short_BSScrapArrayAllocator_unsigned_short(layout::BSTArray_unsigned_short* arArray, const uint16_t* arValue)
 {
-    uint32_t size = arr->iSize;
+    uint32_t size = arArray->iSize;
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint16_t* buf = reinterpret_cast<uint16_t*>(arr->pBuffer);
-        if (buf[i] == *key) {
+        const uint16_t* buf = reinterpret_cast<uint16_t*>(arArray->pBuffer);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }

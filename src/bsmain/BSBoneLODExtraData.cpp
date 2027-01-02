@@ -454,7 +454,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted_141cf9320(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted_141cf9320(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -481,7 +481,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x141cf9320
 template <>
-unsigned int FindFirstGreaterEqualSorted_141cf9320<BGSProcedureTreeSimultaneousExecState::ChildInfo, ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>, BSTArrayHeapAllocator, BGSProcedureTreeSimultaneousExecState::ChildInfo>(const BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>& arArray, const BGSProcedureTreeSimultaneousExecState::ChildInfo& arKey, const ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted_141cf9320<BGSProcedureTreeSimultaneousExecState::ChildInfo, ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>, BSTArrayHeapAllocator, BGSProcedureTreeSimultaneousExecState::ChildInfo>(const BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>& arArray, const BGSProcedureTreeSimultaneousExecState::ChildInfo& arValue, const ArrayQuickSortFunctor<BGSProcedureTreeSimultaneousExecState::ChildInfo>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -492,7 +492,7 @@ unsigned int FindFirstGreaterEqualSorted_141cf9320<BGSProcedureTreeSimultaneousE
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else

@@ -988,9 +988,9 @@ namespace hkbInternal
 // @f4 0x141a03310  Havok/script/vm/virtualmachine/vm-core.cpp:1050
 void hkbInternal_hksi_hks_dump(void*, void*, void*, int);
 
-void hkbInternal_lua_dump(void* apArg1, void* apArg2, void* apArg3)
+void hkbInternal_lua_dump(void* s, void* writer, void* data)
 {
-    hkbInternal_hksi_hks_dump(apArg1, apArg2, apArg3, ::hkbInternal::HKS_BYTECODE_STRIPPING_NONE);
+    hkbInternal_hksi_hks_dump(s, writer, data, ::hkbInternal::HKS_BYTECODE_STRIPPING_NONE);
 }
 
 // @f4 0x141a03320  Havok/script/vm/virtualmachine/vm-core.cpp:1429
@@ -1577,9 +1577,9 @@ uint64_t hkbInternal_hksi_lua_atpanic(layout::hkbInternal_lua_State* s,uint64_t 
 // @f4 0x141a03690  Havok/script/vm/virtualmachine/vm-core.cpp:817
 void hkbInternal_hks_vm_call_internal(void* obj, int64_t index, int value, int flags);
 
-void hkbInternal_hksi_lua_call(void* obj, int index, int value)
+void hkbInternal_hksi_lua_call(void* obj, int nargs, int nresults)
 {
-	hkbInternal_hks_vm_call_internal(obj, index, value, 0);
+	hkbInternal_hks_vm_call_internal(obj, nargs, nresults, 0);
 }
 
 // @f4 0x141a036b0  Havok/script/vm/virtualmachine/vm-core.cpp:617
@@ -1818,9 +1818,9 @@ void hksi_lua_createtable(lua_State* s, int narr, int nrec) {
 // @f4 0x141a038c0  Havok/script/vm/virtualmachine/vm-core.cpp:1044
 void hkbInternal_hksi_hks_dump(void*, void*, void*, int);
 
-void hkbInternal_hksi_lua_dump(void* apArg1, void* apArg2, void* apArg3)
+void hkbInternal_hksi_lua_dump(void* s, void* writer, void* data)
 {
-    hkbInternal_hksi_hks_dump(apArg1, apArg2, apArg3, ::hkbInternal::HKS_BYTECODE_STRIPPING_NONE);
+    hkbInternal_hksi_hks_dump(s, writer, data, ::hkbInternal::HKS_BYTECODE_STRIPPING_NONE);
 }
 
 // @f4 0x141a038d0  Havok/script/vm/virtualmachine/vm-core.cpp:1423
@@ -3800,9 +3800,9 @@ void hksi_hks_dumpstats(lua_State* s)
 // @f4 0x141a044c0  Havok/script/vm/virtualmachine/vm-core.cpp:1058
 int hkbInternal_hks_Compiler(void* pState, const void* pOptions, void* pReader, void* pReaderData, const char* pChunkName);
 
-int hkbInternal_hksi_hks_load(void* pState, const void* pOptions, void* pReader, void* pReaderData, const char* pChunkName)
+int hkbInternal_hksi_hks_load(void* pState, const void* options, void* reader, void* readerData, const char* chunkName)
 {
-    return hkbInternal_hks_Compiler(pState, pOptions, pReader, pReaderData, pChunkName ? pChunkName : "?");
+    return hkbInternal_hks_Compiler(pState, options, reader, readerData, chunkName ? chunkName : "?");
 }
 
 // @f4 0x141a044f0  Havok/script/vm/virtualmachine/vm-core.cpp:407
@@ -4096,7 +4096,7 @@ void hkbInternal_hks_Visitor_visit(MemoryAllocationsByType* self, void* owner);
 void hkbInternal_hks_MemoryAllocationsByType_print(MemoryAllocationsByType* self, void* owner, void* visitor);
 void hkbInternal_hks_Visitor_reset(MemoryAllocationsByType* self);
 
-void hkbInternal_hksi_hks_memorystats(void* owner, void* visitor)
+void hkbInternal_hksi_hks_memorystats(void* owner, void* filename)
 {
     MemoryAllocationsByType state;
     *(void**)&state = &hkbInternal_hks_MemoryAllocationsByType_vftable;
@@ -4110,7 +4110,7 @@ void hkbInternal_hksi_hks_memorystats(void* owner, void* visitor)
     }
 
     hkbInternal_hks_Visitor_visit(&state, owner);
-    hkbInternal_hks_MemoryAllocationsByType_print(&state, owner, visitor);
+    hkbInternal_hks_MemoryAllocationsByType_print(&state, owner, filename);
     *(void**)&state = &hkbInternal_hks_Visitor_vftable;
     hkbInternal_hks_Visitor_reset(&state);
 }
@@ -6312,13 +6312,13 @@ void hkbInternal::hkss_stringCopy(char* destination, uint64_t destinationSize, c
 // addr: 0x141a05f50
 // src: reasoned name
 
-int hkbInternal_hkss_stringPrint(char* buffer, size_t fallback, const char* format, ...)
+int hkbInternal_hkss_stringPrint(char* destination, size_t destinationSize, const char* format, ...)
 {
     va_list args;
     __va_start(&args, format);
-    int result = _vsnprintf_s(buffer, fallback, (size_t)-1, format, args);
+    int result = _vsnprintf_s(destination, destinationSize, (size_t)-1, format, args);
     if (result < 0)
-        return (int)fallback;
+        return (int)destinationSize;
     return result;
 }
 
@@ -6926,9 +6926,9 @@ uint32_t hkbInternal_hks_StringTable_naturalPosition(layout::hks_StringTable* se
 // @f4 0x141a06740  Havok/script/vm/virtualmachine/string/InternString.cpp:166
 void hkbInternal_hks_StringTable_real_intern_inplace(void* a, void* b, void* c, void* d, void* e, uint32_t f);
 
-void hkbInternal_hks_StringTable_internHashed(void* a, void* b, void* c, void* d, uint32_t stackArg)
+void hkbInternal_hks_StringTable_internHashed(void* a, void* s, void* data, void* length, uint32_t hash)
 {
-    hkbInternal_hks_StringTable_real_intern_inplace(a, b, 0, c, d, stackArg);
+    hkbInternal_hks_StringTable_real_intern_inplace(a, s, 0, data, length, hash);
 }
 
 // @f4 0x141a06770  Havok/script/vm/virtualmachine/string/InternString.cpp:172
@@ -12765,10 +12765,10 @@ void GarbageCollector::writeBarrier(const GenericChunkHeader* to, const HksObjec
 // @f4 0x141a0a500  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:2250
 void hkbInternal_hks_GarbageCollector_pushTableRehashStack(void* a, void* b);
 
-void hkbInternal_hks_GarbageCollector_tableRehashBarrier(void* a, uint8_t* flags)
+void hkbInternal_hks_GarbageCollector_tableRehashBarrier(void* a, uint8_t* table)
 {
-    if (*flags & 1)
-        hkbInternal_hks_GarbageCollector_pushTableRehashStack(a, flags);
+    if (*table & 1)
+        hkbInternal_hks_GarbageCollector_pushTableRehashStack(a, table);
 }
 
 // @f4 0x141a0a520  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:383
@@ -13615,15 +13615,15 @@ struct RefNode {
 
 int hkbInternal_hks_stringToNumber(void* data, uint64_t bits, float* out);
 
-float hkbInternal_hks_obj_tonumber(void* unused, ValueNode* node)
+float hkbInternal_hks_obj_tonumber(void* s, ValueNode* obj)
 {
-    uint32_t kind = node->t & 0xf;
+    uint32_t kind = obj->t & 0xf;
 
     if (kind == 3)
-        return node->floatValue;
+        return obj->floatValue;
 
     if (kind == 4) {
-        RefNode* ref = reinterpret_cast<RefNode*&>(reinterpret_cast<hkbInternal::HksObject*>(node)->v);
+        RefNode* ref = reinterpret_cast<RefNode*&>(reinterpret_cast<hkbInternal::HksObject*>(obj)->v);
         float result;
         if (hkbInternal_hks_stringToNumber((char*)ref + 0x14, ref->refBits & 0x3fffffffffffffffULL, &result))
             return result;
@@ -15662,9 +15662,9 @@ uint64_t hkbInternal_hks_StructProto_checkNewSlotName(layout::hks_StructProto* s
 // @f4 0x141a0c1e0  Havok/script/vm/virtualmachine/hksstruct.cpp:134
 void hkbInternal_hks_StructProto_addSlotImpl(void*, void*, int, int);
 
-void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal(void* apArg1, void* apArg2)
+void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal(void* apArg1, void* name)
 {
-    hkbInternal_hks_StructProto_addSlotImpl(apArg1, apArg2, hkbInternal::TNIL, 0xffff);
+    hkbInternal_hks_StructProto_addSlotImpl(apArg1, name, hkbInternal::TNIL, 0xffff);
 }
 
 // @f4 0x141a0c200  Havok/script/vm/virtualmachine/hksstruct.cpp:142
@@ -17254,9 +17254,9 @@ int hkbInternal_luaopen_coroutine(void* s)
 extern unsigned char table_functions[];
 void hkbInternal_hksL_register(void*, const char*, void*, int);
 
-int hkbInternal_luaopen_table(void* apArg1)
+int hkbInternal_luaopen_table(void* s)
 {
-    hkbInternal_hksL_register(apArg1, "table", table_functions, 1);
+    hkbInternal_hksL_register(s, "table", table_functions, 1);
     return 1;
 }
 
@@ -17490,9 +17490,9 @@ int hkbInternal::luaopen_io(lua_State* s)
 extern unsigned char os_functions[];
 void hkbInternal_hksL_register(void*, const char*, void*, int);
 
-int hkbInternal_luaopen_os(void* apArg1)
+int hkbInternal_luaopen_os(void* s)
 {
-    hkbInternal_hksL_register(apArg1, "os", os_functions, 1);
+    hkbInternal_hksL_register(s, "os", os_functions, 1);
     return 1;
 }
 
@@ -17691,9 +17691,9 @@ int hkbInternal_luaopen_debug(void* s)
 extern unsigned char profile_functions[];
 void hkbInternal_hksL_register(void*, const char*, void*, int);
 
-int hkbInternal_luaopen_profile(void* apArg1)
+int hkbInternal_luaopen_profile(void* s)
 {
-    hkbInternal_hksL_register(apArg1, "profile", profile_functions, 1);
+    hkbInternal_hksL_register(s, "profile", profile_functions, 1);
     return 1;
 }
 
@@ -17789,9 +17789,9 @@ int hkbInternal_luaopen_hks(void* s)
 extern unsigned char serialize_functions[];
 void hkbInternal_hksL_register(void*, const char*, void*, int);
 
-int hkbInternal_luaopen_serialize(void* apArg1)
+int hkbInternal_luaopen_serialize(void* s)
 {
-    hkbInternal_hksL_register(apArg1, "serialize", serialize_functions, 1);
+    hkbInternal_hksL_register(s, "serialize", serialize_functions, 1);
     return 1;
 }
 
@@ -18158,10 +18158,10 @@ void hksi_luaL_addvalue(luaL_Buffer* buffer)
 // @f4 0x141a0f440  Havok/script/vm/virtualmachine/vm-aux.cpp:209
 void hkbInternal_luaL_argerror(void* self, uint32_t index, void* value);
 
-void hkbInternal_luaL_argcheck(void* self, uint32_t index, uint32_t count, void* value)
+void hkbInternal_luaL_argcheck(void* s, uint32_t cond, uint32_t narg, void* extramsg)
 {
-    if (index == 0)
-        hkbInternal_luaL_argerror(self, count, value);
+    if (cond == 0)
+        hkbInternal_luaL_argerror(s, narg, extramsg);
 }
 
 // @f4 0x141a0f460  Havok/script/vm/virtualmachine/vm-aux.cpp:243
@@ -18322,15 +18322,15 @@ void hkbInternal_luaL_typerror(void*, int, const char*);
 int hkbInternal_hksi_lua_isnumber(void*, int);
 int hkbInternal_hksi_lua_tointeger(void*, int);
 
-int hkbInternal_luaL_checkinteger(void* apArg1, int apArg2)
+int hkbInternal_luaL_checkinteger(void* s, int narg)
 {
-    int result = hkbInternal_hksi_lua_tointeger(apArg1, apArg2);
+    int result = hkbInternal_hksi_lua_tointeger(s, narg);
     if (result == 0)
     {
-        int result2 = hkbInternal_hksi_lua_isnumber(apArg1, apArg2);
+        int result2 = hkbInternal_hksi_lua_isnumber(s, narg);
         if (result2 == 0)
         {
-            hkbInternal_luaL_typerror(apArg1, apArg2, "integer");
+            hkbInternal_luaL_typerror(s, narg, "integer");
         }
     }
     return result;
@@ -18485,12 +18485,12 @@ uint32_t hkbInternal_hksi_lua_type(void* self);
 void* hkbInternal_hksi_lua_typename(void* self, uint32_t index);
 void hkbInternal_hksi_luaL_typerror(void* self, uint32_t index, void* value);
 
-void hkbInternal_hksi_luaL_checktype(void* self, uint32_t narg, uint32_t t)
+void hkbInternal_hksi_luaL_checktype(void* s, uint32_t narg, uint32_t t)
 {
-    if (hkbInternal_hksi_lua_type(self) != t)
+    if (hkbInternal_hksi_lua_type(s) != t)
     {
-        void* value = hkbInternal_hksi_lua_typename(self, t);
-        hkbInternal_hksi_luaL_typerror(self, narg, value);
+        void* value = hkbInternal_hksi_lua_typename(s, t);
+        hkbInternal_hksi_luaL_typerror(s, narg, value);
     }
 }
 
@@ -18576,10 +18576,10 @@ namespace hkbInternal
 void hkbInternal_hks_prepareLError(void* self, const char* fmt, const char* extra, char* buf);
 void hkbInternal_lua_error(void* self);
 
-void hkbInternal_luaL_error(void* self, const char* fmt, ...)
+void hkbInternal_luaL_error(void* s, const char* fmt, ...)
 {
-    hkbInternal_hks_prepareLError(self, fmt, 0, (char*)((char**)&fmt + 1));
-    hkbInternal_lua_error(self);
+    hkbInternal_hks_prepareLError(s, fmt, 0, (char*)((char**)&fmt + 1));
+    hkbInternal_lua_error(s);
 }
 
 // @f4 0x141a0f9f0  Havok/script/vm/virtualmachine/vm-aux.cpp:500
@@ -20049,13 +20049,13 @@ void hkbInternal_hksL_checktable(void)
 void hkbInternal_hksi_luaL_typerror(void*, int, const char*);
 int hkbInternal_hksi_lua_type(void*, int);
 
-void hkbInternal_hksi_hksL_checktable(void* apArg1, int apArg2)
+void hkbInternal_hksi_hksL_checktable(void* s, int narg)
 {
-    if (hkbInternal_hksi_lua_type(apArg1, apArg2) != 5)
+    if (hkbInternal_hksi_lua_type(s, narg) != 5)
     {
-        if (hkbInternal_hksi_lua_type(apArg1, apArg2) != 0xc)
+        if (hkbInternal_hksi_lua_type(s, narg) != 0xc)
         {
-            hkbInternal_hksi_luaL_typerror(apArg1, apArg2, "table/struct");
+            hkbInternal_hksi_luaL_typerror(s, narg, "table/struct");
         }
     }
 }
@@ -20659,9 +20659,9 @@ Breakpoint* Breakpoint::Create(Debugger* parent, const char* file, int line)
 // @f4 0x141a10ef0  Havok/script/vm/debugger/Breakpoint.cpp:234
 void hkbInternal_hks_Debugger_Allocate(void*, void*, int, int);
 
-void hkbInternal_hks_Breakpoint_Destroy(void* apArg1, void* apArg2)
+void hkbInternal_hks_Breakpoint_Destroy(void* apArg1, void* parent)
 {
-    hkbInternal_hks_Debugger_Allocate(apArg2, apArg1, 0x430, 0);
+    hkbInternal_hks_Debugger_Allocate(parent, apArg1, 0x430, 0);
 }
 
 // @f4 0x141a10f80  Havok/script/vm/debugger/Breakpoint.cpp:162
@@ -21457,10 +21457,10 @@ struct Dispatcher {
     uint32_t m_DebuggerLevel;
 };
 
-void hkbInternal_hks_DebugInstance_OnRegister(Dispatcher* self, void* arg)
+void hkbInternal_hks_DebugInstance_OnRegister(Dispatcher* self, void* s)
 {
     ++self->m_DebuggerLevel;
-    self->m_activeState = arg;
+    self->m_activeState = s;
     self->m_owner->OnRegisterCallBack(self);
     --self->m_DebuggerLevel;
     self->m_activeState = 0;

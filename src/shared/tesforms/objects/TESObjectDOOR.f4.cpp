@@ -3231,8 +3231,8 @@ struct PayloadResult {
 // src: reasoned — constructs a result payload in place and marks the result
 // ready.
 void BSTOptional_AutoLoadDoorRolloverData_Create(PayloadResult *destination,
-                                const PayloadResult *source) {
-  new (&destination->payload) CopiedPayload(source->payload);
+                                const PayloadResult *arValue) {
+  new (&destination->payload) CopiedPayload(arValue->payload);
   destination->ready = true;
 }
 

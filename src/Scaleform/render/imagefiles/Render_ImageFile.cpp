@@ -305,16 +305,16 @@ struct Container {
     uint64_t Handlers_Data_Size;
 };
 
-uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* container, Item** result, void* a, void* b, void* c)
+uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* container, Item** preader, void* file, void* header, void* headerSize)
 {
     Item* item;
     Item* localResult;
-    Item** out = result ? result : &localResult;
+    Item** out = preader ? preader : &localResult;
 
     for (uint64_t index = 0; index < container->Handlers_Data_Size; ++index) {
         if (container->Handlers_Data_Data[index]->InitializeDataComponent()) {
             item = container->Handlers_Data_Data[index];
-            if (item->unk20(a, b, c)) {
+            if (item->unk20(file, header, headerSize)) {
                 *out = item;
                 return item->GetFormat();
             }
@@ -730,13 +730,13 @@ namespace Scaleform {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_ImageFileHandler(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_ImageFileHandler_ptr_AllocatorGH_ImageFileHandler_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_ImageFileHandler_ptr_AllocatorGH_ImageFileHandler_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ImageFileHandler(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

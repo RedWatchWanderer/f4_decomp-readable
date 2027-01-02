@@ -507,24 +507,24 @@ public:
     char pad00[0xa0];
     bool bAnyFailure;                    // 0xa0
 
-    void BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra& src);
+    void BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra& aExtra);
 };
 
 void BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* sub, Capture* capture);
 
-void BSPackedSharedGeometryBuilder::BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra& src)
+void BSPackedSharedGeometryBuilder::BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra& aExtra)
 {
-    src.pGeomDataIDA = new ShapeID[src.ShapeDataA_iSize];
+    aExtra.pGeomDataIDA = new ShapeID[aExtra.ShapeDataA_iSize];
     int counter = 0;
     uint8_t bsuccess = 0;
     Capture capture;
     capture.failed = &bsuccess;
     capture.counter = &counter;
     capture.owner = this;
-    capture.source2 = &src;
-    capture.source = &src;
+    capture.source2 = &aExtra;
+    capture.source = &aExtra;
     capture.self = (Capture*)&capture.owner;
-    BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(src.sub50, &capture);
+    BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(aExtra.sub50, &capture);
     bAnyFailure = bsuccess == 0;
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_Build
@@ -790,13 +790,13 @@ public:
 void BSShaderProperty_SetMaterial(BSShaderProperty* object, Data* data, bool flag);
 
 // For kind 8: runs BSShaderProperty_SetMaterial when the data's state is 0, then sets its weight to 1.
-void UpdatePropertyMaterialForColor(BSShaderProperty* object)
+void UpdatePropertyMaterialForColor(BSShaderProperty* apProp)
 {
-    if (object->QShader() == 8) {
-        if (object->pMaterial->uiUniqueCode == 0) {
-            BSShaderProperty_SetMaterial(object, object->pMaterial, true);
+    if (apProp->QShader() == 8) {
+        if (apProp->pMaterial->uiUniqueCode == 0) {
+            BSShaderProperty_SetMaterial(apProp, apProp->pMaterial, true);
         }
-        object->pMaterial->weight = 1.0f;
+        apProp->pMaterial->weight = 1.0f;
     }
 }
 

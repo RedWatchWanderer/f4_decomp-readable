@@ -694,10 +694,10 @@ extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, const B
 // @f4 0x140b833d0  game/interface/menus/HolotapeMenu.cpp:515
 extern "C" bool IMenu_ShouldHandleEvent(void* self, void* param);
 
-extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* param)
+extern "C" bool HolotapeMenu_ShouldHandleEvent(uint8_t* self, uint8_t* apEvent)
 {
-    if (self[0xF1] == 0 || self[0xF0] == 0 || *reinterpret_cast<uint32_t*>(param + 0x10) != 4) {
-        if (!IMenu_ShouldHandleEvent(self, param)) {
+    if (self[0xF1] == 0 || self[0xF0] == 0 || *reinterpret_cast<uint32_t*>(apEvent + 0x10) != 4) {
+        if (!IMenu_ShouldHandleEvent(self, apEvent)) {
             return false;
         }
     }

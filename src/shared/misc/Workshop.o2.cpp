@@ -5847,9 +5847,9 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-layout::BSFile* BSFile_operator_shr(layout::BSFile* arg1, uint64_t arg2)
+layout::BSFile* BSFile_operator_shr(layout::BSFile* arg1, uint64_t arVal)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->DoRead(arg2, 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_12*>(arg1)->DoRead(arVal, 4);
     arg1->m_uiAbsoluteCurrentPos = (arg1->m_uiAbsoluteCurrentPos + callResult1);
     arg1->uiResult = callResult1;
     return arg1;
@@ -6227,14 +6227,14 @@ struct FormOwner
 
 struct FormIDCollector
 {
-    unsigned int BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call(VisitedForm** a_form);
+    unsigned int BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call(VisitedForm** akKey);
 
     FormOwner** owner;
 };
 
-unsigned int FormIDCollector::BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call(VisitedForm** a_form)
+unsigned int FormIDCollector::BSTScrapSet_SetForEachConstShimFunctor_lambda_e509066e_operator_call(VisitedForm** akKey)
 {
-    VisitedForm* form = *a_form;
+    VisitedForm* form = *akKey;
     FormOwner** ownerRef = owner;
     if (form && (*ownerRef)->PowerUtils_PowerGrid_ContainsNode(form)) {
         unsigned int formID = form->iFormID;
@@ -9921,9 +9921,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_EnableUserEvent(uint64_t manager, uint32_t first, uint32_t second, uint8_t flag, uint32_t fourth);
 
-void BSInputEnableLayer_EnableUserEvent(const uint32_t& source, uint32_t second, uint8_t flag, uint32_t fourth)
+void BSInputEnableLayer_EnableUserEvent(const uint32_t& source, uint32_t auiUserEventFlags, uint8_t abEnable, uint32_t aeSenderID)
 {
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, second, flag, fourth);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, auiUserEventFlags, abEnable, aeSenderID);
 }
 
 // @f4 0x140241fe0  shared/tesforms/character/BGSKeyword.h:397
@@ -10704,20 +10704,20 @@ struct HK2NI_NiMatrix3_Struct {
     __m128 unk20;
 };
 
-extern "C" HK2NI_NiMatrix3_Struct* HK2NI_NiMatrix3(HK2NI_NiMatrix3_Struct* self, const __m128* src) {
-    __m128 v0 = *src;
+extern "C" HK2NI_NiMatrix3_Struct* HK2NI_NiMatrix3(HK2NI_NiMatrix3_Struct* arNiRot, const __m128* arhkRot) {
+    __m128 v0 = *arhkRot;
     v0 = _mm_and_ps(v0, DirectX_g_XMMask3);
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
+    _mm_store_ps(reinterpret_cast<float*>(&arNiRot->unk00), v0);
 
-    __m128 v1 = *(src + 1);
+    __m128 v1 = *(arhkRot + 1);
     v1 = _mm_and_ps(v1, DirectX_g_XMMask3);
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
+    _mm_store_ps(reinterpret_cast<float*>(&arNiRot->unk10), v1);
 
-    __m128 v2 = *(src + 2);
+    __m128 v2 = *(arhkRot + 2);
     v2 = _mm_and_ps(v2, DirectX_g_XMMask3);
-    _mm_store_ps(reinterpret_cast<float*>(&self->unk20), v2);
+    _mm_store_ps(reinterpret_cast<float*>(&arNiRot->unk20), v2);
 
-    return self;
+    return arNiRot;
 }
 
 // @f4 0x140243ab0  bshavok/bhkconvert.h:112

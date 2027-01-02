@@ -3297,15 +3297,15 @@ struct HeldReferencePair {
 
 // src: reasoned name (one instance of a setter template). Stores the reference both plainly and as a counted pointer
 // (taking a reference to the new one and dropping the old one's); returns it.
-HandleTargetReference* CombatHandlePtr_Actor_operator_assign_CombatBehaviorChargingMovement(HeldReferencePair* pair, HandleTargetReference* object)
+HandleTargetReference* CombatHandlePtr_Actor_operator_assign_CombatBehaviorChargingMovement(HeldReferencePair* pair, HandleTargetReference* apObject)
 {
-    pair->pObject = object;
+    pair->pObject = apObject;
     HandleTargetReference* old = pair->spObject;
-    if (old != object) {
-        if (object) {
-            _InterlockedIncrement(&object->handleRef.m_uiRefCount);
+    if (old != apObject) {
+        if (apObject) {
+            _InterlockedIncrement(&apObject->handleRef.m_uiRefCount);
         }
-        pair->spObject = object;
+        pair->spObject = apObject;
         if (old) {
             HandleRefObject* ref = &old->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
@@ -3314,7 +3314,7 @@ HandleTargetReference* CombatHandlePtr_Actor_operator_assign_CombatBehaviorCharg
         }
         return pair->pObject;
     }
-    return object;
+    return apObject;
 }
 
 // @f4 0x140863df0  gamebryo/corelibs/nimain/nismartpointer.h:155
@@ -6742,9 +6742,9 @@ struct LookupSource
 
 void CombatBehaviorContext_CombatBehaviorContextCloseMovement_Abort(void* element);
 
-void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextChargingMovement(void* unused, LookupSource* source)
+void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextChargingMovement(void* unused, LookupSource* apThread)
 {
-    CombatBehaviorContext_CombatBehaviorContextCloseMovement_Abort(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition);
+    CombatBehaviorContext_CombatBehaviorContextCloseMovement_Abort(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition);
 }
 
 // @f4 0x140868760  game/ai/combat/CombatBehaviorTreeNode.inl:48
@@ -7442,12 +7442,12 @@ void BSTArray_ConstructItems_CombatNavmeshSearchNode(HeapArrayParts* array, uint
 
 // src: reasoned name (BSTArray<T, A>::push_back, one instance of the template). Makes room for one 0x28-byte item
 // through the allocator functor and copies the value in; returns its index, or -1.
-uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const CombatNavmeshSearchNode& value)
+uint32_t BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Add(HeapArrayParts* array, const CombatNavmeshSearchNode& aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(allocator, array->allocator.capacity, 0x28);
     if (iindex != 0xffffffff) {
-        BSTArray_ConstructItems_CombatNavmeshSearchNode(array, iindex, 1, value);
+        BSTArray_ConstructItems_CombatNavmeshSearchNode(array, iindex, 1, aValue);
     }
     return iindex;
 }

@@ -37,10 +37,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESWaterForm_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESWaterForm_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -54,16 +54,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESWaterForm_lambda_3763db3e_operator_call(void **item);
+    bool TESWaterForm_lambda_3763db3e_operator_call(void **arEntry);
 };
 
-bool HolderStub::TESWaterForm_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::TESWaterForm_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
@@ -272,114 +272,114 @@ struct ScrapStreamer {
 };
 }
 
-void WaterShaderData_LoadFrom(WaterShaderData* water, BSStreamer::ScrapStreamer& reader)
+void WaterShaderData_LoadFrom(WaterShaderData* water, BSStreamer::ScrapStreamer& arStreamer)
 {
-    if (reader.usVersion < 120) {
-        reader.Skip(16);
-        reader.Read(water->SunSpecularPower);
-        reader.Read(water->ReflectionAmount);
-        reader.Read(water->FresnelAmount);
-        reader.Skip(12);
-        reader.Read(water->ShallowWaterColor);
-        reader.Read(water->DeepWaterColor);
-        reader.Read(water->ReflectionWaterColor);
+    if (arStreamer.usVersion < 120) {
+        arStreamer.Skip(16);
+        arStreamer.Read(water->SunSpecularPower);
+        arStreamer.Read(water->ReflectionAmount);
+        arStreamer.Read(water->FresnelAmount);
+        arStreamer.Skip(12);
+        arStreamer.Read(water->ShallowWaterColor);
+        arStreamer.Read(water->DeepWaterColor);
+        arStreamer.Read(water->ReflectionWaterColor);
         // Skip the two-byte legacy header and its 22-byte payload.
-        const uint8_t* legacyCursor = reader.pLoc;
+        const uint8_t* legacyCursor = arStreamer.pLoc;
         for (size_t byte = 0; byte < sizeof(uint16_t); ++byte) {
-            reader.pLoc = ++legacyCursor;
+            arStreamer.pLoc = ++legacyCursor;
         }
-        reader.pLoc = legacyCursor + 22;
-        reader.Read(water->DisplacementForce);
-        reader.Read(water->DisplacementVelocity);
-        reader.Read(water->DisplacementFalloff);
-        reader.Read(water->DisplacementDampener);
-        reader.Read(water->DisplacementSize);
-        reader.Read(water->layer1NoiseFalloff);
-        reader.Read(water->layer1WindDirection);
-        reader.Read(water->layer2WindDirection);
-        reader.Read(water->layer3WindDirection);
-        reader.Read(water->layer1WindSpeed);
-        reader.Read(water->layer2WindSpeed);
-        reader.Read(water->layer3WindSpeed);
-        reader.Read(water->layer2NoiseFalloff);
-        reader.Read(water->layer3NoiseFalloff);
-        reader.Skip(8);
-        reader.Read(water->UnderwaterFogAmount);
-        reader.Read(water->UnderwaterFogDistNear);
-        reader.Read(water->UnderwaterFogDistFar);
-        reader.Skip(4);
-        reader.Read(water->Shininess);
-        reader.Skip(4);
-        reader.Read(water->LightRadius);
-        reader.Read(water->LightBrightness);
-        reader.Read(water->layer1UvScale);
-        reader.Read(water->layer2UvScale);
-        reader.Read(water->layer3UvScale);
-        reader.Read(water->layer1Amplitude);
-        reader.Read(water->layer2Amplitude);
-        reader.Read(water->layer3Amplitude);
-        reader.Skip(4);
-        reader.Read(water->SunSparkleMagnitude);
-        reader.Read(water->SunSpecularMagnitude);
-        reader.Skip(16);
-        reader.Read(water->SunSparklePower);
+        arStreamer.pLoc = legacyCursor + 22;
+        arStreamer.Read(water->DisplacementForce);
+        arStreamer.Read(water->DisplacementVelocity);
+        arStreamer.Read(water->DisplacementFalloff);
+        arStreamer.Read(water->DisplacementDampener);
+        arStreamer.Read(water->DisplacementSize);
+        arStreamer.Read(water->layer1NoiseFalloff);
+        arStreamer.Read(water->layer1WindDirection);
+        arStreamer.Read(water->layer2WindDirection);
+        arStreamer.Read(water->layer3WindDirection);
+        arStreamer.Read(water->layer1WindSpeed);
+        arStreamer.Read(water->layer2WindSpeed);
+        arStreamer.Read(water->layer3WindSpeed);
+        arStreamer.Read(water->layer2NoiseFalloff);
+        arStreamer.Read(water->layer3NoiseFalloff);
+        arStreamer.Skip(8);
+        arStreamer.Read(water->UnderwaterFogAmount);
+        arStreamer.Read(water->UnderwaterFogDistNear);
+        arStreamer.Read(water->UnderwaterFogDistFar);
+        arStreamer.Skip(4);
+        arStreamer.Read(water->Shininess);
+        arStreamer.Skip(4);
+        arStreamer.Read(water->LightRadius);
+        arStreamer.Read(water->LightBrightness);
+        arStreamer.Read(water->layer1UvScale);
+        arStreamer.Read(water->layer2UvScale);
+        arStreamer.Read(water->layer3UvScale);
+        arStreamer.Read(water->layer1Amplitude);
+        arStreamer.Read(water->layer2Amplitude);
+        arStreamer.Read(water->layer3Amplitude);
+        arStreamer.Skip(4);
+        arStreamer.Read(water->SunSparkleMagnitude);
+        arStreamer.Read(water->SunSpecularMagnitude);
+        arStreamer.Skip(16);
+        arStreamer.Read(water->SunSparklePower);
         return;
     }
 
-    reader.Read(water->MaxDepth);
-    reader.Read(water->ShallowWaterColor);
-    reader.Read(water->DeepWaterColor);
-    reader.Read(water->ShallowFogColorRange);
-    reader.Read(water->DeepFogColorRange);
-    reader.Read(water->ShallowAlpha);
-    reader.Read(water->DeepAlpha);
-    reader.Read(water->ShallowFogAlphaRange);
-    reader.Read(water->DeepFogAlphaRange);
-    reader.Read(water->UnderwaterFogColor);
-    reader.Read(water->UnderwaterFogAmount);
-    reader.Read(water->UnderwaterFogDistNear);
-    reader.Read(water->UnderwaterFogDistFar);
-    reader.Read(water->NormalMagnitude);
-    reader.Read(water->NormalFalloffShallow);
-    reader.Read(water->NormalFalloffDeep);
-    reader.Read(water->ReflectionAmount);
-    reader.Read(water->FresnelAmount);
-    reader.Read(water->SurfaceEffectFalloff);
-    reader.Read(water->DisplacementForce);
-    reader.Read(water->DisplacementVelocity);
-    reader.Read(water->DisplacementFalloff);
-    reader.Read(water->DisplacementDampener);
-    reader.Read(water->DisplacementSize);
-    reader.Read(water->ReflectionWaterColor);
-    reader.Read(water->SunSpecularPower);
-    reader.Read(water->SunSpecularMagnitude);
-    reader.Read(water->SunSparklePower);
-    reader.Read(water->SunSparkleMagnitude);
-    reader.Read(water->LightRadius);
-    reader.Read(water->LightBrightness);
-    reader.Read(water->Shininess);
-    reader.Read(water->layer1WindDirection);
-    reader.Read(water->layer2WindDirection);
-    reader.Read(water->layer3WindDirection);
-    reader.Read(water->layer1WindSpeed);
-    reader.Read(water->layer2WindSpeed);
-    reader.Read(water->layer3WindSpeed);
-    reader.Read(water->layer1Amplitude);
-    reader.Read(water->layer2Amplitude);
-    reader.Read(water->layer3Amplitude);
-    reader.Read(water->layer1UvScale);
-    reader.Read(water->layer2UvScale);
-    reader.Read(water->layer3UvScale);
-    reader.Read(water->layer1NoiseFalloff);
-    reader.Read(water->layer2NoiseFalloff);
-    reader.Read(water->layer3NoiseFalloff);
+    arStreamer.Read(water->MaxDepth);
+    arStreamer.Read(water->ShallowWaterColor);
+    arStreamer.Read(water->DeepWaterColor);
+    arStreamer.Read(water->ShallowFogColorRange);
+    arStreamer.Read(water->DeepFogColorRange);
+    arStreamer.Read(water->ShallowAlpha);
+    arStreamer.Read(water->DeepAlpha);
+    arStreamer.Read(water->ShallowFogAlphaRange);
+    arStreamer.Read(water->DeepFogAlphaRange);
+    arStreamer.Read(water->UnderwaterFogColor);
+    arStreamer.Read(water->UnderwaterFogAmount);
+    arStreamer.Read(water->UnderwaterFogDistNear);
+    arStreamer.Read(water->UnderwaterFogDistFar);
+    arStreamer.Read(water->NormalMagnitude);
+    arStreamer.Read(water->NormalFalloffShallow);
+    arStreamer.Read(water->NormalFalloffDeep);
+    arStreamer.Read(water->ReflectionAmount);
+    arStreamer.Read(water->FresnelAmount);
+    arStreamer.Read(water->SurfaceEffectFalloff);
+    arStreamer.Read(water->DisplacementForce);
+    arStreamer.Read(water->DisplacementVelocity);
+    arStreamer.Read(water->DisplacementFalloff);
+    arStreamer.Read(water->DisplacementDampener);
+    arStreamer.Read(water->DisplacementSize);
+    arStreamer.Read(water->ReflectionWaterColor);
+    arStreamer.Read(water->SunSpecularPower);
+    arStreamer.Read(water->SunSpecularMagnitude);
+    arStreamer.Read(water->SunSparklePower);
+    arStreamer.Read(water->SunSparkleMagnitude);
+    arStreamer.Read(water->LightRadius);
+    arStreamer.Read(water->LightBrightness);
+    arStreamer.Read(water->Shininess);
+    arStreamer.Read(water->layer1WindDirection);
+    arStreamer.Read(water->layer2WindDirection);
+    arStreamer.Read(water->layer3WindDirection);
+    arStreamer.Read(water->layer1WindSpeed);
+    arStreamer.Read(water->layer2WindSpeed);
+    arStreamer.Read(water->layer3WindSpeed);
+    arStreamer.Read(water->layer1Amplitude);
+    arStreamer.Read(water->layer2Amplitude);
+    arStreamer.Read(water->layer3Amplitude);
+    arStreamer.Read(water->layer1UvScale);
+    arStreamer.Read(water->layer2UvScale);
+    arStreamer.Read(water->layer3UvScale);
+    arStreamer.Read(water->layer1NoiseFalloff);
+    arStreamer.Read(water->layer2NoiseFalloff);
+    arStreamer.Read(water->layer3NoiseFalloff);
 
-    if (reader.HasData()) {
-        reader.Read(water->SiltAmount);
-        reader.Read(water->LightSiltColor);
-        reader.Read(water->DarkSiltColor);
-        if (reader.HasData())
-            reader.Read(water->SsrEnabled);
+    if (arStreamer.HasData()) {
+        arStreamer.Read(water->SiltAmount);
+        arStreamer.Read(water->LightSiltColor);
+        arStreamer.Read(water->DarkSiltColor);
+        if (arStreamer.HasData())
+            arStreamer.Read(water->SsrEnabled);
     }
 }
 
@@ -1156,8 +1156,8 @@ struct TESWaterForm
     unsigned char cFlags; // +0x99
 };
 
-void TESWaterForm_SetDangerous(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWaterForm_SetDangerous(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWaterForm*>(fields)->cFlags |= 0x1;
     } else {
         reinterpret_cast<TESWaterForm*>(fields)->cFlags &= ~0x1;
@@ -1181,8 +1181,8 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 
 // @f4 0x14048a720  shared/tesforms/world/TESWaterForm.cpp:469
 // src: PDB 1.10.155 name TESWaterForm::SetSoundDirectional; description (ours): sets or clears one field bit according to the requested state.
-void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool enabled) {
-    if (enabled) {
+void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool abVal) {
+    if (abVal) {
         reinterpret_cast<TESWaterForm*>(fields)->cFlags |= 0x4;
     } else {
         reinterpret_cast<TESWaterForm*>(fields)->cFlags &= ~0x4;
@@ -1192,9 +1192,9 @@ void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool enabled) {
 // @f4 0x14048a740  shared/tesforms/world/TESWaterForm.cpp:479
 int BSFixedString_QLength(uint8_t* object);
 
-int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t index)
+int TESWaterForm_GetNoiseTextureNameLength(uint8_t* object, uint32_t auiWhich)
 {
-    switch (index)
+    switch (auiWhich)
     {
     case 0:
         return BSFixedString_QLength(object + 0x70);
@@ -1492,17 +1492,17 @@ extern "C" void BSMaterialManager_UnregisterMaterial(void* manager, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 
-extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
+extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* apMaterial)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     RefCounted* old = *reinterpret_cast<RefCounted**>(p + 0x1F8);
-    if (old != value) {
+    if (old != apMaterial) {
         if (old != nullptr) {
             BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, old);
         }
-        *reinterpret_cast<RefCounted**>(p + 0x1F8) = value;
-        if (value != nullptr) {
-            _InterlockedIncrement(&value->refCount);
+        *reinterpret_cast<RefCounted**>(p + 0x1F8) = apMaterial;
+        if (apMaterial != nullptr) {
+            _InterlockedIncrement(&apMaterial->refCount);
         }
     }
 }
@@ -1680,11 +1680,11 @@ struct Owner
 };
 
 
-bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* source)
+bool TESWaterForm_Activate(Owner* owner, void* context, SourceObject* apActionRef)
 {
-    if (owner->unknown1c0 == NULL || source == NULL)
+    if (owner->unknown1c0 == NULL || apActionRef == NULL)
         return false;
-    ResultObject* pmc = source->GetMagicCaster(3);
+    ResultObject* pmc = apActionRef->GetMagicCaster(3);
     if (pmc == NULL)
         return false;
     pmc->CastSpellImmediate(owner->unknown1c0, 0, 0, 1.0f, true, 0.0f, NULL);

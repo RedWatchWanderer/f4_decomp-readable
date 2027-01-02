@@ -153,7 +153,7 @@ struct Arg3
 
 void Scaleform_Render_Color_GetHSI_float(unsigned __int64, void*, void*, void*);
 
-void Scaleform_Render_Color_GetHSI_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
+void Scaleform_Render_Color_GetHSI_int(unsigned __int64 auiArg0, Arg1* ph, Arg2* ps, Arg3* pi)
 {
 	Local10 kLocal10;
 	Local18 kLocal18;
@@ -162,9 +162,9 @@ void Scaleform_Render_Color_GetHSI_int(unsigned __int64 auiArg0, Arg1* apArg1, A
 	unsigned int v0 = (int)(kLocal10.f0 * 360.0f);
 	float v1 = kLocal20.f0 * 255.0f;
 	float v2 = kLocal18.f0 * 255.0f;
-	apArg1->u0 = v0;
-	apArg2->u0 = (int)v2;
-	apArg3->u0 = (int)v1;
+	ph->u0 = v0;
+	ps->u0 = (int)v2;
+	pi->u0 = (int)v1;
 }
 
 // @f4 0x142365fb0  Scaleform/render/Render_Color.cpp:550

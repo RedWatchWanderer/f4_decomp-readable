@@ -410,19 +410,19 @@ struct ContextObj : IStateQuery {
 };
 
 // src: staging f4blk_o2 / engine call structure
-void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32_t skip, uint8_t countByte, void** slots, ContextObj* context)
+void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* apPerkOwner, uint32_t aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, ContextObj* apData)
 {
-    if (skip != 0)
+    if (aeFunctionType != 0)
         return;
 
-    const uint32_t count = countByte;
+    const uint32_t count = acArgumentCount;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != count)
         return;
 
     uint32_t i = 0;
     if (count != 0)
     {
-        void** cursor = slots;
+        void** cursor = apFunctionArgument;
         do
         {
             if (*cursor == nullptr)
@@ -432,23 +432,23 @@ void BGSEntryPointFunction_SetToActorValueMultFunction(SourceObj* source, uint32
         } while (i < count);
     }
 
-    if (context != nullptr && context->slot1() != 8)
+    if (apData != nullptr && apData->slot1() != 8)
         return;
 
-    void* first = *slots;
+    void* first = *apFunctionArgument;
 
     SourceObj* matched = nullptr;
-    if (source != nullptr && source->cFormType == 0x41)
-        matched = source;
+    if (apPerkOwner != nullptr && apPerkOwner->cFormType == 0x41)
+        matched = apPerkOwner;
 
-    const float fmult = context->scale20;
-    void* pinfo = context->guard18;
+    const float fmult = apData->scale20;
+    void* pinfo = apData->guard18;
 
     if (matched != nullptr && pinfo != nullptr)
     {
         const float value = matched->scalePart.GetActorValue(pinfo) * fmult;
         *static_cast<float*>(first) = value;
-        SendPerkEntryRun(context, nullptr, source);
+        SendPerkEntryRun(apData, nullptr, apPerkOwner);
     }
 }
 
@@ -860,16 +860,16 @@ inline const detail::BSFixedString<char, true>& Name(NamedSource* source) {
 }
 
 // Shows source's name on the first argument for kind-6 events whose arguments are all present.
-void BGSEntryPointFunction_SetTextFunction(void* handler, int32_t kind, uint8_t argCount, MessageTarget** args, NamedSource* source) {
-    if (kind == 6 && BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_6 == argCount) {
-        for (uint32_t i = 0; i < argCount; ++i) {
-            if (!args[i]) {
+void BGSEntryPointFunction_SetTextFunction(void* apPerkOwner, int32_t aeFunctionType, uint8_t acArgumentCount, MessageTarget** apFunctionArgument, NamedSource* apData) {
+    if (aeFunctionType == 6 && BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_6 == acArgumentCount) {
+        for (uint32_t i = 0; i < acArgumentCount; ++i) {
+            if (!apFunctionArgument[i]) {
                 return;
             }
         }
-        if (!source || source->GetKind() == 7) {
-            MessageTarget* pstring = args[0];
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(pstring, GetTextAfterLocalizationId(Name(source)), 0);
+        if (!apData || apData->GetKind() == 7) {
+            MessageTarget* pstring = apFunctionArgument[0];
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(pstring, GetTextAfterLocalizationId(Name(apData)), 0);
         }
     }
 }
@@ -1175,12 +1175,12 @@ struct PointPair {
     float y;
 };
 
-bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValue* output, TESFile* node)
+bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValue* output, TESFile* apFile)
 {
-    bool retVal = node->m_actualChunkSize == 8;
+    bool retVal = apFile->m_actualChunkSize == 8;
     if (retVal) {
         PointPair point;
-        TESFile_GetChunkData_uint(node, &point, 8);
+        TESFile_GetChunkData_uint(apFile, &point, 8);
         output->fValue1 = point.x;
         output->fValue2 = point.y;
     }
@@ -1231,12 +1231,12 @@ struct BGSEntryPointFunctionDataAVAndValue {
     float fValue;
 };
 
-extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFunctionDataAVAndValue* self, layout::TESFile* other)
+extern "C" bool BGSEntryPointFunctionDataAVAndValue_LoadImpl(BGSEntryPointFunctionDataAVAndValue* self, layout::TESFile* apFile)
 {
-    bool retVal = other->m_actualChunkSize == 8;
+    bool retVal = apFile->m_actualChunkSize == 8;
     if (retVal) {
         struct { uint32_t a; float b; } out;
-        TESFile_GetChunkData_uint(other, &out, 8);
+        TESFile_GetChunkData_uint(apFile, &out, 8);
         self->pActorValue = static_cast<uint64_t>(out.a);
         self->fValue = out.b;
     }
@@ -1364,14 +1364,14 @@ struct Object {
 
 void TESFile_GetChunkData_uint(Object* object, uint32_t* value, uint32_t count);
 
-uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* source)
+uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* apFile)
 {
-    bool retVal = (source->unknown2b8 == 4);
+    bool retVal = (apFile->unknown2b8 == 4);
     uint8_t result = retVal;
     if (retVal)
     {
         uint32_t ileveledListID = 0;
-        TESFile_GetChunkData_uint(source, &ileveledListID, 4);
+        TESFile_GetChunkData_uint(apFile, &ileveledListID, 4);
         object->unknown018 = ileveledListID;
     }
     return result;
@@ -1421,14 +1421,14 @@ struct Object {
 
 void TESFile_GetChunkData_uint(Object* object, uint32_t* value, uint32_t count);
 
-uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* source)
+uint8_t BGSEntryPointFunctionDataSpellItem_LoadImpl(Object* object, Object* apFile)
 {
-    bool retVal = (source->unknown2b8 == 4);
+    bool retVal = (apFile->unknown2b8 == 4);
     uint8_t result = retVal;
     if (retVal)
     {
         uint32_t ispellID = 0;
-        TESFile_GetChunkData_uint(source, &ispellID, 4);
+        TESFile_GetChunkData_uint(apFile, &ispellID, 4);
         object->unknown018 = ispellID;
     }
     return result;
@@ -1496,15 +1496,15 @@ struct Data
 
 struct BGSEntryPointFunctionDataBooleanGraphVariable
 {
-    void BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* reference, const Data* data);
+    void BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* apOwner, const Data* apPerkEntry);
 };
 
 // For an actor with data: finds its object and hands it the actor and the value.
-void BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* reference, const Data* apPerkEntry)
+void BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBooleanGraphVariable_ApplyOnAdd(Actor* apOwner, const Data* apPerkEntry)
 {
-    if (reference)
+    if (apOwner)
     {
-        Actor* pactor = reference->cFormType == 0x41 ? reference : NULL;
+        Actor* pactor = apOwner->cFormType == 0x41 ? apOwner : NULL;
         if (pactor && apPerkEntry)
         {
             Arguments visitor;
@@ -1895,9 +1895,9 @@ bool BGSEntryPointFunction_lambda_6ff00726_operator_call(uint32_t* key, layout::
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSEntryPointFunction_lambda_751befac_operator_call(void*, void* entry)
+bool BGSEntryPointFunction_lambda_751befac_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

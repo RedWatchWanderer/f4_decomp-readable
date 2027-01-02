@@ -2832,7 +2832,7 @@ struct ShadowSceneNode {
   RenderItems lLightList;
   char passFlags[0x224 - 0x158 - sizeof(RenderItems)];
   bool cSceneGraphIndex;
-    unsigned UpdateLightList(RenderItems &items, BSCullingProcess *view);
+    unsigned UpdateLightList(RenderItems &arLightList, BSCullingProcess *apCullingProcess);
 };
 struct RenderContext {
   ShadowSceneNode *__this;
@@ -2850,7 +2850,7 @@ extern bool bComputeShaderDeferredTiledLighting_uValue_str;
 
 extern void DrawWorld_SetDoTiledLighting(bool);
 
-unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *apCullingProcess) {
+unsigned ShadowSceneNode::UpdateLightList(RenderItems &arLightList, BSCullingProcess *apCullingProcess) {
   unsigned uivisible = 0;
   Vector4 kposadjust;
   DirectX_XMMATRIX viewmatrix;
@@ -2862,20 +2862,20 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
                     Axis3(pcam[2].x, pcam[2].y, pcam[2].z));
   }
   unsigned uiminlightsfortiled = iTiledLightingMinLights_uValue_str;
-  bool bvalidtiled = &items == &lLightList && !cSceneGraphIndex;
-  bool baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= uiminlightsfortiled && bvalidtiled;
+  bool bvalidtiled = &arLightList == &lLightList && !cSceneGraphIndex;
+  bool baddtiled = bComputeShaderDeferredTiledLighting_uValue_str && arLightList.count.size >= uiminlightsfortiled && bvalidtiled;
   unsigned uicurlights = 0, uimaxlights = 625;
   RenderContext context = {this,       &apCullingProcess,    &uivisible,      &baddtiled,
                            &uicurlights, &uimaxlights, &kposadjust, viewmatrix.r};
-  ItemIterator it(!items.count.size ? 0 : items.data());
+  ItemIterator it(!arLightList.count.size ? 0 : arLightList.data());
   int status = 1;
-  for (; it != ItemIterator(items, items.count.size) && status == 1;) {
+  for (; it != ItemIterator(arLightList, arLightList.count.size) && status == 1;) {
     bool remove = false;
     status = context.ShadowSceneNode_lambda_024759aa_operator_call(it.slot, remove);
     if (remove) {
-      unsigned index = unsigned(it.slot - items.data());
-      items.BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove(index, 1);
-      it = ItemIterator(!items.count.size ? 0 : items.data() + index);
+      unsigned index = unsigned(it.slot - arLightList.data());
+      arLightList.BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove(index, 1);
+      it = ItemIterator(!arLightList.count.size ? 0 : arLightList.data() + index);
     } else {
       ++it;
     }
@@ -3426,13 +3426,13 @@ uint32_t Find(BSPortalPtrArray& arArray, BSPortal*& arValue)
 // @f4 0x142814d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NiPointer<BSDeferredDecal::BSDFDecal>,BSDeferredDecal::BSDFDecal*>& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;

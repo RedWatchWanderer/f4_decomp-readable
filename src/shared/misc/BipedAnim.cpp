@@ -611,13 +611,13 @@ struct BipedAnim
     unsigned char pad[4];
     NiNode* pRoot;  // src: PDB 1.10.155
 
-    void InitRoot(const Actor* apRefr, NiAVObject& apRoot);  // src: PDB 1.10.155
+    void InitRoot(const Actor* arRefr, NiAVObject& arRoot);  // src: PDB 1.10.155
 };
 
 // src: PDB 1.10.155
-void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject& arRoot)
+void BipedAnim::InitRoot(const Actor* arRefr, NiAVObject& arRoot)
 {
-    const Actor* pactor = (apRefr->cFormType == ACHR_ID) ? apRefr : nullptr;
+    const Actor* pactor = (arRefr->cFormType == ACHR_ID) ? arRefr : nullptr;
     if (pactor == nullptr)
         return;
 
@@ -3010,9 +3010,9 @@ void* BipedAnim_lambda_7e5edb20_operator_bool_cdecl_BSResource_RHandleType()
 
 // @f4 0x1401c5850  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BipedAnim_lambda_fe292b18_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BipedAnim_lambda_fe292b18_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -4242,16 +4242,16 @@ struct TraversalVisitor;
 int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = BipedAnim_lambda_b5488091_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = BipedAnim_lambda_b5488091_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5857,12 +5857,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {
@@ -6089,14 +6089,14 @@ struct NiCloningProcess
 	float Scale_x;
 	float Scale_y;
 	float Scale_z;
-    void SetScale(float afArg1);
+    void SetScale(float afScale);
 };
 
-void NiCloningProcess::SetScale(float afArg1)
+void NiCloningProcess::SetScale(float afScale)
 {
-	Scale_z = afArg1;
-	Scale_y = afArg1;
-	Scale_x = afArg1;
+	Scale_z = afScale;
+	Scale_y = afScale;
+	Scale_x = afScale;
 }
 
 // @f4 0x1401c8ed0  bsmain/BSModelDB.h:403

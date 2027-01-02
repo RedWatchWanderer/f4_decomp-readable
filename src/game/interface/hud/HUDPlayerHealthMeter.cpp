@@ -548,11 +548,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Curren
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
 void* BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadsPercentOfLethal(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal, aArg1);
     }
 }
 

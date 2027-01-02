@@ -671,29 +671,29 @@ struct NiNode
     uint16_t m_kChildren_m_usSize;
 };
 
-void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apTo)
+void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* apFrom, NiAVObject* apTo)
 {
-    if (!from)
+    if (!apFrom)
         return;
     if (!apTo)
         return;
 
-    NiCollisionObject* saved = from->m_spCollisionObject;
+    NiCollisionObject* saved = apFrom->m_spCollisionObject;
     if (saved)
         _InterlockedIncrement(&saved->m_uiRefCount);
 
-    NiCollisionObject* previous = from->m_spCollisionObject;
+    NiCollisionObject* previous = apFrom->m_spCollisionObject;
     if (previous)
     {
-        from->m_spCollisionObject = 0;
+        apFrom->m_spCollisionObject = 0;
         long count0 = _InterlockedDecrement(&previous->m_uiRefCount);
         if (count0 == 0)
             previous->DeleteThis();
     }
 
-    NiCollisionObject* current = from->m_spCollisionObject;
-    if (current && current->m_pkSceneObject != from)
-        current->SetSceneGraphObject(from);
+    NiCollisionObject* current = apFrom->m_spCollisionObject;
+    if (current && current->m_pkSceneObject != apFrom)
+        current->SetSceneGraphObject(apFrom);
 
     NiCollisionObject* previousTo = apTo->m_spCollisionObject;
     if (previousTo)
@@ -707,14 +707,14 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
     if (currentTo && currentTo->m_pkSceneObject != apTo)
         currentTo->SetSceneGraphObject(apTo);
 
-    if (saved && from->m_kName == apTo->m_kName)
+    if (saved && apFrom->m_kName == apTo->m_kName)
     {
         NiCollisionObject* linked = saved->IsbhkNPCollisionObject();
         if (linked)
             linked->SetSceneGraphObject(apTo);
     }
 
-    NiNode* pfromNode = from->IsNode();
+    NiNode* pfromNode = apFrom->IsNode();
     NiNode* ptoNode = apTo->IsNode();
 
     if (pfromNode && ptoNode)
@@ -6724,7 +6724,7 @@ public:
     uint32_t freeOffset;
     Entry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry);
 };
 
 extern "C" {
@@ -6732,19 +6732,19 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_MaterialData(BSTScatte
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        Entry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
             phead->pNext = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, apTable);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            Entry* pcoll = &apTable[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
                 pentry->pNext = phead->pNext;

@@ -416,18 +416,18 @@ struct hkbManualSelectorTransitionEffect {
     uint8_t m_selectedIndex;
 };
 
-bool hkbManualSelectorTransitionEffect_isValid(hkbManualSelectorTransitionEffect* self, void* dummy, void* out) {
+bool hkbManualSelectorTransitionEffect_isValid(hkbManualSelectorTransitionEffect* self, void* character, void* errorString) {
     int n = self->count;
     int64_t i = 0;
     if (n > 0) {
         void** p = self->m_transitionEffects_m_data;
         while (i < n) {
-            if (!*p) { hkStringPtr_operator_assign_char(out, "All Transition Effects must be assigned."); return false; }
+            if (!*p) { hkStringPtr_operator_assign_char(errorString, "All Transition Effects must be assigned."); return false; }
             ++p; ++i;
         }
     }
-    if (n == 0) { hkStringPtr_operator_assign_char(out, "You must have at least one Transition Effect."); return false; }
-    if ((int)self->m_selectedIndex >= n) { hkStringPtr_operator_assign_char(out, "The selection Id is outside the available Transition Effects."); return false; }
+    if (n == 0) { hkStringPtr_operator_assign_char(errorString, "You must have at least one Transition Effect."); return false; }
+    if ((int)self->m_selectedIndex >= n) { hkStringPtr_operator_assign_char(errorString, "The selection Id is outside the available Transition Effects."); return false; }
     return true;
 }
 
@@ -457,11 +457,11 @@ void hkbManualSelectorTransitionEffect_cloneNode(uint64_t self)
 // @f4 0x141eeeb60  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:175
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
-void hkbManualSelectorTransitionEffect_generate(void* unused1, void* unused2, void** slot, void* value)
+void hkbManualSelectorTransitionEffect_generate(void* unused1, void* context, void** activeChildrenOutput, void* output)
 {
-    void* current = *slot;
-    if (value != current)
-        hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
+    void* current = *activeChildrenOutput;
+    if (output != current)
+        hkbGeneratorOutputUtils_copyGeneratorOutput(current, output);
 }
 
 // @f4 0x141eeeb80  Havok/behavior/behavior/transitioneffect/manualselector/hkbManualSelectorTransitionEffect.cpp:183
@@ -765,14 +765,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint64_t index)
+void hkbManualSelectorTransitionEffect_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141eef060  Havok/common/base/container/array/hkarray.inl:583

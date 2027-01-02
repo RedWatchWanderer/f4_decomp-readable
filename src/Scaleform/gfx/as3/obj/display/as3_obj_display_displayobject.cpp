@@ -9791,7 +9791,7 @@ struct VM
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LocalVariant*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(LocalVariant*);
 
-void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_Object(VM* vm, uint32_t n, void** out, uint32_t argc, Value* argv)
+void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_Object(VM* vm, uint32_t n, void** result, uint32_t argc, Value* argv)
 {
     if (argc <= n)
         return;
@@ -9804,7 +9804,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_Object(VM* vm, uin
 
     Value* item = &argv[n];
     if (lookup->Coerce(item, &local))
-        *out = local.result;
+        *result = local.result;
 
     int flags = local.flags;
     if ((flags & 0x1f) > 9)
@@ -11398,13 +11398,13 @@ struct UnboxArgV1 {
 CheckResult Scaleform_GFx_AS3_Value_Convert2Int32(Value const* self, CheckResult* result, long* out);
 
 // src: PC_PDB_2019 0x1422434e0
-UnboxArgV1::UnboxArgV1(VM& vm_, Value& result_, unsigned int argc_, Value const* argv, DefArgs1 const& da)
+UnboxArgV1::UnboxArgV1(VM& vm_, Value& result, unsigned int argc, Value const* argv, DefArgs1 const& da)
 {
     Vm = &vm_;
-    Result = &result_;
+    Result = &result;
     r = 0;
     a0 = da._0;
-    if (argc_) {
+    if (argc) {
         CheckResult check;
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &check, &a0);
     }
@@ -12847,20 +12847,20 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 
-Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long_ctor(Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
+Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long_ctor(Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* apArg1, VM* vm, void* result, int argc, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
 {
     StackObj58 tmp;
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m18;
     sub2->m0 = da->_1;
-    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)argc > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
     }
@@ -13082,20 +13082,20 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*);
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_double_ctor(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_double_ctor(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int argc, Object6* argv, Object2* da)
 {
     StackObj58 tmp;
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m18;
     sub2->m0 = da->_1;
-    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)argc > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m20, &tmp, sub2);
     }
@@ -13340,9 +13340,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x142244610
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_InteractiveObject_ASString(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_InteractiveObject_ASString(UnboxArgV2* self, VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -14293,7 +14293,7 @@ struct StackObj58
 
 void* Scaleform_GFx_AS3_Value_Convert2UInt32(void*, void*, void*);
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Rectangle_ulong(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Scaleform_GFx_AS3_DefArgs2_unsigned_long_unsigned_long* da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Rectangle_ulong(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int argc, Object6* argv, Scaleform_GFx_AS3_DefArgs2_unsigned_long_unsigned_long* da)
 {
     StackObj58 tmp;
     apArg1->Result = result;
@@ -14301,13 +14301,13 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Rectangle_ulong(
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub2->m0 = da->_1;
-    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)argc > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(&argv->m20, &tmp, sub2);
     }
@@ -14533,7 +14533,7 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*);
 
-Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* Scaleform_GFx_AS3_UnboxArgV2_bool_double_double_ctor(Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* Scaleform_GFx_AS3_UnboxArgV2_bool_double_double_ctor(Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* apArg1, VM* vm, void* result, int argc, Object6* argv, Object2* da)
 {
     StackObj58 tmp;
     apArg1->Result = result;
@@ -14541,13 +14541,13 @@ Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* Scaleform_GFx_AS3_UnboxArgV2_bo
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub2->m0 = da->_1;
-    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)argc > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->m20, &tmp, sub2);
     }

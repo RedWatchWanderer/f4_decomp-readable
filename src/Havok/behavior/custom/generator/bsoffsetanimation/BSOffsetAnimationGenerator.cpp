@@ -294,18 +294,18 @@ struct OffsetAnimationGeneratorView {
 
 // src: RTTI (slot 13 of BSOffsetAnimationGenerator's vtable) and the strings it reports; the function's name is not
 // known. Checks the generator's setup, puts the first problem into the error text, and reports whether there is none.
-bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator, void* context, OffsetGeneratorError& error)
+bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator, void* context, OffsetGeneratorError& arErrorString)
 {
     if (!generator->m_pDefaultGenerator) {
-        hkStringPtr_operator_assign_char(&error, "Default Generator not set.");
+        hkStringPtr_operator_assign_char(&arErrorString, "Default Generator not set.");
     } else if (!generator->m_pOffsetClipGenerator) {
-        hkStringPtr_operator_assign_char(&error, "BSOffsetAnimationGenerator requires an offset to function.");
+        hkStringPtr_operator_assign_char(&arErrorString, "BSOffsetAnimationGenerator requires an offset to function.");
     } else if (generator->m_pOffsetClipGenerator->m_type != 4) {
-        hkStringPtr_operator_assign_char(&error, "Offset clip generator not of clip generator type.");
+        hkStringPtr_operator_assign_char(&arErrorString, "Offset clip generator not of clip generator type.");
     } else if (generator->m_fOffsetRangeStart >= generator->m_fOffsetRangeEnd) {
-        hkStringPtr_operator_assign_char(&error, "The range is not setup so that the end is greater than the start.");
+        hkStringPtr_operator_assign_char(&arErrorString, "The range is not setup so that the end is greater than the start.");
     }
-    return hkStringPtr_getLength(&error) == 0;
+    return hkStringPtr_getLength(&arErrorString) == 0;
 }
 
 // @f4 0x141f700f0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:159
@@ -628,11 +628,11 @@ BSOffsetAnimationGenerator::BSOffsetAnimationGenerator(const BSOffsetAnimationGe
 
 // @f4 0x141f70b60  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:108
 // Returns 1 when the modifier's state (+0x42) is 2 or bit 0 of the flags is set, otherwise 2.
-int GetNumberOfChildren(const char* object, uint8_t flags)
+int GetNumberOfChildren(const char* arOffsetGen, uint8_t aFlags)
 {
-    if (object[0x42] != 2) {
+    if (arOffsetGen[0x42] != 2) {
         int result = 2;
-        if (!(flags & 1)) {
+        if (!(aFlags & 1)) {
             return result;
         }
     }

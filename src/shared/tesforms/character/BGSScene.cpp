@@ -654,13 +654,13 @@ struct ListOwner_140058af40 {
     BSTArrayBase array;
 };
 
-void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* value, bool abMarkAllChildrenDeleted)
+void BGSScene_RemoveAction(ListOwner_140058af40* owner, void* apAction, bool abMarkAllChildrenDeleted)
 {
     BSTArrayBase* array = &owner->array;
     uint32_t count = array->size;
     uint32_t index = 0xffffffff;
     for (uint32_t i = 0; i < count && index == 0xffffffff; ++i) {
-        if (static_cast<void**>(owner->items)[i] == value)
+        if (static_cast<void**>(owner->items)[i] == apAction)
             index = i;
     }
 
@@ -2125,9 +2125,9 @@ extern bool BSTScatterTableKernel_SetAt_BGSScene_SCENE_QUESTSTAGEDATA_NoOpPrevio
 extern void BSTScatterTableBase_Rehash_BGSScene_SCENE_QUESTSTAGEDATA(HashTable* table);
 
 // Removes the entry for a key from a chained hash table when both values equal the default, otherwise inserts it.
-void BGSScene_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndStage)
+void BGSScene_SetQuestStages(uint64_t key, uint16_t ausBeginStage, uint16_t ausEndStage)
 {
-    if (first == TESQuestStage_usInvalidStageIndexC && ausEndStage == TESQuestStage_usInvalidStageIndexC) {
+    if (ausBeginStage == TESQuestStage_usInvalidStageIndexC && ausEndStage == TESQuestStage_usInvalidStageIndexC) {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         HashEntry* entries = BGSScene_AllQuestStageDataMap_at_8.entries;
@@ -2158,7 +2158,7 @@ void BGSScene_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndStage)
     } else {
         uint64_t keyCopy = key;
         SCENE_QUESTSTAGEDATA kstageData;
-        kstageData.usBeginStageID = first;
+        kstageData.usBeginStageID = ausBeginStage;
         kstageData.usEndStageID = ausEndStage;
         uint32_t hash;
         uint8_t result;
@@ -4928,26 +4928,26 @@ struct BGSScene_SetSoundForRadioActionFunctor
     uint64_t pSound;          // 0x10
     uint32_t iID;             // 0x18
 
-    int BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item);
+    int BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* apAction);
 };
 
 BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(void* key, BSPointerHandle_TESObjectREFR* tmp);
 BSPointerHandle_TESObjectREFR* TESQuest_GetAliasedRef(void* source, BSPointerHandle_TESObjectREFR* out, int index);
 
-int BGSScene_SetSoundForRadioActionFunctor::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* item)
+int BGSScene_SetSoundForRadioActionFunctor::BGSScene_SetSoundForRadioActionFunctor_operator_call(Item* apAction)
 {
-    if (item && item->GetActionType() == 6 && (item->flags & 1) && !(item->flags & 2))
+    if (apAction && apAction->GetActionType() == 6 && (apAction->flags & 1) && !(apAction->flags & 2))
     {
         BSPointerHandle_TESObjectREFR tmp1;
         BSPointerHandle_TESObjectREFR tmp2;
-        int id = item->iActorID;
+        int id = apAction->iActorID;
         void* source = pParentScene->pParentQuest;
         BSPointerHandle_TESObjectREFR* a = TESObjectREFR_GetHandle(pRef, &tmp1);
         BSPointerHandle_TESObjectREFR* b = TESQuest_GetAliasedRef(source, &tmp2, id);
         if (b->iBits == a->iBits)
         {
-            item->position = pSound;
-            item->extra = iID;
+            apAction->position = pSound;
+            apAction->extra = iID;
         }
     }
     return BSContainer::Continue;
@@ -5100,21 +5100,21 @@ struct CalculateActorScenePackageFunctor
     BGSScene* pParentScene;
     ObjectReference* pActor;
 
-    uint32_t CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* entry);
+    uint32_t CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* apAction);
 };
 
-uint32_t CalculateActorScenePackageFunctor::CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* entry)
+uint32_t CalculateActorScenePackageFunctor::CalculateActorScenePackageFunctor_operator_call(BGSSceneActionPackage* apAction)
 {
-    if (entry && (entry->flags & 1))
+    if (apAction && (apAction->flags & 1))
     {
         uint32_t entryHandle;
-        TESQuest_GetAliasedRef(pParentScene->pParentQuest, &entryHandle, entry->iActorID);
+        TESQuest_GetAliasedRef(pParentScene->pParentQuest, &entryHandle, apAction->iActorID);
 
         uint32_t referenceHandle;
         if (entryHandle == *TESObjectREFR_GetHandle(pActor, &referenceHandle) &&
-            entry->dispatch->GetKind(entry) == 1)
+            apAction->dispatch->GetKind(apAction) == 1)
         {
-            BGSSceneActionPackage_CalculateCurrentScenePackage(entry, pParentScene, pActor);
+            BGSSceneActionPackage_CalculateCurrentScenePackage(apAction, pParentScene, pActor);
             return BSContainer::Stop;
         }
     }

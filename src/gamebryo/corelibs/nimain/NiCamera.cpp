@@ -814,7 +814,7 @@ struct CameraProjection {
 };
 
 void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const CameraSphere& kSBound,
-                   CameraPoint& kMinBound, CameraPoint& kMaxBound, float tolerance)
+                   CameraPoint& kMinBound, CameraPoint& kMaxBound, float fZeroTolerance)
 {
     const float fRadius = kSBound.radius;
     const CameraPoint kCenter(kSBound.m_kCenter.x, kSBound.m_kCenter.y, kSBound.m_kCenter.z);
@@ -834,7 +834,7 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
 
     auto project = [&](const CameraPoint& point, unsigned row, float& screen) {
         float w = camera.matrix[3].evaluate(point);
-        if (w > tolerance) {
+        if (w > fZeroTolerance) {
             screen = camera.matrix[row].evaluate(point) / w;
             return true;
         }

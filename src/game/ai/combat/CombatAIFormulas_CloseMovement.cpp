@@ -494,9 +494,9 @@ extern float fCombatCircleChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleChanceMin_uValue_str and fCombatCircleChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcCircleChance(Actor* object)
+float CombatAIFormulas::CalcCircleChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->CloseRangeData.fCircleMult, fCombatCircleChanceMin_uValue_str, fCombatCircleChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->CloseRangeData.fCircleMult, fCombatCircleChanceMin_uValue_str, fCombatCircleChanceMax_uValue_str);
 }
 
 
@@ -520,9 +520,9 @@ extern float fCombatCircleDistantChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x7C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatCircleDistantChanceMin_uValue_str and fCombatCircleDistantChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcCircleDistantChance(Actor* object)
+float CombatAIFormulas::CalcCircleDistantChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->CloseRangeData.fCircleMult, fCombatCircleDistantChanceMin_uValue_str, fCombatCircleDistantChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->CloseRangeData.fCircleMult, fCombatCircleDistantChanceMin_uValue_str, fCombatCircleDistantChanceMax_uValue_str);
 }
 
 
@@ -666,9 +666,9 @@ extern float fCombatFlankingStalkTimeMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x88 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlankingStalkTimeMin_uValue_str and fCombatFlankingStalkTimeMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcStalkTime(Actor* object)
+float CombatAIFormulas::CalcStalkTime(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->CloseRangeData.fStalkTimeMult, fCombatFlankingStalkTimeMin_uValue_str, fCombatFlankingStalkTimeMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->CloseRangeData.fStalkTimeMult, fCombatFlankingStalkTimeMin_uValue_str, fCombatFlankingStalkTimeMax_uValue_str);
 }
 
 
@@ -806,9 +806,9 @@ bool CombatAIFormulas_CloseMovement_lambda_cc0522a1_operator_call(unsigned int* 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatAIFormulas_CloseMovement_lambda_c151f267_operator_call(void*, void** handle)
+bool CombatAIFormulas_CloseMovement_lambda_c151f267_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

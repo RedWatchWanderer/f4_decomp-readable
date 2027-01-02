@@ -567,8 +567,8 @@ struct PointerAtStart {
   void *pointer;
 };
 
-void *PackageDataUseWeapon_lambda_32413bb1_ctor(PointerAtStart *object, void *value) {
-  object->pointer = value;
+void *PackageDataUseWeapon_lambda_32413bb1_ctor(PointerAtStart *object, void *_ArEquippedItemArray) {
+  object->pointer = _ArEquippedItemArray;
   return object;
 }
 
@@ -617,9 +617,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PackageDataUseWeapon_lambda_9aa8a799_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool PackageDataUseWeapon_lambda_9aa8a799_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

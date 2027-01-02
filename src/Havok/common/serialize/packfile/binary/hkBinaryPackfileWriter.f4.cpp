@@ -792,10 +792,10 @@ struct hkBinaryPackfileWriter::SaveContext
 };
 
 // src: PC_PDB_2019 0x1417e1560
-hkBinaryPackfileWriter::SaveContext::SaveContext(const Options& opts)
-	: options(opts),
-	  writer(opts.m_layout, nullptr, hkObjectCopier::FLAG_RESPECT_SERIALIZE_IGNORED),
-	  byteSwap(hkStructureLayout_HostLayoutRules.m_littleEndian != opts.m_layout.getRules().m_littleEndian)
+hkBinaryPackfileWriter::SaveContext::SaveContext(const Options& options)
+	: options(options),
+	  writer(options.m_layout, nullptr, hkObjectCopier::FLAG_RESPECT_SERIALIZE_IGNORED),
+	  byteSwap(hkStructureLayout_HostLayoutRules.m_littleEndian != options.m_layout.getRules().m_littleEndian)
 {
 }
 }   // namespace ns_hkBinaryPackfileWriter_SaveContext_ctor

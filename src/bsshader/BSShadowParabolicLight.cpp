@@ -260,9 +260,9 @@ bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue,
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShadowParabolicLight_lambda_5837d9fb_operator_call(void*, void** handle)
+bool BSShadowParabolicLight_lambda_5837d9fb_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

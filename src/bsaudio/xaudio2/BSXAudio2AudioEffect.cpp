@@ -1001,14 +1001,14 @@ struct EchoEffect {
     unsigned ChannelCount;
 };
 
-void BSDelayEffect_XAPO_Process(EchoEffect* effect, unsigned inputCount, const AudioProcessBuffer* inputs,
-                   unsigned, AudioProcessBuffer*, int enabled)
+void BSDelayEffect_XAPO_Process(EchoEffect* effect, unsigned auiInputParamCount, const AudioProcessBuffer* apInputParams,
+                   unsigned, AudioProcessBuffer*, int abIsEnabled)
 {
-    if (!enabled || !inputCount || !inputs || inputs->BufferFlags != 1 || !effect->ChannelCount)
+    if (!abIsEnabled || !auiInputParamCount || !apInputParams || apInputParams->BufferFlags != 1 || !effect->ChannelCount)
         return;
 
-    float* pdata = inputs->pBuffer;
-    float* pdataEnd = pdata + inputs->ValidFrameCount * effect->ChannelCount;
+    float* pdata = apInputParams->pBuffer;
+    float* pdataEnd = pdata + apInputParams->ValidFrameCount * effect->ChannelCount;
     for (; pdata < pdataEnd; ++pdata) {
         if (effect->pBufCur == effect->pBufEnd)
             effect->pBufCur = effect->DelayBuf;

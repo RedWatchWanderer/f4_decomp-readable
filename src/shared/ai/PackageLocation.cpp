@@ -1760,13 +1760,13 @@ void* TESTrapListener_GetListener(Actor* actor);
 bool ActiveTriggers_IsRefInTrigger(uint32_t* first, uint32_t* second);
 
 struct PackageLocation {
-    bool PackageLocation_IsRefAtLocationTrigger(Arg* arg, TESObjectREFR* other, bool* result);
+    bool PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, TESObjectREFR* apRef, bool* abRefInsideTriggerOut);
     Actor* PackageLocation_GetRunningPackageLocReference(Arg* arg);
 };
 
 // Evaluates the relation between the resolved actor and other.
-bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, TESObjectREFR* apRef, bool* result) {
-    *result = false;
+bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, TESObjectREFR* apRef, bool* abRefInsideTriggerOut) {
+    *abRefInsideTriggerOut = false;
     Actor* actor = PackageLocation_GetRunningPackageLocReference(apPackOwner);
     if (!actor) {
         return false;
@@ -1777,7 +1777,7 @@ bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, T
     if (TESTrapListener_GetListener(actor)) {
         uint32_t actorHandle;
         uint32_t otherHandle;
-        *result = ActiveTriggers_IsRefInTrigger(TESObjectREFR_GetHandle(apRef, &otherHandle), TESObjectREFR_GetHandle(actor, &actorHandle));
+        *abRefInsideTriggerOut = ActiveTriggers_IsRefInTrigger(TESObjectREFR_GetHandle(apRef, &otherHandle), TESObjectREFR_GetHandle(actor, &actorHandle));
     }
     return true;
 }
@@ -2013,7 +2013,7 @@ uint32_t PackageLocation::GetRadius()
 }   // namespace ns_PackageLocation_GetRadius
 
 // @f4 0x1407289e0  game/ai/AIProcess.h:1380
-void* PackageLocation_lambda_90df34cf_ctor(void** self, void* value) { *self = value; return self; }
+void* PackageLocation_lambda_90df34cf_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1407289f0  game/ai/AIProcess.h:1380
 namespace ns_PackageLocation_lambda_90df34cf_operator_call {

@@ -182,9 +182,9 @@ extern int hkDebugDisplayProcess_m_tag;
 
 void hkDebugDisplay_displayStar(void* manager, void* arg, float radius, int color, int flags, int extra);
 
-void BSLookAtModifierUtils_DrawDebugTargetLocation(void* arg)
+void BSLookAtModifierUtils_DrawDebugTargetLocation(void* arTargetLocationWSC)
 {
-    hkDebugDisplay_displayStar(hkSingleton_hkDebugDisplay_s_instance, arg, 10.0f, 0xff4982b8, 0, hkDebugDisplayProcess_m_tag);
+    hkDebugDisplay_displayStar(hkSingleton_hkDebugDisplay_s_instance, arTargetLocationWSC, 10.0f, 0xff4982b8, 0, hkDebugDisplayProcess_m_tag);
 }
 
 // @f4 0x14200b060  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:1132

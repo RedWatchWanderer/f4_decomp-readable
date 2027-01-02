@@ -579,14 +579,14 @@ struct FilterLookup
         return reinterpret_cast<FilterSlot* const*>(reinterpret_cast<const char*>(this) + slotsOffset);
     }
 
-    FilterSlot* BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterSet* filters) const;
+    FilterSlot* BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterSet* apEquipSlot) const;
 };
 
-FilterSlot* FilterLookup::BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterSet* filters) const
+FilterSlot* FilterLookup::BGSBodyPartData_GetBodyPart_BGSEquipSlot(const FilterSet* apEquipSlot) const
 {
     const FilterKey* key;
-    if (filters)
-        key = BGSEquipSlot_GetBaseSlot(filters, 0)->Key();
+    if (apEquipSlot)
+        key = BGSEquipSlot_GetBaseSlot(apEquipSlot, 0)->Key();
     else
         key = 0;
     FilterSlot* result = 0;
@@ -823,10 +823,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSBodyPartData_lambda_90e54c26_operator_call(const uint32_t& key, void* const& item)
+bool BGSBodyPartData_lambda_90e54c26_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -910,10 +910,10 @@ bool BGSBodyPartData_lambda_43d6b70b_helper_func_cdecl(void* const& aHandle)
 int BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b34b2bd4(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b34b2bd4(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_eadcb054_lambda_8b3960bd(element, functor->first, functor->second);
         if (result != 1)
             break;
     }

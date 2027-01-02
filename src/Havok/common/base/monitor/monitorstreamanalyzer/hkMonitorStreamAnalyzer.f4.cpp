@@ -2121,17 +2121,17 @@ public:
     static void destruct(Type* elements, int count, hkTrait::TraitBool<0>);
 
     template <class Type>
-    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Type* elements, int count, const Type& tcopy, hkTrait::TraitBool<0>);
 };
 
 
 // src: PC_PDB_2019 0x141aa56f0
 template <>
 void hkArrayUtil::constructWithCopy<hkMonitorStreamColorTable::ColorPair>(
-    hkMonitorStreamColorTable::ColorPair* elements, int count, const hkMonitorStreamColorTable::ColorPair& value, hkTrait::TraitBool<0>)
+    hkMonitorStreamColorTable::ColorPair* elements, int count, const hkMonitorStreamColorTable::ColorPair& tcopy, hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkMonitorStreamColorTable::ColorPair(value);
+        new (elements + index) hkMonitorStreamColorTable::ColorPair(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkMonitorStreamColorTable_ColorPair
 

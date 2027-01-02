@@ -25,10 +25,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSBGSKeywordBindings_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSBGSKeywordBindings_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -42,10 +42,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSBGSKeywordBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSBGSKeywordBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -178,9 +178,9 @@ struct Holder {
 };
 
 // Reports entry 4 as "Keyword".  src: STRING "Keyword"
-void GameScript_BindBGSKeywordTypeToScript(Holder* holder)
+void GameScript_BindBGSKeywordTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(4, "Keyword");
+    apVM->pPtr->RegisterObjectType(4, "Keyword");
 }
 
 // @f4 0x1413a86f0  bsmain/BSQueuedResourceCollection.h:216

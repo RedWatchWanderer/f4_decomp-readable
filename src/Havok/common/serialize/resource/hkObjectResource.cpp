@@ -154,7 +154,7 @@ struct hkObjectResource
 {
     uint8_t pad0[0x20];
     void* m_classRegistry; // +0x20
-    void setClassNameRegistry(void* apArg2);
+    void setClassNameRegistry(void* classReg);
 };
 
 struct HkReferencedObject
@@ -200,18 +200,18 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkObjectResource::setClassNameRegistry(void* apArg2)
+void hkObjectResource::setClassNameRegistry(void* classReg)
 {
-    if (apArg2 != 0)
+    if (classReg != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(classReg);
     }
     if (m_classRegistry)
     {
         auto t1 = m_classRegistry;
         HkRemoveReference(t1);
     }
-    m_classRegistry = apArg2;
+    m_classRegistry = classReg;
 }
 
 // @f4 0x141940e70  Havok/common/serialize/resource/hkObjectResource.cpp:56
@@ -312,14 +312,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkObjectResource_operator_delete(GameObject* object, uint64_t index)
+void hkObjectResource_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141941060

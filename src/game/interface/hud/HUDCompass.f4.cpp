@@ -678,7 +678,7 @@ public:
     // Makes a child display object from the init data and adds it to the array; returns the child.
     // src: PC_PDB_2019 (bound name)
     template <class Array, class Init>
-    typename Array::value_type::element_type& AddChild(Array& children, const Init& init);
+    typename Array::value_type::element_type& AddChild(Array& arArray, const Init& arInit);
     // BSGFxDisplayObject::SetText  src: PC_PDB_2019 (bound name)
     bool SetText(const char* text);
     uint8_t pad40[0x10];
@@ -785,10 +785,10 @@ public:
 // src: PC_PDB_2019 0x140a1d1e0
 template <>
 HUDCompassMarker& BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<HUDCompassMarker> >, BSGFxDisplayObject::DisplayObjectInit>(
-    BSTArray<std::unique_ptr<HUDCompassMarker> >& children, const BSGFxDisplayObject::DisplayObjectInit& init)
+    BSTArray<std::unique_ptr<HUDCompassMarker> >& arArray, const BSGFxDisplayObject::DisplayObjectInit& arInit)
 {
-    children.Add(new HUDCompassMarker(*this, init));
-    return *children[children.size - 1];
+    arArray.Add(new HUDCompassMarker(*this, arInit));
+    return *arArray[arArray.size - 1];
 }
 }   // namespace ns_BSGFxDisplayObject_AddChild_HUDCompassMarker
 

@@ -152,9 +152,9 @@ struct Holder {
 };
 
 // Reports entry 82 as "Package".  src: STRING "Package"
-void GameScript_BindTESPackageTypeToScript(Holder* holder)
+void GameScript_BindTESPackageTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(82, "Package");
+    apVM->pPtr->RegisterObjectType(82, "Package");
 }
 
 // @f4 0x141447f40  game/script/bindings/BGSTESPackageBindings.cpp:50
@@ -291,21 +291,21 @@ public:
 
 void BSScript_ObjectBindPolicy_BindObject(void* target, Owner* owner, void* entry);
 
-void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* owner, void* key, Source* source, Context* context)
+void BSScript_Internal_BindCObject_TESPackage_BGSTESPackageBindings(Owner* apScriptObj, void* akCObj, Source* akHandlePolicy, Context* arVM)
 {
     uint32_t id = 0;
     RefCounted* object = 0;
-    if (owner->pPtr->pType)
+    if (apScriptObj->pPtr->pType)
     {
-        object = owner->pPtr->pType;
+        object = apScriptObj->pPtr->pType;
         _InterlockedIncrement(&object->uiRefCount);
     }
 
-    if (context->GetTypeIDForScriptObject(&object->sName, &id))
+    if (arVM->GetTypeIDForScriptObject(&object->sName, &id))
     {
-        void* entry = source->GetHandleForObject(0x52, key);
-        if (source->HandleIsType(id, entry) || entry == source->EmptyHandle())
-            BSScript_ObjectBindPolicy_BindObject(context->GetObjectBindPolicy(), owner, entry);
+        void* entry = akHandlePolicy->GetHandleForObject(0x52, akCObj);
+        if (akHandlePolicy->HandleIsType(id, entry) || entry == akHandlePolicy->EmptyHandle())
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, entry);
     }
 
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)

@@ -384,7 +384,7 @@ public:
 // src: reasoned name. A manager with a spin lock at +0x630 that guards the table at +0x7f8.
 class GuardedTableOwner {
 public:
-    void PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor(TableVisitor& visitor);
+    void PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor(TableVisitor& arFunc);
 
     char unk000[0x630];
     BSSpinLock QuestTargetLock;  // 630
@@ -393,10 +393,10 @@ public:
 };
 
 // Visits the table while holding the spin lock.
-void GuardedTableOwner::PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor(TableVisitor& visitor)
+void GuardedTableOwner::PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor(TableVisitor& arFunc)
 {
     BSAutoSpinLock locker(&QuestTargetLock);
-    table.BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(visitor);
+    table.BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(arFunc);
 }
 
 // @f4 0x140c5e1b0  game/savegame/buffers/BGSLoadGameBuffer.h:123
@@ -437,9 +437,9 @@ extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
 extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(int* a_out, void* a_ref);
 
 // Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_Hazard* a_out)
+bool BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_Hazard* arhHandle)
 {
-    layout::BSPointerHandle_Hazard* dst = a_out;
+    layout::BSPointerHandle_Hazard* dst = arhHandle;
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
@@ -639,17 +639,17 @@ struct RefObject : FirstBase, CountedBase {
 struct PtrHolder {
     RefObject* ptr;
 
-    PtrHolder* NiPointer_Hazard_operator_assign(RefObject* rhs);
+    PtrHolder* NiPointer_Hazard_operator_assign(RefObject* apObject);
 };
 
-PtrHolder* PtrHolder::NiPointer_Hazard_operator_assign(RefObject* rhs)
+PtrHolder* PtrHolder::NiPointer_Hazard_operator_assign(RefObject* apObject)
 {
     RefObject* prev = this->ptr;
-    if (prev != rhs) {
-        if (rhs != 0) {
-            _InterlockedIncrement(&rhs->refCount);
+    if (prev != apObject) {
+        if (apObject != 0) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        this->ptr = rhs;
+        this->ptr = apObject;
         if (prev != 0) {
             prev->ReleaseReference();
         }

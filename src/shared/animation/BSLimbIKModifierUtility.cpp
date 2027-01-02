@@ -123,17 +123,17 @@ struct BSLimbIKModifierUtilityCastInfo
     uint8_t unk0c[4];
     void* pWorld;
 
-    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source);
+    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& arContext);
 };
 
 Description* Actor_GetCollisionFilter(TypedObject* object, void** scratch);
 void* TESObjectCELL_GetbhkWorld(Resource* resource);
 
 // Looks up the typed object reachable from the source and loads its description value and resource handle.
-bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source)
+bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& arContext)
 {
     bool result = false;
-    hkbBehaviorGraph* prootBehavior = source.m_rootBehavior ? source.m_rootBehavior : source.m_character->m_behaviorGraph;
+    hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
     if (prootBehavior)
     {
         SceneNode* panimGraph = prootBehavior->m_userData;

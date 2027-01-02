@@ -122,7 +122,7 @@ struct LayerState {
 void hkBitFieldBase_setSizeAndFill(LayerState* state, void* unused1, uint32_t mode, void* unused2);
 
 struct LayerGrid {
-    void hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t mode);
+    void hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t numVerts);
 
     LayerState m_componentRead[4];
     LayerState m_componentReadBeforeWrite[4];
@@ -131,11 +131,11 @@ struct LayerGrid {
 };
 
 // Resets every layer to mode and clears the dirty flag.
-void LayerGrid::hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t mode) {
+void LayerGrid::hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t numVerts) {
     for (uint32_t i = 0; i < 4; ++i) {
-        hkBitFieldBase_setSizeAndFill(&m_componentRead[i], 0, mode, 0);
-        hkBitFieldBase_setSizeAndFill(&m_componentReadBeforeWrite[i], 0, mode, 0);
-        hkBitFieldBase_setSizeAndFill(&m_componentWritten[i], 0, mode, 0);
+        hkBitFieldBase_setSizeAndFill(&m_componentRead[i], 0, numVerts, 0);
+        hkBitFieldBase_setSizeAndFill(&m_componentReadBeforeWrite[i], 0, numVerts, 0);
+        hkBitFieldBase_setSizeAndFill(&m_componentWritten[i], 0, numVerts, 0);
     }
     m_trianglesRead = false;
 }
@@ -353,9 +353,9 @@ struct Item {
 };
 
 // Marks item `index` of the object's 0x128-byte item table (+0x8) as dirty.
-void hclBufferUsageTracker_flagTrianglesRead(const char* object, int index)
+void hclBufferUsageTracker_flagTrianglesRead(const char* object, int buffer)
 {
-    (*reinterpret_cast<Item* const*>(object + 8))[index].m_trianglesRead = true;
+    (*reinterpret_cast<Item* const*>(object + 8))[buffer].m_trianglesRead = true;
 }
 
 // @f4 0x141fb0730  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:70
@@ -387,25 +387,25 @@ extern "C" bool* hclBufferUsageTracker_isWritten(hclBufferUsageTracker*, bool*, 
 extern "C" bool* hclBufferUsageTracker_isFullyWritten(hclBufferUsageTracker*, bool*, int, int);
 extern "C" uint8_t* hclBufferUsageTracker_areTrianglesRead(hclBufferUsageTracker*, bool*, int);
 
-void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* table, int mode, uint8_t* output)
+void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* table, int bufferIndex, uint8_t* bufferUsageOut)
 {
-    uint8_t* entry = output;
+    uint8_t* entry = bufferUsageOut;
     bool first;
     for (int index = 0; index < 4; ++index, ++entry) {
         bool second, fourth, third;
         uint8_t flags = 0;
-        if (*hclBufferUsageTracker_isRead(table, &first, mode, index))
+        if (*hclBufferUsageTracker_isRead(table, &first, bufferIndex, index))
             flags |= 1;
-        if (*hclBufferUsageTracker_isWritten(table, &second, mode, index))
+        if (*hclBufferUsageTracker_isWritten(table, &second, bufferIndex, index))
             flags |= 2;
-        if (*hclBufferUsageTracker_isReadBeforeWrite(table, &fourth, mode, index))
+        if (*hclBufferUsageTracker_isReadBeforeWrite(table, &fourth, bufferIndex, index))
             flags |= 8;
-        if (*hclBufferUsageTracker_isFullyWritten(table, &third, mode, index))
+        if (*hclBufferUsageTracker_isFullyWritten(table, &third, bufferIndex, index))
             flags |= 4;
         *entry = flags;
     }
 
-    reinterpret_cast<hclBufferUsage*>(output)->m_trianglesRead = *hclBufferUsageTracker_areTrianglesRead(table, &first, mode);
+    reinterpret_cast<hclBufferUsage*>(bufferUsageOut)->m_trianglesRead = *hclBufferUsageTracker_areTrianglesRead(table, &first, bufferIndex);
 }
 
 // @f4 0x141fb0950  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:123

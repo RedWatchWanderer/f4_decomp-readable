@@ -6021,11 +6021,11 @@ void NamespaceHash::Add(size_t nsInd, const NamespacePtr& val)
 // @f4 0x142079e30  Scaleform/kernel/sf_hash.h:1300
 void Scaleform_HashSetBase_add_int(void* arg0, void* arg1, void* arg2, int64_t count);
 
-void Scaleform_Hash_Add_int(void* self, int* countPtr, void* value)
+void Scaleform_Hash_Add_int(void* self, int* key, void* value)
 {
-    int64_t count = *countPtr;
+    int64_t count = *key;
     void* local[2];
-    local[0] = countPtr;
+    local[0] = key;
     local[1] = value;
     Scaleform_HashSetBase_add_int(self, self, local, count);
 }
@@ -6848,7 +6848,7 @@ struct HeapSlotOwner2 {
 
 void Scaleform_Render_TreeContainer_Insert(void* block, uint64_t mode, void* arg);
 
-void Scaleform_Render_TreeContainer_Add(void* block, void* arg)
+void Scaleform_Render_TreeContainer_Add(void* block, void* node)
 {
     uintptr_t address = (uintptr_t)block;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
@@ -6858,19 +6858,19 @@ void Scaleform_Render_TreeContainer_Add(void* block, void* arg)
     uintptr_t info = owner->info;
 
     if (info == 0) {
-        Scaleform_Render_TreeContainer_Insert(block, 0, arg);
+        Scaleform_Render_TreeContainer_Insert(block, 0, node);
         return;
     }
 
     if ((info & 1) != 0) {
         HeapSlotInfo* slotInfo = (HeapSlotInfo*)(info & ~(uintptr_t)1);
-        Scaleform_Render_TreeContainer_Insert(block, (uint64_t)slotInfo->data, arg);
+        Scaleform_Render_TreeContainer_Insert(block, (uint64_t)slotInfo->data, node);
         return;
     }
 
     HeapSlotOwner2* owner2 = (HeapSlotOwner2*)owner;
     uint64_t mode = (owner2->field98 != 0) ? 2 : 1;
-    Scaleform_Render_TreeContainer_Insert(block, mode, arg);
+    Scaleform_Render_TreeContainer_Insert(block, mode, node);
 }
 
 // @f4 0x14207ac00  Scaleform/gfx/as3/as3_vm.cpp:1171
@@ -7208,9 +7208,9 @@ finish:
 // @f4 0x14207b360  Scaleform/gfx/as3/as3_vm.cpp:1845
 void Scaleform_GFx_AS3_MultinameHash_Add(void* pThis, const void* pName, const void* pNamespace, void** pValue);
 
-void Scaleform_GFx_AS3_VMAppDomain_AddClassTrait(void* pThis, const void* pName, const void* pNamespace, void* pValue)
+void Scaleform_GFx_AS3_VMAppDomain_AddClassTrait(void* pThis, const void* name, const void* pNamespace, void* val)
 {
-    Scaleform_GFx_AS3_MultinameHash_Add((char*)pThis + 0x30, pName, pNamespace, &pValue);
+    Scaleform_GFx_AS3_MultinameHash_Add((char*)pThis + 0x30, name, pNamespace, &val);
 }
 
 // @f4 0x14207b380  Scaleform/gfx/as3/as3_vm.h:991
@@ -9160,10 +9160,10 @@ struct MemoryHeap
     virtual void unk50(void* arg, int* value);
 };
 
-void Scaleform_AllocatorBaseDH_2_Alloc(MemoryHeap* object, void* size)
+void Scaleform_AllocatorBaseDH_2_Alloc(MemoryHeap* pheap, void* size)
 {
     int value = 2;
-    object->unk50(size, &value);
+    pheap->unk50(size, &value);
 }
 }   // namespace ns_Scaleform_AllocatorBaseDH_2_Alloc
 
@@ -9184,10 +9184,10 @@ struct MemoryHeap
     virtual void unk50(void* arg, uint32_t* value);
 };
 
-void Scaleform_AllocatorBaseDH_327_Alloc(MemoryHeap* handler, void* size)
+void Scaleform_AllocatorBaseDH_327_Alloc(MemoryHeap* pheap, void* size)
 {
     uint32_t value = 0x147;
-    handler->unk50(size, &value);
+    pheap->unk50(size, &value);
 }
 }   // namespace ns_Scaleform_AllocatorBaseDH_327_Alloc
 
@@ -9233,10 +9233,10 @@ struct MemoryHeap
     virtual void unk50(void* arg, int* value);
 };
 
-void Scaleform_AllocatorBaseDH_329_Alloc(MemoryHeap* handler, void* size)
+void Scaleform_AllocatorBaseDH_329_Alloc(MemoryHeap* pheap, void* size)
 {
     int value = 0x149;
-    handler->unk50(size, &value);
+    pheap->unk50(size, &value);
 }
 }   // namespace ns_Scaleform_AllocatorBaseDH_329_Alloc
 
@@ -17561,8 +17561,8 @@ template<> void ConstructorPOD<unsigned char>::Construct(void* p, const unsigned
 
 // @f4 0x142086390  Scaleform/kernel/sf_allocator.h:270
 // Copies the leading pointer-sized value from src into dst.
-void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_Construct(void** dst, void** src) {
-    *dst = *src;
+void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_Construct(void** dst, void** source) {
+    *dst = *source;
 }
 
 // @f4 0x1420863a0  Scaleform/kernel/sf_allocator.h:270
@@ -17604,8 +17604,8 @@ void Scaleform_ConstructorPOD_Construct_GFx(uint32_t *p,uint32_t *source)
 
 // @f4 0x1420863d0  Scaleform/kernel/sf_allocator.h:270
 // Copies the leading pointer-sized value from src into dst.
-void Scaleform_ConstructorPOD_unsigned_int64_Construct(void** dst, void** src) {
-    *dst = *src;
+void Scaleform_ConstructorPOD_unsigned_int64_Construct(void** dst, void** source) {
+    *dst = *source;
 }
 
 // @f4 0x1420863e0  Scaleform/gfx/as3/as3_object.cpp:1966
@@ -18162,9 +18162,9 @@ void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_ConstructArray(void*, 
 
 // @f4 0x142086980  Scaleform/kernel/sf_allocator.h:291
 // src: REASONED (no name in the shared symbol map; copies a run of 20-byte records)
-void Scaleform_ConstructorPOD_ConstructArray_GFx(void* dst, unsigned __int64 count, const void* src)
+void Scaleform_ConstructorPOD_ConstructArray_GFx(void* dst, unsigned __int64 count, const void* psource)
 {
-    memcpy(dst, src, count * 20);
+    memcpy(dst, psource, count * 20);
 }
 
 // @f4 0x1420869a0  Scaleform/kernel/sf_allocator.h:281
@@ -18175,9 +18175,9 @@ void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All(void*, unsig
 // @f4 0x1420869b0  Scaleform/kernel/sf_allocator.h:291
 void* memcpy_2(void* dest, const void* src, uint64_t size);
 
-void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All_2(void* dest, uint64_t count, const void* src)
+void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All_2(void* dest, uint64_t count, const void* psource)
 {
-    memcpy_2(dest, src, count * 8);
+    memcpy_2(dest, psource, count * 8);
 }
 
 // @f4 0x142086c80  Scaleform/render/Render_Context.h:966
@@ -18968,11 +18968,11 @@ CheckResult Value::Convert2PrimitiveValueUnsafeHintNumber(Value& result) const
 extern uint64_t Scaleform_GFx_AS3_Classes_Function_MakeCheckTypeInstance(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Value_PickUnsafe_ThunkFunction(uint64_t, uint64_t);
 
-uint32_t * Scaleform_GFx_AS3_Class_ConvertCheckType(int64_t argument1,uint32_t *argument2,int64_t argument3)
+uint32_t * Scaleform_GFx_AS3_Class_ConvertCheckType(int64_t argument1,uint32_t *argument2,int64_t v)
 {
   uint8_t buffer8 [8];
 
-  uint64_t value1 = *(uint64_t *)(argument3 + 0x10);
+  uint64_t value1 = *(uint64_t *)(v + 0x10);
   int64_t *iTraits = *(int64_t **)
             (*(int64_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0x28) + 0x80) + 0x1e8) + 200);
   if (iTraits[0x11] == 0) {

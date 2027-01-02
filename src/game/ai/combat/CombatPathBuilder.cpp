@@ -104,19 +104,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool CombatPathBuilder_lambda_3763db3e_operator_call(void*** self, void** other)
+bool CombatPathBuilder_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1411e28d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatPathBuilder_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatPathBuilder_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -8295,11 +8295,11 @@ template BSTArrayIterator<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRef
 // @f4 0x1411ebf40  bscore/BSTArray.inl:1121
 void BSTArray_RemoveFast_BSTSmartPointer_BSNavmesh_BSScrapArrayAllocator(uint8_t *, uint32_t, uint32_t);
 
-uint8_t * BSTArray_RemoveFast_BSNavmesh_BSScrapArrayAllocator_BSTArrayIterator(uint8_t *self,uint8_t *a1,int64_t *a3)
+uint8_t * BSTArray_RemoveFast_BSNavmesh_BSScrapArrayAllocator_BSTArrayIterator(uint8_t *self,uint8_t *a1,int64_t *aWhere)
 {
     struct { uint64_t v; } w_v1;
 
-    w_v1.v = (*a3 - *(int64_t *)(self + 8)) >> 3;
+    w_v1.v = (*aWhere - *(int64_t *)(self + 8)) >> 3;
     BSTArray_RemoveFast_BSTSmartPointer_BSNavmesh_BSScrapArrayAllocator(self,(uint32_t)w_v1.v,1);
     if (*(int *)(self + 0x18) == 0) {
         *(int64_t *)a1 = 0;

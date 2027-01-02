@@ -552,27 +552,27 @@ float PathingRequestOptimalLocation_GetMinDistance(void* object)
 }
 
 // @f4 0x140798050  shared/pathfinding/searches/PathingRequestOptimalLocation.h:34
-void PathingRequestOptimalLocation_SetAbsoluteMaxDistance(void* self, float value)
+void PathingRequestOptimalLocation_SetAbsoluteMaxDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = afDistance;
 }
 
 // @f4 0x140798060  shared/pathfinding/searches/PathingRequestOptimalLocation.h:33
-void PathingRequestOptimalLocation_SetAbsoluteMinDistance(void* self, float value)
+void PathingRequestOptimalLocation_SetAbsoluteMinDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x148) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x148) = afDistance;
 }
 
 // @f4 0x140798070  shared/pathfinding/searches/PathingRequestOptimalLocation.h:32
-void PathingRequestOptimalLocation_SetMaxDistance(void* self, float value)
+void PathingRequestOptimalLocation_SetMaxDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x144) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x144) = afDistance;
 }
 
 // @f4 0x140798080  shared/pathfinding/searches/PathingRequestOptimalLocation.h:31
-void PathingRequestOptimalLocation_SetMinDistance(void* self, float value)
+void PathingRequestOptimalLocation_SetMinDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = afDistance;
 }
 
 // @f4 0x142a66500  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:19

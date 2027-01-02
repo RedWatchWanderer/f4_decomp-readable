@@ -316,10 +316,10 @@ struct StrokeVertex
 
 // Scaleform_Render_StrokeVertex_ctor: store two supplied floats and clear the trailing int,
 // returning the same object pointer.
-Scaleform::Render::StrokeVertex* Scaleform_Render_StrokeVertex_ctor(Scaleform::Render::StrokeVertex* self, float a, float b)
+Scaleform::Render::StrokeVertex* Scaleform_Render_StrokeVertex_ctor(Scaleform::Render::StrokeVertex* self, float x_, float y_)
 {
-    self->x = a;
-    self->y = b;
+    self->x = x_;
+    self->y = y_;
     self->dist = 0;
     return self;
 }
@@ -2399,9 +2399,9 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Scaleform_Rende
 
 // @f4 0x142387db0  Scaleform/render/Render_Stroker.cpp:92
 // src: PDB 1.10.155 name Scaleform::Render::Stroker::SetToleranceParam; description (ours): copies the observed fields in order.
-void Scaleform_Render_Stroker_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
-    dest[19] = src[1];
-    dest[20] = src[3];
+void Scaleform_Render_Stroker_SetToleranceParam(uint32_t* dest, const uint32_t* param) {
+    dest[19] = param[1];
+    dest[20] = param[3];
 }
 
 // @f4 0x142387dc0  Scaleform/render/Render_Stroker.cpp:728

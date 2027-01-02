@@ -28,33 +28,33 @@
 // @f4 0x141739a00  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:92
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
-void hknpReserved0Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
+void hknpReserved0Event_printCommand(void* apArg1, void* world, void* out)
 {
-    hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
+    hkOstream_operator_shl_char_2(out, "Reserved", out);
 }
 
 // @f4 0x141739a20  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:97
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
-void hknpReserved1Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
+void hknpReserved1Event_printCommand(void* apArg1, void* world, void* out)
 {
-    hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
+    hkOstream_operator_shl_char_2(out, "Reserved", out);
 }
 
 // @f4 0x141739a40  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:102
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
-void hknpReserved2Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
+void hknpReserved2Event_printCommand(void* apArg1, void* world, void* out)
 {
-    hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
+    hkOstream_operator_shl_char_2(out, "Reserved", out);
 }
 
 // @f4 0x141739a60  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:107
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
-void hknpReserved3Event_printCommand(void* apArg1, void* apArg2, void* apArg3)
+void hknpReserved3Event_printCommand(void* apArg1, void* world, void* out)
 {
-    hkOstream_operator_shl_char_2(apArg3, "Reserved", apArg3);
+    hkOstream_operator_shl_char_2(out, "Reserved", out);
 }
 
 // @f4 0x141739a80  Havok/physics/physics/collide/event/hknpCollideEvents.cpp:29
@@ -961,22 +961,22 @@ struct hknpTriggerEvent
     uint32_t exitId;
     uint8_t m_source;
     uint8_t m_status;
-    void printCommand(hknpWorld* unused, void* stream);
+    void printCommand(hknpWorld* world, void* out);
 };
 
 extern "C" void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 extern "C" void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void hknpTriggerEvent::printCommand(hknpWorld* unused, void* stream)
+void hknpTriggerEvent::printCommand(hknpWorld* world, void* out)
 {
     uint32_t exitId = this->exitId;
     uint32_t enterId = this->enterId;
-    void* result = hkOstream_operator_shl_char_2(stream, "TriggerEvent bodyIds=");
+    void* result = hkOstream_operator_shl_char_2(out, "TriggerEvent bodyIds=");
     result = hkOstream_operator_shl_uint(result, enterId);
     result = hkOstream_operator_shl_char_2(result, ",");
     result = hkOstream_operator_shl_uint(result, exitId);
     if (m_status == 0)
-        hkOstream_operator_shl_char_2(stream, " Status=Entered");
+        hkOstream_operator_shl_char_2(out, " Status=Entered");
     else
-        hkOstream_operator_shl_char_2(stream, " Status=Exited");
+        hkOstream_operator_shl_char_2(out, " Status=Exited");
 }

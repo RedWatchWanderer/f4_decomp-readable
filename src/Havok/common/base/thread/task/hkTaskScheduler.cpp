@@ -91,10 +91,10 @@ struct EntryTable {
     void** m_taskInfos_m_data;
 };
 
-void hkTaskScheduler_activateTask(EntryTable* table, uint16_t index, void* value)
+void hkTaskScheduler_activateTask(EntryTable* table, uint16_t taskId, void* task)
 {
-    uint64_t scaled = (uint64_t)index * 3;
-    table->m_taskInfos_m_data[scaled] = value;
+    uint64_t scaled = (uint64_t)taskId * 3;
+    table->m_taskInfos_m_data[scaled] = task;
 }
 
 // @f4 0x1418e5ae0  Havok/common/base/thread/task/hkTaskScheduler.cpp:286

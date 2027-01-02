@@ -889,9 +889,9 @@ inline bool HasBehaviorAncestor(const void *node, const void *ancestor) {
 }
 
 // src: reasoned relation between behavior nodes and their ancestor chains.
-bool CombatBehaviorThread_CheckRelated(const void *first, const void *second) {
-  if (second == first || HasBehaviorAncestor(first, second) ||
-      HasBehaviorAncestor(second, first))
+bool CombatBehaviorThread_CheckRelated(const void *first, const void *apThread) {
+  if (apThread == first || HasBehaviorAncestor(first, apThread) ||
+      HasBehaviorAncestor(apThread, first))
     return true;
   return false;
 }
@@ -1759,10 +1759,10 @@ bool CombatBehaviorThread_lambda_4e988318_operator_call(unsigned int* apValue, l
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorThread_lambda_77098651_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool CombatBehaviorThread_lambda_77098651_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

@@ -1247,9 +1247,9 @@ void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTem
 }
 
 // @f4 0x141993230  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkbProjectAssetManager(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkbProjectAssetManager(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x141993240  Havok/common/base/container/pointermap/hkpointermap.h:97
@@ -1940,14 +1940,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
+void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141993a00  Havok/common/base/types/hkrefptr.inl:109

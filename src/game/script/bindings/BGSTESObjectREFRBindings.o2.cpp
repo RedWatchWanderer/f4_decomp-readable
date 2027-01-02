@@ -4187,10 +4187,10 @@ struct Ref
 };
 
 // src: PC_PDB_2019 0x14142a030
-BSScript_NativeLatentFunction1* BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_ctor(BSScript_NativeLatentFunction1* self, const char* asName, const char* asObjName, void* apStub, layout::BSTSmartPointer_IVirtualMachine* smartPointer)
+BSScript_NativeLatentFunction1* BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_ctor(BSScript_NativeLatentFunction1* self, const char* asName, const char* asObjName, void* apStub, layout::BSTSmartPointer_IVirtualMachine* apVM)
 {
-    layout::BSTSmartPointer_IVirtualMachine* handle = smartPointer;
-    BSScript_NativeFunction1_TESObjectREFR_bool_bool_ctor(self, asName, asObjName, apStub, smartPointer);
+    layout::BSTSmartPointer_IVirtualMachine* handle = apVM;
+    BSScript_NativeFunction1_TESObjectREFR_bool_bool_ctor(self, asName, asObjName, apStub, apVM);
     self->m_vtable = BSScript_NativeLatentFunction1_TESObjectREFR_TESObjectREFR_bool_vftable;
 
     unsigned __int64 zero = 0;
@@ -4486,10 +4486,10 @@ struct Ref
 
 // src: PC_PDB_2019 0x14142a030
 // BSScript::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr64,TESForm * __ptr64,unsigned int>::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr in the 2019 PC symbols; placeholder name kept (template: BSScript::NativeLatentFunction2<TESObjectREFR,TESObjectREFR * __ptr64,TESForm * __ptr64,unsigned int>::NativeL)
-BSScript_NativeLatentFunction2* BSScript_NativeLatentFunction2_ctor(BSScript_NativeLatentFunction2* self, const char* asName, const char* asObjName, void* apStub, layout::BSTSmartPointer_IVirtualMachine* smartPointer)
+BSScript_NativeLatentFunction2* BSScript_NativeLatentFunction2_ctor(BSScript_NativeLatentFunction2* self, const char* asName, const char* asObjName, void* apStub, layout::BSTSmartPointer_IVirtualMachine* apVM)
 {
-    layout::BSTSmartPointer_IVirtualMachine* handle = smartPointer;
-    BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_ctor(self, asName, asObjName, apStub, smartPointer);
+    layout::BSTSmartPointer_IVirtualMachine* handle = apVM;
+    BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_ctor(self, asName, asObjName, apStub, apVM);
     self->m_vtable = BSScript_NativeLatentFunction2_vftable_TESForm;
 
     unsigned __int64 zero = 0;
@@ -6803,10 +6803,10 @@ struct Inc {
     volatile long count;
 };
 
-extern "C" int GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_call(Cls* self, void* arg)
+extern "C" int GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_call(Cls* self, void* arhItem)
 {
     void* result = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arg, &result);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &result);
     void* rbx = result;
     if (rbx != nullptr) {
         if (TESObjectREFR_IsAnOwner(rbx, self->rOwner, 0, true)) {

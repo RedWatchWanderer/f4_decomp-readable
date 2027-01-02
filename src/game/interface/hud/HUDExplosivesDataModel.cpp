@@ -170,16 +170,16 @@ public:
 // src: reasoned name. A visitor that queues each item it is given and stops after the first.
 class QueueItemVisitor {
 public:
-    uint32_t HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& item);
+    uint32_t HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& arEvent);
 
     char unk00[0x38];
     ItemQueue queue;  // 38
 };
 
 // Queues the item and stops the walk (0).
-uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& item)
+uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& arEvent)
 {
-    queue.HUDModes_OnHUDModesChanged(item);
+    queue.HUDModes_OnHUDModesChanged(arEvent);
     return Continue;
 }
 

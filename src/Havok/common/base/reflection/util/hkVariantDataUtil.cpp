@@ -201,8 +201,8 @@ void hkVariantDataUtil_setInt_2(int type, int subType, void* data, void* value)
 
 // @f4 0x141932870  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:203
 // src: PC_PDB_2019 0x141932870
-unsigned long long hkVariantDataUtil_getString(int code, void* p) {
-    switch (code) { case 0x1d: return *(unsigned long long*)p; case 0x21: return *(unsigned long long*)p & 0xfffffffffffffffeULL; default: return 0; }
+unsigned long long hkVariantDataUtil_getString(int type, void* data) {
+    switch (type) { case 0x1d: return *(unsigned long long*)data; case 0x21: return *(unsigned long long*)data & 0xfffffffffffffffeULL; default: return 0; }
 }
 
 // @f4 0x141932890  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:217
@@ -770,11 +770,11 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 int hkVariantDataUtil_calcElementSize(int type, const void* klass);
 hkResult hkArrayUtil_reserve(uint8_t& alloc, void* array, int numElem, int sizeElem);
 
-void* hkVariantDataUtil_reserveArray(void* array, int type, const void* klass, int numElem)
+void* hkVariantDataUtil_reserveArray(void* arrayIn, int type, const void* cls, int size)
 {
-    int elemSize = hkVariantDataUtil_calcElementSize(type, klass);
-    hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, array, numElem, elemSize);
-    return *(void**)array;
+    int elemSize = hkVariantDataUtil_calcElementSize(type, cls);
+    hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arrayIn, size, elemSize);
+    return *(void**)arrayIn;
 }
 
 // @f4 0x141933000  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:23

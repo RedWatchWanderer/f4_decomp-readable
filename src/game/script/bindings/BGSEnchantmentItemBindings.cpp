@@ -20,9 +20,9 @@
 // @f4 0x1413bf3f0  game/script/bindings/BGSEnchantmentItemBindings.cpp:20
 // src: STRING "Enchantment" (the script object type name it passes); reasoned name. It forwards the type id 0x18 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindEnchantmentItemTypeToScript(void** owner)
+void GameScript_BindEnchantmentItemTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x18, "Enchantment");
 }
 
@@ -158,10 +158,10 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_EnchantmentItem_bool_ctor(Function* object, void* first, void* second, void* callback,
+Function* BSScript_NativeFunction0_EnchantmentItem_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
     const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
-    object->callback = callback;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
+    object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_EnchantmentItem_bool_vftable;
     TypeCode code;
     code.fields.type = 5;
@@ -291,11 +291,11 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
-void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, BSScript::IVirtualMachine& arVM) {
+void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
-    bool valid = IsObjectType(var);
+    bool valid = IsObjectType(akVar);
     if (valid) {
-        void* obj = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
             valid = BSScript_Object_pHandlePolicy->HandleIsType(0x18u, BSScript_Object_GetHandle(obj));
         } else {
@@ -303,7 +303,7 @@ void* BSScript_TypeTraits_EnchantmentItem_ExtractFromVariable(const void* var, B
         }
     }
     if (valid) {
-        void* obj2 = BSScript_Variable_AsObjectReference(var)->obj;
+        void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
             if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {

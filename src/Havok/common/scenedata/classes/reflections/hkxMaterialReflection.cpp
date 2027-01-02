@@ -73,12 +73,12 @@ extern void* hkxMaterial_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* ptr);
 
-void finishLoadedObjecthkxMaterial(void* self)
+void finishLoadedObjecthkxMaterial(void* p)
 {
-    if (self != 0)
+    if (p != 0)
     {
-        *(void**)self = &hkxMaterial_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x20);
+        *(void**)p = &hkxMaterial_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)p + 0x20);
     }
 }
 
@@ -467,14 +467,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkxMaterial_operator_delete(GameObject* object, uint64_t index)
+void hkxMaterial_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a98240

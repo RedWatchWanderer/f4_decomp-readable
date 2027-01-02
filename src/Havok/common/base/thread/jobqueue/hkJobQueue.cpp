@@ -18,9 +18,9 @@
 // @f4 0x1418f0010  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:718
 void hkJobQueue_finishJobAndGetNextJob(void*, int, void*, int);
 
-void hkJobQueue_getNextJob(void* apArg1, void* apArg2, int apArg3)
+void hkJobQueue_getNextJob(void* apArg1, void* job, int waitStatus)
 {
-    hkJobQueue_finishJobAndGetNextJob(apArg1, 0, apArg2, apArg3);
+    hkJobQueue_finishJobAndGetNextJob(apArg1, 0, job, waitStatus);
 }
 
 // @f4 0x1418f0190  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1309
@@ -1978,9 +1978,9 @@ struct hkJobQueue
     Data rows[1];
 };
 
-void hkJobQueue_registerJobHandler(hkJobQueue* table, int index, Data* source)
+void hkJobQueue_registerJobHandler(hkJobQueue* table, int jobId, Data* jobHandlerFuncs)
 {
-    table->rows[index] = *source;
+    table->rows[jobId] = *jobHandlerFuncs;
 }
 
 // @f4 0x1418efec0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:852
@@ -2008,13 +2008,13 @@ void* hkJobQueue_addJobQueueLocked(void*, void*, void*, unsigned int);
 void* hkJobQueue_lockQueue(void*, void*, int);
 void hkJobQueue_unlockQueue(void*, void*);
 
-void hkJobQueue_addJob_JobQueueEntry(void* apArg1, void* apArg2, int apArg3)
+void hkJobQueue_addJob_JobQueueEntry(void* apArg1, void* job, int priority)
 {
     void* __restrict result;
     {
         unsigned char tmp[544];
-        result = hkJobQueue_lockQueue(apArg1, tmp, apArg3);
-        hkJobQueue_addJobQueueLocked(apArg1, result, apArg2, apArg3);
+        result = hkJobQueue_lockQueue(apArg1, tmp, priority);
+        hkJobQueue_addJobQueueLocked(apArg1, result, job, priority);
     }
     hkJobQueue_unlockQueue(apArg1, result);
 }
@@ -2025,19 +2025,19 @@ void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(void* entry, void* key);
 void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void* entry, void* key);
 void hkJobQueue_checkQueueAndReleaseOneWaitingThread(void* self, int index, void* base);
 
-void hkJobQueue_addJobQueueLocked(void* self, void* base, void* key, int flag)
+void hkJobQueue_addJobQueueLocked(void* self, void* data, void* job, int priority)
 {
-    int index = hkJobQueue_getQueueIndexForJob(self, key);
+    int index = hkJobQueue_getQueueIndexForJob(self, job);
     int64_t i = index;
 
-    void* entry = (uint8_t*)base + (i * 2 + 7 + i) * 8;
+    void* entry = (uint8_t*)data + (i * 2 + 7 + i) * 8;
 
-    if (flag == 0)
-        hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(entry, key);
+    if (priority == 0)
+        hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(entry, job);
     else
-        hkQueue_hkJobQueue_JobQueueEntry_enqueue(entry, key);
+        hkQueue_hkJobQueue_JobQueueEntry_enqueue(entry, job);
 
-    hkJobQueue_checkQueueAndReleaseOneWaitingThread(self, index, base);
+    hkJobQueue_checkQueueAndReleaseOneWaitingThread(self, index, data);
 }
 
 // @f4 0x1418f2130  Havok/common/base/container/queue/hkqueue.inl:84

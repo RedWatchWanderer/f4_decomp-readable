@@ -250,13 +250,13 @@ struct CandidateList
     unsigned int uiChildCount;
 };
 
-int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigned int start)
+int PriorityChildSelector_SelectChild(void* unused, CandidateList* apNode, unsigned int auiCurrentChild)
 {
     int best = 0;
     unsigned int uihighestPriorityIndex = 0xFFFFFFFF;
-    for (unsigned int i = start + 1; i < list->uiChildCount; ++i)
+    for (unsigned int i = auiCurrentChild + 1; i < apNode->uiChildCount; ++i)
     {
-        Candidate* pchild = list->pChildArray[i];
+        Candidate* pchild = apNode->pChildArray[i];
         unsigned int uichildValue = pchild->GetScore();
         if (uichildValue > (unsigned int)best)
         {
@@ -422,10 +422,10 @@ struct SearchList {
 };
 
 // Returns the first index after `start` whose entry matches the list's target value.
-int ValueChildSelector_SelectChild(void*, SearchList* list, uint32_t start) {
-    uint32_t uivalue = list->getTarget();
-    for (uint32_t i = start + 1; i < list->uiChildCount; ++i) {
-        if (list->pChildArray[i]->getValue() == uivalue)
+int ValueChildSelector_SelectChild(void*, SearchList* apNode, uint32_t auiCurrentChild) {
+    uint32_t uivalue = apNode->getTarget();
+    for (uint32_t i = auiCurrentChild + 1; i < apNode->uiChildCount; ++i) {
+        if (apNode->pChildArray[i]->getValue() == uivalue)
             return i;
     }
     return -1;
@@ -1705,9 +1705,9 @@ void CombatBehaviorPause_Enter(void)
 
 // @f4 0x1410c5120  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorFlowControl_lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorFlowControl_lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1728,10 +1728,10 @@ bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apVal
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1852,7 +1852,7 @@ struct Iterator {
 };
 
 struct PointerArray {
-    Iterator BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    Iterator BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
@@ -1878,9 +1878,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_RemoveAt(Iterator pos)
+Iterator PointerArray::BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
 {
-    uint32_t index = IndexOf(pos);
+    uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
         return Iterator(0);

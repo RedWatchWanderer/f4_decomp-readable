@@ -914,7 +914,7 @@ void Swap(uint8_t* apcA, uint8_t* apcB)
 }   // namespace ns_Swap
 
 // @f4 0x14292b7f0  bssystemmonitor/BSSystemMonitorMessage.cpp:32
-inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap32(char* p){swapByte(p[0],p[3]);swapByte(p[1],p[2]);}
+inline void swapByte(char& a,char& b){char hi=b;char lo=a;a=hi;b=lo;} void Swap32(char* apcValue){swapByte(apcValue[0],apcValue[3]);swapByte(apcValue[1],apcValue[2]);}
 
 // @f4 0x14292b820  bssystemmonitor/BSSystemMonitorMessage.cpp:42
 // Reverses the eight bytes of the buffer in place.

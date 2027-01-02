@@ -451,9 +451,9 @@ void CreateNS_BSLightingShaderPropertyColorController_Create(void)
 
 // @f4 0x1428c5930  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSLightingShaderPropertyColorController_lambda_147a0f58_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSLightingShaderPropertyColorController_lambda_147a0f58_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

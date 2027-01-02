@@ -1144,25 +1144,25 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(void*, void*
 void atexit_atonexit(void (*)(), int);
 void atexit_Scaleform_GFx_AS3_Value_GetUndefined_v();
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All(void* apArg1, int apArg2)
+void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All(void* apArg1, int value)
 {
     if ((S9_AS3_All & 1) == 0)
     {
         S9_AS3_All |= 1;
         v_AS3_All = 0;
         v_Bonus_pWeakProxy_AS3_All = 0;
-        atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v, apArg2);
+        atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v, value);
     }
-    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(apArg1, &v_AS3_All, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(apArg1, &v_AS3_All, value);
 }
 
 // @f4 0x1420ee680  Scaleform/gfx/as3/as3_object.cpp:2094
 void Scaleform_GFx_AS3_Value_Assign_Object(void*, void*);
 void* Scaleform_GFx_AS3_Class_GetPrototype();
 
-void Scaleform_GFx_AS3_Class_prototypeGet(void*, void* object)
+void Scaleform_GFx_AS3_Class_prototypeGet(void*, void* result)
 {
-    Scaleform_GFx_AS3_Value_Assign_Object(object, Scaleform_GFx_AS3_Class_GetPrototype());
+    Scaleform_GFx_AS3_Value_Assign_Object(result, Scaleform_GFx_AS3_Class_GetPrototype());
 }
 
 // @f4 0x1420ee870  Scaleform/kernel/sf_hash.h:829
@@ -1229,17 +1229,17 @@ int Scaleform_Alg_UpperBit(uint64_t value);
 void Scaleform_HashSetBase_add_HashNode_ulong_GFx_AS3_All(HashTable** table, void* owner, Scaleform_HashNode* entry, uint64_t hash);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCountedNode* node);
 
-void Scaleform_HashSetBase_setRawCapacity_Function(HashTable** table, void* pheapAddr, uint64_t requested)
+void Scaleform_HashSetBase_setRawCapacity_Function(HashTable** table, void* pheapAddr, uint64_t newSize)
 {
-    if (requested == 0) {
+    if (newSize == 0) {
         Scaleform_HashSetBase_Clear_Function(table, pheapAddr);
         return;
     }
     uint64_t capacity;
-    if (requested < 8) {
+    if (newSize < 8) {
         capacity = 8;
     } else {
-        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(requested - 1) + 1);
+        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(newSize - 1) + 1);
     }
     HeapAllocInfo info;
     info.flags = 0x154;
@@ -2725,17 +2725,17 @@ int Scaleform_Alg_UpperBit(uint64_t value);
 void Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_5(HashTable** table, void* owner, Scaleform_HashNode* entry, uint64_t hash);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCountedNode* node);
 
-void Scaleform_HashSetBase_setRawCapacity_Abc(HashTable** table, void* pheapAddr, uint64_t requested)
+void Scaleform_HashSetBase_setRawCapacity_Abc(HashTable** table, void* pheapAddr, uint64_t newSize)
 {
-    if (requested == 0) {
+    if (newSize == 0) {
         Scaleform_HashSetBase_Clear_Abc(table, pheapAddr);
         return;
     }
     uint64_t capacity;
-    if (requested < 8) {
+    if (newSize < 8) {
         capacity = 8;
     } else {
-        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(requested - 1) + 1);
+        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(newSize - 1) + 1);
     }
     HeapAllocInfo info;
     info.flags = 0x154;
@@ -3186,17 +3186,17 @@ int Scaleform_Alg_UpperBit(uint64_t value);
 void Scaleform_HashSetBase_add_SPtr_GASRefCountBase(HashTable** table, void* owner, uintptr_t* value, uint64_t hash);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* node);
 
-void Scaleform_HashSetBase_setRawCapacity_SPtr_GASRefCountBase(HashTable** table, void* pheapAddr, uint64_t requested)
+void Scaleform_HashSetBase_setRawCapacity_SPtr_GASRefCountBase(HashTable** table, void* pheapAddr, uint64_t newSize)
 {
-    if (requested == 0) {
+    if (newSize == 0) {
         Scaleform_HashSetBase_Clear_GASRefCountBase(table, pheapAddr);
         return;
     }
     uint64_t capacity;
-    if (requested < 8) {
+    if (newSize < 8) {
         capacity = 8;
     } else {
-        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(requested - 1) + 1);
+        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(newSize - 1) + 1);
     }
     HeapAllocInfo info;
     info.flags = 2;
@@ -3298,17 +3298,17 @@ int Scaleform_Alg_UpperBit(uint64_t value);
 void Scaleform_HashSetBase_add_GlobalObjectScript(HashTable** table, void* owner, uintptr_t* value, uint64_t hash);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* node);
 
-void Scaleform_HashSetBase_setRawCapacity_GlobalObjectScript(HashTable** table, void* pheapAddr, uint64_t requested)
+void Scaleform_HashSetBase_setRawCapacity_GlobalObjectScript(HashTable** table, void* pheapAddr, uint64_t newSize)
 {
-    if (requested == 0) {
+    if (newSize == 0) {
         Scaleform_HashSetBase_Clear_GlobalObjectScript(table, pheapAddr);
         return;
     }
     uint64_t capacity;
-    if (requested < 8) {
+    if (newSize < 8) {
         capacity = 8;
     } else {
-        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(requested - 1) + 1);
+        capacity = static_cast<uint64_t>(1) << (Scaleform_Alg_UpperBit(newSize - 1) + 1);
     }
     HeapAllocInfo info;
     info.flags = 2;

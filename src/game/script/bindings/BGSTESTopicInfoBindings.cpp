@@ -108,9 +108,9 @@ struct FormTypeOwner
 };
 
 // Registers the TopicInfo form type (0x4F) with the registry.
-void GameScript_BindTESTopicInfoTypeToScript(FormTypeOwner* pOwner)
+void GameScript_BindTESTopicInfoTypeToScript(FormTypeOwner* apVM)
 {
-    pOwner->pPtr->RegisterObjectType(0x4F, "TopicInfo");
+    apVM->pPtr->RegisterObjectType(0x4F, "TopicInfo");
 }
 
 // @f4 0x14144eff0  game/script/bindings/BGSTESTopicInfoBindings.cpp:51

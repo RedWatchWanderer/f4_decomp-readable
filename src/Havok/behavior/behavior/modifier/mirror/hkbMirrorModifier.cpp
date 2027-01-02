@@ -161,9 +161,9 @@ void hkbMirrorModifier_predictiveModify(hkbMirrorModifier* apArg1)
 // @f4 0x141eef4f0  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:60
 void hkbGeneratorSyncInfo_mirrorSyncInfo(void*, void*, void*);
 
-void hkbMirrorModifier_modifySyncInfo(void* apArg1, void* apArg2, void* apArg3)
+void hkbMirrorModifier_modifySyncInfo(void* apArg1, void* context, void* syncInfo)
 {
-    hkbGeneratorSyncInfo_mirrorSyncInfo(apArg3, apArg2, apArg3);
+    hkbGeneratorSyncInfo_mirrorSyncInfo(syncInfo, context, syncInfo);
 }
 
 // @f4 0x141eef500  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.cpp:66
@@ -197,10 +197,10 @@ public:
   virtual ~hkbMirrorModifier();
   hkbMirrorModifier(hkFinishLoadedObjectFlag f);
 };
-hkbMirrorModifier::hkbMirrorModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbMirrorModifier::hkbMirrorModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x51;
+  if (flag.m_finishing) m_flagByte = 0x51;
 }
 
 // @f4 0x141eef580  Havok/behavior/behavior/modifier/mirror/hkbMirrorModifier.h:21
@@ -231,14 +231,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbMirrorModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbMirrorModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141eef600

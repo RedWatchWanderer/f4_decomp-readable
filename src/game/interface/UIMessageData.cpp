@@ -749,9 +749,9 @@ inline Holder* GetHolder()
 }
 
 // Passes the item on to the shared holder's registry.
-void BSTGlobalEvent_Notify_InventoryUpdateEvent(void* item)
+void BSTGlobalEvent_Notify_InventoryUpdateEvent(void* arEvent)
 {
-    GetHolder()->registry.BSTEventSource_InventoryUpdateEvent_Notify(item);
+    GetHolder()->registry.BSTEventSource_InventoryUpdateEvent_Notify(arEvent);
 }
 
 // @f4 0x1412bb4e0  game/interface/UIMessageData.h:229

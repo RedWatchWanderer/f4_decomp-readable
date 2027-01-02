@@ -2006,10 +2006,10 @@ struct FindForceIntoFunc { bool bFound; char pad01[0x3]; unsigned int uiSearchID
 
 uint64_t BGSBaseAlias_QForceToAlias(uint64_t);
 
-bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
+bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t apAlias)
 {
-    if (arg2 != 0) {
-        const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
+    if (apAlias != 0) {
+        const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(apAlias);
         if (static_cast<uint32_t>(callResult171) == arg1->uiSearchID) {
             arg1->bFound = true;
         }
@@ -2454,7 +2454,7 @@ struct Cls {
     uint32_t uiFlags;
 };
 
-extern "C" uint32_t SetForcedIntoFunc_operator_call(void** self, Cls* obj)
+extern "C" uint32_t SetForcedIntoFunc_operator_call(void** self, Cls* apAlias)
 {
     uint8_t* base = static_cast<uint8_t*>(*self);
     struct {
@@ -2462,12 +2462,12 @@ extern "C" uint32_t SetForcedIntoFunc_operator_call(void** self, Cls* obj)
         uint32_t value;
     } out;
     out.flag = 0;
-    out.value = obj->uiAliasID;
+    out.value = apAlias->uiAliasID;
     BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc(base + 0x70, &out);
     if (out.flag != 0) {
-        obj->uiFlags |= 0x800;
+        apAlias->uiFlags |= 0x800;
     } else {
-        obj->uiFlags &= 0xFFFFF7FF;
+        apAlias->uiFlags &= 0xFFFFF7FF;
     }
     return BSContainer::Continue;
 }
@@ -5620,14 +5620,14 @@ extern "C" void BSTArray_MoveItems_BSPointerHandle(Array* self, uint32_t aiDestI
 
 // @f4 0x1405f4d20  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_TESQuest(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_TESQuest(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 
@@ -7010,18 +7010,18 @@ BSTArrayIterator_BGSScene_ptr PointerArray::BSTArray_BGSScene_BSTArrayHeapAlloca
 template void BSTArray<BGSScene*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1405f6de0  bscore/BSTArray.inl:1146
-void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 32);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x1405f6e40  bscore/BSTArray.inl:1146
@@ -7384,23 +7384,23 @@ public:
     uint64_t unk28;
     uint64_t unk30[1];
 
-    void BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, uint64_t value);
+    void BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t auiEntryIndex, uint64_t apNode);
 };
 
 static_assert(offsetof(Unk_Array, unk30) == 0x30, "");
 
-void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, uint64_t value)
+void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t auiEntryIndex, uint64_t apNode)
 {
-    unk30[index] = value;
+    unk30[auiEntryIndex] = apNode;
 }
 
 // @f4 0x1405f7ce0  shared/tesforms/world/TESObjectREFR.h:1867
 // src: PDB 1.10.155 name TESObjectREFR::SetLocationOnReferenceSimple; description (ours): copies the observed fields in order.
-void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* src) {
+void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* arPoint) {
     TESObjectREFR* pThis = reinterpret_cast<TESObjectREFR*>(dest);
-    reinterpret_cast<uint32_t&>(pThis->data.Location.x) = src[0];
-    reinterpret_cast<uint32_t&>(pThis->data.Location.y) = src[1];
-    reinterpret_cast<uint32_t&>(pThis->data.Location.z) = src[2];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.x) = arPoint[0];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.y) = arPoint[1];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.z) = arPoint[2];
 }
 
 // @f4 0x1405f7d00  shared/tesforms/world/TESObjectREFR.h:1866
@@ -7408,9 +7408,9 @@ class TESObjectREFR;
 
 // src: PDB 1.10.155 (the name). Stores the 16-byte
 // vector it is given at +0xD0.
-void TESObjectREFR_SetLocationOnReferenceSimple(TESObjectREFR* object, const __m128* value)
+void TESObjectREFR_SetLocationOnReferenceSimple(TESObjectREFR* object, const __m128* arPoint)
 {
-    reinterpret_cast<__m128&>(reinterpret_cast<TESObjectREFR*>(object)->data.Location) = *value;
+    reinterpret_cast<__m128&>(reinterpret_cast<TESObjectREFR*>(object)->data.Location) = *arPoint;
 }
 
 // @f4 0x1405f7d10  shared/tesforms/character/BGSBaseAlias.h:80
@@ -7638,16 +7638,16 @@ struct PairedSlots
     void* values[7];
 };
 
-void BSTBTreePolicy_ShiftRight_TESQuest(PairedSlots* slots, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_TESQuest(PairedSlots* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = last - first;
+    uint32_t count = auiEnd - auiStart;
     if (count)
     {
-        const size_t index = first;
+        const size_t index = auiStart;
         const size_t bytes = static_cast<size_t>(count) * sizeof(void*);
-        void** keys = slots->keys + index;
+        void** keys = apNode->keys + index;
         memmove_s(keys + 1, bytes, keys, bytes);
-        memmove_s(slots->values + (index + 1), bytes, slots->values + index, bytes);
+        memmove_s(apNode->values + (index + 1), bytes, apNode->values + index, bytes);
     }
 }
 

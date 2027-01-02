@@ -475,9 +475,9 @@ extern "C" void* GetComponentsCMPO(TESForm* apForm, uint32_t auiType)
 
 // @f4 0x1402cd8d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSComponent_lambda_2994c79b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSComponent_lambda_2994c79b_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

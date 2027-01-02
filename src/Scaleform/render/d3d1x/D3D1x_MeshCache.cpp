@@ -1618,17 +1618,17 @@ MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t type, Contex
 // @f4 0x142338010  Scaleform/render/d3d1x/D3D1x_MeshCache.h:246
 extern "C" void Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer(void* self, uint32_t a, uint32_t b, void* c, void* d, void* e);
 
-extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_IndexBuffer(void* self, void* rdx, uint32_t r8d, uint32_t r9d, void* stack60, void* stack68)
+extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_IndexBuffer(void* self, void* size, uint32_t type, uint32_t arena, void* pheap, void* pdevice)
 {
-    Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer(rdx, r8d, r9d, stack60, stack68, self);
+    Scaleform_Render_D3D1x_MeshBufferImpl_Create_IndexBuffer(size, type, arena, pheap, pdevice, self);
 }
 
 // @f4 0x142338050  Scaleform/render/d3d1x/D3D1x_MeshCache.h:246
 extern "C" void Scaleform_Render_D3D1x_MeshBufferImpl_Create_VertexBuffer(void* self, uint32_t a, uint32_t b, void* c, void* d, void* e);
 
-extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_VertexBuffer(void* self, void* rdx, uint32_t r8d, uint32_t r9d, void* stack60, void* stack68)
+extern "C" void Scaleform_Render_D3D1x_MeshBufferSetImpl_CreateBuffer_VertexBuffer(void* self, void* size, uint32_t type, uint32_t arena, void* pheap, void* pdevice)
 {
-    Scaleform_Render_D3D1x_MeshBufferImpl_Create_VertexBuffer(rdx, r8d, r9d, stack60, stack68, self);
+    Scaleform_Render_D3D1x_MeshBufferImpl_Create_VertexBuffer(size, type, arena, pheap, pdevice, self);
 }
 
 // @f4 0x142338090  Scaleform/render/d3d1x/D3D1x_MeshCache.h:205
@@ -3314,9 +3314,9 @@ struct VirtualObject {
   virtual void Unmap(void *value, int zero);
 };
 
-void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, VirtualObject *object) {
+void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, VirtualObject *pcontext) {
   void *value = *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x40);
-  object->Unmap(value, 0);
+  pcontext->Unmap(value, 0);
   *reinterpret_cast<void **>(static_cast<char *>(holder) + 0x28) = nullptr;
 }
 

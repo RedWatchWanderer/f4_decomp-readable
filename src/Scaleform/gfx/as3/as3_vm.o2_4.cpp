@@ -3843,11 +3843,11 @@ struct ConstPool
 
 extern void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint64_t);
 
-uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *argument2,int64_t argument3)
+uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *argument2,int64_t cp)
 {
   uint8_t buffer18 [16];
 
-  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(reinterpret_cast<Scaleform::GFx::AS3::Abc::ConstPool*>(argument3)->ConstStr_Data_Data + (uint64_t)reinterpret_cast<uint32_t&>(reinterpret_cast<Scaleform::GFx::AS3::Abc::Multiname*>(argument1)->NameIndex) * 8, (uint64_t)(buffer18));
+  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(reinterpret_cast<Scaleform::GFx::AS3::Abc::ConstPool*>(cp)->ConstStr_Data_Data + (uint64_t)reinterpret_cast<uint32_t&>(reinterpret_cast<Scaleform::GFx::AS3::Abc::Multiname*>(argument1)->NameIndex) * 8, (uint64_t)(buffer18));
   *argument2 = (*(uint64_t *)&buffer18[0]);
   argument2[1] = *(uint64_t *)&buffer18[8];
   return argument2;
@@ -8912,9 +8912,9 @@ void* Block::Scaleform_GFx_AS3_TR_Block_GetStatePtr() {
 }   // namespace ns_Scaleform_GFx_AS3_TR_Block_GetStatePtr
 
 // @f4 0x1420ad400  Scaleform/gfx/GFx_Button.h:208
-void* Scaleform_GFx_Button_GetStateRenderContainer(void* base, int index)
+void* Scaleform_GFx_Button_GetStateRenderContainer(void* base, int buttonState)
 {
-    return *(void**)((uint8_t*)base + ((int64_t)index + 7) * 32);
+    return *(void**)((uint8_t*)base + ((int64_t)buttonState + 7) * 32);
 }
 
 // @f4 0x1420ad410  Scaleform/gfx/as3/obj/as3_obj_function.h:172
@@ -12124,7 +12124,7 @@ struct Stage
 }
 }
 
-void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsigned int frame)
+void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsigned int targetFrameNumber)
 {
     GotoFrameTarget* target = object->pRoot;
     if (target != NULL)

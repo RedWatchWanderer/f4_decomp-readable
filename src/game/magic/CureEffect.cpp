@@ -209,9 +209,9 @@ void CureEffect::Start()
 
 // @f4 0x140c59430  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CureEffect_lambda_062d597c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CureEffect_lambda_062d597c_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

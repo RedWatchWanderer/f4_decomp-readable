@@ -14,9 +14,9 @@
 
 // @f4 0x1402e5200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSArtObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSArtObject_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -26,10 +26,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSArtObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSArtObject_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -162,24 +162,24 @@ void* QueuedFile_QueueMe(void* object);
 
 // Creates a fresh clone task for source and installs it in the slot, releasing the
 // previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
-void* BGSArtObjectCloneTask_Create(NiPointer_BGSArtObjectCloneTask* slot, BGSArtObject* apArtObject)
+void* BGSArtObjectCloneTask_Create(NiPointer_BGSArtObjectCloneTask* arspCloneTask, BGSArtObject* apArtObject)
 {
     void* created = operator new(0xd0);
     if (created)
         created = BGSArtObjectCloneTask_ctor(created, apArtObject);
 
-    BGSArtObjectCloneTask* previous = slot->m_pObject;
+    BGSArtObjectCloneTask* previous = arspCloneTask->m_pObject;
     if (previous != created) {
         if (created)
             _InterlockedIncrement(&reinterpret_cast<BGSArtObjectCloneTask*>(created)->iRefCount);
-        slot->m_pObject = static_cast<BGSArtObjectCloneTask*>(created);
+        arspCloneTask->m_pObject = static_cast<BGSArtObjectCloneTask*>(created);
         if (previous) {
             long remaining = _InterlockedDecrement(&previous->iRefCount);
             if (remaining == 0)
                 previous->dispose(1);
         }
     }
-    return QueuedFile_QueueMe(slot->m_pObject);
+    return QueuedFile_QueueMe(arspCloneTask->m_pObject);
 }
 }   // namespace ns_BGSArtObjectCloneTask_Create
 
@@ -453,10 +453,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSArtObject_lambda_949c7b0e_operator_call(const uint32_t& key, void* const& item)
+bool BGSArtObject_lambda_949c7b0e_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1554,11 +1554,11 @@ public:
   virtual ~ReferencedObject();
 };
 // src: reasoned — releases an intrusive reference and deletes the last owner.
-void ReleaseReferencedObject(void *context, ReferencedObject *object) {
+void ReleaseReferencedObject(void *context, ReferencedObject *apObject) {
   (void)context;
-  if (object && _InterlockedDecrement(reinterpret_cast<long *>(
-                    reinterpret_cast<uint8_t *>(object) + 0x30)) == 0) {
-    delete object;
+  if (apObject && _InterlockedDecrement(reinterpret_cast<long *>(
+                    reinterpret_cast<uint8_t *>(apObject) + 0x30)) == 0) {
+    delete apObject;
   }
 }
 

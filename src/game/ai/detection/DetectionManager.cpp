@@ -591,9 +591,9 @@ bool DetectionManager_lambda_dcf31e28_operator_call(unsigned int* apValue, layou
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool DetectionManager_lambda_32f0e184_operator_call(void*, void** handle)
+bool DetectionManager_lambda_32f0e184_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -726,13 +726,13 @@ uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** ar
 // @f4 0x140f60f50  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_DetectionManager(Arr* arr, void* key, uint32_t start,
+int Find_DetectionManager(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NiPointer<ActorKnowledge>,NiPointer<ActorKnowledge> >& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;

@@ -84,17 +84,17 @@ void hkbAlignBoneModifier_activate(UnkHolder* self)
 class hkbAlignBoneModifier
 {
 public:
-    virtual void update(const hkbContext& context, float deltaTime);
+    virtual void update(const hkbContext& context, float timestep);
 
     unsigned char m_reserved00[0x94];
     float         m_time;    // +0x9c
     float         m_timeSinceLastModify;  // +0xa0
 };
 
-void hkbAlignBoneModifier::update(const hkbContext& context, float deltaTime)
+void hkbAlignBoneModifier::update(const hkbContext& context, float timestep)
 {
-    m_time += deltaTime;
-    m_timeSinceLastModify = deltaTime;
+    m_time += timestep;
+    m_timeSinceLastModify = timestep;
 }
 
 // @f4 0x141f42d80  Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier.cpp:32
@@ -135,14 +135,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbAlignBoneModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbAlignBoneModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f42e70

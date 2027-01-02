@@ -1108,15 +1108,15 @@ extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(co
 
 namespace BGSAnimationSystemUtils {
 // src: PC_PDB_2019 0x140f91d20
-void GatherAnimationSubGraph(const Actor& actor, const BGSAnimationSubGraphDataSingleton::Role& areRole,
+void GatherAnimationSubGraph(const Actor& arActorC, const BGSAnimationSubGraphDataSingleton::Role& areRole,
                              const BSScrapArray<const IKeywordFormBase*>& arTargetA, SubgraphIdentifiers& arSubGraphIDA) {
-    const TESRace* prace = actor.GetRace();
+    const TESRace* prace = arActorC.GetRace();
     BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-    if (prace && actor.GetGraphHolder().GetAnimationGraphManager(spgraphManager)) {
+    if (prace && arActorC.GetGraphHolder().GetAnimationGraphManager(spgraphManager)) {
         BSFixedString graphName;
         ProjectNames animationPathA;
         bool matched = false;
-        const GatherSubgraphRequest graphVisitFunc = {prace, areRole, actor, arTargetA, matched, graphName, animationPathA, arSubGraphIDA};
+        const GatherSubgraphRequest graphVisitFunc = {prace, areRole, arActorC, arTargetA, matched, graphName, animationPathA, arSubGraphIDA};
         const GatherSubgraphVisitor myhkbVisitor = {graphVisitFunc};
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(spgraphManager.pPtr, myhkbVisitor);
     }
@@ -2263,16 +2263,16 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(BSAnimationGraphMa
 void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 
 // When the actor is not excluded and its current target reports a match, flags the actor.
-void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
-    AIProcess* pcurrentProcess = actor.pCurrentProcess;
+void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& arActor) {
+    AIProcess* pcurrentProcess = arActor.pCurrentProcess;
     NiPointer<BSAnimationGraphManager> spmanager;
-    if (!Actor_ShouldBeRagdolled(&actor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && actor.source.GetAnimationGraphManagerImpl(spmanager)) {
+    if (!Actor_ShouldBeRagdolled(&arActor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && arActor.source.GetAnimationGraphManagerImpl(spmanager)) {
         bool matched = false;
         MatchFlag shouldInitialize = { &matched };
         MatchVisitor myhkbVisitor = { &shouldInitialize };
         BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(spmanager, &myhkbVisitor);
         if (matched) {
-            BGSAnimationSystemUtils_InitializeActorInstant(&actor, true);
+            BGSAnimationSystemUtils_InitializeActorInstant(&arActor, true);
         }
     }
 }

@@ -1038,10 +1038,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool LoadedAreaBound_lambda_726b8d50_operator_call(const uint32_t& key, void* const& item)
+bool LoadedAreaBound_lambda_726b8d50_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1360,14 +1360,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t hash, const uint32_t* key, const uint32_t* unusedVal);
+    bool SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue);
 };
 
 // src: PC_PDB_2019 0x140639a70
-bool ScatterTable::SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, sentinel);
             --freeCount;
@@ -1382,11 +1382,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyVal
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_BSTSetKeyValuePolicy(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy(*aKey, phead->pNext);
                         phead->pNext = freeEntry;

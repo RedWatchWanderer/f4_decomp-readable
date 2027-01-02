@@ -522,10 +522,10 @@ struct Item {
 };
 
 // Hands the item's value to slot 45 of the target unless bit 0 of its flags is set; answers true.
-bool BSShadowFrustumLight_lambda_3c24d8d7_operator_call(Target*** holder, Item* item)
+bool BSShadowFrustumLight_lambda_3c24d8d7_operator_call(Target*** holder, Item* arData)
 {
-    if (!(item->uiFlags & 1)) {
-        (**holder)->Handle(item->spGeometry);
+    if (!(arData->uiFlags & 1)) {
+        (**holder)->Handle(arData->spGeometry);
     }
     return true;
 }
@@ -599,17 +599,17 @@ struct Owner
     Entry* begin() { return size == 0 ? 0 : data; }
     Entry* end() { return size == 0 ? 0 : data + size; }
 
-    void BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** target);
+    void BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** aFunc);
 };
 
-void Owner::BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** target)
+void Owner::BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** aFunc)
 {
     Entry* it = begin();
     Entry* last = end();
     for (; it != last; ++it)
     {
         if (!(it->flags & 1))
-            (**target)->RegisterObject(it->key);
+            (**aFunc)->RegisterObject(it->key);
     }
 }
 

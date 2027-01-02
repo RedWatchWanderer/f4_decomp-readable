@@ -76,10 +76,10 @@ extern float AITimer_fTimer;
 extern char MagicReanimateRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterReanimate_NotifyStopCast(void*, CombatController* apArg1)
+void CombatMagicCasterReanimate_NotifyStopCast(void*, CombatController* apCombatController)
 {
 	AITimer kLocal10;
-	unsigned __int64 u582 = apArg1->pCombatBlackboard;
+	unsigned __int64 u582 = apCombatController->pCombatBlackboard;
 	kLocal10.fStartTime = AITimer_fTimer;
 	kLocal10.fTargetTime = 30.0f;
 	CombatBlackboard_Set_AITimer(u582, MagicReanimateRestrictionTimerKey, &kLocal10);
@@ -439,12 +439,12 @@ extern float fCombatMagicParalyzeRestrictTime_uValue_str;
 extern char MagicParalyzeRestrictionTimerKey;
 void CombatBlackboard_Set_AITimer(void* target, void* key, AITimer* p);
 
-void CombatMagicCasterParalyze_NotifyStopCast(CombatMagicCasterParalyze* self, const CombatController* ctx)
+void CombatMagicCasterParalyze_NotifyStopCast(CombatMagicCasterParalyze* self, const CombatController* apCombatController)
 {
     AITimer p;
     p.fStartTime = AITimer_fTimer;
     p.fTargetTime = fCombatMagicParalyzeRestrictTime_uValue_str;
-    CombatBlackboard_Set_AITimer(ctx->pCombatBlackboard, &MagicParalyzeRestrictionTimerKey, &p);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicParalyzeRestrictionTimerKey, &p);
 }
 }   // namespace ns_CombatMagicCasterParalyze_NotifyStopCast
 
@@ -1004,9 +1004,9 @@ float GetEffectScoreDamageStaminaMagicka(CombatMagicItemData* apMagicItem, void*
 struct Data_141059eb0 { unsigned char unknown[0x164]; float value; };
 struct Record_141059eb0 { unsigned char unknown[0x10]; Data_141059eb0* data; };
 
-float GetEffectScoreScript(void*, const Record_141059eb0* self)
+float GetEffectScoreScript(void*, const Record_141059eb0* apEffect)
 {
-    return self->data->value;
+    return apEffect->data->value;
 }
 
 // @f4 0x141059fb0  game/ai/combat/CombatMagicCaster.cpp:999
@@ -2678,9 +2678,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_07fe3788 {
 int AIProcess_ForEachEquippedItem_lambda_766a347b(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_07fe3788(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_07fe3788(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_766a347b(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_07fe3788

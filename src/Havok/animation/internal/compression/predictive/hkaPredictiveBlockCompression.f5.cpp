@@ -23,12 +23,12 @@ static bool hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(int value, int nb
 
 // Encodes one channel's samples as pairs: a 4-bit width, then both samples at that width, into a 16-byte bit
 // buffer, copied to out in reverse byte order. Returns the byte count (the game keeps it in eax through the copy).
-int hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(short *data, int n, unsigned char *&out) {
+int hkaPredictiveBlockCompression_ScalarEncoder_encodeSegment(short *data, int nitems, unsigned char *&out) {
     unsigned char seg[16] = {0};
     int bitPos = 0;
-    if (n % 2 != 0)
-        data[n] = 0;
-    for (int i = 0; i < n; i += 2) {
+    if (nitems % 2 != 0)
+        data[nitems] = 0;
+    for (int i = 0; i < nitems; i += 2) {
         int nbits = 0;
         while (!hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(data[i], nbits) || !hkaPredictiveBlockCompression_ScalarEncoder_fitsIn(data[i + 1], nbits))
             nbits++;

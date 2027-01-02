@@ -390,9 +390,9 @@ bool BSMeshCombinerUtility_QComputeShaderEnabledS()
 
 // @f4 0x14285a7a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSMeshCombinerUtility_lambda_9dda3d21_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSMeshCombinerUtility_lambda_9dda3d21_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -428,9 +428,9 @@ bool LocalVisitor::BSMeshCombinerUtility_lambda_9dda3d21_operator_call(const lay
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BSMeshCombinerUtility_lambda_46394764_operator_call(void*, void** handle)
+bool BSMeshCombinerUtility_lambda_46394764_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

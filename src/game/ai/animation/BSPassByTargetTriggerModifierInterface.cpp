@@ -162,10 +162,10 @@ class BSPassByTargetTriggerModifierInterface;
 
 // src: RTTI (slot 1 of BSPassByTargetTriggerModifierInterface's vtable). True
 // unless the passing object (or else the owner's) is backed by a type-0x41 form whose reference is the player.
-bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, const hkbContext& arguments)
+bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, const hkbContext& arContext)
 {
     bool result = true;
-    hkbBehaviorGraph* object = arguments.m_rootBehavior ? arguments.m_rootBehavior : arguments.m_character->m_behaviorGraph;
+    hkbBehaviorGraph* object = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
     if (object && object->data) {
         Actor* form = object->data->form;
         form = form->cFormType == 0x41 ? form : 0;
@@ -229,18 +229,18 @@ struct hkbContext {
 };
 
 // BSPassByTargetTriggerModifierInterface, virtual function slot 2.  src: RTTI
-void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, hkbContext* source, __m128* result, OutVec* out)
+void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, hkbContext* arContext, __m128* arActorPosition, OutVec* arTargetPosition)
 {
     TriggerNode* found = 0;
     Vec3 tmp;
     PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &tmp, true);
 
-    out->unused = 0;
-    out->x = tmp.x;
-    out->y = tmp.y;
-    out->z = tmp.z;
+    arTargetPosition->unused = 0;
+    arTargetPosition->x = tmp.x;
+    arTargetPosition->y = tmp.y;
+    arTargetPosition->z = tmp.z;
 
-    Owner* owner = source->m_rootBehavior ? source->m_rootBehavior : source->m_character->m_behaviorGraph;
+    Owner* owner = arContext->m_rootBehavior ? arContext->m_rootBehavior : arContext->m_character->m_behaviorGraph;
     if (!owner)
         return;
     MidNode* node = owner->child;
@@ -252,7 +252,7 @@ void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, hkbContext* 
         return;
 
     __m128 v = _mm_load_ps(found->bounds);
-    _mm_store_ps((float*)result, _mm_and_ps(v, DirectX_g_XMMask3));
+    _mm_store_ps((float*)arActorPosition, _mm_and_ps(v, DirectX_g_XMMask3));
 }
 
 // @f4 0x140f9b800  game/ai/animation/BSPassByTargetTriggerModifierInterface.cpp:101

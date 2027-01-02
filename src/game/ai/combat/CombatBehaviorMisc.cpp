@@ -139,10 +139,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorMisc_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorMisc_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -156,25 +156,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorMisc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorMisc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorMisc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorMisc_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14116ccd0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorMisc_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorMisc_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -4270,11 +4270,11 @@ struct Find_lambda_503f58eb_Array {
 };
 
 // Finds the first element at or after the start index whose id equals the key; returns -1 when none matches.
-uint32_t Find_lambda_503f58eb(Find_lambda_503f58eb_Array* array, const uint16_t* key, uint32_t start)
+uint32_t Find_lambda_503f58eb(Find_lambda_503f58eb_Array* arArray, const uint16_t* arValue, uint32_t aiStartIndex)
 {
     uint32_t found = 0xffffffff;
-    for (uint32_t i = start; i < array->size && found == 0xffffffff; ++i) {
-        if (array->data[i].id == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->size && found == 0xffffffff; ++i) {
+        if (arArray->data[i].id == *arValue) {
             found = i;
         }
     }
@@ -16401,11 +16401,11 @@ void AutoSetCurrentCombatBehaviorThread_ctor(void*, void*);
 void AutoSetCurrentCombatBehaviorThread_dtor(void*);
 void CombatBehaviorThread_Resume(void*);
 
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForEvent(CombatPtr* apArg1)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForEvent(CombatPtr* arObjectPtr)
 {
     __int64 tmp;
-    AutoSetCurrentCombatBehaviorThread_ctor(&tmp, apArg1->pPointer);
-    Object2* objectA = CombatPtr_GetObjectA(apArg1);
+    AutoSetCurrentCombatBehaviorThread_ctor(&tmp, arObjectPtr->pPointer);
+    Object2* objectA = CombatPtr_GetObjectA(arObjectPtr);
     if (((uint8_t)(objectA->m4 >> 2) & 1) != 0)
     {
         objectA->m4 &= 0xfffffffb;
@@ -16435,11 +16435,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachableTarget(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachableTarget(CombatPtr* arObjectPtr, void* arEvent)
 {
     ObjectCallGuard guard;
-    AutoSetCurrentCombatBehaviorThread_ctor(&guard, owner->pPointer);
-    CombatBehaviorCheckUnreachableTarget_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&guard, arObjectPtr->pPointer);
+    CombatBehaviorCheckUnreachableTarget_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&guard);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachableTarget
@@ -16469,14 +16469,14 @@ public:
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
-    virtual void CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent(BehaviorStack* a_stack);
+    virtual void CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent(BehaviorStack* apThread);
 };
 
-void WaitForEventNode::CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent(BehaviorStack* a_stack)
+void WaitForEventNode::CombatBehaviorTreeNodeObjectBase_Exit_CombatUnreachableTargetAddedEvent(BehaviorStack* apThread)
 {
-    WaitForEventObject* object = reinterpret_cast<WaitForEventObject*>(a_stack->Stack_pBuffer + (a_stack->Stack_uiSize - 8));
+    WaitForEventObject* object = reinterpret_cast<WaitForEventObject*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 8));
     object->CombatBehaviorWaitForEvent_scalar_deleting_dtor(0);
-    a_stack->Stack_uiSize -= 8;
+    apThread->Stack_uiSize -= 8;
 }
 
 // @f4 0x14117c2a0  game/ai/combat/CombatBehaviorTreeNode.inl:25

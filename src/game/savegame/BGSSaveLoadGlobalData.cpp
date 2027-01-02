@@ -103,12 +103,12 @@ void SaveGameDataToFileFunction(BGSSaveLoadFile* file, const void* value, uint32
 uint32_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* file);
 void BGSSaveLoadFile_SeekSet(BGSSaveLoadFile* file, uint32_t offset);
 
-uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t first, uint32_t last)
+uint32_t BGSSaveLoadGlobalData_SaveGlobalDataRange(BGSSaveLoadFile* apFile, uint32_t auiStart, uint32_t auiEnd)
 {
     uint32_t uicount = 0;
     SaveBuffer saveGameBuffer;
     BGSSaveGameBuffer_ctor(&saveGameBuffer);
-    for (uint32_t i = first; i < last; ++i) {
+    for (uint32_t i = auiStart; i < auiEnd; ++i) {
         if (BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer(i, &saveGameBuffer)) {
             SaveGameDataToFileFunction(apFile, &i, 4);
             BGSSaveGameBuffer_Save(&saveGameBuffer, apFile);
@@ -400,9 +400,9 @@ static inline void LoadSizedData(uint32_t type, BGSSaveLoadFile* file)
     BSStorage_dtor(&stream);
 }
 
-void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(BGSSaveLoadFile* apFile, uint32_t count)
+void BGSSaveLoadGlobalData_LoadGlobalData_BGSSaveLoadFile(BGSSaveLoadFile* apFile, uint32_t auiCount)
 {
-    for (uint32_t i = 0; i < count; ++i) {
+    for (uint32_t i = 0; i < auiCount; ++i) {
         BGSLoadGameBuffer loadGameBuffer;
         BGSLoadGameBuffer_ctor(&loadGameBuffer);
         uint32_t uiindex = 0;
@@ -2247,16 +2247,16 @@ extern bool BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAlloc
 extern void BSTScatterTableBase_Rehash_TESGlobal_bool(PointerTable* table);
 
 // src: reasoned name; inserts a non-null pointer, growing the table as needed.
-uint32_t AddToGlobalsMapFunctor_operator_call(PointerTableHandle* handle, void* value)
+uint32_t AddToGlobalsMapFunctor_operator_call(PointerTableHandle* handle, void* apForm)
 {
     PointerTableEntry pglobal;
-    pglobal.value = value;
-    if (value) {
+    pglobal.value = apForm;
+    if (apForm) {
         PointerTable* table = &handle->rGlobalsMap->table;
         bool insert = true;
         uint32_t hashValue;
         bool position;
-        BSCRC32_GenerateCRC_uint64(&hashValue, value, 0);
+        BSCRC32_GenerateCRC_uint64(&hashValue, apForm, 0);
         uint32_t hash = hashValue;
         while (!BSTScatterTableKernel_SetAt_TESGlobal_bool_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->pTable, hash, &pglobal, &insert, &position)) {
             BSTScatterTableBase_Rehash_TESGlobal_bool(table);

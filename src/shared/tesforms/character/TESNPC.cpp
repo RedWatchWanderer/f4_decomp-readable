@@ -759,9 +759,9 @@ float TESNPC_GetFacialBoneMorphIntensity(TESNPC* form);
 void TESNPC_SetFacialBoneMorphIntensity(TESNPC* form, float value);
 
 // Copies another actor-base form's components and settings into this one.
-void TESNPC_Copy(TESNPC* form, TESNPC* source)
+void TESNPC_Copy(TESNPC* form, TESNPC* apCopy)
 {
-    if (source->cFormType != 0x2d)
+    if (apCopy->cFormType != 0x2d)
         return;
 
     if (CreatureSounds* owned = form->OwnedEntries())
@@ -779,54 +779,54 @@ void TESNPC_Copy(TESNPC* form, TESNPC* source)
     }
     form->entries = NULL;
 
-    TESAIForm_CopyComponent(form->componentF8, source->componentF8);
-    TESSpellList_CopyComponent(form->componentE8, source->componentE8);
-    TESRaceForm_CopyComponent(form->component1B0, source->component1B0);
-    TESActorBaseData_CopyComponent(&form->component68, &source->component68);
-    TESFullName_CopyComponent(form->component120, source->component120);
+    TESAIForm_CopyComponent(form->componentF8, apCopy->componentF8);
+    TESSpellList_CopyComponent(form->componentE8, apCopy->componentE8);
+    TESRaceForm_CopyComponent(form->component1B0, apCopy->component1B0);
+    TESActorBaseData_CopyComponent(&form->component68, &apCopy->component68);
+    TESFullName_CopyComponent(form->component120, apCopy->component120);
     BaseFormComponent* target = TESForm_GetFormComponent_2(form, 'TNCC');
-    const BaseFormComponent* from = TESForm_GetFormComponent_2(source, 'TNCC');
+    const BaseFormComponent* from = TESForm_GetFormComponent_2(apCopy, 'TNCC');
     target->CopyComponent(from);
-    BGSDestructibleObjectForm_CopyComponent(form->component138, source->component138);
-    BGSKeywordForm_CopyComponent(form->component158, source->component158);
-    BGSAttackDataForm_CopyComponent(form->component178, source->component178);
-    BGSOverridePackCollection_CopyComponent(form->component1C0, source->component1C0);
-    BGSPerkRankArray_CopyComponent(form->component188, source->component188);
-    BGSPropertySheet_CopyComponent_TESForm(form->component1A0, source->component1A0, form);
-    BGSNativeTerminalForm_CopyComponent(form->component208, source->component208);
-    BGSSkinForm_CopyComponent(form->component148, source->component148);
-    form->component30.CopyComponent(source->GetObjectTemplate(), form);
-    form->component220.CopyFrom(&source->component220, form);
-    BGSForcedLocRefType_CopyComponent_TESForm(form->component1F8, source->component1F8, form);
-    form->unk238 = source->unk238;
-    BSFixedStringCS_operator_assign(form->ShortName, source->ShortName);
-    form->pCl = source->pCl;
-    form->pDefOutfit = source->pDefOutfit;
-    form->pSleepOutfit = source->pSleepOutfit;
-    form->pDefaultPackList = source->pDefaultPackList;
-    form->SetCombatStyle(source->GetLinkedData());
-    form->pCrimeFaction = source->pCrimeFaction;
-    TESNPC_CopyHeadData(form, source, true);
-    form->pPowerArmorFurn = source->pPowerArmorFurn;
-    form->fHeight = source->fHeight;
-    form->fHeightMax = source->fHeightMax;
-    form->MorphWeight_x = source->MorphWeight_x;
-    form->MorphWeight_y = source->MorphWeight_y;
-    form->MorphWeight_z = source->MorphWeight_z;
+    BGSDestructibleObjectForm_CopyComponent(form->component138, apCopy->component138);
+    BGSKeywordForm_CopyComponent(form->component158, apCopy->component158);
+    BGSAttackDataForm_CopyComponent(form->component178, apCopy->component178);
+    BGSOverridePackCollection_CopyComponent(form->component1C0, apCopy->component1C0);
+    BGSPerkRankArray_CopyComponent(form->component188, apCopy->component188);
+    BGSPropertySheet_CopyComponent_TESForm(form->component1A0, apCopy->component1A0, form);
+    BGSNativeTerminalForm_CopyComponent(form->component208, apCopy->component208);
+    BGSSkinForm_CopyComponent(form->component148, apCopy->component148);
+    form->component30.CopyComponent(apCopy->GetObjectTemplate(), form);
+    form->component220.CopyFrom(&apCopy->component220, form);
+    BGSForcedLocRefType_CopyComponent_TESForm(form->component1F8, apCopy->component1F8, form);
+    form->unk238 = apCopy->unk238;
+    BSFixedStringCS_operator_assign(form->ShortName, apCopy->ShortName);
+    form->pCl = apCopy->pCl;
+    form->pDefOutfit = apCopy->pDefOutfit;
+    form->pSleepOutfit = apCopy->pSleepOutfit;
+    form->pDefaultPackList = apCopy->pDefaultPackList;
+    form->SetCombatStyle(apCopy->GetLinkedData());
+    form->pCrimeFaction = apCopy->pCrimeFaction;
+    TESNPC_CopyHeadData(form, apCopy, true);
+    form->pPowerArmorFurn = apCopy->pPowerArmorFurn;
+    form->fHeight = apCopy->fHeight;
+    form->fHeightMax = apCopy->fHeightMax;
+    form->MorphWeight_x = apCopy->MorphWeight_x;
+    form->MorphWeight_y = apCopy->MorphWeight_y;
+    form->MorphWeight_z = apCopy->MorphWeight_z;
 
-    if (source->OwnedEntries() != NULL)
+    if (apCopy->OwnedEntries() != NULL)
     {
         void* psounds = TESNPC_GetOrCreateCreatureSounds(form);
-        CreatureSounds_Copy(psounds, source->OwnedEntries());
+        CreatureSounds_Copy(psounds, apCopy->OwnedEntries());
     }
     else
-        TESNPC_SetSoundCreature(form, source->SharedEntries());
+        TESNPC_SetSoundCreature(form, apCopy->SharedEntries());
 
-    form->ucSoundLevel = source->ucSoundLevel;
-    form->pGiftFilter = source->pGiftFilter;
-    form->pFarSkin = source->pFarSkin;
+    form->ucSoundLevel = apCopy->ucSoundLevel;
+    form->pGiftFilter = apCopy->pGiftFilter;
+    form->pFarSkin = apCopy->pFarSkin;
 
-    if (source->pMorphRegionSliderValuesA != NULL)
+    if (apCopy->pMorphRegionSliderValuesA != NULL)
     {
         if (form->pMorphRegionSliderValuesA == NULL)
         {
@@ -838,7 +838,7 @@ void TESNPC_Copy(TESNPC* form, TESNPC* source)
             const float zero = 0.0f;
             BSTArray_float_BSTArrayHeapAllocator_AddN(record, &zero, 5);
         }
-        BSTArray_float_BSTArrayHeapAllocator_CopyTo_float_BSTArrayHeapAllocator(source->pMorphRegionSliderValuesA, form->pMorphRegionSliderValuesA);
+        BSTArray_float_BSTArrayHeapAllocator_CopyTo_float_BSTArrayHeapAllocator(apCopy->pMorphRegionSliderValuesA, form->pMorphRegionSliderValuesA);
     }
     else if (form->pMorphRegionSliderValuesA != NULL)
     {
@@ -846,7 +846,7 @@ void TESNPC_Copy(TESNPC* form, TESNPC* source)
         form->pMorphRegionSliderValuesA = NULL;
     }
 
-    TESNPC_SetFacialBoneMorphIntensity(form, TESNPC_GetFacialBoneMorphIntensity(source));
+    TESNPC_SetFacialBoneMorphIntensity(form, TESNPC_GetFacialBoneMorphIntensity(apCopy));
 }
 }   // namespace ns_TESNPC_Copy
 
@@ -958,14 +958,14 @@ struct Form
 void TBO_InstanceData_PostAttach3D(void* a, void* b, void* c);
 void NiNode_ForEachChild_lambda_20415c28(void* target, void** handle);
 
-void TESNPC_InstanceData_PostAttach3D(void* a, NiAVObject* obj, Form* apRef)
+void TESNPC_InstanceData_PostAttach3D(void* a, NiAVObject* ap3D, Form* apRef)
 {
-    TBO_InstanceData_PostAttach3D(a, obj, apRef);
+    TBO_InstanceData_PostAttach3D(a, ap3D, apRef);
 
-    if (obj == 0)
+    if (ap3D == 0)
         return;
 
-    void* proot = obj->IsNode();
+    void* proot = ap3D->IsNode();
     if (proot == 0)
         return;
 
@@ -1465,7 +1465,7 @@ struct Host {
 };
 
 // Runs the handler stored on the host unless the table already has an entry.
-void TESNPC_GetSoundForTag(Host* self, void* argument)
+void TESNPC_GetSoundForTag(Host* self, void* arTag)
 {
     if (BGSSoundTagComponent_LookupTag(self->m_table) != 0)
         return;
@@ -1474,7 +1474,7 @@ void TESNPC_GetSoundForTag(Host* self, void* argument)
     if (!prace)
         return;
 
-    TESRace_GetSoundForTag(prace, argument);
+    TESRace_GetSoundForTag(prace, arTag);
 }
 
 // @f4 0x1405b2ee0  shared/tesforms/character/TESNPC.cpp:726
@@ -3737,7 +3737,7 @@ struct TESNPC {
     uint8_t pad1C0[0x120];
     MorphMap* pFacialBoneRegionSliderValues;  // +0x2E0
 
-    void CalcFacialBoneTransform(Transform& outXform, const void* boneName) const;
+    void CalcFacialBoneTransform(Transform& arTransform, const void* arcBone) const;
 };
 
 struct Capture {
@@ -3752,13 +3752,13 @@ struct Capture {
 float TESNPC_GetFacialBoneMorphIntensity(const TESNPC* npc);
 void BSTScatterTableBase_ForEachImpl_lambda_5c4cb3bf(void* map, Capture* cap);
 
-void TESNPC::CalcFacialBoneTransform(Transform& outXform, const void* arcBone) const
+void TESNPC::CalcFacialBoneTransform(Transform& arTransform, const void* arcBone) const
 {
     int32_t count = 0;
     Transform kregionTransform;
-    outXform.kPosition = NiPoint3_ZERO;
-    outXform.kRotation = NiPoint3_ZERO;
-    outXform.kScale = NiPoint3_ZERO;
+    arTransform.kPosition = NiPoint3_ZERO;
+    arTransform.kRotation = NiPoint3_ZERO;
+    arTransform.kScale = NiPoint3_ZERO;
 
     void* prace = pFormRace;
     if (prace && pFacialBoneRegionSliderValues) {
@@ -3769,7 +3769,7 @@ void TESNPC::CalcFacialBoneTransform(Transform& outXform, const void* arcBone) c
         cap.arcBone = arcBone;
         cap.intensity = &intensity;
         cap.uiregionCount = &count;
-        cap.arTransform = &outXform;
+        cap.arTransform = &arTransform;
         BSTScatterTableBase_ForEachImpl_lambda_5c4cb3bf(&pFacialBoneRegionSliderValues->mapData, &cap);
     }
 }
@@ -5822,18 +5822,18 @@ struct TESNPC
     char pad000[0x2d0];
     char payload2d0[0x18];
     uint8_t uiNumHeadParts;
-    void CopyHeadPartsFrom(BSScrapArray_BGSHeadPart_ptr* source);
+    void CopyHeadPartsFrom(BSScrapArray_BGSHeadPart_ptr* arHeadParts);
 };
 
 void TESNPC_CopyHeadPartsFrom_uint(void* owner, void* data, uint32_t count, void* target, uint32_t* flag);
 
-void TESNPC::CopyHeadPartsFrom(BSScrapArray_BGSHeadPart_ptr* source)
+void TESNPC::CopyHeadPartsFrom(BSScrapArray_BGSHeadPart_ptr* arHeadParts)
 {
-    if (source->iSize == 0)
+    if (arHeadParts->iSize == 0)
         return;
 
     uint32_t flag = uiNumHeadParts;
-    TESNPC_CopyHeadPartsFrom_uint(this, source->pBuffer, source->iSize, &payload2d0, &flag);
+    TESNPC_CopyHeadPartsFrom_uint(this, arHeadParts->pBuffer, arHeadParts->iSize, &payload2d0, &flag);
     uiNumHeadParts = (uint8_t)flag;
 }
 }   // namespace ns_TESNPC_CopyHeadPartsFrom_BSScrapArray
@@ -8879,12 +8879,12 @@ extern Entry* TESNPC_AlternateHeadPartListMap_pTerminator;
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 
-void* TESNPC_GetAlternateHeadPartList(void* key)
+void* TESNPC_GetAlternateHeadPartList(void* apNPC)
 {
     void* result = 0;
-    if (key) {
+    if (apNPC) {
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, apNPC, 0);
         Entry* table = TESNPC_AlternateHeadPartListMap_pTable;
         if (table) {
             Entry* e = table + ((TESNPC_AlternateHeadPartListMap_uiSize - 1) & (uint64_t)hash);
@@ -8892,7 +8892,7 @@ void* TESNPC_GetAlternateHeadPartList(void* key)
                 Entry* sentinel = TESNPC_AlternateHeadPartListMap_pTerminator;
                 Entry* found = 0;
                 do {
-                    if (e->key == key) {
+                    if (e->key == apNPC) {
                         found = e;
                         break;
                     }
@@ -9119,21 +9119,21 @@ extern "C" void* TESForm_GetFile(void* self, int32_t id);
 extern "C" void* TESForm_AddCompileIndex(void* out, void* arg);
 extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, void* apListName)
+extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** arpFormList, void* apListName)
 {
-    if (*out == nullptr || apListName == nullptr) {
+    if (*arpFormList == nullptr || apListName == nullptr) {
         return;
     }
-    uint32_t id = *reinterpret_cast<uint32_t*>(out);
+    uint32_t id = *reinterpret_cast<uint32_t*>(arpFormList);
     unsigned int uitempint = id;
     void* a = TESForm_GetFile(self, -1);
     TESForm_AddCompileIndex(&uitempint, a);
     TESForm* pform = TESForm_GetFormByNumericID(uitempint);
     if (pform != nullptr && pform->cFormType == 0x5E) {
-        *out = pform;
+        *arpFormList = pform;
         return;
     }
-    *out = nullptr;
+    *arpFormList = nullptr;
 }
 }   // namespace ns_TESNPC_IntegrityCheckForPackFormLists
 
@@ -9954,7 +9954,7 @@ void* GetComponentsNPC(TESBoundObject* apForm, uint32_t auiType)
 }   // namespace ns_GetComponentsNPC
 
 // @f4 0x1405c1690  shared/tesforms/character/TESNPC.cpp:649
-void* TESNPC_lambda_52269e97_ctor(void** self, void* value) { *self = value; return self; }
+void* TESNPC_lambda_52269e97_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x1405c16a0  shared/tesforms/character/TESNPC.cpp:646
 namespace ns_TESNPC_lambda_52269e97_operator_call {
@@ -13087,15 +13087,15 @@ int32_t Find_BSTEventSink_MenuOpenCloseEvent(BSTArray_BSTEventSink_MenuOpenClose
 }   // namespace ns_Find_BSTEventSink_MenuOpenCloseEvent
 
 // @f4 0x1405c5600  bscore/bstarrayalg.h:197
-int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_BGSHeadPart_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BGSHeadPart*,BGSHeadPart*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -13159,12 +13159,12 @@ uint32_t Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_TESNPC(const EntryLi
 }   // namespace ns_Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_TESNPC
 
 // @f4 0x1405c56f0  bscore/bstarrayalg.h:215
-int32_t Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_uint(const layout::BSTArray_BGSHeadPart* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = self->iSize;
+int32_t Find_BGSHeadPart_BSScrapArrayAllocator_BGSHeadPart_uint(const layout::BSTArray_BGSHeadPart* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
+    const uint32_t size = arArray->iSize;
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
-        const uint64_t* data = reinterpret_cast<uint64_t*>(self->pBuffer);
-        if (data[i] == *val) {
+    for (uint32_t i = aiStartIndex; i < size && idx == -1; ++i) {
+        const uint64_t* data = reinterpret_cast<uint64_t*>(arArray->pBuffer);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -15384,7 +15384,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_33965105ef21ca454555009f7c8a115d_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_33965105(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_33965105(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -15402,7 +15402,7 @@ struct Work33965105 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_33965105<Work33965105>(Work33965105& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_33965105<Work33965105>(Work33965105& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -15421,7 +15421,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_33965105<Work33
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -15869,7 +15869,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_7372973e9a441d4153c85177c9482501_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_7372973e(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_7372973e(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -15887,7 +15887,7 @@ struct Work7372973e {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_7372973e<Work7372973e>(Work7372973e& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_7372973e<Work7372973e>(Work7372973e& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -15906,7 +15906,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_7372973e<Work73
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -16503,21 +16503,21 @@ __forceinline void S8360Clear(BSTDefaultScatterTable_unsigned_int_float* map)
 // src: reasoned name (loads an id map; the real name is not known yet).
 // Reads the chunk's keys, then (when the next chunk has the given type) its values, and rebuilds the map from the
 // pairs. Returns whether both were read.
-bool TESFile_GetChunkDataMap_unsigned_int_float(TESFile* loader, uint32_t aeValueChunkID, S8360Owner* owner)
+bool TESFile_GetChunkDataMap_unsigned_int_float(TESFile* loader, uint32_t aeValueChunkID, S8360Owner* arMap)
 {
     const uint32_t count = reinterpret_cast<S8360LoaderData*>(loader)->chunkSize >> 2;
     MemoryManager_AutoScrapBuffer kkeysBuf(count * sizeof(uint32_t));
     MemoryManager_AutoScrapBuffer values(count * sizeof(uint32_t));
     uint32_t* pkeysBuf = kkeysBuf.pPtr;
     uint32_t* valueData = values.pPtr;
-    S8360Clear(&owner->map);
+    S8360Clear(&arMap->map);
     bool loaded = TESFile_GetChunkData_uint(loader, pkeysBuf, count * sizeof(uint32_t));
     if (loaded) {
         TESFile_NextChunk(loader);
         if (TESFile_GetTESChunk(loader) == aeValueChunkID && TESFile_GetChunkData_uint(loader, valueData, count * sizeof(uint32_t))) {
             loaded = true;
             for (uint32_t i = 0; i < count; ++i) {
-                BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(&owner->map, &pkeysBuf[i], &valueData[i]);
+                BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(&arMap->map, &pkeysBuf[i], &valueData[i]);
             }
         } else {
             loaded = false;
@@ -17087,11 +17087,11 @@ void QuickSort_TESNPC_int_cdecl_TESNPC_TESNPC_BSScrapArrayAllocator(SortList* ar
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm {
 void BSStreamer_BGSFormStreamer_ReadForm(void* self, void** out);
 
-void BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm(void* self, void* dest)
+void BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm(void* self, void* appData)
 {
     void* result = 0;
     BSStreamer_BGSFormStreamer_ReadForm(self, &result);
-    *(void**)dest = result;
+    *(void**)appData = result;
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm
 
@@ -17099,11 +17099,11 @@ void BSStreamer_BGSFormStreamer_ReadForm_BGSColorForm(void* self, void* dest)
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart {
 void BSStreamer_BGSFormStreamer_ReadForm(void* self, void** out);
 
-void BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart(void* self, void* dest)
+void BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart(void* self, void* appData)
 {
     void* result = 0;
     BSStreamer_BGSFormStreamer_ReadForm(self, &result);
-    *(void**)dest = result;
+    *(void**)appData = result;
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart
 
@@ -17111,11 +17111,11 @@ void BSStreamer_BGSFormStreamer_ReadForm_BGSHeadPart(void* self, void* dest)
 namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet {
 void BSStreamer_BGSFormStreamer_ReadForm(void* self, void** out);
 
-void BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet(void* self, void* dest)
+void BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet(void* self, void* appData)
 {
     void* result = 0;
     BSStreamer_BGSFormStreamer_ReadForm(self, &result);
-    *(void**)dest = result;
+    *(void**)appData = result;
 }
 }   // namespace ns_BSStreamer_BGSFormStreamer_ReadForm_BGSTextureSet
 

@@ -214,10 +214,10 @@ const ScaleformValue* Json_Value_operator_index_uint_jsoncpp_2(const ScaleformVa
 void Json_Value_ctor_jsoncpp(ScaleformValue* result, const ScaleformValue* value);
 
 ScaleformValue* Json_Value_get_uint(const ScaleformValue* array, ScaleformValue* result,
-                              uint32_t index, const ScaleformValue* fallback)
+                              uint32_t index, const ScaleformValue* defaultValue)
 {
-    const ScaleformValue* value = Json_Value_operator_index_uint_jsoncpp_2(array, index, index, fallback, 0);
-    Json_Value_ctor_jsoncpp(result, value == Json_Value_nullRef ? fallback : value);
+    const ScaleformValue* value = Json_Value_operator_index_uint_jsoncpp_2(array, index, index, defaultValue, 0);
+    Json_Value_ctor_jsoncpp(result, value == Json_Value_nullRef ? defaultValue : value);
     return result;
 }
 

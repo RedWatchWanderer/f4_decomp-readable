@@ -8448,7 +8448,7 @@ struct DisplayObjectContainer
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void mouseChildrenSet(void* apArg2, unsigned char apArg3);
+    void mouseChildrenSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -8458,9 +8458,9 @@ struct Object2
 };
 
 
-void DisplayObjectContainer::mouseChildrenSet(void* result, unsigned char apArg3)
+void DisplayObjectContainer::mouseChildrenSet(void* result, unsigned char value)
 {
-    if (apArg3 == 0)
+    if (value == 0)
     {
         pDispObj->mb8 |= 0x2000;
         return;
@@ -8480,7 +8480,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void mouseChildrenSet(void* apArg2, unsigned char apArg3);
+    void mouseChildrenSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -8490,9 +8490,9 @@ struct Object2
 };
 
 
-void Stage::mouseChildrenSet(void* result, unsigned char apArg3)
+void Stage::mouseChildrenSet(void* result, unsigned char value)
 {
-    if (apArg3 == 0)
+    if (value == 0)
     {
         pDispObj->mb8 |= 0x2000;
         return;
@@ -13648,7 +13648,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void stageFocusRectSet(void* apArg2, bool apArg3);
+    void stageFocusRectSet(void* result, bool value);
 };
 
 struct Object2
@@ -13658,9 +13658,9 @@ struct Object2
 };
 
 
-void Stage::stageFocusRectSet(void* result, bool apArg3)
+void Stage::stageFocusRectSet(void* result, bool value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x180;
         return;
@@ -14611,10 +14611,10 @@ void Sprite::stopTouchDrag(const Value&, SInt32)
 
 // @f4 0x142263bb0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:813
 // Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet: clears the byte pointed to by the second parameter.
-void Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet(int unused, uint8_t* value)
+void Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet(int unused, uint8_t* result)
 {
     (void)unused;
-    *value = 0;
+    *result = 0;
 }
 
 // @f4 0x142263bc0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:415
@@ -15533,7 +15533,7 @@ struct MovieClip
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void trackAsMenuSet(void* apArg2, unsigned char apArg3);
+    void trackAsMenuSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -15543,9 +15543,9 @@ struct Object2
 };
 
 
-void MovieClip::trackAsMenuSet(void* result, unsigned char apArg3)
+void MovieClip::trackAsMenuSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x4000;
         return;
@@ -15565,7 +15565,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void trackAsMenuSet(void* apArg2, unsigned char apArg3);
+    void trackAsMenuSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -15575,9 +15575,9 @@ struct Object2
 };
 
 
-void SimpleButton::trackAsMenuSet(void* result, unsigned char apArg3)
+void SimpleButton::trackAsMenuSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x4000;
         return;
@@ -16016,7 +16016,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void useHandCursorSet(void* apArg2, unsigned char apArg3);
+    void useHandCursorSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -16026,9 +16026,9 @@ struct Object2
 };
 
 
-void SimpleButton::useHandCursorSet(void* result, unsigned char apArg3)
+void SimpleButton::useHandCursorSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x600;
         return;
@@ -16050,7 +16050,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void useHandCursorSet(void* apArg2, unsigned char apArg3);
+    void useHandCursorSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -16060,9 +16060,9 @@ struct Object2
 };
 
 
-void Sprite::useHandCursorSet(void* result, unsigned char apArg3)
+void Sprite::useHandCursorSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x600;
         return;

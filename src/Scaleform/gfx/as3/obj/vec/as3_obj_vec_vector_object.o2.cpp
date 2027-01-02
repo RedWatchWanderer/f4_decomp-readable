@@ -9772,13 +9772,13 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_double_ptr_AllocatorDH_double_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_double_ptr_AllocatorDH_double_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Vec_All(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

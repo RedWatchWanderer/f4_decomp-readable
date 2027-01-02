@@ -14,10 +14,10 @@
 
 void hkbProjectStringData_ctor(void* apThis);
 
-void finishLoadedObjecthkbProjectStringData(void* apThis)
+void finishLoadedObjecthkbProjectStringData(void* p)
 {
-	if (apThis)
-		hkbProjectStringData_ctor(apThis);
+	if (p)
+		hkbProjectStringData_ctor(p);
 }
 
 // @f4 0x1418e23b0  Havok/behavior/behavior/classes/reflections/hkbProjectStringDataReflection.cpp:84
@@ -112,14 +112,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbProjectStringData_operator_delete(GameObject* object, uint64_t index)
+void hkbProjectStringData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418e26c0

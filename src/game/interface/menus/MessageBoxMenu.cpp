@@ -795,9 +795,9 @@ bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& aHan
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** handle)
+bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1037,7 +1037,7 @@ struct std_unique_ptr_BSGFxShaderFXTarget
 };
 
 // src: reasoned name — creates the object and stores it in the pointer.
-void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* self, void* arParam1)
+void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1)
 {
     BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)operator new(0x210);
     if (object)
@@ -1046,7 +1046,7 @@ void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarg
         object = NULL;
 
     std_unique_ptr_BSGFxShaderFXTarget temp(object);
-    *self = temp;
+    *arPointer = temp;
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu
 

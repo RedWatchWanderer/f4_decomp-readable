@@ -910,7 +910,7 @@ struct HashTable
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_reserve_hkgpCgoInternal(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_reserve_hkgpCgoInternal(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -918,7 +918,7 @@ HashSlot* hkArrayBase_reserve_hkgpCgoInternal(HashTable* table, HashSlot* slot, 
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, capacity, 0x18);
     }
     else
     {

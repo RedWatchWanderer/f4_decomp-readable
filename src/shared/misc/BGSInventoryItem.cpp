@@ -56,10 +56,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSInventoryItem_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSInventoryItem_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -73,25 +73,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSInventoryItem_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSInventoryItem_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSInventoryItem_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSInventoryItem_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1401a5590  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSInventoryItem_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSInventoryItem_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -154,11 +154,11 @@ public:
 };
 
 // src: RTTI and modding community BGSInventoryItem::Stack; construction retaining its extra data.
-BGSInventoryItem::Stack::Stack(ExtraDataList *extra, uint32_t auiCount,
+BGSInventoryItem::Stack::Stack(ExtraDataList *apExtra, uint32_t auiCount,
                                 uint16_t ausFlags)
-    : BSIntrusiveRefCounted(), spNextStack(0), spExtra(extra) {
-  if (extra)
-    _InterlockedIncrement(&extra->uiRefCount);
+    : BSIntrusiveRefCounted(), spNextStack(0), spExtra(apExtra) {
+  if (apExtra)
+    _InterlockedIncrement(&apExtra->uiRefCount);
   this->uiCount = auiCount;
   this->usFlags = ausFlags;
 }
@@ -527,24 +527,24 @@ struct Node_1401a5a00 {
     uint16_t usFlags;
 };
 
-extern "C" void BGSInventoryItem_Stack_SaveGame(Node_1401a5a00* self, Writer_1401a5a00* writer)
+extern "C" void BGSInventoryItem_Stack_SaveGame(Node_1401a5a00* self, Writer_1401a5a00* apSaveGameBuffer)
 {
     do {
-        ExtraDataList_SaveGame(self->spExtra, writer);
-        uint32_t edi = writer->iBufferPosition + 4;
+        ExtraDataList_SaveGame(self->spExtra, apSaveGameBuffer);
+        uint32_t edi = apSaveGameBuffer->iBufferPosition + 4;
         uint32_t ebp = self->uiCount;
-        if (edi > writer->iBufferSize) {
-            BGSSaveGameBuffer_ExpandBuffer(writer, edi);
+        if (edi > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
         }
-        *reinterpret_cast<uint32_t*>(writer->Buffer + writer->iBufferPosition) = ebp;
-        writer->iBufferPosition = edi;
+        *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = ebp;
+        apSaveGameBuffer->iBufferPosition = edi;
         uint16_t bp = self->usFlags;
         edi += 2;
-        if (edi > writer->iBufferSize) {
-            BGSSaveGameBuffer_ExpandBuffer(writer, edi);
+        if (edi > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
         }
-        *reinterpret_cast<uint16_t*>(writer->Buffer + writer->iBufferPosition) = bp;
-        writer->iBufferPosition = edi;
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = bp;
+        apSaveGameBuffer->iBufferPosition = edi;
         self = self->spNextStack;
     } while (self != nullptr);
 }
@@ -1699,7 +1699,7 @@ class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* spStackData;
-    void LoadGame(BGSLoadFormBuffer* loadBuffer);
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 static void ReleaseStack(Stack* stack) {
@@ -1707,16 +1707,16 @@ static void ReleaseStack(Stack* stack) {
 }
 
 // BGSInventoryItem::LoadGame  // src: PDB 1.10.155
-void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
+void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
     unsigned int formId = 0;
-    BGSLoadGameBuffer_LoadFormID(loadBuffer, &formId);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formId);
     void* boundObject = (void*)RTDynamicCast((__int64)TESForm_GetFormByNumericID(formId), 0,
                                             (__int64)TESForm_RTTI_Type_Descriptor,
                                             (__int64)TESBoundObject_RTTI_Type_Descriptor, 0);
     unsigned int istackCount = 0;
     pObject = boundObject;
-    BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &istackCount, 4, 4);
-    loadBuffer->pForm = pObject;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &istackCount, 4, 4);
+    apLoadGameBuffer->pForm = pObject;
 
     Stack* firstStack = (Stack*)operator new(0x28);
     if (firstStack != nullptr) {
@@ -1744,7 +1744,7 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     }
 
     for (Stack* pcurStack = spStackData; pcurStack != nullptr; pcurStack = pcurStack->spNextStack) {
-        BGSInventoryItem_Stack_LoadGame(pcurStack, loadBuffer);
+        BGSInventoryItem_Stack_LoadGame(pcurStack, apLoadGameBuffer);
         if (--istackCount != 0) {
             Stack* newStack = (Stack*)operator new(0x28);
             if (newStack != nullptr) {
@@ -1781,7 +1781,7 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
             }
         }
     }
-    loadBuffer->pForm = nullptr;
+    apLoadGameBuffer->pForm = nullptr;
 }
 }   // namespace ns_BGSInventoryItem_LoadGame
 
@@ -1994,13 +1994,13 @@ static inline bool IsBipedSlot(int slot)
     return valid;
 }
 
-bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
+bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int aeBodyPart)
 {
     bool bresult = false;
     SlotNode* node = GetNodeAt(owner->spStackData, 0);
     if (node && (node->flags & 7))
     {
-        if (slot == -1)
+        if (aeBodyPart == -1)
         {
             bresult = true;
         }
@@ -2013,10 +2013,10 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
                 bresult = true;
                 break;
             case 0x2b:
-                bresult = IsBipedSlot(slot);
+                bresult = IsBipedSlot(aeBodyPart);
                 if (bresult)
                 {
-                    if (slot == 0x20)
+                    if (aeBodyPart == 0x20)
                     {
                         if (form->race != 7)
                         {
@@ -2024,7 +2024,7 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
                             break;
                         }
                     }
-                    else if (weaponToBipedObject[form->race] == slot)
+                    else if (weaponToBipedObject[form->race] == aeBodyPart)
                     {
                         bresult = true;
                         break;
@@ -2033,12 +2033,12 @@ bool BGSInventoryItem_IsEquipped_BIPED_OBJECT(SlotOwner* owner, int slot)
                 }
                 break;
             case 0x2c:
-                bresult = slot == 0x28;
+                bresult = aeBodyPart == 0x28;
                 break;
             default:
                 {
                     SlotObj* obj = (SlotObj*)BGSBipedObjectForm_GetFormAsBipedObject(form);
-                    bresult = obj && obj->vt->FillsBipedSlot(obj, slot);
+                    bresult = obj && obj->vt->FillsBipedSlot(obj, aeBodyPart);
                 }
                 break;
             }
@@ -2267,8 +2267,8 @@ inline const uint8_t *FindIndexedStackNode(const void *owner, uint32_t index) {
 }
 
 // src: reasoned lookup of the value stored in an indexed stack-list node.
-void *BGSInventoryItem_GetExtraDataAt(const void *owner, uint32_t index) {
-  const uint8_t *node = FindIndexedStackNode(owner, index);
+void *BGSInventoryItem_GetExtraDataAt(const void *owner, uint32_t auiIndex) {
+  const uint8_t *node = FindIndexedStackNode(owner, auiIndex);
   return node ? *reinterpret_cast<void *const *>(node + 0x18) : 0;
 }
 
@@ -2501,7 +2501,7 @@ struct Stack {
 struct BGSInventoryItem {
     __int64 pObject;              // +0x00
     Stack* spStackData;                 // +0x08
-    void SetQuickkeyIndex(unsigned int id, char arg);
+    void SetQuickkeyIndex(unsigned int auiStackID, char acQuickkeyIndex);
 };
 
 struct BGSInventoryItem_CheckStackIDFunctor;
@@ -2534,12 +2534,12 @@ __int64 BGSInventoryItem_MergeStacks(BGSInventoryItem*);
 void BGSInventoryItem_WriteStackData(BGSInventoryItem*, Stack**, Applier*);
 __int64 TaskQueueInterface_QueueInventoryItemStackUpdated(__int64, int*, __int64);
 
-void BGSInventoryItem::SetQuickkeyIndex(unsigned int auiStackID, char arg)
+void BGSInventoryItem::SetQuickkeyIndex(unsigned int auiStackID, char acQuickkeyIndex)
 {
     Frame comparitor;
     comparitor.ap.bShouldSplitStacks = false;
     comparitor.ap.bTransferEquippedToSplitStack = false;
-    comparitor.ap.arg = arg;
+    comparitor.ap.arg = acQuickkeyIndex;
     comparitor.ap.vtbl = &SetFavoriteFunctor_vftable;
     if (auiStackID == -1) {
         for (Stack* n = spStackData; n; n = n->spNextStack) {
@@ -3531,15 +3531,15 @@ struct BGSInventoryItem_Stack
 // Reasoned: whether the other object has this one's key.
 struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object
 {
-    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const;
+    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* arStack) const;
 
     uint64_t unk00;
     void*    key; // 0x08
 };
 
-bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const
+bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* arStack) const
 {
-    return key == other->spExtra;
+    return key == arStack->spExtra;
 }
 
 // @f4 0x1401a7fc0  shared/misc/BGSInventoryItem.cpp:1501
@@ -4264,13 +4264,13 @@ void InventoryInterface_Handle_dtor(void*);
 void* BGSInventoryItemEvent_QEventSource();
 void* BSTEventSource_BGSInventoryItemEvent_Event_Notify(void*, void*);
 
-void BGSInventoryItemEvent_NotifyOfItemStackUpdated(BSPointerHandle_TESObjectREFR* apThis, void* ahItem)
+void BGSInventoryItemEvent_NotifyOfItemStackUpdated(BSPointerHandle_TESObjectREFR* arOwner, void* ahItem)
 {
     {
         TableId table;
         void* result = InventoryInterface_Handle_ctor_BGSInventoryInterface(&table, ahItem);
         Event event;
-        event.hOwner = apThis->iBits;
+        event.hOwner = arOwner->iBits;
         InventoryInterface_Handle_ctor_BGSInventoryInterface(&event.hItem, result);
         InventoryInterface_Handle_dtor(result);
         BSTEventSource_BGSInventoryItemEvent_Event_Notify(BGSInventoryItemEvent_QEventSource(), &event);
@@ -4559,10 +4559,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSInventoryItem_lambda_d810e933_operator_call(const uint32_t& key, void* const& item)
+bool BGSInventoryItem_lambda_d810e933_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -5002,7 +5002,7 @@ struct BGSInventoryItem {
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& functor);
     template <class F>
-    BSContainer::ForEachResult ForEachExtraList(F& functor);
+    BSContainer::ForEachResult ForEachExtraList(F& arFunctor);
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -5022,11 +5022,11 @@ struct GetItemOwnershipFunctor {
 
 // Calls the functor on the extra data of each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GetItemOwnershipFunctor>(GetItemOwnershipFunctor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GetItemOwnershipFunctor>(GetItemOwnershipFunctor& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
-        eresult = functor(pstack->spExtra);
+        eresult = arFunctor(pstack->spExtra);
     }
     return eresult;
 }
@@ -5200,7 +5200,7 @@ struct BGSInventoryItem {
     };
 
     template <class F>
-    BSContainer::ForEachResult ForEachStack(F& functor);
+    BSContainer::ForEachResult ForEachStack(F& arFunctor);
     template <class F>
     BSContainer::ForEachResult ForEachExtraList(F& functor);
 
@@ -5225,11 +5225,11 @@ struct GetValueFunctor {
 
 // Calls the functor on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GetValueFunctor>(GetValueFunctor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachStack<GetValueFunctor>(GetValueFunctor& arFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
-        result = functor(*pstack);
+        result = arFunctor(*pstack);
     }
     return result;
 }
@@ -5498,17 +5498,17 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryIt
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }

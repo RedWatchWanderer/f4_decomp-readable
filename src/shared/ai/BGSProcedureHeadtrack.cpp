@@ -285,7 +285,7 @@ void BGSProcedureHeadtrackExecState_InitLoadGame()
 }   // namespace ns_BGSProcedureHeadtrackExecState_InitLoadGame
 
 // @f4 0x14000fae0  game/ai/AIProcess.h:1380
-void* BGSProcedureHeadtrack_lambda_f0ccfaf5_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedureHeadtrack_lambda_f0ccfaf5_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x14000faf0  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureHeadtrack_lambda_f0ccfaf5_operator_call {
@@ -795,15 +795,15 @@ struct ScatterTable10200
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -814,11 +814,11 @@ bool ScatterTable10200::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedure(a_entries);
+				BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_IProcedure(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IProcedure(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -3613,7 +3613,7 @@ public:
     uint32_t freeOffset;
     Entry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry);
 };
 
 extern "C" {
@@ -3621,19 +3621,19 @@ BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_IProcedure(BSTScatterT
 void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry) {
     bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        Entry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
             phead->pNext = sentinel;
             --freeCount;
         } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedure(this, entries);
+            Entry* pentry = BSTScatterTableKernel_GetNewEntry_IProcedure(this, apTable);
             uint32_t existingHash;
             BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
+            Entry* pcoll = &apTable[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
                 pentry->pNext = phead->pNext;

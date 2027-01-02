@@ -2177,14 +2177,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2(PointerArray* array, void* const& item) {
+uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[iindex];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return iindex;

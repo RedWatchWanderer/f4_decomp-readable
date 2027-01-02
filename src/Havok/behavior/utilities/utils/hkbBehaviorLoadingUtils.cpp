@@ -176,9 +176,9 @@ void __fastcall hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack(
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkStringMap_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkStringMap_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
-  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, argument3);
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, key);
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(argument1, argument2, findKey);
   return argument2;
 }
@@ -187,9 +187,9 @@ uint64_t hkStringMap_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
-  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, argument3);
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, key);
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(argument1, argument2, findKey);
   return argument2;
 }

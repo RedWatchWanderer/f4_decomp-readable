@@ -71,10 +71,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureFollow_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureFollow_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -88,25 +88,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureFollow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureFollow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureFollow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureFollow_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406da420  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureFollow_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureFollow_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1090,11 +1090,11 @@ extern "C" void* Actor_GetMount(void*, void*);
 extern "C" void AIProcess_SetFollowTarget(void*, void*);
 extern "C" void MovementControllerNPC_SetSprinting(void*, int);
 
-void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BGSProcedureCleanUpContext& apArg2)
+void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BGSProcedureCleanUpContext& arContext)
 {
     NiPointer_Actor tmp;
     int tmp2;
-    Actor* ractor = apArg2.rActor;
+    Actor* ractor = arContext.rActor;
     tmp.m_pObject = 0;
     Actor_GetMount(ractor, &tmp);
     BSTSmartPointer_MovementControllerNPC* result2 = Actor_QMovementControllerNPC(ractor);
@@ -1271,7 +1271,7 @@ struct BGSProcedureFollowExecState
 {
 	char pad00[0x8];
 	unsigned int hTarget;
-    void Process(BGSProcessContext& apArg1, bool auiArg2);
+    void Process(BGSProcessContext& arContext, bool abRideHorse);
 };
 
 struct Local10
@@ -1289,11 +1289,11 @@ void BGSProcedureFollowExecState_ProcessHigh(BGSProcedureFollowExecState*, BGSPr
 float Calendar_GetHour(unsigned __int64);
 void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 
-void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRideHorse)
+void BGSProcedureFollowExecState::Process(BGSProcessContext& arContext, bool abRideHorse)
 {
 	Local10 kLocal10;
-	Actor* ractor = apArg1.rParams->rProcessingActor;
-	unsigned __int64 pproc = apArg1.rParams->rProcessingActor->pCurrentProcess;
+	Actor* ractor = arContext.rParams->rProcessingActor;
+	unsigned __int64 pproc = arContext.rParams->rProcessingActor->pCurrentProcess;
 	if (pproc)
 	{
 	kLocal10.u0 = hTarget;
@@ -1305,11 +1305,11 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRide
 	{
 	if ((eprocLevel + 0xfffffffe) <= 1)
 	{
-	BGSProcedureFollowExecState_ProcessLow(this, &apArg1, (unsigned char)abRideHorse);
+	BGSProcedureFollowExecState_ProcessLow(this, &arContext, (unsigned char)abRideHorse);
 	}
 	return;
 	}
-	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)abRideHorse);
+	BGSProcedureFollowExecState_ProcessHigh(this, &arContext, (unsigned char)abRideHorse);
 	if (hTarget == hPlayer)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -1318,7 +1318,7 @@ void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRide
 	}
 	else
 	{
-	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)abRideHorse);
+	BGSProcedureFollowExecState_ProcessHigh(this, &arContext, (unsigned char)abRideHorse);
 	}
 	}
 }
@@ -3253,8 +3253,8 @@ bool BGSProcedureFollow::GetAllowPreferredSpeed()
 
 // @f4 0x1406e0870  bscore/BSTArray.inl:481
 // src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry in the referenced array.
-const uint64_t* BSTArray_CombatMember_BSTArrayHeapAllocator_GetAt(const uint64_t* const* fields, uint32_t index) {
-    return fields[0] + static_cast<size_t>(index) * 3;
+const uint64_t* BSTArray_CombatMember_BSTArrayHeapAllocator_GetAt(const uint64_t* const* fields, uint32_t aiIndex) {
+    return fields[0] + static_cast<size_t>(aiIndex) * 3;
 }
 
 // @f4 0x1406e0880  gamebryo/corelibs/nimain/NiTArray.inl:144
@@ -3370,15 +3370,15 @@ struct CombatGroup_GetMember_Entry
 // Reasoned: the id of entry i (24-byte entries at 0x20).
 struct CombatGroup_GetMember_Table
 {
-    CombatGroup_GetMember_Id CombatGroup_GetMember(uint32_t index) const;
+    CombatGroup_GetMember_Id CombatGroup_GetMember(uint32_t auiIndex) const;
 
     uint8_t              unk00[0x20];
     CombatGroup_GetMember_Entry* MemberArray_pBuffer; // 0x20
 };
 
-CombatGroup_GetMember_Id CombatGroup_GetMember_Table::CombatGroup_GetMember(uint32_t index) const
+CombatGroup_GetMember_Id CombatGroup_GetMember_Table::CombatGroup_GetMember(uint32_t auiIndex) const
 {
-    return MemberArray_pBuffer[index].hActor;
+    return MemberArray_pBuffer[auiIndex].hActor;
 }
 
 // @f4 0x1406e0900  game/ai/ActorState.h:100
@@ -3460,9 +3460,9 @@ void* BGSPackageDataTypeCheck_GetTypeName_BGSPackageDataRef()
 // @f4 0x1406e0a30  shared/ai/BGSProcedure.h:342
 extern const BGSProcedureParamInfo kProcedureFollowParamTypes[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureFollowParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFollowParamTypes[index].name;
+    return kProcedureFollowParamTypes[iparamIndex].name;
 }
 
 // @f4 0x1406e0a50  shared/ai/BGSProcedure.h:342
@@ -3493,8 +3493,8 @@ extern "C" {
     extern void* kProcedureFollowToParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFollowToParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureFollowToParamTypes_0_pTypeCheck[index];
 }
 

@@ -7,10 +7,10 @@
 
 void BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSLookAtModifier(void* apThis)
+void finishLoadedObjectBSLookAtModifier(void* p)
 {
-	if (apThis)
-		BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSLookAtModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1890  Havok/behavior/custom/classes/reflections/BSLookAtModifierReflection.cpp:518

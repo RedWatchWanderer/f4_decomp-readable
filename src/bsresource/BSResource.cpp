@@ -432,11 +432,11 @@ void** BSResource_SDirectory2_GetReader(TableOwner** outOwner);
 bool BSResource_SDirectory2_Retrieve_AsyncStream(void* item, TableOwner* owner, void* arg);
 void ClearTables(TableOwner* owner);
 
-int BSResource_GetAsyncStream(TableOwner* owner, void* arg)
+int BSResource_GetAsyncStream(TableOwner* arID, void* arpResult)
 {
     TableOwner* table;
     void** entry = BSResource_SDirectory2_GetReader(&table);
-    int found = !BSResource_SDirectory2_Retrieve_AsyncStream(*entry, owner, arg);
+    int found = !BSResource_SDirectory2_Retrieve_AsyncStream(*entry, arID, arpResult);
     ClearTables(table);
     return found;
 }
@@ -1303,9 +1303,9 @@ private:
 typedef BSFixedString SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template<> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
- const BSTArray<SearchKey, BSTArrayHeapAllocator>& arr, const SearchKey& key, const CompareKeys& cmp, bool& found) {
-    found = false;
-    return FindFirstGreaterEqualSortedImpl(arr, key, cmp, found);
+ const BSTArray<SearchKey, BSTArrayHeapAllocator>& arArray, const SearchKey& arValue, const CompareKeys& arFunctor, bool& arbFoundExact) {
+    arbFoundExact = false;
+    return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSFixedString_ArrayQuickSortFunctor_bool
 
@@ -1490,7 +1490,7 @@ bool IsInSortedArray<BSFixedString, BSTArrayHeapAllocator>(const BSTArray<BSFixe
 // @f4 0x141b7e5d0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xc18);
@@ -1499,12 +1499,12 @@ void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCo
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0xc18) = nullptr;
         }

@@ -1253,16 +1253,16 @@ struct ScatterTablef1660
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
 // src: PC_PDB_2019 0x1416f1660
-bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -1273,11 +1273,11 @@ bool ScatterTablef1660::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -2844,22 +2844,22 @@ void BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetAllocSi
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_32(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = phead->next;
                 phead->next = freeEntry;
             } else {
@@ -2867,7 +2867,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                     pcoll = pcoll->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                 pcoll->next = freeEntry;
-                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
                 phead->next = table->chainEnd;
             }
         }

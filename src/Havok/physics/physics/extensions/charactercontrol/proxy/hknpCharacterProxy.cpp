@@ -1889,14 +1889,14 @@ class hkSurfaceConstraintInfo {
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
-void hkDeallocateStack(T* elements, int numElements);
+void hkDeallocateStack(T* ptr, int numElements);
 
 template <>
-void hkDeallocateStack<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo* elements, int numElements)
+void hkDeallocateStack<hkSurfaceConstraintInfo>(hkSurfaceConstraintInfo* ptr, int numElements)
 {
     int numBytes = (numElements * static_cast<int>(sizeof(hkSurfaceConstraintInfo)) + 127) & ~127;
     hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    allocator.blockFree(elements, numBytes);
+    allocator.blockFree(ptr, numBytes);
 }
 }   // namespace ns_hkDeallocateStack_hkSurfaceConstraintInfo
 
@@ -3052,11 +3052,11 @@ struct MemoryInterface {
 };
 struct Buffer {
  void* m_data; int used; int m_capacityAndFlags;
- void hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate(MemoryInterface& alloc);
 };
-void Buffer::hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hknpCharacterProxy_TriggerShape_clearAndDeallocate(MemoryInterface& alloc) {
  used=0;
- if((m_capacityAndFlags&0x80000000)==0) memory.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*12);
+ if((m_capacityAndFlags&0x80000000)==0) alloc.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*12);
  m_data=0; m_capacityAndFlags=0x80000000;
 }
 

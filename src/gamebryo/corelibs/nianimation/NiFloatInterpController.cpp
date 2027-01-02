@@ -238,12 +238,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    bool NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiFloatInterpController_InterpolatorIsCorrectType(Inner* pkInterpolator);
 };
 
-bool Object::NiFloatInterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiFloatInterpController_InterpolatorIsCorrectType(Inner* pkInterpolator)
 {
-    return a_object->IsFloatValueSupported();
+    return pkInterpolator->IsFloatValueSupported();
 }
 
 // @f4 0x141c56620

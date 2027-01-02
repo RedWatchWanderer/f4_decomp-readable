@@ -94,9 +94,9 @@ struct NiRefObject {
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* key, Payload** out);
 
-Payload* GameScript_mem_ActiveMagicEffect_GetCasterActor(void* apVM, void* auiStackID, uint8_t* source)
+Payload* GameScript_mem_ActiveMagicEffect_GetCasterActor(void* apVM, void* auiStackID, uint8_t* apSelf)
 {
-    uint32_t key = ((fields::ActiveEffect *)source)->hCaster_iBits;
+    uint32_t key = ((fields::ActiveEffect *)apSelf)->hCaster_iBits;
     Payload* hcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &hcaster);
 
@@ -270,9 +270,9 @@ void GameScript_mem_ActiveMagicEffect_StopObjectProfiling(VirtualMachine* apVM, 
 // @f4 0x141384a10  game/script/bindings/BGSActiveEffectBindings.cpp:94
 // src: STRING "ActiveMagicEffect" (the script object type name it passes); reasoned name. It forwards the type id 0xA3 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindActiveEffectTypeToScript(void** owner)
+void GameScript_BindActiveEffectTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA3, "ActiveMagicEffect");
 }
 
@@ -994,18 +994,18 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pPtr->pType) {
-        held = holder->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        held = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
         void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), apScriptObj, item);
         }
     }
     if (held) {

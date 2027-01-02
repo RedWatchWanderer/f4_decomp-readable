@@ -3919,10 +3919,10 @@ extern void* WorldSpaceDLC03_DO_pForm;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* MiscStatManager_Increment(void*, unsigned char);
 
-int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
+int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* arEvent)
 {
     Object* tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(apArg2, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arEvent, &tmp);
     Object2* value2;
     if (tmp != 0)
     {
@@ -3938,7 +3938,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Event* apArg2)
         pworld = value2->pWorldSpace;
     }
     Object4* value8 = (Object4*)tmp;
-    if (apArg2->Discovered != 0)
+    if (arEvent->Discovered != 0)
     {
         void* value6 = tmp;
         if (pworld != 0 && pworld == WorldSpaceDLC03_DO_pForm)

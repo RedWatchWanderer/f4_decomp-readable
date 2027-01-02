@@ -260,11 +260,11 @@ void NiTCBPosKey::Copy(NiAnimationKey* pkNewKey, const NiAnimationKey* pkOrigKey
 
 // @f4 0x141c53300  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:76
 
-void NiTCBPosKey_DeleteArray(void* apArg1)
+void NiTCBPosKey_DeleteArray(void* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

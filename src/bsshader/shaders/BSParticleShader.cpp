@@ -422,8 +422,8 @@ extern const __m128 DirectX_g_XMOne;
 
 class BSParticleShader {
 protected:
-    void GeometrySetupConstantWorldViewProj(unsigned int technique, BSGraphics::ConstantGroup* constants,
-                                           const NiTransform& world);
+    void GeometrySetupConstantWorldViewProj(unsigned int auiCurrentTechnique, BSGraphics::ConstantGroup* apPerGeomVS,
+                                           const NiTransform& aWorld);
 };
 
 static inline BSGraphics::RendererShadowState& GetShadowState()
@@ -433,16 +433,16 @@ static inline BSGraphics::RendererShadowState& GetShadowState()
 }
 
 // src: PC_PDB_2019 0x1428bfd90
-void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique,
-                                                          BSGraphics::ConstantGroup* constants,
-                                                          const NiTransform& world)
+void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int auiCurrentTechnique,
+                                                          BSGraphics::ConstantGroup* apPerGeomVS,
+                                                          const NiTransform& aWorld)
 {
     const unsigned char offset = BSShader_pCurrentVertexShader->worldViewProjOffset;
     DirectX::XMMATRIX* mat = offset != 0xff
-        ? reinterpret_cast<DirectX::XMMATRIX*>(constants->GetConstant(offset)) : &BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+        ? reinterpret_cast<DirectX::XMMATRIX*>(apPerGeomVS->GetConstant(offset)) : &BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 
-    if (technique - 4 > 1) {
-        const __m128 translation = world.translationAndScale;
+    if (auiCurrentTechnique - 4 > 1) {
+        const __m128 translation = aWorld.translationAndScale;
         const __m128& positionAdjust = GetShadowState().positionAdjust;
         const __m128 scale = _mm_shuffle_ps(translation, translation, _MM_SHUFFLE(3, 3, 3, 3));
         __m128 relativeTranslation = _mm_sub_ps(translation, positionAdjust);
@@ -451,10 +451,10 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
         relativeTranslation = _mm_shuffle_ps(relativeTranslation, relativeTranslation, _MM_SHUFFLE(0, 2, 1, 3));
 
         DirectX::XMMATRIX worldMatrix;
-        worldMatrix.r[1] = _mm_mul_ps(world.rotation[1], scale);
-        worldMatrix.r[0] = _mm_mul_ps(world.rotation[0], scale);
+        worldMatrix.r[1] = _mm_mul_ps(aWorld.rotation[1], scale);
+        worldMatrix.r[0] = _mm_mul_ps(aWorld.rotation[0], scale);
         worldMatrix.r[3] = relativeTranslation;
-        worldMatrix.r[2] = _mm_mul_ps(world.rotation[2], scale);
+        worldMatrix.r[2] = _mm_mul_ps(aWorld.rotation[2], scale);
         *mat = DirectX::XMMatrixMultiplyTranspose(worldMatrix, GetShadowState().viewProjection);
     } else {
         const DirectX::XMMATRIX& viewProjection = GetShadowState().viewProjection;

@@ -19,10 +19,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneFiller_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneFiller_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -33,10 +33,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -270,10 +270,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneFiller_lambda_5b6b5f48_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneFiller_lambda_5b6b5f48_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -284,10 +284,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneFiller_lambda_213b2b6f_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneFiller_lambda_213b2b6f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -298,9 +298,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BGSSceneFiller_lambda_98a9c93d_operator_call(void* context, void* const& item)
+bool BGSSceneFiller_lambda_98a9c93d_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -367,17 +367,17 @@ bool BGSSceneFiller_lambda_d1be4906_helper_func_cdecl(ManagedObject* const& obje
 
 // @f4 0x14002a5c0  bscore/bstarrayalg.h:197
 // src: Fallout 4 1.10.163 disassembly
-uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* allocator,
-                                    const uint32_t* key, uint32_t index)
+uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* arArray,
+                                    const uint32_t* arValue, uint32_t aiStartIndex)
 {
-    const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(allocator + 1)->size;
+    const uint32_t isize = reinterpret_cast<const BSTArrayBase*>(arArray + 1)->size;
     uint32_t result = UINT32_MAX;
 
-    for (; index < isize && result == UINT32_MAX; ++index)
+    for (; aiStartIndex < isize && result == UINT32_MAX; ++aiStartIndex)
     {
-        const uint32_t* words = static_cast<const uint32_t*>(allocator->data);
-        if (words[static_cast<size_t>(index) * 3] == *key)
-            result = index;
+        const uint32_t* words = static_cast<const uint32_t*>(arArray->data);
+        if (words[static_cast<size_t>(aiStartIndex) * 3] == *arValue)
+            result = aiStartIndex;
     }
 
     return result;
@@ -527,9 +527,9 @@ float AITimeStamp_ElapsedTime(Object* apThis)
 
 // @f4 0x14002a8a0  bscore/BSTArray.inl:865
 // src: PDB 1.10.155 name BSTArray::GetIndex.
-int64_t BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex(const int64_t* first, const int64_t* last)
+int64_t BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex(const int64_t* first, const int64_t* aWhere)
 {
-    return (*last - *first) / 12;
+    return (*aWhere - *first) / 12;
 }
 
 // @f4 0x14002a8d0  game/ai/Actor.h:755

@@ -128,9 +128,9 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
 // @f4 0x141ec4070  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:152
 
 // Returns the constant for kind 0 or 1, and 0 for every other kind.
-float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(int kind)
+float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(int type)
 {
-    switch (kind) {
+    switch (type) {
     case 0:
         return 0.0078125f;
     case 1:
@@ -1736,22 +1736,22 @@ struct BufferState
 
 void hkaSignedQuaternion_unpackSignedQuaternion40(uint8_t* destination, SourceElement* source);
 
-void hkaSplineCompressedAnimation_readPackedQuaternions_1(void* unused, BufferState* state, int32_t index, int32_t count, int32_t offset, SourceElement* source)
+void hkaSplineCompressedAnimation_readPackedQuaternions_1(void* unused, BufferState* dataInOut, int32_t index, int32_t count, int32_t span, SourceElement* source)
 {
     if (count >= 0)
     {
         SourceElement* current = source;
-        int64_t byteOffset = (offset - count) * 5;
+        int64_t byteOffset = (span - count) * 5;
         uint64_t remaining = (uint32_t)count + 1;
         do
         {
-            hkaSignedQuaternion_unpackSignedQuaternion40(state->data + byteOffset, current);
+            hkaSignedQuaternion_unpackSignedQuaternion40(dataInOut->data + byteOffset, current);
             byteOffset += 5;
             ++current;
         } while (--remaining != 0);
     }
     ++index;
-    state->data += index * 5;
+    dataInOut->data += index * 5;
 }
 
 // @f4 0x141ec6f50  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation.cpp:850

@@ -94,8 +94,8 @@ public:
     hkEnum<hkaReferenceFrameTypeEnum, hkInt8> m_frameType;    // 0x10
 };
 
-hkaAnimatedReferenceFrame::hkaAnimatedReferenceFrame(hkFinishLoadedObjectFlag flag, hkaReferenceFrameTypeEnum type)
-    : hkReferencedObject(flag), m_frameType(type)
+hkaAnimatedReferenceFrame::hkaAnimatedReferenceFrame(hkFinishLoadedObjectFlag flag, hkaReferenceFrameTypeEnum frameType)
+    : hkReferencedObject(flag), m_frameType(frameType)
 {
 }
 
@@ -191,14 +191,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaAnimatedReferenceFrame_operator_delete(GameObject* object, uint64_t index)
+void hkaAnimatedReferenceFrame_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e12990  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.h:27
@@ -206,14 +206,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaDefaultAnimatedReferenceFrame_operator_delete(GameObject* object, uint64_t index)
+void hkaDefaultAnimatedReferenceFrame_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e129e0

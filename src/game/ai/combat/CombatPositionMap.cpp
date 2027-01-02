@@ -2456,16 +2456,16 @@ void BSTHashMapBase_QContainsKey_CombatPositionMap(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_QContainsKey_CombatPositionMap
 
 // @f4 0x1408c3df0  bscore/BSTScatterTable.h:360
-unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 value, int value2, __int64 obj2)
+unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 ptr;
     unsigned int value4;
     __int64 value3 = 0;
-    if (value != 0) {
-        ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)value2) << 5) + value;
+    if (apTable != 0) {
+        ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)auiHashValue) << 5) + apTable;
         if (ptr != 0 && *(__int64*)(ptr + 0x18) != value3) {
-            value4 = *(int*)obj2;
-            while (*(int*)ptr != (int)value4 || *(int*)(ptr + 4) != (int)(unsigned int)*(int*)(obj2 + 4)) {
+            value4 = *(int*)aKey;
+            while (*(int*)ptr != (int)value4 || *(int*)(ptr + 4) != (int)(unsigned int)*(int*)(aKey + 4)) {
                 ptr = *(__int64*)(ptr + 0x18);
                 if (ptr == 0 || ptr == *(__int64*)(obj + 0x10)) goto done2;
             }
@@ -2706,20 +2706,20 @@ inline BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* GetFreeEntry(B
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* entries, uint32_t auiHashValue, const BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apEntry)
+bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;
@@ -2744,13 +2744,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_CombatPositionMap(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_CombatPositionMap_Key_CombatPosition_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_CombatPositionMap(map);
 }
 

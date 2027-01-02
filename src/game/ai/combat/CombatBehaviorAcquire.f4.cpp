@@ -4601,7 +4601,7 @@ public:
 // src: PC_PDB_2019 0x1410d8860
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::LoadGame(
-    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
+    CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
     uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
@@ -4610,7 +4610,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
     uint32_t uiOff = apThread->Stack.uiSize;
     apThread->Stack.uiSize = uiNewSize;
     new (apThread->Stack.pBuffer + uiOff) CombatBehaviorContextAcquireObject();
-    reinterpret_cast<CombatBehaviorContextAcquireObject*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apBuffer);
+    reinterpret_cast<CombatBehaviorContextAcquireObject*>(apThread->Stack.pBuffer + uiOff)->LoadGame(apLoadGameBuffer);
     uint32_t uiFrameNew = apThread->Stack.uiSize + static_cast<uint32_t>(sizeof(CombatBehaviorThread::ObjectPtr));
     apThread->Stack.CheckBuffer(uiFrameNew);
     uint32_t uiFrameOff = apThread->Stack.uiSize;

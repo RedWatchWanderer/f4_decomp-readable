@@ -1854,7 +1854,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1881,7 +1881,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x1410c7030
 template <>
-unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTArrayHeapAllocator, KnowledgeTuple>(const BSTArray<KnowledgeTuple, BSTArrayHeapAllocator>& arArray, const KnowledgeTuple& arKey, const KnowledgeFunctor& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTArrayHeapAllocator, KnowledgeTuple>(const BSTArray<KnowledgeTuple, BSTArrayHeapAllocator>& arArray, const KnowledgeTuple& arValue, const KnowledgeFunctor& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -1892,7 +1892,7 @@ unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTAr
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else

@@ -6285,9 +6285,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
+bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -9755,15 +9755,15 @@ int32_t FindKey(SmallArr* arr, const uint64_t* key) {
 }
 
 // @f4 0x140ecd710  bscore/bstarrayalg.h:197
-int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_TESQuest_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -9802,12 +9802,12 @@ uint32_t ScratchPointerArray::Find_TESQuest_BSScrapArrayAllocator_TESQuest(void*
 
 // @f4 0x140ecd7b0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 2 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 2 + 0] == *arValue) {
             result = i;
         }
     }
@@ -11839,9 +11839,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_12f48140 {
 int AIProcess_ForEachEquippedItem_lambda_65b6c220(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_12f48140(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_12f48140(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_65b6c220(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_12f48140
@@ -11852,9 +11852,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6 {
 int AIProcess_ForEachEquippedItem_lambda_bb364c99(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_bb364c99(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6

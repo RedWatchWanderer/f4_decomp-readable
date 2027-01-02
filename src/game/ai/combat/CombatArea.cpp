@@ -1131,7 +1131,7 @@ public:
     virtual bool IsInRange(const void* position, float tolerance);
 
     void CombatAreaHoldPosition_InvalidateActiveArea();
-    void CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** actor);
+    void CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** arEvent);
 
     uint8_t unk08[0x24];
     bool bEnabled;
@@ -1142,10 +1142,10 @@ public:
 };
 
 // Advances when the current stage is waiting and the actor is in range.
-void SceneAction::CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** actor) {
+void SceneAction::CombatAreaHoldPosition_ProcessEvent_CombatActorKilledEvent(ActorData** arEvent) {
     if (bEnabled) {
         int32_t stage = iActiveAreaIndex;
-        if (stage >= 0 && HoldAreaArray_pBuffer[static_cast<uint32_t>(stage)].First == 2 && IsInRange((*actor)->position, 0.0f)) {
+        if (stage >= 0 && HoldAreaArray_pBuffer[static_cast<uint32_t>(stage)].First == 2 && IsInRange((*arEvent)->position, 0.0f)) {
             CombatAreaHoldPosition_InvalidateActiveArea();
         }
     }
@@ -1832,14 +1832,14 @@ struct BSTSetBase_SetForEachConstShimFunctor {
 void BSTScatterTableKernel_NoOpFunctor_PipboyMapData(void* a1, void* a2);
 void BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues(void* dst, BSTSetBase_SetForEachConstShimFunctor* src);
 
-void BSTSetBase_CopyTo_TESObjectREFR(BSTSetBase* self, BSTSetBase* other)
+void BSTSetBase_CopyTo_TESObjectREFR(BSTSetBase* self, BSTSetBase* arRhs)
 {
-    if (self == other)
+    if (self == arRhs)
         return;
 
-    Element* items = other->pTable;
+    Element* items = arRhs->pTable;
     if (items != nullptr) {
-        uint32_t remaining = other->uiSize;
+        uint32_t remaining = arRhs->uiSize;
         if (remaining != 0) {
             while (remaining--) {
                 if (items->ref != nullptr) {
@@ -1850,14 +1850,14 @@ void BSTSetBase_CopyTo_TESObjectREFR(BSTSetBase* self, BSTSetBase* other)
             }
         }
     } else {
-        other->uiSize = 0;
+        arRhs->uiSize = 0;
     }
 
-    uint32_t n = other->uiSize;
-    other->uiFree = n;
-    other->uiLastFree = n;
+    uint32_t n = arRhs->uiSize;
+    arRhs->uiFree = n;
+    arRhs->uiLastFree = n;
 
-    void* element = other;
+    void* element = arRhs;
     BSTSetBase_SetForEachConstShimFunctor view;
     view.rFunctor = &element;
     BSTScatterTableBase_ForEachImpl_BSPointerHandle_CopyValues((reinterpret_cast<char*>(self) + 8), &view);

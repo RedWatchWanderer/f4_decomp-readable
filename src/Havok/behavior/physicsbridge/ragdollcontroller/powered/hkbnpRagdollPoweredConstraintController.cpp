@@ -231,15 +231,15 @@ struct Source
     float m_constantRecoveryVelocity;
 };
 
-void hkbnpRagdollPoweredConstraintController_setMotor(void* unused, Target* target, const Source* source, float scale)
+void hkbnpRagdollPoweredConstraintController_setMotor(void* unused, Target* motor, const Source* data, float boneWeight)
 {
-    if (target != 0 && target->m_type == 1)
+    if (motor != 0 && motor->m_type == 1)
     {
-        target->x = source->m_maxForce * scale;
-        target->y = source->m_tau;
-        target->z = source->m_damping;
-        target->w = source->m_proportionalRecoveryVelocity;
-        target->v = source->m_constantRecoveryVelocity;
+        motor->x = data->m_maxForce * boneWeight;
+        motor->y = data->m_tau;
+        motor->z = data->m_damping;
+        motor->w = data->m_proportionalRecoveryVelocity;
+        motor->v = data->m_constantRecoveryVelocity;
     }
 }
 
@@ -309,14 +309,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRagdollController_operator_delete(GameObject* object, uint64_t index)
+void hkbRagdollController_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419c0f70  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.h:25
@@ -324,14 +324,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpRagdollPoweredConstraintController_operator_delete(GameObject* object, uint64_t index)
+void hkbnpRagdollPoweredConstraintController_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419c0fd0

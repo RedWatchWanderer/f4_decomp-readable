@@ -174,10 +174,10 @@ bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, B
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
 void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
-    uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& weapon)
+    uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& arWeapon)
 {
-    const WeaponInstance* instance = weapon.spInstanceData;
-    const Weapon* baseWeapon = weapon.pObject;
+    const WeaponInstance* instance = arWeapon.spInstanceData;
+    const Weapon* baseWeapon = arWeapon.pObject;
     const uint32_t rate = static_cast<uint32_t>(TESObjectWEAP_GetShotsPerSecond(baseWeapon, instance) * 60.0f);
     if (!uiAutoWeaponSoundDefKey)
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
@@ -523,7 +523,7 @@ void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(BSTArray_BGSAutoWeaponSoundDe
 // @f4 0x1402cbb90  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BGSSoundDescriptor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BGSSoundDescriptor(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -532,12 +532,12 @@ void BSTScatterTableBase_KillTable_BGSSoundDescriptor(layout::BSTScatterTableBas
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -590,11 +590,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -605,11 +605,11 @@ bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef(BSTScatterTableKernel* ta
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1922,21 +1922,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(BSTSca
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSSoundDescriptor(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

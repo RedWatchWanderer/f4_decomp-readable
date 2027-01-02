@@ -9174,22 +9174,22 @@ inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
 
 namespace {
 // src: PC_PDB_2019 0x140e62b60
-void OnNewHeadTrackTarget(HighProcessData &data,
+void OnNewHeadTrackTarget(HighProcessData &arData,
                                  MiddleHighProcessData &arMHData,
                                  Actor *apActor,
                                  BSFaceGenAnimationData *apFaceAnimData) {
   RefHandle hnewTarget = BSUntypedPointerHandle_21_5_hNull;
   for (int i = 5; i >= 0 && hnewTarget.value == BSUntypedPointerHandle_21_5_hNull.value; --i) {
-    if (data.HeadTrackingTargetFlags[i])
-      hnewTarget = data.HeadTrackingTargets[i];
+    if (arData.HeadTrackingTargetFlags[i])
+      hnewTarget = arData.HeadTrackingTargets[i];
   }
   if (apActor == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson() &&
       hnewTarget.value != BSTSingletonSDMBase_pinstanceS_MenuTopicManager->target.value)
     hnewTarget = BSUntypedPointerHandle_21_5_hNull;
-  if (data.hLastTarget.value == hnewTarget.value)
+  if (arData.hLastTarget.value == hnewTarget.value)
     return;
-  data.bForceRotate = false;
-  data.hLastTarget = hnewTarget;
+  arData.bForceRotate = false;
+  arData.hLastTarget = hnewTarget;
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR,
                                   HandleManager>::GetSmartPointer(hnewTarget,
@@ -9197,7 +9197,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
   NiPointer<NiAVObject> speyeTarget;
   if (spref.ptr) {
     NiPoint3 position;
-    data.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
+    arData.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
     Actor *actor =
         spref.ptr->formType == 65 ? static_cast<Actor *>(spref.ptr) : 0;
     if (actor == pPlayer && !pPlayer->IsThirdPerson())
@@ -9205,12 +9205,12 @@ void OnNewHeadTrackTarget(HighProcessData &data,
     else
       FindActorEyeObject(actor, speyeTarget);
   }
-  data.fHeadTrackTargetOffsetTimer = 0;
-  data.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
+  arData.fHeadTrackTargetOffsetTimer = 0;
+  arData.fHeadTrackHoldOffsetHoldTimer = fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
   if (apActor->TestFlag(31))
-    UpdateEyeTrackingTarget(data, apActor, speyeTarget.ptr, apFaceAnimData);
+    UpdateEyeTrackingTarget(arData, apActor, speyeTarget.ptr, apFaceAnimData);
   else
-    UpdateEyeTrackingTarget(data, apActor, 0, apFaceAnimData);
+    UpdateEyeTrackingTarget(arData, apActor, 0, apFaceAnimData);
   PendingHeadTrackQueue_AddPending(0.4f, apActor, &arMHData, NiPoint3_ZERO);
 }
 }

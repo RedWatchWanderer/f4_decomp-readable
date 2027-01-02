@@ -4145,14 +4145,14 @@ struct Actor {
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
-    uint32_t ForEachAttackState(void* target);
+    uint32_t ForEachAttackState(void* arFunctor);
 };
 
-uint32_t Actor::ForEachAttackState(void* target)
+uint32_t Actor::ForEachAttackState(void* arFunctor)
 {
     void* table = pCurrentProcess;
     bool bfoundMeleeAttackState = false;
-    EntryFilter filter = { &bfoundMeleeAttackState, target };
+    EntryFilter filter = { &bfoundMeleeAttackState, arFunctor };
     uint8_t kind = 0x2b;
     EntryFilter* filterRef = &filter;
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(table);

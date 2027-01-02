@@ -21,9 +21,9 @@ struct Object
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, void*, void*);
 
-void hkVtableClassRegistry_registerVtable(Object* apArg1, void* apArg2, void* apArg3)
+void hkVtableClassRegistry_registerVtable(Object* apArg1, void* vtable, void* klass)
 {
-    hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
+    hkMapBase_insert_uint64(&apArg1->m10, hkContainerHeapAllocator_s_alloc, vtable, klass);
 }
 
 // @f4 0x1417fb200  Havok/common/base/reflection/registry/hkVtableClassRegistry.cpp:40
@@ -43,10 +43,10 @@ struct Context {
     virtual void registerVtable(void* target, void* value);
 };
 
-void hkVtableClassRegistry_registerList(Context* context, Item** items, void** values)
+void hkVtableClassRegistry_registerList(Context* context, Item** infos, void** classes)
 {
-    Item** item = items;
-    void** valueSlot = values;
+    Item** item = infos;
+    void** valueSlot = classes;
     while (*item != 0) {
         void* value = *valueSlot;
         if (value == 0)

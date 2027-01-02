@@ -358,9 +358,9 @@ struct VObj {
 };
 
 // src: PC_PDB_2019 0x1418ea1a0
-void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64 a3, int a4, int a5) {
+void* hkDebugDisplayProcess_updateGeometry_hkMatrix4f(char* p, void* a2, __int64 transform, int id, int tag) {
     VObj* obj = *reinterpret_cast<VObj**>(p - 0x10);
-    obj->updateGeometry(a2, a3, a4, a5);
+    obj->updateGeometry(a2, transform, id, tag);
     return a2;
 }
 
@@ -1165,14 +1165,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDebugDisplayProcess_operator_delete(GameObject* object, uint64_t index)
+void hkDebugDisplayProcess_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418ea750  Havok/common/visualize/hkProcess.h:31

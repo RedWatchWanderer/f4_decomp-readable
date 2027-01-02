@@ -83,12 +83,12 @@ extern void Reader_ctor_hkXmlTagfileReader(uint64_t, uint64_t, uint64_t);
 extern void Reader_dtor_hkXmlTagfileReader(uint64_t);
 extern void Reader_readHeader_hkXmlTagfile(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uint64_t stream,uint64_t out)
 {
   uint8_t buffer148 [320];
 
-  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), argument3, (uint64_t)(0));
-  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), argument2, argument4);
+  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), stream, (uint64_t)(0));
+  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), argument2, out);
   Reader_dtor_hkXmlTagfileReader((uint64_t)(buffer148));
   return argument2;
 }
@@ -1176,9 +1176,9 @@ void hkXmlStreamParser_getLexeme(void*,uint64_t*);
 void hkXmlStreamParser_parseInt(int* status, TempValue* tmp, void** value);
 void hkXmlStreamParser_advance(void*);
 
-int* Reader_parseIntArray(Context* self, int* result, void* blockName, hkDataArrayImpl** target)
+int* Reader_parseIntArray(Context* self, int* result, void* blockName, hkDataArrayImpl** arr)
 {
-    int count = (*target)->getSize();
+    int count = (*arr)->getSize();
     int status;
     int res;
     void* out;
@@ -1196,7 +1196,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* blockName, hkDataArr
                 *result = status;
                 return result;
             }
-            (*target)->setInt64(index, out);
+            (*arr)->setInt64(index, out);
         }
         else if (self->m_parser_m_token == 4)
         {
@@ -1207,7 +1207,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* blockName, hkDataArr
                 *result = res;
                 return result;
             }
-            (*target)->setInt64(index, out2);
+            (*arr)->setInt64(index, out2);
             hkXmlStreamParser_advance(self);
         }
         else
@@ -2626,23 +2626,23 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(void* context, void* value);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(void* context, void* value, int64_t index);
 
-void* hkStorageStringMap_int_hkContainerHeapAllocator_insert(void* context, void* source, int index)
+void* hkStorageStringMap_int_hkContainerHeapAllocator_insert(void* context, void* key, int val)
 {
     bool flag;
     void* ctx = context;
-    void* src = source;
+    void* src = key;
     void* result;
     void* value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(ctx);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(ctx, &flag, value);
     if (!flag)
     {
         result = hkString_strDup_hkMemoryAllocator(src, reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(ctx, result, index);
+        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(ctx, result, val);
     }
     else
     {
         result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(ctx, value);
-        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(ctx, value, index);
+        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(ctx, value, val);
     }
     return result;
 }

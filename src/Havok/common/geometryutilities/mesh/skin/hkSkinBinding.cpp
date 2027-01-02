@@ -291,14 +291,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkSkinBinding_operator_delete(GameObject* object, uint64_t index)
+void hkSkinBinding_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f628e0
@@ -385,16 +385,16 @@ struct MatrixArray {
         }
     }
 
-    void hkArrayBase_hkMatrix4f_append(hkMemoryAllocator* allocator, const Matrix* source, int32_t count);
+    void hkArrayBase_hkMatrix4f_append(hkMemoryAllocator* alloc, const Matrix* source, int32_t numtoinsert);
 };
 
-void MatrixArray::hkArrayBase_hkMatrix4f_append(hkMemoryAllocator* allocator, const Matrix* source, int32_t count) {
-    const int32_t newSize = m_size + count;
+void MatrixArray::hkArrayBase_hkMatrix4f_append(hkMemoryAllocator* alloc, const Matrix* source, int32_t numtoinsert) {
+    const int32_t newSize = m_size + numtoinsert;
     if (newSize > (m_capacityAndFlags & 0x3fffffff))
-        Reserve(allocator, newSize);
+        Reserve(alloc, newSize);
 
     Matrix* destination = m_data + m_size;
-    for (int32_t index = 0; index < count; ++index)
+    for (int32_t index = 0; index < numtoinsert; ++index)
         destination[index].CopyFrom(source[index]);
 
     m_size = newSize;

@@ -759,10 +759,10 @@ hkBool32 hkQuaternionf::isOk(float epsilon) const
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 // src: PC_PDB_2019 0x14169bac0
-void hkQuaternionf_setFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter axis)
+void hkQuaternionf_setFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter from)
 {
     hkVector4f perpendicular;
-    hkVector4fUtil::calculatePerpendicularVector(axis, perpendicular);
+    hkVector4fUtil::calculatePerpendicularVector(from, perpendicular);
     perpendicular.normalize<3>();
     rotation.m_vec.setXYZ_0(perpendicular);
 }

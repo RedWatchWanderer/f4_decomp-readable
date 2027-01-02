@@ -143,15 +143,15 @@ void SetCameraShakeData(float afMult, float afCurrentTime)
 // @f4 0x14082e070  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& CameraShake_lambda_505546e7_ctor(const Handle32& other);
+    Handle32& CameraShake_lambda_505546e7_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::CameraShake_lambda_505546e7_ctor(const Handle32& other)
+Handle32& Handle32::CameraShake_lambda_505546e7_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 

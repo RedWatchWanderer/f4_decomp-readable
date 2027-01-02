@@ -487,13 +487,13 @@ extern "C" void* Json_Value_operator_index_char_jsoncpp(void* self, void* arg);
 extern "C" void* Json_Value_operator_assign(void* self, void* arg);
 extern "C" void* DISPLAY_ONLY_JSON_NAME;
 
-extern "C" void* BGSJSONUtil_DisplayOnly(void* self)
+extern "C" void* BGSJSONUtil_DisplayOnly(void* arParent)
 {
     uint8_t buf[0x28];
     void* tmp = Json_Value_ctor_bool(buf, 1);
-    void* a = Json_Value_operator_index_char_jsoncpp(self, DISPLAY_ONLY_JSON_NAME);
+    void* a = Json_Value_operator_index_char_jsoncpp(arParent, DISPLAY_ONLY_JSON_NAME);
     Json_Value_operator_assign(a, tmp);
-    return self;
+    return arParent;
 }
 
 // @f4 0x14296f530  bsdiag/JSONMetaData.cpp:238

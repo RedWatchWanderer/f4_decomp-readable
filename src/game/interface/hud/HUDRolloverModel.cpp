@@ -6817,9 +6817,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool HUDRolloverModel_lambda_03c7709e_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -6871,9 +6871,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, layout::BSResource_Entry_BSShaderData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, value->pEntry, *key);
+bool HUDRolloverModel_lambda_e89e96f0_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -7595,11 +7595,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCom
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDCommmandModeEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDCommmandModeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_HUDCommmandModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent, aArg1);
     }
 }
 
@@ -7653,11 +7653,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDReinitializedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = BSTGlobalEvent_EventSource_ctor_HUDReinitializedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDReinitializedEvent, aArg1);
     }
 }
 
@@ -7711,11 +7711,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCommandTypeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCommandTypeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCommandTypeEvent, aArg1);
     }
 }
 
@@ -7769,11 +7769,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
 void* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCommandTypeEvent(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCommandTypeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, aArg1);
     }
 }
 
@@ -7827,11 +7827,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent;
 void* BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDCommmandModeEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = BSTGlobalEvent_EventSource_ctor_HUDCommmandModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDCommmandModeEvent, aArg1);
     }
 }
 
@@ -7885,11 +7885,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent;
 void* BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_InventoryUpdateEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = BSTGlobalEvent_EventSource_ctor_InventoryUpdateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_InventoryUpdateEvent, aArg1);
     }
 }
 
@@ -7943,11 +7943,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Pipboy
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 void* BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_PipboyLightEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PipboyLightEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, aArg1);
     }
 }
 

@@ -639,16 +639,16 @@ class hkArrayUtil
 {
 public:
     template <class Type>
-    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Type* elements, int count, const Type& tcopy, hkTrait::TraitBool<0>);
 };
 
 // src: PC_PDB_2019 0x1418770c0
 template <>
 void hkArrayUtil::constructWithCopy<hkaSkeleton::Partition>(
-    hkaSkeleton::Partition* elements, int count, const hkaSkeleton::Partition& value,
+    hkaSkeleton::Partition* elements, int count, const hkaSkeleton::Partition& tcopy,
     hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkaSkeleton::Partition(value);
+        new (elements + index) hkaSkeleton::Partition(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkaSkeleton_Partition

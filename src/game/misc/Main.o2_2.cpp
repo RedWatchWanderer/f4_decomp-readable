@@ -3611,10 +3611,10 @@ bool Main_lambda_27bec282_operator_call(unsigned int* apValue, RHandleType* aHan
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_TRI;
 void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* apList, void* apObject, unsigned int auiValue);
 
-bool Main_lambda_c2a5c3a4_operator_call(unsigned int* apValue, void** appObject)
+bool Main_lambda_c2a5c3a4_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_TRI + 0x200, *aHandle, *apValue);
 	return false;
 }
 
@@ -4548,18 +4548,18 @@ extern void* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
 void* BSTSingletonSDMOpStaticBuffer_Create_PlayerRegionState(NiPointer_PlayerCharacter* arg);
 
-void BSTSingletonSDMBase_InitSDM_PlayerRegionState(NiPointer_PlayerCharacter* self)
+void BSTSingletonSDMBase_InitSDM_PlayerRegionState(NiPointer_PlayerCharacter* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_PlayerRegionState)
     {
-        Object* obj = self->m_pObject;
+        Object* obj = aArg1->m_pObject;
         if (obj)
             _InterlockedIncrement(&obj->handleRef.m_uiRefCount);
         NiPointer_PlayerCharacter copy;
         copy.m_pObject = obj;
         BSTSingletonSDMBase_pinstanceS_PlayerRegionState = BSTSingletonSDMOpStaticBuffer_Create_PlayerRegionState(&copy);
     }
-    Object* obj = self->m_pObject;
+    Object* obj = aArg1->m_pObject;
     if (obj)
     {
         NiRefObject* ref = &obj->handleRef;
@@ -6040,13 +6040,13 @@ char* BSPackedTask_ctor(char* self)
 // @f4 0x140d456a0  game/misc/Main.cpp:7910
 void BSFixedString_ctor_char(void*, void*);
 
-void* FindStartingWorld_ctor(void* apArg1, void* apArg2, void* apArg3)
+void* FindStartingWorld_ctor(void* apArg1, void* apFindWorld, void* acSearchString)
 {
-    *reinterpret_cast<void**>(apArg1) = apArg2;
+    *reinterpret_cast<void**>(apArg1) = apFindWorld;
     void* temp = apArg1;
     apArg1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    apArg2 = apArg3;
-    BSFixedString_ctor_char(apArg1, apArg2);
+    apFindWorld = acSearchString;
+    BSFixedString_ctor_char(apArg1, apFindWorld);
     return temp;
 }
 

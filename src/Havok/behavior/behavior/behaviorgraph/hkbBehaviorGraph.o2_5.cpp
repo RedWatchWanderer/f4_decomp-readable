@@ -672,18 +672,18 @@ public:
 
 class hkbBehaviorGraph {
 public:
-    void setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touchedNodeInfos);
+    void setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touched);
 };
 
 // src: PC_PDB_2019 0x1417425d0
-void hkbBehaviorGraph::setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touchedNodeInfos) {
+void hkbBehaviorGraph::setNodeTouchedInternal(hkbNode *nodeClone, hkArray<hkbNodeInfo *> &touched) {
     hkbNodeInfo *nodeInfo = nodeClone->m_nodeInfo;
     if (nodeInfo->isGenerator() && !nodeInfo->touched()) {
         nodeInfo->setTouched();
-        touchedNodeInfos.pushBack(nodeInfo);
+        touched.pushBack(nodeInfo);
         const int numChildren = nodeInfo->m_activeChildren.getSize();
         for (int i = 0; i < numChildren; ++i) {
-            setNodeTouchedInternal(nodeInfo->m_activeChildren[i].m_nodeClone, touchedNodeInfos);
+            setNodeTouchedInternal(nodeInfo->m_activeChildren[i].m_nodeClone, touched);
         }
     }
 }

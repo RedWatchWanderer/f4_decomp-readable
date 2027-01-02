@@ -381,10 +381,10 @@ extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 
-extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
+extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* arObjective)
 {
     uint8_t buf[0x38];
-    layout::HUDNotificationEvent* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
+    layout::HUDNotificationEvent* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, arObjective);
     if (r->SuppressNotification == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
@@ -746,9 +746,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool SendHUDMessage_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, key->aeNewPriority);
+bool SendHUDMessage_lambda_3917b636_operator_call(lambda_3917b636* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, key->aeNewPriority);
     }
     return false;
 }
@@ -1092,9 +1092,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool SendHUDMessage_lambda_33594da9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1158,9 +1158,9 @@ bool SendHUDMessage_lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& aHan
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool SendHUDMessage_lambda_ce000c75_operator_call(void*, void** handle)
+bool SendHUDMessage_lambda_ce000c75_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1467,12 +1467,12 @@ private:
     int32_t eClassType;     // +0x20
 };
 
-HUDDataBase::HUDDataBase(int32_t type)
+HUDDataBase::HUDDataBase(int32_t aeClass)
 {
     UIMessage_ctor(this);
     *(void**)this = HUDDataBase_vftable;
     BSFixedString_ctor_char(MessageType, 0);
-    eClassType = type;
+    eClassType = aeClass;
 }
 
 // @f4 0x140ae3ae0  game/interface/hud/HUDEvents.h:180

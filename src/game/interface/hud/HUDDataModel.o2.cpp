@@ -2688,15 +2688,15 @@ struct Cls {
     uint8_t unk10;
 };
 
-extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* other)
+extern "C" void BSTOptional_SaveLoadMessageStringData_SetValue(Cls* self, Cls* arValue)
 {
     if (self->unk10 != 0) {
         BSFixedStringCS_operator_assign(self);
-        BSFixedString_operator_assign(&self->unk08, &other->unk08);
+        BSFixedString_operator_assign(&self->unk08, &arValue->unk08);
         return;
     }
     BSFixedStringCS_ctor_2(self);
-    BSFixedString_ctor_2(&self->unk08, &other->unk08);
+    BSFixedString_ctor_2(&self->unk08, &arValue->unk08);
     self->unk10 = 1;
 }
 

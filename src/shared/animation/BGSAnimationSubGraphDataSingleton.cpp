@@ -988,19 +988,19 @@ struct MatchInput {
     uint32_t iSize;
 };
 
-bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* self, const MatchInput* input)
+bool SubGraphDataUtils_GetAllKeywordsMatch(const MatchCollection* arKeywordBaseFormA, const MatchInput* arKeywordToMatchA)
 {
     bool matched = true;
-    for (uint32_t uitargetKeywordIndex = 0; uitargetKeywordIndex < input->iSize && matched; ++uitargetKeywordIndex) {
-        const void* const* items = (input->flags & 0x80000000u)
-            ? input->inlineItems
-            : input->heapItems;
+    for (uint32_t uitargetKeywordIndex = 0; uitargetKeywordIndex < arKeywordToMatchA->iSize && matched; ++uitargetKeywordIndex) {
+        const void* const* items = (arKeywordToMatchA->flags & 0x80000000u)
+            ? arKeywordToMatchA->inlineItems
+            : arKeywordToMatchA->heapItems;
         const void* item = items[uitargetKeywordIndex];
 
         matched = false;
-        for (uint32_t uitargetIndex = 0; uitargetIndex < self->entries.size && !matched && item; ++uitargetIndex) {
+        for (uint32_t uitargetIndex = 0; uitargetIndex < arKeywordBaseFormA->entries.size && !matched && item; ++uitargetIndex) {
             MatchCandidate* candidate =
-                static_cast<MatchCandidate* const*>(self->allocator.data)[uitargetIndex];
+                static_cast<MatchCandidate* const*>(arKeywordBaseFormA->allocator.data)[uitargetIndex];
             matched = candidate && candidate->Matches(item, 0);
         }
     }
@@ -2212,11 +2212,11 @@ struct PackedList
     uint32_t count;     // 0x10
 };
 
-bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(ElementList* left, PackedList* right,
+bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator(ElementList* arArray, PackedList* arOtherArray,
     const ArrayEqualFunctor<BGSKeyword const*,BGSKeyword const*>& arFunctor)
 {
-    uint32_t rightCount = right->count;
-    uint32_t leftCount = left->count;
+    uint32_t rightCount = arOtherArray->count;
+    uint32_t leftCount = arArray->count;
     if (rightCount == leftCount)
     {
         bool allFound = true;
@@ -2229,10 +2229,10 @@ bool CompareArraysIgnoreOrder_BGSKeyword_ArrayEqualFunctor_BSScrapArrayAllocator
             {
                 if (allFound)
                     break;
-                void** rightItems = (right->flags & 0x80000000u)
-                    ? &right->items
-                    : *reinterpret_cast<void***>(&right->items);
-                allFound = (left->items[uiarrayIndex] == rightItems[uiotherArrayIndex]);
+                void** rightItems = (arOtherArray->flags & 0x80000000u)
+                    ? &arOtherArray->items
+                    : *reinterpret_cast<void***>(&arOtherArray->items);
+                allFound = (arArray->items[uiarrayIndex] == rightItems[uiotherArrayIndex]);
             }
         }
         return allFound;
@@ -2267,10 +2267,10 @@ struct SmallRecordSet
     }
 };
 
-bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet* left, const SmallRecordSet* right)
+bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet* arArray, const SmallRecordSet* arOtherArray)
 {
-    const uint32_t rightCount = right->iSize;
-    const uint32_t leftCount = left->iSize;
+    const uint32_t rightCount = arOtherArray->iSize;
+    const uint32_t leftCount = arArray->iSize;
     if (rightCount == leftCount)
     {
         bool matches = true;
@@ -2278,7 +2278,7 @@ bool CompareArraysIgnoreOrder_BGSKeyword_BSScrapArrayAllocator_8(const RecordSet
         {
             matches = false;
             for (uint32_t candidateIndex = 0; candidateIndex < rightCount && !matches; ++candidateIndex)
-                matches = left->pBuffer[index] == right->At(candidateIndex);
+                matches = arArray->pBuffer[index] == arOtherArray->At(candidateIndex);
         }
         return matches;
     }
@@ -3379,15 +3379,15 @@ struct ArrayContainer
     uint64_t* pBuffer;
 };
 
-uint64_t* BSTArray_BGSKeyword_BSScrapArrayAllocator_operator_index(ArrayContainer* object, uint32_t index)
+uint64_t* BSTArray_BGSKeyword_BSScrapArrayAllocator_operator_index(ArrayContainer* object, uint32_t aiIndex)
 {
-    return object->pBuffer + index;
+    return object->pBuffer + aiIndex;
 }
 
 // @f4 0x1400353a0  bscore/BSTArray.inl:471
-void** BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index(void** apThis, unsigned int auiIndex)
+void** BSTArray_IKeywordFormBase_BSScrapArrayAllocator_operator_index(void** apThis, unsigned int aiIndex)
 {
-	return reinterpret_cast<void**>(apThis[1]) + auiIndex;
+	return reinterpret_cast<void**>(apThis[1]) + aiIndex;
 }
 
 // @f4 0x1400353b0  bscore/BSTArray.inl:462
@@ -3958,7 +3958,7 @@ public:
 };
 
 // src: supplied Fallout 4 1.10.163 disassembly
-void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* visitor)
+void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* arFunctor)
 {
     int result = 1;
     for (uint32_t bucket = 0; bucket < 10 && result == 1; ++bucket) {
@@ -3966,7 +3966,7 @@ void RaceSubGraphData_ForEachData(Bucket* buckets, BucketVisitor* visitor)
             if (result != 1)
                 break;
 
-            result = visitor->ForEachOperator(
+            result = arFunctor->ForEachOperator(
                 static_cast<BucketEntry*>(buckets[bucket].allocator.data) + index);
         }
     }
@@ -4294,10 +4294,10 @@ struct EraseArray {
 extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(EraseArray* array, uint32_t index, uint32_t count);
 
 ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveAt(EraseArray* array, ArrayElement** result,
-                                           ArrayElement* const* position)
+                                           ArrayElement* const* aWhere)
 {
     const uint32_t index = static_cast<uint32_t>(
-        *position - static_cast<ArrayElement*>(array->allocator.data));
+        *aWhere - static_cast<ArrayElement*>(array->allocator.data));
 
     BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(array, index, 1);
     if (array->base.size == 0) {

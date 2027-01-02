@@ -116,9 +116,9 @@ struct TargetObject {
     uint64_t unk_field_42;
 };
 
-void BSEffectShaderPropertyColorController_CopyMembers(TargetObject* self, TargetObject* target) {
+void BSEffectShaderPropertyColorController_CopyMembers(TargetObject* self, TargetObject* pkDest) {
     NiPoint3InterpController_CopyMembers(self);
-    target->unk_field_50 = self->unk_field_50;
+    pkDest->unk_field_50 = self->unk_field_50;
 }
 
 // @f4 0x1428c6250  bsshader/BSEffectShaderPropertyColorController.cpp:44
@@ -153,11 +153,11 @@ struct BSEffectShaderPropertyColorController
 };
 
 // src: reasoned name — writes the object's 4-byte field to the argument's stream.
-void BSEffectShaderPropertyColorController_LoadBinary(BSEffectShaderPropertyColorController* self, NiStream* arg)
+void BSEffectShaderPropertyColorController_LoadBinary(BSEffectShaderPropertyColorController* self, NiStream* kStream)
 {
-    NiPoint3InterpController_LoadBinary(self, arg);
+    NiPoint3InterpController_LoadBinary(self, kStream);
 
-    OutputStream* stream = arg->m_pkIstr;
+    OutputStream* stream = kStream->m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->Write(&self->uiType, 4);
 }
 
@@ -201,16 +201,16 @@ struct Record {
     char unknown000[0x50];
     uint32_t uiType;
 
-    void BSEffectShaderPropertyColorController_SaveBinary(File* file);
+    void BSEffectShaderPropertyColorController_SaveBinary(File* kStream);
 };
 
 void NiPoint3InterpController_SaveBinary(Record* record, File* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
+void Record::BSEffectShaderPropertyColorController_SaveBinary(File* kStream)
 {
-    NiPoint3InterpController_SaveBinary(this, file);
-    Stream* s = file->m_pkOstr;
+    NiPoint3InterpController_SaveBinary(this, kStream);
+    Stream* s = kStream->m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 

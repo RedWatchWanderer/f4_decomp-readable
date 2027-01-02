@@ -1224,26 +1224,26 @@ static inline void ZeroElements(Element* item, uint32_t difference)
 }
 
 // Resizes the array to the requested element count, clearing the new elements.
-bool BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize(ElementArray* self, uint32_t count)
+bool BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize(ElementArray* self, uint32_t aiNewSize)
 {
     bool bres = true;
-    if (count == 0) {
+    if (aiNewSize == 0) {
         if (self->pBuffer)
             self->iSize = 0;
-    } else if (count == self->iSize) {
+    } else if (aiNewSize == self->iSize) {
         bres = true;
-    } else if (count > self->capacity) {
+    } else if (aiNewSize > self->capacity) {
         if (self->capacity == 0)
-            bres = BSScrapArrayAllocator_Allocate(self, count, sizeof(Element));
+            bres = BSScrapArrayAllocator_Allocate(self, aiNewSize, sizeof(Element));
         else
-            bres = BSScrapArrayAllocator_Reallocate(self, count, self->iSize, 0, 0, sizeof(Element));
+            bres = BSScrapArrayAllocator_Reallocate(self, aiNewSize, self->iSize, 0, 0, sizeof(Element));
         if (!bres)
             goto finish;
-        ZeroElements(&self->pBuffer[self->iSize], count - self->iSize);
-    } else if (count >= self->iSize) {
-        ZeroElements(&self->pBuffer[self->iSize], count - self->iSize);
+        ZeroElements(&self->pBuffer[self->iSize], aiNewSize - self->iSize);
+    } else if (aiNewSize >= self->iSize) {
+        ZeroElements(&self->pBuffer[self->iSize], aiNewSize - self->iSize);
     }
-    self->iSize = count;
+    self->iSize = aiNewSize;
 finish:
     return bres;
 }

@@ -11186,7 +11186,7 @@ extern uint32_t CombatPathRequestCovered_GetClassType_local_static_guard;
 extern uint32_t CombatPathRequestCovered_GetClassType_uiclassType;
 }
 
-void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(uint8_t* obj, uint32_t id)
+void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(uint8_t* obj, uint32_t auiType)
 {
     uint32_t val;
     if (!(CombatPathRequestCovered_GetClassType_local_static_guard & 1)) {
@@ -11196,7 +11196,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathD
     } else {
         val = CombatPathRequestCovered_GetClassType_uiclassType;
     }
-    if (val == id && obj) {
+    if (val == auiType && obj) {
         return obj + 64;
     }
     return nullptr;

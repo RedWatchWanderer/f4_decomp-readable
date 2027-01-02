@@ -354,10 +354,10 @@ int32_t Actor_GetDesiredProcessLevel(void* object);
 void Actor_ChangeProcessLevel_bool(void* object, void** result, uint32_t first, uint32_t second);
 }
 
-void TES_PreCloneMove(void*, TESObjectREFR* object)
+void TES_PreCloneMove(void*, TESObjectREFR* apRef)
 {
-    if (object) {
-        uint8_t* typedObject = object->cFormType == 0x41 ? reinterpret_cast<uint8_t*>(object) : 0;
+    if (apRef) {
+        uint8_t* typedObject = apRef->cFormType == 0x41 ? reinterpret_cast<uint8_t*>(apRef) : 0;
         if (typedObject && Actor_GetDesiredProcessLevel(typedObject) <= 1) {
             void* result;
             Actor_ChangeProcessLevel_bool(typedObject, &result, 0, 0);

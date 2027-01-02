@@ -206,7 +206,7 @@ struct SoundCallbackMgr {
   Entry *sentinel;
   void *allocator;
   Entry *entries;
-    bool SaveGame(BSStorage& output);
+    bool SaveGame(BSStorage& arkStorage);
 };
 inline Iterator::Iterator(const SoundCallbackMgr &t, Position position)
     : entry(0), limit(0) {
@@ -251,20 +251,20 @@ inline StorageError flush(BSStorage *output) {
   return error;
 }
 extern bool GameScript_SaveSuspendedScriptArray(BSStorage *, void *const *);
-bool SoundCallbackMgr::SaveGame(BSStorage& output) {
+bool SoundCallbackMgr::SaveGame(BSStorage& arkStorage) {
   ScopedLock locker(lock);
-  bool success = output.put(capacity - freeCount) == Written;
+  bool success = arkStorage.put(capacity - freeCount) == Written;
   if (success) {
     bool completed = true;
     Iterator current(*this, Iterator::First);
     Iterator end(*this, Iterator::End);
     enum VisitResult { Stop, Continue };
     VisitResult action = Continue;
-    auto reserve = [&output](StorageSize count) -> StorageError {
+    auto reserve = [&arkStorage](StorageSize count) -> StorageError {
       StorageError error = Written;
-      if (output.buffer->remaining() < count) {
-        error = flush(&output);
-        if (error == Written && output.buffer->remaining() < count)
+      if (arkStorage.buffer->remaining() < count) {
+        error = flush(&arkStorage);
+        if (error == Written && arkStorage.buffer->remaining() < count)
           error = NoSpace;
       }
       return error;
@@ -275,17 +275,17 @@ bool SoundCallbackMgr::SaveGame(BSStorage& output) {
       if (completed) {
         unsigned value = current->key;
         StorageError error = Written;
-        if (output.buffered && output.buffer) {
+        if (arkStorage.buffered && arkStorage.buffer) {
           error = reserve(sizeof(value));
           if (error == Written) {
-            StreamBuffer *active = output.buffer;
+            StreamBuffer *active = arkStorage.buffer;
             *reinterpret_cast<unsigned *>(active->pHead) = value;
             active->pHead += sizeof(value);
           }
         } else
-          error = output.write(sizeof(value), &value);
+          error = arkStorage.write(sizeof(value), &value);
         entryWritten = error == Written && current->value &&
-                       GameScript_SaveSuspendedScriptArray(&output, &current->value->payload);
+                       GameScript_SaveSuspendedScriptArray(&arkStorage, &current->value->payload);
       } else
         entryWritten = false;
       completed = entryWritten;
@@ -492,15 +492,15 @@ struct HandleMap
 void BSTScatterTableEntry_scalar_deleting_dtor_SoundMgrInternal(HandleMapEntry* entry, int flags);
 
 // description (ours): (removes the entry with the given key from a chained hash map)
-bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor(HandleMap* map, HandleMapEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        HandleMapEntry* pentry = &entries[hash & (map->capacity - 1)];
+    if (apTable) {
+        HandleMapEntry* pentry = &apTable[auiHashValue & (map->capacity - 1)];
         if (pentry->pNext) {
             HandleMapEntry* previous = 0;
             do {
-                if (pentry->Key == *key) {
+                if (pentry->Key == *arKey) {
                     removed = true;
                     HandleMapEntry* pfree = pentry->pNext;
                     if (pfree == map->sentinel) {
@@ -530,7 +530,7 @@ class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
 struct Iter { ListEntry* cur; ListEntry* end;
   bool atEmpty() const { return cur < end && cur->owner == 0; } };
-void BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* context)
+void BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* aFunctor)
 {
     ListEntry* it = 0; ListEntry* end = 0;
     if (table->entries) {
@@ -546,7 +546,7 @@ void BSTScatterTableBase_ForEachImpl_SoundMgrInternal(EntryTable* table, void* c
     while (it != stop) {
         if (result != 1)
             break;
-        result = GameScript_SoundMgrInternal_SaveSoundCallbacksFunctor_operator_call(context, it->id, &it->value);
+        result = GameScript_SoundMgrInternal_SaveSoundCallbacksFunctor_operator_call(aFunctor, it->id, &it->value);
         do {
             ++it;
         } while (it < end && it->owner == 0);
@@ -715,14 +715,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue);
 };
 
 // src: PC_PDB_2019 0x1413569e0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -739,11 +739,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SoundMgrInternal(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -1186,16 +1186,16 @@ struct KeyedEntryArray
 
 struct KeyedEntryList
 {
-    void GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript(unsigned int a_key, EntryObject* a_object);
+    void GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript(unsigned int auiStackID, EntryObject* apVM);
 
     void* unk00;
     KeyedEntryArray entries;
 };
 
-void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript(unsigned int a_key, EntryObject* a_object)
+void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitingScript(unsigned int auiStackID, EntryObject* apVM)
 {
-    if (a_object) {
-        _InterlockedIncrement(&a_object->uiRefCount);
+    if (apVM) {
+        _InterlockedIncrement(&apVM->uiRefCount);
     }
     {
         KeyedEntryArray* list = &entries;
@@ -1203,15 +1203,15 @@ void KeyedEntryList::GameScript_SoundMgrInternal_WaitingOnSoundScripts_AddWaitin
         uint32_t index = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(KeyedEntry));
         KeyedEntry* entry = static_cast<KeyedEntry*>(list->allocator.data) + index;
         if (entry) {
-            entry->key = a_key;
-            entry->object.ptr = a_object;
-            if (a_object) {
-                _InterlockedIncrement(&a_object->uiRefCount);
+            entry->key = auiStackID;
+            entry->object.ptr = apVM;
+            if (apVM) {
+                _InterlockedIncrement(&apVM->uiRefCount);
             }
         }
     }
-    if (a_object && _InterlockedDecrement(&a_object->uiRefCount) == 0) {
-        delete a_object;
+    if (apVM && _InterlockedDecrement(&apVM->uiRefCount) == 0) {
+        delete apVM;
     }
 }
 

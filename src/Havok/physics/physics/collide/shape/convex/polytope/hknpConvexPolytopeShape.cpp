@@ -672,14 +672,14 @@ static inline int align16(int value)
     return (value + 15) & ~15;
 }
 
-int hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(int first, int second, int third, int fourth)
+int hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(int numVertices, int numFaces, int numIndices, int sizeofBaseClass)
 {
     return align16(
-          align16(((second + 3) >> 2) * 64)
-        + align16((first >> 2) * 64)
-        + align16(second * 4)
-        + align16(third)
-        + align16(fourth));
+          align16(((numFaces + 3) >> 2) * 64)
+        + align16((numVertices >> 2) * 64)
+        + align16(numFaces * 4)
+        + align16(numIndices)
+        + align16(sizeofBaseClass));
 }
 
 // @f4 0x141656e30  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.cpp:168
@@ -1108,12 +1108,12 @@ extern void hkcdDistancePointConvex_hkcdPointConvex(void* first, void* second, v
                           void* fourth, void* fifth, void* sixth,
                           Data16* output);
 
-void hkcdDistancePointConvex_hkcdPointConvexApprox(void* first, void* second, void* third, void* fourth,
-                   void* fifth, void* sixth)
+void hkcdDistancePointConvex_hkcdPointConvexApprox(void* point, void* planes, void* numPlanes, void* pointOnSurface,
+                   void* surfaceNormal, void* signedDistance)
 {
     Locals locals;
     locals.data.unk00 = g_vectorfConstants_33_m128_f32_0.unk00;
-    hkcdDistancePointConvex_hkcdPointConvex(first, second, third, &locals.data, 1, fourth, fifth, sixth, &locals.output);
+    hkcdDistancePointConvex_hkcdPointConvex(point, planes, numPlanes, &locals.data, 1, pointOnSurface, surfaceNormal, signedDistance, &locals.output);
 }
 
 // @f4 0x141658170  Havok/common/base/types/hkrefptr.inl:139

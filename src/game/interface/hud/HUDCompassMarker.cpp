@@ -249,15 +249,15 @@ void HUDCompassMarker::HUDCompassMarker_SetCompassMarkerDataInvalid()
 // @f4 0x140a21da0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other);
+    Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other)
+Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -501,13 +501,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -1083,13 +1083,13 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }
 

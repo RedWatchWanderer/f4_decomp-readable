@@ -1039,7 +1039,7 @@ public:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x1417ea560
-    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL def)
+    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL val)
     {
         {
             int numElems = m_numElems & static_cast<int>(NUM_ELEMS_MASK);
@@ -1064,7 +1064,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }
@@ -1138,14 +1138,14 @@ struct Container {
 
 int32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(void* table, Key* key, int32_t start);
 
-hkDataObjectImpl** Writer_ListenerCache_getCachedDataObject(Container* container, hkDataObjectImpl** out, hkDataObjectImpl** defaultHolder)
+hkDataObjectImpl** Writer_ListenerCache_getCachedDataObject(Container* container, hkDataObjectImpl** out, hkDataObjectImpl** object)
 {
     hkDataObjectImpl* result;
-    if (container->m_listener == 0 || *defaultHolder == 0)
+    if (container->m_listener == 0 || *object == 0)
         goto fallback;
     {
         Key key;
-        Key* keyPtr = (*defaultHolder)->getHandle(&key);
+        Key* keyPtr = (*object)->getHandle(&key);
         key.value = _mm_loadu_ps(reinterpret_cast<const float*>(keyPtr));
         int32_t index = hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_getWithDefault(&container->getHandle, &key, -1);
         if (index == -1)
@@ -1154,7 +1154,7 @@ hkDataObjectImpl** Writer_ListenerCache_getCachedDataObject(Container* container
     }
     goto store;
 fallback:
-    result = *defaultHolder;
+    result = *object;
 store:
     *out = result;
     if (result != 0)
@@ -1591,15 +1591,15 @@ template hkResult hkArray<ns_hkArray_Writer_TodoItem_hkContainerTempAllocator_re
 // @f4 0x1417eb0a0  Havok/common/base/container/pointermap/hkMap.cxx:316
 void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(void* owner, uint32_t* result, void* arg, int32_t capacity);
 
-void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* owner, void* arg, int32_t count)
+void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_reserve(void* owner, void* alloc, int32_t numElements)
 {
-    int32_t doubled = count + count;
+    int32_t doubled = numElements + numElements;
     int32_t capacity = 8;
     while (capacity < doubled)
         capacity += capacity;
 
     uint32_t result;
-    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(owner, &result, arg, capacity);
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(owner, &result, alloc, capacity);
 }
 
 // @f4 0x1417ebea0  Havok/common/base/container/array/hkarray.h:349

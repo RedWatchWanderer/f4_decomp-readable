@@ -494,18 +494,18 @@ struct CustomEventHandler {
     BSSpinLock CustomEventLock;
     uint8_t unk20[8];
     uint8_t list28;
-    void UnregisterForAllCustomEvents(layout::BSTSmartPointer_Object* item);
+    void UnregisterForAllCustomEvents(layout::BSTSmartPointer_Object* apEventTarget);
 };
 
-void CustomEventHandler::UnregisterForAllCustomEvents(layout::BSTSmartPointer_Object* item)
+void CustomEventHandler::UnregisterForAllCustomEvents(layout::BSTSmartPointer_Object* apEventTarget)
 {
-    if (item->pPtr == 0)
+    if (apEventTarget->pPtr == 0)
         return;
 
     BSSpinLock* lock = &this->CustomEventLock;
     lock->Lock(0);
 
-    void* local = item;
+    void* local = apEventTarget;
     BSTScatterTableBase_ConditionalRemoveImpl_CustomEventRelay(&list28, &local);
 
     if (lock != 0)
@@ -3115,7 +3115,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_72a093e9e23d85592e027e0a0107e4e1_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_72a093e9(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_72a093e9(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -3137,7 +3137,7 @@ struct PreSave72a093e9 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_72a093e9<PreSave72a093e9>(PreSave72a093e9& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_72a093e9<PreSave72a093e9>(PreSave72a093e9& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -3156,7 +3156,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_72a093e9<PreSav
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -4297,14 +4297,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSTSmartPointer_BSScript_Object* key, const BSTSmartPointer_GameScript_Internal_CustomEventRelay* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTSmartPointer_BSScript_Object* aKey, const BSTSmartPointer_GameScript_Internal_CustomEventRelay* aValue);
 };
 
 // src: PC_PDB_2019 0x141317ad0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTSmartPointer_BSScript_Object* aKey, const BSTSmartPointer_GameScript_Internal_CustomEventRelay* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTSmartPointer_BSScript_Object* aKey, const BSTSmartPointer_GameScript_Internal_CustomEventRelay* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -4320,11 +4320,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CustomEventRelay(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CustomEventRelay(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pPtr, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_CustomEventRelay(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -4390,14 +4390,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntryB* sentinel;
-    bool SetAt(ScatterEntryB* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
+    bool SetAt(ScatterEntryB* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue);
 };
 
 // src: PC_PDB_2019 0x141317c50
-bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(ScatterEntryB* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntryB* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterEntryB* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) ScatterEntryB(sentinel, *aKey, *aValue);
             --freeCount;
@@ -4413,11 +4413,11 @@ bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t auiHashValue, const BS
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntryB* freeEntry = BSTScatterTableKernel_GetNewEntry_CustomEventTargets(this, entries);
+                ScatterEntryB* freeEntry = BSTScatterTableKernel_GetNewEntry_CustomEventTargets(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    ScatterEntryB* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntryB* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_CustomEventTargets((ScatterEntry*)freeEntry, (ScatterEntry*)entry->pNext, (const FixedStr*)aKey, aValue);
                         entry->pNext = freeEntry;
@@ -7207,21 +7207,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CustomEventRelay(BSTScatt
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CustomEventRelay(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CustomEventRelay(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -7257,21 +7257,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CustomEventTargets(Scatte
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSGameScriptCustomEventHandler_2(ScatterTable* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CustomEventTargets(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_CustomEventTargets(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -7377,10 +7377,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_b71d28fc0f58e163d52c746c9185a6bc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_b71d28fc_Copy(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_b71d28fc_Copy(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -7510,10 +7510,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_b71d28fc0f58e163d52c746c9185a6bc>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_b71d28fc_Move(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_b71d28fc_Move(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }

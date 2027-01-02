@@ -788,24 +788,24 @@ struct CpuBuffer
 
 struct Builder
 {
-    bool BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const CpuBuffer* source, uint32_t vertexCount, uint32_t indexCount, void* userData);
+    bool BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const CpuBuffer* apShape, uint32_t aTotalVertexes, uint32_t aTotalIndexes, void* aOutID);
 };
 
 bool BSStaticTriShapeDB_Builder_AddShape_uint64(Builder* builder, uint64_t vertexDesc, const char* data, uint32_t size,
                    uint32_t vertexCount, uint32_t indexCount, void* userData) throw();
 
 // Packs the vertices and the indices into one block and builds from it.
-bool Builder::BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const CpuBuffer* source, uint32_t aTotalVertexes, uint32_t aTotalIndexes,
+bool Builder::BSStaticTriShapeDB_Builder_AddShape_CpuBuffer(const CpuBuffer* apShape, uint32_t aTotalVertexes, uint32_t aTotalIndexes,
                                     void* aOutID)
 {
-    uint32_t vertexDataSize = (static_cast<uint32_t>(source->uiVertexDesc << 2) & 0x3C) * aTotalVertexes;
+    uint32_t vertexDataSize = (static_cast<uint32_t>(apShape->uiVertexDesc << 2) & 0x3C) * aTotalVertexes;
     uint32_t indexBufferSize = aTotalIndexes * 2;
     uint32_t dataSize = indexBufferSize + vertexDataSize;
     ScopedTempBuffer buffer(dataSize, 8);
     char* psrc = buffer.data;
-    memcpy_s(psrc, vertexDataSize, source->pVertexData, vertexDataSize);
-    memcpy_s(psrc + vertexDataSize, indexBufferSize, source->pIndexData, indexBufferSize);
-    bool result = BSStaticTriShapeDB_Builder_AddShape_uint64(this, source->uiVertexDesc, psrc, dataSize, aTotalVertexes, aTotalIndexes, aOutID);
+    memcpy_s(psrc, vertexDataSize, apShape->pVertexData, vertexDataSize);
+    memcpy_s(psrc + vertexDataSize, indexBufferSize, apShape->pIndexData, indexBufferSize);
+    bool result = BSStaticTriShapeDB_Builder_AddShape_uint64(this, apShape->uiVertexDesc, psrc, dataSize, aTotalVertexes, aTotalIndexes, aOutID);
     return result;
 }
 }   // namespace ns_BSStaticTriShapeDB_Builder_AddShape_CpuBuffer
@@ -1376,9 +1376,9 @@ bool BSStaticTriShapeDB_lambda_4336fd2a_operator_call(HandleOwner* owner, layout
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BSStaticTriShapeDB_lambda_02472ac0_operator_call(void*, void** handle)
+bool BSStaticTriShapeDB_lambda_02472ac0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -3580,8 +3580,8 @@ struct BSBTreeFile_BPTree {
     BSBTreeFile_BPTree(BSStaticTriShapeDB::Index::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSStaticTriShapeDB::Index::Pager* owner)
-    : pFPol(owner), uiActive(0), uiDepth(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSStaticTriShapeDB::Index::Pager* apFPol)
+    : pFPol(apFPol), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
@@ -4443,9 +4443,9 @@ struct Index
 bool BSBTreeFile_MemoryPager_AcquireRoot(void*, void*&, uint64_t&, uint32_t&);
 BSReadWriteLock* BSReadWriteLock_ctor(void*);
 
-void* BSStaticTriShapeDB_Index_ctor(Index* apArg1, void* apArg2)
+void* BSStaticTriShapeDB_Index_ctor(Index* apArg1, void* apPager)
 {
-    apArg1->Tr_pFPol = apArg2;
+    apArg1->Tr_pFPol = apPager;
     (&apArg1->Tr_pRoot)[0] = 0;
     *(uint64_t*)&apArg1->Tr_uiActive = 0;
     apArg1->Tr_uiRootPageIndex = 0;
@@ -8249,7 +8249,7 @@ Item* BSResource_REntryCache_AcquireIfExist_BSStaticTriShapeDB(Table* table, Key
 Item* BSResource_REntryCache_Acquire_lambda_4efdf1a5(Table* table, Key* key, GuardRef* ref) throw();
 bool BSResource_SDirectory2_Exists(void* handle, Key* key) throw();
 
-bool BSResource_EntryDBBase_GetEntry_BSStaticTriShapeDB(BSResource_EntryDBBase* self, Key* arNameID, Item** out, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BSStaticTriShapeDB(BSResource_EntryDBBase* self, Key* arNameID, Item** arpEntry, bool abCreateIfNotExist)
 {
     Item* pentry;
     if (abCreateIfNotExist)
@@ -8272,7 +8272,7 @@ bool BSResource_EntryDBBase_GetEntry_BSStaticTriShapeDB(BSResource_EntryDBBase* 
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle);
         }
     }
-    *out = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSStaticTriShapeDB

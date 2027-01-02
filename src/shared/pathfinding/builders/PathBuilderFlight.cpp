@@ -109,9 +109,9 @@ struct Cls {
     uint8_t unk00[0x10];
 };
 
-extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* arLocation, float afRadius, void* afOutHeight)
+extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* arRequest, void* arLocation, float afRadius, void* afOutHeight)
 {
-    void* r = BSPathingLocation_GetCell(&self->unk00[0x10]);
+    void* r = BSPathingLocation_GetCell(&arRequest->unk00[0x10]);
     RefCounted* rbx = *reinterpret_cast<RefCounted**>(r);
     if (rbx != nullptr) {
         _InterlockedIncrement(&rbx->refCount);
@@ -629,14 +629,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* visitor);
+    uint32_t BSTArray_ForEach_lambda_1db7676f(Visitor* functor);
 
     uint32_t* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = iSize == 0 ? 0 : pBuffer;
@@ -644,7 +644,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_1db7676f(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
+        result = functor->PathBuilderFlight_lambda_1db7676f_operator_call(&value);
         if (result != 1)
             break;
     }

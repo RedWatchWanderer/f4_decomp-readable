@@ -2384,7 +2384,7 @@ public:
 extern void* BGSRefAlias_CollType;
 
 struct TESQuest {
-    void TESQuest_ClearRefAlias(BGSRefAlias* object);
+    void TESQuest_ClearRefAlias(BGSRefAlias* apAlias);
     uint32_t TESQuest_GetAliasIndex_BGSBaseAlias(BGSRefAlias* object);
     void TESQuest_ClearAliasAtIndex(uint32_t index);
 
@@ -2393,17 +2393,17 @@ struct TESQuest {
 };
 
 // Unregisters the object unless it belongs to the global owner.
-void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* object) {
-    if (!object) {
+void TESQuest::TESQuest_ClearRefAlias(BGSRefAlias* apAlias) {
+    if (!apAlias) {
         return;
     }
-    if (*object->QType() == BGSRefAlias_CollType) {
+    if (*apAlias->QType() == BGSRefAlias_CollType) {
         return;
     }
     GlobalLock globalLock;
     {
         BSAutoWriteLock guard(&AliasAccessLock);
-        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(object);
+        uint32_t uiindex = TESQuest_GetAliasIndex_BGSBaseAlias(apAlias);
         if (uiindex != 0xffffffff) {
             TESQuest_ClearAliasAtIndex(uiindex);
         }

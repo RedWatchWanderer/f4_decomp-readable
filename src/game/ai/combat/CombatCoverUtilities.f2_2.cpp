@@ -387,27 +387,27 @@ extern "C" uint8_t CombatCoverSearchData_GetCoverHeight(CoverSearchData* search,
 extern "C" void BSTArray_Add_CoverSegment(void* output, uint16_t first, uint16_t last,
                    int coverType, uint8_t minGrade, uint8_t maxGrade);
 
-void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source,
-                   int coverType, uint16_t offset,
-                   const GradeFilter* filter,
-                   const FloatRange* range, void* output)
+void FindCoverSegments_BetweenFunctor(CoverSearchData* arSearchData, CoverData* arHeightArray,
+                   int aeCoverType, uint16_t ausStartIndex,
+                   const GradeFilter* arCheckHeightFunctor,
+                   const FloatRange* arCheckSegmentFunctor, void* arSegmentArray)
 {
-    if (CombatCoverSearchData_GetCoverHeight(search, coverType) >= 0xff)
+    if (CombatCoverSearchData_GetCoverHeight(arSearchData, aeCoverType) >= 0xff)
         return;
 
-    uint32_t flags = search->Flags;
+    uint32_t flags = arSearchData->Flags;
     uint16_t i = 0;
     uint8_t mode = static_cast<uint8_t>(flags >> 11);
 
     unsigned int supported = 1u;
     if ((mode & 1) != 0) {
-        supported = (unsigned int)(coverType >= 6);
+        supported = (unsigned int)(aeCoverType >= 6);
     } else if ((flags & 5) == 0) {
-        if (coverType < 3) return;
+        if (aeCoverType < 3) return;
     }
     if (supported == 0) return;
 
-    if (source->ucMinHeight > filter->MaxValue || source->ucMaxHeight < filter->MinValue)
+    if (arHeightArray->ucMinHeight > arCheckHeightFunctor->MaxValue || arHeightArray->ucMaxHeight < arCheckHeightFunctor->MinValue)
         return;
 
     float sum = 0.0f;
@@ -415,25 +415,25 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
     uint8_t ucminHeight = 0xff;
     uint8_t maxGrade = 0;
 
-    for (; static_cast<uint32_t>(i) < source->iSize + 1; ++i)
+    for (; static_cast<uint32_t>(i) < arHeightArray->iSize + 1; ++i)
     {
-        if (static_cast<uint32_t>(i) < source->iSize)
+        if (static_cast<uint32_t>(i) < arHeightArray->iSize)
         {
-            uint32_t indirect = source->mode >> 31;
-            CoverEntry* entries = reinterpret_cast<CoverEntry*>(&source->table);
+            uint32_t indirect = arHeightArray->mode >> 31;
+            CoverEntry* entries = reinterpret_cast<CoverEntry*>(&arHeightArray->table);
             if (!indirect)
-                entries = source->table;
+                entries = arHeightArray->table;
 
             uint8_t grade = entries[i].grade;
-            if (grade != 0 && grade >= filter->MinValue && grade <= filter->MaxValue)
+            if (grade != 0 && grade >= arCheckHeightFunctor->MinValue && grade <= arCheckHeightFunctor->MaxValue)
             {
                 bestIndex = (bestIndex < i) ? bestIndex : i;
                 ucminHeight = (ucminHeight < grade) ? ucminHeight : grade;
                 maxGrade = (maxGrade > grade) ? maxGrade : grade;
 
-                CoverEntry* weights = reinterpret_cast<CoverEntry*>(&source->table);
+                CoverEntry* weights = reinterpret_cast<CoverEntry*>(&arHeightArray->table);
                 if (!indirect)
-                    weights = source->table;
+                    weights = arHeightArray->table;
                 sum += weights[i].weight;
                 continue;
             }
@@ -441,11 +441,11 @@ void FindCoverSegments_BetweenFunctor(CoverSearchData* search, CoverData* source
 
         if (bestIndex != 0xffff)
         {
-            if (range->MinValue <= sum && sum <= range->MaxValue)
+            if (arCheckSegmentFunctor->MinValue <= sum && sum <= arCheckSegmentFunctor->MaxValue)
             {
-                BSTArray_Add_CoverSegment(output, offset + bestIndex,
-                              offset + static_cast<uint16_t>(i - 1),
-                              coverType, ucminHeight, maxGrade);
+                BSTArray_Add_CoverSegment(arSegmentArray, ausStartIndex + bestIndex,
+                              ausStartIndex + static_cast<uint16_t>(i - 1),
+                              aeCoverType, ucminHeight, maxGrade);
             }
             bestIndex = 0xffff;
             ucminHeight = 0xff;

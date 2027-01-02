@@ -4237,11 +4237,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest(CombatPtr* arObjectPtr, void* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
-    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, owner->pPointer);
-    CombatBehaviorWaitForMovementRequest_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, arObjectPtr->pPointer);
+    CombatBehaviorWaitForMovementRequest_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest
@@ -4557,10 +4557,10 @@ void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
 // src: PDB 1.10.155 (name) (one instance of a template). Runs both steps on this thread's state object, the first with
 // the flag.
-void CombatBehaviorAccessors::Finish(bool flag)
+void CombatBehaviorAccessors::Finish(bool abFailed)
 {
     ThreadState* pthread = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(pthread, flag);
+    CombatBehaviorThread_SetFailed(pthread, abFailed);
     CombatBehaviorThread_Ascend(pthread);
 }
 

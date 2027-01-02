@@ -12,10 +12,10 @@
 
 void hkaDirectionalReferenceFrame_ctor(void* apThis);
 
-void finishLoadedObjecthkaDirectionalReferenceFrame(void* apThis)
+void finishLoadedObjecthkaDirectionalReferenceFrame(void* p)
 {
-	if (apThis)
-		hkaDirectionalReferenceFrame_ctor(apThis);
+	if (p)
+		hkaDirectionalReferenceFrame_ctor(p);
 }
 
 // @f4 0x141e12b10  Havok/animation/animation/classes/reflections/hkaDirectionalReferenceFrameReflection.cpp:72

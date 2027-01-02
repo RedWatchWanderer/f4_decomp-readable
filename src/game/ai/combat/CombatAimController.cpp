@@ -3785,15 +3785,15 @@ struct RecordArray {
 
 void BSTArray_ForEach_CombatProjectileDebugData(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_CombatProjectileDebugData(RecordArray* array, bool abFreeMemory)
+void ClearArray_CombatProjectileDebugData(RecordArray* arArray, bool abFreeMemory)
 {
     DestroyFunctor functor;
-    BSTArray_ForEach_CombatProjectileDebugData(array, &functor);
-    if (array->heap.data) {
+    BSTArray_ForEach_CombatProjectileDebugData(arArray, &functor);
+    if (arArray->heap.data) {
         if (abFreeMemory) {
-            array->heap.Deallocate();
+            arArray->heap.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 }   // namespace ns_ClearArray_CombatProjectileDebugData

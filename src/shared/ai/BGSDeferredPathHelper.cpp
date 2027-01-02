@@ -1876,12 +1876,12 @@ char* BSPathManager_QInstance()
 
 // @f4 0x14000ea20  bssystem/BSTSmartPointer.h:428
 void BSPathingSolution_dtor(void*);
-void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* rc)
+void BSTSmartPointerIntrusiveRefCount_BSPathingSolution_Release(long* apPtr)
 {
-    if (!rc) return;
-    if (_InterlockedDecrement(rc) == 0) {
-        BSPathingSolution_dtor(rc);
-        MemoryManager::Instance().Deallocate(rc, false);
+    if (!apPtr) return;
+    if (_InterlockedDecrement(apPtr) == 0) {
+        BSPathingSolution_dtor(apPtr);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 

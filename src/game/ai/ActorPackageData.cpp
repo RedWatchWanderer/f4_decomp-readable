@@ -32,11 +32,11 @@ Object* GuardActorPackageData_ctor(void* memory);
 Object* PatrolActorPackageData_ctor(void* memory);
 Object* EscortActorPackageData_ctor(void* memory);
 
-Object* ActorPackageData_CreateActorPackageDataFromType(int type)
+Object* ActorPackageData_CreateActorPackageDataFromType(int aeType)
 {
     Object* result = 0;
 
-    switch (type)
+    switch (aeType)
     {
     case 2:
         if (void* memory = operator new(0x30))
@@ -122,10 +122,10 @@ bool ActorPackageData_lambda_7a6b16ce_operator_call(unsigned int* apValue, layou
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ActorPackageData_lambda_e6d13d00_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool ActorPackageData_lambda_e6d13d00_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

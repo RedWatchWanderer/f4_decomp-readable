@@ -99,9 +99,9 @@ void hkbKeyframeBonesModifier_cloneNode(uint64_t self)
 // @f4 0x141ee93f0  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:168
 void hkbRagdollModifierUtils_keyframeBonesModifierModify(void*, void*, void*);
 
-void hkbKeyframeBonesModifier_modify(void* apArg1, void* apArg2, void* apArg3)
+void hkbKeyframeBonesModifier_modify(void* apArg1, void* context, void* inOut)
 {
-    hkbRagdollModifierUtils_keyframeBonesModifierModify(apArg1, apArg3, apArg3);
+    hkbRagdollModifierUtils_keyframeBonesModifierModify(apArg1, inOut, inOut);
 }
 
 // @f4 0x141ee9400  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:148
@@ -251,14 +251,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbKeyframeBonesModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbKeyframeBonesModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ee9780  Havok/common/base/container/array/hkarray.inl:583

@@ -10,10 +10,10 @@
 
 void hknpMotionPropertiesLibrary_ctor(void* apThis);
 
-void finishLoadedObjecthknpMotionPropertiesLibrary(void* apThis)
+void finishLoadedObjecthknpMotionPropertiesLibrary(void* p)
 {
-	if (apThis)
-		hknpMotionPropertiesLibrary_ctor(apThis);
+	if (p)
+		hknpMotionPropertiesLibrary_ctor(p);
 }
 
 // @f4 0x141e06d70  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:83

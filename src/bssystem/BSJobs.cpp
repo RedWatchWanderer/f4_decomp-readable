@@ -2542,9 +2542,9 @@ extern uint32_t BSJobs_JobListLocal_JobListA_iAllocSize;
 extern BSTArrayBase BSJobs_JobListLocal_JobListA_iSize;
 extern uint32_t BSJobs_JobListLocal_RegisterLock;
 
-void BSJobs_JobListLocal_Register(JobList* record)
+void BSJobs_JobListLocal_Register(JobList* apJobList)
 {
-    JobListLocal* object = record->pJob;
+    JobListLocal* object = apJobList->pJob;
     BSFixedString* rname;
     if (object != nullptr)
     {
@@ -2588,7 +2588,7 @@ void BSJobs_JobListLocal_Register(JobList* record)
     {
         void** slot = (void**)BSJobs_JobListLocal_JobListA.data + index;
         if (slot != nullptr)
-            *slot = record;
+            *slot = apJobList;
     }
 
     _mm_mfence();

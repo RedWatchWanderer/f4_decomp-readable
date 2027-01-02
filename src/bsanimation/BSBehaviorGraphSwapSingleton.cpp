@@ -4837,19 +4837,19 @@ void BSTArray_Clear_hkbBehaviorGraph(ReferenceArray* array, bool abFreeMemory)
 
 struct ElementArray
 {
-    void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear(bool release);
+    void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
     void BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems(uint32_t first, uint32_t count);   // destroys a range of elements
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void ElementArray::BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear(bool release)
+void ElementArray::BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     if (allocator.data)
     {
         BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems(0, base.size);
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -6505,12 +6505,12 @@ hkbSymbolIdMap* hkbBehaviorGraph::getVariableIdMap() { return m_variableIdMap; }
 // src: disasm analysis - sign-extend and tail call (member function, second param)
 struct SomeClass {
     void hkMapBase_getWithDefault_uint64(int64_t);
-    void hkPointerMap_getWithDefault_hkArray(int32_t val);
+    void hkPointerMap_getWithDefault_hkArray(int32_t key);
 };
 
-void SomeClass::hkPointerMap_getWithDefault_hkArray(int32_t val)
+void SomeClass::hkPointerMap_getWithDefault_hkArray(int32_t key)
 {
-    this->hkMapBase_getWithDefault_uint64(static_cast<int64_t>(val));
+    this->hkMapBase_getWithDefault_uint64(static_cast<int64_t>(key));
 }
 
 // @f4 0x1416fc7c0  Havok/common/base/container/pointermap/hkpointermap.h:185
@@ -6561,9 +6561,9 @@ void hkPointerMap_insert_int(unsigned __int64 auiArg0, unsigned int key, unsigne
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned __int64);
 
-void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int auiArg2)
+void hkPointerMap_hkbStateMachine_int_hkContainerHeapAllocator_insert(unsigned __int64 auiArg0, unsigned __int64 key, unsigned int val)
 {
-	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, auiArg1, (int)(auiArg2));
+	hkMapBase_insert_uint64(auiArg0, hkContainerHeapAllocator_s_alloc, key, (int)(val));
 }
 
 // @f4 0x1416fc850  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:266

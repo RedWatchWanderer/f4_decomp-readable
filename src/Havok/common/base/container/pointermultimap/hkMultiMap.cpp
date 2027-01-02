@@ -539,14 +539,14 @@ struct hkMultiMap
     uint32_t m_hashMod;
 };
 
-int hkMultiMap_findNumEntries(const hkMultiMap* object, uint64_t firstKey, uint64_t val)
+int hkMultiMap_findNumEntries(const hkMultiMap* object, uint64_t key, uint64_t val)
 {
     uint32_t mask = object->m_hashMod;
     hkMultiMap_Pair* entries = object->m_elem;
     int count = 0;
-    for (uint32_t index = ((uint32_t)(firstKey >> 4) * 0x9e3779b1u) & mask; entries[index].key != -1; index = (index + 1) & mask)
+    for (uint32_t index = ((uint32_t)(key >> 4) * 0x9e3779b1u) & mask; entries[index].key != -1; index = (index + 1) & mask)
     {
-        if (entries[index].key == firstKey && entries[index].val == val)
+        if (entries[index].key == key && entries[index].val == val)
             ++count;
     }
     return count;
@@ -676,7 +676,7 @@ protected:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x1419ea8d0
-    Iterator findOrInsertKey(KEY key, VAL def)
+    Iterator findOrInsertKey(KEY key, VAL val)
     {
         if ((m_numElems + 1) * 2 > m_hashMod)
         {
@@ -697,7 +697,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }
@@ -761,7 +761,7 @@ protected:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x1419ea990
-    Iterator findOrInsertKey(KEY key, VAL def)
+    Iterator findOrInsertKey(KEY key, VAL val)
     {
         if ((m_numElems + 1) * 2 > m_hashMod)
         {
@@ -782,7 +782,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }

@@ -8,10 +8,10 @@
 
 void hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbDockingGenerator(void* apThis)
+void finishLoadedObjecthkbDockingGenerator(void* p)
 {
-	if (apThis)
-		hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbDockingGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de1bb0  Havok/behavior/behavior/classes/reflections/hkbDockingGeneratorReflection.cpp:232

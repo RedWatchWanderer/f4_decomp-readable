@@ -538,9 +538,9 @@ void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
 // @f4 0x14241dee0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:403
 void Scaleform_HeapPT_AllocLite_VisitMem(unsigned __int64, unsigned __int64, unsigned int);
 
-void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, void*, unsigned int auiArg3)
+void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __int64 visitor, void*, unsigned int catFree)
 {
-	Scaleform_HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, auiArg1, auiArg3);
+	Scaleform_HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, visitor, catFree);
 }
 
 // @f4 0x14241def0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:427

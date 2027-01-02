@@ -1093,10 +1093,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEven
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, aArg1);
     }
 }
 

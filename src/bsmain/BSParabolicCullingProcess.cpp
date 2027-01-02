@@ -493,17 +493,17 @@ struct Holder {
     char unknown000[0x1a8];
     RefObject* spBackAccumulator;
 
-    void BSParabolicCullingProcess_SetBackAccumulator(RefObject* other);
+    void BSParabolicCullingProcess_SetBackAccumulator(RefObject* apBackAccumulator);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSParabolicCullingProcess_SetBackAccumulator(RefObject* other)
+void Holder::BSParabolicCullingProcess_SetBackAccumulator(RefObject* apBackAccumulator)
 {
     RefObject* old = spBackAccumulator;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->m_uiRefCount);
-        spBackAccumulator = other;
+    if (old != apBackAccumulator) {
+        if (apBackAccumulator)
+            _InterlockedIncrement(&apBackAccumulator->m_uiRefCount);
+        spBackAccumulator = apBackAccumulator;
         if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }

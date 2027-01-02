@@ -252,10 +252,10 @@ struct Arg2
 void hkbGeneratorOutputUtils_copyGeneratorOutput(unsigned __int64, unsigned __int64);
 void BSRetargetBodyBlendUtils_generateInternal(unsigned __int64, unsigned __int64, Arg2*, unsigned __int64);
 
-void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 arContext, Arg2* apActiveChildrenOutput, unsigned __int64 arOutput)
 {
-	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
-	BSRetargetBodyBlendUtils_generateInternal(auiArg1, auiArg0, apArg2, auiArg3);
+	hkbGeneratorOutputUtils_copyGeneratorOutput(apActiveChildrenOutput->u0, arOutput);
+	BSRetargetBodyBlendUtils_generateInternal(arContext, auiArg0, apActiveChildrenOutput, arOutput);
 }
 
 // @f4 0x141f72e50  Havok/behavior/custom/generator/bsretargetbodyblend/bsretargetbodyblend.cpp:49

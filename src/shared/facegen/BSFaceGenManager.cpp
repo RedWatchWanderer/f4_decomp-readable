@@ -1388,7 +1388,7 @@ void BSFaceGenPendingHeadData::DoOnTaskFinished()
 }   // namespace ns_BSFaceGenPendingHeadData_DoOnTaskFinished
 
 // @f4 0x14067b4e0  game/ai/AIProcess.h:1380
-void* BSFaceGenManager_lambda_8a583364_ctor(void** self, void* value) { *self = value; return self; }
+void* BSFaceGenManager_lambda_8a583364_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x14067b4f0  game/ai/AIProcess.h:1380
 namespace ns_BSFaceGenManager_lambda_8a583364_operator_call {
@@ -1900,9 +1900,9 @@ bool BSFaceGenManager_lambda_57a542ab_helper_func_cdecl(ManagedObject* const& aH
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BSFaceGenManager_lambda_5003b07f_operator_call(void*, void* entry)
+bool BSFaceGenManager_lambda_5003b07f_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -3021,9 +3021,9 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted** NiPointer_BSFaceGenPendingHeadData_operator_assign(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** NiPointer_BSFaceGenPendingHeadData_operator_assign(RefCounted** apThis, RefCounted* const* arPtr)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *arPtr;
 	RefCounted* pOld = *apThis;
 	if (pOld != pNew)
 	{
@@ -4119,14 +4119,14 @@ bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t aiAttrib)
 
 // @f4 0x14067e1a0  bscore/bstlocklessqueue.h:57
 // Reasoned: the distance from a to b around a ring of the given (power-of-two) size.
-int32_t BSTLocklessQueue_LocklessQueueSize(int32_t a, int32_t b, int32_t size)
+int32_t BSTLocklessQueue_LocklessQueueSize(int32_t aiStart, int32_t aiEnd, int32_t aiSize)
 {
-    int32_t mask = size - 1;
-    int32_t istart = a & mask;
-    int32_t iend = b & mask;
+    int32_t mask = aiSize - 1;
+    int32_t istart = aiStart & mask;
+    int32_t iend = aiEnd & mask;
     if (iend >= istart)
         return iend - istart;
-    return iend - istart + size;
+    return iend - istart + aiSize;
 }
 
 // @f4 0x14067e1c0  gamebryo/corelibs/nimain/nitconvertingstrideiterator.h:170

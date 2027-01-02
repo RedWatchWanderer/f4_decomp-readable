@@ -1023,7 +1023,7 @@ void* HksCharacterBuffer::hkbInternal_hks_HksCharacterBuffer_getDataLen() {
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
 public:
-    void hkbInternal_hks_HksCharacterBuffer_setDataLen(void* object);
+    void hkbInternal_hks_HksCharacterBuffer_setDataLen(void* len);
 
     void* m_state;
     void* m_buffer;
@@ -1032,8 +1032,8 @@ public:
 };
 
 // Stores the object pointer without taking a reference.
-void RefPtrHandle::hkbInternal_hks_HksCharacterBuffer_setDataLen(void* object) {
-    m_dataLen = object;
+void RefPtrHandle::hkbInternal_hks_HksCharacterBuffer_setDataLen(void* len) {
+    m_dataLen = len;
 }
 
 // @f4 0x141a1e740  Havok/script/vm/virtualmachine/compiler/hksbuffer.cpp:82
@@ -1044,11 +1044,11 @@ struct ByteBuffer {
     uint64_t m_dataLen;
 };
 
-void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t from, uint8_t to)
+void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t orig, uint8_t dest)
 {
     for (uint64_t i = 0; i < buffer->m_dataLen; ++i) {
-        if (buffer->m_buffer[i] == from)
-            buffer->m_buffer[i] = to;
+        if (buffer->m_buffer[i] == orig)
+            buffer->m_buffer[i] = dest;
     }
 }
 
@@ -1365,12 +1365,12 @@ fail:
 }   // namespace ns_hkbInternal_hks_TrivialHash_getToken
 
 // @f4 0x141a1eac0  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:214
-uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* data, uint64_t length)
+uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* str, uint64_t strLen)
 {
     uint32_t eax = 0x3be7d3e7;
-    for (uint64_t index = 0; index < length; ++index)
+    for (uint64_t index = 0; index < strLen; ++index)
     {
-        int32_t ch = (int8_t)data[index];
+        int32_t ch = (int8_t)str[index];
         uint32_t shiftedLeft = eax << 5;
         uint32_t shiftedRight = eax >> 2;
         uint32_t sum = (uint32_t)ch + shiftedLeft + shiftedRight;

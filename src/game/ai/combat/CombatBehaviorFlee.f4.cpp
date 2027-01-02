@@ -3628,7 +3628,7 @@ public:
     void CombatBehaviorStack_CheckBuffer(uint32_t needed);
 
     template <class T, class A1>
-    ObjectPtr Allocate(A1& a1);
+    ObjectPtr Allocate(A1& arData1);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -3651,13 +3651,13 @@ public:
 // Makes room for a CombatBehaviorEnableBlackboardFlag on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEnableBlackboardFlag, CombatBlackboardFlag*>(CombatBlackboardFlag*& a1)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorEnableBlackboardFlag, CombatBlackboardFlag*>(CombatBlackboardFlag*& arData1)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorEnableBlackboardFlag) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorEnableBlackboardFlag(a1);
+    new (pBuffer + object.offset) CombatBehaviorEnableBlackboardFlag(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorEnableBlackboardFlag_CombatBlackboardFlag
@@ -3679,7 +3679,7 @@ public:
     void CombatBehaviorStack_CheckBuffer(uint32_t needed);
 
     template <class T, class A1, class A2>
-    ObjectPtr Allocate(A1& a1, A2& a2);
+    ObjectPtr Allocate(A1& arData1, A2& arData2);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -3700,13 +3700,13 @@ public:
 // Makes room for a CombatBehaviorFaceAngle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFaceAngle, float, bool>(float& a1, bool& a2)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFaceAngle, float, bool>(float& arData1, bool& arData2)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorFaceAngle) + 3) & ~3u);
     CombatBehaviorStack_CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorFaceAngle(a1, a2);
+    new (pBuffer + object.offset) CombatBehaviorFaceAngle(arData1, arData2);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFaceAngle_float_bool

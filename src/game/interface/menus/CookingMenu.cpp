@@ -759,13 +759,13 @@ inline const char* NameOf(const Named* item)
 }
 
 struct NameCompare {
-    int CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const Named* b) const;
+    int CookingMenu_lambda_67c4a64c_operator_call(const Named* apObj1, const Named* apObj2) const;
 };
 
-int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* a, const Named* b) const
+int NameCompare::CookingMenu_lambda_67c4a64c_operator_call(const Named* apObj1, const Named* apObj2) const
 {
-    const char* pfn1 = NameOf(a);
-    const char* pfn2 = NameOf(b);
+    const char* pfn1 = NameOf(apObj1);
+    const char* pfn2 = NameOf(apObj2);
     int result = 0;
     if (pfn1 && pfn2)
         result = _stricmp(pfn1, pfn2);
@@ -951,9 +951,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool CookingMenu_lambda_11b999de_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool CookingMenu_lambda_11b999de_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1485,11 +1485,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_TutorialEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<TutorialEvent>*,BSTEventSink<TutorialEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1636,21 +1636,21 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_df302c8a(Visitor* visitor);
+    uint32_t BSTArray_ForEach_lambda_df302c8a(Visitor* functor);
 
     Element* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_df302c8a(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_lambda_df302c8a(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = iSize == 0 ? 0 : pBuffer;
     Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->CookingMenu_lambda_df302c8a_operator_call(element);
+        result = functor->CookingMenu_lambda_df302c8a_operator_call(element);
         if (result != 1)
             break;
     }

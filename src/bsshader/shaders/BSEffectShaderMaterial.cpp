@@ -557,9 +557,9 @@ void BSEffectShaderMaterial::DestroyDefault()
 
 // @f4 0x142885200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSEffectShaderMaterial_lambda_96a68235_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSEffectShaderMaterial_lambda_96a68235_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -581,9 +581,9 @@ bool BSEffectShaderMaterial_lambda_96a68235_operator_call(unsigned int* apValue,
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSEffectShaderMaterial_lambda_d86eeb18_operator_call(void*, void** handle)
+bool BSEffectShaderMaterial_lambda_d86eeb18_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

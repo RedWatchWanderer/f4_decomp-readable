@@ -158,10 +158,10 @@ class CombatTacticalUtilities {
 public:
     static bool IsSuppressing(Actor*);
 };
-bool CombatTacticalUtilities::IsSuppressing(Actor* actor) {
+bool CombatTacticalUtilities::IsSuppressing(Actor* apActor) {
     CombatSuppressiveFireBehavior* psuppressiveFireBehavior = 0;
-    return actor->pCombatController &&
-        actor->pCombatController->pCombatBlackboard->Get(CombatSuppressiveFireBehaviorKey, psuppressiveFireBehavior) &&
+    return apActor->pCombatController &&
+        apActor->pCombatController->pCombatBlackboard->Get(CombatSuppressiveFireBehaviorKey, psuppressiveFireBehavior) &&
         psuppressiveFireBehavior && psuppressiveFireBehavior->hSuppressor && psuppressiveFireBehavior->m_uiRefCount >= (psuppressiveFireBehavior->hSuppressor == psuppressiveFireBehavior->hRequester ? 1u : 2u);
 }
 }   // namespace ns_CombatTacticalUtilities_IsSuppressing
@@ -1255,7 +1255,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1279,7 +1279,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x1409b73b0
 template <>
-unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>>(const BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator>& arArray, const BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arKey, const TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>>(const BSTArray<BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>, BSScrapArrayAllocator>& arArray, const BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arValue, const TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iLow = 0;
@@ -1289,7 +1289,7 @@ unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntyp
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, uiResult, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, uiResult, arbFoundExact);
         if (uiResult == (unsigned int)-1)
             uiResult = iLow;
     }

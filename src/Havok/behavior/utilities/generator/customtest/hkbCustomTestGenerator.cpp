@@ -256,8 +256,8 @@ public:
 };
 
 // src: RTTI (copy constructor of hkbCustomTestGenerator; base call targets 0x141f4b2b0)
-hkbCustomTestGenerator::hkbCustomTestGenerator(const hkbCustomTestGenerator& other)
-    : hkbCustomTestGeneratorAnnotatedTypes(other) {}
+hkbCustomTestGenerator::hkbCustomTestGenerator(const hkbCustomTestGenerator& gen)
+    : hkbCustomTestGeneratorAnnotatedTypes(gen) {}
 
 // @f4 0x141f4b4b0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:193
 namespace ns_hkbCustomTestGenerator_ctor_hkFinishLoadedObjectFlag {
@@ -407,17 +407,17 @@ signed char* hkMemoryAllocator_bufAlloc_bool(hkMemoryAllocator* object, int& req
 // @f4 0x141f4b680  Havok/common/base/container/array/hkArrayUtil.inl:52
 void hkbCustomTestGeneratorNestedTypesBase_ctor(unsigned __int64, unsigned __int64);
 
-void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
+void hkArrayUtil_constructWithArray_hkbCustomTestGeneratorNestedTypesBase(unsigned __int64 t, int n, unsigned __int64 tcopy)
 {
-    if (apArg2 > 0)
+    if (n > 0)
     {
-        unsigned __int64 cur = apArg1;
-        unsigned __int64 cur2 = (unsigned int)apArg2;
+        unsigned __int64 cur = t;
+        unsigned __int64 cur2 = (unsigned int)n;
         do
         {
             if (cur != 0)
             {
-                hkbCustomTestGeneratorNestedTypesBase_ctor(cur, (apArg3 - apArg1) + cur);
+                hkbCustomTestGeneratorNestedTypesBase_ctor(cur, (tcopy - t) + cur);
             }
             cur += 0x2c0;
             --cur2;
@@ -1409,14 +1409,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4cdc0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:349
@@ -1424,14 +1424,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorAnnotatedTypes_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorAnnotatedTypes_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4ce10  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:298
@@ -1439,14 +1439,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorBoneTypes_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorBoneTypes_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4ce60  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:130
@@ -1454,14 +1454,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorComplexTypes_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorComplexTypes_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4ceb0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:24
@@ -1469,14 +1469,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorHiddenTypes_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorHiddenTypes_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4cf00  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:285
@@ -1484,14 +1484,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorNestedTypes_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorNestedTypes_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4cf50  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:249
@@ -1499,14 +1499,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorNestedTypesBase_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorNestedTypesBase_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4cfa0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.h:38
@@ -1514,14 +1514,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCustomTestGeneratorSimpleTypes_operator_delete(GameObject* object, uint64_t index)
+void hkbCustomTestGeneratorSimpleTypes_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f4cff0  Havok/common/base/container/array/hkarray.inl:583
@@ -3358,15 +3358,15 @@ template void hkArray<hkRefPtr<ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAl
 // @f4 0x141f4ffd0  Havok/common/base/container/array/hkarray.inl:99
 void hkbCustomTestGeneratorNestedTypesBase_operator_assign(unsigned __int64, unsigned __int64);
 
-void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)
+void hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copy(unsigned __int64 dst, unsigned __int64 src, int n)
 {
-    if (apArg3 > 0)
+    if (n > 0)
     {
-        unsigned __int64 cur = apArg1;
-        unsigned __int64 cur2 = (unsigned int)apArg3;
+        unsigned __int64 cur = dst;
+        unsigned __int64 cur2 = (unsigned int)n;
         do
         {
-            hkbCustomTestGeneratorNestedTypesBase_operator_assign(cur, (apArg2 - apArg1) + cur);
+            hkbCustomTestGeneratorNestedTypesBase_operator_assign(cur, (src - dst) + cur);
             cur += 0x2c0;
             --cur2;
         } while ((cur2) != 0);

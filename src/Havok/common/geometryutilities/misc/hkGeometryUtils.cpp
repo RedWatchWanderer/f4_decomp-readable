@@ -1512,10 +1512,10 @@ struct BSSortLess
 void hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs(void* apData, int start, int end, BSSortLess less);
 
 // src: PC_PDB_2019 0x141835b30
-void hkAlgorithm_quickSort_weldVerticesVirtualNs(void* apData, int count, BSSortLess less)
+void hkAlgorithm_quickSort_weldVerticesVirtualNs(void* pArr, int iSize, BSSortLess cmpLess)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs(apData, 0, count - 1, less);
+    if (iSize > 1)
+        hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs(pArr, 0, iSize - 1, cmpLess);
 }
 
 // @f4 0x141835b50  Havok/common/base/algorithm/sort/hkSort.inl:143

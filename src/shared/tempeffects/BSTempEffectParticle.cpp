@@ -2689,14 +2689,14 @@ void BGSParticleObjectCloneTask::BGSParticleObjectCloneTask_MarkAsAddedToBackgro
 
 // @f4 0x140736d50  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_NiAVObject(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_NiAVObject(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 
@@ -2849,16 +2849,16 @@ bool BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet(BSTBTreePolicy* tree, const
 // @f4 0x140737090  bscore/bstbtree.h:883
 struct Slot;
 
-void BSTBTreePolicy_ShiftRight_NiAVObject(Slot** slots, uint32_t first, uint32_t last)
+void BSTBTreePolicy_ShiftRight_NiAVObject(Slot** apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    const uint32_t count = last - first;
+    const uint32_t count = auiEnd - auiStart;
     if (count != 0)
     {
-        const size_t index = first;
-        const size_t bytes = count * sizeof(*slots);
-        Slot** source = slots + index;
+        const size_t index = auiStart;
+        const size_t bytes = count * sizeof(*apNode);
+        Slot** source = apNode + index;
         memmove_s(source + 1, bytes, source, bytes);
-        memmove_s(slots + (index + 8), bytes, slots + (index + 7), bytes);
+        memmove_s(apNode + (index + 8), bytes, apNode + (index + 7), bytes);
     }
 }
 

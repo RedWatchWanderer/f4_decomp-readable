@@ -584,25 +584,25 @@ struct MagicHeadersInfo {
 }
 
 // Splits the 4 KB region at base into an aligned page with head/tail guards and a header placement.
-void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, Scaleform::HeapMH::MagicHeadersInfo* layout) {
-    uint64_t page = (base + 0xfff) & ~static_cast<uint64_t>(0xfff);
-    uint64_t start = (base + 0xf) & ~static_cast<uint64_t>(0xf);
-    uint64_t end = (base + 0x1000) & ~static_cast<uint64_t>(0xf);
-    layout->Header1 = 0;
-    layout->Header2 = 0;
+void Scaleform_HeapMH_GetMagicHeaders(uint64_t pageStart, Scaleform::HeapMH::MagicHeadersInfo* headers) {
+    uint64_t page = (pageStart + 0xfff) & ~static_cast<uint64_t>(0xfff);
+    uint64_t start = (pageStart + 0xf) & ~static_cast<uint64_t>(0xf);
+    uint64_t end = (pageStart + 0x1000) & ~static_cast<uint64_t>(0xf);
+    headers->Header1 = 0;
+    headers->Header2 = 0;
     uint64_t head = page - start;
     if (head > 0x10) {
-        layout->Header1 = page - 0x10;
+        headers->Header1 = page - 0x10;
     }
     uint64_t tail = end - page;
     if (tail > 0x10) {
-        layout->Header2 = page;
+        headers->Header2 = page;
     }
-    layout->BitSet = head > tail ? page - 0x50 : page + 0x10;
-    layout->AlignedStart = start;
-    layout->AlignedEnd = end;
-    layout->Bound = page;
-    layout->unused = 0;
+    headers->BitSet = head > tail ? page - 0x50 : page + 0x10;
+    headers->AlignedStart = start;
+    headers->AlignedEnd = end;
+    headers->Bound = page;
+    headers->unused = 0;
 }
 
 // @f4 0x14211e910  Scaleform/kernel/heapmh/HeapMH_Root.cpp:184

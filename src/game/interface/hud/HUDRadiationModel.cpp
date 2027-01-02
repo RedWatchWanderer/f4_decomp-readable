@@ -1172,9 +1172,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, layout::BSResource_Entry_NiNode* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, value->pEntry, *key);
+bool HUDRadiationModel_lambda_ed003c11_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1324,9 +1324,9 @@ bool HUDRadiationModel_lambda_82d5110b_helper_func_cdecl(ManagedObject* const& a
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDRadiationModel_lambda_845e3efa_operator_call(void*, void** handle)
+bool HUDRadiationModel_lambda_845e3efa_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -1628,16 +1628,16 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(BSTAr
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount
 
 // @f4 0x140aac540  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arr, const uint64_t* key, uint32_t start,
+uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<PlayerRadiationDamageData,PlayerRadiationDamageData>& arFunctor)
 {
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 136);
+    uint32_t isize = *reinterpret_cast<uint32_t*>(arArray + 136);
     uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -1739,7 +1739,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -1766,7 +1766,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x140aac600
 template <>
-unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>, float>(const BSTArray<float, BSTSmallArrayHeapAllocator<104>>& arArray, const float& arKey, const ArrayQuickSortFunctor<float>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>, float>(const BSTArray<float, BSTSmallArrayHeapAllocator<104>>& arArray, const float& arValue, const ArrayQuickSortFunctor<float>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iLow = 0;
@@ -1776,7 +1776,7 @@ unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BS
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, uiResult, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, uiResult, arbFoundExact);
         if (uiResult == (unsigned int)-1)
             uiResult = iLow;
     }
@@ -1871,11 +1871,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Curren
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 void* BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadiationSourceCount(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CurrentRadiationSourceCount(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadiationSourceCount, aArg1);
     }
 }
 

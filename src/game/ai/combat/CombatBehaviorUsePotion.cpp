@@ -39,10 +39,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorUsePotion_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorUsePotion_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -56,19 +56,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool CombatBehaviorUsePotion_lambda_3763db3e_operator_call(void*** self, void** other)
+bool CombatBehaviorUsePotion_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1411d71a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorUsePotion_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorUsePotion_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -623,9 +623,9 @@ bool CombatBehaviorUsePotion_lambda_853ffc55_operator_call(unsigned int* apValue
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatBehaviorUsePotion_lambda_76e146c1_operator_call(void*, void** handle)
+bool CombatBehaviorUsePotion_lambda_76e146c1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1292,14 +1292,14 @@ void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 
 // Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
 struct BehaviorTreeNode {
-    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort(BehaviorThread* thread);
+    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort(BehaviorThread* apThread);
 };
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort(BehaviorThread* apThread)
 {
-    CombatBehaviorContext_CombatBehaviorContextMagic_Abort(thread->stack + thread->frameOffset);
+    CombatBehaviorContext_CombatBehaviorContextMagic_Abort(apThread->stack + apThread->frameOffset);
 }
 
 // @f4 0x1411d86f0  game/ai/combat/CombatBehaviorTreeNode.inl:48
@@ -1552,10 +1552,10 @@ struct OffsetTableOwner {
 };
 
 // src: the function's name is not known. Returns the table's base plus the offset of the owner's entry.
-uint8_t* CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass(OffsetTableOwner* owner)
+uint8_t* CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass(OffsetTableOwner* apThread)
 {
-    OffsetTable* table = owner->ContextPtr_pThread;
-    uint64_t index = owner->index;
+    OffsetTable* table = apThread->ContextPtr_pThread;
+    uint64_t index = apThread->index;
     OffsetTableEntry* entries = (table->flags & 0x80000000) ? reinterpret_cast<OffsetTableEntry*>(&table->entries)
                                                             : table->entries;
     return table->Stack_pBuffer + entries[static_cast<uint32_t>(index)].offset;
@@ -1657,8 +1657,8 @@ void CreateContextNode_UsePotion_SyncThreadSlot() { CombatBehaviorController_pCu
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextUsePotion
 
 // @f4 0x1411d8d20  game/ai/combat/CombatBehaviorTreeNode.inl:319
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion(void *, const CombatBehaviorTreeNode* object) {
-  const CombatBehaviorTreeNode* bytes = object;
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextUsePotion(void *, const CombatBehaviorTreeNode* apNode) {
+  const CombatBehaviorTreeNode* bytes = apNode;
   return bytes->uiChildCount == 1;
 }
 

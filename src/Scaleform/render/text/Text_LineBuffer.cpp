@@ -13,9 +13,9 @@
 // @f4 0x1423e8f50  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_LineBuffer_Line(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_LineBuffer_Line(void** arr, void* val, void* less)
 {
-	Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_LineBuffer_Line(arr, 0, arr[1], val, less);
 }
 
 // @f4 0x1423e8f70  Scaleform/kernel/sf_alg.h:564
@@ -104,19 +104,19 @@ template UPInt LowerBoundSliced<ArrayLH<Render::Text::LineBuffer::Line*, 2, Arra
 }   // namespace ns_Scaleform_Alg_LowerBoundSliced_LineBuffer_Line
 
 // @f4 0x1423e9030  Scaleform/kernel/sf_alg.h:515
-extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, int64_t hi, float* key, int (*cmp)(void*, float));
+extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* arr, int64_t start, int64_t end, float* val, int (*less)(void*, float));
 
-extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, int64_t hi, float* key, int (*cmp)(void*, float))
+extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* arr, int64_t start, int64_t end, float* val, int (*less)(void*, float))
 {
-    int64_t count = hi - lo;
-    int64_t pos = lo;
+    int64_t count = end - start;
+    int64_t pos = start;
     if (count > 0) {
         do {
-            void** data = *reinterpret_cast<void***>(self);
-            float k = *key;
+            void** data = *reinterpret_cast<void***>(arr);
+            float k = *val;
             int64_t half = count >> 1;
             int64_t mid = half + pos;
-            if (cmp(data[mid], k)) {
+            if (less(data[mid], k)) {
                 pos = mid + 1;
                 count += (-1 - half);
             } else {
@@ -709,10 +709,10 @@ LineBuffer::GlyphIterator LineBuffer::Line::Begin(const Highlighter* phighlighte
 
 // @f4 0x1423e97d0  Scaleform/render/text/Text_LineBuffer.cpp:240
 // Byte offset of the index's slot past a header.
-uint64_t Scaleform_Render_Text_LineBuffer_CalcLineSize(uint32_t count, uint32_t index, int wide)
+uint64_t Scaleform_Render_Text_LineBuffer_CalcLineSize(uint32_t glyphCount, uint32_t formatDataElementsCount, int lineType)
 {
-    uint32_t size = count * 8 + 0xb + (wide == 0 ? 0x1a : 0x26);
-    return ((uint64_t)size & ~7u) + (uint64_t)index * 8;
+    uint32_t size = glyphCount * 8 + 0xb + (lineType == 0 ? 0x1a : 0x26);
+    return ((uint64_t)size & ~7u) + (uint64_t)formatDataElementsCount * 8;
 }
 
 // @f4 0x1423e9800  Scaleform/kernel/sf_array.h:457
@@ -1550,15 +1550,15 @@ extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(LineBuffer* self, u
 
 // @f4 0x1423ead10  Scaleform/render/text/Text_LineBuffer.cpp:231
 
-extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine_2(TargetStruct* self, uint32_t index)
+extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine_2(TargetStruct* self, uint32_t lineIdx)
 {
-    if (index >= self->unk08)
+    if (lineIdx >= self->unk08)
     {
         return 0;
     }
 
     uint64_t* array = (uint64_t*)self->unk00;
-    return array[index];
+    return array[lineIdx];
 }
 
 // @f4 0x1423ead30  Scaleform/render/text/Text_LineBuffer.cpp:453
@@ -3413,10 +3413,10 @@ struct ValueObject
 };
 
 // Stores a new value and records that it changed.
-void Scaleform_Render_Text_LineBuffer_SetFirstVisibleLine(ValueObject* object, uint32_t value)
+void Scaleform_Render_Text_LineBuffer_SetFirstVisibleLine(ValueObject* object, uint32_t line)
 {
     uint32_t* valueSlot = &object->value;
-    *valueSlot = value;
+    *valueSlot = line;
     object->Geom_Flags |= 1;
 }
 
@@ -3441,9 +3441,9 @@ struct Record
     float Geom_VisibleRect_y2;
     int Geom_HScrollOffset;
 };
-void Scaleform_Render_Text_LineBuffer_SetHScrollOffset(Record* record, int value)
+void Scaleform_Render_Text_LineBuffer_SetHScrollOffset(Record* record, int offset)
 {
-    record->Geom_HScrollOffset = value;
+    record->Geom_HScrollOffset = offset;
 }
 
 // @f4 0x1423ebde0  Scaleform/render/Render_TextLayout.h:241

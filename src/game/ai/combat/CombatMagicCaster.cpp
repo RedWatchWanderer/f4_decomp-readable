@@ -59,10 +59,10 @@ struct lambda_3917b636 { int aeNewPriority; };   // the members used here
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatMagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool CombatMagicCaster_lambda_3917b636_operator_call(lambda_3917b636* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, apValue->aeNewPriority);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, apValue->aeNewPriority);
 	return false;
 }
 }   // namespace ns_CombatMagicCaster_lambda_3917b636_operator_call
@@ -2862,7 +2862,7 @@ struct CombatInventoryItemMagic {
     EffectItem* pEffect;
 };
 
-extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, const CombatInventoryItemMagic* apMagicItem)
+extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* apCombatController, const CombatInventoryItemMagic* apMagicItem)
 {
     void* rax = apMagicItem->pEffect;
     void* rdx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x10);
@@ -2871,7 +2871,7 @@ extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, c
     float buf[2];
     buf[0] = AITimer_fTimer;
     buf[1] = frestrictTime;
-    CombatBlackboard_Set_AITimer(self->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, buf);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, buf);
 }
 }   // namespace ns_CombatMagicCasterRestore_Unequip
 
@@ -3067,10 +3067,10 @@ extern float AITimer_fTimer;
 extern char MagicSummonRestrictionTimerKey[];
 void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 
-void CombatMagicCasterSummon_NotifyStopCast(void*, CombatController* apArg1)
+void CombatMagicCasterSummon_NotifyStopCast(void*, CombatController* apCombatController)
 {
 	AITimer kLocal10;
-	unsigned __int64 u582 = apArg1->pCombatBlackboard;
+	unsigned __int64 u582 = apCombatController->pCombatBlackboard;
 	kLocal10.fStartTime = AITimer_fTimer;
 	kLocal10.fTargetTime = 30.0f;
 	CombatBlackboard_Set_AITimer(u582, MagicSummonRestrictionTimerKey, &kLocal10);
@@ -3347,14 +3347,14 @@ extern char MagicStaggerRestrictionTimerKey;
 // The stagger reaction of a combat magic caster.  src: RTTI
 class CombatMagicCasterStagger {
 public:
-    void NotifyStopCast(const CombatController* state);
+    void NotifyStopCast(const CombatController* apCombatController);
 };
 
 // Picks a random stagger strength and sends it with the fixed direction to the actor's graph.
-void CombatMagicCasterStagger::NotifyStopCast(const CombatController* state) {
+void CombatMagicCasterStagger::NotifyStopCast(const CombatController* apCombatController) {
     float strength = BSRandom_Float(fCombatMagicStaggerRestrictTimeMin_uValue_str, fCombatMagicStaggerRestrictTimeMax_uValue_str);
     float values[2] = { AITimer_fTimer, strength };
-    CombatBlackboard_Set_AITimer(state->pCombatBlackboard, &MagicStaggerRestrictionTimerKey, values);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicStaggerRestrictionTimerKey, values);
 }
 }   // namespace ns_CombatMagicCasterStagger_NotifyStopCast
 
@@ -3588,10 +3588,10 @@ struct CombatController { char pad[0x58]; void* pCombatBlackboard; };
 // Applies a disarm effect to the caster held by the source object.
 void CombatBlackboard_Set_AITimer(void* caster, const char* keyword, float* values);
 
-void CombatMagicCasterDisarm_NotifyStopCast(void* /*self*/, CombatController* source)
+void CombatMagicCasterDisarm_NotifyStopCast(void* /*self*/, CombatController* apCombatController)
 {
     float values[2] = { AITimer_fTimer, fCombatMagicDisarmRestrictTime_uValue_str };
-    CombatBlackboard_Set_AITimer(source->pCombatBlackboard, &MagicDisarmRestrictionTimerKey, values);
+    CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicDisarmRestrictionTimerKey, values);
 }
 }   // namespace ns_CombatMagicCasterDisarm_NotifyStopCast
 

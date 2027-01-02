@@ -972,7 +972,7 @@ struct SearchTable
     uint64_t keys[1];
 };
 
-int64_t Scaleform_SysAllocMapper_binarySearch(SearchTable* table, uint64_t key)
+int64_t Scaleform_SysAllocMapper_binarySearch(SearchTable* table, uint64_t ptr)
 {
     int64_t count = ((Scaleform::SysAllocMapper*)table)->NumSegments;
     int64_t low = 0;
@@ -981,7 +981,7 @@ int64_t Scaleform_SysAllocMapper_binarySearch(SearchTable* table, uint64_t key)
     {
         int64_t half = count >> 1;
         int64_t mid = half + low;
-        if (table->keys[mid * 3] < key)
+        if (table->keys[mid * 3] < ptr)
         {
             low = mid + 1;
             count = count - half - 1;

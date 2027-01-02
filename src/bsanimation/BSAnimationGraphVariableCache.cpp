@@ -306,12 +306,12 @@ struct BSAnimationGraphVariableCache
 };
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-bool BSAnimationGraphVariableCache::GetGraphVariable(uint32_t graphVarId, uint32_t* out)
+bool BSAnimationGraphVariableCache::GetGraphVariable(uint32_t aGraphVarId, uint32_t* arOut)
 {
-    uint32_t* object = this->VariableQuickLookupA_pBuffer[graphVarId];
+    uint32_t* object = this->VariableQuickLookupA_pBuffer[aGraphVarId];
     if (object != NULL)
     {
-        *out = *object;
+        *arOut = *object;
         return true;
     }
     return false;

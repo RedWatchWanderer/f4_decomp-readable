@@ -1151,16 +1151,16 @@ struct AIProcess_SetTryTalkAmount_Data
 // Reasoned: updates the 16-bit value of the optional data at 0x10.
 struct AIProcess_SetTryTalkAmount_Owner
 {
-    void AIProcess_SetTryTalkAmount(uint16_t v);
+    void AIProcess_SetTryTalkAmount(uint16_t auiAmount);
 
     uint8_t        unk00[0x10];
     AIProcess_SetTryTalkAmount_Data* data; // 0x10
 };
 
-void AIProcess_SetTryTalkAmount_Owner::AIProcess_SetTryTalkAmount(uint16_t v)
+void AIProcess_SetTryTalkAmount_Owner::AIProcess_SetTryTalkAmount(uint16_t auiAmount)
 {
     if (data)
-        data->uiTryTalk = v;
+        data->uiTryTalk = auiAmount;
 }
 
 // @f4 0x140e35fd0  game/ai/AIProcess_High.cpp:2220
@@ -3573,13 +3573,13 @@ struct AIProcess_ModHelloTimer_Target
     float* pHigh;
 };
 
-extern "C" void AIProcess_ModHelloTimer(AIProcess_ModHelloTimer_Target* self, float value)
+extern "C" void AIProcess_ModHelloTimer(AIProcess_ModHelloTimer_Target* self, float afTimer)
 {
     float* target = self->pHigh;
     if (target != nullptr)
     {
         float* offset_ptr = reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(target) + 0x3fc);
-        *offset_ptr += value;
+        *offset_ptr += afTimer;
     }
 }
 
@@ -4807,10 +4807,10 @@ struct Container {
     TargetObject* pHigh;
 };
 
-void AIProcess_SetHeadTrackChangeTimer(Container* self, float value) {
+void AIProcess_SetHeadTrackChangeTimer(Container* self, float afTimer) {
     TargetObject* target = self->pHigh;
     if (target)
-        target->fHeadTrackTargetTimer = value;
+        target->fHeadTrackTargetTimer = afTimer;
 }
 
 // @f4 0x140e3a470  game/ai/AIProcess_High.cpp:4178
@@ -5745,7 +5745,7 @@ void AIProcess::AIProcess_SetCommandType(uint32_t aeType)
 // @f4 0x140e3b0f0  game/ai/AIProcess_High.cpp:5611
 unsigned char AIProcess_IsPackageDone(__int64, __int64, int);
 
-unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int64 value)
+unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int64 arActor)
 {
     unsigned int value2;
     __int64 ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
@@ -5757,7 +5757,7 @@ unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int6
                     if (value2 == 11) goto done;
                     if (value2 != 12) return 0;
                 }
-                return AIProcess_IsPackageDone(obj, value, value2) == 0;
+                return AIProcess_IsPackageDone(obj, arActor, value2) == 0;
             }
             done:
             return 1;
@@ -5959,7 +5959,7 @@ void ExtraDataList_SetExtraFlag(__int64, int, int);
 void BGSDynamicPersistenceManager_PromoteReference(__int64, __int64, __int64);
 void BGSDynamicPersistenceManager_DemoteReference(__int64, __int64, __int64, int);
 
-void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 value2)
+void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 apTarget, __int64 apActor)
 {
     __int64 retrieveTarget;
     __int64 ptr3;
@@ -5974,17 +5974,17 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
             ptr3 = ((VObject*)retrieveTarget)->IsReference();
             if (ptr3 != 0) {
                 ExtraDataList_SetExtraFlag(*(__int64*)(ptr3 + 0x100), (unsigned int)(0 + 2), 0);
-                BGSDynamicPersistenceManager_DemoteReference(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, ptr3, value2, 0);
+                BGSDynamicPersistenceManager_DemoteReference(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, ptr3, apActor, 0);
             }
         }
-        *(__int64*)((char*)*(__int64 *)&((fields::AIProcess *)obj)->pHigh + 0x560) = value;
+        *(__int64*)((char*)*(__int64 *)&((fields::AIProcess *)obj)->pHigh + 0x560) = apTarget;
         ptr4 = (__int64)((HighProcessData*)((fields::AIProcess *)obj)->pHigh)->pRetrieveTarget;
         if (ptr4 != 0) {
             if (((VObject2*)ptr4)->IsReference() != 0) {
                 highProcess = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
                 value3 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
                 retrieveTarget2 = (__int64)((HighProcessData*)highProcess)->pRetrieveTarget;
-                BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)retrieveTarget2)->IsReference(), value2);
+                BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)retrieveTarget2)->IsReference(), apActor);
             }
         }
     }
@@ -6419,7 +6419,7 @@ struct SomeOwner
     SomeData* pHigh;
 };
 
-void AIProcess_AddDynamicIdleCRCImpl(SomeOwner* owner, uint32_t value)
+void AIProcess_AddDynamicIdleCRCImpl(SomeOwner* owner, uint32_t auiCRC)
 {
     SomeData* data = owner->pHigh;
     if (data != 0)
@@ -6427,7 +6427,7 @@ void AIProcess_AddDynamicIdleCRCImpl(SomeOwner* owner, uint32_t value)
         data->uiCRCA_2 = data->uiCRCA_1;
         data = owner->pHigh;
         data->uiCRCA_1 = data->field190;
-        owner->pHigh->field190 = value;
+        owner->pHigh->field190 = auiCRC;
     }
 }
 
@@ -7195,10 +7195,10 @@ struct ControlledObjectOwner
 };
 
 // src: reasoned name (forwards a float to the owned data when present)
-void AIProcess_SetEvalTimer(ControlledObjectOwner* owner, float value)
+void AIProcess_SetEvalTimer(ControlledObjectOwner* owner, float afTime)
 {
     if (owner->pHigh)
-        owner->pHigh->fPackageEvalTimer = value;
+        owner->pHigh->fPackageEvalTimer = afTime;
 }
 
 // @f4 0x140e3bfc0  game/ai/AIProcess_High.cpp:7142
@@ -8582,7 +8582,7 @@ BSSoundHandle* AIProcess::AIProcess_GetSoundHandle(int32_t aeType) const
 
 // @f4 0x140e3cb40  game/ai/AIProcess_High.cpp:7791
 extern "C" {
-    void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t edx_val, void* r8_ptr);
+    void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t aeType, void* aSound);
 }
 
 struct AIProcess_SetSoundHandle_RCX
@@ -8591,14 +8591,14 @@ struct AIProcess_SetSoundHandle_RCX
     void* r9_ptr;
 };
 
-extern "C" void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t edx_val, void* r8_ptr)
+extern "C" void AIProcess_SetSoundHandle(void* rcx_ptr, int32_t aeType, void* aSound)
 {
     AIProcess_SetSoundHandle_RCX* self = (AIProcess_SetSoundHandle_RCX*)rcx_ptr;
     void* r9_val = self->r9_ptr;
     if (r9_val != nullptr)
     {
-        uint64_t rax_val = *(uint64_t*)r8_ptr;
-        int64_t offset = (int64_t)edx_val * 8 + 0x3cc;
+        uint64_t rax_val = *(uint64_t*)aSound;
+        int64_t offset = (int64_t)aeType * 8 + 0x3cc;
         uint64_t* target = (uint64_t*)((uint8_t*)r9_val + offset);
         target[0] = rax_val;
     }
@@ -12117,16 +12117,16 @@ struct AIProcess_ModNumberGuardsArresting_Data
 // Reasoned: adds to the total of the optional data at 0x10.
 struct AIProcess_ModNumberGuardsArresting_Owner
 {
-    void AIProcess_ModNumberGuardsArresting(int32_t amount);
+    void AIProcess_ModNumberGuardsArresting(int32_t ivalue);
 
     uint8_t             unk00[0x10];
     AIProcess_ModNumberGuardsArresting_Data* data; // 0x10
 };
 
-void AIProcess_ModNumberGuardsArresting_Owner::AIProcess_ModNumberGuardsArresting(int32_t amount)
+void AIProcess_ModNumberGuardsArresting_Owner::AIProcess_ModNumberGuardsArresting(int32_t ivalue)
 {
     if (data)
-        data->iNumberGuardsPursuing += amount;
+        data->iNumberGuardsPursuing += ivalue;
 }
 
 // @f4 0x140e43f70  game/ai/AIProcess_High.cpp:8221
@@ -12371,7 +12371,7 @@ struct AIProcess_SkipFadeIn_Struct {
     uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_SkipFadeIn(AIProcess_SkipFadeIn_Struct* self, void* obj)
+extern "C" void AIProcess_SkipFadeIn(AIProcess_SkipFadeIn_Struct* self, void* apActor)
 {
     uint8_t* p = self->pHigh;
     if (p == nullptr) {
@@ -12385,10 +12385,10 @@ extern "C" void AIProcess_SkipFadeIn(AIProcess_SkipFadeIn_Struct* self, void* ob
     *reinterpret_cast<uint32_t*>(p + 0x224) = 0x3F800000;
     uint8_t* q = self->pHigh;
     *reinterpret_cast<uint32_t*>(q + 0x220) = 0;
-    void** vtable = *reinterpret_cast<void***>(obj);
+    void** vtable = *reinterpret_cast<void***>(apActor);
     typedef void (*Func)(void*);
     Func f = reinterpret_cast<Func>(vtable[0x7D8 / 8]);
-    f(obj);
+    f(apActor);
 }
 
 // @f4 0x140e45170  game/ai/AIProcess_High.cpp:8650
@@ -13757,10 +13757,10 @@ struct HandlerOwner
 };
 
 // description (ours): (stores the handler on the target when one is attached)
-void AIProcess_SetCurrentProcessIdle(HandlerOwner* owner, void* handler)
+void AIProcess_SetCurrentProcessIdle(HandlerOwner* owner, void* apIdle)
 {
     if (owner->pHigh)
-        owner->pHigh->pIdleToPlay = handler;
+        owner->pHigh->pIdleToPlay = apIdle;
 }
 
 // @f4 0x140e46070  game/ai/AIProcess_High.cpp:9147
@@ -13799,12 +13799,12 @@ struct AIProcess_SetCurrentProcessIdleTarget_Target
     uint64_t CurrentPackage_PackageLock;
 };
 
-extern "C" void AIProcess_SetCurrentProcessIdleTarget(AIProcess_SetCurrentProcessIdleTarget_Target* self, uint32_t* val_rdx)
+extern "C" void AIProcess_SetCurrentProcessIdleTarget(AIProcess_SetCurrentProcessIdleTarget_Target* self, uint32_t* ahRef)
 {
     void* r8_val = self->pHigh;
     if (r8_val != nullptr)
     {
-        uint32_t rdx_val = *val_rdx;
+        uint32_t rdx_val = *ahRef;
         int32_t* target = (int32_t*)r8_val;
         target[0x428 / 4] = rdx_val;
     }
@@ -14909,9 +14909,9 @@ extern void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void *compone
 extern uint8_t FixedStrings_strMovementDirection;
 
 // src: reasoned update of a reference property from its active motion state.
-void AIProcess_UpdatePassByCameraEffects(const layout::AIProcess* capture, void *reference) {
+void AIProcess_UpdatePassByCameraEffects(const layout::AIProcess* capture, void *apActor) {
   if (capture->pHigh) {
-    uint8_t *data = static_cast<uint8_t *>(reference);
+    uint8_t *data = static_cast<uint8_t *>(apActor);
     void *motion = data + 0x128;
     uint32_t mode = (*reinterpret_cast<const uint32_t *>(
                          static_cast<const uint8_t *>(motion) + 8) >>
@@ -15298,16 +15298,16 @@ struct FlagHolder {
 };
 
 // Reports the two flags of the held object.  src: reasoned name
-void AIProcess_GetLastGraphMotionVariables(FlagHolder* self, bool* first, bool* second)
+void AIProcess_GetLastGraphMotionVariables(FlagHolder* self, bool* arbIsAllowingRotation, bool* arbIsGraphDriven)
 {
     FlagObject* object = self->pHigh;
-    *first = object && object->bLastGraphAllowRotation;
+    *arbIsAllowingRotation = object && object->bLastGraphAllowRotation;
 
     FlagObject* object2 = self->pHigh;
     if (object2 && object2->bLastGraphDriven)
-        *second = true;
+        *arbIsGraphDriven = true;
     else
-        *second = false;
+        *arbIsGraphDriven = false;
 }
 
 // @f4 0x140e47b70  game/ai/AIProcess_High.cpp:10277
@@ -15317,15 +15317,15 @@ struct AIProcess_SetLastGraphMotionVariables_Struct {
     uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_SetLastGraphMotionVariables(AIProcess_SetLastGraphMotionVariables_Struct* self, uint8_t val_dl, uint8_t val_r8b)
+extern "C" void AIProcess_SetLastGraphMotionVariables(AIProcess_SetLastGraphMotionVariables_Struct* self, uint8_t abIsAllowingRotation, uint8_t abIsGraphDriven)
 {
     uint8_t* p = self->pHigh;
 
     if (p != nullptr)
     {
-        p[0x58e] = val_dl;
+        p[0x58e] = abIsAllowingRotation;
         p = self->pHigh;
-        p[0x58f] = val_r8b;
+        p[0x58f] = abIsGraphDriven;
     }
 }
 
@@ -15344,12 +15344,12 @@ float AIProcess_GetAbsorbTimer(const float* const* pointers) {
 // name: clamp >= 0 store
 
 // description (ours): (stores a clamped-to-nonnegative float into a node's field when the node exists)
-void AIProcess_SetAbsorbTimer(layout::AIProcess* self, float value)
+void AIProcess_SetAbsorbTimer(layout::AIProcess* self, float afValue)
 {
     HighProcessData* node = self->pHigh;
     if (node) {
-        value = BSMAX(value, 0.0f);
-        node->fAbsorbVisualTimer = value;
+        afValue = BSMAX(afValue, 0.0f);
+        node->fAbsorbVisualTimer = afValue;
     }
 }
 
@@ -17243,7 +17243,7 @@ struct AIProcess
     HighProcessData* pHigh; // +0x10
 };
 
-void AIProcess_QueuePlayerActivation(void* pThis, unsigned char flag, void* pSrc)
+void AIProcess_QueuePlayerActivation(void* pThis, unsigned char abForceGreet, void* apTopicInfo)
 {
     void* pTarget = reinterpret_cast<void*&>(reinterpret_cast<fields::AIProcess*>(pThis)->pHigh);
     if (pTarget == 0)
@@ -17251,12 +17251,12 @@ void AIProcess_QueuePlayerActivation(void* pThis, unsigned char flag, void* pSrc
         return;
     }
 
-    if (pSrc != 0)
+    if (apTopicInfo != 0)
     {
-        reinterpret_cast<::HighProcessData*>(pTarget)->uiActivateTopicID = reinterpret_cast<TESTopicInfo*>(pSrc)->iFormID;
+        reinterpret_cast<::HighProcessData*>(pTarget)->uiActivateTopicID = reinterpret_cast<TESTopicInfo*>(apTopicInfo)->iFormID;
     }
 
-    *(unsigned char*)((char*)reinterpret_cast<void*&>(reinterpret_cast<fields::AIProcess*>(pThis)->pHigh) + 0x582) = flag;
+    *(unsigned char*)((char*)reinterpret_cast<void*&>(reinterpret_cast<fields::AIProcess*>(pThis)->pHigh) + 0x582) = abForceGreet;
     ((HighProcessData*)(((AIProcess*)pThis)->pHigh))->bQueuedActivation = 1;
 }
 

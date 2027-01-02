@@ -1578,9 +1578,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* handle)
+bool BGSGameScriptLOSEventHandler_lambda_5d1cd3e5_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
@@ -1772,18 +1772,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptLOSEventHandler(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -3508,15 +3508,15 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_LOSEventData(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_LOSEventData(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xFFFFFFFF) {
         Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->uiRefCount));
+            *slot = *aValue;
+            if (*aValue) {
+                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->uiRefCount));
             }
         }
     }
@@ -4214,26 +4214,26 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t aiIndex, uint32_t aiHowMany);
 };
 
-void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
-    uint32_t tail = size - idx - count;
-    uint32_t moveCnt = count;
-    if (tail < count) {
+void __fastcall Arr::RemoveFast(uint32_t aiIndex, uint32_t aiHowMany) {
+    uint32_t tail = size - aiIndex - aiHowMany;
+    uint32_t moveCnt = aiHowMany;
+    if (tail < aiHowMany) {
         moveCnt = tail;
     }
-    Ptr* p = &data[idx];
-    if (count) {
-        uint64_t i = count;
+    Ptr* p = &data[aiIndex];
+    if (aiHowMany) {
+        uint64_t i = aiHowMany;
         do {
             p->~Ptr();
             ++p;
             --i;
         } while (i);
     }
-    ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
-    size -= count;
+    ((BSTArrayBase*)&size)->MoveItems(data, aiIndex, size - moveCnt, moveCnt, 8);
+    size -= aiHowMany;
 }
 
 // @f4 0x141335f30  VC/functional:239
@@ -4265,10 +4265,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_5016f41b4f1d50c8770fe9bb9903028b>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_5016f41b_Copy(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_5016f41b_Copy(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
@@ -4309,10 +4309,10 @@ struct ScriptArrayCallbackImpl1 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_ec6ecb629c93fc27821aca8c19ff1dfa>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Copy(const ScriptArrayCallbackImpl1* impl, void* where)
+ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Copy(const ScriptArrayCallbackImpl1* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(where);
+    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
@@ -4526,10 +4526,10 @@ struct ScriptArrayCallbackImpl3 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_5016f41b4f1d50c8770fe9bb9903028b>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl3* ThreadScrapFunction_5016f41b_Move(const ScriptArrayCallbackImpl3* impl, void* where)
+ScriptArrayCallbackImpl3* ThreadScrapFunction_5016f41b_Move(const ScriptArrayCallbackImpl3* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(where);
+    ScriptArrayCallbackImpl3* copy = static_cast<ScriptArrayCallbackImpl3*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
@@ -4570,10 +4570,10 @@ struct ScriptArrayCallbackImpl1 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_ec6ecb629c93fc27821aca8c19ff1dfa>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Move(const ScriptArrayCallbackImpl1* impl, void* where)
+ScriptArrayCallbackImpl1* ThreadScrapFunction_ec6ecb62_Move(const ScriptArrayCallbackImpl1* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(where);
+    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }

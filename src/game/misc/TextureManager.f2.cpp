@@ -475,7 +475,7 @@ protected:
   bool bDegradeAll, bForceUpgrade, bNoUpgrade, bCalculateWantState;
   unsigned AdditionalDegrade;
 public:
-  BSVisitControl UpdateRec(NiAVObject *object);
+  BSVisitControl UpdateRec(NiAVObject *apObject);
 };
 struct ObjectVisitor {
   BSVisitControl &eres;
@@ -484,13 +484,13 @@ struct ObjectVisitor {
 extern void NiNode_ForEachChild_lambda_5c1e66f3(BSFadeNode *, const ObjectVisitor &);
 extern void NiNode_ForEachChild_lambda_2968b4ad(NiNode *, const ObjectVisitor &);
 // src: PC_PDB_2019 0x140d6d450
-BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
+BSVisitControl ProcessObjects::UpdateRec(NiAVObject *apObject) {
   BSVisitControl eres = BSVisit::Continue;
-  if (object && object->Test(43) != TextureUpdateStage_bRoundToggleS) {
-    if (object == pPlayer3d || object == pPlayer3d1stPerson)
+  if (apObject && apObject->Test(43) != TextureUpdateStage_bRoundToggleS) {
+    if (apObject == pPlayer3d || apObject == pPlayer3d1stPerson)
       bForceUpgrade = true;
     bNoUpgrade = !bForceUpgrade && TextureUpdateStage_bNoUpgradeS;
-    if (BSGeometry *pgeom = object->methods->IsGeometry(object)) {
+    if (BSGeometry *pgeom = apObject->methods->IsGeometry(apObject)) {
       if (BSShaderProperty *pprop = pgeom->shaderProperty) {
         unsigned savewant = uiWantState;
         if (bForceUpgrade || pgeom->methods->IsParticlesGeom(pgeom))
@@ -505,7 +505,7 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
         uiWantState = savewant;
       }
     } else {
-      if (BSFadeNode *fade = object->methods->IsFadeNode(object)) {
+      if (BSFadeNode *fade = apObject->methods->IsFadeNode(apObject)) {
         if (fade->m_kWorldBound.radius != 0) {
           bool saveCalculateWantState = bCalculateWantState;
           unsigned saveWantState = uiWantState;
@@ -533,7 +533,7 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
           uiWantState = saveWantState;
           AdditionalDegrade = 0;
         }
-      } else if (NiNode *pnode = object->methods->IsNode(object)) {
+      } else if (NiNode *pnode = apObject->methods->IsNode(apObject)) {
         if (pnode->m_kWorldBound.radius != 0 ||
             pnode->methods->GetRTTI(pnode) == &BSPortalSharedNode_ms_RTTI ||
             pnode->methods->GetRTTI(pnode) == &BSMultiBoundRoom_ms_RTTI) {
@@ -544,10 +544,10 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
       if (eres == BSVisit::Stop)
         return BSVisit::Stop;
     }
-    object->Set(43, TextureUpdateStage_bRoundToggleS);
+    apObject->Set(43, TextureUpdateStage_bRoundToggleS);
     if (CheckStop(25))
       eres = BSVisit::Stop;
-    if (object == pPlayer3d || object == pPlayer3d1stPerson)
+    if (apObject == pPlayer3d || apObject == pPlayer3d1stPerson)
       bForceUpgrade = false;
   }
   return eres;

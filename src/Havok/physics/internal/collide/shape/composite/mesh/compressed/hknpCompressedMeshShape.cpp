@@ -52520,9 +52520,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete(void* p, uint64_t __formal)
+void hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_operator_delete
 

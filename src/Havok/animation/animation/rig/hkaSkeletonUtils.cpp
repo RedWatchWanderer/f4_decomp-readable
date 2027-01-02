@@ -63,9 +63,9 @@ int hkMath_countBitsSet_hkaSkeletonUtils(unsigned int value) {
 }
 
 // @f4 0x141885380  Havok/common/base/math/functions/hkmathfuncs.h:1021
-bool hkMath_intInRange(int value, int low, int high)
+bool hkMath_intInRange(int value, int lowInclusive, int highExclusive)
 {
-    return (low <= value) & (value < high);
+    return (lowInclusive <= value) & (value < highExclusive);
 }
 
 // @f4 0x1418853a0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:49
@@ -1088,18 +1088,18 @@ struct hkBitFieldInplaceStorage_8
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, hkBitFieldInplaceStorage_8*, int, int);
 
-hkBitFieldInplaceStorage_8* hkBitFieldInplaceStorage_8_ctor(hkBitFieldInplaceStorage_8* apArg1, void* startBit, int apArg3)
+hkBitFieldInplaceStorage_8* hkBitFieldInplaceStorage_8_ctor(hkBitFieldInplaceStorage_8* apArg1, void* startBit, int numBits)
 {
     int tmp;
     apArg1->m_words_m_capacityAndFlags = 0x80000008;
     apArg1->m_words_m_data = &apArg1->m10;
-    apArg1->m_words_m_size = (apArg3 + 0x1f) >> 5;
-    (&apArg1->m_numBits)[0] = apArg3;
-    if (((int)(apArg1->m_words_m_capacityAndFlags & 0x3fffffff)) < ((apArg3 + 0x1f) >> 5))
+    apArg1->m_words_m_size = (numBits + 0x1f) >> 5;
+    (&apArg1->m_numBits)[0] = numBits;
+    if (((int)(apArg1->m_words_m_capacityAndFlags & 0x3fffffff)) < ((numBits + 0x1f) >> 5))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg1, (((apArg3 + 0x1f) >> 5) < ((int)((apArg1->m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_words_m_capacityAndFlags & 0x3fffffff))) ? (apArg1->m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_words_m_capacityAndFlags & 0x3fffffff) : (apArg3 + 0x1f) >> 5), 4);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, apArg1, (((numBits + 0x1f) >> 5) < ((int)((apArg1->m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_words_m_capacityAndFlags & 0x3fffffff))) ? (apArg1->m_words_m_capacityAndFlags & 0x3fffffff) + (apArg1->m_words_m_capacityAndFlags & 0x3fffffff) : (numBits + 0x1f) >> 5), 4);
     }
-    apArg1->m_words_m_size = (apArg3 + 0x1f) >> 5;
+    apArg1->m_words_m_size = (numBits + 0x1f) >> 5;
     return apArg1;
 }
 }   // namespace ns_hkBitFieldInplaceStorage_8_ctor

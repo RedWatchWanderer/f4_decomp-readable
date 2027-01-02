@@ -337,10 +337,10 @@ struct Owner {
 };
 
 // description (ours): (hash-table find returning the mapped value, or 0)
-void* PipboyObject_GetPrimitiveMember_float(Owner* self, const uint64_t& key)
+void* PipboyObject_GetPrimitiveMember_float(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->Value;
     return value;

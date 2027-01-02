@@ -102,10 +102,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatPath_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatPath_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -119,19 +119,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool CombatPath_lambda_3763db3e_operator_call(void*** self, void** other)
+bool CombatPath_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1411d8da0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatPath_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatPath_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -3894,17 +3894,17 @@ struct ActionHandler
     ActionOwner* owner;
     uint32_t hTarget;
 
-    void CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& event);
+    void CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& apPath);
 };
 
-void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& event)
+void ActionHandler::CombatPathRequestFlyingAttack_SetupRequest(const ActionEvent& apPath)
 {
     ActionState* state = owner->GetState();
     if (state)
     {
         _InterlockedIncrement(&state->references);
     }
-    state->SetEventValue(event.value);
+    state->SetEventValue(apPath.value);
     state->SetEventTag(hTarget);
     if (_InterlockedDecrement(&state->references) == 0)
     {
@@ -4887,10 +4887,10 @@ extern "C" CombatPathDestinationActor* CombatPathDestinationActor_ctor(CombatPat
 // @f4 0x1411de2f0  game/ai/combat/CombatPath.cpp:1653
 extern "C" void CombatPathDestinationRef_SetupRequest(void* self);
 
-extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* obj)
+extern "C" void CombatPathDestinationActor_SetupRequest(void* self, void* apPath)
 {
     CombatPathDestinationRef_SetupRequest(self);
-    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(obj)->GetRequest();
+    CombatPathingRequest* prequest = reinterpret_cast<CombatPath*>(apPath)->GetRequest();
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(prequest) + 0x148) = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x38);
 }
 
@@ -5025,15 +5025,15 @@ Object3* Actor_GetActorHandle(TESObjectREFR*, void*, TESObjectREFR*);
 unsigned char CombatGroup_GetTargetLastKnownLocation(void*, TESObjectREFR*, void*, float);
 void CombatPathDestinationActor_CalculateActorLocation(void*, TESObjectREFR*, void*);
 
-void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& arActor, TESObjectREFR& apArg3, void* arRefWorldLoc)
+void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& arActor, TESObjectREFR& arRef, void* arRefWorldLoc)
 {
     __int64 tmp;
-    TESObjectREFR* value3 = apArg3.cFormType == ACHR_ID ? &apArg3 : 0;
-    if ((apArg3.cFormType == ACHR_ID ? &apArg3 : 0) != 0)
+    TESObjectREFR* value3 = arRef.cFormType == ACHR_ID ? &arRef : 0;
+    if ((arRef.cFormType == ACHR_ID ? &arRef : 0) != 0)
     {
-        TESObjectREFR* value = apArg3.cFormType == ACHR_ID ? &apArg3 : 0;
+        TESObjectREFR* value = arRef.cFormType == ACHR_ID ? &arRef : 0;
         int currentCombatTargetHandle = arActor.hCurrentCombatTarget;
-        if (((Actor_GetActorHandle((apArg3.cFormType == ACHR_ID ? &apArg3 : 0), &tmp, &apArg3))->m0) == currentCombatTargetHandle && arActor.pCombatController->pCombatState->bTargetKnown == 0)
+        if (((Actor_GetActorHandle((arRef.cFormType == ACHR_ID ? &arRef : 0), &tmp, &arRef))->m0) == currentCombatTargetHandle && arActor.pCombatController->pCombatState->bTargetKnown == 0)
         {
             if ((CombatGroup_GetTargetLastKnownLocation(arActor.pCombatController->pCombatGroup, value, arRefWorldLoc, 3.402823466e+38f)) != 0)
             {
@@ -7320,14 +7320,14 @@ struct BSTScatterTableKernel {
     BSTScatterTableEntry* pTerminator;
 
     // src: PC_PDB_2019 0x1411e0670
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const ScatterKey& key, const QueuedPathData& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const QueuedPathData& aValue, void* arPreviousValueHandler);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const ScatterKey& aKey, const QueuedPathData& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const QueuedPathData& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         ScatterKey k = aKey;
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(k, aValue, pTerminator);
@@ -7347,11 +7347,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             if (found) {
                 inserted = true;
             } else {
-                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatPath(this, entries);
+                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_CombatPath(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_uint64(&homeHash, phead->Key, 0);
-                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         BSTScatterTableKernel_ConstructEntry_CombatPath(spare, phead->pNext, aKey, aValue);
                         phead->pNext = spare;
@@ -7748,15 +7748,15 @@ struct Shared : public BSIntrusiveRefCounted
 // A counted pointer whose target keeps its count at offset 0.
 struct SharedPtr
 {
-    SharedPtr& BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& other);
+    SharedPtr& BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& aRhs);
 
     Shared* object; // 0x00
 };
 
 // Assignment.
-SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& other)
+SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr& aRhs)
 {
-    Shared* incoming = other.object;
+    Shared* incoming = aRhs.object;
     Shared* ptmp = object;
     if (incoming != ptmp)
     {
@@ -9101,20 +9101,20 @@ extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatPath(BSTSca
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts an entry into a chained scatter table, moving the resident entry when it is not in its home bucket.
-bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_CombatPath_CombatPathManager_QueuedPathData_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->pNext = table->pTerminator;
             --table->uiFree;
         } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatPath(table, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_CombatPath(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->pNext = phead->pNext;

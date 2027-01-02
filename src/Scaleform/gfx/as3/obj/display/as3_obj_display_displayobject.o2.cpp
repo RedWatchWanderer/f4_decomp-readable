@@ -5763,12 +5763,12 @@ struct RefHolder {
     RefTarget* pObject;
 };
 
-RefHolder* Scaleform_Ptr_Scaleform_Render_ImageBase_operator_assign_AS3_Obj_Display_All(RefHolder* holder, RefTarget* value)
+RefHolder* Scaleform_Ptr_Scaleform_Render_ImageBase_operator_assign_AS3_Obj_Display_All(RefHolder* holder, RefTarget* src)
 {
     RefTarget* current = holder->pObject;
     if (current)
         current->Release();
-    holder->pObject = value;
+    holder->pObject = src;
     return holder;
 }
 
@@ -5785,14 +5785,14 @@ struct ObjectSlot
     ManagedObject* pObject;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_operator_assign_AS3_Obj_Display_All_2(ObjectSlot* slot, ManagedObject* object)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ImageBase_operator_assign_AS3_Obj_Display_All_2(ObjectSlot* slot, ManagedObject* psrc)
 {
-    if (object)
-        object->AddRef();
+    if (psrc)
+        psrc->AddRef();
     ManagedObject* previous = slot->pObject;
     if (previous)
         previous->Release();
-    slot->pObject = object;
+    slot->pObject = psrc;
     return slot;
 }
 
@@ -9920,10 +9920,10 @@ struct Graphics {
 }
 }
 
-void Scaleform_GFx_AS3_Instances_fl_display_Graphics_AcquirePath(Scaleform::GFx::AS3::Instances::fl_display::Graphics* controller, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_display_Graphics_AcquirePath(Scaleform::GFx::AS3::Instances::fl_display::Graphics* controller, uint8_t newShapeFlag)
 {
     void* state = controller->pDispObj;
-    uint8_t savedFlag = flag;
+    uint8_t savedFlag = newShapeFlag;
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(state);
     Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(controller->pDispObj);
     Scaleform_GFx_DrawingContext_AcquirePath(controller->pDrawing, savedFlag);
@@ -12893,9 +12893,9 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_Get(const VectorU32* self, u
 
 // @f4 0x142251800  Scaleform/gfx/as3/obj/display/as3_obj_display_blendmode.cpp:55
 // src: blend mode name strings
-int GetBlendMode(const char*** self)
+int GetBlendMode(const char*** value)
 {
-    const char* name = **self;
+    const char* name = **value;
     int mode = 0;
     if (strcmp(name, "normal") == 0)
         mode = 1;
@@ -13020,10 +13020,10 @@ struct Header
     uint16_t FrameCnt;
 };
 
-int64_t Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_GetDescSize(Header* header, uint32_t index)
+int64_t Scaleform_GFx_AS3_Instances_fl_display_MovieClip_FrameScript_GetDescSize(Header* header, uint32_t newDescrCnt)
 {
     int words = (header->FrameCnt + 31) / 32;
-    return (int64_t)(words * 4) + (int64_t)index * 40;
+    return (int64_t)(words * 4) + (int64_t)newDescrCnt * 40;
 }
 
 // @f4 0x142251bd0  Scaleform/gfx/as3/obj/display/as3_obj_display_movieclip.h:285
@@ -13658,9 +13658,9 @@ namespace Scaleform
 // @f4 0x1422528d0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:183
 void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_CreateStageObject(void* self);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_InitInstance(void* self, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_InitInstance(void* self, uint8_t extCall)
 {
-    if (flag)
+    if (extCall)
         return;
     Scaleform_GFx_AS3_Instances_fl_display_Bitmap_CreateStageObject(self);
 }
@@ -13668,18 +13668,18 @@ void Scaleform_GFx_AS3_Instances_fl_display_Bitmap_InitInstance(void* self, uint
 // @f4 0x1422528e0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:1127
 void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_CreateLibraryObject(void* object, int value, int flags);
 
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_InitInstance(void* object, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_InitInstance(void* object, uint8_t extCall)
 {
-    if (!flag)
+    if (!extCall)
         Scaleform_GFx_AS3_Instances_fl_display_BitmapData_CreateLibraryObject(object, 0, 0);
 }
 
 // @f4 0x142252a10  Scaleform/gfx/as3/obj/display/as3_obj_display_shape.cpp:86
 void Scaleform_GFx_AS3_Instances_fl_display_Shape_CreateStageObject(void* self);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Shape_InitInstance(void* self, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_display_Shape_InitInstance(void* self, uint8_t extCall)
 {
-    if (flag)
+    if (extCall)
         return;
     Scaleform_GFx_AS3_Instances_fl_display_Shape_CreateStageObject(self);
 }
@@ -13687,9 +13687,9 @@ void Scaleform_GFx_AS3_Instances_fl_display_Shape_InitInstance(void* self, uint8
 // @f4 0x142252a20  Scaleform/gfx/as3/obj/display/as3_obj_display_simplebutton.cpp:278
 void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_CreateStageObject(void* self);
 
-void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_InitInstance(void* self, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_InitInstance(void* self, uint8_t extCall)
 {
-    if (flag)
+    if (extCall)
         return;
     Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_CreateStageObject(self);
 }
@@ -14985,12 +14985,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObject_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_display_DisplayObject_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x142253650  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:588
@@ -17124,13 +17124,13 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_double_AllocatorDH_double_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_double_AllocatorDH_double_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_double_AS3_Obj_Display_All(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

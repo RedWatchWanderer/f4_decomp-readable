@@ -146,10 +146,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool CombatBehaviorUseCover_lambda_3763db3e_operator_call(void*** self, void** other)
+bool CombatBehaviorUseCover_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -8317,9 +8317,9 @@ namespace ns_AIProcess_ForEachAimModel_lambda_e09ee06f {
 void AIProcess_ForEachEquippedItem_lambda_8f78da28(void* owner, uint8_t kind, void* argument);   // the general form
 
 // src: the function's name is not known. AIProcess_ForEachEquippedItem_lambda_8f78da28 with kind 0x2B and the address of a pointer to the second argument.
-void AIProcess_ForEachAimModel_lambda_e09ee06f(void* owner, void* value)
+void AIProcess_ForEachAimModel_lambda_e09ee06f(void* owner, void* arFunctor)
 {
-    void* copy = value;
+    void* copy = arFunctor;
     void* pointer = &copy;
     AIProcess_ForEachEquippedItem_lambda_8f78da28(owner, 0x2b, &pointer);
 }
@@ -8450,9 +8450,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_06d5158c {
 int AIProcess_ForEachEquippedItem_lambda_559abf46(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_06d5158c(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_06d5158c(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_559abf46(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_06d5158c
@@ -8510,9 +8510,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e {
 int AIProcess_ForEachEquippedItem_lambda_8f78da28(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_8f78da28(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e
@@ -15393,14 +15393,14 @@ void CombatBehaviorContext_CombatBehaviorContextCover_Abort(void* object);
 
 // Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
 struct BehaviorTreeNode {
-    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* thread);
+    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* apThread);
 };
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* apThread)
 {
-    CombatBehaviorContext_CombatBehaviorContextCover_Abort(thread->stack + thread->frameOffset);
+    CombatBehaviorContext_CombatBehaviorContextCover_Abort(apThread->stack + apThread->frameOffset);
 }
 
 // @f4 0x1411ce1c0  game/ai/combat/CombatBehaviorTreeNode.inl:48

@@ -64,9 +64,9 @@ void hknpPrepare2ndRoundNarrowPhaseTask::setOutputTasks(class hknpNarrowPhaseTas
 // @f4 0x1418fd100  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.cpp:42
 void hkStringBuf_operator_assign_char(void*, const char*);
 
-void hknpPrepare2ndRoundNarrowPhaseTask_getName(void* apArg1, void* apArg2)
+void hknpPrepare2ndRoundNarrowPhaseTask_getName(void* apArg1, void* nameOut)
 {
-    hkStringBuf_operator_assign_char(apArg2, "Prepare Narrow Phase 2");
+    hkStringBuf_operator_assign_char(nameOut, "Prepare Narrow Phase 2");
 }
 
 // @f4 0x1418fd110  Havok/common/base/container/array/hkArrayUtil.inl:15
@@ -309,7 +309,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -317,7 +317,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_reserve(LocalHashT
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x80);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 0x80);
     }
     else
     {

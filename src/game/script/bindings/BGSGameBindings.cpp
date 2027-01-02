@@ -809,7 +809,7 @@ void BSFixedString_dtor(void*);
 void BSScript_ICachedErrorMessage_ctor(void*, int, void*, void*);
 void BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_st_Game_Error(Object* apArg1, int auiStackID, void* apArg3, void* arg1)
+void GameScript_st_Game_Error(Object* apVM, int auiStackID, void* apArg3, void* arg1)
 {
     StackObj20 tmp;
     unsigned char tmp3[16];
@@ -818,7 +818,7 @@ void GameScript_st_Game_Error(Object* apArg1, int auiStackID, void* apArg3, void
     tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_vftable;
     tmp.m8 = &tmp2;
     BSFixedString_ctor(tmp3);
-    apArg1->PostCachedErrorToLogger(&tmp, auiStackID, 2);
+    apVM->PostCachedErrorToLogger(&tmp, auiStackID, 2);
     BSFixedString_dtor(tmp3);
     BSScript_ICachedErrorMessage_dtor(&tmp);
 }
@@ -4689,18 +4689,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -4775,18 +4775,18 @@ struct IVirtualMachine : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, BSTSmartPointer_BSScript_Object* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(BSTSmartPointer_BSScript_Object* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESForm_BGSGameBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->pPtr->object) {
-        object = owner->pPtr->object;
+    if (apScriptObj->pPtr->object) {
+        object = apScriptObj->pPtr->object;
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (object) {
@@ -4898,18 +4898,18 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSGameBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pPtr->pType) {
-        held = holder->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        held = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
         void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), apScriptObj, item);
         }
     }
     if (held) {
@@ -5643,8 +5643,8 @@ public:
 };
 
 // src: RTTI (BSScript::NativeFunction0<BSScript::StaticFunctionTag, float> vtable); float is script type 4
-StaticFloatNativeFunction0::StaticFloatNativeFunction0(const char* name, const char* className, Callback callback)
-    : NativeFunctionBase(name, className, true, 0), callback(callback)
+StaticFloatNativeFunction0::StaticFloatNativeFunction0(const char* asName, const char* asObjName, Callback apStub)
+    : NativeFunctionBase(asName, asObjName, true, 0), callback(apStub)
 {
     vtable = &BSScript_NativeFunction0_BSScript_StaticFunctionTag_float_vftable;
     ScopedThreadContext scope(etMemContextS);
@@ -7627,9 +7627,9 @@ struct Variant {
 extern "C" uint32_t BSScript_TypeInfo_GetRawType(Variant* v);
 extern "C" void BSScript_Variable_Cleanup(Variant* v);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(void* unused, uint32_t (*fn)(void*, uint32_t, uint32_t), void* apVM, uint32_t auiStackID, Variant* arRetValue)
+bool BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_int(void* unused, uint32_t (*apStub)(void*, uint32_t, uint32_t), void* apVM, uint32_t auiStackID, Variant* arRetValue)
 {
-    uint32_t r = fn(apVM, auiStackID, 0);
+    uint32_t r = apStub(apVM, auiStackID, 0);
     uint64_t t = 0;
     ((uint32_t*)&t)[0] = 3;
     Variant tmp;
@@ -7659,9 +7659,9 @@ struct Variable { TypeInfo count; void* link; };
 typedef int (*SwapCallback)(void* a, int b, void* c, void* d);
 int BSScript_TypeInfo_GetRawType(Variable* n);
 void BSScript_Variable_Cleanup(Variable* n);
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* unused, SwapCallback cb, void* p1, void* apVM, int auiStackID, Variable* arRetValue)
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* unused, SwapCallback apStub, void* p1, void* apVM, int auiStackID, Variable* arRetValue)
 {
-    int r = cb(apVM, auiStackID, nullptr, p1);
+    int r = apStub(apVM, auiStackID, nullptr, p1);
     TypeInfo tmp = {};
     tmp.value = 3;
     Variable scratch;

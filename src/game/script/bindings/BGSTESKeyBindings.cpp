@@ -15,9 +15,9 @@ struct Holder {
 };
 
 // Reports entry 47 as "Key".  src: STRING "Key"
-void GameScript_BindTESKeyTypeToScript(Holder* holder)
+void GameScript_BindTESKeyTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(47, "Key");
+    apVM->pPtr->RegisterObjectType(47, "Key");
 }
 
 // @f4 0x142adacf0  bsscript/bsscriptconstants.h:46

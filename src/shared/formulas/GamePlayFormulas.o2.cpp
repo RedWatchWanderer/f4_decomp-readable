@@ -473,11 +473,11 @@ extern float fActorSwimBreathTime_uValue_str;
 void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue);
 
 
-float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
+float GamePlayFormulas_SwimBreathTime(TESObjectREFR& arRef)
 {
     TESObjectREFR* target = 0;
-    if (form.cFormType == ACHR_ID)
-        target = &form;
+    if (arRef.cFormType == ACHR_ID)
+        target = &arRef;
     float result = fActorSwimBreathTime_uValue_str;
 
     if (target != 0)
@@ -916,12 +916,12 @@ ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, Actor* actor, float* value);
 
 // Computes the value from the owner's actor value plus the item's weight, then applies perk entry point 0x77.
-float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner, BGSObjectInstanceT_TESObjectWEAP* arWeapon)
+float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* arAttacker, BGSObjectInstanceT_TESObjectWEAP* arWeapon)
 {
     float scale = fVATSCriticalChargeMult_uValue_str;
     float offset = fVATSCriticalChargeBase_uValue_str;
     ActorValueInfo* info = BSTSingletonImplicit_ActorValue_QInstance()->pLUCK;
-    float fvalue = owner->GetActorValue(info) * scale + offset;
+    float fvalue = arAttacker->GetActorValue(info) * scale + offset;
     if (arWeapon->pObject)
     {
         fvalue += (arWeapon->spInstanceData ? arWeapon->spInstanceData->weight : arWeapon->pObject->weight) * fVATSCriticalChargeBonusMult_uValue_str;

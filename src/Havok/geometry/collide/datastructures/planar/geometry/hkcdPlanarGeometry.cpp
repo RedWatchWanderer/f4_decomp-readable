@@ -2086,14 +2086,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkcdPlanarGeometry_VertexStorage_operator_delete(GameObject* object, uint64_t index)
+void hkcdPlanarGeometry_VertexStorage_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f17650  Havok/geometry/collide/datastructures/planar/geometry/hkcdPlanarGeometry.h:22
@@ -2513,9 +2513,9 @@ template void hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::_setSize(h
 
 // @f4 0x141f18160  Havok/common/base/math/vector/hkVector4d.inl:673
 // src: PC_PDB_2019 0x141f18160
-void _setTransformedPos(hkVector4d& out, const hkTransformd& t, const hkVector4d& v)
+void _setTransformedPos(hkVector4d& out, const hkTransformd& t, const hkVector4d& b)
 {
-    out._setTransformedPos(t,v);
+    out._setTransformedPos(t,b);
 }
 
 // @f4 0x141f18240  Havok/common/base/math/largeint/hksimdint.inl:192
@@ -3215,12 +3215,12 @@ struct Work {
     __m128i part1;
 };
 
-void hkSimdInt_256_setShiftLeft(WideIntValue* result, const WideValue* value, int shift)
+void hkSimdInt_256_setShiftLeft(WideIntValue* result, const WideValue* origV, int shift)
 {
     Work work;
     int count;
-    __m128 low2 = _mm_load_ps((const float*)&value->low);
-    __m128 high2 = _mm_load_ps((const float*)&value->high);
+    __m128 low2 = _mm_load_ps((const float*)&origV->low);
+    __m128 high2 = _mm_load_ps((const float*)&origV->high);
 
     _mm_store_ps((float*)&work.part0, low2);
     _mm_store_si128(&work.part1, _mm_castps_si128(high2));
@@ -3319,15 +3319,15 @@ struct BitField {
     uint8_t m_quad[16];
 };
 
-void hkSimdInt128Impl_Shr_53_1_shr(const BitField* source, BitField* dest)
+void hkSimdInt128Impl_Shr_53_1_shr(const BitField* iIn, BitField* iOut)
 {
-    __m128i value = _mm_load_si128((const __m128i*)source->m_quad);
+    __m128i value = _mm_load_si128((const __m128i*)iIn->m_quad);
     value = _mm_srli_si128(value, 6);
     __m128i high = _mm_slli_epi64(value, 0x3b);
     __m128i low = _mm_srli_epi64(value, 5);
     __m128 highShuffled = _mm_shuffle_ps(_mm_castsi128_ps(high), _mm_setzero_ps(), 0x4e);
     __m128i result = _mm_or_si128(_mm_castps_si128(highShuffled), low);
-    _mm_store_si128((__m128i*)dest->m_quad, result);
+    _mm_store_si128((__m128i*)iOut->m_quad, result);
 }
 
 // @f4 0x141f21cc0  Havok/common/base/math/largeint/sse/hksseint64vector4.inl:740

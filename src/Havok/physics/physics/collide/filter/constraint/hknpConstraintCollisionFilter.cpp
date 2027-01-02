@@ -668,12 +668,12 @@ template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpConstraint
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter
 
 // @f4 0x14176b070  Havok/common/base/types/hkSignalSlots.hxx:61
-int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* b, int c)
+int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* methodData, int methodLength)
 {
-    if (c == 8)
+    if (methodLength == 8)
     {
         void* value = *(void**)((uint8_t*)a + 0x18);
-        if (*(void**)b == value)
+        if (*(void**)methodData == value)
         {
             return 1;
         }

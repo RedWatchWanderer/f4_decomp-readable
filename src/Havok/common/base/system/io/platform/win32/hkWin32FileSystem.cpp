@@ -248,9 +248,9 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 // @f4 0x1416dd5d0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:85
 void hkStringBuf_replace(void*, unsigned char, unsigned char, int);
 
-void s_convertFileNameToNative(void* apArg1)
+void s_convertFileNameToNative(void* filename)
 {
-    hkStringBuf_replace(apArg1, 0x2f, 0x5c, hkStringBuf::REPLACE_ALL);
+    hkStringBuf_replace(filename, 0x2f, 0x5c, hkStringBuf::REPLACE_ALL);
 }
 
 // @f4 0x1416dd5f0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:102
@@ -473,14 +473,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkFileSystem_Iterator_Impl_operator_delete(GameObject* object, uint64_t index)
+void hkFileSystem_Iterator_Impl_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1416ddaa0

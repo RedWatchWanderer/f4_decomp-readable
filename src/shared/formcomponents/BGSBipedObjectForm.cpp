@@ -184,17 +184,17 @@ struct TESForm
     unsigned char cFormType; // +0x1A
 };
 
-void* BGSBipedObjectForm_GetFormAsBipedObject(void* self)
+void* BGSBipedObjectForm_GetFormAsBipedObject(void* apForm)
 {
     void* pbiped = 0;
-    if (self) {
-        unsigned int kind = ((TESForm*)self)->cFormType;
+    if (apForm) {
+        unsigned int kind = ((TESForm*)apForm)->cFormType;
         switch (kind) {
         case 0x1d:
-            pbiped = (char*)self + 0x1e0;
+            pbiped = (char*)apForm + 0x1e0;
             break;
         case 0x69:
-            pbiped = (char*)self + 0x30;
+            pbiped = (char*)apForm + 0x30;
             break;
         }
     }
@@ -204,17 +204,17 @@ void* BGSBipedObjectForm_GetFormAsBipedObject(void* self)
 // @f4 0x140138b20  shared/formcomponents/BGSBipedObjectForm.cpp:182
 // Returns a pointer to a sub-object selected by the type byte. // src: reasoned name
 
-void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
+void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* apForm)
 {
     void* pbiped = 0;
-    if (self) {
-        unsigned int kind = ((fields::TESForm *)self)->cFormType;
+    if (apForm) {
+        unsigned int kind = ((fields::TESForm *)apForm)->cFormType;
         switch (kind) {
         case 0x1d:
-            pbiped = (char*)self + 0x1e0;
+            pbiped = (char*)apForm + 0x1e0;
             break;
         case 0x69:
-            pbiped = (char*)self + 0x30;
+            pbiped = (char*)apForm + 0x30;
             break;
         }
     }
@@ -223,9 +223,9 @@ void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
 
 // @f4 0x140138b50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSBipedObjectForm_lambda_feeadc0a_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSBipedObjectForm_lambda_feeadc0a_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

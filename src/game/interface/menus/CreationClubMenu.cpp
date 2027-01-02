@@ -5718,15 +5718,15 @@ struct ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array 
 void BSTArray_ForEach_DownloadCreationData(ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array* array, void* scratch);
 
 // Destroys the elements, then clears the array, freeing its storage when requested.
-void ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator(ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array* array, bool release)
+void ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator(ClearArray_CreationClub_DownloadCreationData_BSTArrayHeapAllocator_Array* arArray, bool abFreeMemory)
 {
     void* scratch;
-    BSTArray_ForEach_DownloadCreationData(array, &scratch);
-    if (array->allocator.data) {
-        if (release) {
-            array->allocator.Deallocate();
+    BSTArray_ForEach_DownloadCreationData(arArray, &scratch);
+    if (arArray->allocator.data) {
+        if (abFreeMemory) {
+            arArray->allocator.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 
@@ -6172,11 +6172,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_CreationClub_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<CreationClub::DownloadImageRequest*,CreationClub::DownloadImageRequest*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -6812,7 +6812,7 @@ void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
 BSGFxShaderFXTarget* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(BSGFxShaderFXTarget* raw, void* a2, const char* a3);
 
-void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** out, void* arParam1, const char* arParam2)
+void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** arPointer, void* arParam1, const char* arParam2)
 {
     BSGFxShaderFXTarget* src;
     BSGFxShaderFXTarget** staging = &src;
@@ -6820,14 +6820,14 @@ void BSGFxObject_make_unique_ptr_Value_11(BSGFxShaderFXTarget** out, void* arPar
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     BSGFxShaderFXTarget* raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
     src = raw ? BSGFxShaderFXTarget_ctor_Value_char(raw, arParam1, arParam2) : NULL;
-    if (out != staging)
+    if (arPointer != staging)
     {
-        BSGFxShaderFXTarget* old = *out;
+        BSGFxShaderFXTarget* old = *arPointer;
         if (src != old)
         {
             if (old)
                 old->vt00(1);
-            *out = src;
+            *arPointer = src;
         }
     }
     else if (src)
@@ -9777,9 +9777,9 @@ int CreationClubMenu_GetColorType()
 }
 
 // @f4 0x140b5d5d0  bscore/BSTArray.inl:865
-int64_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }

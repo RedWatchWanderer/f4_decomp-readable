@@ -105,14 +105,14 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-void* DarknessEffect_Instantiate(void* a, void* b, void* c) {
+void* DarknessEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
     if (obj) {
-        ValueModifierEffect_ctor(obj, a, b, c);
+        ValueModifierEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = DarknessEffect_vftable;
     } else {
         obj = 0;

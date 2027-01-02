@@ -60,10 +60,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureSleep_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureSleep_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -77,25 +77,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureSleep_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureSleep_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureSleep_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureSleep_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406fec50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureSleep_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureSleep_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2777,9 +2777,9 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureSleepParamTypes(void*
 // @f4 0x140701ef0  shared/ai/BGSProcedure.h:342
 extern const BGSProcedureParamInfo kProcedureSitParamTypes[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureSitParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureSitParamTypes[index].name;
+    return kProcedureSitParamTypes[iparamIndex].name;
 }
 
 // @f4 0x140701f10  shared/ai/BGSProcedure.h:342
@@ -2788,9 +2788,9 @@ extern const BGSProcedureParamInfo kProcedureSleepParamTypes[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes(const void* object, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureSleepParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureSleepParamTypes[index].name;
+    return kProcedureSleepParamTypes[iparamIndex].name;
 }
 
 // @f4 0x140701f30  shared/ai/BGSProcedure.h:336
@@ -2798,8 +2798,8 @@ extern "C" {
     extern void* kProcedureSitParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSitParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSitParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureSitParamTypes_0_pTypeCheck[index];
 }
 
@@ -2808,8 +2808,8 @@ extern "C" {
     extern void* kProcedureSleepParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSleepParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureSleepParamTypes_0_pTypeCheck[index];
 }
 
@@ -3007,7 +3007,7 @@ struct Obj {
     int eLandingType;
 };
 
-void PathingRequestFlyLand_SetLandingType(Obj* self, int v) { self->eLandingType = v; }
+void PathingRequestFlyLand_SetLandingType(Obj* self, int aeLandingType) { self->eLandingType = aeLandingType; }
 
 // @f4 0x142a5f9a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep {

@@ -1153,10 +1153,10 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thre
 void* hkMemoryRouter_easyAlloc(void* allocator, int size);
 
 // Allocates `count` 0x90-byte blocks from the current thread's allocator (hkMemoryRouter_easyAlloc).
-void* hkAllocate_hclCollidable(int count)
+void* hkAllocate_hclCollidable(int numberOfObjects)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), count * 0x90);
+    return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), numberOfObjects * 0x90);
 }
 
 // @f4 0x141ec0030  Havok/common/base/memory/router/hkMemoryRouter.h:370

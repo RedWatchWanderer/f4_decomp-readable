@@ -2076,24 +2076,24 @@ struct Info
 
 void Scaleform_HeapPT_AllocLite_pushNode(Context* context, void* location, uint64_t data, uint64_t count);
 
-void Scaleform_HeapPT_AllocLite_splitNode(Context* context, Info* info, uintptr_t start, uintptr_t length)
+void Scaleform_HeapPT_AllocLite_splitNode(Context* context, Info* node, uintptr_t start, uintptr_t size)
 {
-    uint64_t capacity = info->Size;
-    uint64_t data = info->ParentSeg;
+    uint64_t capacity = node->Size;
+    uint64_t data = node->ParentSeg;
     uint64_t shift = context->MinShift;
-    uintptr_t infoAddress = reinterpret_cast<uintptr_t>(info);
+    uintptr_t infoAddress = reinterpret_cast<uintptr_t>(node);
 
     uintptr_t offset = start - infoAddress;
-    uintptr_t tail = (capacity << shift) - start - length + infoAddress;
+    uintptr_t tail = (capacity << shift) - start - size + infoAddress;
 
     if (offset != 0)
     {
-        Scaleform_HeapPT_AllocLite_pushNode(context, info, data, offset >> shift);
+        Scaleform_HeapPT_AllocLite_pushNode(context, node, data, offset >> shift);
     }
 
     if (tail != 0)
     {
-        Scaleform_HeapPT_AllocLite_pushNode(context, reinterpret_cast<void*>(start + length), data, tail >> context->MinShift);
+        Scaleform_HeapPT_AllocLite_pushNode(context, reinterpret_cast<void*>(start + size), data, tail >> context->MinShift);
     }
 }
 
@@ -2265,14 +2265,14 @@ struct Scaleform_Heap_SegVisitor {
     virtual void Visit(uint32_t first, uint32_t second, void* begin, uint64_t length) = 0;
 };
 
-void Scaleform_HeapPT_AllocLite_visitUnusedNode(Scaleform_HeapPT_AllocLite* shiftArg, Scaleform_HeapPT_DualTNode* source, Scaleform_Heap_SegVisitor* target, uint32_t first)
+void Scaleform_HeapPT_AllocLite_visitUnusedNode(Scaleform_HeapPT_AllocLite* shiftArg, Scaleform_HeapPT_DualTNode* node, Scaleform_Heap_SegVisitor* visitor, uint32_t cat)
 {
     uint64_t shift = shiftArg->MinShift;
-    uint64_t base = (uint64_t)source;
-    uint64_t byteCount = source->Size << shift;
+    uint64_t base = (uint64_t)node;
+    uint64_t byteCount = node->Size << shift;
     uint64_t begin = (base + 0xfff) & ~0xfffULL;
     uint64_t end = (base + byteCount) & ~0xfffULL;
     if (begin + 0x1000 > end)
         return;
-    target->Visit(first, 0, (void*)begin, end - begin);
+    visitor->Visit(cat, 0, (void*)begin, end - begin);
 }

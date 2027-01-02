@@ -370,7 +370,7 @@ public:
 class NiControllerManager
 {
 public:
-    void SaveBinary(NiStream& stream);
+    void SaveBinary(NiStream& kStream);
 
     uint8_t pad00[0x50];
     NiObject** m_kSequenceArray_m_pBase;     // 0x50
@@ -385,19 +385,19 @@ public:
 void NiTimeController_SaveBinary(NiControllerManager* manager, NiStream& stream);
 
 // Saves the base controller, the cumulative flag, the sequence links and the object palette link.
-void NiControllerManager::SaveBinary(NiStream& stream)
+void NiControllerManager::SaveBinary(NiStream& kStream)
 {
-    NiTimeController_SaveBinary(this, stream);
+    NiTimeController_SaveBinary(this, kStream);
     unsigned char bCumulative = m_bCumulative;
-    stream.m_pkOstr->Write(&bCumulative, 1);
+    kStream.m_pkOstr->Write(&bCumulative, 1);
     uint32_t uiNumSequences = m_kSequenceArray_m_usSize;
-    stream.m_pkOstr->Write(&uiNumSequences, 4);
+    kStream.m_pkOstr->Write(&uiNumSequences, 4);
     for (uint32_t ui = 0; ui < uiNumSequences; ++ui)
     {
         if (m_kSequenceArray_m_pBase[ui])
-            stream.SaveLinkID(m_kSequenceArray_m_pBase[ui]);
+            kStream.SaveLinkID(m_kSequenceArray_m_pBase[ui]);
     }
-    stream.SaveLinkID(m_spObjectPalette);
+    kStream.SaveLinkID(m_spObjectPalette);
 }
 }   // namespace ns_NiControllerManager_SaveBinary
 
@@ -1782,15 +1782,15 @@ struct Cls {
     void* vtable;
 };
 
-extern "C" bool NiControllerManager_StopMorph_NiControllerSequence(Cls* self, Cls* a, Cls* b, float f)
+extern "C" bool NiControllerManager_StopMorph_NiControllerSequence(Cls* self, Cls* pkSourceSequence, Cls* pkDestSequence, float fEaseOutTime)
 {
-    void** vtA = *reinterpret_cast<void***>(a);
+    void** vtA = *reinterpret_cast<void***>(pkSourceSequence);
     typedef void (*Fn)(Cls*, float, bool);
     Fn fnA = reinterpret_cast<Fn>(vtA[0x140 / 8]);
-    fnA(a, f, true);
-    void** vtB = *reinterpret_cast<void***>(b);
+    fnA(pkSourceSequence, fEaseOutTime, true);
+    void** vtB = *reinterpret_cast<void***>(pkDestSequence);
     Fn fnB = reinterpret_cast<Fn>(vtB[0x140 / 8]);
-    fnB(b, f, true);
+    fnB(pkDestSequence, fEaseOutTime, true);
     return true;
 }
 
@@ -4431,12 +4431,12 @@ struct ArrayHeader {
 };
 
 // Releases every reference held in a counted array of objects and frees the array block.
-void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** items)
+void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** pArray)
 {
-    if (items) {
-        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(items) - 1;
+    if (pArray) {
+        ArrayHeader* header = reinterpret_cast<ArrayHeader*>(pArray) - 1;
         int count = header->count;
-        NiRefObject** cursor = items + count;
+        NiRefObject** cursor = pArray + count;
         while (--count >= 0) {
             NiRefObject* object = *--cursor;
             if (object) {

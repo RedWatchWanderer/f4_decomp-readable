@@ -436,14 +436,14 @@ void TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu();
 }
 
 // Lazily creates the menu manager, then registers the credits menu with it.
-void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* userData)
+void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* apfStaticUpdate)
 {
     void* manager = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!manager) {
         manager = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = manager;
     }
-    UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, userData);
+    UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, apfStaticUpdate);
     return self;
 }
 

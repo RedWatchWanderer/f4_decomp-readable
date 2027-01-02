@@ -7764,17 +7764,17 @@ bool bnet_impl_OnAssertFail(const char* a_expression, const char* a_message, con
 
 struct bnet_UniquePtr
 {
-    bnet_UniquePtr* bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter);
+    bnet_UniquePtr* bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* ptr, void* deleter);
 
     void* m_ptr;
     void* m_deleter;
 };
 
-bnet_UniquePtr* bnet_UniquePtr::bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter)
+bnet_UniquePtr* bnet_UniquePtr::bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* ptr, void* deleter)
 {
-    m_ptr = a_ptr;
-    m_deleter = a_deleter;
-    if (a_ptr && !a_deleter &&
+    m_ptr = ptr;
+    m_deleter = deleter;
+    if (ptr && !deleter &&
         bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer",
                       "g:\\_f4\\code\\gamesln\\sdk\\bethesdanet\\bnet-sdk-cpp\\include\\impl/memory/UniquePtrFactory.h",
                       0x5a)) {

@@ -169,9 +169,9 @@ struct Source {
     uint32_t id;
 };
 
-bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* pending)
+bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* aHandle)
 {
-    void* item = pending->pEntry;
+    void* item = aHandle->pEntry;
     uint32_t id = self->id;
     if (!item) return false;
     BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)[0x200], item, id);

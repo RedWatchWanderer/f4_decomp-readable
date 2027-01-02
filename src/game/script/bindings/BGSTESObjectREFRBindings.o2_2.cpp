@@ -888,34 +888,34 @@ static __forceinline void ResetToEmpty_1414376f0(Variable_1414376f0& outResult) 
 // Unpacks self, invokes the native member function, and packs its return value into outResult.
 // src: PC_PDB_2019 0x1414376f0
 bool CallStub_1414376f0(
-    Variable_1414376f0& self,
-    void (*fn)(void*, uint32_t, RefrOrInv_1414376f0*, void*),
-    void* a1,
-    void* vm,
-    uint32_t stackId,
-    Variable_1414376f0& outResult)
+    Variable_1414376f0& arSelf,
+    void (*apStub)(void*, uint32_t, RefrOrInv_1414376f0*, void*),
+    void* p1,
+    void* apVM,
+    uint32_t auiStackID,
+    Variable_1414376f0& arRetValue)
 {
     bool ok = true;
     RefrOrInv_1414376f0 obj;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&obj);
-    bool valid = (BSScript_TypeInfo_GetRawType(&self) == BSScript::TypeInfo_RawType::OBJECT);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
-        void* ptr = *BSScript_Variable_AsObjectReference(&self);
+        void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
     }
     if (valid) {
-        void* ptr2 = *BSScript_Variable_AsObjectReference(&self);
+        void* ptr2 = *BSScript_Variable_AsObjectReference(&arSelf);
         if (ptr2) {
             RefrOrInv_1414376f0 tmp;
             obj = *GameScript_RefrOrInventoryObj_ctor_uint64(&tmp, BSScript_Object_GetHandle(ptr2));
         }
     }
     if (obj.pRef || GameScript_IsInContainer_RefrOrInventoryObj(&obj)) {
-        fn(vm, stackId, &obj, a1);
+        apStub(apVM, auiStackID, &obj, p1);
     } else {
         ok = false;
     }
-    ResetToEmpty_1414376f0(outResult);
+    ResetToEmpty_1414376f0(arRetValue);
     return ok;
 }
 
@@ -2080,11 +2080,11 @@ struct GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_St
     uint16_t usTargetID;
 };
 
-extern "C" bool GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings(GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_Struct* self, layout::BGSInventoryItem_Stack* arg)
+extern "C" bool GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings(GameScript_UniqueIDCompareFunctor_CompareData_BGSTESObjectREFRBindings_Struct* self, layout::BGSInventoryItem_Stack* aStack)
 {
     uint16_t local30 = 0;
     uint32_t local38 = 0;
-    ExtraDataList_GetUniqueID(arg->spExtra.pPtr, &local30, &local38);
+    ExtraDataList_GetUniqueID(aStack->spExtra.pPtr, &local30, &local38);
     return local30 == self->usTargetID;
 }
 
@@ -4134,13 +4134,13 @@ namespace BSScript
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* apArg1, void* apArg2, BSScript::IVirtualMachine&)
+void* BSScript_TypeTraits_BSScript_ArrayWrapper_float_CreateVarFromValue(void* apArg1, void* akValue, BSScript::IVirtualMachine&)
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
     ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
-    BSScript_Variable_Cleanup(apArg2);
+    BSScript_Variable_Cleanup(akValue);
     return apArg1;
 }
 
@@ -5455,9 +5455,9 @@ ptrdiff_t Count8ByteEntriesFrom8To0(const Entry* const* start, const Entry* cons
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_GetIndex
 
 // @f4 0x14143bec0  bscore/BSTArray.inl:865
-int64_t BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }

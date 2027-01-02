@@ -2761,9 +2761,9 @@ ExtraArrayRecord* BaseExtraList_GetExtraData(ExtraDataList* records, uint8_t typ
 void BSSpinLock_Lock(SpinLock* lock, uint32_t delay);
 void BSTArray_ForEach_lambda_e152ac11(ExtraEntryArray* entries, const ExtraArrayVisitor& visitor);
 
-void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* reference, VisitContext* arFunctor)
+void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectREFR* arMount, VisitContext* arFunctor)
 {
-    ExtraData* extra = reference->GetExtraData();
+    ExtraData* extra = arMount->GetExtraData();
     ReadAccess access;
     access.Enter(&extra->lock);
     ExtraArrayRecord* pinteractionExtra = BaseExtraList_GetExtraData(&extra->records, EXTRA_ACTOR_INTERACTION);
@@ -2782,7 +2782,7 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectR
 // @f4 0x1409c7810  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_RefrInteraction(layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_RefrInteraction(layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_INTERACT_METHOD_IBSTCreator_RefrInteraction* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -2791,12 +2791,12 @@ void BSTScatterTableBase_KillTable_RefrInteraction(layout::BSTScatterTableBase_I
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -2849,11 +2849,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_PassengerInteraction(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_PassengerInteraction(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -2864,11 +2864,11 @@ bool BSTScatterTableKernel_SetAt_PassengerInteraction(BSTScatterTableKernel* tab
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrInteraction(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefrInteraction(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -3423,16 +3423,16 @@ public:
 // src: reasoned name. An owner with its table at +8.
 class EntryTableOwner {
 public:
-    bool BSTFactoryManager_RegisterFactory_RefrInteraction(EntryKey* key, EntryValue* value);
+    bool BSTFactoryManager_RegisterFactory_RefrInteraction(EntryKey* arName, EntryValue* apFactory);
 
     void* unk00;       // 00
     EntryTable table;  // 08
 };
 
 // Stores the value under the key; always succeeds.
-bool EntryTableOwner::BSTFactoryManager_RegisterFactory_RefrInteraction(EntryKey* key, EntryValue* value)
+bool EntryTableOwner::BSTFactoryManager_RegisterFactory_RefrInteraction(EntryKey* arName, EntryValue* apFactory)
 {
-    table.BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(key, &value);
+    table.BSTScatterTableBase_SetAtImpl_PassengerInteraction_2(arName, &apFactory);
     return true;
 }
 
@@ -3492,21 +3492,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_RefrInteraction(BSTScatte
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_PassengerInteraction_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_RefrInteraction(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_RefrInteraction(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

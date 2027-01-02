@@ -62,11 +62,11 @@ struct Object
 extern void* BSNavmeshSearchHideFilter_vftable[];
 void BSNavmeshSearchFilters_ctor();
 
-Object* BSNavmeshSearchHideFilter_ctor(Object* apThis, void*, void*, void*, unsigned __int64 auiArg4)
+Object* BSNavmeshSearchHideFilter_ctor(Object* apThis, void*, void*, void*, unsigned __int64 arThreatLocation)
 {
 	BSNavmeshSearchFilters_ctor();
 	apThis->pVtable = BSNavmeshSearchHideFilter_vftable;
-	apThis->HideFilter = auiArg4;
+	apThis->HideFilter = arThreatLocation;
 	return apThis;
 }
 

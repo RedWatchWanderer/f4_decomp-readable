@@ -281,15 +281,15 @@ void BGSProcedureUseIdleMarker::InitExecState(BGSProcessContext& arContext) cons
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
-extern "C" void BGSProcedureUseIdleMarker_InitActorLocation(void* self, layout::BGSProcessContext* keyPtr, void* out)
+extern "C" void BGSProcedureUseIdleMarker_InitActorLocation(void* self, layout::BGSProcessContext* arContext, void* arVisitor)
 {
-    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(keyPtr->rParams);
+    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     void* arg = vtable->PackageData;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
     if (result != nullptr) {
         void* obj = reinterpret_cast<uint8_t*>(result) - 8;
         if (obj != nullptr) {
-            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(arVisitor, obj);
         }
     }
 }
@@ -666,9 +666,9 @@ extern "C" void AIProcess_StopCurrentIdle(void* self, void* obj, uint32_t flags,
 extern "C" void AIProcess_SetIdleTarget(void* self, uint32_t* value);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, layout::BGSProcedureCleanUpContext* objPtr)
+extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, layout::BGSProcedureCleanUpContext* arContext)
 {
-    Actor* ractor = objPtr->rActor;
+    Actor* ractor = arContext->rActor;
     AIProcess* pproc = ractor->pCurrentProcess;
     if (pproc != nullptr) {
         AIProcess_StopCurrentIdle(pproc, ractor, 0, 1);
@@ -2256,8 +2256,8 @@ extern "C" {
     extern void* kProcedureUseIdleMarkerParamTypes[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureUseIdleMarkerParamTypes[index];
 }
 
@@ -2266,8 +2266,8 @@ extern "C" {
     extern void* kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[index];
 }
 

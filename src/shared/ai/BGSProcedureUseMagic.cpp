@@ -57,10 +57,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureUseMagic_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureUseMagic_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -74,25 +74,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureUseMagic_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureUseMagic_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureUseMagic_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureUseMagic_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14070b880  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureUseMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureUseMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -337,9 +337,9 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureUseMagic_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureUseMagic_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureUseMagic_Process(void* self, layout::BGSProcessContext* arg)
+extern "C" void BGSProcedureUseMagic_Process(void* self, layout::BGSProcessContext* arContext)
 {
-    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arg->rParams);
+    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     Actor* ractor = vtable->rProcessingActor;
     if (ractor->pCurrentProcess == nullptr) {
         return;
@@ -348,11 +348,11 @@ extern "C" void BGSProcedureUseMagic_Process(void* self, layout::BGSProcessConte
     if (result != 0) {
         uint32_t v = static_cast<uint32_t>(result) - 1;
         if (v <= 2) {
-            BGSProcedureUseMagic_ProcessLow(self, arg);
+            BGSProcedureUseMagic_ProcessLow(self, arContext);
         }
         return;
     }
-    BGSProcedureUseMagic_ProcessHigh(self, arg);
+    BGSProcedureUseMagic_ProcessHigh(self, arContext);
 }
 
 // @f4 0x14070bb60  shared/ai/BGSProcedureUseMagic.cpp:143
@@ -2577,9 +2577,9 @@ struct Entry18b
 };
 extern Entry18b kProcedureUseMagicParamTypes_0_bRequired[];
 
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseMagicParamTypes(void* apThis, unsigned int auiIndex)
+unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseMagicParamTypes(void* apThis, unsigned int iparamIndex)
 {
-	return kProcedureUseMagicParamTypes_0_bRequired[auiIndex].ucValue;
+	return kProcedureUseMagicParamTypes_0_bRequired[iparamIndex].ucValue;
 }
 
 // @f4 0x14070ebf0  shared/ai/BGSProcedure.h:342
@@ -2587,8 +2587,8 @@ extern "C" {
     extern void* kProcedureUseMagicParamTypes[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureUseMagicParamTypes[index];
 }
 
@@ -2597,8 +2597,8 @@ extern "C" {
     extern void* kProcedureUseMagicParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureUseMagicParamTypes_0_pTypeCheck[index];
 }
 

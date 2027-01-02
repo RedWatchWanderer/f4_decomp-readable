@@ -2657,10 +2657,10 @@ struct RefObjectPtrArray
     NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, uint32_t a_start, uint32_t a_count)
+void BSTArray_DestructItems_NavMeshSearchFitSphere(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->pBuffer + a_start;
-    for (uint32_t i = 0; i < a_count; ++i) {
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
             object->DecRefCount();
@@ -2997,7 +2997,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshS
 // @f4 0x140789080  bscore/bstbtree.h:883
 // Opens a gap at index first in two parallel arrays by shifting [first, last) up one slot.
 
-void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned int first, unsigned int last)
+void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* apNode, unsigned int auiStart, unsigned int auiEnd)
 {
     struct SlotEntry
     {
@@ -3011,11 +3011,11 @@ void BSTBTreePolicy_ShiftRight_BSFastNavmeshTriLocation_3(void* owner, unsigned 
         void* refs[84];
     };
 
-    SlotTable* table = static_cast<SlotTable*>(owner);
-    unsigned int count = last - first;
+    SlotTable* table = static_cast<SlotTable*>(apNode);
+    unsigned int count = auiEnd - auiStart;
     if (count != 0) {
-        memmove_s(table->entries + first + 1, count * sizeof(SlotEntry), table->entries + first, count * sizeof(SlotEntry));
-        memmove_s(table->refs + first + 1, count * sizeof(void*), table->refs + first, count * sizeof(void*));
+        memmove_s(table->entries + auiStart + 1, count * sizeof(SlotEntry), table->entries + auiStart, count * sizeof(SlotEntry));
+        memmove_s(table->refs + auiStart + 1, count * sizeof(void*), table->refs + auiStart, count * sizeof(void*));
     }
 }
 

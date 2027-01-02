@@ -190,7 +190,7 @@ struct RejectKeyVisitor {
 // src: reasoned name. A scrap-allocator array of wide entries (block at +8, count at +0x18).
 class WideEntryArray {
 public:
-    uint32_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& visitor);
+    uint32_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& functor);
 
     void* pScrapHeap;         // 00
     WideEntry* pBuffer;    // 08
@@ -200,13 +200,13 @@ public:
 };
 
 // Walks the entries while the target rejects their keys; returns 0 at the first key it accepts, 1 otherwise.
-uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& visitor)
+uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_0d7cd8ed(RejectKeyVisitor& functor)
 {
     WideEntry* it = iSize == 0 ? 0 : pBuffer;
     WideEntry* end = iSize == 0 ? 0 : pBuffer + iSize;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = !(*visitor.pactor)->ActorUtils_ShouldRedressForObject(it->pObject);
+        result = !(*functor.pactor)->ActorUtils_ShouldRedressForObject(it->pObject);
         if (result != 1) {
             break;
         }
@@ -1134,19 +1134,19 @@ public:
 // src: reasoned name. An object with 26 slot pointers at +0x58.
 class SlotOwner {
 public:
-    void BGSBodyPartData_ForEachPart_lambda_96553d88(void* owner, SlotHandler** const& handler);
+    void BGSBodyPartData_ForEachPart_lambda_96553d88(void* arCondition, SlotHandler** const& arVisitor);
 
     char unk00[0x58];
     SlotData* pPartArray[26];  // 58
 };
 
 // Hands each slot that belongs to owner and has flag 0x20 set to the handler.
-void SlotOwner::BGSBodyPartData_ForEachPart_lambda_96553d88(void* owner, SlotHandler** const& handler)
+void SlotOwner::BGSBodyPartData_ForEachPart_lambda_96553d88(void* arCondition, SlotHandler** const& arVisitor)
 {
     for (int i = 0; i < 26; ++i) {
         SlotData* slot = pPartArray[i];
-        if (slot && slot->Data_pActorValue == owner && (slot->Data_cFlags & 0x20)) {
-            (*handler)->Actor_OnCrippleLimb(slot);
+        if (slot && slot->Data_pActorValue == arCondition && (slot->Data_cFlags & 0x20)) {
+            (*arVisitor)->Actor_OnCrippleLimb(slot);
         }
     }
 }
@@ -2378,9 +2378,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 void BSInputEnableManager_EnableOtherEvent(uint64_t manager, uint32_t first, uint32_t second, uint8_t flag, uint32_t fourth);
 
-void BSInputEnableLayer_EnableOtherEvent(const uint32_t& source, uint32_t second, uint8_t flag, uint32_t fourth)
+void BSInputEnableLayer_EnableOtherEvent(const uint32_t& source, uint32_t auiOtherEventFlags, uint8_t abEnable, uint32_t aeSenderID)
 {
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, second, flag, fourth);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, source, auiOtherEventFlags, abEnable, aeSenderID);
 }
 
 // @f4 0x140516cc0  shared/tesforms/world/TESImageSpaceModifier.h:445

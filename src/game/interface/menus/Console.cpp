@@ -176,7 +176,7 @@ struct AllocationContextScope
     }
 };
 
-void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandId)
+void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     AllocationContextScope scope;
     const bool initialized = Console_bCreated;
@@ -194,7 +194,7 @@ void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandI
     ConsoleMessage* storage = static_cast<ConsoleMessage*>(AllocateMessage(sizeof(ConsoleMessage)));
     ConsoleMessage* command = storage ? storage->Initialize() : 0;
     command->action = 1;
-    const uint32_t id = commandId->iBits;
+    const uint32_t id = ahRef->iBits;
     ConsoleMessage* message = command;
     command->commandId = id;
     MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -3517,9 +3517,9 @@ void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Destruc
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, const char*, void*);
 
-void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
+void ConsoleLogPrinter_Forward(void* apArg1, void* apString)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apArg2);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apString);
 }
 
 // @f4 0x141262530  bscore/BSTArray.inl:481

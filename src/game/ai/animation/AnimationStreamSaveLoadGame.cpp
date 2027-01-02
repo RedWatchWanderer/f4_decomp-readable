@@ -203,7 +203,7 @@ struct AnimationStreamLoadGame {
     BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
-bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, BSResource::ID* out) {
+bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, BSResource::ID* arResourceID) {
     uint32_t dir;
     uint32_t uifile;
     uint32_t uiext;
@@ -212,9 +212,9 @@ bool AnimationStreamLoadGame_ReadImpl_BSResource(AnimationStreamLoadGame* self, 
     self->apLoadGameBuffer->LoadDataEndian(&uiext, 4, 4);
     BSResource::ID id(uifile, uiext, dir);
     uint64_t packed = (static_cast<uint64_t>(id.ext) << 32) | id.file;
-    out->uiDir = id.uiDir;
-    out->file = static_cast<uint32_t>(packed);
-    out->ext = static_cast<uint32_t>(packed >> 32);
+    arResourceID->uiDir = id.uiDir;
+    arResourceID->file = static_cast<uint32_t>(packed);
+    arResourceID->ext = static_cast<uint32_t>(packed >> 32);
     return true;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_BSResource

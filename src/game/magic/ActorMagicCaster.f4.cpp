@@ -536,8 +536,8 @@ struct LockScope {
     }
 };
 
-void ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisitor(char* self, void* arg)
+void ProcessLists_ForEachMagicTempEffect_ClearControllerEnchantmentEffectsVisitor(char* self, void* aVisitor)
 {
     LockScope guard((BSSpinLock*)(self + 0x130));
-    BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(self + 0x118, arg);
+    BSTArray_ForEach_ClearControllerEnchantmentEffectsVisitor(self + 0x118, aVisitor);
 }

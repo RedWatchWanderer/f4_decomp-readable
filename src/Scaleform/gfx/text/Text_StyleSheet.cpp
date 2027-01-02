@@ -1026,16 +1026,16 @@ void Scaleform_HashSetBase_add_StyleKey(void* entries, void* pmemAddr, Arguments
 
 struct TextStyleParserHandlerBase
 {
-    void Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* request, void* extra);
+    void Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* key, void* pstyle);
 
     StyleManager* pManager; // 0x00
 };
 
-void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* request, void* pstyle)
+void TextStyleParserHandlerBase::Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle(StyleKey* key, void* pstyle)
 {
-    Arguments arguments = { request, &pstyle };
+    Arguments arguments = { key, &pstyle };
     void* entries = pManager->entries;
-    Scaleform_HashSetBase_add_StyleKey(entries, entries, &arguments, request->HashValue);
+    Scaleform_HashSetBase_add_StyleKey(entries, entries, &arguments, key->HashValue);
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandlerBase_AddStyle
 
@@ -3112,14 +3112,14 @@ struct Scaleform_Array_Scaleform_GFx_Text_CSSToken_wchar_t_2
 
 bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* result, const wchar_t* text, size_t length);
 
-void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(CallbackContext*, const Scaleform_Array_Scaleform_Render_Text_Style_ptr_2& styles, const Scaleform_Array_Scaleform_GFx_Text_CSSToken_wchar_t_2& args)
+void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(CallbackContext*, const Scaleform_Array_Scaleform_Render_Text_Style_ptr_2& styles, const Scaleform_Array_Scaleform_GFx_Text_CSSToken_wchar_t_2& value)
 {
     size_t index = 0;
-    const Scaleform_GFx_Text_CSSToken_wchar_t* values = args.Data_Data;
+    const Scaleform_GFx_Text_CSSToken_wchar_t* values = value.Data_Data;
     if (values[0].Type == 2)
     {
         index = 1;
-        if (args.Data_Size < 2)
+        if (value.Data_Size < 2)
             return;
     }
     const Scaleform_GFx_Text_CSSToken_wchar_t& argument = values[index];
@@ -3890,11 +3890,11 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_UTF8Util_DecodeString(void* dst, const void* src, uint64_t count);
 extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* self, void* a, void* b);
 
-extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSS(void* self, const void* src, uint64_t count)
+extern "C" bool Scaleform_GFx_Text_StyleManager_ParseCSS(void* self, const void* buffer, uint64_t len)
 {
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    void* buf = reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Alloc(count * 2 + 2, nullptr);
-    void* converted = Scaleform_UTF8Util_DecodeString(buf, src, count);
+    void* buf = reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Alloc(len * 2 + 2, nullptr);
+    void* converted = Scaleform_UTF8Util_DecodeString(buf, buffer, len);
     bool result = Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(self, buf, converted);
     void* mgr2 = Scaleform_Memory_pGlobalHeap;
     reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(buf);

@@ -77,12 +77,12 @@ struct Item
 
 struct Object
 {
-    bool DialogueMenu_ShouldHandleEvent(Item* item);
+    bool DialogueMenu_ShouldHandleEvent(Item* apEvent);
 };
 
-bool Object::DialogueMenu_ShouldHandleEvent(Item* item)
+bool Object::DialogueMenu_ShouldHandleEvent(Item* apEvent)
 {
-    return IMenu_ShouldHandleEvent(this, item) || (item->eEventType == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
+    return IMenu_ShouldHandleEvent(this, apEvent) || (apEvent->eEventType == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
 }
 
 // @f4 0x14126ba80  game/interface/menus/DialogueMenu.cpp:278
@@ -696,12 +696,12 @@ void TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu();
 void* UI_ctor(void*);
 void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
-void* TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor(void* object, void* object2)
+void* TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor(void* object, void* apfStaticUpdate)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pDialogueMenuNameA, TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pDialogueMenuNameA, TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, apfStaticUpdate);
     return object;
 }
 

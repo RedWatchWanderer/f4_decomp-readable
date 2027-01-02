@@ -5677,14 +5677,14 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatPathStateChangeEvent(LockedHashTable* table, void* arDelegate)
 {
     ScopedSpinLock guard(&table->Lock);
     uint32_t key = CombatEventT_CombatPathStateChangeEvent_uiEventID;
     bool result = false;
     void* value;
     if (table->GetAt(key, value)) {
-        result = IsInArray_CombatDelegateBase(value, argument);
+        result = IsInArray_CombatDelegateBase(value, arDelegate);
     }
     return result;
 }

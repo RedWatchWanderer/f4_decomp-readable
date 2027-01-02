@@ -85,11 +85,11 @@ bool hkMatrix3d::isApproximatelyEqualSimd(const hkMatrix3d& t, const hkSimdDoubl
 
 // @f4 0x141ab0c40  Havok/common/base/math/matrix/hkMatrix3d.cpp:165
 // src: PC_PDB_2019 0x141ab0c40
-bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double tolerance)
+bool hkMatrix3d_isSymmetric(const hkMatrix3d& matrix, double epsilon)
 {
     hkMatrix3d transposed;
     transposed._setTranspose(matrix);
-    return matrix.isApproximatelyEqual(transposed, tolerance);
+    return matrix.isApproximatelyEqual(transposed, epsilon);
 }
 
 // @f4 0x141ab1590  Havok/common/base/math/matrix/hkMatrix3d.cpp:303

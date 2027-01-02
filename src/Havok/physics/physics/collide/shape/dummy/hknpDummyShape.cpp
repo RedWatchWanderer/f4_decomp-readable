@@ -158,16 +158,16 @@ void hknpDummyShape::setHalfExtents(const hkVector4f& halfExtents)
 // @f4 0x141e25250  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:63
 void hkAabbUtil_calcAabb_hkTransformf(__int64, __int64);
 
-float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
+float hknpDummyShape_calcAabb(__int64 obj, __int64 transform, __int64 aabbOut)
 {
-    hkAabbUtil_calcAabb_hkTransformf(value, obj + 48);
+    hkAabbUtil_calcAabb_hkTransformf(transform, obj + 48);
     __m128 value2 = _mm_load_ss((float*)(obj + 0x14));
-    __m128 value3 = *(__m128*)obj2;
+    __m128 value3 = *(__m128*)aabbOut;
     __m128 value4 = _mm_shuffle_ps(value2, value2, 0);
     __m128 value6 = _mm_sub_ps(value3, value4);
-    __m128 value7 = _mm_add_ps(value4, reinterpret_cast<__m128&>(reinterpret_cast<hkAabb *>(obj2)->m_max));
-    *(__m128*)obj2 = value6;
-    reinterpret_cast<__m128&>(reinterpret_cast<hkAabb*>(obj2)->m_max) = value7;
+    __m128 value7 = _mm_add_ps(value4, reinterpret_cast<__m128&>(reinterpret_cast<hkAabb *>(aabbOut)->m_max));
+    *(__m128*)aabbOut = value6;
+    reinterpret_cast<__m128&>(reinterpret_cast<hkAabb*>(aabbOut)->m_max) = value7;
     return _mm_cvtss_f32(value7);
 }
 
@@ -176,14 +176,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpDummyShape_operator_delete(GameObject* object, uint64_t index)
+void hknpDummyShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e252f0

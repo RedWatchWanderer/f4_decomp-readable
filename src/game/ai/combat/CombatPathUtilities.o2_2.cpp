@@ -5849,11 +5849,11 @@ template unsigned int BSTArray<ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_
 extern "C" void* BSPathingLocation_ctor_2(void* self);
 extern "C" void BSTArray_Add_BSVirtualPathingNode_112_uchar(void* self, void* a, uint8_t b);
 
-extern "C" void BSPathingSolution_AddVirtualPathingNode_uchar(void* self, void* a, uint8_t b)
+extern "C" void BSPathingSolution_AddVirtualPathingNode_uchar(void* self, void* arLocation, uint8_t aucFlags)
 {
     uint8_t buf[0x30];
     void* r = BSPathingLocation_ctor_2(buf);
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(reinterpret_cast<uint8_t*>(self) + 8, r, b);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(reinterpret_cast<uint8_t*>(self) + 8, r, aucFlags);
 }
 
 // @f4 0x14121cd70  game/ai/combat/CombatPath.h:273

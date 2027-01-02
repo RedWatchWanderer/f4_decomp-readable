@@ -361,12 +361,12 @@ void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second, char* table, bool flag);
 
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
-void* BGSStoryEventAutoRegister_BGSKillActorEvent_ctor(void* result, void* first, void* second, bool flag)
+void* BGSStoryEventAutoRegister_BGSKillActorEvent_ctor(void* result, void* apName, void* apID, bool abImmediate)
 {
     int previous = etMemContextS;
     etMemContextS = 0x6c;
     BGSKillActorEvent_CreateMembers();
-    BGSKillActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSKillActorEvent_MemberArray, flag);
+    BGSKillActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), apName, apID, &BGSKillActorEvent_MemberArray, abImmediate);
     etMemContextS = previous;
     return result;
 }

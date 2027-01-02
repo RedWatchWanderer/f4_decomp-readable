@@ -1530,14 +1530,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBehaviorGraph_operator_delete(GameObject* object, uint64_t index)
+void hkbBehaviorGraph_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141745da0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphInternalState.h:24
@@ -1545,14 +1545,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbNodeInternalStateInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbNodeInternalStateInfo_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141745df0  Havok/behavior/behavior/variables/hkbVariableValueSet.h:23
@@ -4007,11 +4007,11 @@ void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 // @f4 0x14173bc20  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:384
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
-void hkbBehaviorGraph_generate(void* unused1, void* unused2, void** slot, void* value)
+void hkbBehaviorGraph_generate(void* unused1, void* context, void** activeChildrenOutput, void* output)
 {
-    void* current = *slot;
-    if (value != current)
-        hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
+    void* current = *activeChildrenOutput;
+    if (output != current)
+        hkbGeneratorOutputUtils_copyGeneratorOutput(current, output);
 }
 
 // @f4 0x14173bc40  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:322

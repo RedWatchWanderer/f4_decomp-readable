@@ -2932,12 +2932,12 @@ struct Obj_aa3c60 {
 
 extern "C" void __fastcall BSTOptional_ViewCasterUpdateData_SetValue(Opt_aa3c60* dst, Opt_aa3c60* src);
 
-void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* src) {
+void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* arRHS) {
     LockGuard guard(&self->DataLock);
     Opt_aa3c60* dst = &self->EventDataStruct_OptionalValue;
-    if (src != dst) {
-        if (src->has) {
-            BSTOptional_ViewCasterUpdateData_SetValue(dst, src);
+    if (arRHS != dst) {
+        if (arRHS->has) {
+            BSTOptional_ViewCasterUpdateData_SetValue(dst, arRHS);
         } else if (dst->has) {
             if (dst->flag30) {
                 dst->flag30 = 0;

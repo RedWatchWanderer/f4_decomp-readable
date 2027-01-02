@@ -740,13 +740,13 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* object, const Actor* source);
 bool TaskQueueInterface_QueueRemoveSpell(void* global, BSPointerHandle_Actor* object, void* context);
 
-bool GameScript_mem_Actor_RemoveSpell(void* apVM, void* auiStackID, const Actor* source, void* arg1)
+bool GameScript_mem_Actor_RemoveSpell(void* apVM, void* auiStackID, const Actor* apSelf, void* arg1)
 {
     BSPointerHandle_Actor object;
-    if (source && (source->m_uiRefCount & 0x3ff) == 0) {
+    if (apSelf && (apSelf->m_uiRefCount & 0x3ff) == 0) {
         object.iBits = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&object, source);
+        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&object, apSelf);
     }
     TaskQueueInterface_QueueRemoveSpell(TaskQueueInterface_pInstance, &object, arg1);
     return true;
@@ -768,13 +768,13 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* object, const Actor* source);
 bool TaskQueueInterface_QueueDispelSpell(void* global, BSPointerHandle_Actor* object, void* context);
 
-bool GameScript_mem_Actor_DispelSpell(void* apVM, void* auiStackID, const Actor* source, void* arg1)
+bool GameScript_mem_Actor_DispelSpell(void* apVM, void* auiStackID, const Actor* apSelf, void* arg1)
 {
     BSPointerHandle_Actor object;
-    if (source && (source->m_uiRefCount & 0x3ff) == 0) {
+    if (apSelf && (apSelf->m_uiRefCount & 0x3ff) == 0) {
         object.iBits = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&object, source);
+        BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&object, apSelf);
     }
     TaskQueueInterface_QueueDispelSpell(TaskQueueInterface_pInstance, &object, arg1);
     return true;
@@ -1158,15 +1158,15 @@ void AIProcess_ClearScriptHeadTrackTarget(void* a, Actor* b);
 void Actor_ClearLookAtTarget(Actor* a);
 void AIProcess_SetPathLookAtTarget(void* a, int* v);
 // Processes the object's secondary target under the global mode value.
-void GameScript_mem_Actor_ClearLookAt(void* apVM, void* auiStackID, Actor* c)
+void GameScript_mem_Actor_ClearLookAt(void* apVM, void* auiStackID, Actor* apSelf)
 {
     int v = BSUntypedPointerHandle_21_5_hNull;
-    ExtraDataList_SetHeadTrackTargetExtra(c->spExtraList, &v);
-    if (c->pCurrentProcess) {
-        AIProcess_ClearScriptHeadTrackTarget(c->pCurrentProcess, c);
-        Actor_ClearLookAtTarget(c);
+    ExtraDataList_SetHeadTrackTargetExtra(apSelf->spExtraList, &v);
+    if (apSelf->pCurrentProcess) {
+        AIProcess_ClearScriptHeadTrackTarget(apSelf->pCurrentProcess, apSelf);
+        Actor_ClearLookAtTarget(apSelf);
         v = BSUntypedPointerHandle_21_5_hNull;
-        AIProcess_SetPathLookAtTarget(c->pCurrentProcess, &v);
+        AIProcess_SetPathLookAtTarget(apSelf->pCurrentProcess, &v);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_ClearLookAt
@@ -1476,9 +1476,9 @@ struct Actor {
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* handle, ObjectRef** result);
 
 // Papyrus native: returns the object held by the actor's stored handle, or null when the handle is empty.
-ObjectRef* GameScript_mem_Actor_GetCombatTarget(VirtualMachine* apVM, uint32_t auiStackID, Actor* self)
+ObjectRef* GameScript_mem_Actor_GetCombatTarget(VirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf)
 {
-    uint32_t handle = self->hCurrentCombatTarget;
+    uint32_t handle = apSelf->hCurrentCombatTarget;
     ObjectRef* sptarget = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &sptarget);
     if (sptarget != 0) {
@@ -1820,8 +1820,8 @@ __forceinline void dec_ref(BSHandleRefObject *q) {
         ((VFn1 *)q->vt)[1](q);
 }
 
-void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
-    void *p = obj;
+void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *apSelf) {
+    void *p = apSelf;
     if (((Actor *)p)->IsDead(false)) {
         unsigned handle = *(unsigned *)((char *)p + 0x384);
         void *found = 0;
@@ -3603,27 +3603,27 @@ void BSFixedString_dtor(void*);
 void BSScript_ICachedErrorMessage_ctor(void*);
 void BSScript_ICachedErrorMessage_dtor(void*);
 
-void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor* apSelf, Object2* apArg4, unsigned char arg2)
+void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor* apSelf, Object2* arg1, unsigned char arg2)
 {
     StackObj78 tmp;
     StackObj30 tmp2;
     unsigned char tmp3[16];
-    if (apArg4 != 0)
+    if (arg1 != 0)
     {
         if (apSelf->pCurrentProcess != 0)
         {
             if (arg2 != 0)
             {
-                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->data_Location, 1.17549435e-38f, 1.0f, 1.0f);
+                Actor_SetLookAtTarget_NiPoint3(apSelf, &arg1->data_Location, 1.17549435e-38f, 1.0f, 1.0f);
                 void* currentProcess = apSelf->pCurrentProcess;
-                AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(apArg4, &tmp));
-                TESObjectREFR_SetTargeted(apArg4, 1);
+                AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(arg1, &tmp));
+                TESObjectREFR_SetTargeted(arg1, 1);
                 apSelf->AddChange(0x80000000);
                 return;
             }
-            AIProcess_SetScriptHeadTrackTarget(apSelf->pCurrentProcess, apSelf, apArg4, apArg4);
+            AIProcess_SetScriptHeadTrackTarget(apSelf->pCurrentProcess, apSelf, arg1, arg1);
             void* extraList = apSelf->spExtraList;
-            ExtraDataList_SetHeadTrackTargetExtra(extraList, TESObjectREFR_GetHandle(apArg4, &tmp));
+            ExtraDataList_SetHeadTrackTargetExtra(extraList, TESObjectREFR_GetHandle(arg1, &tmp));
             apSelf->AddChange(0x80000000);
             return;
         }
@@ -4090,10 +4090,10 @@ void BSAnimationGraphManager_ForEachSubGraphManager_GameScript(BSAnimationGraphM
 void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 void BSFixedString_dtor(BSFixedString* name);
 
-void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigned int auiStackID, Actor* self, const BSFixedString& arg1, float arg2)
+void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, const BSFixedString& arg1, float arg2)
 {
     BSAnimationGraphManager* block = 0;
-    if (self->graph.GetAnimationGraphManagerImpl(&block)) {
+    if (apSelf->graph.GetAnimationGraphManagerImpl(&block)) {
         SubGraphFloatRequest setVariableFunctor;
         BSFixedString_ctor_2(&setVariableFunctor.name, &arg1);
         setVariableFunctor.SetVariableFunctor_Variable = arg2;
@@ -4101,7 +4101,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
         BSAnimationGraphManager_ForEachSubGraphManager_GameScript(block, &setVariableFunctor);
         BSFixedString_dtor(&setVariableFunctor.name);
     } else {
-        GameScript_LogFormError_TESForm(self, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        GameScript_LogFormError_TESForm(apSelf, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     BSAnimationGraphManager* found = block;
     if (found != 0 && _InterlockedDecrement(&found->uiRefCount) == 0) {
@@ -4847,9 +4847,9 @@ void GameScript_mem_Actor_EndDeferredKill(void*, void*, void* apSelf)
 // @f4 0x14138c940  game/script/bindings/BGSActorBindings.cpp:3241
 // src: STRING "Actor" (the script object type name it passes); reasoned name. It forwards the type id 0x41 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindActorTypeToScript(void** owner)
+void GameScript_BindActorTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x41, "Actor");
 }
 
@@ -7233,10 +7233,10 @@ bool BGSActorBindings_lambda_d8aee1e9_operator_call(unsigned int* apValue, layou
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSActorBindings_lambda_678f8d7e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool BGSActorBindings_lambda_678f8d7e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -7975,18 +7975,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSActorBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -8171,18 +8171,18 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSActorBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSActorBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pPtr->pType) {
-        held = holder->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        held = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
         void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), apScriptObj, item);
         }
     }
     if (held) {
@@ -8359,20 +8359,20 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESObjectWEAP(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+void BSScript_Internal_BindCObject_TESObjectWEAP(PayloadLink** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
     int uitargetTypeID = 0;
     ObjectTypeInfo* held = 0;
-    if ((*self)->payload) {
-        held = (*self)->payload;
+    if ((*apScriptObj)->payload) {
+        held = (*apScriptObj)->payload;
         _InterlockedIncrement(&held->references);
     }
 
     if (arVM->GetTypeIDForScriptObject(&held->sName, &uitargetTypeID)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x2b, akCObj);
         if (akHandlePolicy->HandleIsType(uitargetTypeID, handle) || handle == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, handle);
         }
     }
 

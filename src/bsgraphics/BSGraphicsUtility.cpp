@@ -1312,13 +1312,13 @@ extern const BSFixedString BSEyeCenterExtraData_Key;
 
 namespace BSGraphics {
 namespace Utility {
-BSTriShape* ConvertBSDynamicTriShapeToBSTriShape(BSDynamicTriShape* shape);
+BSTriShape* ConvertBSDynamicTriShapeToBSTriShape(BSDynamicTriShape* apNode);
 
 // src: PC_PDB_2019 0x141d28660
-void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
+void ConvertBSDynamicTriShapeToBSTriShape(NiNode* apNode)
 {
-    for (unsigned int i = 0; i < node->GetArrayCount(); ++i) {
-        NiAVObject* pchild = node->GetAt(i);
+    for (unsigned int i = 0; i < apNode->GetArrayCount(); ++i) {
+        NiAVObject* pchild = apNode->GetAt(i);
         NiNode* pnode = pchild->AsNode();
         BSDynamicTriShape* ptrishape = pchild->AsDynamicTriShape();
         if (pnode) {
@@ -1328,7 +1328,7 @@ void ConvertBSDynamicTriShapeToBSTriShape(NiNode* node)
             BSTriShape* pnewshape = ConvertBSDynamicTriShapeToBSTriShape(ptrishape);
             if (extraData)
                 pnewshape->AddExtraData(extraData);
-            node->SetAt(i, pnewshape);
+            apNode->SetAt(i, pnewshape);
         }
     }
 }
@@ -1627,11 +1627,11 @@ public:
 };
 namespace BSGraphics {
 namespace Utility {
-bool LoadSSFMetadata(const char *apSSFName, Json::Value &arOutJSONRoot);
+bool LoadSSFMetadata(const char *apObjectRoot, Json::Value &arOutJSONRoot);
 
 // src: PC_PDB_2019 0x141d2a0f0
-bool LoadSSFMetadata(NiAVObject *apRoot, const char *apSSFName) {
-  if (apRoot) {
+bool LoadSSFMetadata(NiAVObject *apObjectRoot, const char *apSSFName) {
+  if (apObjectRoot) {
     Json::Value root;
     bool bsuccess = LoadSSFMetadata(apSSFName, root);
     if (!bsuccess)
@@ -1642,7 +1642,7 @@ bool LoadSSFMetadata(NiAVObject *apRoot, const char *apSSFName) {
         const char *pmemberName = name.c_str();
         const Json::Value &rbranch = root[pmemberName];
         BSFixedString geomName(pmemberName);
-        NiAVObject *pobj = apRoot->GetObjectByName(geomName);
+        NiAVObject *pobj = apObjectRoot->GetObjectByName(geomName);
         if (!pobj)
           continue;
         BSGeometry *pgeom = pobj->IsGeometry();
@@ -3711,25 +3711,25 @@ unsigned int BSGraphicsUtility_lambda_35d00069_operator_call(SkinWriteContext *c
 // @f4 0x141d2d280  bsgraphics/BSGraphicsUtility.cpp:322
 // Records one 32-bit field into a bit-packed mask and advances the slot.
 // src: reasoned name
-void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint32_t* out, uint32_t* base,
-                   uint64_t* bits, uint32_t index, uint32_t value,
-                   uint32_t flagIndex)
+void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* apSourceData, uint32_t* auiOffset, uint32_t* apStride,
+                   uint64_t* auiVertexDesc, uint32_t aeEntry, uint32_t auiSourceDataSize,
+                   uint32_t auiDynamicFlags)
 {
-    uint32_t uistream = (flagIndex >> index) & 1u;
-    if (!owner && !uistream)
+    uint32_t uistream = (auiDynamicFlags >> aeEntry) & 1u;
+    if (!apSourceData && !uistream)
         return;
 
-    uint32_t* slot = base + uistream;
+    uint32_t* slot = apStride + uistream;
     uint32_t current = *slot;
-    *out = current;
+    *auiOffset = current;
 
-    if (index != 0) {
-        uint64_t keep = ~(0x0full << (index * 4 + 4));
-        *bits = (*bits & keep) | ((uint64_t)current << (index * 4 + 2));
+    if (aeEntry != 0) {
+        uint64_t keep = ~(0x0full << (aeEntry * 4 + 4));
+        *auiVertexDesc = (*auiVertexDesc & keep) | ((uint64_t)current << (aeEntry * 4 + 2));
     }
 
-    *bits |= 0x100000000000ull << (index + uistream * 10);
-    *slot += value;
+    *auiVertexDesc |= 0x100000000000ull << (aeEntry + uistream * 10);
+    *slot += auiSourceDataSize;
 }
 
 // @f4 0x141d2d310  bsgraphics/BSGraphicsUtility.cpp:590
@@ -4667,9 +4667,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* handle)
+bool BSGraphicsUtility_lambda_89f7b3f9_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);

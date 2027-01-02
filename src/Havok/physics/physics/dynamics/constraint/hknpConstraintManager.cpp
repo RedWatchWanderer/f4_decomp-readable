@@ -102,10 +102,10 @@ struct Object
 
 void hknpConstraintManager_relocateConstraintBuffer(Object*, void*);
 
-Object* hknpConstraintManager_ctor(Object* apArg1, void* apArg2)
+Object* hknpConstraintManager_ctor(Object* apArg1, void* world)
 {
     __int64 tmp;
-    apArg1->m0 = apArg2;
+    apArg1->m0 = world;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     (&apArg1->m18)[0] = 0x7fffffff;
@@ -501,9 +501,9 @@ void hknpConstraintManager::checkConsistency() const
 }   // namespace ns_hknpConstraintManager_checkConsistency
 
 // @f4 0x141761d10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager(int apArg1, int apArg2)
+int hkMath_min2_unsigned_int_unsigned_int_hknpConstraintManager(int x, int y)
 {
-    return ((unsigned int)apArg1 < (unsigned int)apArg2 ? apArg1 : apArg2);
+    return ((unsigned int)x < (unsigned int)y ? x : y);
 }
 
 // @f4 0x141761d20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
@@ -552,12 +552,12 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkMemoryRouter_alignedAlloc(void* threadData, int offset, int index);
 
-void hkAlignedAllocate_hknpConstraint(int index, int tableIndex)
+void hkAlignedAllocate_hknpConstraint(int alignment, int numberOfObjects)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* threadData = *(void**)((char*)tls + 0x58);
-    int offset = tableIndex * 0x38;
-    return hkMemoryRouter_alignedAlloc(threadData, offset, index);
+    int offset = numberOfObjects * 0x38;
+    return hkMemoryRouter_alignedAlloc(threadData, offset, alignment);
 }
 
 // @f4 0x141761db0  Havok/common/base/memory/router/hkMemoryRouter.h:312

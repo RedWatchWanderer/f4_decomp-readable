@@ -37,9 +37,9 @@ void GameScript_mem_MusicType_Remove(void* apVM, void* auiStackID, void* apSelf)
 // @f4 0x1413b1220  game/script/bindings/BGSBGSMusicTypeBindings.cpp:46
 // src: STRING "MusicType" (the script object type name it passes); reasoned name. It forwards the type id 0x71 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSMusicTypeTypeToScript(void** owner)
+void GameScript_BindBGSMusicTypeTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x71, "MusicType");
 }
 

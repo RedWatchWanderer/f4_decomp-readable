@@ -26,9 +26,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 }
 
 // UISaveLoadStaticData_lambda_3917b636_operator_call: forward a non-null pointer to the global dispatcher.
-bool UISaveLoadStaticData_lambda_3917b636_operator_call(void* self, void** arg)
+bool UISaveLoadStaticData_lambda_3917b636_operator_call(void* self, void** aHandle)
 {
-    void* value = *arg;
+    void* value = *aHandle;
     if (value) {
         void* global = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         BSResource_Streamer_RescheduleEntry_NiNode((char*)global + 0x200, value, *(uint32_t*)self);
@@ -492,9 +492,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool UISaveLoadStaticData_lambda_5c80f889_operator_call(void* context, void* const& item)
+bool UISaveLoadStaticData_lambda_5c80f889_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

@@ -107,10 +107,10 @@ struct Stream
     bool m_isOk;
 };
 
-int hkStdioStreamReader_peek(Stream* stream, void* buffer, int count)
+int hkStdioStreamReader_peek(Stream* stream, void* buf, int nbytes)
 {
     FILE* file = stream->m_handle;
-    int read = (int)fread(buffer, 1, (size_t)count, file);
+    int read = (int)fread(buf, 1, (size_t)nbytes, file);
     if (fseek(file, -read, 1) < 0 || read == 0)
         stream->m_isOk = false;
     return read;
@@ -125,9 +125,9 @@ struct FileHandle
     uint8_t m_isOk;
 };
 
-int* hkStdioStreamReader_seek(FileHandle* handle, int* result, int offset, int origin)
+int* hkStdioStreamReader_seek(FileHandle* handle, int* result, int offset, int whence)
 {
-    if (fseek((FILE*)handle->m_handle, offset, origin) == 0) {
+    if (fseek((FILE*)handle->m_handle, offset, whence) == 0) {
         handle->m_isOk = 1;
         *result = 0;
     } else {

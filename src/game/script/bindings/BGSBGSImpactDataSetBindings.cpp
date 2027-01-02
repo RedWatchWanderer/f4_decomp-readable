@@ -12,9 +12,9 @@ struct Holder {
 };
 
 // Reports entry 104 as "ImpactDataSet".  src: STRING "ImpactDataSet"
-void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
+void GameScript_BindBGSImpactDataSetTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(104, "ImpactDataSet");
+    apVM->pPtr->RegisterObjectType(104, "ImpactDataSet");
 }
 
 // @f4 0x142ad6bf0  bsscript/bsscriptconstants.h:46

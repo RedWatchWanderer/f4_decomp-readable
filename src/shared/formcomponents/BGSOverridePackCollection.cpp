@@ -320,21 +320,21 @@ struct FilteredEntries
 
 extern bool BGSOverridePackCollection_ValidPackListForQuestFilter(void* entry, void* filter);
 
-void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void* filter)
+void BGSOverridePackCollection_ValidateDataForQuest(FilteredEntries* list, void* apQuest)
 {
-    if (!filter)
+    if (!apQuest)
         return;
-    if (list->entries[0] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[0], filter))
+    if (list->entries[0] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[0], apQuest))
         list->entries[0] = nullptr;
-    if (list->entries[1] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[1], filter))
+    if (list->entries[1] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[1], apQuest))
         list->entries[1] = nullptr;
-    if (list->entries[2] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[2], filter))
+    if (list->entries[2] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[2], apQuest))
         list->entries[2] = nullptr;
-    if (list->entries[3] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[3], filter))
+    if (list->entries[3] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[3], apQuest))
         list->entries[3] = nullptr;
-    if (list->entries[4] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[4], filter))
+    if (list->entries[4] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[4], apQuest))
         list->entries[4] = nullptr;
-    if (list->entries[5] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[5], filter))
+    if (list->entries[5] && !BGSOverridePackCollection_ValidPackListForQuestFilter(list->entries[5], apQuest))
         list->entries[5] = nullptr;
 }
 
@@ -422,17 +422,17 @@ struct ArrayOwner
 	void* m_unk18;
 	PointerArray ArrayOfForms;   // 20
 
-	void BGSListForm_ForEachInList_PackListFilterFunc(Visitor* a_visitor);
+	void BGSListForm_ForEachInList_PackListFilterFunc(Visitor* arFunc);
 };
 
 // Offers every element to the visitor (PackListFilterFunc_operator_call) in order, stopping at the first one it declines.
-void ArrayOwner::BGSListForm_ForEachInList_PackListFilterFunc(Visitor* a_visitor)
+void ArrayOwner::BGSListForm_ForEachInList_PackListFilterFunc(Visitor* arFunc)
 {
 	ArrayElement** it = ArrayOfForms.begin();
 	ArrayElement** last = ArrayOfForms.end();
 	for (; it != last; ++it)
 	{
-		if (!PackListFilterFunc_operator_call(a_visitor, *it))
+		if (!PackListFilterFunc_operator_call(arFunc, *it))
 			break;
 	}
 }

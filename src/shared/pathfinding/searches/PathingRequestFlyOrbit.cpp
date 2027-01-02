@@ -133,10 +133,10 @@ struct Arg1
 
 void PathingRequestFly_CopyTo();
 
-void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apArg1)
+void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apDest)
 {
-	apArg1->u160 = apThis->fRadius;
-	apArg1->u164 = apThis->eDirection;
+	apDest->u160 = apThis->fRadius;
+	apDest->u164 = apThis->eDirection;
 	PathingRequestFly_CopyTo();
 }
 

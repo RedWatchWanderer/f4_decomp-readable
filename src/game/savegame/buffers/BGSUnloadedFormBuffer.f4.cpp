@@ -55,16 +55,16 @@ class BGSUnloadedFormBuffer {
     char* Buffer;
 
 public:
-    void FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer);
+    void FillLoadFormBuffer(BGSLoadFormBuffer& arBuffer);
 };
 
 // src: PC_PDB_2019 0x140d0abd0
-void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
+void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& arBuffer)
 {
     const unsigned int saveLoadContext = 0x58;
     MemoryContext context(saveLoadContext);
     char* ptempBuffer = Buffer;
-    loadBuffer.SetFormVersion(static_cast<unsigned char>(ptempBuffer[1]));
+    arBuffer.SetFormVersion(static_cast<unsigned char>(ptempBuffer[1]));
     const SIZE_TYPE esizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(ptempBuffer[0]) >> 6);
     ptempBuffer += 2;
 
@@ -74,10 +74,10 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
     ptempBuffer += LoadGameSizeFromBuffer(ptempBuffer, uiuncompressedSize, esizeType);
     if (storedSize) {
         if (!uiuncompressedSize) {
-            loadBuffer.CopyBuffer(ptempBuffer, storedSize);
+            arBuffer.CopyBuffer(ptempBuffer, storedSize);
         } else {
-            loadBuffer.SetBufferSize(uiuncompressedSize);
-            BGSSaveLoadUtilities::DecompressBuffer(ptempBuffer, storedSize, loadBuffer.GetBuffer(), uiuncompressedSize, false);
+            arBuffer.SetBufferSize(uiuncompressedSize);
+            BGSSaveLoadUtilities::DecompressBuffer(ptempBuffer, storedSize, arBuffer.GetBuffer(), uiuncompressedSize, false);
         }
     }
 

@@ -195,10 +195,10 @@ struct Cls {
     uint8_t spSolution[0x10];
 };
 
-extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
+extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* aMsg)
 {
-    self->msgType = other->msgType;
-    RefCounted* src = other->spRequest;
+    self->msgType = aMsg->msgType;
+    RefCounted* src = aMsg->spRequest;
     RefCounted* dst = self->spRequest;
     if (src != dst) {
         if (src != nullptr) {
@@ -211,7 +211,7 @@ extern "C" Cls* BSActorPathingMessage_operator_assign(Cls* self, Cls* other)
             }
         }
     }
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->spSolution, &other->spSolution);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->spSolution, &aMsg->spSolution);
     return self;
 }
 
@@ -729,11 +729,11 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-PathingTaskData::PathingTaskData(BSTSmartPointer& request, BSTSmartPointer& messageQueue) : uiRefCount(0), spRequest(0), spSolution(0), pPathBuilder(0), pNext(0), spMessageQueue(0), flags(0),
+PathingTaskData::PathingTaskData(BSTSmartPointer& aspRequest, BSTSmartPointer& aspMessageQueue) : uiRefCount(0), spRequest(0), spSolution(0), pPathBuilder(0), pNext(0), spMessageQueue(0), flags(0),
     bAttachFailed(false), bFirstOfJobBatch(false)
 {
     ++ActivePathingTaskDatas;
-    PathingTaskData_Setup(request, messageQueue);
+    PathingTaskData_Setup(aspRequest, aspMessageQueue);
 }
 }   // namespace ns_PathingTaskData_ctor_BSTSmartPointer
 
@@ -1926,7 +1926,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_0e022c9fd02e0c8f945772d4ffe4a671_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_0e022c9f(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_0e022c9f(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1949,7 +1949,7 @@ struct AttachReadyTasks {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_0e022c9f<AttachReadyTasks>(AttachReadyTasks& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_0e022c9f<AttachReadyTasks>(AttachReadyTasks& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1968,7 +1968,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_0e022c9f<Attach
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2140,7 +2140,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_86052b62d1e7bb4edac03888b0675c35_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_86052b62(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_86052b62(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2166,7 +2166,7 @@ struct AddPhysicsJobs {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(AddPhysicsJobs& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhysicsJobs>(AddPhysicsJobs& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2185,7 +2185,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_86052b62<AddPhy
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2203,14 +2203,14 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_GetAt_BSPathingRequest_PathingTaskData_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
 {
     HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == *key) {
+                if (entry->key == *aKey) {
                     found = entry;
                     break;
                 }
@@ -2429,14 +2429,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const BSTSmartPointer_PathingTaskData* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_PathingTaskData* aValue);
 };
 
 // src: PC_PDB_2019 0x1424a9180
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_PathingTaskData* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmartPointer_PathingTaskData* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2453,11 +2453,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
             } while (cur != sentinel);
 
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingTaskData(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PathingTaskData(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -2999,13 +2999,13 @@ static inline void HeapFree(void* ptr) {
     MemoryManager::Instance().Deallocate(ptr, false);
 }
 
-void** BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(void** self, long* apRhs) {
     long* old = static_cast<long*>(*self);
-    if (rhs != old) {
-        if (rhs != nullptr) {
-            _InterlockedIncrement(rhs);
+    if (apRhs != old) {
+        if (apRhs != nullptr) {
+            _InterlockedIncrement(apRhs);
         }
-        *self = rhs;
+        *self = apRhs;
         if (old != nullptr && _InterlockedDecrement(old) == 0) {
             PathingTaskData_dtor(old);
             HeapFree(old);

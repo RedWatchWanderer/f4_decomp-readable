@@ -4466,16 +4466,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorSearchInvestigateDoor>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorSearchInvestigateDoor>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorSearchInvestigateDoor))) CombatBehaviorSearchInvestigateDoor;
-    thread->GetObject<CombatBehaviorSearchInvestigateDoor>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorSearchInvestigateDoor))) CombatBehaviorSearchInvestigateDoor;
+    apThread->GetObject<CombatBehaviorSearchInvestigateDoor>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorSearchInvestigateDoor_Enter
 
@@ -4828,10 +4828,10 @@ struct PopStack16 {
 
 // src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
 // size.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Exit(void* owner, PopStack16* stack)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearch_Exit(void* owner, PopStack16* apThread)
 {
-    reinterpret_cast<PopStackElement16*>(stack->Stack_pBuffer + (stack->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
-    stack->Stack_uiSize -= sizeof(PopStackElement16);
+    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    apThread->Stack_uiSize -= sizeof(PopStackElement16);
 }
 
 // @f4 0x1411ae300  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -5422,10 +5422,10 @@ struct OffsetTableOwner {
 };
 
 // src: the function's name is not known. Returns the table's base plus the offset of the owner's entry.
-uint8_t* CombatBehaviorContext_CombatBehaviorContextSearch_GetClass(OffsetTableOwner* owner)
+uint8_t* CombatBehaviorContext_CombatBehaviorContextSearch_GetClass(OffsetTableOwner* apThread)
 {
-    OffsetTable* table = owner->ContextPtr_pThread;
-    uint64_t index = owner->index;
+    OffsetTable* table = apThread->ContextPtr_pThread;
+    uint64_t index = apThread->index;
     OffsetTableEntry* entries = (table->flags & 0x80000000) ? reinterpret_cast<OffsetTableEntry*>(&table->entries)
                                                             : table->entries;
     return table->Stack_pBuffer + entries[static_cast<uint32_t>(index)].offset;
@@ -8866,17 +8866,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_LoadGame(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_LoadGame(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -9157,17 +9157,17 @@ struct Cls {
     uint32_t uiStackPosition;
 };
 
-extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_LoadGame(Cls* self, Cls* obj, void* apLoadGameBuffer)
+extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchWander_LoadGame(Cls* self, Cls* apThread, void* apLoadGameBuffer)
 {
-    uint32_t ebx = obj->Stack_uiSize + 8;
-    CombatBehaviorStack_CheckBuffer(obj, ebx);
-    uint32_t old = obj->Stack_uiSize;
-    obj->Stack_uiSize = ebx;
-    uint8_t* rcx = static_cast<uint8_t*>(obj->Stack_pBuffer) + old;
+    uint32_t ebx = apThread->Stack_uiSize + 8;
+    CombatBehaviorStack_CheckBuffer(apThread, ebx);
+    uint32_t old = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = ebx;
+    uint8_t* rcx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + old;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
     }
-    uint8_t* rbx = static_cast<uint8_t*>(obj->Stack_pBuffer) + obj->uiStackPosition;
+    uint8_t* rbx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -12946,9 +12946,9 @@ struct LookupSource
 void CombatBehaviorContextSearch_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_SaveGame(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextSearch_SaveGame(void* unused, LookupSource* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorContextSearch_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorContextSearch_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x1411b6720  game/ai/combat/CombatBehaviorTreeNode.inl:59

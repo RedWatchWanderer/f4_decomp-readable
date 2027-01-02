@@ -456,8 +456,8 @@ extern float WeaponUtils_CalculateWeaponAnimationTime(ActorBase *, Actor *, TESO
 extern unsigned *TESObjectREFR_GetHandle(Actor *, unsigned *);
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(unsigned *);
 bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInstanceData, float &arfAttackSeconds,
-                   float &arfFireSeconds, float &reload, float &bolt) {
-  arfAttackSeconds = arfFireSeconds = reload = bolt = -1.0f;
+                   float &arfFireSeconds, float &arfReloadSeconds, float &arfBoltChargeSeconds) {
+  arfAttackSeconds = arfFireSeconds = arfReloadSeconds = arfBoltChargeSeconds = -1.0f;
   if (!(arWeapon->test<unusedInCombat>(0))) {
     ActorBase *pnpc = 0;
     if (!(arWeapon->test<notPlayable>(apInstanceData)))
@@ -491,12 +491,12 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
                               "length of fire animation",
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
-      reload = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
+      arfReloadSeconds = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
                        (apInstanceData ? apInstanceData->usAmmoCapacity : arWeapon->WeaponData_usAmmoCapacity)
                    ? WeaponUtils_CalculateWeaponAnimationTime(pnpc, pactorRef, arWeapon, pinstanceKeywords, DO_ACTION_RELOAD,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
-      bolt = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
+      arfBoltChargeSeconds = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
                      (arWeapon->test<boltAction>(apInstanceData))
                  ? WeaponUtils_CalculateWeaponAnimationTime(pnpc, pactorRef, arWeapon, pinstanceKeywords, DO_ACTION_BOLT_CHARGE,
                                  "length of bolt charge animation",
@@ -506,7 +506,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(TESObjectREFR_GetHandle(pactorRef, &handle));
     }
   }
-  return arfAttackSeconds > 0 || arfFireSeconds >= 0 || reload > 0 || bolt > 0;
+  return arfAttackSeconds > 0 || arfFireSeconds >= 0 || arfReloadSeconds > 0 || arfBoltChargeSeconds > 0;
 }
 }   // namespace ns_WeaponUtils_GetAnimationTimes
 

@@ -635,13 +635,13 @@ public:
 	virtual void Unk3C();
 	virtual uint32_t GetRecordFlags();  // 1E8
 
-	CachedRecordPtr* BSShaderProperty_GetSilhouetteRenderPass(void* a_arg);
+	CachedRecordPtr* BSShaderProperty_GetSilhouetteRenderPass(void* apGeom);
 
 	uint8_t         unk08[0x38];
 	CachedRecordPtr kDebugRenderPassList;  // 40
 };
 
-CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_arg)
+CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* apGeom)
 {
 	AllocContext context(28);
 	uint32_t flags = GetRecordFlags();
@@ -653,7 +653,7 @@ CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_
 			record->pShader = BSUtilityShader_pInstance;
 			record->pShaderProperty = this;
 			record->uiPassEnum = flags | 0x80000;
-			record->pGeometry = a_arg;
+			record->pGeometry = apGeom;
 		}
 	}
 	context.Restore();
@@ -1255,9 +1255,9 @@ void BSShaderProperty::DoClearRenderPasses()
 
 // @f4 0x1427bca10  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSShaderProperty_lambda_dd3b4e01_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderProperty_lambda_dd3b4e01_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1271,9 +1271,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSShaderProperty_lambda_dd3b4e01_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* handle)
+bool BSShaderProperty_lambda_dd3b4e01_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1486,8 +1486,8 @@ bool RenderPassArray::BSShaderProperty_RenderPassArray_IsEmpty() const
 
 // @f4 0x1427bcc90  bsshader/BSShaderProperty.h:674
 // src: PDB 1.10.155 name BSShaderProperty::MakePassState; description (ours): combines the inputs with a left shift of eight bits.
-uint32_t BSShaderProperty_MakePassState(uint32_t low, uint32_t high) {
-    return (high << 8) | low;
+uint32_t BSShaderProperty_MakePassState(uint32_t auiShadowAccumFlags, uint32_t auiRenderMode) {
+    return (auiRenderMode << 8) | auiShadowAccumFlags;
 }
 
 // @f4 0x1427bcca0  bsshader/BSShaderProperty.h:553

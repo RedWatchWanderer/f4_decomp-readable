@@ -117,10 +117,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatController_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatController_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -134,16 +134,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatController_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -151,15 +151,15 @@ bool HolderStub::CombatController_lambda_3763db3e_operator_call(layout::HandleLi
 // @f4 0x14089c580  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& CombatController_lambda_3917b636_ctor(const Handle32& other);
+    Handle32& CombatController_lambda_3917b636_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::CombatController_lambda_3917b636_ctor(const Handle32& other)
+Handle32& Handle32::CombatController_lambda_3917b636_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -868,9 +868,9 @@ struct ForwardingOwner48 {
 void CombatState_ActivatedReference(ForwardedTarget* target, void* a, void* b, void* c, bool flag);  // the target's handler
 
 // src: reasoned name (a forwarder). Hands all arguments to the held target's handler.
-void CombatController_ActivatedReference(ForwardingOwner48* owner, void* a, void* b, void* c, bool flag)
+void CombatController_ActivatedReference(ForwardingOwner48* owner, void* apRef, void* apObject, void* aiCount, bool abActivatedScriptOnly)
 {
-    CombatState_ActivatedReference(owner->pCombatState, a, b, c, flag);
+    CombatState_ActivatedReference(owner->pCombatState, apRef, apObject, aiCount, abActivatedScriptOnly);
 }
 
 // @f4 0x14089ddc0  game/ai/combat/CombatController.cpp:472
@@ -1397,8 +1397,8 @@ static_assert(offsetof(CombatController, eDesiredStance) == 0x78, "unk78 offset"
 bool CombatController_UpdateStance(CombatController* obj);
 
 // CombatController::ChangeStance: store the value, then hand off to the update routine.
-bool CombatController::ChangeStance(int value) {
-    eDesiredStance = value;
+bool CombatController::ChangeStance(int aeStance) {
+    eDesiredStance = aeStance;
     return CombatController_UpdateStance(this);
 }
 
@@ -1412,10 +1412,10 @@ struct TwoField
 };
 
 // Stores the value in both slots.
-void CombatController_ForceStance(TwoField* self, uint32_t value)
+void CombatController_ForceStance(TwoField* self, uint32_t aeStance)
 {
-    self->eDesiredStance = value;
-    self->eCurrentStance = value;
+    self->eDesiredStance = aeStance;
+    self->eCurrentStance = aeStance;
 }
 
 // @f4 0x14089ed60  game/ai/combat/CombatController.cpp:943
@@ -1463,14 +1463,14 @@ struct ObjectController
         return *reinterpret_cast<RuntimeObject* const*>(reinterpret_cast<const char*>(this) + objectOffset);
     }
 
-    void CombatController_SetInventoryDirty(bool enabled);
+    void CombatController_SetInventoryDirty(bool abValue);
 };
 
-void ObjectController::CombatController_SetInventoryDirty(bool enabled)
+void ObjectController::CombatController_SetInventoryDirty(bool abValue)
 {
     RuntimeObject* object = Object();
     const uint16_t enabledFlag = 1;
-    if (enabled)
+    if (abValue)
     {
         object->StateFlags() |= enabledFlag;
     }
@@ -1515,7 +1515,7 @@ struct ListenerArray {
 class ListenerOwner {
 public:
     void CombatController_UpdateCurrentCombatStyle(void* arg);
-    void CombatController_FinishLoadGame(void* arg);
+    void CombatController_FinishLoadGame(void* apLoadGameBuffer);
 
     uint8_t pad00[0x98];
     ListenerArray AimControllerArray;   // 98
@@ -1528,24 +1528,24 @@ public:
 };
 
 // Runs the base step, then passes arg to every entry of the four arrays in turn.
-void ListenerOwner::CombatController_FinishLoadGame(void* arg)
+void ListenerOwner::CombatController_FinishLoadGame(void* apLoadGameBuffer)
 {
-    CombatController_UpdateCurrentCombatStyle(arg);
+    CombatController_UpdateCurrentCombatStyle(apLoadGameBuffer);
     uint32_t count = AimControllerArray.size;
     for (uint32_t i = 0; i < count; ++i) {
-        AimControllerArray.data[i]->Slot16(arg);
+        AimControllerArray.data[i]->Slot16(apLoadGameBuffer);
     }
     count = ViewControllerArray.size;
     for (uint32_t i = 0; i < count; ++i) {
-        ViewControllerArray.data[i]->Slot07(arg);
+        ViewControllerArray.data[i]->Slot07(apLoadGameBuffer);
     }
     count = third.size;
     for (uint32_t i = 0; i < count; ++i) {
-        third.data[i]->Slot14(arg);
+        third.data[i]->Slot14(apLoadGameBuffer);
     }
     count = TargetSelectorArray.size;
     for (uint32_t i = 0; i < count; ++i) {
-        TargetSelectorArray.data[i]->Slot08(arg);
+        TargetSelectorArray.data[i]->Slot08(apLoadGameBuffer);
     }
 }
 
@@ -2337,17 +2337,17 @@ struct Source
     void* pActiveViewController;
 };
 
-bool CombatController_GetViewLocation(Source* source, Vec3* out)
+bool CombatController_GetViewLocation(Source* source, Vec3* arViewLocation)
 {
     Vec3* src;
     if (source->pActiveViewController != 0)
         src = (Vec3*)((char*)source->pActiveViewController + 0x10);
     else
-        src = out;
+        src = arViewLocation;
 
-    out->x = src->x;
-    out->y = src->y;
-    out->z = src->z;
+    arViewLocation->x = src->x;
+    arViewLocation->y = src->y;
+    arViewLocation->z = src->z;
 
     return source->pActiveViewController != 0;
 }
@@ -4812,9 +4812,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool CombatController_lambda_62bece0d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatController_lambda_62bece0d_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
@@ -7373,15 +7373,15 @@ struct ScatterTablea6850
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_CombatController(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_CombatController(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTablea6850::BSTScatterTableKernel_SetAt_CombatController(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTablea6850::BSTScatterTableKernel_SetAt_CombatController(BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -7392,11 +7392,11 @@ bool ScatterTablea6850::BSTScatterTableKernel_SetAt_CombatController(BSTScatterT
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatController(a_entries);
+				BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatController(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_CombatController(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -10020,7 +10020,7 @@ void BSTSmallArrayHeapAllocator_384_Reallocate(BlockStore* store, void* auiMinNe
 template void BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableBase::Rehash();
 
 // @f4 0x1408a9af0  bscore/BSTArray.inl:1040
-void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10028,18 +10028,18 @@ void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, ui
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 
 // @f4 0x1408a9b50  bscore/BSTArray.inl:1040
-void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10047,18 +10047,18 @@ void BSTArray_CombatTargetSelector_BSTArrayHeapAllocator_Remove(void* storage, u
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 
 // @f4 0x1408a9bb0  bscore/BSTArray.inl:1040
-void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10066,13 +10066,13 @@ void BSTArray_CombatViewController_BSTArrayHeapAllocator_Remove(void* storage, u
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 

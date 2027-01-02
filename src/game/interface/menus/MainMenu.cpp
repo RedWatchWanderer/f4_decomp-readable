@@ -578,12 +578,12 @@ void AppResourceCaching_Pause();
 void Main_DoBeforeNewOrLoad();
 void UISaveLoadManager_LoadSavedGame(unsigned __int64, unsigned int);
 
-void MainMenu::DoLoadGame(int auiArg1)
+void MainMenu::DoLoadGame(int aiSaveIndex)
 {
 	AppResourceCaching_Pause();
 	eMainMenuExitCondition = MainMenu::MMEC_LOAD_GAME;
 	Main_DoBeforeNewOrLoad();
-	UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, (unsigned int)auiArg1);
+	UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, (unsigned int)aiSaveIndex);
 }
 
 

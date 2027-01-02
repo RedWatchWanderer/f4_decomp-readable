@@ -264,10 +264,10 @@ struct OwnerWithTable
 
 void* TESQuest_GetAlias_uint(void* table, uint32_t index);
 
-void BGSSceneAction_InitItem(IndexedHandle* handle, OwnerWithTable* owner)
+void BGSSceneAction_InitItem(IndexedHandle* handle, OwnerWithTable* apParentScene)
 {
     uint32_t iid = handle->iActorID;
-    void* pactor = TESQuest_GetAlias_uint(owner->pParentQuest, iid);
+    void* pactor = TESQuest_GetAlias_uint(apParentScene->pParentQuest, iid);
     uint32_t result = (pactor != 0) ? iid : 0xffffffff;
     handle->iActorID = result;
 }
@@ -781,15 +781,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_BGSSceneActionDialogue_ptr_FOVDATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {

@@ -226,9 +226,9 @@ struct Container
 void AIProcess_StopCurrentIdle(void* item, Container* container, int index, bool flag);
 void AIProcess_SetEating(void* item, int index);
 
-void BGSProcedureEatExecState_CleanUp(void* object, Container* const& containerRef)
+void BGSProcedureEatExecState_CleanUp(void* object, Container* const& arContext)
 {
-    Container* ractor = containerRef;
+    Container* ractor = arContext;
     void* pproc = ractor->unknown300;
     if (pproc != NULL)
     {
@@ -1388,8 +1388,8 @@ extern "C" {
     extern void* kProcedureEatParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureEatParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureEatParamTypes_0_pTypeCheck[index];
 }
 

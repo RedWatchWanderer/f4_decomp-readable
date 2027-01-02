@@ -939,7 +939,7 @@ struct SPECIALMenu
 {
     uint8_t pad0[0x108];
     unsigned char hPerkSound[0x8]; // +0x108
-    void PlayPerkSound(void* apArg2);
+    void PlayPerkSound(void* astrSoundName);
 };
 
 struct Object2
@@ -954,9 +954,9 @@ void BSSoundHandle_Stop(void*);
 void* BSAudioManager_QInstance();
 void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
-void SPECIALMenu::PlayPerkSound(void* apArg2)
+void SPECIALMenu::PlayPerkSound(void* astrSoundName)
 {
-    Object2* psndDesc = BGSAudio_GetSoundDescriptor_char(apArg2, apArg2);
+    Object2* psndDesc = BGSAudio_GetSoundDescriptor_char(astrSoundName, astrSoundName);
     BSSoundHandle_Stop(hPerkSound);
     if (psndDesc != 0)
     {
@@ -1132,11 +1132,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_SPECIALMenuEvent_NameChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*,BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

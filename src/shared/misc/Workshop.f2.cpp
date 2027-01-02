@@ -1408,7 +1408,7 @@ bool Workshop_CheckSplineIntersections(Workshop::ContextData* linker, TESObjectR
 bool Workshop_IsSplineValid(TESObjectREFR* reference);
 
 // Centres the reference between the two path points, scales it by the span length and links it.
-bool SplineUtils_UpdateSpline(Workshop::ContextData* linker, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
+bool SplineUtils_UpdateSpline(Workshop::ContextData* apContext, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
                    uint32_t aLinkType1)
 {
     NiPoint3 endPos0;
@@ -1430,7 +1430,7 @@ bool SplineUtils_UpdateSpline(Workshop::ContextData* linker, TESObjectREFR& arSp
     ExtraDataList_SetBendableSplineInfo(arSpline.spExtraList, 0, &fslack, &halfExtents3, 0);
     TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &arSpline, true, 0);
     arSpline.AddChange(0x80000000);
-    return !(linker && Workshop_CheckSplineIntersections(linker, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
+    return !(apContext && Workshop_CheckSplineIntersections(apContext, &arSpline, arEndpoint0, arEndpoint1)) && Workshop_IsSplineValid(&arSpline);
 }
 }   // namespace ns_SplineUtils_UpdateSpline_uint
 

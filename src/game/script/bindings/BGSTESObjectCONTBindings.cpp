@@ -14,9 +14,9 @@ struct Holder {
 };
 
 // Reports entry 31 as "Container".  src: STRING "Container"
-void GameScript_BindTESObjectCONTTypeToScript(Holder* holder)
+void GameScript_BindTESObjectCONTTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(31, "Container");
+    apVM->pPtr->RegisterObjectType(31, "Container");
 }
 
 // @f4 0x142adb820  bsscript/bsscriptconstants.h:46

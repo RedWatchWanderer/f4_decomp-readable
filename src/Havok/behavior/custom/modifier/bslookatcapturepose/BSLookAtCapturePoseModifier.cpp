@@ -115,11 +115,11 @@ void hkMapBase_insert_uint64(void* context, void* set, int64_t bone, int count);
 
 // src: RTTI (slot 21 of BSLookAtCapturePoseModifier's vtable). Registers the
 // modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_uint64.
-void BSLookAtCapturePoseModifier_getActiveEvents(BSLookAtCapturePoseModifier* object, void* context)
+void BSLookAtCapturePoseModifier_getActiveEvents(BSLookAtCapturePoseModifier* object, void* activeEvents)
 {
     int bone = *reinterpret_cast<int*>(reinterpret_cast<char*>(object) + 0x58);
     if (bone >= 0) {
-        hkMapBase_insert_uint64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
+        hkMapBase_insert_uint64(activeEvents, &hkContainerHeapAllocator_s_alloc, bone, 1);
     }
 }
 

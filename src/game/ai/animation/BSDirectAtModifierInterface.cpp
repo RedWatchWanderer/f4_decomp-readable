@@ -87,7 +87,7 @@ void BSDirectAtModifierInterface_TransformTargetLocationToCharacterWorldSpaceImp
 }
 
 // @f4 0x140f9b080  game/ai/AIProcess.h:1380
-void* BSDirectAtModifierInterface_lambda_34bd34e5_ctor(void** self, void* value) { *self = value; return self; }
+void* BSDirectAtModifierInterface_lambda_34bd34e5_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140f9b090  game/ai/AIProcess.h:1380
 namespace ns_BSDirectAtModifierInterface_lambda_34bd34e5_operator_call {
@@ -136,8 +136,8 @@ struct RequestValue {
 
 // Dispatches a request to the registered handler table when a value is present.
 // Always reports that it did not handle the request itself.
-bool BSDirectAtModifierInterface_lambda_8db18616_operator_call(RequestKey* self, RequestValue* arg) {
-    void* value = arg->pEntry;
+bool BSDirectAtModifierInterface_lambda_8db18616_operator_call(RequestKey* self, RequestValue* aHandle) {
+    void* value = aHandle->pEntry;
     if (value != nullptr) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((uint8_t*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, value, self->key);
     }
@@ -202,9 +202,9 @@ bool BSDirectAtModifierInterface_lambda_fd84e153_helper_func_cdecl(ManagedObject
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDirectAtModifierInterface_lambda_258f163d_operator_call(void*, void** handle)
+bool BSDirectAtModifierInterface_lambda_258f163d_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

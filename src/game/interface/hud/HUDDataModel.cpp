@@ -2136,10 +2136,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_Condition
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ConditionBoyEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ConditionBoyEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ConditionBoyEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ConditionBoyEvent, aArg1);
     }
 }
 
@@ -2477,11 +2477,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadComp
 extern void* BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent;
 void* BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_DoBeforeNewOrLoadCompletedEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_DoBeforeNewOrLoadCompletedEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_DoBeforeNewOrLoadCompletedEvent = BSTGlobalEvent_EventSource_DoBeforeNewOrLoadCompletedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_DoBeforeNewOrLoadCompletedEvent, aArg1);
     }
 }
 
@@ -2715,11 +2715,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCo
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 void* BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_EventSource_VATSCommandTargetEvent(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_VATSCommandTargetEvent(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = BSTGlobalEvent_EventSource_VATSCommandTargetEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent, aArg1);
     }
 }
 

@@ -4840,20 +4840,20 @@ struct LockGuard_140d33950 {
 };
 
 struct S_140d33950 {
-    void QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* a2);
+    void QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* aItem);
 };
 
-void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* self) {
+void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* aItem) {
     uint64_t* item = (uint64_t*)BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(this + 0x500);
     if (item) {
-        *item = *self;
+        *item = *aItem;
         BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(this + 0x100, item);
         return;
     }
     LockGuard_140d33950 lock((BSSpinLock*)(this + 0x900));
     item = (uint64_t*)BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve(this + 0x908);
     if (item) {
-        *item = *self;
+        *item = *aItem;
     }
 }
 
@@ -4930,14 +4930,14 @@ struct LockGuard_140d33b70 {
 };
 
 struct Obj_140d33b70 {
-    void QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BSPointerHandle_TESObjectREFR* a_val);
+    void QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BSPointerHandle_TESObjectREFR* aItem);
 };
 
-void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BSPointerHandle_TESObjectREFR* a_val) {
+void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BSPointerHandle_TESObjectREFR* aItem) {
     char* self = reinterpret_cast<char*>(this);
     layout::BSPointerHandle_TESObjectREFR* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0xa200);
     if (slot) {
-        slot->iBits = a_val->iBits;
+        slot->iBits = aItem->iBits;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0x2000, slot);
         return;
     }
@@ -4945,7 +4945,7 @@ void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const layout::BS
     LockGuard_140d33b70 lock(reinterpret_cast<BSSpinLock*>(self + 0x12400));
     uint32_t* fallback = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(self + 0x12408);
     if (fallback) {
-        *fallback = a_val->iBits;
+        *fallback = aItem->iBits;
     }
 }
 

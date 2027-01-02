@@ -4417,9 +4417,9 @@ CombatInventoryItemType GetType(const CombatInventoryItemScroll*)
 }   // namespace ns_CombatInventoryItemScroll_GetType
 
 // @f4 0x141050950  game/ai/AIProcess.h:1380
-unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 value)
+unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 _ArEquippedItemArray)
 {
-    *destination = value;
+    *destination = _ArEquippedItemArray;
     return destination;
 }
 
@@ -4668,10 +4668,10 @@ uint32_t CombatInventoryItem_lambda_e60a71fa_operator_call(Functor* self, Form**
 int BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(element, functor->first, functor->second);
         if (result != 1)
             break;
     }

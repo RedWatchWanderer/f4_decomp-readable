@@ -287,15 +287,15 @@ struct HeapPointerArray
     uint32_t size;      // 08
     int32_t capacity;   // 0C
 
-    void hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(hkMemoryAllocator* heap);
+    void hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(hkMemoryAllocator* alloc);
 };
 
 // Empties the array and returns its block to the heap when the array owns it.
-void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(hkMemoryAllocator* heap)
+void HeapPointerArray::hkArrayBase_hclTransformSetDefinition_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
     size = 0;
     if (capacity >= 0) {
-        heap->bufFree(data, static_cast<uint32_t>(capacity & 0x3fffffff) * 8u);
+        alloc->bufFree(data, static_cast<uint32_t>(capacity & 0x3fffffff) * 8u);
     }
     data = 0;
     capacity = static_cast<int32_t>(0x80000000);

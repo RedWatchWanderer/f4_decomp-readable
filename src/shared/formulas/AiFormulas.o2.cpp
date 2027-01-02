@@ -340,10 +340,10 @@ public:
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, BGSObjectInstance* handle, float* value) throw();
 
-float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* apRefTarget)
+float AiFormulas_GetSpeechChallangeXP(uint32_t aeChallengeLevel, TESObjectREFR* apRefTarget)
 {
     float value = 0.0f;
-    switch (kind)
+    switch (aeChallengeLevel)
     {
     case 1:
     case 4:
@@ -495,13 +495,13 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, BGSObjectInsta
                    BGSObjectInstance* second, float* result);
 
 // src: PC_PDB_2019 0x14065d360
-int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32_t auiValueStolen, float afWeightStolen,
+int AiFormulas_ComputePickpocketSuccess(float afThiefSkill, float afTargetSkill, uint32_t auiValueStolen, float afWeightStolen,
                   Actor* apThief, Actor* apTarget, TESForm* apItemPickpocketing, bool aPlacingItem)
 {
     BGSObjectInstance targetInstance;
     BGSObjectInstance itemInstance;
 
-    float value = fPickPocketActorSkillMult_uValue_str * first + fPickPocketActorSkillBase_uValue_str;
+    float value = fPickPocketActorSkillMult_uValue_str * afThiefSkill + fPickPocketActorSkillBase_uValue_str;
     value += (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
     value += (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
     value += (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
@@ -684,14 +684,14 @@ struct Primary
 bool AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(Primary* self);
 float BGSPropertySheet_GetPropertyValue(void* component, void* arg);
 
-float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
+float AiFormulas_AVDeriveRegenRate(void* apActor, void* arInfo)
 {
     float result = 0.0f;
-    if (secondary)
+    if (apActor)
     {
-        Primary* pactor = (Primary*)((char*)secondary - 0x58);
+        Primary* pactor = (Primary*)((char*)apActor - 0x58);
         if (pactor && !AVDeriveRegenRate_CheckException_Actor_ActorValueInfo(pactor))
-            result = BGSPropertySheet_GetPropertyValue(pactor->pRace + 0xa8, arg);
+            result = BGSPropertySheet_GetPropertyValue(pactor->pRace + 0xa8, arInfo);
     }
     return result;
 }
@@ -929,9 +929,9 @@ unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 
 // @f4 0x14065ddf0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* AiFormulas_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1140,9 +1140,9 @@ bool AiFormulas_lambda_63250898_operator_call(uint32_t* key, layout::BSResource_
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* entry)
+bool AiFormulas_lambda_87fd7ffc_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

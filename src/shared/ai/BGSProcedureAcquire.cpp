@@ -675,9 +675,9 @@ struct Type1_0
 	unsigned int u130;
 };
 
-void BGSProcedureAcquireExecState_CleanUp(void*, BGSProcedureCleanUpContext* apArg1)
+void BGSProcedureAcquireExecState_CleanUp(void*, BGSProcedureCleanUpContext* arContext)
 {
-	apArg1->rActor->u130 &= 0xbfffffff;
+	arContext->rActor->u130 &= 0xbfffffff;
 }
 
 // @f4 0x1406c25c0  shared/ai/BGSProcedureAcquire.cpp:645
@@ -1303,7 +1303,7 @@ struct BGSProcessContext {
 class BGSProcedureBase {
 public:
     template <class T>
-    T* GetParam(BGSProcessContext& context, uint32_t index);
+    T* GetParam(BGSProcessContext& arContext, uint32_t auiParamIndex);
 
     void* vtable;  // src: reasoned
     uint8_t Parameters_ParametersA_pBuffer[8];  // src: reasoned
@@ -1312,10 +1312,10 @@ public:
 // One parameter as a target (the target interface sits 8 bytes into the parameter object).  src: modding community
 // (Buffout 4 PDB, name); body src: reasoned
 template <>
-IAITarget* BGSProcedureBase::GetParam<IAITarget>(BGSProcessContext& context, uint32_t index)
+IAITarget* BGSProcedureBase::GetParam<IAITarget>(BGSProcessContext& arContext, uint32_t auiParamIndex)
 {
-    void* package = context.rParams->PackageData;
-    void* parameter = PackageDataArray_GetAt(Parameters_ParametersA_pBuffer, index, package);
+    void* package = arContext.rParams->PackageData;
+    void* parameter = PackageDataArray_GetAt(Parameters_ParametersA_pBuffer, auiParamIndex, package);
     if (parameter) {
         return reinterpret_cast<IAITarget*>(static_cast<uint8_t*>(parameter) - 8);
     }
@@ -1784,9 +1784,9 @@ void SmallPointerArray_Reserve(SmallPointerArray* self, uint32_t aiReserveSize)
 // @f4 0x1406c37e0  shared/ai/BGSProcedure.h:342
 extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];
 
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureAcquireParamTypes(const void*, uint32_t index)
+const char* BGSProcedureTyped_QExpectedParamName_kProcedureAcquireParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureAcquireParamTypes[index].name;
+    return kProcedureAcquireParamTypes[iparamIndex].name;
 }
 
 // @f4 0x1406c3800  shared/ai/BGSProcedure.h:336

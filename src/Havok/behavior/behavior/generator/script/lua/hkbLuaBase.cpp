@@ -5220,9 +5220,9 @@ void* hkbLuaBase_hkVector4_check(void* L, int i)
 // @f4 0x1419fe060  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:214
 bool hkbLuaBase_isUserData(void*, void*, const char*);
 
-bool hkbLuaBase_hkVector4_isType(void* apArg1, void* apArg2)
+bool hkbLuaBase_hkVector4_isType(void* L, void* i)
 {
-    return hkbLuaBase_isUserData(apArg1, apArg2, "Havok.hkVector4");
+    return hkbLuaBase_isUserData(L, i, "Havok.hkVector4");
 }
 
 // @f4 0x1419fe080  Havok/behavior/behavior/generator/script/lua/hkbluavector4.cxx:219
@@ -7167,14 +7167,14 @@ void* hkbLuaBase_hkQsTransform_check(void*,uint32_t);
 bool hkQsTransformf_isApproximatelyEqual(void* a, void* b, float tolerance);
 void hkbLuaBase_bool_push(void* self, bool value);
 
-int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* self)
+int hkbLuaBase_hkQsTransform_isApproximatelyEqual(void* L)
 {
-    hkbLuaBase_checkNumArgs(self, 3, "hkQsTransform:isApproximatelyEqual");
-    float tolerance = hkbLuaBase_hkReal_check(self, 3);
-    void* b = hkbLuaBase_hkQsTransform_check(self, 2);
-    void* a = hkbLuaBase_hkQsTransform_check(self, 1);
+    hkbLuaBase_checkNumArgs(L, 3, "hkQsTransform:isApproximatelyEqual");
+    float tolerance = hkbLuaBase_hkReal_check(L, 3);
+    void* b = hkbLuaBase_hkQsTransform_check(L, 2);
+    void* a = hkbLuaBase_hkQsTransform_check(L, 1);
     bool equal = hkQsTransformf_isApproximatelyEqual(a, b, tolerance);
-    hkbLuaBase_bool_push(self, equal);
+    hkbLuaBase_bool_push(L, equal);
     return 1;
 }
 

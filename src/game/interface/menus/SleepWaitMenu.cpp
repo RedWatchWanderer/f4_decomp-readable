@@ -523,11 +523,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HoursPassed_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_HoursPassed_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<HoursPassed::Event>*,BSTEventSink<HoursPassed::Event>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -622,7 +622,7 @@ extern RegistryStorage BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent;
 Registry* BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(RegistryStorage* storage, RegistryEntry** sourceEntries);
 RegistryEntry* BSTEventSource_BGSAppPausedEvent_RegisterSink(RegistryEntry** entries, const RegistryKey* key);
 
-void BSTGlobalEvent_RegisterSink_BGSAppPausedEvent(const RegistryKey* key)
+void BSTGlobalEvent_RegisterSink_BGSAppPausedEvent(const RegistryKey* apSink)
 {
     Registry* registry = BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
     if (!registry)
@@ -631,7 +631,7 @@ void BSTGlobalEvent_RegisterSink_BGSAppPausedEvent(const RegistryKey* key)
         BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = registry;
     }
 
-    BSTEventSource_BGSAppPausedEvent_RegisterSink(&registry->entries, key);
+    BSTEventSource_BGSAppPausedEvent_RegisterSink(&registry->entries, apSink);
 }
 
 // @f4 0x1412b1f20  bscore/BSTArray.inl:43
@@ -713,11 +713,11 @@ Menu* TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_CreateMenu(Argument* argu
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the SleepWaitMenu creator with the UI, creating the UI on first use.  src: STRING "SleepWaitMenu"
-Registration* TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SleepWaitMenu", TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "SleepWaitMenu", TMenuFactory_SleepWaitMenu_g_pSleepWaitMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 

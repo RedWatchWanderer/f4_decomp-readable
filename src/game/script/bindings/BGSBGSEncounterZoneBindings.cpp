@@ -38,10 +38,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -55,19 +55,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1413a65f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSBGSEncounterZoneBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSBGSEncounterZoneBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -470,18 +470,18 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pPtr->pType) {
-        held = holder->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        held = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
         void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), apScriptObj, item);
         }
     }
     if (held) {
@@ -642,14 +642,14 @@ public:
 class ValueArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_8a746608(Visitor* visitor);
+    uint32_t BSTArray_ForEach_lambda_8a746608(Visitor* functor);
 
     uint32_t* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_lambda_8a746608(Visitor* visitor)
+uint32_t ValueArray::BSTArray_ForEach_lambda_8a746608(Visitor* functor)
 {
     uint32_t result = 1;
     uint32_t* begin = iSize == 0 ? 0 : pBuffer;
@@ -657,7 +657,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_8a746608(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(&value);
+        result = functor->BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(&value);
         if (result != 1)
             break;
     }

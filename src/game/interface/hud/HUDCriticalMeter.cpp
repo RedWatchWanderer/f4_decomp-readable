@@ -72,10 +72,10 @@ struct ShownFlagOwner {
 void HUDComponentBase_DisableWidgetDisplay(ShownFlagOwner* owner);  // handles being hidden
 
 // src: reasoned name. Stores the shown flag; when it is cleared, handles being hidden.
-void HUDCriticalMeter_SetForceVisible(ShownFlagOwner* owner, bool shown)
+void HUDCriticalMeter_SetForceVisible(ShownFlagOwner* owner, bool abForceVisible)
 {
-    owner->bForceVisible = shown;
-    if (!shown) {
+    owner->bForceVisible = abForceVisible;
+    if (!abForceVisible) {
         HUDComponentBase_DisableWidgetDisplay(owner);
     }
 }

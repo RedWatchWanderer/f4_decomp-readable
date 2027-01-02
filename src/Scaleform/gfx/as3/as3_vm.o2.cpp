@@ -119,10 +119,10 @@ struct StackReader
 	unsigned int Num;
 };
 
-StackReader* Scaleform_GFx_AS3_TR_StackReader_ctor(StackReader* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+StackReader* Scaleform_GFx_AS3_TR_StackReader_ctor(StackReader* apThis, unsigned __int64 vm, unsigned __int64 s)
 {
-	apThis->VMRef = auiArg1;
-	apThis->StateRef = auiArg2;
+	apThis->VMRef = vm;
+	apThis->StateRef = s;
 	apThis->Num = 0;
 	return apThis;
 }
@@ -1000,9 +1000,9 @@ struct StringDataPtr {
 }
 
 // Initializes the record from the two arguments and returns it.
-Scaleform::StringDataPtr* Scaleform_StringDataPtr_ctor_uint64(Scaleform::StringDataPtr* self, void* first, void* second)
+Scaleform::StringDataPtr* Scaleform_StringDataPtr_ctor_uint64(Scaleform::StringDataPtr* self, void* pstr, void* second)
 {
-    self->pStr = first;
+    self->pStr = pstr;
     self->Size = second;
     return self;
 }
@@ -14440,15 +14440,15 @@ void Scaleform_HashNode_operator_assign_GFx_AS3_Abc_AS3_All_2(Scaleform_HashNode
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_PtrReleaseProxy_328_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_PtrReleaseProxy_328_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -14569,15 +14569,15 @@ Scaleform_Ptr_Scaleform_Render_ComplexFill* Scaleform_Ptr_Scaleform_Render_Compl
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_AS3_All_2(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_AS3_All_2(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -14946,9 +14946,9 @@ Scaleform_Ptr_Scaleform_GFx_InteractiveObject* Scaleform_Ptr_Scaleform_GFx_Inter
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
 
-extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_assign_AS3_All_2(RefCounted** self, RefCounted** other)
+extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_assign_AS3_All_2(RefCounted** self, RefCounted** src)
 {
-    RefCounted* incoming = *other;
+    RefCounted* incoming = *src;
     if (incoming != nullptr) {
         ++incoming->refCount;
     }
@@ -14956,7 +14956,7 @@ extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_InteractiveObject_operator_as
     if (current != nullptr) {
         Scaleform_RefCountNTSImpl_Release(current);
     }
-    *self = *other;
+    *self = *src;
     return reinterpret_cast<RefCounted*>(self);
 }
 
@@ -14988,15 +14988,15 @@ Scaleform_Ptr_Scaleform_GFx_InteractiveObject* Scaleform_Ptr_Scaleform_GFx_Inter
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Log_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Log_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -15026,15 +15026,15 @@ Scaleform_Ptr_Scaleform_GFx_MovieDefImpl* Scaleform_Ptr_Scaleform_GFx_MovieDefIm
 void Scaleform_GFx_Resource_AddRef(void* object);
 void Scaleform_GFx_Resource_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_operator_assign_AS3_All_2(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_operator_assign_AS3_All_2(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_GFx_Resource_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_GFx_Resource_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -15088,15 +15088,15 @@ Scaleform_Ptr_Scaleform_GFx_MoviePreloadTask* Scaleform_Ptr_Scaleform_GFx_MovieP
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_NotifyLoadInitC_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_NotifyLoadInitC_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -15128,15 +15128,15 @@ Scaleform_Ptr_Scaleform_GFx_AS3_NotifyLoadInitC* Scaleform_Ptr_Scaleform_GFx_AS3
 void Scaleform_GFx_Resource_AddRef(void* object);
 void Scaleform_GFx_Resource_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_AS3_All(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_GFx_Resource_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_GFx_Resource_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -15510,9 +15510,9 @@ Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace* Scaleform_GFx_A
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ClassTraits(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ClassTraits(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -15528,7 +15528,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ClassTraits(CountedHandle*
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -15715,9 +15715,9 @@ void *Scaleform_GFx_AS3_SPtr_Scaleform_GFx_DisplayObject_operator_assign(Scalefo
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_DisplayObject(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_DisplayObject(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -15733,7 +15733,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_DisplayObject(CountedHandl
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -15743,9 +15743,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_DisplayObject(CountedHandl
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Function(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Function(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -15761,7 +15761,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Function(CountedHandle* de
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -15771,9 +15771,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Function(CountedHandle* de
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_operator_assign_AS3_All(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_operator_assign_AS3_All(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -15789,7 +15789,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_operator
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -15874,9 +15874,9 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCount
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_GlobalObjectScript(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_GlobalObjectScript(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -15892,7 +15892,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_GlobalObjectScript(Counted
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -15902,9 +15902,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_GlobalObjectScript(Counted
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -15920,7 +15920,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -16080,9 +16080,9 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_oper
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_InstanceTraits(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_InstanceTraits(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -16098,7 +16098,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_InstanceTraits(CountedHand
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -16183,9 +16183,9 @@ SPtr<Instances::fl::Array>* Scaleform_GFx_AS3_SPtr_operator_assign_InstanceTrait
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_operator_assign(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_operator_assign(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -16201,7 +16201,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_operator_assig
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -16625,27 +16625,27 @@ struct CallFrame
 uint64_t Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_Assign_AS3_All(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_CallFrame_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_CallFrame_operator_assign(uint64_t arg1, uint64_t other)
 {
-    if (arg1 == arg2) {
+    if (arg1 == other) {
         return arg1;
     }
-    const uint8_t value1 = reinterpret_cast<Scaleform::GFx::AS3::CallFrame*>(arg2)->DiscardResult;
+    const uint8_t value1 = reinterpret_cast<Scaleform::GFx::AS3::CallFrame*>(other)->DiscardResult;
     reinterpret_cast<Scaleform::GFx::AS3::CallFrame*>(arg1)->ACopy = 1;
     *reinterpret_cast<uint8_t*>((arg1 + 0x58) - 0x58) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x50) = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x48) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x48);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x40) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x40);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x38) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x38);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x30) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x30);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x58) - 0x28) = *reinterpret_cast<const uint32_t*>((arg2 + 0x58) - 0x28);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x20) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x20);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x18) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x18);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x10) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x10);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x8) = *reinterpret_cast<const uint64_t*>((arg2 + 0x58) - 0x8);
-    Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2((arg1 + 0x58), (arg2 + 0x58));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(arg1 + 0x68, arg2 + 0x68);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x50) = *reinterpret_cast<const uint64_t*>(other + 0x8);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x48) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x48);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x40) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x40);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x38) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x38);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x30) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x30);
+    *reinterpret_cast<uint32_t*>((arg1 + 0x58) - 0x28) = *reinterpret_cast<const uint32_t*>((other + 0x58) - 0x28);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x20) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x20);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x18) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x18);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x10) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x10);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x58) - 0x8) = *reinterpret_cast<const uint64_t*>((other + 0x58) - 0x8);
+    Scaleform_GFx_AS3_SPtr_operator_assign_Instances_fl_Namespace_AS3_All_2((arg1 + 0x58), (other + 0x58));
+    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = *reinterpret_cast<const uint64_t*>(other + 0x60);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(arg1 + 0x68, other + 0x68);
     return arg1;
 }
 
@@ -17273,14 +17273,14 @@ unsigned __int64 Scaleform_operator_shl_GFx(unsigned __int64 sb, Scaleform_GFx_A
 // @f4 0x142072330  Scaleform/gfx/as3/as3_aotc2.h:56
 extern "C" void Scaleform_StringBuffer_AppendString_char(void* self, void* ptr, uint64_t value);
 
-extern "C" void* Scaleform_operator_shl_String(void* self, uint64_t* handle)
+extern "C" void* Scaleform_operator_shl_String(void* sb, uint64_t* handle)
 {
     uint64_t raw = *handle;
     uint64_t base = raw & 0xFFFFFFFFFFFFFFFCULL;
     uint8_t* obj = reinterpret_cast<uint8_t*>(base + 0xC);
     uint64_t value = *reinterpret_cast<uint64_t*>(obj - 0xC) & 0x7FFFFFFFFFFFFFFFULL;
-    Scaleform_StringBuffer_AppendString_char(self, obj, value);
-    return self;
+    Scaleform_StringBuffer_AppendString_char(sb, obj, value);
+    return sb;
 }
 
 // @f4 0x142072870  Scaleform/gfx/as3/as3_aotc2.h:49
@@ -17371,11 +17371,11 @@ bool LocalWeakPtr::operator==(Object* p)
 int strncmp_2(const char* a, const char* b, size_t count);
 
 // src: PC_PDB_2019 0x142072cb0
-bool Scaleform_StringDataPtr_operator_eq(const StringView& a, const StringView& b)
+bool Scaleform_StringDataPtr_operator_eq(const StringView& a, const StringView& other)
 {
-    return b.length == a.length &&
-           (b.data == a.data ||
-            (a.data && b.data && strncmp_2(a.data, b.data, a.length) == 0));
+    return other.length == a.length &&
+           (other.data == a.data ||
+            (a.data && other.data && strncmp_2(a.data, other.data, a.length) == 0));
 }
 
 // @f4 0x142073a70  Scaleform/gfx/as3/as3_object.h:318
@@ -17536,39 +17536,39 @@ void* Scaleform_operator_add_char_GFx(void* apArg1, void* l, Scaleform_GFx_ASStr
 }   // namespace ns_Scaleform_operator_add_char_GFx
 
 // @f4 0x142074d60  Scaleform/kernel/sf_hash.h:94
-uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_ASString_operator_call(const void* object, const uint8_t* source)
+uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_ASString_operator_call(const void* object, const uint8_t* data)
 {
     uint64_t hash = 0x1505;
     uint64_t count = 8;
     do {
-        uint8_t value = source[--count];
+        uint8_t value = data[--count];
         hash = hash * 0x1003f + value;
     } while (count != 0);
     return hash;
 }
 
 // @f4 0x142074d90  Scaleform/kernel/sf_hash.h:94
-uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_AS3_Abc_MbiInd_operator_call(const void* object, const uint8_t* source)
+uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_AS3_Abc_MbiInd_operator_call(const void* object, const uint8_t* data)
 {
     uint64_t hash = 0x1505;
     uint64_t count = 4;
     do {
-        uint8_t value = source[--count];
+        uint8_t value = data[--count];
         hash = hash * 0x1003f + value;
     } while (count != 0);
     return hash;
 }
 
 // @f4 0x142074dc0  Scaleform/kernel/sf_hash.h:66
-__int64 Scaleform_IdentityHash_int_operator_call(const void* context, const int* value)
+__int64 Scaleform_IdentityHash_int_operator_call(const void* context, const int* data)
 {
-    return *value;
+    return *data;
 }
 
 // @f4 0x142074dd0  Scaleform/kernel/sf_hash.h:66
-__int64 Scaleform_IdentityHash_Scaleform_GFx_MovieDefImpl_operator_call(const void* context, const __int64* value)
+__int64 Scaleform_IdentityHash_Scaleform_GFx_MovieDefImpl_operator_call(const void* context, const __int64* data)
 {
-    return *value;
+    return *data;
 }
 
 // @f4 0x142074de0  Scaleform/gfx/GFx_ASString.h:946
@@ -17655,9 +17655,9 @@ struct PackedIdRef
 };
 
 // Returns the low 24 bits of the target's packed word; the first argument is not read.
-unsigned int Scaleform_GFx_AS3_Object_DynAttrsKey_HashFunctor_operator_call(void* a_unused, const PackedIdRef& a_ref)
+unsigned int Scaleform_GFx_AS3_Object_DynAttrsKey_HashFunctor_operator_call(void* a_unused, const PackedIdRef& key)
 {
-	return a_ref.Name->HashFlags & 0xFFFFFF;
+	return key.Name->HashFlags & 0xFFFFFF;
 }
 
 // @f4 0x142074e20  Scaleform/gfx/as3/as3_vm.h:195
@@ -17728,12 +17728,12 @@ struct NodePair {
     MainNode* pNs;
 };
 
-uint64_t Scaleform_GFx_AS3_MultinameHash_Key_HashFunctor_operator_call_bool(void* context, const NodePair* pair)
+uint64_t Scaleform_GFx_AS3_MultinameHash_Key_HashFunctor_operator_call_bool(void* context, const NodePair* key)
 {
-    const MainNode* mainNode = pair->pNs;
+    const MainNode* mainNode = key->pNs;
     uint64_t hash = (uint64_t)(uint32_t)mainNode->unknown028 ^
                     (uint64_t)(mainNode->Uri->unknown01c << 2);
-    hash ^= (uint64_t)pair->Name->unknown01c;
+    hash ^= (uint64_t)key->Name->unknown01c;
     return hash;
 }
 
@@ -17856,18 +17856,18 @@ void Scaleform_GFx_ASString_operator_add_assign_AS3_All(void)
 struct Scaleform_GFx_ASString_operator_add_assign_char_String
 {
     void Scaleform_GFx_ASString_Append_char(const char* text, uint64_t length);
-    void Scaleform_GFx_ASString_operator_add_assign_char(const char* text);
+    void Scaleform_GFx_ASString_operator_add_assign_char(const char* str);
 };
 
-void Scaleform_GFx_ASString_operator_add_assign_char_String::Scaleform_GFx_ASString_operator_add_assign_char(const char* text)
+void Scaleform_GFx_ASString_operator_add_assign_char_String::Scaleform_GFx_ASString_operator_add_assign_char(const char* str)
 {
-    Scaleform_GFx_ASString_Append_char(text, strlen(text));
+    Scaleform_GFx_ASString_Append_char(str, strlen(str));
 }
 
 // @f4 0x142075190  Scaleform/gfx/as3/as3_index.h:86
-void Scaleform_GFx_AS3_AbsoluteIndex_operator_add_assign(layout::AS3_AbsoluteIndex* destination, unsigned __int64 value)
+void Scaleform_GFx_AS3_AbsoluteIndex_operator_add_assign(layout::AS3_AbsoluteIndex* destination, unsigned __int64 num)
 {
-    destination->Index += value;
+    destination->Index += num;
 }
 
 // @f4 0x1420751a0  Scaleform/kernel/SF_String.h:592

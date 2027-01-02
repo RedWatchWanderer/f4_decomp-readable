@@ -102,7 +102,7 @@ struct Holder {
     Node* pSpace;
 };
 
-extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node** outB)
+extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** arpCell, Node** arpWorld)
 {
     Node* node = self->pSpace;
     if (node == nullptr) {
@@ -110,13 +110,13 @@ extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node*
     }
     uint32_t eformType = node->cFormType;
     if (eformType == 0x4A) {
-        *outB = node;
-        *outA = nullptr;
+        *arpWorld = node;
+        *arpCell = nullptr;
         return true;
     }
     if (eformType == 0x3F) {
-        *outA = node;
-        *outB = nullptr;
+        *arpCell = node;
+        *arpWorld = nullptr;
         return true;
     }
     return false;
@@ -220,21 +220,21 @@ struct Vec3Holder {
 void BGSSaveGameBuffer_ExpandBuffer(Buffer*, uint32_t);
 void BGSSaveGameBuffer_SaveFormID_TESForm(Buffer*, void*, int);
 
-void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
+void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* apSaveGameBuffer)
 {
     float x = src->x;
     float y = src->y;
     float z = src->z;
-    uint32_t newSize = buf->iBufferPosition + 12;
-    if (newSize > buf->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 12;
+    if (newSize > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    float* dst = (float*)(buf->data + buf->iBufferPosition);
+    float* dst = (float*)(apSaveGameBuffer->data + apSaveGameBuffer->iBufferPosition);
     dst[0] = x;
     dst[1] = y;
     dst[2] = z;
-    buf->iBufferPosition = newSize;
-    BGSSaveGameBuffer_SaveFormID_TESForm(buf, src->pSpace, 0);
+    apSaveGameBuffer->iBufferPosition = newSize;
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, src->pSpace, 0);
 }
 
 // @f4 0x140390fa0  shared/tesforms/world/BGSWorldLocation.cpp:208
@@ -260,17 +260,17 @@ SavedForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 struct SavedFormRecord
 {
-    void BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer);
+    void BGSWorldLocation_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
     unsigned char data[0x10];
     SavedForm* pSpace;
 };
 
-void SavedFormRecord::BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer)
+void SavedFormRecord::BGSWorldLocation_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    a_buffer->BGSLoadGameBuffer_LoadDataEndian(this, 12, 4);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(this, 12, 4);
     unsigned int formID = 0;
-    a_buffer->BGSLoadGameBuffer_LoadFormID(&formID);
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID(&formID);
     SavedForm* loaded = TESForm_GetFormByNumericID(formID);
     pSpace = loaded;
     if (loaded) {
@@ -294,10 +294,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSWorldLocation_lambda_af3b3b26_operator_call(const uint32_t& key, void* const& item)
+bool BGSWorldLocation_lambda_af3b3b26_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }

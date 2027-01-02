@@ -439,14 +439,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDefaultClassNameRegistry_operator_delete(GameObject* object, uint64_t index)
+void hkDefaultClassNameRegistry_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141505b60  Havok/common/base/reflection/registry/hkDynamicClassNameRegistry.h:20
@@ -1368,13 +1368,13 @@ struct Receiver
     virtual void registerTypeInfo(void* item);
 };
 
-void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* item)
+void hkTypeInfoRegistry_registerList(Receiver* receiver, ItemLink* infos)
 {
-    void* value = item->value;
+    void* value = infos->value;
     while (value != 0) {
         receiver->registerTypeInfo(value);
-        item = (ItemLink*)((char*)item + 8);
-        value = *(void**)(item + 0);
+        infos = (ItemLink*)((char*)infos + 8);
+        value = *(void**)(infos + 0);
     }
 }
 

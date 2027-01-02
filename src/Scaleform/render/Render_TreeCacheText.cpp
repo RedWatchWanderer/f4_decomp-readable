@@ -199,7 +199,7 @@ typedef void (*Callback)(__int64, int, int, __int64);
 
 void Scaleform_Render_TextMeshProvider_Clear(__int64);
 
-void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
+void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int changeBits)
 {
     Scaleform::Render::TreeCacheText* pThis = reinterpret_cast<Scaleform::Render::TreeCacheText*>(obj);
     __int64 ptr;
@@ -210,14 +210,14 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
     unsigned int value4;
     unsigned int value5;
     unsigned int value6;
-    if ((value & (unsigned int)1024) != 0) {
+    if ((changeBits & (unsigned int)1024) != 0) {
         ptr = pThis->SorterShapeNode_pBundle;
         if (ptr != 0) {
             ((VObject*)ptr)->UpdateMesh(obj + 112);
         }
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
-    if (((unsigned char)(unsigned int)value & 32) != 0) {
+    if (((unsigned char)(unsigned int)changeBits & 32) != 0) {
         node = pThis->pNode;
         parent = pThis->pParent;
         ptr3 = node & -4096;
@@ -871,11 +871,11 @@ struct Scaleform_Render_TreeCacheText_propagateMaskFlag_Target
     uint16_t Flags;
 };
 
-extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Render_TreeCacheText_propagateMaskFlag_Target* self, uint32_t edx)
+extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Render_TreeCacheText_propagateMaskFlag_Target* self, uint32_t partOfMask)
 {
     uint16_t val = self->Flags;
     uint32_t r8d = (uint32_t)val & 0xFFFFFFBF;
-    r8d |= edx;
+    r8d |= partOfMask;
 
     if (r8d != (uint32_t)val)
     {

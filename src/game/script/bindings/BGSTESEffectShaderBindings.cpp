@@ -21,10 +21,10 @@
 namespace BSScript { class IVirtualMachine; }
 
 // @f4 0x1413e8fa0  bsmain/BSModelDB.h:365
-TwoPointers* BGSTESEffectShaderBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BGSTESEffectShaderBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -38,10 +38,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSTESEffectShaderBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSTESEffectShaderBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -172,9 +172,9 @@ struct Holder {
 };
 
 // Reports entry 88 as "EffectShader".  src: STRING "EffectShader"
-void GameScript_BindTESEffectShaderTypeToScript(Holder* holder)
+void GameScript_BindTESEffectShaderTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(88, "EffectShader");
+    apVM->pPtr->RegisterObjectType(88, "EffectShader");
 }
 
 // @f4 0x1413e9380  bsmain/BSQueuedResourceCollection.h:216
@@ -209,10 +209,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call(void* context, ManagedObject* const& object)
+bool BGSTESEffectShaderBindings_lambda_405d0fc3_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);

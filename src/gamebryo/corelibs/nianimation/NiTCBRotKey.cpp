@@ -81,8 +81,8 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-void NiTCBRotKey_RegisterSupportedFunctions(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
+void NiTCBRotKey_RegisterSupportedFunctions(int eContent, int eType) {
+    intptr_t idx = (intptr_t)eContent * 6 + eType;
     NiAnimationKey_ms_interps[idx] = (void*)&NiTCBRotKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
     NiAnimationKey_ms_equals[idx] = (void*)&NiTCBRotKey_Equal;

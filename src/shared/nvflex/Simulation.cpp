@@ -2117,9 +2117,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const layout::hknpBodyId* value)
+uint32_t BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add(UInt32Array* array, const layout::hknpBodyId* aValue)
 {
-	return array->PushBack(value->m_value);
+	return array->PushBack(aValue->m_value);
 }
 
 // @f4 0x14026fbc0  bscore/BSTArray.inl:731
@@ -2717,7 +2717,7 @@ void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* apObject)
 }   // namespace ns_NiPointer_NVFlex_DebrisRenderer_Release
 
 // @f4 0x140270480  bscore/BSTArray.inl:1040
-void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -2725,13 +2725,13 @@ void BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_Remove(void* sto
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 36);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 36);
+        array->elements.size -= aiHowMany;
     }
 }
 

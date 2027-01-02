@@ -133,16 +133,16 @@ bool BSBlendTreadTransfInterpolator_BlendValues(BSBlendTreadTransfInterpolatorUp
 
 // src: modding community (NiInterpolator::Update, slot 40, overridden by BSBlendTreadTransfInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value)
+bool Update(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform& kValue)
 {
     bool result = false;
     if (interpolator->m_ucInterpCount == 1) {
-        result = BSBlendTreadTransfInterpolator_StoreSingleValue(interpolator, time, target, value);
+        result = BSBlendTreadTransfInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
     } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
-        result = BSBlendTreadTransfInterpolator_BlendValues(interpolator, time, target, value);
+        result = BSBlendTreadTransfInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
-    interpolator->m_fLastTime = time;
+    interpolator->m_fLastTime = fTime;
     return result;
 }
 

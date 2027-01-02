@@ -162,34 +162,34 @@ ObjectSlot* Scaleform_Ptr_ID3D11RenderTargetView_ctor(ObjectSlot* slot, Object* 
 // @f4 0x142145e00  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x142145e40  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_BlendPrimitive_ctor_D3D1x_HAL_2(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x142145e90  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_D3D1x_FenceWrapper_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -249,12 +249,12 @@ Scaleform::Ptr<Scaleform::Render::RenderTarget>::Ptr(Scaleform::Render::RenderTa
 // @f4 0x142145f70  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_StereoImplBase_ctor(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -5670,9 +5670,9 @@ void Scaleform::Render::FenceWrapperList::Free(Scaleform::Render::FenceWrapper* 
 
 // @f4 0x14214c640  Scaleform/render/render_profiler.h:82
 // Scaleform_Render_ProfileModifier_GetBlendMode: returns its third 32-bit argument.
-int Scaleform_Render_ProfileModifier_GetBlendMode(int a, int b, int c)
+int Scaleform_Render_ProfileModifier_GetBlendMode(int a, int b, int mode)
 {
-    return c;
+    return mode;
 }
 
 // @f4 0x14214c650  Scaleform/render/render_profiler.h:254
@@ -8759,9 +8759,9 @@ bool Scaleform_Render_ProfileViews_IsBlendCachingEnabled()
 // @f4 0x14214d970  Scaleform/render/render_shader.h:275
 extern uint8_t Scaleform_Render_D3D1x_Uniform_UniformFlags[];
 
-uint32_t Scaleform_Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t index)
+uint32_t Scaleform_Render_ShaderInterfaceBase_IsBuiltinUniform(uint32_t var)
 {
-    return Scaleform_Render_D3D1x_Uniform_UniformFlags[index] & 1;
+    return Scaleform_Render_D3D1x_Uniform_UniformFlags[var] & 1;
 }
 
 // @f4 0x14214d990  Scaleform/render/render_profiler.h:85
@@ -9297,10 +9297,10 @@ struct Scaleform_ArrayBase {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(LocalContainer*,LocalContainer*,uint64_t);
 void Scaleform_ConstructorMov_ConstructArray_HAL(void* element, uint64_t count);
 
-void Scaleform_ArrayBase_PopBack_RenderTargetEntry(Scaleform_ArrayBase* container, uint64_t newCount)
+void Scaleform_ArrayBase_PopBack_RenderTargetEntry(Scaleform_ArrayBase* container, uint64_t count)
 {
     uint64_t oldCount = container->Data_Size;
-    uint64_t removed = oldCount - newCount;
+    uint64_t removed = oldCount - count;
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((LocalContainer*)container, (LocalContainer*)container, removed);
 
@@ -11702,10 +11702,10 @@ template class Matrix2x4<float>;
 // @f4 0x1421513b0  Scaleform/render/render_shader.h:229
 void Scaleform_Render_ShaderInterfaceBase_SetUniform(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t a, uint32_t b, uint32_t c);
 
-void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* var, void* m, uint32_t count, uint32_t extra)
+void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* var, void* m, uint32_t index, uint32_t batch)
 {
-    uint32_t doubled = count + count;
-    Scaleform_Render_ShaderInterfaceBase_SetUniform(self, sd, var, m, 8, doubled, extra);
+    uint32_t doubled = index + index;
+    Scaleform_Render_ShaderInterfaceBase_SetUniform(self, sd, var, m, 8, doubled, batch);
 }
 
 // @f4 0x142151eb0  Scaleform/render/Render_HAL.h:672
@@ -12751,9 +12751,9 @@ struct HAL
 
 void Scaleform_Render_HAL_checkState_EmitWarnings(void* object);
 
-bool Scaleform_Render_HAL_checkState(Scaleform::Render::HAL* object, uint32_t mask)
+bool Scaleform_Render_HAL_checkState(Scaleform::Render::HAL* object, uint32_t stateFlags)
 {
-    if ((object->flags & mask) != mask)
+    if ((object->flags & stateFlags) != stateFlags)
     {
         Scaleform_Render_HAL_checkState_EmitWarnings(object);
         return false;

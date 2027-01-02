@@ -398,7 +398,7 @@ void BGSProcedureWaitExecState::InitLoadGame()
 }   // namespace ns_BGSProcedureWaitExecState_InitLoadGame
 
 // @f4 0x140714310  game/ai/AIProcess.h:1380
-void* BGSProcedureWait_lambda_1366e525_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedureWait_lambda_1366e525_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140714320  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureWait_lambda_1366e525_operator_call {
@@ -520,9 +520,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSProcedureWait_lambda_b426eaae_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BGSProcedureWait_lambda_b426eaae_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1021,7 +1021,7 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureWaitParamTypes(void* 
 // @f4 0x140714b90  shared/ai/BGSProcedure.h:342
 extern "C" char kProcedureWaitParamTypes[];
 
-void* BGSProcedureTyped_QExpectedParamName_kProcedureWaitParamTypes(void* self, unsigned i) { return *(void**)(kProcedureWaitParamTypes + (unsigned __int64)i * 24); }
+void* BGSProcedureTyped_QExpectedParamName_kProcedureWaitParamTypes(void* self, unsigned iparamIndex) { return *(void**)(kProcedureWaitParamTypes + (unsigned __int64)iparamIndex * 24); }
 
 // @f4 0x140714bb0  shared/ai/BGSProcedure.h:336
 namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureWaitParamTypes {

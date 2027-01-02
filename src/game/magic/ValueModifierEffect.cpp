@@ -1033,10 +1033,10 @@ int ValueModifierEffect_lambda_d148fe26_operator_call(Target** slot)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool ValueModifierEffect_lambda_db67f466_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1257,17 +1257,17 @@ struct RefObject : FirstBase, CountedBase {
 struct PtrHolder {
     RefObject* ptr;
 
-    PtrHolder* BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* rhs);
+    PtrHolder* BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* apObject);
 };
 
-PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* rhs)
+PtrHolder* PtrHolder::BSPointerHandleSmartPointer_operator_assign_ValueModifierEffect(RefObject* apObject)
 {
     RefObject* prev = this->ptr;
-    if (prev != rhs) {
-        if (rhs != 0) {
-            _InterlockedIncrement(&rhs->refCount);
+    if (prev != apObject) {
+        if (apObject != 0) {
+            _InterlockedIncrement(&apObject->refCount);
         }
-        this->ptr = rhs;
+        this->ptr = apObject;
         if (prev != 0) {
             prev->ReleaseReference();
         }

@@ -89,14 +89,14 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-void* OpenEffect_Instantiate(void* a, void* b, void* c) {
+void* OpenEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
     if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
+        ActiveEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = OpenEffect_vftable;
     } else {
         obj = 0;
@@ -282,9 +282,9 @@ bool OpenEffect_lambda_9ba729e1_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool OpenEffect_lambda_502f8341_operator_call(void*, void** handle)
+bool OpenEffect_lambda_502f8341_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

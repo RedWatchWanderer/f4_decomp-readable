@@ -6,9 +6,9 @@
 #include "havok_base.h"
 
 // @f4 0x1417f1070  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkXmlTagfileWriter(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkXmlTagfileWriter(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x1417f1c40  Havok/common/base/container/pointermap/hkMap.h:215

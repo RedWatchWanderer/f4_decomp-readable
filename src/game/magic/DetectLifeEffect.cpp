@@ -250,14 +250,14 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-void* DetectLifeEffect_Instantiate(void* a, void* b, void* c) {
+void* DetectLifeEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
     if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
+        ActiveEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = DetectLifeEffect_vftable;
     } else {
         obj = 0;

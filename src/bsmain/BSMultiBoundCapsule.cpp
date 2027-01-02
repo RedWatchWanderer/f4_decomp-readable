@@ -104,12 +104,12 @@ struct Cls_arg {
     void* m_pkIstr;
 };
 
-extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
+extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arStream)
 {
     BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary(self->PointA, arg);
-    NiPoint3_LoadBinary(self->PointB, arg);
-    void* p = arg->m_pkIstr;
+    NiPoint3_LoadBinary(self->PointA, arStream);
+    NiPoint3_LoadBinary(self->PointB, arStream);
+    void* p = arStream->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p) + 8) += r;
@@ -255,9 +255,9 @@ struct Object {
 };
 
 // src: reasoned; vtable slot 40 of the object target, returning 0 (a visitor). Name unknown.
-int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* object)
+int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* aTargetBound)
 {
-    object->spShape->QType();
+    aTargetBound->spShape->QType();
     return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 

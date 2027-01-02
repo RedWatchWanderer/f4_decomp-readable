@@ -304,11 +304,11 @@ void Projectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSav
 
 // src: RTTI (slot 17 of FlameProjectile's vtable). Saves the base projectile, then
 // its two floats at +0x270 and +0x274.
-void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* buffer)
+void FlameProjectile_SaveGame(FlameProjectileSaveView* projectile, FlameProjectileSaveBuffer* apSaveGameBuffer)
 {
-    Projectile_SaveGame(projectile, buffer);
-    FlameProjectileWrite(buffer, projectile->fExpirationTimer);
-    FlameProjectileWrite(buffer, projectile->fConeAngle);
+    Projectile_SaveGame(projectile, apSaveGameBuffer);
+    FlameProjectileWrite(apSaveGameBuffer, projectile->fExpirationTimer);
+    FlameProjectileWrite(apSaveGameBuffer, projectile->fConeAngle);
 }
 
 // @f4 0x140fb8210  game/ai/combat/FlameProjectile.cpp:382

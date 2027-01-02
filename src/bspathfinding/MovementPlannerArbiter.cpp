@@ -636,12 +636,12 @@ struct LocalMovementPlannerArbiter
 
     // Installs a new intrusive-refcounted plan, releasing the previous one.
     // description (ours): (MovementPlannerArbiter virtual function slot 1).
-    void SetTranslationArbitration(RefCountedObject*& a_plan);
+    void SetTranslationArbitration(RefCountedObject*& aspTranslationArbitration);
 };
 
-void LocalMovementPlannerArbiter::SetTranslationArbitration(RefCountedObject*& a_plan)
+void LocalMovementPlannerArbiter::SetTranslationArbitration(RefCountedObject*& aspTranslationArbitration)
 {
-    RefCountedObject* pNew = a_plan;
+    RefCountedObject* pNew = aspTranslationArbitration;
     RefCountedObject* pOld = m_currentPlan;
     if (pNew == pOld)
         return;
@@ -785,11 +785,11 @@ void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPat
 }   // namespace ns_MovementPlannerArbiter_SaveGame
 
 // @f4 0x14253b730  bspathfinding/MovementPlannerArbiter.cpp:755
-extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* obj)
+extern "C" void MovementPlannerArbiter_LoadGame(void* self, void* arStream)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    reinterpret_cast<BSPathingStreamRead*>(obj)->DoRead(*reinterpret_cast<bool*>(p + 0x24));
-    reinterpret_cast<BSPathingStreamRead*>(obj)->DoRead(*reinterpret_cast<float*>(p + 0x20));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<bool*>(p + 0x24));
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(p + 0x20));
 }
 
 // @f4 0x14253ccd0  bspathfinding/MovementPlannerArbiter.cpp:51
@@ -1323,11 +1323,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_IMovementPlannerAgent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<IMovementPlannerAgent*,IMovementPlannerAgent*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2899,7 +2899,7 @@ struct VisitReturnData_GetNext_NiPoint3_Outer {
     int32_t unk14;
 };
 
-extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint3_Outer* self, uint32_t* out)
+extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint3_Outer* self, uint32_t* arRetModifier)
 {
     ++self->iIndex;
     VisitReturnData_GetNext_NiPoint3_Inner* inner = self->rData;
@@ -2910,10 +2910,10 @@ extern "C" bool VisitReturnData_GetNext_NiPoint3(VisitReturnData_GetNext_NiPoint
         uint64_t offset = static_cast<uint64_t>(count) << 7;
         offset += static_cast<int64_t>(self->unk14);
         uint32_t* src = reinterpret_cast<uint32_t*>(base + offset);
-        out[0] = src[0];
-        out[1] = src[1];
-        out[2] = src[2];
-        out[3] = src[3];
+        arRetModifier[0] = src[0];
+        arRetModifier[1] = src[1];
+        arRetModifier[2] = src[2];
+        arRetModifier[3] = src[3];
     }
     return valid;
 }

@@ -249,12 +249,12 @@ struct BGSSoundDescriptorForm
 };
 
 // Reasoned: plays a sound descriptor, optionally following the player.
-void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(BGSSoundDescriptorForm* sound, bool abOverrideToUIOutputModel)
+void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(BGSSoundDescriptorForm* apSoundForm, bool abOverrideToUIOutputModel)
 {
-    if (sound)
+    if (apSoundForm)
     {
         BSSoundHandle sndHandle;
-        LocalBSAudioManager::BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&sndHandle, sound->descriptor, 0.0f, 0x12, NULL);
+        LocalBSAudioManager::BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&sndHandle, apSoundForm->descriptor, 0.0f, 0x12, NULL);
         if (abOverrideToUIOutputModel)
         {
             UIUtils_PlayMenuSound_BGSSoundDescriptorForm_Node* node = BGSAudio_QUIOutputModel();
@@ -1390,16 +1390,16 @@ extern uint8_t UIUtils_bMouseOverScreen;
 extern float UIUtils_fMouseScreenX;
 extern float UIUtils_fMouseScreenY;
 
-uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
-    *b = 0;
-    *a = 0;
+uint8_t UIUtils_GetMouseScreenPos(uint32_t* afU, uint32_t* afV) {
+    *afV = 0;
+    *afU = 0;
     if (UIUtils_pScreenTarget == nullptr) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
     if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
-        *(float*)a = UIUtils_fMouseScreenX;
-        *(float*)b = UIUtils_fMouseScreenY;
+        *(float*)afU = UIUtils_fMouseScreenX;
+        *(float*)afV = UIUtils_fMouseScreenY;
         return UIUtils_bMouseOverScreen;
     }
     return 0;
@@ -2388,10 +2388,10 @@ bool UIUtils_lambda_5574676c_operator_call(unsigned int* apValue, layout::BSReso
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool UIUtils_lambda_0e71b73a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool UIUtils_lambda_0e71b73a_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -3356,14 +3356,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_BSFixedStringCS_char* sentinel;
-    bool SetAt(BSTScatterTableEntry_BSFixedStringCS_char* entries, uint32_t hash, const BSFixedStringCS* key, const uint8_t* value);
+    bool SetAt(BSTScatterTableEntry_BSFixedStringCS_char* apTable, uint32_t auiHashValue, const BSFixedStringCS* aKey, const uint8_t* aValue);
 };
 
 // src: PC_PDB_2019 0x1412c3d20
-bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedStringCS_char* entries, uint32_t auiHashValue, const BSFixedStringCS* aKey, const uint8_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedStringCS_char* apTable, uint32_t auiHashValue, const BSFixedStringCS* aKey, const uint8_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedStringCS_char* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BSFixedStringCS_char* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_BSFixedStringCS_char(sentinel, *aKey, *aValue);
             --freeCount;
@@ -3379,11 +3379,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedStringCS_char* entries, uin
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_BSFixedStringCS_char* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(this, entries);
+                BSTScatterTableEntry_BSFixedStringCS_char* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedStringCS_char* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_BSFixedStringCS_char* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -3972,15 +3972,15 @@ struct StringSearchView
     }
 };
 
-size_t std_basic_string_find_first_of(const StringSearchView* text, char character, size_t offset)
+size_t std_basic_string_find_first_of(const StringSearchView* text, char _Ch, size_t _Off)
 {
     size_t remaining;
-    if (offset < text->_Mysize && 1 <= (remaining = text->_Mysize - offset)) {
+    if (_Off < text->_Mysize && 1 <= (remaining = text->_Mysize - _Off)) {
         const char* match;
-        for (const char* cursor = text->Data() + offset;
-             (match = std::char_traits<char>::find(cursor, remaining, character)) != 0;
+        for (const char* cursor = text->Data() + _Off;
+             (match = std::char_traits<char>::find(cursor, remaining, _Ch)) != 0;
              remaining -= match - cursor + 1, cursor = match + 1) {
-            if (*match == character)
+            if (*match == _Ch)
                 return match - text->Data();
         }
     }

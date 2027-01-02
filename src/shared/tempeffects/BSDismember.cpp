@@ -3336,17 +3336,17 @@ void BSTObjectArena_ForEach_lambda_e8687ea8(VisitedList* list, uint32_t** handle
 void ApplyCachedHavokPhysicsLoadData(TESObjectREFR* reference, BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16* list);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, TESObjectREFR** reference);
 
-void FinalizeDismembermentForActor(uint32_t* ahActor, FinalizeDismembermentData* owner)
+void FinalizeDismembermentForActor(uint32_t* ahActor, FinalizeDismembermentData* apFinalizeData)
 {
-    if (owner == 0)
+    if (apFinalizeData == 0)
         return;
 
     uint32_t* visitHandle = ahActor;
-    BSTObjectArena_ForEach_lambda_e8687ea8(reinterpret_cast<VisitedList*>(owner), &visitHandle);
+    BSTObjectArena_ForEach_lambda_e8687ea8(reinterpret_cast<VisitedList*>(apFinalizeData), &visitHandle);
 
-    BSTObjectArena_Page* block = owner->UncullObjects.firstBlock;
-    uint32_t remaining = owner->UncullObjects.count;
-    NiAVObject** cursor = owner->UncullObjects.cursor;
+    BSTObjectArena_Page* block = apFinalizeData->UncullObjects.firstBlock;
+    uint32_t remaining = apFinalizeData->UncullObjects.count;
+    NiAVObject** cursor = apFinalizeData->UncullObjects.cursor;
     NiAVObject** blockEnd = block->cBuffer + 16;
     while (remaining != 0) {
         NiAVObject* visited = *cursor;
@@ -3362,12 +3362,12 @@ void FinalizeDismembermentForActor(uint32_t* ahActor, FinalizeDismembermentData*
         }
     }
 
-    if (owner->CachedHavokPhysicsSaveLoadData.Size != 0) {
+    if (apFinalizeData->CachedHavokPhysicsSaveLoadData.Size != 0) {
         TESObjectREFR* reference = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahActor, &reference);
         TESObjectREFR* found = reference;
         if (found != 0) {
-            ApplyCachedHavokPhysicsLoadData(found, &owner->CachedHavokPhysicsSaveLoadData);
+            ApplyCachedHavokPhysicsLoadData(found, &apFinalizeData->CachedHavokPhysicsSaveLoadData);
             HandleRefObject* object = &found->handleRef;
             if ((_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
                 object->DeleteThis();
@@ -11425,27 +11425,27 @@ struct ItemBlock
     uint64_t second[7];
 };
 
-void BSTBTreePolicy_MoveToNode_NiPointer(ItemBlock* target, uint32_t targetIndex, const ItemBlock* source, uint32_t sourceIndex,
-                   uint32_t count)
+void BSTBTreePolicy_MoveToNode_NiPointer(ItemBlock* apDestNode, uint32_t auiDestIndex, const ItemBlock* apSourceNode, uint32_t auiSourceIndex,
+                   uint32_t auiCount)
 {
-    if (count)
+    if (auiCount)
     {
-        size_t size = count * sizeof(uint64_t);
-        memcpy_s(&target->first[targetIndex], size, &source->first[sourceIndex], size);
-        memcpy_s(&target->second[targetIndex], size, &source->second[sourceIndex], size);
+        size_t size = auiCount * sizeof(uint64_t);
+        memcpy_s(&apDestNode->first[auiDestIndex], size, &apSourceNode->first[auiSourceIndex], size);
+        memcpy_s(&apDestNode->second[auiDestIndex], size, &apSourceNode->second[auiSourceIndex], size);
     }
 }
 
 // @f4 0x1402bf560  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
-void BSTBTreePolicy_MoveToNode_BSDismember(uint64_t* destination, uint32_t destinationIndex, const uint64_t* source, uint32_t sourceIndex, uint32_t count)
+void BSTBTreePolicy_MoveToNode_BSDismember(uint64_t* apDestNode, uint32_t auiDestIndex, const uint64_t* apSourceNode, uint32_t auiSourceIndex, uint32_t auiCount)
 {
-    if (count != 0) {
-        size_t bytes = count * sizeof(uint64_t);
-        size_t to = destinationIndex;
-        size_t from = sourceIndex;
-        memcpy_s(&destination[to], bytes, &source[from], bytes);
-        memcpy_s(&destination[to + 7], bytes, &source[from + 7], bytes);
+    if (auiCount != 0) {
+        size_t bytes = auiCount * sizeof(uint64_t);
+        size_t to = auiDestIndex;
+        size_t from = auiSourceIndex;
+        memcpy_s(&apDestNode[to], bytes, &apSourceNode[from], bytes);
+        memcpy_s(&apDestNode[to + 7], bytes, &apSourceNode[from + 7], bytes);
     }
 }
 

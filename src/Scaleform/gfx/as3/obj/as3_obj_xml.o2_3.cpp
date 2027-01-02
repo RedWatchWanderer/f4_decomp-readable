@@ -7097,9 +7097,9 @@ struct UserDefined
 
 extern void Scaleform_GFx_AS3_Traits_SetupSlotValues_VMAbcFile(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t Scaleform_GFx_AS3_ClassTraits_UserDefined_SetupSlotValues(int64_t argument1,uint64_t argument2,uint64_t for_obj)
 {
-  Scaleform_GFx_AS3_Traits_SetupSlotValues_VMAbcFile((uint64_t)(argument1), argument2, reinterpret_cast<Scaleform::GFx::AS3::ClassTraits::UserDefined*>(argument1)->File, (uint64_t)(reinterpret_cast<Scaleform::GFx::AS3::ClassTraits::UserDefined*>(argument1)->class_info + 0x48), argument3);
+  Scaleform_GFx_AS3_Traits_SetupSlotValues_VMAbcFile((uint64_t)(argument1), argument2, reinterpret_cast<Scaleform::GFx::AS3::ClassTraits::UserDefined*>(argument1)->File, (uint64_t)(reinterpret_cast<Scaleform::GFx::AS3::ClassTraits::UserDefined*>(argument1)->class_info + 0x48), for_obj);
   return argument2;
 }
 
@@ -9700,9 +9700,9 @@ void Date::UTC(Value& result, unsigned int argc, const Value* const argv)
 
 // @f4 0x1421a3bb0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:716
 
-int Scaleform_GFx_AS3_Instances_fl_Date_WeekDay(double value)
+int Scaleform_GFx_AS3_Instances_fl_Date_WeekDay(double time)
 {
-    int result = (int)fmod(floor(value / 86400000.0) + 4.0, 7.0);
+    int result = (int)fmod(floor(time / 86400000.0) + 4.0, 7.0);
     if (result < 0)
         result += 7;
     return result;
@@ -17003,11 +17003,11 @@ void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, Scaleform_GFx
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
+void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* _this, void* result, unsigned int argc,
     const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_ASStringNode* local;
-    void* value = Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(source->unk10, &local);
+    void* value = Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(_this->unk10, &local);
     Scaleform_GFx_AS3_Value_Assign_ASString(result, value);
     Scaleform_GFx_ASStringNode* object = local;
     if (--object->refCount == 0)

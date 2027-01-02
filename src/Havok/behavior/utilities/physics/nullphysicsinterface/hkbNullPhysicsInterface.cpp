@@ -107,11 +107,11 @@ void hkbNullPhysicsInterface_setRigidBodyTransformImpl() {
 extern __m128 g_vectorfConstants_32_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 
-void hkbNullPhysicsInterface_getRigidBodyTransformImpl(void* unused, void* unused2, __m128* out)
+void hkbNullPhysicsInterface_getRigidBodyTransformImpl(void* unused, void* unused2, __m128* transformOut)
 {
-    out[0] = _mm_setzero_ps();
-    out[1] = g_vectorfConstants_32_m128_f32_0;
-    out[2] = g_vectorfConstants_3_m128_f32_0;
+    transformOut[0] = _mm_setzero_ps();
+    transformOut[1] = g_vectorfConstants_32_m128_f32_0;
+    transformOut[2] = g_vectorfConstants_3_m128_f32_0;
 }
 
 // @f4 0x141f519c0  Havok/behavior/utilities/physics/nullphysicsinterface/hkbNullPhysicsInterface.cpp:53

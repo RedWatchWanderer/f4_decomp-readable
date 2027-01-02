@@ -468,10 +468,10 @@ extern TES* tes;
 NavMeshArray* TESObjectCELL_GetNavMeshArray(Context*);
 void NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(NavMeshArray*, const UpdateData&);
 
-bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* target)
+bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* arRetNavMeshes)
 {
     TES* controller = tes;
-    UpdateData update = { target };
+    UpdateData update = { arRetNavMeshes };
     if (Context* context = controller->pInteriorCell) {
         if (NavMeshArray* handler = TESObjectCELL_GetNavMeshArray(context))
             NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(handler, update);
@@ -1006,9 +1006,9 @@ extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(Pathing* a, TESO
 extern unsigned __int64 BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void Pathing_FindClosestPointOnNavmesh_Pathfind(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void Pathing_FindClosestPointOnNavmesh_Pathfind(unsigned __int64 auiArg0, unsigned __int64 aspCell, unsigned __int64 arLocation, unsigned __int64 arRetPt)
 {
-	Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(auiArg0, auiArg1, auiArg2, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, auiArg3);
+	Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(auiArg0, aspCell, arLocation, BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, arRetPt);
 }
 
 // @f4 0x140768e70  shared/pathfinding/pathing/Pathfind.cpp:104
@@ -1270,13 +1270,13 @@ bool Pathing_BuildTeleportDoorPath(Pathing* search, BSPathingLocation* actor, co
                    PathResult* result, uint32_t options, float range,
                    const PathFilter* filter, uint32_t searchFlags);
 
-float Pathing_ComputeTeleportDoorPathLength(Pathing* search, BSPathingLocation* actor, const Point3* destination,
-                   float range, const PathFilter* filter, uint32_t searchFlags)
+float Pathing_ComputeTeleportDoorPathLength(Pathing* search, BSPathingLocation* aOrigin, const Point3* aDestination,
+                   float aMaxDist, const PathFilter* apActorLockData, uint32_t aeDoorLockDisp)
 {
     PathResult path;
     TeleportPath_ctor(&path);
-    const bool found = Pathing_BuildTeleportDoorPath(search, actor, destination, &path, BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_NONE, range,
-                                     filter, searchFlags);
+    const bool found = Pathing_BuildTeleportDoorPath(search, aOrigin, aDestination, &path, BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_NONE, aMaxDist,
+                                     apActorLockData, aeDoorLockDisp);
     const float length = found ? TeleportPath_ComputeLength(&path) : FLT_MAX;
     TeleportPath_dtor(&path);
     return length;
@@ -2051,13 +2051,13 @@ extern __declspec(thread) unsigned int etMemContextS;
 unsigned int TESWorldSpace_GetKeyForWorldCoord(unsigned __int64);
 void Pathing_GetPathingCell_PathingCellInfo(unsigned __int64, void*, unsigned __int64);
 
-void Pathing_GetPathingCell_NiPoint3_TESWorldSpace(unsigned __int64 auiArg0, unsigned __int64 arLocation, TESWorldSpace* apArg2, unsigned __int64 aspRetCell)
+void Pathing_GetPathingCell_NiPoint3_TESWorldSpace(unsigned __int64 auiArg0, unsigned __int64 arLocation, TESWorldSpace* apWorldSpace, unsigned __int64 aspRetCell)
 {
 	PathingCellInfo newCellInfo;
 	newCellInfo.u4 = 0;
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x47;
-	newCellInfo.WorldSpaceID = apArg2->iFormID;
+	newCellInfo.WorldSpaceID = apWorldSpace->iFormID;
 	unsigned int keyForWorldCoord = TESWorldSpace_GetKeyForWorldCoord(arLocation);
 	newCellInfo.u4 = keyForWorldCoord;
 	Pathing_GetPathingCell_PathingCellInfo(auiArg0, &newCellInfo, aspRetCell);
@@ -2421,12 +2421,12 @@ extern "C" void NavMeshSearchFitSphere_dtor(NavMeshSearchFitSphere* pSelf);
 
 // Builds the search object, runs it and destroys it.
 // src: RTTI (NavMeshSearchFitSphere)
-bool Pathing_FindClosestLocationForSphere(void* self, void* pArg, float f3, float f4, uint64_t ui5,
-                   uint64_t ui6, uint8_t uc7, uint8_t uc8)
+bool Pathing_FindClosestLocationForSphere(void* self, void* arSearchStart, float afSearchRadius, float afSphereRadius, uint64_t arOutLocation,
+                   uint64_t apAvoidNodeArray, uint8_t aucActorTraversalFlags, uint8_t abAllowWaterTriangles)
 {
     NavMeshSearchFitSphere fitSphereSearch;
     NavMeshSearchFitSphere_ctor(&fitSphereSearch);
-    bool result = NavMeshSearchFitSphere_FindClosestLocationForSphere(&fitSphereSearch, pArg, f3, f4, ui5, ui6, uc7, uc8);
+    bool result = NavMeshSearchFitSphere_FindClosestLocationForSphere(&fitSphereSearch, arSearchStart, afSearchRadius, afSphereRadius, arOutLocation, apAvoidNodeArray, aucActorTraversalFlags, abAllowWaterTriangles);
     NavMeshSearchFitSphere_dtor(&fitSphereSearch);
     return result;
 }
@@ -3560,16 +3560,16 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(SegmentedPointerArray* array, void* const* value,
+int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(SegmentedPointerArray* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -3583,15 +3583,15 @@ int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(S
 }
 
 // @f4 0x14076e340  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -3690,21 +3690,21 @@ struct ArrayQuickSortFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BSNavmeshInfo*, ArrayQuickSortFunctor<BSNavmeshInfo*>, BSScrapArrayAllocator, BSNavmeshInfo*>(BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>& array, BSNavmeshInfo*& key, ArrayQuickSortFunctor<BSNavmeshInfo*>& compare)
+uint32_t FindFirstGreaterEqualSorted<BSNavmeshInfo*, ArrayQuickSortFunctor<BSNavmeshInfo*>, BSScrapArrayAllocator, BSNavmeshInfo*>(BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>& arArray, BSNavmeshInfo*& arValue, ArrayQuickSortFunctor<BSNavmeshInfo*>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BSNavmeshInfo*& item = static_cast<BSNavmeshInfo**>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BSNavmeshInfo*& item = static_cast<BSNavmeshInfo**>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -5075,14 +5075,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSTSmartPointer_BSNavmesh* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_BSNavmesh* aValue);
 };
 
 // src: PC_PDB_2019 0x140771a60
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_BSNavmesh* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const BSTSmartPointer_BSNavmesh* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -5098,11 +5098,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmesh(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSNavmesh(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -5184,14 +5184,14 @@ struct BSTScatterTableKernel {
     BSTScatterTableEntry* pTerminator;
 
     // src: PC_PDB_2019 0x140771c20
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const PathingCellInfo& key, const ScatterVal& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const PathingCellInfo& aKey, const ScatterVal& aValue, void* arPreviousValueHandler);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const PathingCellInfo& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const PathingCellInfo& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(aKey, aValue, pTerminator);
             --uiFree;
@@ -5210,11 +5210,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             if (found) {
                 inserted = true;
             } else {
-                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_PathingCellInfo(this, entries);
+                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_PathingCellInfo(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_uint64(&homeHash, *reinterpret_cast<const uint64_t*>(&phead->Key), 0);
-                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         new (spare) BSTScatterTableEntry(aKey, aValue, phead->pNext);
                         phead->pNext = spare;
@@ -6200,17 +6200,17 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingCell_BS
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -6440,7 +6440,7 @@ struct FetchNavmeshPtr_operator_call_BSTArray_Array {
 };
 
 // Appends a smart pointer to the heap-allocated array, taking a reference on its object; always reports success.
-uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BSTArray_Array** arrayPointer, const FetchNavmeshPtr_operator_call_BSTArray_Pointer* value)
+uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BSTArray_Array** arrayPointer, const FetchNavmeshPtr_operator_call_BSTArray_Pointer* aspNavmesh)
 {
     FetchNavmeshPtr_operator_call_BSTArray_Array* array = *arrayPointer;
     uint32_t capacity = array->iAllocSize;
@@ -6449,9 +6449,9 @@ uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BS
     if (index != 0xffffffff) {
         FetchNavmeshPtr_operator_call_BSTArray_Pointer* slot = &array->pBuffer[index];
         if (slot) {
-            slot->pPtr = value->pPtr;
-            if (value->pPtr) {
-                _InterlockedIncrement(&value->pPtr->uiRefCount);
+            slot->pPtr = aspNavmesh->pPtr;
+            if (aspNavmesh->pPtr) {
+                _InterlockedIncrement(&aspNavmesh->pPtr->uiRefCount);
             }
         }
     }
@@ -6593,21 +6593,21 @@ struct Inner {
 struct Owner {
     Inner* rMap;         // 0x00
 
-    uint32_t FetchNavmeshPtrIntoScrapMap_operator_call(BSNavmesh** key);
+    uint32_t FetchNavmeshPtrIntoScrapMap_operator_call(BSNavmesh** aspNavmesh);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t hash, uint32_t seed) throw();
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind(ScatterTable* table, void* entries, uint32_t index, uint32_t* hash, BSNavmesh** key, void* out) throw();
 
-uint32_t Owner::FetchNavmeshPtrIntoScrapMap_operator_call(BSNavmesh** key)
+uint32_t Owner::FetchNavmeshPtrIntoScrapMap_operator_call(BSNavmesh** aspNavmesh)
 {
     bool slot;
-    uint32_t hash = (*key)->QNavmeshID();
+    uint32_t hash = (*aspNavmesh)->QNavmeshID();
     ScatterTable* t = &rMap->table;
     uint32_t result;
     BSCRC32_GenerateCRC_2(&result, hash, 0);
     uint32_t index = result;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind(t, t->pTable, index, &hash, key, &slot))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind(t, t->pTable, index, &hash, aspNavmesh, &slot))
         t->Rehash();
     return BSContainer::Continue;
 }
@@ -7025,15 +7025,15 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_Pathfind(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_Pathfind(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xFFFFFFFF) {
         Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement((&(*value)->uiRefCount));
+            *slot = *aValue;
+            if (*aValue) {
+                _InterlockedIncrement((&(*aValue)->uiRefCount));
             }
         }
     }
@@ -7189,13 +7189,13 @@ struct KeyedEntry
 
 struct KeyedEntryArray
 {
-    void BSTArray_Clear_PathingCell(bool release);
+    void BSTArray_Clear_PathingCell(bool abFreeMemory);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void KeyedEntryArray::BSTArray_Clear_PathingCell(bool release)
+void KeyedEntryArray::BSTArray_Clear_PathingCell(bool abFreeMemory)
 {
     KeyedEntry* entries = static_cast<KeyedEntry*>(allocator.data);
     if (entries)
@@ -7203,7 +7203,7 @@ void KeyedEntryArray::BSTArray_Clear_PathingCell(bool release)
         uint32_t size = base.size;
         for (uint32_t i = 0; i < size; ++i)
             entries[i].~KeyedEntry();
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -7639,21 +7639,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSNavmesh(BSTScatterTable
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSNavmesh(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSNavmesh(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

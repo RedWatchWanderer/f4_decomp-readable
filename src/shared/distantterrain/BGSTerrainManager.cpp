@@ -1657,9 +1657,9 @@ bool BGSTerrainManager_lambda_a79d7a53_operator_call(uint32_t* key, layout::BSRe
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSTerrainManager_lambda_7dd96f9e_operator_call(void*, void** handle)
+bool BGSTerrainManager_lambda_7dd96f9e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1723,11 +1723,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSTerrainNode(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BGSTerrainNode(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BGSTerrainNode*,BGSTerrainNode*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

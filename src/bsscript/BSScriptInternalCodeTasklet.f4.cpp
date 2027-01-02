@@ -6926,12 +6926,12 @@ namespace BSScript {
                 bool& arbSetToNone);
 
             bool SetVariable(
-                const ByteCode::Argument& arArg,
-                const Variable& arValue,
-                bool abFlag,
-                const BSTThreadScrapFunction<Variable*(Variable&)>& arTransformFunc,
-                const BSTThreadScrapFunction<void(Variable&)>& arPreFunc,
-                const BSTThreadScrapFunction<void(Variable&)>& arPostFunc);
+                const ByteCode::Argument& aDestArgument,
+                const Variable& aNewValue,
+                bool aAssignNoneOnMismatch,
+                const BSTThreadScrapFunction<Variable*(Variable&)>& aGetDestVar,
+                const BSTThreadScrapFunction<void(Variable&)>& aLockFunc,
+                const BSTThreadScrapFunction<void(Variable&)>& aUnlockFunc);
         };
     }
 }
@@ -6948,7 +6948,7 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
     const Variable& aNewValue,
     bool aAssignNoneOnMismatch,
     const BSTThreadScrapFunction<Variable*(Variable&)>& aGetDestVar,
-    const BSTThreadScrapFunction<void(Variable&)>& arPreFunc,
+    const BSTThreadScrapFunction<void(Variable&)>& aLockFunc,
     const BSTThreadScrapFunction<void(Variable&)>& aUnlockFunc)
 {
     Variable* ptarget = 0;
@@ -6959,7 +6959,7 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
     Variable* pVar = ptarget;
     Variable* pOrigVar = ptarget;
 
-    const BSTThreadScrapFunction<void(Variable&)>& rPreFunc = arPreFunc;
+    const BSTThreadScrapFunction<void(Variable&)>& rPreFunc = aLockFunc;
     if (pVar && rPreFunc.HasTarget()) {
         rPreFunc(*pVar);
     }

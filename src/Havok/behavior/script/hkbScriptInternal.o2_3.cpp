@@ -4284,9 +4284,9 @@ struct HksObject
 };
 }
 
-unsigned int hkbInternal_hks_obj_type(const hkbInternal::HksObject* apValue)
+unsigned int hkbInternal_hks_obj_type(const hkbInternal::HksObject* obj)
 {
-    unsigned int uiType = apValue->t & 0xF;
+    unsigned int uiType = obj->t & 0xF;
     if (uiType == 9 || uiType == 10)
     {
         return 6;
@@ -10965,10 +10965,10 @@ void StructInst::insert(lua_State* s, const HksObject* key, const HksObject* val
 void* hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(void* self, void* a, uint32_t b, uint32_t c, float d);
 void hkbInternal_hks_HashTable_insertNumber(void* result, void* a, float b, void* c);
 
-void hkbInternal_hks_StructInst_insertNumber(void* self, void* a, float b, void* c)
+void hkbInternal_hks_StructInst_insertNumber(void* self, void* s, float key, void* value)
 {
-    void* result = hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(self, a, 0, 0, b);
-    hkbInternal_hks_HashTable_insertNumber(result, a, b, c);
+    void* result = hkbInternal_hks_StructInst_ensureBackTableForNumberInsert(self, s, 0, 0, key);
+    hkbInternal_hks_HashTable_insertNumber(result, s, key, value);
 }
 
 // @f4 0x141a55690  Havok/script/vm/virtualmachine/hksstruct.inl:161

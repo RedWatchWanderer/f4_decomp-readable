@@ -7220,12 +7220,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_filters_ColorMatrixFilter_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x1423de910  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:415
@@ -7710,7 +7710,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Beve
 float cosf_2(float, double);
 float sinf_2(float);
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 obj, __int64 unused, double value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 obj, __int64 result, double value)
 {
     __int64 target = *(__int64*)(obj + 0x40);
     float scale = *(float*)(target + 0x3c);
@@ -9932,7 +9932,7 @@ public:
     virtual BSRecord* GetBevelFilterData();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(BSRecordOwner* self, int unused, uint32_t value)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(BSRecordOwner* self, int result, uint32_t value)
 {
     BSRecord* record = self->GetBevelFilterData();
     uint8_t savedFlags = record->flags;
@@ -10265,12 +10265,12 @@ public:
     virtual void Unk012();
     virtual void Unk013();    virtual Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet_Entry* Get(void* key); // 0xa0
 
-    void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* key, bool set);
+    void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* result, bool value);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet_Table::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* key, bool set)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet_Table::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutSet(void* result, bool value)
 {
-    Get(key)->flags |= set ? 0x10 : 0;
+    Get(result)->flags |= value ? 0x10 : 0;
 }
 
 // @f4 0x1423e0350  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:203
@@ -10462,15 +10462,15 @@ struct DisplayBinding {
     RenderBinding* FilterData;
     DisplayPointer MapBitmap;
 
-    void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display);
+    void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* value);
 };
 
-void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display)
+void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* value)
 {
-    MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(display);
+    MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(value);
     RenderNode* replacement = 0;
     if (MapBitmap.pObject)
-        replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(display, display);
+        replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(value, value);
     RenderBinding* binding = FilterData;
     binding->SetNode(replacement);
 }

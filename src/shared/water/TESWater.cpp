@@ -97,10 +97,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESWater_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESWater_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -114,16 +114,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESWater_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESWater_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESWater_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESWater_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -156,9 +156,9 @@ __m128i hkMath_quadFabs_TESWater(const __m128i& value)
 
 // @f4 0x1407db520  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESWater_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESWater_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2091,15 +2091,15 @@ struct TESWaterSystem
     TESWaterNormals** WaterNormals_pBuffer;
     uint8_t unknown050[0x8];
     uint32_t WaterNormals_iSize;
-    TESWaterNormals* FindWaterNormals(const TESWaterForm* value);
+    TESWaterNormals* FindWaterNormals(const TESWaterForm* apType);
 };
 
-TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
+TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* apType)
 {
     uint32_t count = WaterNormals_iSize;
     for (uint32_t index = 0; index < count; ++index)
     {
-        if (WaterNormals_pBuffer[index]->pWaterType == value)
+        if (WaterNormals_pBuffer[index]->pWaterType == apType)
             return WaterNormals_pBuffer[index];
     }
     return 0;
@@ -4363,9 +4363,9 @@ bool TESWater_lambda_28d4abf1_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool TESWater_lambda_8ae627fd_operator_call(void*, void** handle)
+bool TESWater_lambda_8ae627fd_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

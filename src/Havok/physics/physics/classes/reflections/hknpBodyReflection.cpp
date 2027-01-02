@@ -70,14 +70,14 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void cleanupLoadedObjecthknpBodyCinfo(Object* apArg1)
+void cleanupLoadedObjecthknpBodyCinfo(Object* p)
 {
-    if (apArg1->m58 != 0)
+    if (p->m58 != 0)
     {
-        HkRemoveReference(apArg1->m58);
+        HkRemoveReference(p->m58);
     }
-    apArg1->m58 = 0;
-    hkStringPtr_dtor(&apArg1->m20);
+    p->m58 = 0;
+    hkStringPtr_dtor(&p->m20);
 }
 
 // @f4 0x141a6a640  Havok/physics/physics/dynamics/body/hknpBody.h:280

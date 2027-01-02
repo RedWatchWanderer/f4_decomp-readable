@@ -2858,7 +2858,7 @@ struct SetPositionFunctor
     float NewPosition_x;
     float NewPosition_y;
     float NewPosition_z;
-    bool LoadImpl(BSStorage* apArg2, int apArg3);
+    bool LoadImpl(BSStorage* aStorage, int aScriptSaveVersion);
 };
 
 struct Object2
@@ -2892,19 +2892,19 @@ extern "C" Object2* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" unsigned char GameScript_ReadFormIDFromSave(void*, void*, int);
 extern "C" unsigned char GameScript_MoveToBaseFunctor_LoadBaseData(void*, void*, int);
 
-bool SetPositionFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
+bool SetPositionFunctor::LoadImpl(BSStorage* aStorage, int aScriptSaveVersion)
 {
     int tmp;
     float tmp2[4];
     unsigned char retVal;
-    if ((unsigned int)apArg3 >= 7)
+    if ((unsigned int)aScriptSaveVersion >= 7)
     {
-        retVal = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, apArg3);
+        retVal = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, aScriptSaveVersion);
     }
     else
     {
         tmp = 0;
-        retVal = GameScript_ReadFormIDFromSave(aStorage, &tmp, apArg3);
+        retVal = GameScript_ReadFormIDFromSave(aStorage, &tmp, aScriptSaveVersion);
         UniqueID = 0;
         (&RefOrContainer)[0] = tmp;
         Object3* newRef = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
@@ -3100,7 +3100,7 @@ struct SetAngleFunctor
     float NewAngle_x;
     float NewAngle_y;
     float NewAngle_z;
-    bool LoadImpl(BSStorage* apArg2, int apArg3);
+    bool LoadImpl(BSStorage* aStorage, int aScriptSaveVersion);
 };
 
 struct Object2
@@ -3134,19 +3134,19 @@ extern "C" Object2* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern "C" unsigned char GameScript_ReadFormIDFromSave(void*, void*, int);
 extern "C" unsigned char GameScript_MoveToBaseFunctor_LoadBaseData(void*, void*, int);
 
-bool SetAngleFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
+bool SetAngleFunctor::LoadImpl(BSStorage* aStorage, int aScriptSaveVersion)
 {
     int tmp;
     float tmp2[4];
     unsigned char retVal;
-    if ((unsigned int)apArg3 >= 7)
+    if ((unsigned int)aScriptSaveVersion >= 7)
     {
-        retVal = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, apArg3);
+        retVal = GameScript_MoveToBaseFunctor_LoadBaseData(this, aStorage, aScriptSaveVersion);
     }
     else
     {
         tmp = 0;
-        retVal = GameScript_ReadFormIDFromSave(aStorage, &tmp, apArg3);
+        retVal = GameScript_ReadFormIDFromSave(aStorage, &tmp, aScriptSaveVersion);
         UniqueID = 0;
         (&RefOrContainer)[0] = tmp;
         Object3* newRef = BSTSingletonSDMBase_pinstanceS_GameVM->mb0;
@@ -3298,7 +3298,7 @@ public:
     virtual void WantsRequeue();
     virtual void GetType();
     virtual void SaveImpl();
-    virtual bool GameScript_DropObjectFunctor_LoadImpl(BSStorage* stream, uint32_t version, void* arg);
+    virtual bool GameScript_DropObjectFunctor_LoadImpl(BSStorage* aStorage, uint32_t aScriptSaveVersion, void* arDataValid);
 
     char pad08[8];
     uint32_t first;                 // 0x10
@@ -3308,7 +3308,7 @@ public:
     IVirtualMachine* pVM;      // 0x20
 };
 
-bool DropObjectFunctor::GameScript_DropObjectFunctor_LoadImpl(BSStorage* aStorage, uint32_t version, void* arDataValid)
+bool DropObjectFunctor::GameScript_DropObjectFunctor_LoadImpl(BSStorage* aStorage, uint32_t aScriptSaveVersion, void* arDataValid)
 {
     bool ok;
     uint32_t value;
@@ -3321,7 +3321,7 @@ bool DropObjectFunctor::GameScript_DropObjectFunctor_LoadImpl(BSStorage* aStorag
     {
         ok = false;
     }
-    if (version >= 0x11)
+    if (aScriptSaveVersion >= 0x11)
     {
         uint8_t b;
         if (ok && aStorage->Read(1, &b) == 0)
@@ -6093,22 +6093,22 @@ void GameScript_ReadInventoryObj_lambda_3586aa96(void* table, uint16_t index, vo
 
 // GameScript_mem_ObjectReference_GetActorOwner: resolves the form named by the handle, falling back to a
 // table lookup when the handle carries no direct entry.
-void* GameScript_mem_ObjectReference_GetActorOwner(void* apVM, void* auiStackID, GameScript_RefrOrInventoryObj* handle)
+void* GameScript_mem_ObjectReference_GetActorOwner(void* apVM, void* auiStackID, GameScript_RefrOrInventoryObj* apSelf)
 {
     void* result = nullptr;
     void** slot = &result;
     void*** holder;
 
-    if (handle->pRef != nullptr)
+    if (apSelf->pRef != nullptr)
     {
-        void* form = ExtraDataList_GetOwner(((LookupEntry*)handle->pRef)->form);
+        void* form = ExtraDataList_GetOwner(((LookupEntry*)apSelf->pRef)->form);
         if (form != nullptr && ((ResolvedForm*)form)->kind == '-')
             *slot = form;
     }
     else
     {
         holder = &slot;
-        GameScript_ReadInventoryObj_lambda_3586aa96(handle->pContainer, handle->usUniqueID, &holder);
+        GameScript_ReadInventoryObj_lambda_3586aa96(apSelf->pContainer, apSelf->usUniqueID, &holder);
     }
 
     return result;
@@ -6760,14 +6760,14 @@ const char* BSFixedString_QString(BSFixedString* self);
 void GameScript_LogFormError_TESForm(ValueOwner* owner, const char* message, ErrorSource* source, uint32_t line, int severity);
 
 // Reads a form's value from the owner, reporting an error naming the form when it has none.
-float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* owner, BSFixedString* arg1)
+float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* apSelf, BSFixedString* arg1)
 {
     float fret = 0.0f;
-    if (!owner->provider.GetGraphVariableImpl(arg1, &fret))
+    if (!apSelf->provider.GetGraphVariableImpl(arg1, &fret))
     {
         char smessageBuffer[1024];
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "cannot fetch variable named %s of type float, returning 0.0", BSFixedString_QString(arg1));
-        GameScript_LogFormError_TESForm(owner, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return fret;
 }
@@ -6856,22 +6856,22 @@ struct ResolvedObject {
 void* ExtraDataList_GetOwner(void* p);
 void GameScript_ReadInventoryObj_lambda_c071646b(void* table, uint16_t index, void**** out);
 
-void* GameScript_mem_ObjectReference_GetFactionOwner(void* apVM, void* auiStackID, GameScript_RefrOrInventoryObj* handle)
+void* GameScript_mem_ObjectReference_GetFactionOwner(void* apVM, void* auiStackID, GameScript_RefrOrInventoryObj* apSelf)
 {
     void* result = nullptr;
     void** slot = &result;
     void*** holder;
 
-    if (handle->pRef != nullptr)
+    if (apSelf->pRef != nullptr)
     {
-        void* obj = ExtraDataList_GetOwner(*(void**)((char*)handle->pRef + 0x100));
+        void* obj = ExtraDataList_GetOwner(*(void**)((char*)apSelf->pRef + 0x100));
         if (obj != nullptr && ((ResolvedObject*)obj)->kind == 14)
             *slot = obj;
     }
     else
     {
         holder = &slot;
-        GameScript_ReadInventoryObj_lambda_c071646b(handle->pContainer, handle->usUniqueID, &holder);
+        GameScript_ReadInventoryObj_lambda_c071646b(apSelf->pContainer, apSelf->usUniqueID, &holder);
     }
 
     return result;
@@ -6926,10 +6926,10 @@ struct QueryObject {
 
 // Difference between the values returned by the object's two queries.
 // src: reasoned name (two vtable slots and a float subtraction)
-float GameScript_mem_ObjectReference_GetHeight(int index, int flags, QueryObject* object) {
+float GameScript_mem_ObjectReference_GetHeight(int apVM, int auiStackID, QueryObject* apSelf) {
     QueryPair pair;
-    ValueRecord* a = object->table->entries[148](object, &pair.first);
-    ValueRecord* b = object->table->entries[147](object, &pair.second);
+    ValueRecord* a = apSelf->table->entries[148](apSelf, &pair.first);
+    ValueRecord* b = apSelf->table->entries[147](apSelf, &pair.second);
     return a->value - b->value;
 }
 
@@ -9369,45 +9369,45 @@ bool GameScript_AnimCallbackMgr_AddLatent(void* mgr, AnimEvent* event, IVirtualM
 int BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* buf, const char* fmt, ...);
 void GameScript_LogFormError_TESForm(TESObjectREFR* self, const char* text, IVirtualMachine* vm, uint32_t stackId, int severity);
 
-bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* apVM, uint32_t auiStackID, TESObjectREFR* self, const BSFixedString& arg1, const BSFixedString& arg2)
+bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* apVM, uint32_t auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1, const BSFixedString& arg2)
 {
     bool result = false;
-    TESObjectREFR* actor = self->cFormType == 0x41 ? self : 0;
+    TESObjectREFR* actor = apSelf->cFormType == 0x41 ? apSelf : 0;
     if (!actor) {
-        result = self->animGraph.NotifyAnimationGraphImpl(arg1);
+        result = apSelf->animGraph.NotifyAnimationGraphImpl(arg1);
         if (result) {
             AnimEvent event;
-            event.uiFormID = self->iFormID;
+            event.uiFormID = apSelf->iFormID;
             BSFixedString_ctor_2(&event.sEventName, &arg2);
             bool failed = !GameScript_AnimCallbackMgr_AddLatent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, &event, apVM, auiStackID);
             BSFixedString_dtor(&event.sEventName);
             if (!failed)
                 return true;
-            GameScript_LogFormError_TESForm(self, "failed to register for animation callbacks, but the animation was started. Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
-        } else if (self->eModelState != 2) {
-            bool fl = ((self->iFormFlags >> 11) & 1) != 0;
+            GameScript_LogFormError_TESForm(apSelf, "failed to register for animation callbacks, but the animation was started. Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
+        } else if (apSelf->eModelState != 2) {
+            bool fl = ((apSelf->iFormFlags >> 11) & 1) != 0;
             if (fl)
-                GameScript_LogFormError_TESForm(self, "model was not loaded when we tried to play an animation on it (but it was disabled)", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+                GameScript_LogFormError_TESForm(apSelf, "model was not loaded when we tried to play an animation on it (but it was disabled)", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             else
-                GameScript_LogFormError_TESForm(self, "model was not loaded when we tried to play an animation on it (most likely you're calling for animations in OnInit.)", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
-        } else if (!IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->animGraph)) {
-            GameScript_LogFormError_TESForm(self, "is considered loaded, but does not have an animation graph manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+                GameScript_LogFormError_TESForm(apSelf, "model was not loaded when we tried to play an animation on it (most likely you're calling for animations in OnInit.)", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        } else if (!IAnimationGraphManagerHolder_HasAnimationGraphManager(&apSelf->animGraph)) {
+            GameScript_LogFormError_TESForm(apSelf, "is considered loaded, but does not have an animation graph manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         } else {
             BSFixedString projectName;
             BSFixedString_ctor(&projectName);
-            IAnimationGraphManagerHolder_GetAnimationGraphProjectName(&self->animGraph, &projectName);
+            IAnimationGraphManagerHolder_GetAnimationGraphProjectName(&apSelf->animGraph, &projectName);
             BSStaticStringT_260 warningString;
             warningString.pString = 0;
             warningString.size = 0;
             const char* a = BSFixedString_QString(&arg1);
             const char* b = BSFixedString_QString(&projectName);
             BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", b, a);
-            GameScript_LogFormError_TESForm(self, warningString.pString ? warningString.pString : "", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+            GameScript_LogFormError_TESForm(apSelf, warningString.pString ? warningString.pString : "", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             warningString.pString = 0;
             BSFixedString_dtor(&projectName);
         }
     } else {
-        GameScript_LogFormError_TESForm(self, "is available only for non-actors.  Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        GameScript_LogFormError_TESForm(apSelf, "is available only for non-actors.  Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     {
         TypeInfo info(5);
@@ -12005,7 +12005,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* info);
 bool GameVM_QueuePostRenderCall(void* gameVM, const BSTSmartPointer_GameScript_DelayFunctor& ref);
 void BSScript_Variable_Cleanup(Variable*);
 
-bool GameScript_latentMem_ObjectReference_WaitFor3DLoad(IVirtualMachine* apVM, int auiStackID, GameScript_RefrOrInventoryObj* handle)
+bool GameScript_latentMem_ObjectReference_WaitFor3DLoad(IVirtualMachine* apVM, int auiStackID, GameScript_RefrOrInventoryObj* apSelf)
 {
     bool isOther = false;
     BSTSmartPointer_GameScript_DelayFunctor ref;
@@ -12018,10 +12018,10 @@ bool GameScript_latentMem_ObjectReference_WaitFor3DLoad(IVirtualMachine* apVM, i
     bool breturnEarly;
     uint8_t bit;
 
-    if (handle->pContainer != 0ull)
+    if (apSelf->pContainer != 0ull)
         goto assignment;
 
-    TESObjectREFR* pref = handle->pRef;
+    TESObjectREFR* pref = apSelf->pRef;
     if (pref == 0)
         goto assignment;
 
@@ -12077,9 +12077,9 @@ assignment:
 // @f4 0x141410e20  game/script/bindings/BGSTESObjectREFRBindings.cpp:9240
 // src: STRING "ObjectReference" (the script object type name it passes); reasoned name. It forwards the type id 0x40 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindTESObjectREFRTypeToScript(void** owner)
+void GameScript_BindTESObjectREFRTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x40, "ObjectReference");
 }
 
@@ -13637,18 +13637,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSTESObjectREFRBindings(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSTESObjectREFRBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -13723,18 +13723,18 @@ struct IVirtualMachine : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, BSTSmartPointer_BSScript_Object* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSTESObjectREFRBindings(BSTSmartPointer_BSScript_Object* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESForm_BGSTESObjectREFRBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->pPtr->object) {
-        object = owner->pPtr->object;
+    if (apScriptObj->pPtr->object) {
+        object = apScriptObj->pPtr->object;
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
         void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (object) {
@@ -13846,18 +13846,18 @@ struct IVirtualMachine {
 void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSTESObjectREFRBindings(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSTESObjectREFRBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pPtr->pType) {
-        held = holder->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        held = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
         void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), apScriptObj, item);
         }
     }
     if (held) {
@@ -16230,7 +16230,7 @@ struct RejectKeyVisitor {
 // src: reasoned name. A scrap-allocator array of wide entries (block at +8, count at +0x18).
 class WideEntryArray {
 public:
-    uint32_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_b3309bff(RejectKeyVisitor& visitor);
+    uint32_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_b3309bff(RejectKeyVisitor& functor);
 
     void* pScrapHeap;         // 00
     WideEntry* data;    // 08
@@ -16240,13 +16240,13 @@ public:
 };
 
 // Walks the entries while the target rejects their keys; returns 0 at the first key it accepts, 1 otherwise.
-uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_b3309bff(RejectKeyVisitor& visitor)
+uint32_t WideEntryArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ForEach_lambda_b3309bff(RejectKeyVisitor& functor)
 {
     WideEntry* it = iSize == 0 ? 0 : data;
     WideEntry* end = iSize == 0 ? 0 : data + iSize;
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = !(*visitor.pactor)->ActorUtils_ShouldRedressForObject(it->pObject);
+        result = !(*functor.pactor)->ActorUtils_ShouldRedressForObject(it->pObject);
         if (result != 1) {
             break;
         }
@@ -18531,19 +18531,19 @@ public:
 // src: reasoned name. An object with 26 slot pointers at +0x58.
 class SlotOwner {
 public:
-    void BGSBodyPartData_ForEachPart_lambda_e6c0786c(void* owner, SlotHandler** const& handler);
+    void BGSBodyPartData_ForEachPart_lambda_e6c0786c(void* arCondition, SlotHandler** const& arVisitor);
 
     char unk00[0x58];
     SlotData* pPartArray[26];  // 58
 };
 
 // Hands each slot that belongs to owner and has flag 0x20 set to the handler.
-void SlotOwner::BGSBodyPartData_ForEachPart_lambda_e6c0786c(void* owner, SlotHandler** const& handler)
+void SlotOwner::BGSBodyPartData_ForEachPart_lambda_e6c0786c(void* arCondition, SlotHandler** const& arVisitor)
 {
     for (int i = 0; i < 26; ++i) {
         SlotData* slot = pPartArray[i];
-        if (slot && slot->Data_pActorValue == owner && (slot->Data_cFlags & 0x20)) {
-            (*handler)->Actor_OnCrippleLimb(slot);
+        if (slot && slot->Data_pActorValue == arCondition && (slot->Data_cFlags & 0x20)) {
+            (*arVisitor)->Actor_OnCrippleLimb(slot);
         }
     }
 }
@@ -19565,18 +19565,18 @@ void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_c6f33770(void* object, LocalB* state);
 }
 
-void GameScript_ReadExtraData_lambda_77ed0261(GameScript_RefrOrInventoryObj* source, OutSlot* aFunctor)
+void GameScript_ReadExtraData_lambda_77ed0261(GameScript_RefrOrInventoryObj* aObj, OutSlot* aFunctor)
 {
-    SubObject* sub = source->pRef;
+    SubObject* sub = aObj->pRef;
     if (sub != 0) {
         void* result = ExtraDataList_GetOwnerAsRef(sub->spExtraList);
         *aFunctor->pretVal = result;
         return;
     }
 
-    uint16_t code = source->usUniqueID;
+    uint16_t code = aObj->usUniqueID;
     OutSlot* outCopy = aFunctor;
-    TESObjectREFR* context = source->pContainer;
+    TESObjectREFR* context = aObj->pContainer;
     DataObject* data = context->pInventoryList;
 
     LocalA local;
@@ -19655,16 +19655,16 @@ struct AutoLock {
     }
 };
 
-void GameScript_ReadExtraData_lambda_ea0ff11a(Obj* obj, Out* aFunctor)
+void GameScript_ReadExtraData_lambda_ea0ff11a(Obj* aObj, Out* aFunctor)
 {
-    if (obj->pRef) {
-        *aFunctor->bretVal = ExtraDataList_HasOwnerRef(obj->pRef->spExtraList);
+    if (aObj->pRef) {
+        *aFunctor->bretVal = ExtraDataList_HasOwnerRef(aObj->pRef->spExtraList);
         return;
     }
 
-    uint16_t v = obj->usUniqueID;
+    uint16_t v = aObj->usUniqueID;
     Out* localOut = aFunctor;
-    TESObjectREFR* b = obj->pContainer;
+    TESObjectREFR* b = aObj->pContainer;
     void* inner = b->pInventoryList;
 
     Pair pair;

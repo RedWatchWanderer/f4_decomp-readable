@@ -1245,16 +1245,16 @@ extern float NiPoint3_ZERO_z;
 }
 
 // description (ours): based on the type 0xCA lookup and default vector.
-void ExtraDataList_GetInteriorLODWorldSpaceOffset(const void* object, void* output)
+void ExtraDataList_GetInteriorLODWorldSpaceOffset(const void* object, void* arkOffset)
 {
     const uint32_t* extra = ExtraDataList_GetExtraData(object, EXTRA_INTERIOR_LOD_WORLDSPACE);
     if (extra) {
-        uint32_t* components = static_cast<uint32_t*>(output);
+        uint32_t* components = static_cast<uint32_t*>(arkOffset);
         components[0] = extra[8];
         components[1] = extra[9];
         components[2] = extra[10];
     } else {
-        float* components = static_cast<float*>(output);
+        float* components = static_cast<float*>(arkOffset);
         components[0] = NiPoint3_ZERO;
         components[1] = NiPoint3_ZERO_y;
         components[2] = NiPoint3_ZERO_z;
@@ -6923,14 +6923,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey);
 };
 
 // src: PC_PDB_2019 0x1400a79b0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -6945,11 +6945,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSTSetKeyValuePolicy(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;

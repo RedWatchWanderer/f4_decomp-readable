@@ -132,17 +132,17 @@ private:
 };
 
 // src: BGSObjectInstanceExtra vftable symbol
-BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSObjectInstanceExtra& source)
+BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSObjectInstanceExtra& arCopy)
 {
     cEtype = 0x35;
     pNext = 0;
     usFlags = 0;
-    usItemIndex = source.usItemIndex;
+    usItemIndex = arCopy.usItemIndex;
 
-    if (source.instanceData) {
+    if (arCopy.instanceData) {
         void* storage = operator new(0x10);
         if (storage) {
-            instanceData = BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectInstanceExtra(storage, source.instanceData);
+            instanceData = BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectInstanceExtra(storage, arCopy.instanceData);
             return;
         }
 
@@ -372,9 +372,9 @@ struct CountVisitor
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(ExtraData* data, CountVisitor** visitor);
 
 // Counts the matching entries of the object's type 0x35 extra data; zero when it has none.
-uint32_t BGSObjectInstanceExtra_TryQueue(const QueueData& query)
+uint32_t BGSObjectInstanceExtra_TryQueue(const QueueData& arData)
 {
-    ExtraDataList* extraList = query.pRef->spExtraList;
+    ExtraDataList* extraList = arData.pRef->spExtraList;
     ExtraData* pextra;
     {
         ScopedReadLock lock(reinterpret_cast<ReadWriteLock*>(extraList->lock));
@@ -384,7 +384,7 @@ uint32_t BGSObjectInstanceExtra_TryQueue(const QueueData& query)
     {
         bool stop = false;
         uint32_t count = 0;
-        CountVisitor visitor = { &count, query.pQueue, query.pArgs, &stop };
+        CountVisitor visitor = { &count, arData.pQueue, arData.pArgs, &stop };
         CountVisitor* visitorRef = &visitor;
         BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(pextra, &visitorRef);
         return count;
@@ -1389,7 +1389,7 @@ int BGSObjectInstanceExtra_lambda_98c87c67_operator_call(uint32_t** reference, T
 }   // namespace ns_BGSObjectInstanceExtra_lambda_98c87c67_operator_call
 
 // @f4 0x14003dc70  game/ai/AIProcess.h:1380
-void* BGSObjectInstanceExtra_lambda_245b20c0_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSObjectInstanceExtra_lambda_245b20c0_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x14003dc80  game/ai/AIProcess.h:1380
 namespace ns_BGSObjectInstanceExtra_lambda_245b20c0_operator_call {
@@ -2790,10 +2790,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSObjectInstanceExtra_lambda_3b22b1ed_operator_call(const uint32_t& key, void* const& item)
+bool BGSObjectInstanceExtra_lambda_3b22b1ed_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -4514,9 +4514,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_01bd8345(void*, void*);
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_cf4c8134(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_66d0205d(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_66d0205d(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_cf4c8134(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_66d0205d
@@ -4588,9 +4588,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(void*, void*);
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_43a69a45(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_b66542e9(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_b66542e9(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_43a69a45(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_b66542e9
@@ -4603,9 +4603,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c05dacfe {
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_69012f56(void* object, void** valuePtr);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_c05dacfe(void* object, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_c05dacfe(void* object, void* arFunctor)
 {
-    void* local = value;
+    void* local = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_69012f56(object, &local);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c05dacfe
@@ -4623,9 +4623,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(void*, void*);
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_c56f24c2(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_c56f24c2(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(owner, &saved);
 }
 
@@ -4644,9 +4644,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(void*, void*);
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_5bf1ea7d(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_d88ac1c4(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_d88ac1c4(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_5bf1ea7d(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_d88ac1c4
@@ -6311,20 +6311,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -6341,11 +6341,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -9350,20 +9350,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_BGSAttachParentArray(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -9388,13 +9388,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra_2(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSObjectInstanceExtra_2(HashMap* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra(map, map->entries, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray(map);
 }
 

@@ -53,7 +53,7 @@ extern void BSProceduralGeometry_Lightning_Process(void*,Instance*);
 extern void BSDynamicTriShape_UpdateDynamicPositions(Child*,void*,unsigned);
 
 struct AllocationContext { int previous; void Enter(int context) { previous=etMemContextS; etMemContextS=context; } void Leave() { etMemContextS=previous; } };
-void BSProceduralLightningController_Update(BSProceduralLightningController* controller,const NiUpdateData* clock) {
+void BSProceduralLightningController_Update(BSProceduralLightningController* controller,const NiUpdateData* arUpdateData) {
     AllocationContext context;
     context.Enter(92);
     {
@@ -61,7 +61,7 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
     NiObjectNET* target=controller->m_pkTarget;
     Node* ptargetNode=0;
     if(target) ptargetNode=target->methods->IsNode(target);
-    float time=clock->fTime;
+    float time=arUpdateData->fTime;
     if(!controller->flags.active() || (time==controller->lastTime && !controller->flags.dirty())) goto done;
     if(controller->flags.scaled()) {
         float scaled=controller->methods->ComputeScaledTime(controller,time);

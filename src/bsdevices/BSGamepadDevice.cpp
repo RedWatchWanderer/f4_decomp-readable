@@ -68,13 +68,13 @@ struct BSGamepadDevice {
     float LTDirectionHandler, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
     uint8_t pad7c[0x10];
     float RTDirectionHandler, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
-    void RestoreDirectionRepeatRates(bool b);
+    void RestoreDirectionRepeatRates(bool abLeft);
 };
 
-void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
+void BSGamepadDevice::RestoreDirectionRepeatRates(bool abLeft)
 {
     float* p = &this->LTDirectionHandler;
-    if (!b) p = &this->RTDirectionHandler;
+    if (!abLeft) p = &this->RTDirectionHandler;
     float y = fThumbstickRepeatLong_uValue_str;
     float x = fThumbstickRepeatShort_uValue_str;
     p[2] = x;

@@ -471,10 +471,10 @@ TESObjectREFR* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;
-    void SetTarget(TESObjectREFR* v);
+    void SetTarget(TESObjectREFR* apTarget);
 };
 
-void PathingRequestSafeStraightLine::SetTarget(TESObjectREFR* v) { pTarget = v; }
+void PathingRequestSafeStraightLine::SetTarget(TESObjectREFR* apTarget) { pTarget = apTarget; }
 
 // @f4 0x142a665a0  shared/pathfinding/searches/PathingRequestSafeStraightLine.cpp:19
 namespace ns_init_autoRegisterPathingRequestSafeStraightLine {

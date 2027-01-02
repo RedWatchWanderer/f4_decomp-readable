@@ -676,11 +676,11 @@ void* BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* shape); // Loc
 
 namespace BSFaceGenUtils {
 // src: shared symbol map
-void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
+void RemoveSkinInstances(BSFaceGenNiNode* apNode)
 {
     const uint64_t skinnedVertexFlag = UINT64_C(1) << 50;
-    for (unsigned int i = 0; i < faceNode->m_kChildren.m_usSize; ++i) {
-        NiAVObject* pchild = faceNode->m_kChildren.m_pBase[i];
+    for (unsigned int i = 0; i < apNode->m_kChildren.m_usSize; ++i) {
+        NiAVObject* pchild = apNode->m_kChildren.m_pBase[i];
         if (!pchild) {
             continue;
         }
@@ -3589,20 +3589,20 @@ void BSTScatterTableBase_ForEachImpl_lambda_1ff4ca40(const BGSCharacterMorph::Bo
 void BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(NiAVObject* object, const ApplyBoneTint& tint);
 
 // src: PC_PDB_2019 0x14068c3d0
-void AddBoneTint(TESObjectREFR* reference, int regionID)
+void AddBoneTint(TESObjectREFR* apRefObject, int aiRegion)
 {
-    NiAVObject* object = reference->vtable->Get3D(reference);
+    NiAVObject* object = apRefObject->vtable->Get3D(apRefObject);
     NiNode* root = object->vtable->IsNode(object);
     BSVisit_TraverseScenegraphGeometries_lambda_3c0bff4e(root, ClearBoneTint());
 
-    if (regionID != INT_MAX)
+    if (aiRegion != INT_MAX)
     {
         unsigned int count = 0;
         BSFixedString pBones[MaxTintBones];
-        const TESRace* prace = reference->vtable->GetVisualsRace(reference);
+        const TESRace* prace = apRefObject->vtable->GetVisualsRace(apRefObject);
         if (prace)
         {
-            const BGSCharacterMorph::FacialBoneRegion* pregion = prace->GetFacialBoneRegion(static_cast<unsigned int>(regionID));
+            const BGSCharacterMorph::FacialBoneRegion* pregion = prace->GetFacialBoneRegion(static_cast<unsigned int>(aiRegion));
             if (pregion)
             {
                 BSTScatterTableBase_ForEachImpl_lambda_1ff4ca40(pregion->boneTransforms, FindTintBones(pBones, count, root));

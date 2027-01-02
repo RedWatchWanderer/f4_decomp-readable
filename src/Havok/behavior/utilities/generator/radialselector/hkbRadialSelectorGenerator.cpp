@@ -788,14 +788,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbRadialSelectorGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbRadialSelectorGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f542c0  Havok/common/base/container/array/hkarray.inl:583
@@ -862,14 +862,14 @@ struct Buffer {
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* alloc)
 {
     buffer->m_size = 0;
     int32_t count = buffer->m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->bufFree(buffer->m_data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
     int32_t* countSlot = &buffer->m_capacityAndFlags;
     void** dataSlot = &buffer->m_data;

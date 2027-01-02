@@ -576,11 +576,11 @@ void operator_delete_array(void* object);
 
 // Moves the object the source holder owns into the target holder: the source is cleared, and the target's old object
 // is released with operator_delete_array unless it is the same one. Returns the target.
-void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(layout::std_unique_ptr_char_0* target, void** source)
+void** std_unique_ptr_char_0_std_default_delete_char_0_operator_assign(layout::std_unique_ptr_char_0* target, void** _Right)
 {
-    if (reinterpret_cast<void**>(target) != source) {
-        void* moved = *source;
-        *source = 0;
+    if (reinterpret_cast<void**>(target) != _Right) {
+        void* moved = *_Right;
+        *_Right = 0;
         if (moved != target->_Myptr) {
             operator_delete_array(target->_Myptr);
             target->_Myptr = reinterpret_cast<char*>(moved);
@@ -605,11 +605,11 @@ void std_unique_ptr_char_0_std_default_delete_char_0_reset_nullptr_t(void** hold
 void operator_delete_array(void* object);
 
 // Replaces the object the holder points to: releases the old one with operator_delete_array unless it is the same one.
-void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(layout::std_unique_ptr_char_0* holder, void* object)
+void std_unique_ptr_char_0_std_default_delete_char_0_reset_BSLegalDocument(layout::std_unique_ptr_char_0* holder, void* _Ptr)
 {
-    if (object != holder->_Myptr) {
+    if (_Ptr != holder->_Myptr) {
         operator_delete_array(holder->_Myptr);
-        holder->_Myptr = reinterpret_cast<char*>(object);
+        holder->_Myptr = reinterpret_cast<char*>(_Ptr);
     }
 }
 

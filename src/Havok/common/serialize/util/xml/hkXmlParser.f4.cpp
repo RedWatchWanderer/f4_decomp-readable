@@ -191,11 +191,11 @@ public:
   hkStringPtr m_lastError;
 };
 // src: PC_PDB_2019 0x141944610
-hkResult hkXmlParser::expandNode(StartElement *start, Tree &tree,
+hkResult hkXmlParser::expandNode(StartElement *top, Tree &tree,
                                  hkStreamReader *reader) {
   hkIstream is(reader);
   tree.clear();
-  Tree::Node *parent = tree.appendChild(0, start);
+  Tree::Node *parent = tree.appendChild(0, top);
   Node *node = 0;
   while (nextNode(&node, reader) == HK_SUCCESS) {
     if (!node)

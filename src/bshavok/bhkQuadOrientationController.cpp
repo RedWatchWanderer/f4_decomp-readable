@@ -60,17 +60,17 @@ typedef void (*TransformFn)(bhkCharacterController*, Matrix*);
 
 // Transforms the four offset vectors by the object's current transform and shifts
 // their third component by the object's scale.
-void bhkQuadOrientationController_UpdateSupportQueryLocationsImpl(bhkQuadOrientationController* target, bhkCharacterController* obj)
+void bhkQuadOrientationController_UpdateSupportQueryLocationsImpl(bhkQuadOrientationController* target, bhkCharacterController* arCharCon)
 {
-    if (!bhkCharacterController_GetShape(obj))
+    if (!bhkCharacterController_GetShape(arCharCon))
         return;
     __declspec(align(16)) Matrix matrix;
-    ((TransformFn)obj->vtbl[0x1b8 / sizeof(void*)])(obj, &matrix);
+    ((TransformFn)arCharCon->vtbl[0x1b8 / sizeof(void*)])(arCharCon, &matrix);
     for (int i = 0; i < 4; ++i) {
-        __m128 v = _mm_set_ps(0.0f, obj->fStepHeight, 0.0f, 0.0f);
+        __m128 v = _mm_set_ps(0.0f, arCharCon->fStepHeight, 0.0f, 0.0f);
         v = _mm_add_ps(v, *(const __m128*)&target->SupportQueryPosA_BS[i]);
         hkVector4f_setTransformedPos_hkTransformf((float*)&target->SupportQueryPosA_WS[i], (float*)&matrix, (float*)&v);
-        target->SupportQueryPosA_WS[i].z += obj->fStepHeight;
+        target->SupportQueryPosA_WS[i].z += arCharCon->fStepHeight;
     }
 }
 
@@ -159,16 +159,16 @@ struct Other
     float fStepHeight;
 };
 
-bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Other* other, float limit, float value, int32_t index, bool* flag)
+bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Other* arCharCon, float afStepHeightAdjust, float afHitz, int32_t aiClosestIdx, bool* arbStairMaterialOnly)
 {
-    float fheightC = value - object->unknown018[index].unknown000 + other->fStepHeight;
+    float fheightC = afHitz - object->unknown018[aiClosestIdx].unknown000 + arCharCon->fStepHeight;
     bool result = false;
     if (fheightC > 0.0f)
     {
-        if (fheightC > limit)
+        if (fheightC > afStepHeightAdjust)
             result = true;
         else
-            *flag = true;
+            *arbStairMaterialOnly = true;
     }
     return result;
 }
@@ -238,17 +238,17 @@ void bhkQuadOrientationController::ClearSupportHeight()
 
 // @f4 0x141e170d0  bshavok/bhkQuadOrientationController.cpp:406
 
-extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self, uint32_t index, __m128* out)
+extern "C" bool bhkQuadOrientationController_GetCachedSupportPointAvg(void* self, uint32_t auiIndex, __m128* arCachedPoint)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
-    uint64_t offset = (static_cast<uint64_t>(index) + 9) * 2;
+    uint64_t offset = (static_cast<uint64_t>(auiIndex) + 9) * 2;
     __m128 value = *reinterpret_cast<__m128*>(base + offset * 8);
-    *out = value;
+    *arCachedPoint = value;
 
-    uint32_t uicount = *reinterpret_cast<uint32_t*>(base + static_cast<uint64_t>(index) * 4 + 0xD0);
+    uint32_t uicount = *reinterpret_cast<uint32_t*>(base + static_cast<uint64_t>(auiIndex) * 4 + 0xD0);
     if (uicount > 1) {
         __m128 scale = _mm_set1_ps(1.0f / static_cast<float>(uicount));
-        *out = _mm_mul_ps(scale, value);
+        *arCachedPoint = _mm_mul_ps(scale, value);
     }
     return uicount != 0;
 }

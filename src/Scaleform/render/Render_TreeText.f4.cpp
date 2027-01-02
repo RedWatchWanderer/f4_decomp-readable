@@ -482,17 +482,17 @@ class TreeText : public ContextImpl::Entry {
     };
 
 public:
-    void SetColor(Color color, size_t start, size_t end);
+    void SetColor(Color color, size_t startPos, size_t endPos);
 };
 
 // src: PC_PDB_2019 0x1423f3130
-void TreeText::SetColor(Color color, size_t start, size_t end)
+void TreeText::SetColor(Color color, size_t startPos, size_t endPos)
 {
     const NodeData* data = static_cast<const NodeData*>(GetReadOnlyData());
     if (data->pDocView) {
         Text::TextFormat format(data->pDocView->GetHeap());
         format.SetColor(color);
-        data->pDocView->SetTextFormat(format, start, end);
+        data->pDocView->SetTextFormat(format, startPos, endPos);
         data->pDocView->SetDefaultTextFormat(format);
     }
     static_cast<NodeData*>(getWritableData(Change_Text))->Flags |= LayoutDirty;

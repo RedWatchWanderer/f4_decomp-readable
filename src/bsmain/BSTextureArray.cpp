@@ -1073,9 +1073,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool BSTextureArray_lambda_aeb65394_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* handle)
+bool BSTextureArray_lambda_aeb65394_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
@@ -1524,8 +1524,8 @@ struct BSBTreeFile_BPTree {
     BSBTreeFile_BPTree(BSTextureArray::PagerType* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureArray::PagerType* owner)
-    : pFPol(owner), uiActive(0), uiDepth(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureArray::PagerType* apFPol)
+    : pFPol(apFPol), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
@@ -1570,8 +1570,8 @@ struct BSBTreeFile_BPTree {
     BSBTreeFile_BPTree(BSTextureArray::PagerType* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureArray::PagerType* owner)
-    : pFPol(owner), uiActive(0), uiDepth(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureArray::PagerType* apFPol)
+    : pFPol(apFPol), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
@@ -6414,20 +6414,20 @@ void BSBTreeFile_PageBasics_BSResource_ID_2048_InteriorNode::BSBTreeFile_PageBas
 
 // @f4 0x141ced060  bssystem/BSTBTreeFile.h:324
 // Moves a run of 16-byte entries and their parallel 8-byte values.  src: reasoned name
-void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(void* self, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSBTreeFile_PageBasics_BSTextureArray_Info_2048_MoveLeft(void* apNode, uint32_t auiDest, uint32_t auiStart, uint32_t auiCount)
 {
-    if (srcIndex == destIndex)
+    if (auiStart == auiDest)
         return;
-    if (count == 0)
+    if (auiCount == 0)
         return;
 
-    uint32_t size16 = count * 16;
-    uint32_t uipageIndexMoveSize = count * 8;
+    uint32_t size16 = auiCount * 16;
+    uint32_t uipageIndexMoveSize = auiCount * 8;
 
-    memmove_s((char*)self + (size_t)destIndex * 16, size16,
-              (char*)self + (size_t)srcIndex * 16, size16);
-    memmove_s((char*)self + 0x548 + (size_t)destIndex * 8, uipageIndexMoveSize,
-              (char*)self + 0x548 + (size_t)srcIndex * 8, uipageIndexMoveSize);
+    memmove_s((char*)apNode + (size_t)auiDest * 16, size16,
+              (char*)apNode + (size_t)auiStart * 16, size16);
+    memmove_s((char*)apNode + 0x548 + (size_t)auiDest * 8, uipageIndexMoveSize,
+              (char*)apNode + 0x548 + (size_t)auiStart * 8, uipageIndexMoveSize);
 }
 
 // @f4 0x141ced180  bssystem/BSTBTreeFile.h:345

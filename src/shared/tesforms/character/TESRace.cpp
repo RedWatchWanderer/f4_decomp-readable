@@ -222,68 +222,68 @@ struct RACE_DATA
     unsigned char fMaxPitch[4];
     unsigned char fMaxRoll[4];
 
-    void RACE_DATA_LoadFrom(ScrapStreamer* reader);
+    void RACE_DATA_LoadFrom(ScrapStreamer* arStreamer);
 };
 
-void RACE_DATA::RACE_DATA_LoadFrom(ScrapStreamer* reader)
+void RACE_DATA::RACE_DATA_LoadFrom(ScrapStreamer* arStreamer)
 {
-    reader->ReadBytes(fHeight, 4);
-    reader->ReadBytes(fHeight + 4, 4);
-    if (reader->usVersion < 109) {
-        reader->pLoc += 8;
+    arStreamer->ReadBytes(fHeight, 4);
+    arStreamer->ReadBytes(fHeight + 4, 4);
+    if (arStreamer->usVersion < 109) {
+        arStreamer->pLoc += 8;
     } else {
-        reader->ReadBytes(kWeight, 4);
-        reader->ReadBytes(kWeight + 4, 4);
-        reader->ReadBytes(kWeight + 8, 4);
-        reader->ReadBytes(kWeight + 12, 4);
-        reader->ReadBytes(kWeight + 16, 4);
-        reader->ReadBytes(kWeight + 20, 4);
+        arStreamer->ReadBytes(kWeight, 4);
+        arStreamer->ReadBytes(kWeight + 4, 4);
+        arStreamer->ReadBytes(kWeight + 8, 4);
+        arStreamer->ReadBytes(kWeight + 12, 4);
+        arStreamer->ReadBytes(kWeight + 16, 4);
+        arStreamer->ReadBytes(kWeight + 20, 4);
     }
 
-    reader->ReadBytes(coreData, 4);
-    reader->ReadBytes(coreData + 4, 4);
-    reader->ReadBytes(coreData + 8, 4);
-    reader->ReadBytes(coreData + 12, 4);
-    reader->ReadBytes(coreData + 16, 4);
-    reader->ReadBytes(coreData + 20, 4);
-    reader->ReadBytes(coreTail, 4);
-    reader->ReadBytes(coreTail + 4, 4);
-    if (reader->usVersion >= 124)
-        reader->ReadBytes(eBeardObject, 4);
-    if (reader->usVersion < 89)
-        reader->pLoc += 12;
-    reader->ReadBytes(attributes, 4);
-    reader->ReadBytes(attributes + 4, 4);
-    reader->ReadBytes(attributes + 8, 4);
-    reader->ReadBytes(attributes + 12, 4);
-    reader->ReadBytes(attributes + 16, 4);
-    reader->ReadBytes(attributes + 20, 4);
-    reader->ReadBytes(attributes + 24, 4);
-    reader->ReadBytes(attributes + 28, 4);
-    reader->ReadBytes(attributes + 32, 4);
-    reader->ReadBytes(attributes + 36, 4);
-    reader->ReadBytes(attributes + 40, 4);
-    reader->ReadBytes(attributes + 44, 4);
-    reader->ReadBytes(attributes + 48, 4);
-    reader->ReadBytes(attributes + 52, 4);
-    reader->ReadBytes(attributes + 56, 4);
-    reader->ReadBytes(attributes + 60, 4);
-    reader->ReadBytes(sXPValue, 2);
+    arStreamer->ReadBytes(coreData, 4);
+    arStreamer->ReadBytes(coreData + 4, 4);
+    arStreamer->ReadBytes(coreData + 8, 4);
+    arStreamer->ReadBytes(coreData + 12, 4);
+    arStreamer->ReadBytes(coreData + 16, 4);
+    arStreamer->ReadBytes(coreData + 20, 4);
+    arStreamer->ReadBytes(coreTail, 4);
+    arStreamer->ReadBytes(coreTail + 4, 4);
+    if (arStreamer->usVersion >= 124)
+        arStreamer->ReadBytes(eBeardObject, 4);
+    if (arStreamer->usVersion < 89)
+        arStreamer->pLoc += 12;
+    arStreamer->ReadBytes(attributes, 4);
+    arStreamer->ReadBytes(attributes + 4, 4);
+    arStreamer->ReadBytes(attributes + 8, 4);
+    arStreamer->ReadBytes(attributes + 12, 4);
+    arStreamer->ReadBytes(attributes + 16, 4);
+    arStreamer->ReadBytes(attributes + 20, 4);
+    arStreamer->ReadBytes(attributes + 24, 4);
+    arStreamer->ReadBytes(attributes + 28, 4);
+    arStreamer->ReadBytes(attributes + 32, 4);
+    arStreamer->ReadBytes(attributes + 36, 4);
+    arStreamer->ReadBytes(attributes + 40, 4);
+    arStreamer->ReadBytes(attributes + 44, 4);
+    arStreamer->ReadBytes(attributes + 48, 4);
+    arStreamer->ReadBytes(attributes + 52, 4);
+    arStreamer->ReadBytes(attributes + 56, 4);
+    arStreamer->ReadBytes(attributes + 60, 4);
+    arStreamer->ReadBytes(sXPValue, 2);
 
-    if (reader->usVersion >= 83) {
-        reader->ReadBytes(baseFlags, 4);
-        reader->ReadBytes(baseFlags + 4, 1);
-        reader->ReadBytes(baseFlags + 5, 1);
-        reader->ReadBytes(trailingFlags, 4);
-        reader->ReadBytes(trailingFlags + 4, 1);
-        reader->ReadBytes(trailingFlags + 5, 1);
+    if (arStreamer->usVersion >= 83) {
+        arStreamer->ReadBytes(baseFlags, 4);
+        arStreamer->ReadBytes(baseFlags + 4, 1);
+        arStreamer->ReadBytes(baseFlags + 5, 1);
+        arStreamer->ReadBytes(trailingFlags, 4);
+        arStreamer->ReadBytes(trailingFlags + 4, 1);
+        arStreamer->ReadBytes(trailingFlags + 5, 1);
         uint32_t baseID1, baseID2, baseID3, uiExplosion, uiExplosionGenericDebris, uiExplosionImpactDataSet;
-        reader->ReadFormID(baseID1);
-        reader->ReadFormID(baseID2);
-        reader->ReadFormID(baseID3);
-        reader->ReadFormID(uiExplosion);
-        reader->ReadFormID(uiExplosionGenericDebris);
-        reader->ReadFormID(uiExplosionImpactDataSet);
+        arStreamer->ReadFormID(baseID1);
+        arStreamer->ReadFormID(baseID2);
+        arStreamer->ReadFormID(baseID3);
+        arStreamer->ReadFormID(uiExplosion);
+        arStreamer->ReadFormID(uiExplosionGenericDebris);
+        arStreamer->ReadFormID(uiExplosionImpactDataSet);
         baseForms[0] = baseID1;
         baseForms[1] = baseID2;
         baseForms[2] = baseID3;
@@ -292,28 +292,28 @@ void RACE_DATA::RACE_DATA_LoadFrom(ScrapStreamer* reader)
         neighboringForms[1] = uiExplosionImpactDataSet;
     }
 
-    if (reader->usVersion >= 96) {
-        reader->ReadBytes(additionalFlags, 4);
-        reader->ReadBytes(additionalFlags + 4, 1);
-        reader->ReadBytes(additionalFlags + 5, 1);
+    if (arStreamer->usVersion >= 96) {
+        arStreamer->ReadBytes(additionalFlags, 4);
+        arStreamer->ReadBytes(additionalFlags + 4, 1);
+        arStreamer->ReadBytes(additionalFlags + 5, 1);
         uint32_t additionalID1, additionalID2, additionalID3;
-        reader->ReadFormID(additionalID1);
-        reader->ReadFormID(additionalID2);
-        reader->ReadFormID(additionalID3);
+        arStreamer->ReadFormID(additionalID1);
+        arStreamer->ReadFormID(additionalID2);
+        arStreamer->ReadFormID(additionalID3);
         additionalForms[0] = additionalID1;
         additionalForms[1] = additionalID2;
         additionalForms[2] = additionalID3;
     }
 
-    if (reader->usVersion >= 118) {
+    if (arStreamer->usVersion >= 118) {
         uint32_t uiSubsegmentExplosion;
-        reader->ReadFormID(uiSubsegmentExplosion);
+        arStreamer->ReadFormID(uiSubsegmentExplosion);
         pSubsegmentExplosion = uiSubsegmentExplosion;
     }
-    if (reader->usVersion >= 98)
-        reader->ReadBytes(fMaxPitch, 4);
-    if (reader->usVersion >= 101)
-        reader->ReadBytes(fMaxRoll, 4);
+    if (arStreamer->usVersion >= 98)
+        arStreamer->ReadBytes(fMaxPitch, 4);
+    if (arStreamer->usVersion >= 101)
+        arStreamer->ReadBytes(fMaxRoll, 4);
 }
 }   // namespace ns_RACE_DATA_LoadFrom
 
@@ -2515,18 +2515,18 @@ public:
 // src: RTTI
 class TESRace {
 public:
-    BGSImpactDataSet* GetDismemberImpactDataSet(BGSBodyPart* part);
+    BGSImpactDataSet* GetDismemberImpactDataSet(BGSBodyPart* apBodyPart);
 
     uint8_t pad000[0x238];
     BGSImpactDataSet* Data_pDismemberImpactDataSet;
 };
 
 // The body part's dismember impact data set when it has one, else the race's.  src: modding community (Buffout 4 PDB)
-BGSImpactDataSet* TESRace::GetDismemberImpactDataSet(BGSBodyPart* part)
+BGSImpactDataSet* TESRace::GetDismemberImpactDataSet(BGSBodyPart* apBodyPart)
 {
     BGSImpactDataSet* result = Data_pDismemberImpactDataSet;
-    if (part && part->Data_pDismemberImpactDataSet) {
-        result = part->Data_pDismemberImpactDataSet;
+    if (apBodyPart && apBodyPart->Data_pDismemberImpactDataSet) {
+        result = apBodyPart->Data_pDismemberImpactDataSet;
     }
     return result;
 }
@@ -6283,15 +6283,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_TESRace_ptr_IDLE_CHATTER_VALUE_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {
@@ -8097,11 +8097,11 @@ inline BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* Find(BSTS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -8112,11 +8112,11 @@ bool BSTScatterTableKernel_SetAt_BGSCharacterMorph_Slider_NoOpPreviousValueFunct
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* pentry = BSTScatterTableKernel_GetNewEntry_Slider(table, entries);
+                BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* pentry = BSTScatterTableKernel_GetNewEntry_Slider(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Slider_ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(pentry, phead->pNext, aKey, aValue);
                         phead->pNext = pentry;
@@ -8153,20 +8153,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -8183,11 +8183,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoO
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESRace(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESRace(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -8265,15 +8265,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_TESRace(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_TESRace(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_TESRace(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_TESRace(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -8284,11 +8284,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_TESRace(BSTScatterTableEntry* a_e
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BONE_MODIFIER_MIN_MAX(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BONE_MODIFIER_MIN_MAX(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -8363,15 +8363,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_BoneBaseScales_NoOpPreviousValueFunctor(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -8382,11 +8382,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_B
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BoneBaseScales(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BoneBaseScales(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BoneBaseScales(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -12752,20 +12752,20 @@ namespace ns_BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_BSTScatterTa
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESRace(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESRace(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESRace(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

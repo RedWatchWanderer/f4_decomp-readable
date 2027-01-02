@@ -317,9 +317,9 @@ void hkPackfileWriter_setSectionForClass(hkPackfileWriter* apArg1, void* k, void
 // @f4 0x1417c6aa0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:300
 void hkString_snprintf(void*, void*, const char*, const char*);
 
-void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
+void hkPackfileWriter_getCurrentVersion(void* buf, void* bufLen)
 {
-    hkString_snprintf(apArg1, apArg2, "%s", "hk_2014.1.0-r1");
+    hkString_snprintf(buf, bufLen, "%s", "hk_2014.1.0-r1");
 }
 
 // @f4 0x1417c6ac0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:104
@@ -1111,14 +1111,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkPackfileWriter_operator_delete(GameObject* object, uint64_t index)
+void hkPackfileWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417c7d70
@@ -1594,12 +1594,12 @@ public:
 
     // Adds v to the front of the chain of k.
     // src: PC_PDB_2019 0x1417c8710
-    hkBool32 insert(K k, const V& v)
+    hkBool32 insert(K k, const V& value)
     {
         int next = m_indexMap.getWithDefault(k, -1);
         int i = getFreeIndex();
         Value& slot = m_valueChain[i];
-        slot.value = v;
+        slot.value = value;
         slot.next = next;
         return m_indexMap.insert(k, i);
     }

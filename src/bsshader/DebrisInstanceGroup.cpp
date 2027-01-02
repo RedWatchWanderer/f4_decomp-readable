@@ -863,11 +863,11 @@ struct EntryArray
     uint32_t iSize;
 };
 
-int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* array, Entry* const& entry)
+int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arArray, Entry* const& arValue)
 {
     int32_t result = -1;
     uint32_t index = 0;
-    if (array->iSize)
+    if (arArray->iSize)
     {
         size_t byteOffset = 0;
         do
@@ -875,12 +875,12 @@ int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arra
             if (result != -1)
                 break;
             Entry* const* current = reinterpret_cast<Entry* const*>(
-                reinterpret_cast<const uint8_t*>(array->pBuffer) + byteOffset);
-            if (*current == entry)
+                reinterpret_cast<const uint8_t*>(arArray->pBuffer) + byteOffset);
+            if (*current == arValue)
                 result = index;
             ++index;
             byteOffset += sizeof(*current);
-        } while (index < array->iSize);
+        } while (index < arArray->iSize);
     }
     return result;
 }

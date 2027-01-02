@@ -571,9 +571,9 @@ struct KeyboardState
 }
 }
 
-uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(Scaleform::GFx::KeyboardState* object, int id)
+uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(Scaleform::GFx::KeyboardState* object, int code)
 {
-    switch (id)
+    switch (code)
     {
     case 0x14:
         return object->Toggled[1];
@@ -927,12 +927,12 @@ struct Obj
 {
     char pad[16];
     __int64 pListener;
-    void Scaleform_GFx_KeyboardState_SetListener(__int64 v);
+    void Scaleform_GFx_KeyboardState_SetListener(__int64 listener);
 };
 
-void Obj::Scaleform_GFx_KeyboardState_SetListener(__int64 v)
+void Obj::Scaleform_GFx_KeyboardState_SetListener(__int64 listener)
 {
-    pListener = v;
+    pListener = listener;
 }
 
 // @f4 0x1421ad5b0  Scaleform/kernel/sf_keycodes.h:210

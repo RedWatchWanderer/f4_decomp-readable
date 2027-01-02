@@ -69,10 +69,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureSandbox_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureSandbox_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -86,25 +86,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureSandbox_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureSandbox_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureSandbox_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureSandbox_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406f3030  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureSandbox_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureSandbox_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -605,7 +605,7 @@ uint32_t Actor_GetProcessLevel(Actor* actor); // the actor's state
 
 struct Handler
 {
-    void BGSProcedureSandboxExecState_Process(Actor** const* actor);
+    void BGSProcedureSandboxExecState_Process(Actor** const* arContext);
     void BGSProcedureSandboxExecState_ProcessHigh(Actor** const* actor); // handles state 0
     void BGSProcedureSandboxExecState_ProcessLow(Actor** const* actor); // handles states 1 to 3
 
@@ -614,21 +614,21 @@ struct Handler
 };
 
 // Passes the value to the actor's process, then handles the actor by its state.
-void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
+void Handler::BGSProcedureSandboxExecState_Process(Actor** const* arContext)
 {
-    Actor* ractor = **actor;
+    Actor* ractor = **arContext;
     if (ractor->pCurrentProcess)
     {
         AIProcess_SetTarget(ractor->pCurrentProcess, ractor, hCurrentTargetObject);
         switch (Actor_GetProcessLevel(ractor))
         {
         case PROCESS_TYPE_HIGH:
-            BGSProcedureSandboxExecState_ProcessHigh(actor);
+            BGSProcedureSandboxExecState_ProcessHigh(arContext);
             break;
         case PROCESS_TYPE_MIDDLE_HIGH:
         case PROCESS_TYPE_MIDDLE_LOW:
         case PROCESS_TYPE_LOW:
-            return BGSProcedureSandboxExecState_ProcessLow(actor);
+            return BGSProcedureSandboxExecState_ProcessLow(arContext);
         }
     }
 }

@@ -110,9 +110,9 @@ const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID(
 
 // @f4 0x1414aebb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSAnimationSystemUtils_lambda_ec530963_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

@@ -78,9 +78,9 @@ extern "C" void NiTCBFloatKey_FillDerivedVals();
 
 // Installs the four callbacks and clears the matching state slots for one entry.
 // src: reasoned name
-extern "C" void NiTCBFloatKey_RegisterSupportedFunctions(int row, int slot)
+extern "C" void NiTCBFloatKey_RegisterSupportedFunctions(int eContent, int eType)
 {
-    int64_t index = (int64_t)row * 6 + (int64_t)slot;
+    int64_t index = (int64_t)eContent * 6 + (int64_t)eType;
 
     NiAnimationKey_ms_interps[index] = (uint64_t)&NiTCBFloatKey_Interpolate;
     NiAnimationKey_ms_curves[index] = 0;

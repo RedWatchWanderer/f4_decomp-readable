@@ -6322,10 +6322,10 @@ struct StreamSlotArray
     uint32_t TableActive;
 };
 
-void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, StreamEntry* entry)
+void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, StreamEntry* apReq)
 {
     uint32_t chosen = 4;
-    uint32_t index = (uint32_t)(entry->pEntry >> 4) & 3;
+    uint32_t index = (uint32_t)(apReq->pEntry >> 4) & 3;
     uint32_t count = 4;
     while (chosen == 4 && count != 0)
     {
@@ -6336,8 +6336,8 @@ void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, Stre
         --count;
     }
     StreamEntry** slot = &object->pTableA[chosen];
-    entry->ppTableSlot = slot;
-    *slot = entry;
+    apReq->ppTableSlot = slot;
+    *slot = apReq;
     ++object->TableActive;
 }
 

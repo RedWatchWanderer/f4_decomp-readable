@@ -107,10 +107,10 @@ void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& kStream)
 void NiObject_LinkObject(void*, void*);
 void NiStream_GetObjectFromLinkID(void*);
 
-void NiPSysModifier_LinkObject(void* apArg1, void* apArg2)
+void NiPSysModifier_LinkObject(void* apArg1, void* kStream)
 {
-    NiObject_LinkObject(apArg1, apArg2);
-    NiStream_GetObjectFromLinkID(apArg2);
+    NiObject_LinkObject(apArg1, kStream);
+    NiStream_GetObjectFromLinkID(kStream);
 }
 
 // @f4 0x141c64f10  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:119
@@ -456,19 +456,19 @@ public:
     char pad00[0x20];
     LocalNiObject* m_pkTarget;  // 0x20
 
-    void NiPSysModifier_ProcessClone(NiCloningProcess* cloning);
+    void NiPSysModifier_ProcessClone(NiCloningProcess* kCloning);
 };
 
 void NiObject_ProcessClone(NiPSysEmitter* emitter, NiCloningProcess* cloning);
 
 // ProcessClone: after the base step, points the clone at the clone of the emitter object.
-void NiPSysEmitter::NiPSysModifier_ProcessClone(NiCloningProcess* cloning)
+void NiPSysEmitter::NiPSysModifier_ProcessClone(NiCloningProcess* kCloning)
 {
-    NiObject_ProcessClone(this, cloning);
+    NiObject_ProcessClone(this, kCloning);
     LocalNiObject* pkClone = 0;
-    GetAt(cloning, this, pkClone);
+    GetAt(kCloning, this, pkClone);
     LocalNiObject* pkDest = pkClone;
-    GetAt(cloning, m_pkTarget, pkClone);
+    GetAt(kCloning, m_pkTarget, pkClone);
     pkDest->SetEmitterObject(pkClone);
 }
 

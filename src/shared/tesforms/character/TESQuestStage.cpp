@@ -167,13 +167,13 @@ struct List {
     char unknown008[8];
     uint32_t ListStageItemsA_iSize;
 
-    void* TESQuestStage_GetStageItemAt(uint32_t index) const;
+    void* TESQuestStage_GetStageItemAt(uint32_t auiItemNumber) const;
 };
 
 // The item at the index, or null past the end.
-void* List::TESQuestStage_GetStageItemAt(uint32_t index) const
+void* List::TESQuestStage_GetStageItemAt(uint32_t auiItemNumber) const
 {
-    return ListStageItemsA_iSize > index ? ListStageItemsA_pBuffer[index] : 0;
+    return ListStageItemsA_iSize > auiItemNumber ? ListStageItemsA_pBuffer[auiItemNumber] : 0;
 }
 
 // @f4 0x1405f8f10  shared/tesforms/character/TESQuestStage.cpp:179
@@ -238,19 +238,19 @@ struct TESQuestStage
     uint32_t formId;
     QUEST_STAGE_DATA m_Data;
 
-    void TESQuestStage_Load(TESFile* file);
+    void TESQuestStage_Load(TESFile* apFile);
 };
 
 uint32_t TESFile_GetTESChunk(TESFile* file);
 bool TESFile_GetChunkData_uint(TESFile* file, void* data, uint32_t size);
 
-void TESQuestStage::TESQuestStage_Load(TESFile* file)
+void TESQuestStage::TESQuestStage_Load(TESFile* apFile)
 {
     const uint32_t indexChunk = 0x58444e49; // INDX
-    if (file && TESFile_GetTESChunk(file) == indexChunk)
+    if (apFile && TESFile_GetTESChunk(apFile) == indexChunk)
     {
-        if (file->FormatVersion() > 23)
-            return static_cast<void>(TESFile_GetChunkData_uint(file, &m_Data, sizeof(m_Data)));
+        if (apFile->FormatVersion() > 23)
+            return static_cast<void>(TESFile_GetChunkData_uint(apFile, &m_Data, sizeof(m_Data)));
 
         {
             struct LegacyIndex
@@ -261,7 +261,7 @@ void TESQuestStage::TESQuestStage_Load(TESFile* file)
             LegacyIndex legacy;
             legacy.index = 0;
             legacy.variation = 0;
-            TESFile_GetChunkData_uint(file, &legacy, sizeof(legacy));
+            TESFile_GetChunkData_uint(apFile, &legacy, sizeof(legacy));
             m_Data.index = legacy.index;
             m_Data.variation = legacy.variation;
         }
@@ -1080,11 +1080,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuestStageItem_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_TESQuestStageItem_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESQuestStageItem*,TESQuestStageItem*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1105,17 +1105,17 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_lambda_97a20c06(SearchArray* object, const uint8_t* key, uint32_t startIndex)
+int Find_lambda_97a20c06(SearchArray* arArray, const uint8_t* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (uint64_t index = startIndex; startIndex < isize; ++startIndex, ++index)
+    for (uint64_t index = aiStartIndex; aiStartIndex < isize; ++aiStartIndex, ++index)
     {
         if (result != -1)
             break;
-        Entry* entry = object->entries[index];
-        if (entry->unknown015 == *key)
-            result = (int)startIndex;
+        Entry* entry = arArray->entries[index];
+        if (entry->unknown015 == *arValue)
+            result = (int)aiStartIndex;
     }
     return result;
 }

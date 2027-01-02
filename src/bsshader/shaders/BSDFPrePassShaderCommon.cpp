@@ -339,9 +339,9 @@ void* BSDFPrePassShaderCommon_lambda_6a812fae_helper_func_cdecl()
 
 // @f4 0x1428de600  VC/stdio.h:305
 // Formats into a 20-character buffer.
-int snprintf_s_20(char* buffer, size_t count, const char* format, ...)
+int snprintf_s_20(char* _Dest, size_t _MaxCount, const char* _Format, ...)
 {
     va_list args;
-    va_start(args, format);
-    return _vsnprintf_s(buffer, 0x14, count, format, args);
+    va_start(args, _Format);
+    return _vsnprintf_s(_Dest, 0x14, _MaxCount, _Format, args);
 }

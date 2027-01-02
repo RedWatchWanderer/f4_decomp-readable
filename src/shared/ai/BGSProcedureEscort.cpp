@@ -59,10 +59,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureEscort_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureEscort_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -76,25 +76,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406cd350  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureEscort_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureEscort_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2222,13 +2222,13 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& aRhs);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& aRhs)
 {
-    RefCounted* newObject = other.pPtr;
+    RefCounted* newObject = aRhs.pPtr;
     RefCounted* ptmp = pPtr;
     if (newObject != ptmp)
     {
@@ -2250,17 +2250,17 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSm
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -2624,9 +2624,9 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(PathingRequest* apP
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release
 
 // @f4 0x1406d1920  bspathfinding/BSPathingRequest.h:144
-void BSPathingRequest_SetActorRadius(layout::BSPathingRequest* self, float value)
+void BSPathingRequest_SetActorRadius(layout::BSPathingRequest* self, float aRadius)
 {
-    self->ActorAttributes.fRadius = value;
+    self->ActorAttributes.fRadius = aRadius;
 }
 
 // @f4 0x1406d1930  bspathfinding/BSPathingActorAttributes.h:166
@@ -2669,9 +2669,9 @@ void BSPathingRequest_SetPathAsLargeCreature(void *object, bool abLarge) {
 
 // @f4 0x1406d19a0  bspathfinding/BSPathingActorAttributes.h:150
 // Stores a float through the pointer the caller passes in.
-void BSPathingActorAttributes_SetRadius(BSPathingActorAttributes* target, float value)
+void BSPathingActorAttributes_SetRadius(BSPathingActorAttributes* target, float afRadius)
 {
-    target->fRadius = value;
+    target->fRadius = afRadius;
 }
 
 // @f4 0x1406d19e0  bspathfinding/BSPathingActorAttributes.h:172

@@ -11,9 +11,9 @@
 // @f4 0x1413b84b0  game/script/bindings/BGSBGSTalkingActivatorBindings.cpp:18
 // src: STRING "TalkingActivator" (the script object type name it passes); reasoned name. It forwards the type id 0x1C and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSTalkingActivatorTypeToScript(void** owner)
+void GameScript_BindBGSTalkingActivatorTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x1C, "TalkingActivator");
 }
 

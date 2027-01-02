@@ -2206,17 +2206,17 @@ struct Arr {
     uint32_t unk;
     uint32_t size;
 };
-void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* self, Arr* arr) {
-    if (!arr) return;
+void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* arFunc, Arr* apPairs) {
+    if (!apPairs) return;
     Pair* end = 0;
     Pair* begin = 0;
-    uint32_t n = arr->size;
+    uint32_t n = apPairs->size;
     if (n) {
-        begin = arr->pBuffer;
+        begin = apPairs->pBuffer;
         end = begin + n;
     }
     for (Pair* it = begin; it != end; ++it) {
-        if (!HitData_lambda_86cde355_operator_call(self, it->First, it->Second)) break;
+        if (!HitData_lambda_86cde355_operator_call(arFunc, it->First, it->Second)) break;
     }
 }
 

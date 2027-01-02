@@ -192,11 +192,11 @@ void TESForm_LoadSoundTagComponent(BGSPackIn* object, TESFile* file);
 void BGSMod_Template_Items_Load(void* result, TESFile* file);
 
 // Walks the chunks of a record and dispatches each one to its handler.
-bool BGSPackIn_Load(BGSPackIn* object, TESFile* file)
+bool BGSPackIn_Load(BGSPackIn* object, TESFile* apFile)
 {
-    TESForm_LoadForm(object, file);
+    TESForm_LoadForm(object, apFile);
     TESForm_SetInitialized(object, 0);
-    int32_t chunkid = TESFile_GetTESChunk(file);
+    int32_t chunkid = TESFile_GetTESChunk(apFile);
     while (chunkid != 0) {
         switch (chunkid) {
         case 0x4c4d424f:
@@ -204,39 +204,39 @@ bool BGSPackIn_Load(BGSPackIn* object, TESFile* file)
         case 0x4554424f: {
             void* ptemplate = object->GetObjectTemplate();
             if (ptemplate != 0) {
-                BGSMod_Template_Items_Load(ptemplate, file);
+                BGSMod_Template_Items_Load(ptemplate, apFile);
             }
             break;
         }
         case 0x44414d56:
-            TESForm_LoadVMData(object, file);
+            TESForm_LoadVMData(object, apFile);
             break;
         case 0x44494445: {
             ScopedTag tag;
             ScrapBufferHolder holder;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, file->m_actualChunkSize, 8);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, apFile->m_actualChunkSize, 8);
             void* buffer = holder.pPtr;
-            TESFile_GetChunkData_uint(file, buffer, file->m_actualChunkSize);
+            TESFile_GetChunkData_uint(apFile, buffer, apFile->m_actualChunkSize);
             object->SetFormEditorID(buffer);
             MemoryManager_AutoScrapBuffer_dtor(&holder);
             break;
         }
         case 0x444e424f:
-            object->LoadObjectBound(file);
+            object->LoadObjectBound(apFile);
             break;
         case 0x4e525450:
-            object->LoadPreviewTransform(file);
+            object->LoadPreviewTransform(apFile);
             break;
         case 0x50435453:
-            TESForm_LoadSoundTagComponent(object, file);
+            TESForm_LoadSoundTagComponent(object, apFile);
             break;
         default:
             break;
         }
-        if (!TESFile_NextChunk(file)) {
+        if (!TESFile_NextChunk(apFile)) {
             break;
         }
-        chunkid = TESFile_GetTESChunk(file);
+        chunkid = TESFile_GetTESChunk(apFile);
     }
     return true;
 }

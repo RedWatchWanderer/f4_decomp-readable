@@ -51,10 +51,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* MultiActivateMenu_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* MultiActivateMenu_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -68,25 +68,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MultiActivateMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MultiActivateMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MultiActivateMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MultiActivateMenu_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140b7a7f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* MultiActivateMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* MultiActivateMenu_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -647,10 +647,10 @@ extern "C" bool nsMultiActivateMenu_CanShowMenu()
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool MultiActivateMenu_lambda_23f757a2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool MultiActivateMenu_lambda_23f757a2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -1823,14 +1823,14 @@ struct Functor {
     void* alloc;
 };
 
-uint32_t BSTArray_Add_MultiActivateManager(void* rcx, void* rdx) {
+uint32_t BSTArray_Add_MultiActivateManager(void* rcx, void* aValue) {
     uint32_t cap = *(uint32_t*)rcx & 0x7FFFFFFFu;
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
     functor.alloc = rcx;
     uint32_t iindex = BSTArrayBase_AddUninitialized((char*)rcx + 0x88, &functor, cap, 0x20);
     if (iindex != 0xFFFFFFFFu) {
-        BSTArray_ConstructItems_MultiActivateManager(rcx, iindex, 1, rdx);
+        BSTArray_ConstructItems_MultiActivateManager(rcx, iindex, 1, aValue);
     }
     return iindex;
 }
@@ -1891,7 +1891,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_IMultiActivateUser(RefCountedArray* array, bool freeMemory)
+void BSTArray_Clear_IMultiActivateUser(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -1906,7 +1906,7 @@ void BSTArray_Clear_IMultiActivateUser(RefCountedArray* array, bool freeMemory)
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -2256,35 +2256,35 @@ extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(bst_ss::SmallAlloc* al
 extern "C" void BSTArray_DestructItems_MultiActivateManager(bst_ss::Arr* self, uint32_t startIdx, uint32_t count);
 extern "C" void BSTArray_ConstructDefaultItems_MultiActivateManager(bst_ss::Arr* self, uint32_t startIdx, uint32_t count);
 
-extern "C" bool BSTArray_SetSize_MultiActivateManager(bst_ss::Arr* self, uint32_t newSize) {
+extern "C" bool BSTArray_SetSize_MultiActivateManager(bst_ss::Arr* self, uint32_t aiNewSize) {
     bool bres = true;
-    if (newSize == 0) {
+    if (aiNewSize == 0) {
         if (self->ExtendedBuffer.Data()) {
             BSTArray_DestructItems_MultiActivateManager(self, 0, self->base.size);
             self->base.size = 0;
         }
-    } else if (newSize == self->base.size) {
+    } else if (aiNewSize == self->base.size) {
         bres = true;
     } else {
         uint32_t oldSize = self->base.size;
         uint32_t cap = self->ExtendedBuffer.Capacity();
-        if (newSize > cap) {
+        if (aiNewSize > cap) {
             if (cap == 0) {
-                bres = BSTSmallArrayHeapAllocatorCore_Allocate(&self->ExtendedBuffer, newSize, 32, 128);
+                bres = BSTSmallArrayHeapAllocatorCore_Allocate(&self->ExtendedBuffer, aiNewSize, 32, 128);
             } else {
-                bres = BSTSmallArrayHeapAllocatorCore_Reallocate(&self->ExtendedBuffer, newSize, oldSize, 0, 0, 32, 128);
+                bres = BSTSmallArrayHeapAllocatorCore_Reallocate(&self->ExtendedBuffer, aiNewSize, oldSize, 0, 0, 32, 128);
             }
             if (bres) {
-                BSTArray_ConstructDefaultItems_MultiActivateManager(self, self->base.size, newSize - self->base.size);
+                BSTArray_ConstructDefaultItems_MultiActivateManager(self, self->base.size, aiNewSize - self->base.size);
             }
-        } else if (newSize < oldSize) {
-            BSTArray_DestructItems_MultiActivateManager(self, newSize, oldSize - newSize);
+        } else if (aiNewSize < oldSize) {
+            BSTArray_DestructItems_MultiActivateManager(self, aiNewSize, oldSize - aiNewSize);
         } else {
-            BSTArray_ConstructDefaultItems_MultiActivateManager(self, oldSize, newSize - oldSize);
+            BSTArray_ConstructDefaultItems_MultiActivateManager(self, oldSize, aiNewSize - oldSize);
         }
     }
     if (bres) {
-        self->base.size = newSize;
+        self->base.size = aiNewSize;
     }
     return bres;
 }

@@ -735,7 +735,7 @@ double Scaleform_GFx_NumberUtil_NaN();
 bool* Scaleform_GFx_AS3_Value_Convert2Number(const Value* value, bool* converted, double* result);
 
 void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19(void* binding, VM* machine, const ObjectValue* obj, CallContext* result,
-                   uint32_t argumentCount, const Value* argv)
+                   uint32_t argc, const Value* argv)
 {
     uint8_t* object = obj->object;
     double defaultSecond = Scaleform_GFx_NumberUtil_NaN();
@@ -744,7 +744,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19(void* binding, VM* machine, 
     args.Vm = machine;
     args.r = result;
     args.first = defaultFirst;
-    if (argumentCount > 0)
+    if (argc > 0)
     {
         bool parsed;
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &parsed, &args.first);
@@ -753,7 +753,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19(void* binding, VM* machine, 
     args.second = defaultSecond;
     if (!machine->HandleException)
     {
-        if (argumentCount > 1)
+        if (argc > 1)
         {
             bool parsed;
             Scaleform_GFx_AS3_Value_Convert2Number(argv + 1, &parsed, &args.second);
@@ -2234,36 +2234,36 @@ void* Scaleform_GFx_AS3_Value_operator_assign_Vector3D(void* apThis)
 // @f4 0x1423c3a20  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 pobj, unsigned __int64 gname, unsigned int argc, unsigned __int64 argv)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, argc, argv);
 	return auiArg1;
 }
 
 // @f4 0x1423c3a50  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 pobj, unsigned __int64 gname, unsigned int argc, unsigned __int64 argv)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, argc, argv);
 	return auiArg1;
 }
 
 // @f4 0x1423c3a80  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 pobj, unsigned __int64 gname, unsigned int argc, unsigned __int64 argv)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, argc, argv);
 	return auiArg1;
 }
 
 // @f4 0x1423c3ab0  Scaleform/gfx/as3/as3_vm.h:2400
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 pobj, unsigned __int64 gname, unsigned int argc, unsigned __int64 argv)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, pobj, gname, argc, argv);
 	return auiArg1;
 }
 
@@ -3534,8 +3534,8 @@ struct Scaleform_GFx_AS3_UnboxArgV1 {
     Scaleform_GFx_AS3_UnboxArgV1(VM& machine, Value& returnValue, uint32_t argc, const Value* argv, Instance* const& defaultObject);
 };
 
-Scaleform_GFx_AS3_UnboxArgV1::Scaleform_GFx_AS3_UnboxArgV1(VM& machine, Value& returnValue, uint32_t argc, const Value* argv, Instance* const& da)
-    : Vm(machine), Result(returnValue), r(Scaleform_GFx_NumberUtil_NaN()), a1(da) {
+Scaleform_GFx_AS3_UnboxArgV1::Scaleform_GFx_AS3_UnboxArgV1(VM& machine, Value& result, uint32_t argc, const Value* argv, Instance* const& da)
+    : Vm(machine), Result(result), r(Scaleform_GFx_NumberUtil_NaN()), a1(da) {
     if (argc) {
         Value converted;
         machine.Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_fl_geom_Vector3DTI, converted, *argv);
@@ -3924,13 +3924,13 @@ bool* Scaleform_GFx_AS3_Value_Convert2Number(const Value* argument, bool* conver
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* value);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* value);
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double(Scaleform_GFx_AS3_UnboxArgV2* binding, VM* vm, void* result, uint32_t argumentCount,
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double(Scaleform_GFx_AS3_UnboxArgV2* binding, VM* vm, void* result, uint32_t argc,
                        const Arguments* argv, const Defaults* da)
 {
     binding->Vm = vm;
     binding->r = result;
     binding->first = da->first;
-    if (argumentCount != 0)
+    if (argc != 0)
     {
         Value value;
         value.Flags = 0;
@@ -3948,7 +3948,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double(
     }
 
     binding->second = da->second;
-    if (!vm->HandleException && argumentCount > 1)
+    if (!vm->HandleException && argc > 1)
     {
         bool converted;
         Scaleform_GFx_AS3_Value_Convert2Number(&argv->second, &converted, &binding->second);
@@ -4044,13 +4044,13 @@ struct Scaleform_GFx_AS3_UnboxArgV2
     void* value;                // 0x18
     uint8_t option;             // 0x20
 
-    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(VM* ownerIn, void* secondIn, uint32_t count, Value* extra, Scaleform_GFx_AS3_DefArgs2* settings);
+    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(VM* vm, void* result, uint32_t argc, Value* argv, Scaleform_GFx_AS3_DefArgs2* da);
 };
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(VM* vm, void* secondIn, uint32_t argc, Value* argv, Scaleform_GFx_AS3_DefArgs2* da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(VM* vm, void* result, uint32_t argc, Value* argv, Scaleform_GFx_AS3_DefArgs2* da)
 {
     Vm = vm;
-    Result = secondIn;
+    Result = result;
     unused10 = 0;
     value = da->value;
     if (argc)
@@ -6946,9 +6946,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -6964,7 +6964,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHand
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -6974,9 +6974,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHand
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -6992,7 +6992,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* de
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -7002,9 +7002,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* de
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -7020,7 +7020,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* dest
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -7030,9 +7030,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* dest
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -7048,7 +7048,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(Coun
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -7058,9 +7058,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(Coun
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -7076,7 +7076,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle(CountedHandle* d
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -8318,24 +8318,24 @@ struct ColorTransform {
 
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Value* slot, uint32_t* scratch, uint64_t* value);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_AS3Constructor(ColorTransform* owner, uint32_t count, Value* argv)
+void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_AS3Constructor(ColorTransform* owner, uint32_t argc, Value* argv)
 {
     uint32_t scratch;
-    if (count == 0)
+    if (argc == 0)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->redMultiplier) || count <= 1)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->redMultiplier) || argc <= 1)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->greenMultiplier) || count <= 2)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->greenMultiplier) || argc <= 2)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->blueMultiplier) || count <= 3)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->blueMultiplier) || argc <= 3)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[3], &scratch, &owner->alphaMultiplier) || count <= 4)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[3], &scratch, &owner->alphaMultiplier) || argc <= 4)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[4], &scratch, &owner->redOffset) || count <= 5)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[4], &scratch, &owner->redOffset) || argc <= 5)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[5], &scratch, &owner->greenOffset) || count <= 6)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[5], &scratch, &owner->greenOffset) || argc <= 6)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[6], &scratch, &owner->blueOffset) || count <= 7)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[6], &scratch, &owner->blueOffset) || argc <= 7)
         return;
     Scaleform_GFx_AS3_Value_Convert2Number(&argv[7], &scratch, &owner->alphaOffset);
 }
@@ -8460,12 +8460,12 @@ struct Point {
 
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Value* slot, uint32_t* scratch, uint64_t* value);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Point_AS3Constructor(Point* owner, uint32_t count, Value* argv)
+void Scaleform_GFx_AS3_Instances_fl_geom_Point_AS3Constructor(Point* owner, uint32_t argc, Value* argv)
 {
     uint32_t scratch;
-    if (count == 0)
+    if (argc == 0)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->x) || count <= 1)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->x) || argc <= 1)
         return;
     Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->y);
 }
@@ -8487,16 +8487,16 @@ struct Rectangle {
 
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Value* slot, uint32_t* scratch, uint64_t* value);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_AS3Constructor(Rectangle* owner, uint32_t count, Value* argv)
+void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_AS3Constructor(Rectangle* owner, uint32_t argc, Value* argv)
 {
     uint32_t scratch;
-    if (count == 0)
+    if (argc == 0)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->x) || count <= 1)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->x) || argc <= 1)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->y) || count <= 2)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->y) || argc <= 2)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->width) || count <= 3)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->width) || argc <= 3)
         return;
     Scaleform_GFx_AS3_Value_Convert2Number(&argv[3], &scratch, &owner->height);
 }
@@ -8524,16 +8524,16 @@ struct Vector3D {
 
 uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Value* slot, uint32_t* scratch, uint64_t* value);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_AS3Constructor(Vector3D* owner, uint32_t count, Value* argv)
+void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_AS3Constructor(Vector3D* owner, uint32_t argc, Value* argv)
 {
     uint32_t scratch;
-    if (count == 0)
+    if (argc == 0)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->x) || count <= 1)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &scratch, &owner->x) || argc <= 1)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->y) || count <= 2)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &scratch, &owner->y) || argc <= 2)
         return;
-    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->z) || count <= 3)
+    if (!*Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &scratch, &owner->z) || argc <= 3)
         return;
     Scaleform_GFx_AS3_Value_Convert2Number(&argv[3], &scratch, &owner->w);
 }
@@ -9649,12 +9649,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* destination, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* result, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(found, source);
-    Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 
 // @f4 0x1423cadd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:437
@@ -10226,9 +10226,9 @@ Scaleform_GFx_AS3_SPtr* RefCountedHandle_Assign(Scaleform_GFx_AS3_SPtr* self, co
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_Set(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_Set(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -10244,7 +10244,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -10254,9 +10254,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_Set(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_Set(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -10272,7 +10272,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -10282,9 +10282,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -10300,7 +10300,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, co
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -10310,9 +10310,9 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, co
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_Set(CountedHandle* destination, const CountedHandle* source) {
-    if (source != destination) {
-        CountedObject* newObject = source->object;
+CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_Set(CountedHandle* destination, const CountedHandle* other) {
+    if (other != destination) {
+        CountedObject* newObject = other->object;
         if (newObject) {
             newObject->refCountAndFlags = (newObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
@@ -10328,7 +10328,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectan
                 }
             }
         }
-        destination->object = source->object;
+        destination->object = other->object;
     }
     return destination;
 }
@@ -12135,15 +12135,15 @@ struct DoublePoint
 
 struct PointMath
 {
-	void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* a_result, const DoublePoint* a_first, const DoublePoint* a_second);
+	void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* result, const DoublePoint* a_first, const DoublePoint* a_second);
 };
 
-void PointMath::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* a_result, const DoublePoint* a_first, const DoublePoint* a_second)
+void PointMath::Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_distance(double* result, const DoublePoint* a_first, const DoublePoint* a_second)
 {
 	double dy = a_first->y - a_second->y;
 	double dx = a_first->x - a_second->x;
 	double dz = a_first->z - a_second->z;
-	*a_result = sqrt(dx * dx + dy * dy + dz * dz);
+	*result = sqrt(dx * dx + dy * dy + dz * dz);
 }
 
 // @f4 0x1423cf600  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:238

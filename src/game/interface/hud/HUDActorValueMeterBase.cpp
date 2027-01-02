@@ -362,15 +362,15 @@ bool HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 // @f4 0x140a0df60  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& other);
+    Handle32& HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& other)
+Handle32& Handle32::HUDActorValueMeterBase_lambda_db0d8d6c_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -403,9 +403,9 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, Registr
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool HUDActorValueMeterBase_lambda_c0e7150d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDActorValueMeterBase_lambda_c0e7150d_operator_call(const RegistryKey* key, RegistryItem* const& aHandle)
 {
-    RegistryItem* entry = item;
+    RegistryItem* entry = aHandle;
     if (entry) {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }

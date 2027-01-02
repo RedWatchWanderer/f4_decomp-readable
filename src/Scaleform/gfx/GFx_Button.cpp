@@ -1758,12 +1758,12 @@ struct Container
     Element elements[3];
 };
 
-Element* Scaleform_GFx_Button_GetCharacters_ButtonRecord(Container* container, int index)
+Element* Scaleform_GFx_Button_GetCharacters_ButtonRecord(Container* container, int mouseState)
 {
     int slot = 0;
-    if (index != 0)
+    if (mouseState != 0)
     {
-        switch (index)
+        switch (mouseState)
         {
         case 1:
             slot = 2;
@@ -3663,9 +3663,9 @@ struct Button {
     Group groups[4];
 };
 
-void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
+void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flags)
 {
-    owner->Flags = (owner->Flags & 0xfff0ffff) | ((flag & 0xf) << 16);
+    owner->Flags = (owner->Flags & 0xfff0ffff) | ((flags & 0xf) << 16);
 
     for (int g = 0; g < 4; ++g)
     {
@@ -3674,7 +3674,7 @@ void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
         {
             DisplayObjectBase* entry = group->slots[i].entry;
             if (entry)
-                entry->SetStateChangeFlags(flag);
+                entry->SetStateChangeFlags(flags);
         }
     }
 }

@@ -25,10 +25,10 @@
 namespace BSScript { class IVirtualMachine; }
 
 // @f4 0x1413e70b0  bsmain/BSModelDB.h:365
-TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -42,19 +42,19 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSSpellItemBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSSpellItemBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
 
 // @f4 0x1413e7110  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSSpellItemBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSSpellItemBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -397,7 +397,7 @@ struct FunctorRef {
 
 extern "C" bool GameVM_QueueRenderSafeCall(void* manager, Functor** ref);
 
-bool GameScript_latentMem_Spell_RemoteCast(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, void* arg1, void* arg2, void* arg6)
+bool GameScript_latentMem_Spell_RemoteCast(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, void* apSelf, void* arg1, void* arg2, void* arg3)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -408,7 +408,7 @@ bool GameScript_latentMem_Spell_RemoteCast(BSScript_IVirtualMachine* apVM, uint3
         uint32_t local2;
         uint32_t local3;
         uint32_t* p5 = Actor_GetActorHandle(arg2, &local1);
-        uint32_t* p6 = TESObjectREFR_GetHandle(arg6, &local2);
+        uint32_t* p6 = TESObjectREFR_GetHandle(arg3, &local2);
         uint32_t* p4 = TESObjectREFR_GetHandle(arg1, &local3);
         functor->refCount = 0;
         functor->id = auiStackID;
@@ -436,9 +436,9 @@ struct Holder {
 };
 
 // Reports entry 25 as "Spell".  src: STRING "Spell"
-void GameScript_BindSpellItemTypeToScript(Holder* holder)
+void GameScript_BindSpellItemTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(25, "Spell");
+    apVM->pPtr->RegisterObjectType(25, "Spell");
 }
 
 // @f4 0x1413e7a90  game/script/bindings/BGSSpellItemBindings.cpp:232

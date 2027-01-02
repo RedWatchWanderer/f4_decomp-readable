@@ -24,11 +24,11 @@ extern void hkOstream_ctor_char(uint64_t, uint64_t);
 extern void hkOstream_dtor(uint64_t);
 extern void hknpWorldSnapshot_save_hkStreamWriter(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t hknpWorldSnapshot_save_char(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hknpWorldSnapshot_save_char(uint64_t argument1,uint64_t argument2,uint64_t filename)
 {
   uint8_t buffer28 [24];
 
-  hkOstream_ctor_char((uint64_t)(buffer28), argument3);
+  hkOstream_ctor_char((uint64_t)(buffer28), filename);
   hknpWorldSnapshot_save_hkStreamWriter(argument1, argument2, *(uint64_t *)&buffer28[16], (uint64_t)(0));
   hkOstream_dtor((uint64_t)(buffer28));
   return argument2;
@@ -317,18 +317,18 @@ struct VectorBlock
     __m128 vectors[9];
 };
 
-void hkArrayUtil_constructWithCopy_hknpBody(VectorBlock* destination, int count, const VectorBlock* source)
+void hkArrayUtil_constructWithCopy_hknpBody(VectorBlock* destination, int count, const VectorBlock* tcopy)
 {
     for (int i = 0; i < count; ++i)
-        hkString::memCpy16<sizeof(VectorBlock)>(&destination[i], source);
+        hkString::memCpy16<sizeof(VectorBlock)>(&destination[i], tcopy);
 }
 
 // @f4 0x141dd8900  Havok/common/base/container/array/hkArrayUtil.inl:24
-void hkArrayUtil_constructWithCopy_hknpMotion(__m128* dst, int n, const __m128* src)
+void hkArrayUtil_constructWithCopy_hknpMotion(__m128* dst, int n, const __m128* tcopy)
 {
     for (int i = 0; i < n; ++i) {
         int m = 8;
-        const __m128* s = src;
+        const __m128* s = tcopy;
         __m128* d = dst + i * 8;
         do { --m; *d++ = *s++; } while (m > 0);
     }
@@ -680,14 +680,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void ObjectConverter_operator_delete(GameObject* object, uint64_t index)
+void ObjectConverter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141dd8ce0  Havok/physics/physics/extensions/worldsnapshot/hknpWorldSnapshot.h:25
@@ -695,14 +695,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpWorldSnapshot_operator_delete(GameObject* object, uint64_t index)
+void hknpWorldSnapshot_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141dd8da0

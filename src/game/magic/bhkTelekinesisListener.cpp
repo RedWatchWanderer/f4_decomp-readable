@@ -244,13 +244,13 @@ void hknpThreadSafetyCheck_acquireReadAccess(void* lock);
 void hknpThreadSafetyCheck_releaseReadAccess(void* lock);
 Form* TESObjectREFR_FindReferenceFor3D(void* owner);
 
-void bhkTelekinesisListener_onContactImpulseEvent(Selector* selector, IdPair* pair)
+void bhkTelekinesisListener_onContactImpulseEvent(Selector* input, IdPair* event)
 {
-    if (pair->ids[0] == 0x7FFFFFFF || pair->ids[1] == 0x7FFFFFFF)
+    if (event->ids[0] == 0x7FFFFFFF || event->ids[1] == 0x7FFFFFFF)
         return;
-    Table* table = selector->m_world;
-    unsigned int which = 1 - selector->m_bodiesAreReversed;
-    __int64 id = pair->ids[which];
+    Table* table = input->m_world;
+    unsigned int which = 1 - input->m_bodiesAreReversed;
+    __int64 id = event->ids[which];
     hknpThreadSafetyCheck_acquireReadAccess(table->lock);
     Entry* entry = &table->m_bodyManager_m_bodies_m_data[id];
     hknpThreadSafetyCheck_releaseReadAccess(table->lock);

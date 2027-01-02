@@ -701,10 +701,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TESCombatStyle_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* TESCombatStyle_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -718,16 +718,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool TESCombatStyle_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool TESCombatStyle_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -1343,47 +1343,47 @@ extern uint32_t uiCoverMemberCount;
 extern uint32_t uiFlightMemberCount;
 
 // Prints a combat style's settings, group by group, to the debug text output.
-void TESCombatStyle_DisplayDebugText(StyleForm* style, IDebugText* output)
+void TESCombatStyle_DisplayDebugText(StyleForm* style, IDebugText* apDebugText)
 {
-    output->PrintLine(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
-    output->SkipLine(0, 1);
-    output->SkipLine(2, 2);
-    output->SkipLine(1, 2);
+    apDebugText->PrintLine(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
+    apDebugText->SkipLine(0, 1);
+    apDebugText->SkipLine(2, 2);
+    apDebugText->SkipLine(1, 2);
 
-    output->PrintLine(0, 1, "General:");
+    apDebugText->PrintLine(0, 1, "General:");
     for (uint32_t i = 0; i < uiGeneralMemberCount; ++i)
-        output->PrintLine(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
-    output->SkipLine(0, 1);
+        apDebugText->PrintLine(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
+    apDebugText->SkipLine(0, 1);
 
-    output->PrintLine(0, 1, "Melee:");
+    apDebugText->PrintLine(0, 1, "Melee:");
     for (uint32_t i = 0; i < uiMeleeMemberCount; ++i)
-        output->PrintLine(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
-    output->SkipLine(0, 1);
+        apDebugText->PrintLine(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
+    apDebugText->SkipLine(0, 1);
 
-    output->PrintLine(0, 1, "Ranged:");
+    apDebugText->PrintLine(0, 1, "Ranged:");
     for (uint32_t i = 0; i < uiRangedMemberCount; ++i)
-        output->PrintLine(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
-    output->SkipLine(0, 1);
+        apDebugText->PrintLine(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
+    apDebugText->SkipLine(0, 1);
 
-    output->PrintLine(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
+    apDebugText->PrintLine(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
     for (uint32_t i = 0; i < uiCloseRangeMemberCount; ++i)
-        output->PrintLine(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
-    output->SkipLine(2, 1);
+        apDebugText->PrintLine(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
+    apDebugText->SkipLine(2, 1);
 
-    output->PrintLine(2, 1, "Long Range:");
+    apDebugText->PrintLine(2, 1, "Long Range:");
     for (uint32_t i = 0; i < uiLongRangeMemberCount; ++i)
-        output->PrintLine(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
-    output->SkipLine(2, 1);
+        apDebugText->PrintLine(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
+    apDebugText->SkipLine(2, 1);
 
-    output->PrintLine(2, 1, "Cover:");
+    apDebugText->PrintLine(2, 1, "Cover:");
     for (uint32_t i = 0; i < uiCoverMemberCount; ++i)
-        output->PrintLine(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
-    output->SkipLine(2, 1);
+        apDebugText->PrintLine(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
+    apDebugText->SkipLine(2, 1);
 
-    output->PrintLine(2, 1, "Flight:");
+    apDebugText->PrintLine(2, 1, "Flight:");
     for (uint32_t i = 0; i < uiFlightMemberCount; ++i)
-        output->PrintLine(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
-    output->SkipLine(2, 1);
+        apDebugText->PrintLine(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
+    apDebugText->SkipLine(2, 1);
 }
 
 // @f4 0x14030f860  bsmain/BSQueuedResourceCollection.h:216
@@ -1745,8 +1745,8 @@ TESCombatStyle* TESCombatStyle::QCoverData() { return this + 0xbc; }
 
 // @f4 0x14030fdd0  shared/tesforms/objects/TESCombatStyle.h:322
 // src: PDB 1.10.155 name TESCombatStyle::QFlag; description (ours): tests whether any selected bits of the field are set.
-bool TESCombatStyle_QFlag(const layout::TESCombatStyle* fields, uint32_t mask) {
-    return (fields->uiFlags & mask) != 0;
+bool TESCombatStyle_QFlag(const layout::TESCombatStyle* fields, uint32_t auiFlags) {
+    return (fields->uiFlags & auiFlags) != 0;
 }
 
 // @f4 0x14030fde0  shared/tesforms/objects/TESCombatStyle.h:323

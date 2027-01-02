@@ -22,10 +22,10 @@
 #include "NewOverloads.h"
 
 // @f4 0x1413b84d0  bsmain/BSModelDB.h:365
-TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -39,10 +39,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSBGSTerminalBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSBGSTerminalBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -51,17 +51,17 @@ bool BGSBGSTerminalBindings_lambda_3763db3e_operator_call(void*** self, void** o
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 void PipboyManager_PlayPipboyOpenTerminalAnim(void*, void*, void*);
 
-void GameScript_mem_Terminal_ShowOnPipboy(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_mem_Terminal_ShowOnPipboy(void* apVM, void* auiStackID, void* apSelf)
 {
-    PipboyManager_PlayPipboyOpenTerminalAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, apArg3, apArg3);
+    PipboyManager_PlayPipboyOpenTerminalAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, apSelf, apSelf);
 }
 
 // @f4 0x1413b8550  game/script/bindings/BGSBGSTerminalBindings.cpp:38
 // src: STRING "Terminal" (the script object type name it passes); reasoned name. It forwards the type id 0x37 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSTerminalTypeToScript(void** owner)
+void GameScript_BindBGSTerminalTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x37, "Terminal");
 }
 
@@ -175,9 +175,9 @@ bool BGSBGSTerminalBindings_lambda_6255d550_helper_func_cdecl(ManagedObject* con
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call(void*, void** handle)
+bool BGSBGSTerminalBindings_lambda_dd4e0f8a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -324,11 +324,11 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_BGSTerminal_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback,
+NativeFunction* BSScript_NativeFunction0_BGSTerminal_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
     const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
-	apThis->pCallback = apCallback;
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
+	apThis->pCallback = apStub;
 	apThis->vptr = BSScript_NativeFunction0_BGSTerminal_void_vftable;
 	{
 		ContextScope kScope(0x12);

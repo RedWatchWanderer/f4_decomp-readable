@@ -687,28 +687,28 @@ class hkaSkeleton;
 void hkaQuantizedAnimation::setSkeleton(const hkaSkeleton* skeleton) { m_skeleton = skeleton; }
 
 // @f4 0x141fad840  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:40
-void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* dest, int limit, const uint16_t* indices, const uint32_t* values, int count)
+void hkaQuantizedAnimation_sampleStaticScalars(uint32_t* poseOut, int numPoseOut, const uint16_t* elements, const uint32_t* values, int count)
 {
     if (count <= 0)
         return;
 
-    uint16_t index = indices[0];
+    uint16_t index = elements[0];
     int valueIndex = 0;
     int i = 0;
     int last = count - 1;
 
     while (i < last)
     {
-        if ((int)index >= limit)
+        if ((int)index >= numPoseOut)
             break;
-        dest[index] = values[valueIndex];
+        poseOut[index] = values[valueIndex];
         ++valueIndex;
         ++i;
-        index = indices[i];
+        index = elements[i];
     }
 
-    if ((int)index < limit)
-        dest[index] = values[valueIndex];
+    if ((int)index < numPoseOut)
+        poseOut[index] = values[valueIndex];
 }
 
 // @f4 0x141fad8c0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimation.cpp:69

@@ -9,7 +9,7 @@
 #include "types/BSSoundCategoryHandle.h"
 
 // @f4 0x141aee0e0  bsaudio/BSSoundCategoryHandle.cpp:22
-void* BSSoundCategoryHandle_ctor(BSSoundCategoryHandle* self, void* value) { self->pCategory = reinterpret_cast<BSISoundCategory*>(value); return self; }
+void* BSSoundCategoryHandle_ctor(BSSoundCategoryHandle* self, void* apCategory) { self->pCategory = reinterpret_cast<BSISoundCategory*>(apCategory); return self; }
 
 // @f4 0x141aee0f0  bsaudio/BSSoundCategoryHandle.cpp:31
 namespace ns_BSSoundCategoryHandle_Pause {

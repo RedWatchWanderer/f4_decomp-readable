@@ -1506,7 +1506,7 @@ public:
 
 class PlayerCharacter {
 public:
-    bool AddQuestStageItem(TESQuestStageItem* stageItem);
+    bool AddQuestStageItem(TESQuestStageItem* apNewItem);
 
 private:
     typedef BSSimpleList<TESQuestStageItem*> QuestStageList;
@@ -1515,10 +1515,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x140ea4040
-bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* stageItem)
+bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* apNewItem)
 {
     AutoMemContext context(kQuestMemoryContext, false, __FILE__, __LINE__);
-    if (!stageItem)
+    if (!apNewItem)
         return false;
 
     QuestStageList* head = &listQuestLog;
@@ -1527,7 +1527,7 @@ bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* stageItem)
         if (!pItem)
             break;
         node = node->m_pkNext;
-        if (pItem == stageItem && !pItem->m_pOwner->CanRepeatStages())
+        if (pItem == apNewItem && !pItem->m_pOwner->CanRepeatStages())
             return false;
     }
 
@@ -1544,13 +1544,13 @@ bool PlayerCharacter::AddQuestStageItem(TESQuestStageItem* stageItem)
         }
         node->m_pkNext = head->m_pkNext;
         head->m_pkNext = node;
-        head->m_item = stageItem;
+        head->m_item = apNewItem;
     } else {
-        head->m_item = stageItem;
+        head->m_item = apNewItem;
     }
 
-    if (Script::GetProcessScripts() && (stageItem->m_Data & TESQuestStageItem::kStartQuest)) {
-        TESQuest* pnextquest = stageItem->m_pNextQuest;
+    if (Script::GetProcessScripts() && (apNewItem->m_Data & TESQuestStageItem::kStartQuest)) {
+        TESQuest* pnextquest = apNewItem->m_pNextQuest;
         if (pnextquest && !pnextquest->IsRunning()) {
             bool startDelayed = false;
             pnextquest->EnsureQuestStarted(startDelayed, false);
@@ -14374,8 +14374,8 @@ EntryList* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(EntryList* list, EntryMatch* match);
 
 // Visits the owner's entries of type 0x2b for the key, under the owner's lock.
-uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(AIProcess* owner, void* key) {
-    void* keyCopy = key;
+uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(AIProcess* owner, void* arFunctor) {
+    void* keyCopy = arFunctor;
     void** keyRef = &keyCopy;
     uint8_t type = 0x2b;
     BSAutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
@@ -14474,10 +14474,10 @@ inline uint32_t GetIndex(const BSTSmartPointer_BSAnimationGraphManager& handle)
     return id;
 }
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(TESObjectREFR* owner, void* arpEventSource, uint32_t auiGraph)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR(TESObjectREFR* arRefrWithGraph, void* arpEventSource, uint32_t auiGraph)
 {
     BSTSmartPointer_BSAnimationGraphManager handle;
-    owner->source.GetAnimationGraphManagerImpl(handle);
+    arRefrWithGraph->source.GetAnimationGraphManagerImpl(handle);
     return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer(&handle, auiGraph != 0xFFFFFFFF ? auiGraph : GetIndex(handle), arpEventSource);
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_TESObjectREFR
@@ -14566,10 +14566,10 @@ inline uint32_t GetIndex(const BSTSmartPointer_BSAnimationGraphManager& handle)
     return id;
 }
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(TESObjectREFR* owner, void* arpEventSource, uint32_t auiGraph)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR(TESObjectREFR* arRefrWithGraph, void* arpEventSource, uint32_t auiGraph)
 {
     BSTSmartPointer_BSAnimationGraphManager handle;
-    owner->source.GetAnimationGraphManagerImpl(handle);
+    arRefrWithGraph->source.GetAnimationGraphManagerImpl(handle);
     return AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer(&handle, auiGraph != 0xFFFFFFFF ? auiGraph : GetIndex(handle), arpEventSource);
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_TESObjectREFR
@@ -14596,14 +14596,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* entries, uint32_t hash, const uint64_t* key, const CrimeGoldStruct* value);
+    bool SetAt(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* apTable, uint32_t auiHashValue, const uint64_t* aKey, const CrimeGoldStruct* aValue);
 };
 
 // src: PC_PDB_2019 0x140ed42a0
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* entries, uint32_t auiHashValue, const uint64_t* aKey, const CrimeGoldStruct* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* apTable, uint32_t auiHashValue, const uint64_t* aKey, const CrimeGoldStruct* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct(*aKey, *aValue, sentinel);
             --freeCount;
@@ -14619,11 +14619,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* en
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* freeEntry = BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct(this, entries);
+                BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* freeEntry = BSTScatterTableKernel_GetNewEntry_CrimeGoldStruct(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_TESFaction_ptr_CrimeGoldStruct(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -14683,13 +14683,13 @@ struct BSTScatterTableKernel
 BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(BSTScatterTableKernel* table, BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* entries);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* entries, uint32_t auiHashValue, const uint64_t* aKey,
+bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* apTable, uint32_t auiHashValue, const uint64_t* aKey,
                    const FriendshipFactionsStruct* aValue)
 {
     bool inserted = false;
-    if (entries)
+    if (apTable)
     {
-        BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* phead = &entries[auiHashValue & (table->uiSize - 1)];
+        BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* phead = &apTable[auiHashValue & (table->uiSize - 1)];
         if (!phead->pNext)
         {
             new (phead) BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct(*aKey, *aValue, table->pTerminator);
@@ -14712,12 +14712,12 @@ bool BSTScatterTableKernel_SetAt_TESFaction_FriendshipFactionsStruct_NoOpPreviou
 
             if (!inserted)
             {
-                BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* freeEntry = BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(table, entries);
+                BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* freeEntry = BSTScatterTableKernel_GetNewEntry_FriendshipFactionsStruct(table, apTable);
                 if (freeEntry)
                 {
                     uint32_t occupantHash;
                     BSCRC32_GenerateCRC_uint64(&occupantHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* pcoll = &entries[occupantHash & (table->uiSize - 1)];
+                    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* pcoll = &apTable[occupantHash & (table->uiSize - 1)];
                     if (phead == pcoll)
                     {
                         new (freeEntry) BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct(*aKey, *aValue, phead->pNext);
@@ -14762,14 +14762,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* entries, uint32_t hash, const uint64_t* key, const StolenItemValueStruct* value);
+    bool SetAt(BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* apTable, uint32_t auiHashValue, const uint64_t* aKey, const StolenItemValueStruct* aValue);
 };
 
 // src: PC_PDB_2019 0x140ed4630
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* entries, uint32_t auiHashValue, const uint64_t* aKey, const StolenItemValueStruct* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* apTable, uint32_t auiHashValue, const uint64_t* aKey, const StolenItemValueStruct* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct(*aKey, *aValue, sentinel);
             --freeCount;
@@ -14785,11 +14785,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStru
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* freeEntry = BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct(this, entries);
+                BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* freeEntry = BSTScatterTableKernel_GetNewEntry_StolenItemValueStruct(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_TESFaction_ptr_StolenItemValueStruct(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;

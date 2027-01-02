@@ -573,12 +573,12 @@ struct Cls {
     uint32_t unk98;
 };
 
-extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls* self, uint8_t flag)
+extern "C" void MovementPathManagerAgentStaticAvoider_SetTriggerPathFailure(Cls* self, uint8_t abTriggerFailures)
 {
     uint8_t cur = (self->unk98 == 0) ? 1 : 0;
-    if (flag != cur) {
+    if (abTriggerFailures != cur) {
         reinterpret_cast<IMovementSetStaticAvoider*>(self)->ResetErrorTracker();
-        self->unk98 = (flag == 0) ? 1 : 0;
+        self->unk98 = (abTriggerFailures == 0) ? 1 : 0;
     }
 }
 
@@ -1294,13 +1294,13 @@ struct SampleBuffer
 bool BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(SampleBuffer* samples, uint32_t count);
 void BSPathingAvoidNode_Read(Sample* sample, BSPathingStreamRead* reader);
 
-bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* reader, SampleBuffer* arRetVal)
+bool BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* arStream, SampleBuffer* arRetVal)
 {
     uint32_t isize;
-    reader->DoRead(&isize);
+    arStream->DoRead(&isize);
     BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingAvoidNode_Read(&(*arRetVal)[i], reader);
+        BSPathingAvoidNode_Read(&(*arRetVal)[i], arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingAvoidNode

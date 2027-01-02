@@ -13898,7 +13898,7 @@ void Scaleform_GFx_AS3_Impl_SparseArray_Append_uint64(__int64, __int64, int, __i
 void Scaleform_GFx_AS3_Impl_SparseArray_Append_uint(__int64, int, __int64);
 void Scaleform_GFx_AS3_Impl_SparseArray_Assign(__int64, __int64);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, int value2, __int64 obj2)
+void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 result, int argc, __int64 argv)
 {
     __int64 value5;
     __int64 ptr2;
@@ -13909,22 +13909,22 @@ void Scaleform_GFx_AS3_Instances_fl_Array_AS3concat(__int64 obj, __int64 value, 
     } else {
         value5 = 0;
     }
-    Scaleform_GFx_AS3_Value_Pick_Object(value, value5);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, value5);
     if (value5 != obj) {
         Scaleform_GFx_AS3_Impl_SparseArray_Assign(value5 + 64, obj + 64);
     }
     __int64 value6 = *(__int64*)((char*)reinterpret_cast<Scaleform::GFx::AS3::Instances::fl::Array*>(obj)->pTraits + 0x80);
-    __int64 ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value6, obj2);
-    if ((unsigned int)value2 == 1) {
+    __int64 ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value6, argv);
+    if ((unsigned int)argc == 1) {
         if (*(int*)(ptr + 0x78) == 7) {
-            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
-                ptr2 = *(__int64*)(obj2 + 0x10);
+            if (((unsigned char)(unsigned int)argc & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
+                ptr2 = *(__int64*)(argv + 0x10);
                 Scaleform_GFx_AS3_Impl_SparseArray_Append_uint64(value5 + 64, ptr2 + 64, 0, *(__int64*)(ptr2 + 0x40));
                 return;
             }
         }
     }
-    Scaleform_GFx_AS3_Impl_SparseArray_Append_uint(value5 + 64, (unsigned int)value2, obj2);
+    Scaleform_GFx_AS3_Impl_SparseArray_Append_uint(value5 + 64, (unsigned int)argc, argv);
 }
 
 // @f4 0x142172d60  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3629
@@ -15264,7 +15264,7 @@ struct Date
 
 uint32_t Scaleform_GFx_AS3_Instances_fl_Date_MonthFromTime();
 
-void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth(const Scaleform::GFx::AS3::Instances::fl::Date* holder, double* out)
+void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth(const Scaleform::GFx::AS3::Instances::fl::Date* holder, double* result)
 {
     double value = holder->TimeValue;
     uint64_t bits;
@@ -15272,9 +15272,9 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth(const Scaleform::GFx::AS
 
     if ((bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL &&
         (bits & 0xfffffffffffffULL) != 0)
-        *out = value;
+        *result = value;
     else
-        *out = (double)(int32_t)Scaleform_GFx_AS3_Instances_fl_Date_MonthFromTime();
+        *result = (double)(int32_t)Scaleform_GFx_AS3_Instances_fl_Date_MonthFromTime();
 }
 
 // @f4 0x142175870  Scaleform/gfx/as3/obj/as3_obj_date.cpp:329
@@ -21000,9 +21000,9 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3valueOf(const Record* self, unsigned
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_QName_AS3valueOf(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_Instances_fl_QName_AS3valueOf(void* apArg1, void* result)
 {
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr(apArg2, apArg1);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_QName_SetPtr(result, apArg1);
 }
 
 // @f4 0x14217f490  Scaleform/gfx/as3/obj/as3_obj_string.cpp:924
@@ -21054,9 +21054,9 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* ti, void* vm, V
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3valueOf(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_Instances_fl_XML_AS3valueOf(void* apArg1, void* result)
 {
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(apArg2, apArg1);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(result, apArg1);
 }
 
 // @f4 0x14217f500  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:176
@@ -21064,9 +21064,9 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3valueOf(void* apArg1, void* apArg2)
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3valueOf(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3valueOf(void* apArg1, void* result)
 {
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr(apArg2, apArg1);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XMLList_SetPtr(result, apArg1);
 }
 
 // @f4 0x14217f510  Scaleform/gfx/as3/obj/as3_obj_int.cpp:157
@@ -23227,9 +23227,9 @@ void SparseArray::Append(const ArrayLH<Value, 2, ArrayDefaultPolicy>& x, UPInt i
 // @f4 0x142180a40  Scaleform/gfx/GFx_ASString.h:419
 extern layout::ASStringNode* Scaleform_GFx_ASConstString_AppendCharNode(uint64_t, uint64_t);
 
-int64_t * Scaleform_GFx_ASString_AppendChar(uint64_t argument1,int64_t *argument2,uint32_t argument3)
+int64_t * Scaleform_GFx_ASString_AppendChar(uint64_t argument1,int64_t *argument2,uint32_t ch)
 {
-  layout::ASStringNode* appendCharNode = Scaleform_GFx_ASConstString_AppendCharNode(argument1, (uint64_t)(argument3));
+  layout::ASStringNode* appendCharNode = Scaleform_GFx_ASConstString_AppendCharNode(argument1, (uint64_t)(ch));
   *argument2 = reinterpret_cast<int64_t>(appendCharNode);
   ++appendCharNode->RefCount;
   return argument2;
@@ -25787,7 +25787,7 @@ public:
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x142181830
-void Scaleform::GFx::AS3::Classes::fl::int_::Call(const Scaleform::GFx::AS3::Value& __formal,
+void Scaleform::GFx::AS3::Classes::fl::int_::Call(const Scaleform::GFx::AS3::Value& _this,
                                                   Scaleform::GFx::AS3::Value& result, unsigned argc,
                                                   const Scaleform::GFx::AS3::Value* const argv)
 {

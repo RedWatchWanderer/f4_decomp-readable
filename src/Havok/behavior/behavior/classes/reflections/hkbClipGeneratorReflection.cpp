@@ -73,11 +73,11 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void cleanupLoadedObjecthkbClipTrigger(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void cleanupLoadedObjecthkbClipTrigger(hkbClipTrigger* p) {
+    if (p->m_pntr) {
+        p->m_pntr->removeReference();
     }
-    self->m_pntr = nullptr;
+    p->m_pntr = nullptr;
 }
 
 // @f4 0x1418e1d70  Havok/behavior/behavior/classes/reflections/hkbClipGeneratorReflection.cpp:366

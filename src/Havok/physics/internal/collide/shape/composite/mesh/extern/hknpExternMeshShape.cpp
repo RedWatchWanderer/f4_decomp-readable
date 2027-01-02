@@ -71,9 +71,9 @@ hkQuad hkMath::quadFabs(const hkQuad& v)
 }   // namespace ns_hkMath_quadFabs_hknpExternMeshShape
 
 // @f4 0x14165d200  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
+int hkMath_max2_int_int_hknpExternMeshShape(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x14165d210  Havok/common/internal/math/hkvector4utilinternal.inl:11
@@ -19210,9 +19210,9 @@ struct UnknownRecord
     int unk04;
     int m_size;
 };
-void hkArrayBase_unsigned_int_popBack(UnknownRecord* record, int value)
+void hkArrayBase_unsigned_int_popBack(UnknownRecord* record, int numToRemove)
 {
-    record->m_size -= value;
+    record->m_size -= numToRemove;
 }
 
 // @f4 0x141690090  Havok/common/base/container/array/hkarray.inl:266
@@ -23352,9 +23352,9 @@ template hkResult hkArray<ns_hkArray_reserveExactly_CodecRawUint::hkcdDynamicTre
 void hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(void* object, void* result, int count);
 
 // src: reasoned; hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint with the count doubled, returning the result pointer. Name unknown.
-void* hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint(void* object, void* result, int count)
+void* hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUint(void* object, void* result, int numAdditionalLeaves)
 {
-    hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(object, result, count * 2);
+    hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(object, result, numAdditionalLeaves * 2);
     return result;
 }
 
@@ -23637,7 +23637,7 @@ public:
     int m_size;
     int m_capacityAndFlags;
 
-    hkResult* hkArray_trySetSize(hkResult* result, int newSize);
+    hkResult* hkArray_trySetSize(hkResult* result, int size);
 };
 
 __forceinline void destruct(Unknown_Item* items, int count)
@@ -23655,21 +23655,21 @@ __forceinline void construct(Unknown_Item* items, int count)
 }
 
 // Grows the storage if needed, destroys the items past the new size and builds the new ones.
-hkResult* hkArray::hkArray_trySetSize(hkResult* result, int newSize)
+hkResult* hkArray::hkArray_trySetSize(hkResult* result, int size)
 {
     int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize) {
+    if (capacity < size) {
         int doubled = capacity * 2;
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, this, newSize < doubled ? doubled : newSize, 0x40);
+        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, this, size < doubled ? doubled : size, 0x40);
         if (result->m_enum != 0) {
             return result;
         }
     } else {
         result->m_enum = 0;
     }
-    destruct(m_data + newSize, m_size - newSize);
-    construct(m_data + m_size, newSize - m_size);
-    m_size = newSize;
+    destruct(m_data + size, m_size - size);
+    construct(m_data + m_size, size - m_size);
+    m_size = size;
     return result;
 }
 }   // namespace ns_hkArray_trySetSize_DynamicStorage32

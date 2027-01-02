@@ -85,15 +85,15 @@ struct ListEntry
 
 struct EntryArray
 {
-	void BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count);
+	void BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t aiStartIndex, uint32_t aiCount);
 
 	ListEntry* pBuffer;  // 00
 };
 
-void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t a_start, uint32_t a_count)
+void EntryArray::BSTArray_ConstructDefaultItems_BSParticleShaderGeometryEmitter(uint32_t aiStartIndex, uint32_t aiCount)
 {
-	ListEntry* ploc = pBuffer + a_start;
-	for (uint32_t i = 0; i < a_count; ++i, ++ploc)
+	ListEntry* ploc = pBuffer + aiStartIndex;
+	for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
 		new (ploc) ListEntry();
 }
 
@@ -115,7 +115,7 @@ class NiTArray {
 public:
     virtual ~NiTArray();
 
-    void SetSize(unsigned int maxSize);
+    void SetSize(unsigned int uiMaxSize);
 
     T* m_pBase;               // +08
     uint16_t m_usMaxSize;      // +10
@@ -127,9 +127,9 @@ public:
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
 // src: PC_PDB_2019 0x14284c530
 template <>
-void NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::SetSize(unsigned int newSize)
+void NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::SetSize(unsigned int uiMaxSize)
 {
-    uint16_t newMax = static_cast<uint16_t>(newSize);
+    uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
     if (newMax == m_usMaxSize) {
         return;
     }

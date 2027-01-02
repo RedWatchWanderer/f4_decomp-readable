@@ -951,7 +951,7 @@ struct CombatTargetSelectorFixed {
     CombatTargetSelectorFixed(void* o, void* arg3, int idx);
 };
 
-CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int idx)
+CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int aePriority)
 {
     int zero = 0;
     void** vt = &this->vftable;
@@ -962,7 +962,7 @@ CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, v
     vt = &this->vftable;
     *vt = CombatTargetSelector_vftable;
     this->hTarget = zero;
-    this->ePriority = idx;
+    this->ePriority = aePriority;
     this->Flags = 1;
     CombatController_AddTargetSelector(this->pCombatController, this);
     int initialValue;

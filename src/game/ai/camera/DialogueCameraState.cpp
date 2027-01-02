@@ -680,9 +680,9 @@ struct DialogueCameraState {
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
-void DialogueCameraState_SetCameraTarget(DialogueCameraState* holder, HandleTargetReference* const* source)
+void DialogueCameraState_SetCameraTarget(DialogueCameraState* holder, HandleTargetReference* const* arpTarget)
 {
-    HandleTargetReference* object = *source;
+    HandleTargetReference* object = *arpTarget;
     HandleTargetReference* old = holder->spDialogueTarget;
     if (old != object) {
         if (object) {
@@ -1960,7 +1960,7 @@ struct Owner {
     char pad1[0x170 - 0x150];
     Node* pImagespaceMod;
 
-    void DialogueCameraState_StartCameraImagespaceMod(void* arg);
+    void DialogueCameraState_StartCameraImagespaceMod(void* apTarget);
 };
 
 
@@ -1973,12 +1973,12 @@ static Node* CreateNode(void* handle, void* arg)
 {
     return ImageSpaceModifierInstanceForm_Trigger(handle, 1.0f, arg);
 }
-void Owner::DialogueCameraState_StartCameraImagespaceMod(void* arg)
+void Owner::DialogueCameraState_StartCameraImagespaceMod(void* apTarget)
 {
     if (pImagespaceMod) {
-        ImageSpaceModifierInstanceForm_StartTransition(pImagespaceMod, pCamera->pFormImageSpaceModifying, fVATSImageSpaceTransitionTime_uValue_str, 1.0f, arg);
+        ImageSpaceModifierInstanceForm_StartTransition(pImagespaceMod, pCamera->pFormImageSpaceModifying, fVATSImageSpaceTransitionTime_uValue_str, 1.0f, apTarget);
     } else {
-        pImagespaceMod = CreateNode(pCamera->pFormImageSpaceModifying, arg);
+        pImagespaceMod = CreateNode(pCamera->pFormImageSpaceModifying, apTarget);
         if (pImagespaceMod)
             pImagespaceMod->uiFlags |= 1;
     }

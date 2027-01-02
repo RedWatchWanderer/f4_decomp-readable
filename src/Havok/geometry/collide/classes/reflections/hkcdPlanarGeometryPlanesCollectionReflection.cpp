@@ -11,10 +11,10 @@
 
 void hkcdPlanarGeometryPlanesCollection_ctor(void* apThis);
 
-void finishLoadedObjecthkcdPlanarGeometryPlanesCollection(void* apThis)
+void finishLoadedObjecthkcdPlanarGeometryPlanesCollection(void* p)
 {
-	if (apThis)
-		hkcdPlanarGeometryPlanesCollection_ctor(apThis);
+	if (p)
+		hkcdPlanarGeometryPlanesCollection_ctor(p);
 }
 
 // @f4 0x141de97c0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:100

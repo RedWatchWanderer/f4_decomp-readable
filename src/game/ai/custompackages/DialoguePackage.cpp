@@ -23,10 +23,10 @@
 #include "layout/HandleListHead_HandleList.h"
 
 // @f4 0x140f52820  bsmain/BSModelDB.h:365
-TwoPointers* DialoguePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* DialoguePackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* _ArHandle, void* _Pres)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = _ArHandle;
+    ptr->second = _Pres;
     return ptr;
 }
 
@@ -40,16 +40,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool DialoguePackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool DialoguePackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::DialoguePackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::DialoguePackage_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -311,14 +311,14 @@ void TESPackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageLoadBu
 
 // src: RTTI (slot 18 of DialoguePackage's vtable). Loads the base package, then the
 // form IDs at +0xD0 and +0xD4, the handle at +0xCC and the bytes at +0xD8 and +0xD9.
-void DialoguePackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* buffer)
+void DialoguePackage_LoadGame(DialoguePackageLoadView* package, DialoguePackageLoadBuffer* apLoadGameBuffer)
 {
-    TESPackage_LoadGame(package, buffer);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &package->unkD0);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buffer, &package->unkD4);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &package->unkCC);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->bActorHeadTrack, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->bCreatedPack, 1, 1);
+    TESPackage_LoadGame(package, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &package->unkD0);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &package->unkD4);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &package->unkCC);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->bActorHeadTrack, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->bCreatedPack, 1, 1);
 }
 
 // @f4 0x140f52d10  game/ai/custompackages/DialoguePackage.cpp:110

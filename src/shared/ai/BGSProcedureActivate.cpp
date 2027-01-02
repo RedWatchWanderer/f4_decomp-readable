@@ -67,10 +67,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureActivate_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureActivate_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -84,25 +84,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureActivate_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406c3900  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureActivate_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureActivate_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -759,9 +759,9 @@ struct RefCounted {
     long uiRefCount;
 };
 
-extern "C" void BGSProcedureActivateExecState_SetPathRequest(uint8_t* self, RefCounted** src)
+extern "C" void BGSProcedureActivateExecState_SetPathRequest(uint8_t* self, RefCounted** arNewPath)
 {
-    RefCounted* incoming = *src;
+    RefCounted* incoming = *arNewPath;
     RefCounted* current = *reinterpret_cast<RefCounted**>(self + 0x48);
     if (incoming == current) {
         return;
@@ -787,15 +787,15 @@ public:
 };
 // src: reasoned — copies an intrusive reference, releasing the previous output
 // value.
-void BGSProcedureActivateExecState_GetPathingRequest(const void *owner, CopiedReferencedObject **output) {
+void BGSProcedureActivateExecState_GetPathingRequest(const void *owner, CopiedReferencedObject **arRequestOut) {
   CopiedReferencedObject *value =
       *reinterpret_cast<CopiedReferencedObject *const *>(
           static_cast<const uint8_t *>(owner) + 0x48);
-  CopiedReferencedObject *previous = *output;
+  CopiedReferencedObject *previous = *arRequestOut;
   if (value != previous) {
     if (value)
       _InterlockedIncrement(&value->uiRefCount);
-    *output = value;
+    *arRequestOut = value;
     if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
       delete previous;
   }
@@ -1551,18 +1551,18 @@ int BGSProcedureActivate_lambda_c53aa7e9_operator_call(Target** slot)
 // @f4 0x1406c6e90  shared/ai/BGSProcedureActivate.cpp:78
 extern "C" int TESObjectREFR_GetInventoryObjectCount(void* self, void* ptr);
 
-extern "C" int GetAmountToTake(layout::TESObjectREFR* self, void* ptr, int count)
+extern "C" int GetAmountToTake(layout::TESObjectREFR* apTarget, void* apActivateObject, int auiNumToActivate)
 {
     int iavailableAmount;
-    if (self->data.pObjectReference == ptr) {
+    if (apTarget->data.pObjectReference == apActivateObject) {
         iavailableAmount = 1;
     } else {
-        iavailableAmount = TESObjectREFR_GetInventoryObjectCount(self, ptr);
+        iavailableAmount = TESObjectREFR_GetInventoryObjectCount(apTarget, apActivateObject);
     }
-    if (iavailableAmount < count) {
-        count = iavailableAmount;
+    if (iavailableAmount < auiNumToActivate) {
+        auiNumToActivate = iavailableAmount;
     }
-    return count;
+    return auiNumToActivate;
 }
 
 // @f4 0x1406c6ed0  shared/ai/BGSProcedureActivate.cpp:90
@@ -2864,8 +2864,8 @@ extern "C" {
     extern void* kProcedureActivateParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureActivateParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureActivateParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureActivateParamTypes_0_pTypeCheck[index];
 }
 

@@ -19889,16 +19889,16 @@ struct WriteObjectTableEntryFunctor {
     Logger* kVM;
     uint64_t kObjHandle;
     bool bSuccess;
-    int BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached);
+    int BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& akObj);
 };
-int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& attached) {
+int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor_operator_call(const AttachedScript& akObj) {
     BSFixedString typeName;
     unsigned char ucloadedFromDisk = 0;
     uint64_t uiscriptHandle = 0;
-    if (attached.Object()) {
-        uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, attached.Object());
-        ucloadedFromDisk = (attached.uiPtrAndFlagsStorage & 1) != 0;
-        ObjectTypeInfo* type = attached.Object()->type;
+    if (akObj.Object()) {
+        uiscriptHandle = kSaveLoadInterface->ops->GetID(kSaveLoadInterface, akObj.Object());
+        ucloadedFromDisk = (akObj.uiPtrAndFlagsStorage & 1) != 0;
+        ObjectTypeInfo* type = akObj.Object()->type;
         if (type) {
             _InterlockedIncrement(&type->references);
             typeName = type->name;

@@ -44,16 +44,16 @@ static inline void ReadQuad(Quad* dst, BSStreamer::ScrapStreamer* stream)
     dst->b3 = *stream->pLoc++;
 }
 
-void GROUP_REACTION_LoadFrom(Record* out, BSStreamer::ScrapStreamer* stream)
+void GROUP_REACTION_LoadFrom(Record* out, BSStreamer::ScrapStreamer* arStreamer)
 {
     union {
         uint32_t value;
         Quad quad;
     } head;
     head.value = 0;
-    ReadQuad(&head.quad, stream);
-    ReadQuad(&out->iReaction, stream);
-    ReadQuad(&out->iFightReaction, stream);
+    ReadQuad(&head.quad, arStreamer);
+    ReadQuad(&out->iReaction, arStreamer);
+    ReadQuad(&out->iFightReaction, arStreamer);
     out->pForm = head.value;
 }
 
@@ -725,19 +725,19 @@ struct BSSimpleList_GROUP_REACTION_ptr
 struct TESReactionForm
 {
     void TESReactionForm_FreeReactionList() throw();
-    void TESReactionForm_LoadGame(BGSLoadFormBuffer* file);
+    void TESReactionForm_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
     void* vtable;
     BSSimpleList_GROUP_REACTION_ptr m_reactionList;    // 0x08
 };
 
-void TESReactionForm::TESReactionForm_LoadGame(BGSLoadFormBuffer* file)
+void TESReactionForm::TESReactionForm_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ScopedMemoryContext scope(0x62);
-    if (file->IsFlag2())
+    if (apLoadGameBuffer->IsFlag2())
     {
         TESReactionForm_FreeReactionList();
-        uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(file);
+        uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
         if (count)
         {
             uint64_t i = count;
@@ -745,10 +745,10 @@ void TESReactionForm::TESReactionForm_LoadGame(BGSLoadFormBuffer* file)
             {
                 GROUP_REACTION* preaction = (GROUP_REACTION*)LocalAllocate(sizeof(GROUP_REACTION));
                 uint32_t formID = 0;
-                BGSLoadGameBuffer_LoadFormID(file, &formID);
+                BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
                 preaction->pForm = TESForm_GetFormByNumericID(formID);
-                BGSLoadGameBuffer_LoadDataEndian(file, &preaction->iReaction, 4, 4);
-                BGSLoadGameBuffer_LoadDataEndian(file, &preaction->iFightReaction, 4, 4);
+                BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &preaction->iReaction, 4, 4);
+                BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &preaction->iFightReaction, 4, 4);
                 if (preaction->pForm)
                 {
                     if (m_reactionList.m_item)

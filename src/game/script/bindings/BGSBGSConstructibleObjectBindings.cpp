@@ -32,9 +32,9 @@ struct FormTypeOwner
 };
 
 // Registers the ConstructibleObject form type (0x8F) with the registry.
-void GameScript_BindBGSConstructibleObjectTypeToScript(FormTypeOwner* pOwner)
+void GameScript_BindBGSConstructibleObjectTypeToScript(FormTypeOwner* apVM)
 {
-    pOwner->pPtr->RegisterObjectType(0x8F, "ConstructibleObject");
+    apVM->pPtr->RegisterObjectType(0x8F, "ConstructibleObject");
 }
 
 // @f4 0x142ad6690  bsscript/bsscriptconstants.h:46

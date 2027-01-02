@@ -253,9 +253,9 @@ struct UI_OnEnterExitItemMenu_Struct
     volatile long uiItemMenuMode;
 };
 
-extern "C" void UI_OnEnterExitItemMenu(UI_OnEnterExitItemMenu_Struct* self, uint8_t flag)
+extern "C" void UI_OnEnterExitItemMenu(UI_OnEnterExitItemMenu_Struct* self, uint8_t aEntered)
 {
-    if (flag != 0)
+    if (aEntered != 0)
     {
         _InterlockedIncrement(&self->uiItemMenuMode);
         return;
@@ -674,16 +674,16 @@ void UI_EnumerateMenuStack_lambda_98c18928(void* self, Capture* capture) throw()
 
 struct UI
 {
-    bool UI_ImageSpace_RenderMenus(void* arg, bool flag);
+    bool UI_ImageSpace_RenderMenus(void* arCustomRenderName, bool abRenderMenu);
 };
 
-bool UI::UI_ImageSpace_RenderMenus(void* arg, bool abRenderMenu)
+bool UI::UI_ImageSpace_RenderMenus(void* arCustomRenderName, bool abRenderMenu)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x45;
     BSScaleformRenderer_SetCurrentRenderTarget(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->inner);
     bool result = false;
-    Capture customRenderFunc = { &result, &abRenderMenu, arg };
+    Capture customRenderFunc = { &result, &abRenderMenu, arCustomRenderName };
     UI_EnumerateMenuStack_lambda_98c18928(this, &customRenderFunc);
     bool r = result;
     etMemContextS = saved;
@@ -1711,7 +1711,7 @@ struct Scaleform_Ptr_IMenu {
 struct UI {
     uint8_t data[0x190];
     uint8_t* MenuStack_pBuffer;
-    bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* item);
+    bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* spcurrMenu);
 };
 
 struct IMenu {
@@ -1730,23 +1730,23 @@ struct IMenu {
     virtual void OnRemovedFromMenuStack();
 };
 
-bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
+bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* spcurrMenu)
 {
     void* found;
-    bool bMenuWasOpen = UI_GetMenuOpen_BSTArrayIterator(this, item->pObject, &found);
+    bool bMenuWasOpen = UI_GetMenuOpen_BSTArrayIterator(this, spcurrMenu->pObject, &found);
     if (bMenuWasOpen)
     {
         BSReadWriteLock_LockForWrite(&MenuStackRWLock);
         uint8_t** arr = &MenuStack_pBuffer;
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
-        ItemBase* b = item->pObject;
+        ItemBase* b = spcurrMenu->pObject;
         reinterpret_cast<IMenu*>(b)->OnRemovedFromMenuStack();
         UI_OnMenuStackChanged(this);
     }
-    if (item->pObject)
+    if (spcurrMenu->pObject)
     {
-        Scaleform_RefCountImpl_Release(item->pObject);
+        Scaleform_RefCountImpl_Release(spcurrMenu->pObject);
     }
     return bMenuWasOpen;
 }
@@ -2680,14 +2680,14 @@ ObjectSlot* Scaleform_Ptr_IMenu_ctor_UI(ObjectSlot* destination, ObjectSlot* src
 // @f4 0x142045b40  bscore/BSTArray.inl:1352
 void Scaleform_RefCountImpl_AddRef(void *value);
 
-void BSTArray_ConstructItems_Ptr(void *object, uint32_t index, uint32_t count,
+void BSTArray_ConstructItems_Ptr(void *object, uint32_t aiStartIndex, uint32_t aiCount,
                    void **source) {
   void **destination =
-      *reinterpret_cast<void ***>(static_cast<char *>(object) + 8) + index;
-  if (count == 0) {
+      *reinterpret_cast<void ***>(static_cast<char *>(object) + 8) + aiStartIndex;
+  if (aiCount == 0) {
     return;
   }
-  uint64_t remaining = count;
+  uint64_t remaining = aiCount;
   do {
     if (destination) {
       void *value = *source;
@@ -3201,10 +3201,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Scaleform(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_Scaleform(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3547,7 +3547,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::CloseAllMenusFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_UIMenuEntry(F& functor);
+    void BSTScatterTableBase_ForEachImpl_UIMenuEntry(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -3567,7 +3567,7 @@ struct CloseAllMenusFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void MenuTable::BSTScatterTableBase_ForEachImpl_UIMenuEntry<CloseAllMenusFunctor>(CloseAllMenusFunctor& functor)
+void MenuTable::BSTScatterTableBase_ForEachImpl_UIMenuEntry<CloseAllMenusFunctor>(CloseAllMenusFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -3586,7 +3586,7 @@ void MenuTable::BSTScatterTableBase_ForEachImpl_UIMenuEntry<CloseAllMenusFunctor
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);

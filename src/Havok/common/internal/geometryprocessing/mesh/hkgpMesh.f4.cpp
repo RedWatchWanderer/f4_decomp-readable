@@ -4085,15 +4085,15 @@ struct hkcdTreeQueries
                        const typename TreeA::NodeContext* firstContext, const typename TreeB::NodeContext* secondContext);
 
     template <class TreeA, class TreeB, class Collector>
-    static void allPairs(const TreeA& first, const TreeB& second, Collector& collector);
+    static void allPairs(const TreeA& treeA, const TreeB& treeB, Collector& query);
 };
 
 // src: PC_PDB_2019 0x1419579c0
 template <template <int, class> class Stack, int Capacity, int Flags>
 template <class TreeA, class TreeB, class Collector>
-void hkcdTreeQueries<Stack, Capacity, Flags>::allPairs(const TreeA& treeA, const TreeB& treeB, Collector& collector)
+void hkcdTreeQueries<Stack, Capacity, Flags>::allPairs(const TreeA& treeA, const TreeB& treeB, Collector& query)
 {
-    AllPairsWrapper<Collector> wrapper = {collector};
+    AllPairsWrapper<Collector> wrapper = {query};
     Stack<Capacity, SlotPair<TreeA, TreeB> > stack;
     binary(false, treeA, treeB, stack, wrapper, 0, 0);
 }

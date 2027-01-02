@@ -84,9 +84,9 @@ struct Holder {
 };
 
 // Reports entry 11 as "GlobalVariable".  src: STRING "GlobalVariable"
-void GameScript_BindTESGlobalTypeToScript(Holder* holder)
+void GameScript_BindTESGlobalTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(11, "GlobalVariable");
+    apVM->pPtr->RegisterObjectType(11, "GlobalVariable");
 }
 
 // @f4 0x1413f0cf0  game/script/bindings/BGSTESGlobalBindings.cpp:45

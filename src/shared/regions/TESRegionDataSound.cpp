@@ -80,16 +80,16 @@ static inline void ReadQuad(Quad* dst, BSStreamer::ScrapStreamer* stream)
     dst->b3 = *stream->pLoc++;
 }
 
-void TESRegionSound_LoadFrom(Record* out, BSStreamer::ScrapStreamer* stream)
+void TESRegionSound_LoadFrom(Record* out, BSStreamer::ScrapStreamer* arStreamer)
 {
     union {
         uint32_t value;
         Quad quad;
     } head;
     head.value = 0;
-    ReadQuad(&head.quad, stream);
-    ReadQuad(&out->uiFlags, stream);
-    ReadQuad(&out->fChance, stream);
+    ReadQuad(&head.quad, arStreamer);
+    ReadQuad(&out->uiFlags, arStreamer);
+    ReadQuad(&out->fChance, arStreamer);
     out->pSound = head.value;
 }
 

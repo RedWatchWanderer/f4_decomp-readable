@@ -306,9 +306,9 @@ struct Holder {
 };
 
 // Reports entry 26 as "Scroll".  src: STRING "Scroll"
-void GameScript_BindScrollItemTypeToScript(Holder* holder)
+void GameScript_BindScrollItemTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(26, "Scroll");
+    apVM->pPtr->RegisterObjectType(26, "Scroll");
 }
 
 // @f4 0x1413e5fc0  bsmain/BSQueuedResourceCollection.h:216

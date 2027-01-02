@@ -374,17 +374,17 @@ struct hknpValidateTriggerEventCommand
     uint32_t unk04;
     uint32_t id0;
     uint32_t id1;
-    void printCommand(hknpWorld* unused, void* stream) const;
+    void printCommand(hknpWorld* world, void* out) const;
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void hknpValidateTriggerEventCommand::printCommand(hknpWorld* unused, void* stream) const
+void hknpValidateTriggerEventCommand::printCommand(hknpWorld* world, void* out) const
 {
     uint32_t id1 = this->id1;
     uint32_t id0 = this->id0;
-    void* result = hkOstream_operator_shl_char_2(stream, "hknpValidateTriggerEventCommand id[0]=");
+    void* result = hkOstream_operator_shl_char_2(out, "hknpValidateTriggerEventCommand id[0]=");
     result = hkOstream_operator_shl_uint(result, id0);
     result = hkOstream_operator_shl_char_2(result, " id[1]=");
     hkOstream_operator_shl_uint(result, id1);

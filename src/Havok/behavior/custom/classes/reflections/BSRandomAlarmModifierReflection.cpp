@@ -6,10 +6,10 @@
 
 void BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSRandomAlarmModifier(void* apThis)
+void finishLoadedObjectBSRandomAlarmModifier(void* p)
 {
-	if (apThis)
-		BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df2150  Havok/behavior/custom/classes/reflections/BSRandomAlarmModifierReflection.cpp:152

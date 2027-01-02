@@ -376,15 +376,15 @@ void Object::HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor)
 // @f4 0x140a22e40  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDComponentBase_lambda_0c82993f_ctor(const Handle32& other);
+    Handle32& HUDComponentBase_lambda_0c82993f_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDComponentBase_lambda_0c82993f_ctor(const Handle32& other)
+Handle32& Handle32::HUDComponentBase_lambda_0c82993f_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 

@@ -277,7 +277,7 @@ NiTexture* NiTexture_CreateEmpty(const FixedString* name, uint32_t flags, uint32
 void* BSGraphics_Renderer_CreateTextureFromBuffer(RendererTextures* textures, uint32_t width, uint32_t height, const void* pixels, bool a, bool b, uint32_t format, uint32_t usage, bool c);
 
 // Reads one level of an image into scrap memory and wraps it in a new renderer texture.
-void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
+void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* aspTexture, BGSSaveLoadFile* apFile, uint32_t aiOffset, uint32_t aiWidth, uint32_t aiHeight, int type, uint32_t aeUsage)
 {
     BGSSaveLoadFile_SeekSet(apFile, aiOffset);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -293,7 +293,7 @@ void BGSSaveLoadHeader_LoadScreenshot(NiPointer_NiTexture* out, BGSSaveLoadFile*
         BSFixedString_dtor(&name);
     }
     psrctex->pRendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, aiWidth, aiHeight, pixels, false, false, aeUsage, BSGraphics::FORMAT_R8G8B8A8_UNORM, false);
-    *out = psrctex;
+    *aspTexture = psrctex;
     ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pixels);
 }
 }   // namespace ns_BGSSaveLoadHeader_LoadScreenshot

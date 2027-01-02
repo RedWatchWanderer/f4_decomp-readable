@@ -709,17 +709,17 @@ struct RangeSet
     uint64_t unk60;
     uint32_t SegmentArray_iSize;
 
-    bool CombatCoverReservation_CheckOffset(float center, float width);
+    bool CombatCoverReservation_CheckOffset(float afOffset, float afWidth);
 };
 
 // Returns true when the span around center fits inside one unowned entry; an empty set accepts anything.
-bool RangeSet::CombatCoverReservation_CheckOffset(float center, float width)
+bool RangeSet::CombatCoverReservation_CheckOffset(float afOffset, float afWidth)
 {
     uint32_t count = this->SegmentArray_iSize;
     bool bresult = (count == 0);
     for (uint32_t i = 0; i < count; ++i) {
         RangeEntry& entry = SegmentArray_pBuffer[i];
-        if (entry.owner == 0 && entry.Fits(center, width))
+        if (entry.owner == 0 && entry.Fits(afOffset, afWidth))
             return true;
     }
     return bresult;
@@ -974,7 +974,7 @@ void* CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cde
 }   // namespace ns_CombatCoverMap_lambda_37417139_operator_enum_BSContainer_ForEachResult_cdecl_CombatCoverSegment_ptr64
 
 // @f4 0x141005b60  game/ai/combat/CombatCoverMap.cpp:758
-void* CombatCoverMap_lambda_96b28801_ctor(void** self, void* value) { *self = value; return self; }
+void* CombatCoverMap_lambda_96b28801_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x141005b70  game/ai/combat/CombatCoverMap.cpp:758
 namespace ns_CombatCoverMap_lambda_96b28801_operator_call {
@@ -1062,9 +1062,9 @@ bool CombatCoverMap_lambda_537e6419_operator_call(unsigned int* apValue, layout:
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatCoverMap_lambda_56edf268_operator_call(void*, void** handle)
+bool CombatCoverMap_lambda_56edf268_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

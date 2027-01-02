@@ -776,12 +776,12 @@ struct OwnedObjectArray
     uint32_t allocationFlags;
     uint32_t count;
 
-    void BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorage);
+    void BSTArray_Clear_HUDFloatingQuestMarkers(bool abFreeMemory);
 };
 
 void BSTArrayHeapAllocator_Deallocate(OwnedObjectArray* array);
 
-void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorage)
+void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool abFreeMemory)
 {
     OwnedObject** entry = entries;
     if (entry)
@@ -797,7 +797,7 @@ void OwnedObjectArray::BSTArray_Clear_HUDFloatingQuestMarkers(bool releaseStorag
             while (--remaining);
         }
 
-        if (releaseStorage)
+        if (abFreeMemory)
         {
             BSTArrayHeapAllocator_Deallocate(this);
         }

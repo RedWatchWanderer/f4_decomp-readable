@@ -692,17 +692,17 @@ struct Node {
     uint64_t unk20;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_StringDataPtr(void** containerPtr, uint32_t* keyPtr, uint64_t index)
+int64_t Scaleform_HashSetBase_findIndexCore_StringDataPtr(void** containerPtr, uint32_t* key, uint64_t hashValue)
 {
     Node* nodes = (Node*)*containerPtr;
-    int64_t result = index;
+    int64_t result = hashValue;
 
     Node* node = (Node*)((uint8_t*)nodes + (result * 5 + 2) * 8);
-    if (node->next != -2 && node->key == index)
+    if (node->next != -2 && node->key == hashValue)
     {
         for (;;)
         {
-            if (node->key == index && node->value == *keyPtr)
+            if (node->key == hashValue && node->value == *key)
                 return result;
 
             int64_t next = node->next;
@@ -1060,9 +1060,9 @@ struct Offset {
     uint64_t operator-(uint64_t base) const { return base - value; }
 };
 
-InlineStorage* Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree_ctor(InlineStorage* self, void* allocator)
+InlineStorage* Scaleform_StackMemPool_512_8_Scaleform_MemPoolImmediateFree_ctor(InlineStorage* self, void* pheap)
 {
-    self->pHeap = allocator;
+    self->pHeap = pheap;
     Offset buffer = { (((uint64_t)self + 7) & ~7ULL) + 8 };
     self->BuffPtr = (void*)buffer.value;
     self->BuffSize = (void*)(buffer - (uint64_t)self + 0x208);
@@ -4167,21 +4167,21 @@ void MsgFormat::AddStringRecord(const StringDataPtr& str)
 int Scaleform_UTF8Util_GetEncodeCharSize(uint32_t codepoint);
 void Scaleform_UTF8Util_EncodeChar(char* dest, uint64_t* outLength, uint32_t codepoint);
 
-char* Scaleform_AppendCharLeft(char* buffer, char* end, uint32_t codepoint)
+char* Scaleform_AppendCharLeft(char* buff, char* value_ptr, uint32_t ucs_char)
 {
-    if (codepoint != 0)
+    if (ucs_char != 0)
     {
-        int length = Scaleform_UTF8Util_GetEncodeCharSize(codepoint);
-        char* start = end - length;
-        if (buffer > start)
+        int length = Scaleform_UTF8Util_GetEncodeCharSize(ucs_char);
+        char* start = value_ptr - length;
+        if (buff > start)
             return 0;
 
         uint64_t written = 0;
-        Scaleform_UTF8Util_EncodeChar(start, &written, codepoint);
-        end = start;
+        Scaleform_UTF8Util_EncodeChar(start, &written, ucs_char);
+        value_ptr = start;
     }
 
-    return end;
+    return value_ptr;
 }
 
 // @f4 0x1421b6820  Scaleform/kernel/SF_MsgFormat.cpp:1380

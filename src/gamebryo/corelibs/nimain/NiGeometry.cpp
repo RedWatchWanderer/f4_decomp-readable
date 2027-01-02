@@ -1716,11 +1716,11 @@ inline BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* Find(BSTScatterT
 }
 
 // Inserts or updates an entry in a chained scatter table.
-bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries, uint32_t auiHashValue, const uint32_t* aKey, const VertexDist* aValue)
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* apTable, uint32_t auiHashValue, const uint32_t* aKey, const VertexDist* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* slot = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* slot = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!slot->pNext) {
             Fill(slot, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1731,11 +1731,11 @@ bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* fresh = BSTScatterTableKernel_GetNewEntry_NiGeometry(table, entries);
+                BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* fresh = BSTScatterTableKernel_GetNewEntry_NiGeometry(table, apTable);
                 if (fresh) {
                     uint32_t occupantHash;
                     BSCRC32_GenerateCRC_2(&occupantHash, slot->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* pcoll = &entries[size_t(occupantHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* pcoll = &apTable[size_t(occupantHash) & (table->uiSize - 1)];
                     if (slot == pcoll) {
                         Fill(fresh, slot->pNext, aKey, aValue);
                         slot->pNext = fresh;
@@ -2363,20 +2363,20 @@ namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHe
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiGeometry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiGeometry(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiGeometry(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

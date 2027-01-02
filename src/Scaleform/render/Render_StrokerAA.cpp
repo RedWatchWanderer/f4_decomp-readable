@@ -2046,9 +2046,9 @@ struct StrokerAA
 }
 }
 
-void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
-    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->Tolerance = src[1];
-    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->IntersectionEpsilon = src[3];
+void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* param) {
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->Tolerance = param[1];
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->IntersectionEpsilon = param[3];
 }
 
 // @f4 0x14238aba0  Scaleform/render/Render_StrokerAA.cpp:1444

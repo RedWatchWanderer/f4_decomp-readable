@@ -303,16 +303,16 @@ struct Cls_141b976f0 {
     void* m_spControllers;
 };
 
-extern "C" bool NiObjectNET_IsEqual(Cls_141b976f0* self, Cls_141b976f0* other)
+extern "C" bool NiObjectNET_IsEqual(Cls_141b976f0* self, Cls_141b976f0* pkObject)
 {
-    if (!NiObject_IsEqual(self, other)) {
+    if (!NiObject_IsEqual(self, pkObject)) {
         return false;
     }
-    if (self->m_kName != other->m_kName) {
+    if (self->m_kName != pkObject->m_kName) {
         return false;
     }
     void* pkControl0 = self->m_spControllers;
-    void* pkControl1 = other->m_spControllers;
+    void* pkControl1 = pkObject->m_spControllers;
     int ebp;
     if (pkControl0 != nullptr) {
         ebp = NiTimeController_ItemsInList(pkControl0);
@@ -434,17 +434,17 @@ extern void NiExtraData_SetName(NamedEntry* entry, const char* const* name);
 extern bool NiObjectNET_InsertExtraData(void* registry, NamedEntry* entry);
 
 // description (ours): (names an unnamed entry, or checks its name agrees, before adding it)
-bool NiObjectNET_AddExtraData(void* registry, const char* const* name, NamedEntry* entry)
+bool NiObjectNET_AddExtraData(void* registry, const char* const* kKey, NamedEntry* pkExtra)
 {
-    if (!BSFixedString_QLength(name))
+    if (!BSFixedString_QLength(kKey))
         return false;
-    if (!entry)
+    if (!pkExtra)
         return false;
-    if (!BSFixedString_QLength(NiExtraData_GetName(entry)))
-        NiExtraData_SetName(entry, name);
-    else if (*name != *NiExtraData_GetName(entry))
+    if (!BSFixedString_QLength(NiExtraData_GetName(pkExtra)))
+        NiExtraData_SetName(pkExtra, kKey);
+    else if (*kKey != *NiExtraData_GetName(pkExtra))
         return false;
-    return NiObjectNET_InsertExtraData(registry, entry);
+    return NiObjectNET_InsertExtraData(registry, pkExtra);
 }
 
 // @f4 0x141b978c0  gamebryo/corelibs/nimain/NiObjectNET.cpp:177
@@ -577,16 +577,16 @@ public:
     NiTimeController* m_spControllers;
     NiExtraDataContainer* pExtra;
 
-    bool RemoveExtraData(const BSFixedString& key);
+    bool RemoveExtraData(const BSFixedString& kKey);
 };
 
 
 // src: PC_PDB_2019 0x141b97a60
-bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
+bool NiObjectNET::RemoveExtraData(const BSFixedString& kKey)
 {
-    if (!key.QLength())
+    if (!kKey.QLength())
         return false;
-    return pExtra ? pExtra->RemoveExtra(key) : false;
+    return pExtra ? pExtra->RemoveExtra(kKey) : false;
 }
 
 // @f4 0x141b97ae0  gamebryo/corelibs/nimain/NiObjectNET.cpp:253
@@ -885,19 +885,19 @@ public:
     Child_141b97e70* m_spControllers;       // 0x18
     Other_141b97e70* pExtra;       // 0x20
 
-    void NiObjectNET_ProcessClone(NiCloningProcess* cloning);
+    void NiObjectNET_ProcessClone(NiCloningProcess* kCloning);
 };
 
 void NiObject_ProcessClone(NiProperty* self, NiCloningProcess* cloning);
 void NiExtraDataContainer_ProcessClone(Other_141b97e70* other, NiCloningProcess* cloning);
 
-void NiProperty::NiObjectNET_ProcessClone(NiCloningProcess* cloning)
+void NiProperty::NiObjectNET_ProcessClone(NiCloningProcess* kCloning)
 {
-    NiObject_ProcessClone(this, cloning);
+    NiObject_ProcessClone(this, kCloning);
     if (pExtra)
-        NiExtraDataContainer_ProcessClone(pExtra, cloning);
+        NiExtraDataContainer_ProcessClone(pExtra, kCloning);
     if (m_spControllers)
-        m_spControllers->ProcessClone(cloning);
+        m_spControllers->ProcessClone(kCloning);
 }
 
 // @f4 0x141b97ec0  gamebryo/corelibs/nimain/NiObjectNET.cpp:485

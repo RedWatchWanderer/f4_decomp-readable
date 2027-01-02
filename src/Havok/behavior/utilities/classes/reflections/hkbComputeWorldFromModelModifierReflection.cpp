@@ -11,10 +11,10 @@
 
 void hkbComputeWorldFromModelModifier_ctor(void* apThis);
 
-void finishLoadedObjecthkbComputeWorldFromModelModifier(void* apThis)
+void finishLoadedObjecthkbComputeWorldFromModelModifier(void* p)
 {
-	if (apThis)
-		hkbComputeWorldFromModelModifier_ctor(apThis);
+	if (p)
+		hkbComputeWorldFromModelModifier_ctor(p);
 }
 
 // @f4 0x141dede70  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:97

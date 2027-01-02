@@ -386,9 +386,9 @@ BGSPrimitiveSphere* BGSPrimitiveSphere_ctor(BGSPrimitiveSphere* apThis)
 extern NiColorA BGSPrimitive_Color;
 
 
-void BGSPrimitiveSphere::SetColor(const NiColorA& color)
+void BGSPrimitiveSphere::SetColor(const NiColorA& aColor)
 {
-    BGSPrimitive_Color = color;
+    BGSPrimitive_Color = aColor;
 }
 
 // @f4 0x1401bcb90  shared/misc/BGSPrimitive.cpp:568

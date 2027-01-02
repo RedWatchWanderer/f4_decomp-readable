@@ -956,17 +956,17 @@ namespace hkcdSimdTreeUtils
 	unsigned int updateNmpAndPush(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp);
 
 	template <>
 	unsigned int updateNmpAndPush<7>(
 		unsigned int*& stack,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
+		const hkcdSimdTree::TransposedAabb* __restrict aabb,
 		hkcdSimdTree::TransposedAabb* __restrict nmp)
 	{
-		updateNmp<15 ^ 7>(node, query, nmp);
+		updateNmp<15 ^ 7>(node, aabb, nmp);
 		if (7 & 1) { *stack++ = node->getChildData<0>(); }
 		if (7 & 2) { *stack++ = node->getChildData<1>(); }
 		if (7 & 4) { *stack++ = node->getChildData<2>(); }

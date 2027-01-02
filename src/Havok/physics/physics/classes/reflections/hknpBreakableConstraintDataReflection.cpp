@@ -10,10 +10,10 @@
 
 void hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpBreakableConstraintData(void* apThis)
+void finishLoadedObjecthknpBreakableConstraintData(void* p)
 {
-	if (apThis)
-		hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpBreakableConstraintData_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e03cf0  Havok/physics/physics/classes/reflections/hknpBreakableConstraintDataReflection.cpp:73

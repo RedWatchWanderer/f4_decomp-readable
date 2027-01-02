@@ -1258,9 +1258,9 @@ void Interface3D_Renderer_RenderPreAA(UnkSwitchTarget* auiDestTarget)
 
 // @f4 0x140ae6c70  game/interface/Interface3DRenderer.cpp:1437
 extern void Interface3D_Renderer_RenderAll(void* context, bool flag);
-void Interface3D_Renderer_RenderPostAA(void* context)
+void Interface3D_Renderer_RenderPostAA(void* auiDestTarget)
 {
-    Interface3D_Renderer_RenderAll(context, true);
+    Interface3D_Renderer_RenderAll(auiDestTarget, true);
 }
 
 // @f4 0x140ae6c80  game/interface/Interface3DRenderer.cpp:1500
@@ -3256,9 +3256,9 @@ struct KeyedFixedString
     BSFixedString astrName;  // 08
 };
 
-KeyedFixedString::KeyedFixedString(const void* key, const BSFixedString& name) :
-    pr(key),
-    astrName(name)
+KeyedFixedString::KeyedFixedString(const void* _Pr, const BSFixedString& _AstrName) :
+    pr(_Pr),
+    astrName(_AstrName)
 {
 }
 }   // namespace ns_Interface3DRenderer_lambda_2487eac1_ctor

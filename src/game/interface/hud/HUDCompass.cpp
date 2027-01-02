@@ -290,15 +290,15 @@ struct HUDCompass {
 extern void HUDComponentBase_UpdateHUDMode(HUDCompass*, CompassMarkerList*);
 extern const CompassMarker* HUDMode_QSitWaitMode();
 
-void HUDCompass_UpdateHUDMode(HUDCompass* compass, CompassMarkerList* markers)
+void HUDCompass_UpdateHUDMode(HUDCompass* compass, CompassMarkerList* arModesA)
 {
-    HUDComponentBase_UpdateHUDMode(compass, markers);
+    HUDComponentBase_UpdateHUDMode(compass, arModesA);
     const CompassMarker* current = HUDMode_QSitWaitMode();
 
     const uint32_t missing = UINT32_MAX;
     uint32_t found = missing;
-    for (uint32_t index = 0; index < markers->count.size && found == missing; ++index) {
-        void* const* entries = static_cast<void* const*>(markers->entries.data);
+    for (uint32_t index = 0; index < arModesA->count.size && found == missing; ++index) {
+        void* const* entries = static_cast<void* const*>(arModesA->entries.data);
         if (entries[index] == current->ModeString)
             found = index;
     }
@@ -1029,10 +1029,10 @@ extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLo
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingLongSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent, argument);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent, aArg1);
     }
 }
 

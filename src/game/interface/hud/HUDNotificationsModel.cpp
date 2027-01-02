@@ -3652,13 +3652,13 @@ struct SearchArray
     uint32_t iSize;
 };
 
-bool IsInArray_BSTEventSink_HUDObjectiveDisplayEvent(SearchArray* array, SearchValue* target)
+bool IsInArray_BSTEventSink_HUDObjectiveDisplayEvent(SearchArray* arArray, SearchValue* arValue)
 {
-    uint32_t count = array->iSize;
+    uint32_t count = arArray->iSize;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->pBuffer[i] == target->value)
+        if (arArray->pBuffer[i] == arValue->value)
             found = (int)i;
     }
     return found != -1;

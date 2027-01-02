@@ -8,10 +8,10 @@
 
 void BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSComputeAddBoneAnimModifier(void* apThis)
+void finishLoadedObjectBSComputeAddBoneAnimModifier(void* p)
 {
-	if (apThis)
-		BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSComputeAddBoneAnimModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0ea0  Havok/behavior/custom/classes/reflections/BSComputeAddBoneAnimModifierReflection.cpp:152

@@ -162,25 +162,25 @@ struct Source;
 struct ControlMap
 {
     bool ControlMap_DoRemapButton(const void* source, uint32_t pass, uint32_t limit, Scratch* scratch, uint32_t* next);
-    bool ControlMap_RemapButton(Source* source, uint32_t pass, int limit);
+    bool ControlMap_RemapButton(Source* aEventID, uint32_t aeDevice, int aiButtonID);
 };
 
 // Runs one pass over the source.  For passes 0 and 1 a successful run is followed by the opposite pass, and
 // then by a pass over whatever that left in the scratch buffer.
-bool ControlMap::ControlMap_RemapButton(Source* aEventID, uint32_t pass, int aiButtonID)
+bool ControlMap::ControlMap_RemapButton(Source* aEventID, uint32_t aeDevice, int aiButtonID)
 {
     Scratch nameMatch;
     BSFixedString_ctor(&nameMatch);
     uint32_t iIDMatch = 0xFF;
     bool bsuccess;
-    if (pass > 1)
+    if (aeDevice > 1)
     {
-        bsuccess = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &iIDMatch);
+        bsuccess = ControlMap_DoRemapButton(aEventID, aeDevice, aiButtonID, &nameMatch, &iIDMatch);
     }
     else
     {
-        uint32_t other = pass == 0;
-        bsuccess = ControlMap_DoRemapButton(aEventID, pass, aiButtonID, &nameMatch, &iIDMatch);
+        uint32_t other = aeDevice == 0;
+        bsuccess = ControlMap_DoRemapButton(aEventID, aeDevice, aiButtonID, &nameMatch, &iIDMatch);
         if (bsuccess)
         {
             ControlMap_DoRemapButton(aEventID, other, 0xFF, &nameMatch, &iIDMatch);
@@ -2117,9 +2117,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* value)
+uint32_t BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
 {
-	return array->PushBack(*value);
+	return array->PushBack(*aValue);
 }
 
 // @f4 0x141b2b550  bscore/BSTArray.inl:731

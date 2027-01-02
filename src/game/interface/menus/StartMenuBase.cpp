@@ -753,22 +753,22 @@ struct ClipList
 
 struct ClipRegistry
 {
-    void StartMenuBase_SetUpPanelBackground(MovieClip* a_clip);
+    void StartMenuBase_SetUpPanelBackground(MovieClip* arPanel);
 
     unsigned char pad00[0x70];
     ClipList clips;
 };
 
-void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
+void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* arPanel)
 {
     {
         ClipList* list = &clips;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&list->allocator);
         uint32_t index = list->base.AddUninitialized(functor, list->allocator.capacity, sizeof(MovieClip*));
-        new (static_cast<MovieClip**>(list->allocator.data) + index) MovieClip*(a_clip);
+        new (static_cast<MovieClip**>(list->allocator.data) + index) MovieClip*(arPanel);
     }
-    a_clip->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, 1.0f);
-    a_clip->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
+    arPanel->BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(PLAYER_SET_COLOR, 1.0f);
+    arPanel->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
 }
 
 // @f4 0x140bbe2b0  bsmain/BSQueuedResourceCollection.h:216

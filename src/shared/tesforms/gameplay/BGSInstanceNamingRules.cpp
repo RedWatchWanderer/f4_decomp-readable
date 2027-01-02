@@ -886,20 +886,20 @@ public:
     virtual void v14();
     virtual void v15();
     virtual void v16();
-    virtual void SaveGame(void* stream);
+    virtual void SaveGame(void* apSaveGameBuffer);
 
     char pad08[0x110];
     BSTArrayHeapAllocator storage;
     BSTArrayBase countInfo;
 };
-void BGSInstanceNamingRules::SaveGame(void* stream)
+void BGSInstanceNamingRules::SaveGame(void* apSaveGameBuffer)
 {
     BSTArrayHeapAllocator* arr = &storage;
     uint32_t saveGameArrayCount = arr ? countInfo.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue(stream, saveGameArrayCount);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
     size_t offset = 0;
     for (uint32_t i = 0; i < saveGameArrayCount; ++i, offset += sizeof(void*))
-        BGSSaveGameBuffer_SaveFormID_TESForm(stream, *reinterpret_cast<void**>(static_cast<char*>(storage.data) + offset), 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(static_cast<char*>(storage.data) + offset), 0);
 }
 
 // @f4 0x1402d34a0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:417
@@ -2152,17 +2152,17 @@ struct EventGroups
         return iterator;
     }
 
-    uint32_t BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& event);
+    uint32_t BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& functor);
 };
 
-uint32_t EventGroups::BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& event)
+uint32_t EventGroups::BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& functor)
 {
     const uint32_t length = iSize;
     EventGroupEntry* begin = GetIterator(0, length);
     EventGroupEntry* end = GetIterator(length, length);
     for (; begin != end; ++begin)
     {
-        begin->group.Visit(*event.__this);
+        begin->group.Visit(*functor.__this);
     }
     return BSContainer::Continue;
 }

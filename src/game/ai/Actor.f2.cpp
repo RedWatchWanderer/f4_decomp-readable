@@ -819,11 +819,11 @@ struct WeightHolder
 };
 
 // Returns key's share of the total weight, or 1.0 when the total is zero.
-float Actor_GetActorValuePercentage(WeightHolder *holder, const ActorValueInfo *key)
+float Actor_GetActorValuePercentage(WeightHolder *holder, const ActorValueInfo *arInfo)
 {
     float fbaseval = holder->table.GetPermanentActorValue();
     if (fbaseval != 0.0f)
-        return holder->table.GetActorValue(key) / fbaseval;
+        return holder->table.GetActorValue(arInfo) / fbaseval;
     return 1.0f;
 }
 
@@ -4242,7 +4242,7 @@ private:
 
 class Actor {
 public:
-    bool IsPointInCurrentAimCone(const NiPoint3& point) const;
+    bool IsPointInCurrentAimCone(const NiPoint3& arPoint) const;
 
 private:
     float GetHeading() const { return vtable->GetHeading(this); }
@@ -4259,9 +4259,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x140dab730
-bool Actor::IsPointInCurrentAimCone(const NiPoint3& point) const
+bool Actor::IsPointInCurrentAimCone(const NiPoint3& arPoint) const
 {
-    const NiPoint3 vec = point - location;
+    const NiPoint3 vec = arPoint - location;
     float fheadingDelta;
     if (vec.x == 0.0f && vec.y == 0.0f) {
         fheadingDelta = 0.0f;

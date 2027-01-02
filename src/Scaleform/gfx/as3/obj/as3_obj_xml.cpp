@@ -926,7 +926,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_toLocaleStringProto(const Scaleform::
 // @f4 0x14215a5b0  Scaleform/gfx/as3/obj/as3_obj_object.cpp:345
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void* a, void* b);
 
-void Scaleform_GFx_AS3_Instances_fl_Object_valueOfProto(void* unused1, void* unused2, void* _this, void* result, unsigned int argc,
+void Scaleform_GFx_AS3_Instances_fl_Object_valueOfProto(void* ti, void* vm, void* _this, void* result, unsigned int argc,
     const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_AS3_Value_Assign_AS3_All(result, _this);
@@ -970,11 +970,11 @@ void* Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(void* source, 
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_toLocaleStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
+void Scaleform_GFx_AS3_Instances_fl_Array_toLocaleStringProto(void* ti, void* vm, Value* _this, void* result, unsigned int argc,
     const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_ASStringNode* local;
-    void* value = Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(source->unk10, &local);
+    void* value = Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(_this->unk10, &local);
     Scaleform_GFx_AS3_Value_Assign_ASString(result, value);
     Scaleform_GFx_ASStringNode* object = local;
     if (--object->refCount == 0)
@@ -2444,28 +2444,28 @@ void Scaleform_GFx_AS3_Convert_int_Scaleform_GFx_AS3_Value(int& to, const Scalef
 // @f4 0x14215d240  Scaleform/gfx/as3/as3_marshalling.h:1209
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Convert_long_Scaleform_GFx_AS3_Value(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_AS3_Convert_long_Scaleform_GFx_AS3_Value(void* vm, void* to, void* from)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Value_Convert2Int32(apArg3, &tmp, apArg2);
+    Scaleform_GFx_AS3_Value_Convert2Int32(from, &tmp, to);
 }
 
 // @f4 0x14215d260  Scaleform/gfx/as3/as3_marshalling.h:1209
 void Scaleform_GFx_AS3_Value_Convert2UInt32(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Convert_unsigned_long_Scaleform_GFx_AS3_Value(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_AS3_Convert_unsigned_long_Scaleform_GFx_AS3_Value(void* vm, void* to, void* from)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Value_Convert2UInt32(apArg3, &tmp, apArg2);
+    Scaleform_GFx_AS3_Value_Convert2UInt32(from, &tmp, to);
 }
 
 // @f4 0x14215d280  Scaleform/gfx/as3/as3_marshalling.h:1209
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Convert_double_Scaleform_GFx_AS3_Value(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_AS3_Convert_double_Scaleform_GFx_AS3_Value(void* vm, void* to, void* from)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Value_Convert2Number(apArg3, &tmp, apArg2);
+    Scaleform_GFx_AS3_Value_Convert2Number(from, &tmp, to);
 }
 
 // @f4 0x14215d2a0  Scaleform/gfx/as3/as3_marshalling.h:1209
@@ -3165,49 +3165,49 @@ template DynAttrsSet::ConstIterator DynAttrsSet::FindAlt<Key>(const Key&) const;
 }   // namespace ns_Scaleform_HashSetBase_FindAlt_Object
 
 // @f4 0x14215d9b0  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_MethodInd(void* unused, void** slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_MethodInd(void* prcc, void** slot, void (*callback)())
 {
     if (*slot != 0)
         callback();
 }
 
 // @f4 0x14215d9c0  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_Object(void* unused, void** slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_Object(void* prcc, void** slot, void (*callback)())
 {
     if (*slot != 0)
         callback();
 }
 
 // @f4 0x14215d9d0  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_Thunk(void* unused, void** slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_Thunk(void* prcc, void** slot, void (*callback)())
 {
     if (*slot != 0)
         callback();
 }
 
 // @f4 0x14215d9e0  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_ThunkFunction(void* unused, void** slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_ThunkFunction(void* prcc, void** slot, void (*callback)())
 {
     if (*slot != 0)
         callback();
 }
 
 // @f4 0x14215d9f0  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_VTableInd(void* unused, void** slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_VTableInd(void* prcc, void** slot, void (*callback)())
 {
     if (*slot != 0)
         callback();
 }
 
 // @f4 0x14215da00  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_Scaleform_GFx_AS3_Instances_fl_XML_328(void* unused, layout::AS3_SPtr_XML* slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_Scaleform_GFx_AS3_Instances_fl_XML_328(void* prcc, layout::AS3_SPtr_XML* slot, void (*callback)())
 {
     if (slot->pObject != 0)
         callback();
 }
 
 // @f4 0x14215da10  Scaleform/gfx/as3/as3_gc.h:1468
-void Scaleform_GFx_AS3_ForEachChild_GC_XMLAttr(void* unused, layout::AS3_SPtr_XMLAttr* slot, void (*callback)())
+void Scaleform_GFx_AS3_ForEachChild_GC_XMLAttr(void* prcc, layout::AS3_SPtr_XMLAttr* slot, void (*callback)())
 {
     if (slot->pObject != 0)
         callback();
@@ -8000,13 +8000,13 @@ struct Object2
 
 void Scaleform_Alg_QuickSortSlicedSafe_CompareAsString(Object2*, int, void*, void*);
 
-void Scaleform_Alg_QuickSortSafe_CompareAsString(Object2* apArg1, Scaleform_GFx_AS3_Impl_CompareAsString* less)
+void Scaleform_Alg_QuickSortSafe_CompareAsString(Object2* arr, Scaleform_GFx_AS3_Impl_CompareAsString* less)
 {
     StackObj30 tmp;
-    void* value = apArg1->Data_Size;
+    void* value = arr->Data_Size;
     tmp.m0 = less->m0;
     tmp.UseLocale = less->UseLocale;
-    Scaleform_Alg_QuickSortSlicedSafe_CompareAsString(apArg1, 0, value, &tmp);
+    Scaleform_Alg_QuickSortSlicedSafe_CompareAsString(arr, 0, value, &tmp);
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSafe_CompareAsString
 
@@ -9418,30 +9418,30 @@ __int64 Scaleform_HashSetBase::FindIndexCore(const Scaleform::GFx::AS3::Value& k
 // @f4 0x1421628c0  Scaleform/gfx/as3/as3_marshalling.h:875
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*, void*);
 
-void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_long_ctor(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_long_ctor(void* apArg1, void* apArg2, void* to, void* from)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Value_Convert2Int32(apArg4, &tmp, apArg3, apArg4);
+    Scaleform_GFx_AS3_Value_Convert2Int32(from, &tmp, to, from);
     return apArg1;
 }
 
 // @f4 0x1421628e0  Scaleform/gfx/as3/as3_marshalling.h:907
 void Scaleform_GFx_AS3_Value_Convert2UInt32(void*, void*, void*, void*);
 
-void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_unsigned_long_ctor(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_unsigned_long_ctor(void* apArg1, void* apArg2, void* to, void* from)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Value_Convert2UInt32(apArg4, &tmp, apArg3, apArg4);
+    Scaleform_GFx_AS3_Value_Convert2UInt32(from, &tmp, to, from);
     return apArg1;
 }
 
 // @f4 0x142162900  Scaleform/gfx/as3/as3_marshalling.h:921
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*, void*);
 
-void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_double_ctor(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* Scaleform_GFx_AS3_Impl_Coerce_Scaleform_GFx_AS3_Value_double_ctor(void* apArg1, void* apArg2, void* to, void* from)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Value_Convert2Number(apArg4, &tmp, apArg3, apArg4);
+    Scaleform_GFx_AS3_Value_Convert2Number(from, &tmp, to, from);
     return apArg1;
 }
 
@@ -10545,11 +10545,11 @@ void* Scaleform_HashsetCachedNodeEntry_ctor_uint64_GFx_AS3_Value(Scaleform_Hashs
 // @f4 0x1421638c0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_NamespaceInstanceFactory_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_NamespaceInstanceFactory_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -10691,16 +10691,16 @@ struct StackObj48
 
 void Scaleform_GFx_AS3_Value_Convert2UInt32(void*, void*, Object3*, int);
 
-Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_unsigned_long_ctor(Scaleform_GFx_AS3_UnboxArgV1* apArg1, void* vm, void* result, int apArg4, void* argv, Scaleform_GFx_AS3_DefArgs1_unsigned_long* da)
+Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_unsigned_long_ctor(Scaleform_GFx_AS3_UnboxArgV1* apArg1, void* vm, void* result, int argc, void* argv, Scaleform_GFx_AS3_DefArgs1_unsigned_long* da)
 {
     StackObj48 tmp;
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
-        Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub, apArg4);
+        Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub, argc);
     }
     return apArg1;
 }
@@ -10735,16 +10735,16 @@ struct StackObj48
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, Object3*, int);
 
-Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor(Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double_ctor(Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double* apArg1, void* vm, void* result, int argc, void* argv, Object2* da)
 {
     StackObj48 tmp;
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub, apArg4);
+        Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub, argc);
     }
     return apArg1;
 }
@@ -11300,7 +11300,7 @@ struct StackObj48
 
 void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, Object3*, int);
 
-Scaleform_GFx_AS3_UnboxArgV1_bool_double* Scaleform_GFx_AS3_UnboxArgV1_bool_double_ctor(Scaleform_GFx_AS3_UnboxArgV1_bool_double* apArg1, void* vm, void* result, int apArg4, void* argv, Object2* da)
+Scaleform_GFx_AS3_UnboxArgV1_bool_double* Scaleform_GFx_AS3_UnboxArgV1_bool_double_ctor(Scaleform_GFx_AS3_UnboxArgV1_bool_double* apArg1, void* vm, void* result, int argc, void* argv, Object2* da)
 {
     StackObj48 tmp;
     apArg1->Result = result;
@@ -11308,9 +11308,9 @@ Scaleform_GFx_AS3_UnboxArgV1_bool_double* Scaleform_GFx_AS3_UnboxArgV1_bool_doub
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub, apArg4);
+        Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub, argc);
     }
     return apArg1;
 }
@@ -11607,9 +11607,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1421c2340
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_net_URLRequest(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_net_URLRequest(UnboxArgV2* self, VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -11886,7 +11886,7 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Scaleform_GFx_AS3_UnboxArgV2* apArg1, VM* vm, void* result, int argc, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
 {
     StackObj58 tmp;
     apArg1->Result = result;
@@ -11894,13 +11894,13 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Array(Scaleform_
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub2->m0 = da->_1;
-    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)argc > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
     }
@@ -15464,10 +15464,10 @@ struct PropRef
     uint64_t SlotIndex;
 };
 
-PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object(PropRef* self, void* arg, uint64_t flags)
+PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object(PropRef* self, void* _this, uint64_t flags)
 {
     self->pSI = flags | 2;
-    Scaleform_GFx_AS3_Value_ctor_Object((char*)self + 0x10, arg);
+    Scaleform_GFx_AS3_Value_ctor_Object((char*)self + 0x10, _this);
     return self;
 }
 
@@ -16462,9 +16462,9 @@ struct ValuePtrCollector
 
 extern unsigned char Scaleform_GFx_AS3_Impl_ValuePtrCollector_vftable[];
 
-ValuePtrCollector* Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor(ValuePtrCollector* apArg1, void* apArg2)
+ValuePtrCollector* Scaleform_GFx_AS3_Impl_ValuePtrCollector_ctor(ValuePtrCollector* apArg1, void* p)
 {
-    apArg1->Pairs = apArg2;
+    apArg1->Pairs = p;
     apArg1->m0 = Scaleform_GFx_AS3_Impl_ValuePtrCollector_vftable;
     return apArg1;
 }

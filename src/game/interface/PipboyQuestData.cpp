@@ -872,14 +872,14 @@ inline bool GetCount(BGSInstancedQuestObjective* entry, int32_t& value)
     return false;
 }
 
-void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestObjective* entry)
+void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestObjective* apQuestObjective)
 {
-    void* questData = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == QTYPE_MISCELLANEOUS ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
+    void* questData = PipboyQuestData_GetQuest(self, apQuestObjective && apQuestObjective->pObjective->pOwnerQuest && apQuestObjective->pObjective->pOwnerQuest->data_ucQuestType == QTYPE_MISCELLANEOUS ? PipboyQuestData_MiscQuestKeySC : PipboyKey(apQuestObjective->pObjective->pOwnerQuest, apQuestObjective->uiInstanceID));
     if (!questData)
         return;
     PipboyArray* objectiveArray = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(questData, &PipboyQuestData_ObjectiveArrayKeySC);
     int32_t bNewTarget;
-    bool hasCount = GetCount(entry, bNewTarget);
+    bool hasCount = GetCount(apQuestObjective, bNewTarget);
     for (uint32_t i = 0; i < PipboyArray_GetSize(objectiveArray); ++i)
     {
         void* child = objectiveArray->Elements_pBuffer[i];
@@ -1528,18 +1528,18 @@ struct SearchValue
     uint32_t key;
 };
 
-int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex,
+int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTTuple<TESQuest*,unsigned int>,BSTTuple<TESQuest*,unsigned int> >& arFunctor)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (object->entries[startIndex].value == target->value &&
-            object->entries[startIndex].key == target->key)
-            result = (int)startIndex;
+        if (arArray->entries[aiStartIndex].value == arValue->value &&
+            arArray->entries[aiStartIndex].key == arValue->key)
+            result = (int)aiStartIndex;
     }
     return result;
 }
@@ -1703,15 +1703,15 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (true when an element equal to *value is in the array)
-bool IsInObjectArena_BGSQuestObjective_ptr_ArrayEqualFunctor_BGSQuestObjective_ptr(SegmentedPointerArray* array, void* const* value,
+bool IsInObjectArena_BGSQuestObjective_ptr_ArrayEqualFunctor_BGSQuestObjective_ptr(SegmentedPointerArray* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<BGSQuestObjective*,BGSQuestObjective*>& arFunctor)
 {
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return true;
         ++current;
         if (current >= block->items + 32) {
@@ -2454,18 +2454,18 @@ struct Table {
 };
 
 struct Registry {
-    void BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective(const void* key, void* value);
+    void BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective(const void* aKey, void* aValue);
 
     uint64_t unk00;
     Table table;
 };
 
 // Inserts value under the 16-byte key.
-void Registry::BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective(const void* aKey, void* value) {
+void Registry::BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective(const void* aKey, void* aValue) {
     Table* target = &table;
     uint32_t hash;
     BSCRC32_GenerateCRC(&hash, aKey, 0x10, 0);
-    void* stored = value;
+    void* stored = aValue;
     target->BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(target->buckets, hash, aKey, &stored);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective
@@ -2653,11 +2653,11 @@ struct BSTScatterTableKernel
 extern void BSCRC32_GenerateCRC(uint32_t* result, const BSTScatterTableEntry* key, uint32_t size, uint32_t seed);
 
 // Inserts an entry into a chained scatter table that uses a free-slot cursor.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
-    if (entries) {
+    if (apTable) {
         uint32_t mask = table->uiSize - 1;
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & mask];
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & mask];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->pNext = table->pTerminator;
@@ -2669,7 +2669,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQ
         if (count) {
             do {
                 table->uiLastFree = (table->uiLastFree - 1) & mask;
-                BSTScatterTableEntry* candidate = &entries[table->uiLastFree];
+                BSTScatterTableEntry* candidate = &apTable[table->uiLastFree];
                 if (!candidate->pNext)
                     freeEntry = candidate;
             } while (!freeEntry);
@@ -2677,7 +2677,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQ
         }
         uint32_t residentHash;
         BSCRC32_GenerateCRC(&residentHash, phead, 0x10, 0);
-        BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+        BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
         if (phead == pcoll) {
             memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
             freeEntry->pNext = phead->pNext;

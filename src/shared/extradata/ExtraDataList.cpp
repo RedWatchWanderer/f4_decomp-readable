@@ -1986,23 +1986,23 @@ inline void* AllocateExtra(uint32_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void ExtraDataList_SetOriginalReferenceHandle(ExtraDataList* list, const ReferenceHandle& handle)
+void ExtraDataList_SetOriginalReferenceHandle(ExtraDataList* list, const ReferenceHandle& ahOrigRef)
 {
-    ReferenceHandle candidate = handle;
+    ReferenceHandle candidate = ahOrigRef;
     if (CheckOKtoStoreHandle(&candidate))
     {
         AllocationContext context;
         context.Enter(0x5e);
 
         ExtraReferenceHandles* extra = ExtraDataList_GetExtraData(list, EXTRA_REFERENCE_HANDLE);
-        if (!extra && handle.value)
+        if (!extra && ahOrigRef.value)
         {
             void* memory = AllocateExtra(sizeof(ExtraReferenceHandles));
             extra = memory ? new (memory) ExtraReferenceHandles : 0;
             ExtraDataList_AddExtra(list, extra);
         }
         if (extra)
-            extra->handle = handle;
+            extra->handle = ahOrigRef;
 
         context.Leave();
     }
@@ -3985,17 +3985,17 @@ static ExtraAnimGraphManager* AddRef(ExtraAnimGraphManager* p)
     return p;
 }
 
-bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager** out)
+bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager** arReturnedAnimGraphManager)
 {
     ExtraAnimGraphManager* pextra = ExtraDataList_GetExtraData(owner, EXTRA_HAVOKANIM);
     ExtraAnimGraphManager* local = nullptr;
     if (pextra)
         ExtraAnimGraphManager_QAnimationGraphManager(pextra, &local);
 
-    ExtraAnimGraphManager* old = *out;
+    ExtraAnimGraphManager* old = *arReturnedAnimGraphManager;
     if (local != old)
     {
-        *out = AddRef(local);
+        *arReturnedAnimGraphManager = AddRef(local);
         if (old)
         {
             if (_InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0)
@@ -4003,7 +4003,7 @@ bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager**
         }
     }
 
-    bool result = (*out != nullptr);
+    bool result = (*arReturnedAnimGraphManager != nullptr);
     ExtraAnimGraphManager* dying = local;
     if (dying)
     {
@@ -7198,11 +7198,11 @@ struct Functor {
     void* pChild;
 };
 
-void* ExtraDataList_GetLinkedRefChild(ExtraDataList* self, BGSKeyword* a, TESObjectREFR* apFindAfter)
+void* ExtraDataList_GetLinkedRefChild(ExtraDataList* self, BGSKeyword* apKeyword, TESObjectREFR* apFindAfter)
 {
     Functor func;
     func.vtbl = SearchLinkedRefChildrenFunctor_vftable;
-    func.pKeyword = a;
+    func.pKeyword = apKeyword;
     func.pFindAfter = apFindAfter;
     func.pChild = nullptr;
     void* p = ExtraDataList_GetExtraData(self, 0x51);
@@ -11439,23 +11439,23 @@ struct AllocationContextScope
 };
 
 // Stores the editor identifier in the list's type-6 record, creating the record when missing; a null name removes it.
-void ExtraDataList_SetEditorID(ExtraDataList* list, const char* name)
+void ExtraDataList_SetEditorID(ExtraDataList* list, const char* apEditorID)
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    if (name)
+    if (apEditorID)
     {
         ExtraEditorID* extra = ExtraDataList_GetExtraData(list, EXTRA_EDITOR_ID);
         if (extra)
         {
             BSFixedString newID;
-            extra->editorID.BSFixedString_operator_assign_2(*newID.BSFixedString_ctor_char(name));
+            extra->editorID.BSFixedString_operator_assign_2(*newID.BSFixedString_ctor_char(apEditorID));
             newID.BSFixedString_dtor();
         }
         else
         {
             void* memory = AllocateExtra(sizeof(ExtraEditorID));
-            extra = memory ? ConstructEditorID(memory, name) : 0;
+            extra = memory ? ConstructEditorID(memory, apEditorID) : 0;
             ExtraDataList_AddExtra(list, extra);
         }
     }
@@ -13822,10 +13822,10 @@ bool ExtraDataList_GetPowerArmorHandle(void* self, layout::BSPointerHandle_TESOb
 
 // @f4 0x140099bd0  shared/extradata/ExtraDataList.cpp:16437
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t v)
+void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t auiPowerArmorCollisionGroup)
 {
     void* p = ExtraDataList_GetExtraData(self, EXTRA_POWER_ARMOR);
-    if (p) *(uint32_t*)((char*)p + 0x1c) = v;
+    if (p) *(uint32_t*)((char*)p + 0x1c) = auiPowerArmorCollisionGroup;
 }
 
 // @f4 0x140099c00  shared/extradata/ExtraDataList.cpp:16420

@@ -9025,14 +9025,14 @@ struct WideScatterLookupTable {
 
 // description (ours): from looking up a wide scatter-table bucket by its hashed key.
 const WideScatterLookupEntry* BSTScatterTableKernel_BSFixedString_SavedStateMachineData_GetAt(const WideScatterLookupTable* table,
-                                                    const WideScatterLookupEntry* entries,
-                                                    uint32_t hash, const uintptr_t& key)
+                                                    const WideScatterLookupEntry* apTable,
+                                                    uint32_t aHashValue, const uintptr_t& aKey)
 {
     const WideScatterLookupEntry* presult = nullptr;
-    if (entries) {
-        const WideScatterLookupEntry* pentry = &entries[hash & (table->uiSize - 1)];
+    if (apTable) {
+        const WideScatterLookupEntry* pentry = &apTable[aHashValue & (table->uiSize - 1)];
         if (pentry && pentry->pNext) {
-            const uintptr_t searchKey = key;
+            const uintptr_t searchKey = aKey;
             do {
                 if (pentry->Key == searchKey) {
                     presult = pentry;
@@ -10412,9 +10412,9 @@ unsigned char PushedSpeedContourInfo::QIsValid()
 // @f4 0x141643850  bssystem/bstfactory.h:100
 void BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(uint64_t* next, uint64_t value, uint64_t* count);
 
-bool BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper(uint64_t* object, uint64_t source, uint64_t count)
+bool BSTFactoryManager_RegisterFactory_BSAnimationGraphLoadScrapper(uint64_t* object, uint64_t arName, uint64_t apFactory)
 {
-    BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(object + 1, source, &count);
+    BSTScatterTableBase_SetAtImpl_BShkbAnimationGraph_2(object + 1, arName, &apFactory);
     return true;
 }
 

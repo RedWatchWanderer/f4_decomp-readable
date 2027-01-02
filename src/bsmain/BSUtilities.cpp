@@ -143,24 +143,24 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* root, const BSFixedString& name, bool b1, bool b2);
 };
 
-NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& aName, bool bTestScenegraph, bool abDefer) {
+NiAVObject* BSUtilities::GetObjectByName(NiAVObject* apScene, const BSFixedString& aName, bool bTestScenegraph, bool abDefer) {
     NiAVObject* pret = 0;
-    if (root) {
+    if (apScene) {
         if (aName.QLength() != 0) {
-            BSBoneMap* pboneMap = (BSBoneMap*)((NiObjectNET*)root)->GetExtraData(BSBoneMap_TagS);
+            BSBoneMap* pboneMap = (BSBoneMap*)((NiObjectNET*)apScene)->GetExtraData(BSBoneMap_TagS);
             if (!pboneMap || !pboneMap->GetBone(aName, pret)) {
-                if (root->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
+                if (apScene->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                     bool created = abDefer;
-                    pret = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(aName, created);
-                } else if (!abDefer && root->IsFadeNode() && ((NiNode*)root)->m_usCount > 0) {
-                    NiAVObject* pchild = ((NiNode*)root)->m_pChildren[0];
+                    pret = (NiAVObject*)((BSFlattenedBoneTree*)apScene)->GetOrCreateBoneNode(aName, created);
+                } else if (!abDefer && apScene->IsFadeNode() && ((NiNode*)apScene)->m_usCount > 0) {
+                    NiAVObject* pchild = ((NiNode*)apScene)->m_pChildren[0];
                     if (pchild && pchild->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                         bool created = false;
                         pret = (NiAVObject*)((BSFlattenedBoneTree*)pchild)->GetOrCreateBoneNode(aName, created);
                     }
                 }
                 if (!pret && bTestScenegraph) {
-                    return root->GetObjectByName(aName);
+                    return apScene->GetObjectByName(aName);
                 }
             }
         }
@@ -770,7 +770,7 @@ void BSUtilities_SetPersonalPath(const char* apPath)
 }
 
 // @f4 0x141c95330  bsmain/BSUtilities.cpp:563
-void* BSUtilities_lambda_0df06984_ctor(void** self, void* value) { *self = value; return self; }
+void* BSUtilities_lambda_0df06984_ctor(void** self, void* _PretVal) { *self = _PretVal; return self; }
 
 // @f4 0x141c95340  bsmain/BSUtilities.cpp:558
 namespace ns_BSUtilities_lambda_0df06984_operator_call {
@@ -969,13 +969,13 @@ struct MatrixRows
     __m128 z;
 };
 
-void NiMatrixStoreTranspose(const __m128& x, const __m128& y, const __m128& z,
-    MatrixRows& rows)
+void NiMatrixStoreTranspose(const __m128& aR0, const __m128& aR1, const __m128& aR2,
+    MatrixRows& arDest)
 {
-    const __m128 colX = _mm_load_ps(x.m128_f32);
-    const __m128 colY = _mm_load_ps(y.m128_f32);
+    const __m128 colX = _mm_load_ps(aR0.m128_f32);
+    const __m128 colY = _mm_load_ps(aR1.m128_f32);
     const __m128 colW = _mm_load_ps(DirectX_g_XMIdentityR3.m128_f32);
-    const __m128 colZ = _mm_load_ps(z.m128_f32);
+    const __m128 colZ = _mm_load_ps(aR2.m128_f32);
     const __m128 xyLow = _mm_shuffle_ps(colX, colY, 0x44);
     const __m128 xyHigh = _mm_shuffle_ps(colX, colY, 0xee);
     const __m128 v6 = _mm_shuffle_ps(colZ, colW, 0x44);
@@ -983,9 +983,9 @@ void NiMatrixStoreTranspose(const __m128& x, const __m128& y, const __m128& z,
     const __m128 rowZ = _mm_shuffle_ps(xyHigh, zwHigh, 0x88);
     const __m128 rowX = _mm_shuffle_ps(xyLow, v6, 0x88);
     const __m128 rowY = _mm_shuffle_ps(xyLow, v6, 0xdd);
-    _mm_store_ps(rows.x.m128_f32, rowX);
-    _mm_store_ps(rows.y.m128_f32, rowY);
-    _mm_store_ps(rows.z.m128_f32, rowZ);
+    _mm_store_ps(arDest.x.m128_f32, rowX);
+    _mm_store_ps(arDest.y.m128_f32, rowY);
+    _mm_store_ps(arDest.z.m128_f32, rowZ);
 }
 
 // @f4 0x141c95a70  bsgraphics/win32/BSGraphicsRenderer.inl:1401

@@ -2340,10 +2340,10 @@ static inline SlotEntry* GetSlotEntries(SlotArrayHeader* header)
     return header->heapEntries;
 }
 
-void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_PlayerActiveEffectData(SlotArrayHeader* header, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    SlotEntry* ploc = GetSlotEntries(header) + index;
-    for (uint32_t i = 0; i < count; ++i)
+    SlotEntry* ploc = GetSlotEntries(header) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCounted* object = ploc->object;
         if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)

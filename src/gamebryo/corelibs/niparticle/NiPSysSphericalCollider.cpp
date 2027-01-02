@@ -95,7 +95,7 @@ void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream&
 }   // namespace ns_NiPSysSphericalCollider_LoadBinary
 
 // @f4 0x141c79c50  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:229
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* m_pkSpawnModifier;void* field20;void* field28;void* m_pkManager;void* m_spNext;void* m_pkColliderObj;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);m_pkColliderObj=stream->NiStream_GetObjectFromLinkID();}
+struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* m_pkSpawnModifier;void* field20;void* field28;void* m_pkManager;void* m_spNext;void* m_pkColliderObj;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* kStream){NiPSysCollider_LinkObject(kStream);m_pkColliderObj=kStream->NiStream_GetObjectFromLinkID();}
 
 // @f4 0x141c79c90  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:236
 void NiPSysCollider_RegisterStreamables();

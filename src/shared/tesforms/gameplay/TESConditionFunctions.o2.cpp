@@ -741,21 +741,21 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_TESConditionFunctions(SearchArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t isize = object->count;
+    uint32_t isize = arArray->count;
     int result = -1;
-    for (; startIndex < isize; ++startIndex)
+    for (; aiStartIndex < isize; ++aiStartIndex)
     {
         if (result != -1)
             break;
         void** entries;
-        if (object->unknown000 & 0x80000000)
-            entries = &object->data;
+        if (arArray->unknown000 & 0x80000000)
+            entries = &arArray->data;
         else
-            entries = (void**)object->data;
-        if (entries[startIndex] == target->value)
-            result = startIndex;
+            entries = (void**)arArray->data;
+        if (entries[aiStartIndex] == arValue->value)
+            result = aiStartIndex;
     }
     return result;
 }
@@ -1265,9 +1265,9 @@ int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(AIProcess* owner, uint8_t 
 int AIProcess_ForEachEquippedItem_lambda_1d513bb3(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_092a8db5(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_092a8db5(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_1d513bb3(process, 0x2b, &slot);
 }
 
@@ -1562,15 +1562,15 @@ void BGSListForm::ForEachInList(GetItemCountFunctor& arFunc)
 }   // namespace ns_BGSListForm_ForEachInList_GetItemCountFunctor
 
 // @f4 0x1404dcc70  bscore/bstarrayalg.h:305
-bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions(uint8_t* arr, const uint64_t* key)
+bool IsInArray_BSTSmartPointer_TESCameraState_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_TESConditionFunctions(uint8_t* arArray, const uint64_t* arValue)
 {
-    uint32_t size = *reinterpret_cast<uint32_t*>(arr + 112);
+    uint32_t size = *reinterpret_cast<uint32_t*>(arArray + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
+        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arArray) & 0x80000000)
+            ? reinterpret_cast<const uint64_t*>(arArray + 8)
+            : *reinterpret_cast<const uint64_t* const*>(arArray + 8);
+        if (buf[i] == *arValue) {
             idx = i;
         }
     }
@@ -4824,10 +4824,10 @@ struct ScriptArrayCallbackImpl5 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_f95be250e8271d8ad375030edbfb2dd7>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Copy(const ScriptArrayCallbackImpl5* impl, void* where)
+ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Copy(const ScriptArrayCallbackImpl5* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(where);
+    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }
@@ -4961,10 +4961,10 @@ struct ScriptArrayCallbackImpl5 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_f95be250e8271d8ad375030edbfb2dd7>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Move(const ScriptArrayCallbackImpl5* impl, void* where)
+ScriptArrayCallbackImpl5* ThreadScrapFunction_f95be250_Move(const ScriptArrayCallbackImpl5* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(where);
+    ScriptArrayCallbackImpl5* copy = static_cast<ScriptArrayCallbackImpl5*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl5*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl5)));
     }

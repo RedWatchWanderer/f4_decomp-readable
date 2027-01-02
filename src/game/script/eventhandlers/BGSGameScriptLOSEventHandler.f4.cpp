@@ -1767,11 +1767,11 @@ namespace GameScript {
 
         protected:
             virtual bool Load(
-                const BSStorage& a_storage,
-                const BSScript::IVMSaveLoadInterface& a_saveLoad,
-                const BSScript::IHandleReaderWriter& a_handleRW,
-                uint16_t a_version,
-                BSScript::IVirtualMachine& a_vm);
+                const BSStorage& aStorage,
+                const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
+                const BSScript::IHandleReaderWriter& aHandleReaderWriter,
+                uint16_t aLoadedVersion,
+                BSScript::IVirtualMachine& arVM);
         };
     }
 }
@@ -1787,21 +1787,21 @@ static inline bool ReadUInt64(const BSStorage& a_storage, uint64_t& a_out)
 }
 
 bool GameScript::Internal::LOSEventData::Load(
-    const BSStorage& a_storage,
+    const BSStorage& aStorage,
     const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
     const BSScript::IHandleReaderWriter& aHandleReaderWriter,
-    uint16_t a_version,
+    uint16_t aLoadedVersion,
     BSScript::IVirtualMachine& arVM)
 {
     uint64_t uiobjectID = 0;
-    bool bretVal = ReadUInt64(a_storage, uiobjectID);
+    bool bretVal = ReadUInt64(aStorage, uiobjectID);
 
-    if (a_version < 13) {
+    if (aLoadedVersion < 13) {
         uint32_t viewerFormID = 0;
         uint32_t targetFormID = 0;
         if (bretVal &&
-            GameScript::ReadFormIDFromSave(a_storage, viewerFormID) &&
-            GameScript::ReadFormIDFromSave(a_storage, targetFormID)) {
+            GameScript::ReadFormIDFromSave(aStorage, viewerFormID) &&
+            GameScript::ReadFormIDFromSave(aStorage, targetFormID)) {
             ViewerHandle = GameScript::HandlePolicy::GetHandleForFormID(viewerFormID);
             TargetHandle = GameScript::HandlePolicy::GetHandleForFormID(targetFormID);
         } else {
@@ -1809,15 +1809,15 @@ bool GameScript::Internal::LOSEventData::Load(
         }
     } else {
         if (!bretVal ||
-            !aHandleReaderWriter.ReadHandle(a_storage, ViewerHandle) ||
-            !aHandleReaderWriter.ReadHandle(a_storage, TargetHandle)) {
+            !aHandleReaderWriter.ReadHandle(aStorage, ViewerHandle) ||
+            !aHandleReaderWriter.ReadHandle(aStorage, TargetHandle)) {
             bretVal = false;
         }
     }
 
     {
         struct { uint8_t value; } rawType;
-        if (bretVal && a_storage.Read(1, &rawType) == 0 && rawType.value < 2) {
+        if (bretVal && aStorage.Read(1, &rawType) == 0 && rawType.value < 2) {
             eEventType = rawType.value;
             bretVal = true;
         } else {
@@ -1916,7 +1916,7 @@ namespace Internal {
 // src: RTTI (GameScript::Internal::LOSDetectionEventData)
 class LOSDetectionEventData {
 public:
-    virtual void ConvertToLogMessage(BSFixedString& message, const BSScript::IObjectHandlePolicy& policy) const;
+    virtual void ConvertToLogMessage(BSFixedString& arsMessage, const BSScript::IObjectHandlePolicy& aHandlePolicy) const;
 
     uint64_t unk08;
     BSScript::Object* pObject;
@@ -1926,7 +1926,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141331a40
-void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const BSScript::IObjectHandlePolicy& policy) const
+void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const BSScript::IObjectHandlePolicy& aHandlePolicy) const
 {
     char sobjectName[1024];
     if (pObject) {
@@ -1936,8 +1936,8 @@ void LOSDetectionEventData::ConvertToLogMessage(BSFixedString& arsMessage, const
     }
     BSFixedString viewerString;
     BSFixedString targetString;
-    policy.ConvertHandleToString(ViewerHandle, viewerString);
-    policy.ConvertHandleToString(TargetHandle, targetString);
+    aHandlePolicy.ConvertHandleToString(ViewerHandle, viewerString);
+    aHandlePolicy.ConvertHandleToString(TargetHandle, targetString);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> smessageBuffer;
     const int32_t state = eEventType;
     const char* targetName = targetString.QString();

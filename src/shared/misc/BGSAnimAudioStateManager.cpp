@@ -1734,14 +1734,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue);
 };
 
 // src: PC_PDB_2019 0x14016e790
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const SmartPtr* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1757,11 +1757,11 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefAnimSounds(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RefAnimSounds(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -1849,14 +1849,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, const SmartPtr* value);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue);
 };
 
 // src: PC_PDB_2019 0x14016e920
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const SmartPtr* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) ScatterEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -1872,11 +1872,11 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const BSF
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_AnimSoundEntry(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -3034,14 +3034,14 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_AnimSoundEntry(void* const& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_AnimSoundEntry(void* const& aKey, void* aValue);
 };
-void Owner::BSTHashMapBase_RemoveAt_AnimSoundEntry(void* const& aKey, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_AnimSoundEntry(void* const& aKey, void* aValue)
 {
 	Table* t = &table;
 	uint32_t hash;
 	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
+	void* value = aValue;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_AnimSoundEntry
@@ -3193,11 +3193,11 @@ void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, int seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(IdMap* map, MapEntry* entries, uint32_t hash, const uint32_t* key, MapValue** value);
 
 // Inserts value under key: hashes the key, then hands both to the map's insert.
-void BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2(IdMap* map, const uint32_t* aKey, MapValue* value)
+void BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2(IdMap* map, const uint32_t* aKey, MapValue* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    MapValue* entryValue = value;
+    MapValue* entryValue = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_RefAnimSounds(map, map->pTable, hash, aKey, &entryValue);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSAnimAudioStateManager_2
@@ -3306,15 +3306,15 @@ struct KeyedMap
     MapEntry* entries;
 
     bool BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(MapEntry* table, uint32_t hash, const uint64_t& key, MapValue* const& value);
-    bool BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2(const uint64_t& key, MapValue* value);
+    bool BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2(const uint64_t& aKey, MapValue* aValue);
 };
 
 // Inserts or replaces the value stored under key.
-bool KeyedMap::BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2(const uint64_t& aKey, MapValue* value)
+bool KeyedMap::BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2(const uint64_t& aKey, MapValue* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-    MapValue* inserted = value;
+    MapValue* inserted = aValue;
     return BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry(entries, hash, aKey, inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2
@@ -3368,21 +3368,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_RefAnimSounds(ScatterTabl
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(ScatterTable* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_RefAnimSounds(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_RefAnimSounds(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3408,20 +3408,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_AnimSoundEntry(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3453,11 +3453,11 @@ inline uint32_t CalcHash(const uint32_t& key)
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_3(HashMap* map, const uint32_t* aKey, void* aValue)
 {
-    uint32_t hash = CalcHash(*key);
+    uint32_t hash = CalcHash(*aKey);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager(map, map->entries, hash, aKey, aValue, &existed))
     {
         BSTScatterTableBase_Rehash_RefAnimSounds(map);
     }

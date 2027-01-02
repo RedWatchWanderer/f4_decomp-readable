@@ -2785,7 +2785,7 @@ struct BGSInventoryItem {
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& functor);
     template <class F>
-    BSContainer::ForEachResult ForEachExtraList(F& functor);
+    BSContainer::ForEachResult ForEachExtraList(F& arFunctor);
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -2816,12 +2816,12 @@ struct FindBaseObjVisitor {
 
 // Calls the functor on the extra data of each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindBaseObjVisitor>(GameScript::FindBaseObjVisitor& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     Stack* pstack = spStackData;
     while (eresult == BSContainer::Continue && pstack) {
-        eresult = functor(pstack->spExtra);
+        eresult = arFunctor(pstack->spExtra);
         pstack = pstack->spNextStack;
     }
     return eresult;

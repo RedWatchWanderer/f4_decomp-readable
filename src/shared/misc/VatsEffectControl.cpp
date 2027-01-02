@@ -1730,18 +1730,18 @@ struct VatsEffectTarget
 
 void BSVisit_TraverseScenegraphGeometries_lambda_a800e53e(void* element, uint32_t** valueSlot);
 
-uint32_t GetMaxSegmentCount_VatsEffectTarget(VatsEffectTarget* collection)
+uint32_t GetMaxSegmentCount_VatsEffectTarget(VatsEffectTarget* arTarget)
 {
     uint32_t maximum = 0;
     uint32_t i = 0;
 
-    if (collection->Objects_iSize > maximum)
+    if (arTarget->Objects_iSize > maximum)
     {
         do
         {
-            void** array = (collection->flags & 0x80000000u)
-                ? &collection->items
-                : static_cast<void**>(collection->items);
+            void** array = (arTarget->flags & 0x80000000u)
+                ? &arTarget->items
+                : static_cast<void**>(arTarget->items);
             void* pobject = array[i];
 
             uint32_t value = 0;
@@ -1756,7 +1756,7 @@ uint32_t GetMaxSegmentCount_VatsEffectTarget(VatsEffectTarget* collection)
                 candidate = maximum;
             ++i;
             maximum = candidate;
-        } while (i < collection->Objects_iSize);
+        } while (i < arTarget->Objects_iSize);
     }
 
     return maximum;
@@ -2542,10 +2542,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VatsEffectTarget(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_VatsEffectTarget(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2675,7 +2675,7 @@ struct ItemList {
 };
 
 // Visits every item in turn; stops at the first visit that does not return 1 and returns its result.
-int BSTArray_ForEach_BSGeometrySegmentData(ItemList* list, void* visitor)
+int BSTArray_ForEach_BSGeometrySegmentData(ItemList* list, void* functor)
 {
     void** it = 0;
     if (list->base.size)
@@ -2685,7 +2685,7 @@ int BSTArray_ForEach_BSGeometrySegmentData(ItemList* list, void* visitor)
         end = (void**)list->allocator.data + list->base.size;
     int result = 1;
     for (; it != end; ++it) {
-        result = VatsEffectControl_lambda_8cc7e57c_operator_call(visitor, it);
+        result = VatsEffectControl_lambda_8cc7e57c_operator_call(functor, it);
         if (result != 1)
             break;
     }
@@ -4794,9 +4794,9 @@ void* VatsEffectTarget::QObjects() {
 }   // namespace ns_VatsEffectTarget_QObjects
 
 // @f4 0x1401ed4e0  shared/misc/VatsEffectControl.h:89
-unsigned __int64 VatsEffectTarget_QOcclusionQuery(const unsigned __int64* values, int index)
+unsigned __int64 VatsEffectTarget_QOcclusionQuery(const unsigned __int64* values, int aeIndex)
 {
-    return values[static_cast<__int64>(index) + 17];
+    return values[static_cast<__int64>(aeIndex) + 17];
 }
 
 // @f4 0x1401ed4f0  shared/misc/VatsEffectControl.h:74

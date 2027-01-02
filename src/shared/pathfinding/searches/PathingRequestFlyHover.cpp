@@ -1151,15 +1151,15 @@ extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(BSTArray_BS
 extern "C" void BSPathingGoal_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* pSource, BSTArray_BSPathingGoal* arRetVal)
+bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* arStream, BSTArray_BSPathingGoal* arRetVal)
 {
     uint32_t isize;
-    pSource->DoRead(&isize);
+    arStream->DoRead(&isize);
 
     BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingGoal_Read(&arRetVal->pBuffer[i], pSource);
+        BSPathingGoal_Read(&arRetVal->pBuffer[i], arStream);
 
     return true;
 }

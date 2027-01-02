@@ -63,14 +63,14 @@ struct hclCopyVerticesOperator {
 
 // hclCopyVerticesOperator (virtual slot 7): copy every tracked vertex into
 // the destination, optionally copying back the second attribute set.
-void hclCopyVerticesOperator_getBufferUsage(hclCopyVerticesOperator* self, void* dest)
+void hclCopyVerticesOperator_getBufferUsage(hclCopyVerticesOperator* self, void* tracker)
 {
     for (uint32_t i = 0; i < self->m_numberOfVertices; i++) {
-        hclBufferUsageTracker_flagVertexRead(dest, self->m_inputBufferIdx, self->m_startVertexIn + i, 0);
-        hclBufferUsageTracker_flagVertexWritten(dest, self->m_outputBufferIdx, self->m_startVertexOut + i, 0);
+        hclBufferUsageTracker_flagVertexRead(tracker, self->m_inputBufferIdx, self->m_startVertexIn + i, 0);
+        hclBufferUsageTracker_flagVertexWritten(tracker, self->m_outputBufferIdx, self->m_startVertexOut + i, 0);
         if (self->m_copyNormals != 0) {
-            hclBufferUsageTracker_flagVertexRead(dest, self->m_inputBufferIdx, self->m_startVertexIn + i, 1);
-            hclBufferUsageTracker_flagVertexWritten(dest, self->m_outputBufferIdx, self->m_startVertexOut + i, 1);
+            hclBufferUsageTracker_flagVertexRead(tracker, self->m_inputBufferIdx, self->m_startVertexIn + i, 1);
+            hclBufferUsageTracker_flagVertexWritten(tracker, self->m_outputBufferIdx, self->m_startVertexOut + i, 1);
         }
     }
 }

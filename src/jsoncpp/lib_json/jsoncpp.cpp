@@ -51,9 +51,9 @@
 struct Reference { void *value; };
 void std_Tree_buy_Buynode_char(void *a, void *source);
 
-void std_Tree_Buynode_if_nil_char(void *a, Reference unused, void *source)
+void std_Tree_Buynode_if_nil_char(void *a, Reference unused, void *_Val)
 {
-    std_Tree_buy_Buynode_char(a, source);
+    std_Tree_buy_Buynode_char(a, _Val);
 }
 
 // @f4 0x1414830b0  VC/xtree:1930
@@ -1056,41 +1056,41 @@ void std_vector_Umove_PathArgument(void* apThis, void* _First, void* _Last, void
 }   // namespace ns_std_vector_Umove_Json_PathArgument_jsoncpp_2
 
 // @f4 0x1414851f0  VC/xmemory:401
-uint64_t* std_Uninit_copy_Json_Value_Json_Value(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninit_copy_Json_Value_Json_Value(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x141485220  VC/xmemory:401
-uint64_t* std_Uninit_copy_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninit_copy_Json_OurReader_ErrorInfo_Json_OurReader_ErrorInfo(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x141485250  VC/xmemory:401
-uint64_t* std_Uninit_copy_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninit_copy_Json_Reader_ErrorInfo_Json_Reader_ErrorInfo(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x141485280  VC/xmemory:659
-void std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value(uint64_t* destination, uint64_t count)
+void std_Uninit_def_fill_n_Json_Value_unsigned_int64_Json_Value(uint64_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
 // @f4 0x141485310  VC/xmemory:659
-void std_Uninit_def_fill_n_Json_OurReader(uint64_t* destination, uint64_t count)
+void std_Uninit_def_fill_n_Json_OurReader(uint64_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
@@ -1137,11 +1137,11 @@ void std_Uninit_def_fill_n_Reader_int(Json::Reader::ErrorInfo* _First, int _Coun
 }   // namespace ns_std_Uninit_def_fill_n_Reader_int
 
 // @f4 0x1414853a0  VC/xmemory:659
-void std_Uninit_def_fill_n_Json_Reader(uint64_t* destination, uint64_t count)
+void std_Uninit_def_fill_n_Json_Reader(uint64_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
@@ -1194,58 +1194,58 @@ template Json::PathArgument* std::_Uninit_move<Json::PathArgument*, Json::PathAr
 }   // namespace ns_std_Uninit_move_PathArgument
 
 // @f4 0x141485640  VC/xmemory:458
-uint64_t* std_Uninit_move_Json_PathArgument_Json_PathArgument_Json_PathArgument(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninit_move_Json_PathArgument_Json_PathArgument_Json_PathArgument(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x141485670  VC/xmemory:414
-uint64_t* std_Uninitialized_copy_Value(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninitialized_copy_Value(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x1414856a0  VC/xmemory:414
-uint64_t* std_Uninitialized_copy_OurReader(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninitialized_copy_OurReader(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x1414856d0  VC/xmemory:414
-uint64_t* std_Uninitialized_copy_Reader(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninitialized_copy_Reader(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x141485700  VC/xmemory:668
-void std_Uninitialized_default_fill_n_Value(uint64_t* dest, uint64_t count)
+void std_Uninitialized_default_fill_n_Value(uint64_t* _First, uint64_t _Count)
 {
-    while (count != 0) {
-        *dest = 0;
-        ++dest;
-        --count;
+    while (_Count != 0) {
+        *_First = 0;
+        ++_First;
+        --_Count;
     }
 }
 
 // @f4 0x141485730  VC/xmemory:668
-void std_Uninitialized_default_fill_n_OurReader_ErrorInfo(uint64_t* destination, uint64_t count)
+void std_Uninitialized_default_fill_n_OurReader_ErrorInfo(uint64_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
 // @f4 0x141485760  VC/xmemory:668
-void std_Uninitialized_default_fill_n_Reader_ErrorInfo(uint64_t* destination, uint64_t count)
+void std_Uninitialized_default_fill_n_Reader_ErrorInfo(uint64_t* _First, uint64_t _Count)
 {
-    for (uint64_t index = 0; index < count; ++index)
+    for (uint64_t index = 0; index < _Count; ++index)
     {
-        destination[index] = 0;
+        _First[index] = 0;
     }
 }
 
@@ -1278,10 +1278,10 @@ void std_Uninitialized_default_fill_n_Reader_int(void* _First, void* _Count, voi
 }   // namespace ns_std_Uninitialized_default_fill_n_Reader_int
 
 // @f4 0x1414857d0  VC/xmemory:471
-uint64_t* std_Uninitialized_move_Json_PathArgument_jsoncpp(uint64_t* sourceBegin, uint64_t* sourceEnd, uint64_t* destination)
+uint64_t* std_Uninitialized_move_Json_PathArgument_jsoncpp(uint64_t* _First, uint64_t* _Last, uint64_t* _Dest)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint64_t*)memmove(destination, sourceBegin, count * sizeof(uint64_t)) + count;
+    size_t count = _Last - _First;
+    return (uint64_t*)memmove(_Dest, _First, count * sizeof(uint64_t)) + count;
 }
 
 // @f4 0x141485800  VC/xmemory:471
@@ -2013,13 +2013,13 @@ extern "C" void std_Wrap_alloc_destroy_OurReader(void* unused, StructuredError* 
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
-void std_allocator_StructuredError_destroy_StructuredError(void*, uintptr_t* fields) {
-    if (fields[5] >= 16) {
-        FreeDefaultAlignedAllocation(reinterpret_cast<void*>(fields[2]));
+void std_allocator_StructuredError_destroy_StructuredError(void*, uintptr_t* _Ptr) {
+    if (_Ptr[5] >= 16) {
+        FreeDefaultAlignedAllocation(reinterpret_cast<void*>(_Ptr[2]));
     }
-    fields[5] = 15;
-    fields[4] = 0;
-    reinterpret_cast<char*>(fields)[0x10] = 0;
+    _Ptr[5] = 15;
+    _Ptr[4] = 0;
+    reinterpret_cast<char*>(_Ptr)[0x10] = 0;
 }
 
 // @f4 0x141486e30  VC/xmemory0:755
@@ -2264,13 +2264,13 @@ void ClearInlineStringAt18(void*, uintptr_t* _Ptr) {
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
-void std_allocator_ErrorInfo_destroy_ErrorInfo(void*, uintptr_t* fields) {
-    if (fields[6] >= 16) {
-        FreeDefaultAlignedAllocation(reinterpret_cast<void*>(fields[3]));
+void std_allocator_ErrorInfo_destroy_ErrorInfo(void*, uintptr_t* _Ptr) {
+    if (_Ptr[6] >= 16) {
+        FreeDefaultAlignedAllocation(reinterpret_cast<void*>(_Ptr[3]));
     }
-    fields[6] = 15;
-    fields[5] = 0;
-    reinterpret_cast<char*>(fields)[0x18] = 0;
+    _Ptr[6] = 15;
+    _Ptr[5] = 0;
+    reinterpret_cast<char*>(_Ptr)[0x18] = 0;
 }
 
 // @f4 0x141487130  VC/xmemory0:755
@@ -2358,9 +2358,9 @@ void std_allocator_traits_destroy_PathArgument(void* _Al, PathArgument* _Ptr)
 
 void std_Equal(void* a_first, void* a_last, Less a_pred);
 
-void std_equal(void* a_first, void* a_last, Less a_pred)
+void std_equal(void* _First1, void* _Last1, Less _First2)
 {
-    std_Equal(a_first, a_last, a_pred);
+    std_Equal(_First1, _Last1, _First2);
 }
 
 // @f4 0x1414875c0  VC/xtree:1157
@@ -2437,9 +2437,9 @@ TreeIterator* std_Tree_insert_Tmap_traits_Json_Value_jsoncpp_2(JsonMap* map, Tre
 
 void std_Lexicographical_compare(void* a_first, void* a_last, Less a_pred);
 
-void std_lexicographical_compare(void* a_first, void* a_last, Less a_pred)
+void std_lexicographical_compare(void* _First1, void* _Last1, Less _First2)
 {
-    std_Lexicographical_compare(a_first, a_last, a_pred);
+    std_Lexicographical_compare(_First1, _Last1, _First2);
 }
 
 // @f4 0x141487720  VC/deque:877
@@ -2904,21 +2904,21 @@ struct StreamRegistration
     void* stream;
 };
 
-StreamRegistration* std_Deque_iterator_ctor_OurReader_uint64(StreamRegistration* registration, void* stream, const StreamRegistration* source)
+StreamRegistration* std_Deque_iterator_ctor_OurReader_uint64(StreamRegistration* registration, void* _Off, const StreamRegistration* _Pdeque)
 {
     registration->sharedState = 0;
     registration->next = 0;
-    if (source == 0)
+    if (_Pdeque == 0)
     {
         {
             std::_Lockit lock(_LOCK_DEBUG);
         }
-        registration->stream = stream;
+        registration->stream = _Off;
     }
     else
     {
-        void* sharedState = source->sharedState;
-        registration->stream = stream;
+        void* sharedState = _Pdeque->sharedState;
+        registration->stream = _Off;
         registration->sharedState = sharedState;
     }
     return registration;
@@ -3130,24 +3130,24 @@ struct StringObj {
 };
 
 // std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(basic_string&&)  // src: PDB 1.10.155
-StringObj* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp(StringObj* self, StringObj* other)
+StringObj* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_jsoncpp(StringObj* self, StringObj* _Right)
 {
     self->_Myres = 15;
     self->_Mysize = 0;
     self->_Bx.buffer[0] = 0;
-    if (other->_Myres < 16) {
-        size_t copyLength = other->_Mysize + 1;
+    if (_Right->_Myres < 16) {
+        size_t copyLength = _Right->_Mysize + 1;
         if (copyLength != 0)
-            memmove(self, other, copyLength);
+            memmove(self, _Right, copyLength);
     } else {
-        self->_Bx.pointer = other->_Bx.pointer;
-        other->_Bx.pointer = nullptr;
+        self->_Bx.pointer = _Right->_Bx.pointer;
+        _Right->_Bx.pointer = nullptr;
     }
-    self->_Mysize = other->_Mysize;
-    self->_Myres = other->_Myres;
-    other->_Myres = 15;
-    other->_Mysize = 0;
-    other->_Bx.buffer[0] = 0;
+    self->_Mysize = _Right->_Mysize;
+    self->_Myres = _Right->_Myres;
+    _Right->_Myres = 15;
+    _Right->_Mysize = 0;
+    _Right->_Bx.buffer[0] = 0;
     return self;
 }
 
@@ -4939,14 +4939,14 @@ struct Value {
 };
 
 // src: modding community (Json::Value constructor taking a const char* string; type 4); returns the value. Name unknown.
-Value* Json_Value_ctor_StaticString(Value* json, void* const* source)
+Value* Json_Value_ctor_StaticString(Value* json, void* const* value)
 {
     json->type = 4;
     json->allocated = 0;
     json->comments_ = 0;
     json->start_ = 0;
     json->limit_ = 0;
-    json->value_ = *source;
+    json->value_ = *value;
     return json;
 }
 }   // namespace ns_Json_Value_ctor_StaticString
@@ -4964,14 +4964,14 @@ struct Value {
 };
 
 // src: modding community (Json::Value constructor taking an int; type 1, intValue); returns the value. Name unknown.
-Value* Json_Value_ctor_int(Value* json, int number)
+Value* Json_Value_ctor_int(Value* json, int value)
 {
     json->type = 1;
     json->allocated = 0;
     json->comments_ = 0;
     json->start_ = 0;
     json->limit_ = 0;
-    json->value_ = number;
+    json->value_ = value;
     return json;
 }
 }   // namespace ns_Json_Value_ctor_int
@@ -4989,14 +4989,14 @@ struct Value {
 };
 
 // src: modding community (Json::Value constructor taking an unsigned int; type 2, uintValue); returns the value. Name unknown.
-Value* Json_Value_ctor_uint(Value* json, unsigned int number)
+Value* Json_Value_ctor_uint(Value* json, unsigned int value)
 {
     json->type = 2;
     json->allocated = 0;
     json->comments_ = 0;
     json->start_ = 0;
     json->limit_ = 0;
-    json->value_ = number;
+    json->value_ = value;
     return json;
 }
 }   // namespace ns_Json_Value_ctor_uint
@@ -5014,11 +5014,11 @@ struct Value {
 };
 
 // src: modding community (Json::Value constructor taking a double; type 3, realValue); returns the value. Name unknown.
-Value* Json_Value_ctor_double(Value* json, double number)
+Value* Json_Value_ctor_double(Value* json, double value)
 {
     json->type = 3;
     json->allocated = 0;
-    json->value = number;
+    json->value = value;
     json->comments = 0;
     json->start = 0;
     json->limit = 0;
@@ -5165,20 +5165,20 @@ Slot Json_ValueIterator_ctor_Tree_iterator(void* const& current)
 
 // @f4 0x141489ef0  jsoncpp/src/lib_json/jsoncpp.cpp:2357
 
-extern "C" TargetStruct* Json_ValueIterator_ctor_jsoncpp(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* Json_ValueIterator_ctor_jsoncpp(TargetStruct* self, TargetStruct* other)
 {
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
+    self->unk00 = other->unk00;
+    self->unk08 = other->unk08;
 
     return self;
 }
 
 // @f4 0x141489f10  jsoncpp/src/lib_json/jsoncpp.cpp:2354
 
-extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct* self, TargetStruct* source)
+extern "C" TargetStruct* Json_ValueIterator_ctor_ValueConstIterator(TargetStruct* self, TargetStruct* other)
 {
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
+    self->unk00 = other->unk00;
+    self->unk08 = other->unk08;
 
     return self;
 }
@@ -6402,22 +6402,22 @@ std::_Iterator_base12& std_Iterator_base12_operator_assign(std::_Iterator_base12
 
 struct Json_Value_CZString
 {
-    bool Json_Value_CZString_operator_eq(const Json_Value_CZString& a_other) const;
+    bool Json_Value_CZString_operator_eq(const Json_Value_CZString& other) const;
 
     const void* data;
     unsigned int packedLength;
 };
 
-bool Json_Value_CZString::Json_Value_CZString_operator_eq(const Json_Value_CZString& a_other) const
+bool Json_Value_CZString::Json_Value_CZString_operator_eq(const Json_Value_CZString& other) const
 {
     if (!data) {
-        return packedLength == a_other.packedLength;
+        return packedLength == other.packedLength;
     }
     unsigned int length = packedLength >> 2;
-    if (length != a_other.packedLength >> 2) {
+    if (length != other.packedLength >> 2) {
         return false;
     }
-    return memcmp(data, a_other.data, length) == 0;
+    return memcmp(data, other.data, length) == 0;
 }
 
 // @f4 0x14148aef0  jsoncpp/src/lib_json/jsoncpp.cpp:2939
@@ -6926,9 +6926,9 @@ extern void* Json_Value_nullRef;
 void* Json_Value_find(void* object, const char* begin, const char* end);
 
 // src: reasoned; looks the C string up (Json_Value_find over its range), falling back to the global default. Name unknown.
-void* Json_Value_operator_index_char_jsoncpp_2(void* object, const char* text)
+void* Json_Value_operator_index_char_jsoncpp_2(void* object, const char* key)
 {
-    void* found = Json_Value_find(object, text, text + strlen(text));
+    void* found = Json_Value_find(object, key, key + strlen(key));
     if (!found) {
         found = Json_Value_nullRef;
     }
@@ -7900,9 +7900,9 @@ bool Json_Value_operator_ge()
 int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
 // src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string on the last two arguments is negative (a less-than functor). Name unknown.
-bool std_less_operator_call_char(void* unused, void* a, void* b)
+bool std_less_operator_call_char(void* unused, void* _Left, void* _Right)
 {
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(_Left, _Right) < 0;
 }
 
 // @f4 0x14148c6d4
@@ -8450,15 +8450,15 @@ struct _Iterator_base12 { layout::std_Container_proxy* _Myproxy; };   // the mem
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Iterator_base12_Adopt(_Iterator_base12* self, _Container_base12* src)
+extern "C" void std_Iterator_base12_Adopt(_Iterator_base12* self, _Container_base12* _Parent)
 {
-    if (src == nullptr) {
+    if (_Parent == nullptr) {
         char lock[8];
         imp_0_Lockit_std_QEAA_H_Z(lock, 3);
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    self->_Myproxy = src->_Myproxy;
+    self->_Myproxy = _Parent->_Myproxy;
 }
 }   // namespace ns_std_Iterator_base12_Adopt
 
@@ -8976,21 +8976,21 @@ struct MapTree {
 };
 
 // Red-black tree left rotation about the given node (std::_Tree::_Lrotate shape).
-void std_Tree_Lrotate_Tset_traits_basic_string(MapTree* tree, MapTreeNode* where)
+void std_Tree_Lrotate_Tset_traits_basic_string(MapTree* tree, MapTreeNode* _Wherenode)
 {
-    MapTreeNode* pivot = where->_Right;
-    where->_Right = pivot->_Left;
+    MapTreeNode* pivot = _Wherenode->_Right;
+    _Wherenode->_Right = pivot->_Left;
     if (!pivot->_Left->_Isnil)
-        pivot->_Left->_Parent = where;
-    pivot->_Parent = where->_Parent;
-    if (where == tree->_Myhead->_Parent)
+        pivot->_Left->_Parent = _Wherenode;
+    pivot->_Parent = _Wherenode->_Parent;
+    if (_Wherenode == tree->_Myhead->_Parent)
         tree->_Myhead->_Parent = pivot;
-    else if (where == where->_Parent->_Left)
-        where->_Parent->_Left = pivot;
+    else if (_Wherenode == _Wherenode->_Parent->_Left)
+        _Wherenode->_Parent->_Left = pivot;
     else
-        where->_Parent->_Right = pivot;
-    pivot->_Left = where;
-    where->_Parent = pivot;
+        _Wherenode->_Parent->_Right = pivot;
+    pivot->_Left = _Wherenode;
+    _Wherenode->_Parent = pivot;
 }
 
 // @f4 0x14148e8f0  VC/vector:1525
@@ -8998,13 +8998,13 @@ void std_Tree_Lrotate_Tset_traits_basic_string(MapTree* tree, MapTreeNode* where
 
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reallocate_jsoncpp(std::vector<void*>* vec, unsigned __int64 newCapacity);
 
-void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(std::vector<void*>* vec, unsigned __int64 count)
+void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(std::vector<void*>* vec, unsigned __int64 _Count)
 {
-    if ((unsigned __int64)(vec->_Myend - vec->_Mylast) < count)
+    if ((unsigned __int64)(vec->_Myend - vec->_Mylast) < _Count)
     {
-        if (vec->max_size() - vec->size() < count)
+        if (vec->max_size() - vec->size() < _Count)
             std::_Xlength_error("vector<T> too long");
-        unsigned __int64 needed = vec->size() + count;
+        unsigned __int64 needed = vec->size() + _Count;
         unsigned __int64 cap = vec->capacity();
         cap = vec->max_size() - cap / 2 < cap ? 0 : cap + cap / 2;
         if (cap < needed)
@@ -9220,15 +9220,15 @@ struct _Deque_val { layout::std_Container_proxy* _Myproxy; };   // the members u
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Value(_Deque_const_iterator* self, _Deque_val* src)
+extern "C" void std_Deque_const_iterator_Setcont_Value(_Deque_const_iterator* self, _Deque_val* _Pdeque)
 {
-    if (src == nullptr) {
+    if (_Pdeque == nullptr) {
         char lock[8];
         imp_0_Lockit_std_QEAA_H_Z(lock, 3);
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    self->_Myproxy = src->_Myproxy;
+    self->_Myproxy = _Pdeque->_Myproxy;
 }
 }   // namespace ns_std_Deque_const_iterator_Setcont_Value
 
@@ -9236,15 +9236,15 @@ extern "C" void std_Deque_const_iterator_Setcont_Value(_Deque_const_iterator* se
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_OurReader(void* self, void* src)
+extern "C" void std_Deque_const_iterator_Setcont_OurReader(void* self, void* _Pdeque)
 {
-    if (src == nullptr) {
+    if (_Pdeque == nullptr) {
         char lock[8];
         imp_0_Lockit_std_QEAA_H_Z(lock, 3);
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(src);
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<uint64_t*>(_Pdeque);
 }
 
 // @f4 0x14148ed90  VC/deque:531
@@ -9255,15 +9255,15 @@ struct _Deque_val { layout::std_Container_proxy* _Myproxy; };   // the members u
 extern "C" __declspec(dllimport) void __stdcall imp_0_Lockit_std_QEAA_H_Z(void* lock, int flag);
 extern "C" __declspec(dllimport) void __stdcall imp_1_Lockit_std_QEAA_XZ(void* lock);
 
-extern "C" void std_Deque_const_iterator_Setcont_Reader(_Deque_const_iterator* self, _Deque_val* src)
+extern "C" void std_Deque_const_iterator_Setcont_Reader(_Deque_const_iterator* self, _Deque_val* _Pdeque)
 {
-    if (src == nullptr) {
+    if (_Pdeque == nullptr) {
         char lock[8];
         imp_0_Lockit_std_QEAA_H_Z(lock, 3);
         imp_1_Lockit_std_QEAA_XZ(lock);
         return;
     }
-    self->_Myproxy = src->_Myproxy;
+    self->_Myproxy = _Pdeque->_Myproxy;
 }
 }   // namespace ns_std_Deque_const_iterator_Setcont_Reader
 

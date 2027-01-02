@@ -37,7 +37,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* NiVisController_CreateClone(void* self, void* arg) {
+void* NiVisController_CreateClone(void* self, void* kCloning) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -49,7 +49,7 @@ void* NiVisController_CreateClone(void* self, void* arg) {
     } else {
         pkObject = 0;
     }
-    NiBoolInterpController_CopyMembers(self, pkObject, arg);
+    NiBoolInterpController_CopyMembers(self, pkObject, kCloning);
     return pkObject;
 }
 
@@ -306,11 +306,11 @@ bool NiTimeController_DontDoUpdate(NiVisController* controller, float time);   /
 
 // src: RTTI (slot 42 of NiVisController's vtable) and Gamebryo (Update): shows or hides the target from the
 // interpolator's value and flags the update data when a hidden target became visible.
-void Update(NiVisController* controller, NiUpdateData& data)
+void Update(NiVisController* controller, NiUpdateData& UpdateData)
 {
     if (controller->TestFlag(5)) {
         controller->m_fScaledTime = NiInterpController_INVALID_TIME;
-    } else if (NiTimeController_DontDoUpdate(controller, data.fTime)) {
+    } else if (NiTimeController_DontDoUpdate(controller, UpdateData.fTime)) {
         if (!controller->m_spInterpolator || !controller->m_spInterpolator->AlwaysUpdate()) {
             return;
         }
@@ -322,7 +322,7 @@ void Update(NiVisController* controller, NiUpdateData& data)
             bool bwasculled = target->flags & 1;
             target->v45(!bValue);
             if (bwasculled && bValue) {
-                data.Flags |= 0x40000;
+                UpdateData.Flags |= 0x40000;
             }
         }
     }

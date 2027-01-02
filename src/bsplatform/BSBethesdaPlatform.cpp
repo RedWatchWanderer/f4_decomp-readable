@@ -3322,12 +3322,12 @@ TreeIterator& TreeIterator::operator--()
 class BGSProcedureRangeCreator
 {
 public:
-    void std_default_delete_BSStorage_operator_call(BGSProcedureRange* procedure);
+    void std_default_delete_BSStorage_operator_call(BGSProcedureRange* _Ptr);
 };
 
-void BGSProcedureRangeCreator::std_default_delete_BSStorage_operator_call(BGSProcedureRange* procedure)
+void BGSProcedureRangeCreator::std_default_delete_BSStorage_operator_call(BGSProcedureRange* _Ptr)
 {
-    delete procedure;
+    delete _Ptr;
 }
 
 // @f4 0x142579e20  VC/xstddef:179
@@ -3664,9 +3664,9 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const
 // @f4 0x14257a7d0  bscore/win32/bscoreutils_win32.inl:233
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, int* lpUsedDefaultChar);
 
-extern "C" int BSWideToMultiByteChar(const wchar_t* lpWideCharStr, char* lpMultiByteStr, int cbMultiByte)
+extern "C" int BSWideToMultiByteChar(const wchar_t* apWideCharC, char* apMultiByteChar, int auiMultiByteSize)
 {
-    return WideCharToMultiByte(0xFDE9, 0, lpWideCharStr, -1, lpMultiByteStr, cbMultiByte, nullptr, nullptr);
+    return WideCharToMultiByte(0xFDE9, 0, apWideCharC, -1, apMultiByteChar, auiMultiByteSize, nullptr, nullptr);
 }
 
 // @f4 0x14257a830  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:112
@@ -4807,9 +4807,9 @@ struct PayloadHolderH {
 };
 
 // Returns the address of the node's pointer block.
-void** std_Tree_val_Parent_uint64(PayloadHolderH* self)
+void** std_Tree_val_Parent_uint64(PayloadHolderH* _Pnode)
 {
-    return &self->_Parent;
+    return &_Pnode->_Parent;
 }
 
 // @f4 0x14257b8d0  VC/functional:516
@@ -5116,7 +5116,7 @@ void std__Tree::std_Tree_Rrotate_uint64(std__Tree_node* _Wherenode)
 // Object that keeps a reference-counted pointer at 0x18; the leading fields are not known yet.
 class RefPtrHandle {
 public:
-    void std_Func_class_Set_BSExternalServerStatusInfo(void* object);
+    void std_Func_class_Set_BSExternalServerStatusInfo(void* _Ptr);
 
     void* unk00;
     void* unk08;
@@ -5125,8 +5125,8 @@ public:
 };
 
 // Stores the object pointer without taking a reference.
-void RefPtrHandle::std_Func_class_Set_BSExternalServerStatusInfo(void* object) {
-    _Impl = object;
+void RefPtrHandle::std_Func_class_Set_BSExternalServerStatusInfo(void* _Ptr) {
+    _Impl = _Ptr;
 }
 
 // @f4 0x14257bd30  VC/functional:516
@@ -5139,9 +5139,9 @@ struct PayloadHolderI {
 };
 
 // Stores a new payload pointer in the node.
-void std_Func_class_Set_uint(PayloadHolderI* self, void* value)
+void std_Func_class_Set_uint(PayloadHolderI* self, void* _Ptr)
 {
-    self->_Impl = value;
+    self->_Impl = _Ptr;
 }
 
 // @f4 0x14257bd40  VC/functional:516
@@ -5171,9 +5171,9 @@ struct PayloadHolderK {
 };
 
 // Stores a new payload pointer in the node.
-void std_Func_class_Set_BSTArray_BSCreation(PayloadHolderK* self, void* value)
+void std_Func_class_Set_BSTArray_BSCreation(PayloadHolderK* self, void* _Ptr)
 {
-    self->_Impl = value;
+    self->_Impl = _Ptr;
 }
 
 // @f4 0x14257bd60  VC/functional:516

@@ -718,7 +718,7 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo& info) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo& info) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
     virtual float GetBaseActorValue(const ActorValueInfo& info) const;
 };
 
@@ -761,25 +761,25 @@ private:
 };
 
 // src: PC_PDB_2019 0x140df6dd0
-float Actor::GetPermanentActorValue(const ActorValueInfo& info) const
+float Actor::GetPermanentActorValue(const ActorValueInfo& arInfo) const
 {
-    const bool buseCache = info.CanCache() ? pCurrentProcess && pCurrentProcess->pCachedValues : false;
+    const bool buseCache = arInfo.CanCache() ? pCurrentProcess && pCurrentProcess->pCachedValues : false;
     float value = 0.0f;
     float fcachedValue = 0.0f;
     bool foundInCache = false;
     if (buseCache) {
         CachedValues* cache = pCurrentProcess->pCachedValues;
-        foundInCache = cache->GetCachedPermanentActorValue(info, fcachedValue);
+        foundInCache = cache->GetCachedPermanentActorValue(arInfo, fcachedValue);
     }
     if (!foundInCache) {
-        const float baseValue = ReadBaseActorValue(info);
-        value = GetPermanentModifier(info, value) + baseValue;
+        const float baseValue = ReadBaseActorValue(arInfo);
+        value = GetPermanentModifier(arInfo, value) + baseValue;
         if (buseCache)
-            pCurrentProcess->pCachedValues->SetCachedPermanentActorValue(info, value);
+            pCurrentProcess->pCachedValues->SetCachedPermanentActorValue(arInfo, value);
     } else {
         value = fcachedValue;
     }
-    return info.IsClamped() ? info.ClampActorValue(value) : value;
+    return arInfo.IsClamped() ? arInfo.ClampActorValue(value) : value;
 }
 }   // namespace ns_Actor_GetPermanentActorValue
 
@@ -819,7 +819,7 @@ public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo& info) const;
     virtual float GetPermanentActorValue(const ActorValueInfo& info) const;
-    virtual float GetBaseActorValue(const ActorValueInfo& info) const;
+    virtual float GetBaseActorValue(const ActorValueInfo& arInfo) const;
 };
 
 
@@ -860,23 +860,23 @@ extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // src: PC_PDB_2019 0x140df6ef0
-float Actor::GetBaseActorValue(const ActorValueInfo& info) const
+float Actor::GetBaseActorValue(const ActorValueInfo& arInfo) const
 {
     float fresult = 0.0f;
     float factorBaseClassRaceValue = 0.0f;
-    if (!AVStorage.GetBaseValueAt(info, fresult)) {
+    if (!AVStorage.GetBaseValueAt(arInfo, fresult)) {
         if (GetActorBase())
-            factorBaseClassRaceValue = GetActorBase()->GetActorValue(info);
+            factorBaseClassRaceValue = GetActorBase()->GetActorValue(arInfo);
         float fbaseValue = 0.0f;
-        if (!info.HasImplicitBaseValue(fbaseValue) && (info.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
-            ActorValueInfo_GetDerivedActorValue(const_cast<ActorValueInfo*>(&info), const_cast<Actor*>(this), &fbaseValue);
+        if (!arInfo.HasImplicitBaseValue(fbaseValue) && (arInfo.AllowsNPCBaseQuery() || this == TESObjectREFR_pPlayerRefr)) {
+            ActorValueInfo_GetDerivedActorValue(const_cast<ActorValueInfo*>(&arInfo), const_cast<Actor*>(this), &fbaseValue);
         }
         fresult = fbaseValue + factorBaseClassRaceValue;
         if (!pSaveLoadGame->IsLoading())
-            AVStorage.SetBaseActorValue(info, fresult);
+            AVStorage.SetBaseActorValue(arInfo, fresult);
     }
-    if (info.IsClamped())
-        fresult = info.ClampActorValue(fresult);
+    if (arInfo.IsClamped())
+        fresult = arInfo.ClampActorValue(fresult);
     return fresult;
 }
 }   // namespace ns_Actor_GetBaseActorValue
@@ -3421,10 +3421,10 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* se
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool Actor_ActorValueOwner_lambda_af428bcd_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -3790,11 +3790,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event>*,BSTEventSink<DragonSoulGained::Event>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -4847,7 +4847,7 @@ struct CrippledVisitor
 
 // Visits each body part until the visitor asks to stop.
 // BGSBodyPartData::ForEachPart<Actor::IsCrippled::lambda>  src: PDB 1.10.155
-void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, CrippledVisitor* visitor)
+void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, CrippledVisitor* arFunctor)
 {
     bool bcontinue = true;
     unsigned int i = 0;
@@ -4860,10 +4860,10 @@ void BGSBodyPartData_ForEachPart_lambda_2ce5df49(BGSBodyPartData* self, Crippled
         {
             void* actorValue = (*part)->actorValue;
             int crippled = actorValue != nullptr &&
-                !(((float (*)(ValueOwner*, void*))visitor->__this->valueOwner.vtable[1])(
-                    &visitor->__this->valueOwner, actorValue) > 0.0f);
-            *visitor->bresult = static_cast<uint8_t>(crippled);
-            bcontinue = !*visitor->bresult;
+                !(((float (*)(ValueOwner*, void*))arFunctor->__this->valueOwner.vtable[1])(
+                    &arFunctor->__this->valueOwner, actorValue) > 0.0f);
+            *arFunctor->bresult = static_cast<uint8_t>(crippled);
+            bcontinue = !*arFunctor->bresult;
         }
         ++i;
         ++part;

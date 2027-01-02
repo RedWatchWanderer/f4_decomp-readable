@@ -12,10 +12,10 @@
 
 void hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbGeneratorTransitionEffect(void* apThis)
+void finishLoadedObjecthkbGeneratorTransitionEffect(void* p)
 {
-	if (apThis)
-		hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbGeneratorTransitionEffect_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de40f0  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectReflection.cpp:202

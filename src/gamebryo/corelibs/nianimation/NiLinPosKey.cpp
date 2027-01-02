@@ -85,15 +85,15 @@ extern char NiLinPosKey_FillDerivedVals_address[];
 extern void* NiAnimationKey_ms_inserts[];
 void NiLinPosKey_Insert();
 
-void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiLinPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Equal_address;
-	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
-	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_Equal_address;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiLinPosKey_Insert;
 }
 
 // @f4 0x141c4f250  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:155
@@ -144,11 +144,11 @@ void NiLinPosKey_Copy(FourU32* pkNewKey, const FourU32* pkOrigKey) {
 
 class NiAnimationKey;
 
-void NiLinPosKey::DeleteArray(NiAnimationKey* apArg1)
+void NiLinPosKey::DeleteArray(NiAnimationKey* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

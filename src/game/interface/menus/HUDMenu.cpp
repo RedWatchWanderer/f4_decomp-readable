@@ -1129,13 +1129,13 @@ struct PowerArmorHUDMenu_AdvanceMovie_Self {
     PowerArmorHUDMenu_AdvanceMovie_Sub* spPowerArmorCompass;
 };
 
-extern "C" void PowerArmorHUDMenu_AdvanceMovie(PowerArmorHUDMenu_AdvanceMovie_Self* self, float time, uint64_t flags)
+extern "C" void PowerArmorHUDMenu_AdvanceMovie(PowerArmorHUDMenu_AdvanceMovie_Self* self, float afTimeDelta, uint64_t auiTime)
 {
     PowerArmorHUDMenu_AdvanceMovie_Sub* sub = self->spPowerArmorCompass;
     void** vtable = *reinterpret_cast<void***>(sub);
     typedef void (*VFunc)(PowerArmorHUDMenu_AdvanceMovie_Sub*);
     reinterpret_cast<VFunc>(vtable[4])(sub);
-    IMenu_AdvanceMovie(self, time, flags);
+    IMenu_AdvanceMovie(self, afTimeDelta, auiTime);
 }
 
 // @f4 0x141279d60  game/interface/menus/HUDMenu.cpp:1176
@@ -2279,13 +2279,13 @@ struct PowerArmorGeometry {
     bool bPowerArmorEmergencyLightOn;
 };
 
-void PowerArmorGeometry_SetLight(PowerArmorGeometry* self, bool value)
+void PowerArmorGeometry_SetLight(PowerArmorGeometry* self, bool aOn)
 {
-    if (self->bPowerArmorEmergencyLightOn == value)
+    if (self->bPowerArmorEmergencyLightOn == aOn)
         return;
-    self->bPowerArmorEmergencyLightOn = value;
+    self->bPowerArmorEmergencyLightOn = aOn;
     void* registry = BSTSingletonSDMBase_pinstanceS_PowerArmorLightData;
-    bool item = value;
+    bool item = aOn;
     if (!registry) {
         registry = BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PowerArmorLightData, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_PowerArmorLightData = registry;
@@ -3759,10 +3759,10 @@ BSTEventSource_ExitPowerArmor_Event* ExitPowerArmor_QEventSource()
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool HUDMenu_lambda_a7986579_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool HUDMenu_lambda_a7986579_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -9087,13 +9087,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -12367,13 +12367,13 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_HUDComponentBase(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_HUDComponentBase(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }
 

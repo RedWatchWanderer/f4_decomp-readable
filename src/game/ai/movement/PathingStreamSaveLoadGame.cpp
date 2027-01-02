@@ -798,10 +798,10 @@ extern "C" void BSTPathingSmartPointerMap_Write(void* pObject, void* pThis, void
 
 // Forwards the call to the thread's pathing object.
 // src: RTTI (PathingStreamSaveGame, virtual function slot 12)
-void PathingStreamSaveGame_DoWritePathingRequest(void* pThis, void* pArg)
+void PathingStreamSaveGame_DoWritePathingRequest(void* pThis, void* aspRequest)
 {
     void* pObject = PathingStreamScrapMaps_pInstance;
-    BSTPathingSmartPointerMap_Write(pObject ? pObject : NULL, pThis, pArg);
+    BSTPathingSmartPointerMap_Write(pObject ? pObject : NULL, pThis, aspRequest);
 }
 
 // @f4 0x140f402c0  game/ai/movement/PathingStreamSaveLoadGame.cpp:168
@@ -1082,17 +1082,17 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
 	TableEntry* found = NULL;
-	if (entries)
+	if (apTable)
 	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		TableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
 		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->Key == *key)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
@@ -1103,14 +1103,14 @@ bool BSTScatterTableKernel_GetAt_PathingStreamSaveLoadGame(TableHeader* table, T
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->Value;
+		*aValue = found->Value;
 	return ok;
 }
 
 // @f4 0x140f40900  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingSolution(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -1119,12 +1119,12 @@ void BSTScatterTableBase_KillTable_BSPathingSolution(layout::BSTScatterTableBase
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -1411,7 +1411,7 @@ struct Cls {
     uint32_t PointerTupleArray_iSize;
 };
 
-extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void** key, void** out)
+extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void** arpPtr1, void** aspPtr2)
 {
     uint32_t count = self->PointerTupleArray_iSize;
     uint32_t idx = 0xFFFFFFFF;
@@ -1423,7 +1423,7 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
                 break;
             }
             void* item = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->PointerTupleArray_pBuffer) + off);
-            if (*key == item) {
+            if (*arpPtr1 == item) {
                 idx = i;
             }
             ++i;
@@ -1435,12 +1435,12 @@ extern "C" bool BSTPathingSmartPointerMap_GetAt_BSPathingRequest(Cls* self, void
         void** arr = self->PointerTupleArray_pBuffer;
         uint64_t slot = static_cast<uint64_t>(idx) * 2 + 1;
         void* newPtr = arr[slot];
-        void* oldPtr = *out;
+        void* oldPtr = *aspPtr2;
         if (newPtr != oldPtr) {
             if (newPtr != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(newPtr)->refCount);
             }
-            *out = newPtr;
+            *aspPtr2 = newPtr;
             if (oldPtr != nullptr) {
                 if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(oldPtr)->refCount) == 0) {
                     delete reinterpret_cast<BSPathingRequest*>(oldPtr);
@@ -1615,10 +1615,10 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_Pathing
 // @f4 0x140f41210  bscore/BSTScatterTable.h:1133
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* table, const uint32_t* key, uint64_t* outValue)
+bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* table, const uint32_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
     const layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingSolution* base = table;
     layout::BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingSolution* entries = base->pTable;
@@ -1629,7 +1629,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const layout::BSTScatterTab
         const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + static_cast<size_t>(hash & (capacity - 1)) * 0x18;
         if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x10) != nullptr) {
             do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *key) {
+                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
                     found = entry;
                     break;
                 }
@@ -1640,7 +1640,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPathingSolution(const layout::BSTScatterTab
 
     bool ok = (found != nullptr);
     if (ok) {
-        *outValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
+        *aValue = *reinterpret_cast<const uint64_t*>(found + 0x8);
     }
     return ok;
 }
@@ -1870,9 +1870,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x140f414f0
-bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingRequest& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_BSPathingRequest& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         BSPathingRequest* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingRequest();
@@ -1883,7 +1883,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_BSPathingRequest& aspRetObject)
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }
@@ -2250,17 +2250,17 @@ public:
     virtual void Write(SaveStream& stream);   // writes the object
 };
 
-bool BSTPathingFactoryManager_Write_BSPathingRequest(SaveStream& stream, SavedObject* const& object)
+bool BSTPathingFactoryManager_Write_BSPathingRequest(SaveStream& arStream, SavedObject* const& aspObject)
 {
-    if (object)
+    if (aspObject)
     {
-        uint32_t type = object->GetType();
-        stream.DoWrite(type);
-        object->Write(stream);
+        uint32_t type = aspObject->GetType();
+        arStream.DoWrite(type);
+        aspObject->Write(arStream);
     }
     else
     {
-        stream.DoWrite(0);
+        arStream.DoWrite(0);
     }
     return true;
 }

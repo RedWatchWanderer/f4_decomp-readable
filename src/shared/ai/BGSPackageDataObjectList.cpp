@@ -56,10 +56,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSPackageDataObjectList_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSPackageDataObjectList_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -73,25 +73,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSPackageDataObjectList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSPackageDataObjectList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSPackageDataObjectList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSPackageDataObjectList_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406ae420  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSPackageDataObjectList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSPackageDataObjectList_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1789,19 +1789,19 @@ public:
 
 // src: PDB 1.10.155 (function template name)
 template <class T, class Allocator, class OtherAllocator>
-bool CompareArrays(const BSTArray<T, Allocator>& array, const BSTArray<T, OtherAllocator>& otherArray);
+bool CompareArrays(const BSTArray<T, Allocator>& arArray, const BSTArray<T, OtherAllocator>& arOtherArray);
 
 template <>
 bool CompareArrays<ObjectListItem, BSTArrayHeapAllocator, BSTArrayHeapAllocator>(
-    const BSTArray<ObjectListItem, BSTArrayHeapAllocator>& array,
-    const BSTArray<ObjectListItem, BSTArrayHeapAllocator>& otherArray)
+    const BSTArray<ObjectListItem, BSTArrayHeapAllocator>& arArray,
+    const BSTArray<ObjectListItem, BSTArrayHeapAllocator>& arOtherArray)
 {
-    uint32_t count = array.QSize();
-    if (otherArray.QSize() == count)
+    uint32_t count = arArray.QSize();
+    if (arOtherArray.QSize() == count)
     {
         bool same = true;
         for (uint32_t i = 0; i < count && same; ++i)
-            same = array[i].ObjectListItem_operator_eq(otherArray[i]);
+            same = arArray[i].ObjectListItem_operator_eq(arOtherArray[i]);
         return same;
     }
     return false;
@@ -2244,14 +2244,14 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 struct Owner
 {
-    bool ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference* target);
+    bool ObjectListValidTargetFunctor_operator_call(Holder* arArrayElement, Reference* arRef);
 };
 
-bool Owner::ObjectListValidTargetFunctor_operator_call(Holder* holder, Reference* arRef)
+bool Owner::ObjectListValidTargetFunctor_operator_call(Holder* arArrayElement, Reference* arRef)
 {
     NiPointer_TESObjectREFR ref;
     ref.m_pObject = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(holder->handle, &ref);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arArrayElement->handle, &ref);
     Reference* r = ref.m_pObject;
     bool same = r == arRef;
     if (r)

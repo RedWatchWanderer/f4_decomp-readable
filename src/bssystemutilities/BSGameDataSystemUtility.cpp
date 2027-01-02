@@ -430,7 +430,7 @@ uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t aIndex)
 extern const char* const pDLCMasterFileNamesA[7];
 extern const char* const pDLCTitlesA[7];
 
-const char* BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char* name)
+const char* BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char* apMasterFileName)
 {
     uint32_t found = 0xffffffff;
     uint32_t i = 0;
@@ -438,7 +438,7 @@ const char* BSGameDataSystemUtility_GetDLCTitleForDLCMasterFile(const char* name
     {
         if (i >= 7)
             break;
-        if (_stricmp(pDLCMasterFileNamesA[i], name) == 0)
+        if (_stricmp(pDLCMasterFileNamesA[i], apMasterFileName) == 0)
             found = i;
         ++i;
     } while (found == 0xffffffff);

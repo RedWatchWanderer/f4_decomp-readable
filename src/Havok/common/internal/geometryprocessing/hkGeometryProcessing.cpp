@@ -508,8 +508,8 @@ hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(hkVector4f co
 hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(const hkVector4f& point,
                                                                   const hkVector4f& start,
                                                                   const hkVector4f& end,
-                                                                  hkVector4f& displacementOut,
-                                                                  float* fractionOut)
+                                                                  hkVector4f& normalOut,
+                                                                  float* baryOut)
 {
     hkVector4f startOffset;
     startOffset.setSub(start, point);
@@ -521,9 +521,9 @@ hkSimdFloat32 hkGeometryProcessing::squaredDistanceFromPointToLine(const hkVecto
 
     hkVector4f closestOffset;
     closestOffset.setAddMul(startOffset, direction, fraction);
-    displacementOut.setNeg<4>(closestOffset);
-    if (fractionOut)
-        fraction.store<1>(fractionOut);
+    normalOut.setNeg<4>(closestOffset);
+    if (baryOut)
+        fraction.store<1>(baryOut);
     return closestOffset.lengthSquared<3>();
 }
 #pragma pop_macro("g_vectorfConstants")
@@ -789,23 +789,23 @@ bool hkGeometryProcessing_generateRandomDistribution(const hkGeometry& geometry,
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
 
 // src: PC_PDB_2019 0x141805a80
-void hkGeometryProcessing::normalizeAspectRatio(hkAabb& aabb)
+void hkGeometryProcessing::normalizeAspectRatio(hkAabb& box)
 {
     const hkSimdFloat32 half = hkSimdFloat32::convert(g_vectorfConstants_18_m128_f32_0);
     hkVector4f center;
-    center.setAdd(aabb.m_min, aabb.m_max);
+    center.setAdd(box.m_min, box.m_max);
     center.mul(half);
 
     hkVector4f halfExtents;
-    halfExtents.setSub(aabb.m_max, aabb.m_min);
+    halfExtents.setSub(box.m_max, box.m_min);
     halfExtents.mul(half);
     halfExtents.setAbs(halfExtents);
 
     hkVector4f cubeExtent;
     cubeExtent.setAll(halfExtents.horizontalMax<3>());
     cubeExtent.zeroComponent<3>();
-    aabb.m_min.setSub(center, cubeExtent);
-    aabb.m_max.setAdd(center, cubeExtent);
+    box.m_min.setSub(center, cubeExtent);
+    box.m_max.setAdd(center, cubeExtent);
 }
 
 // @f4 0x141805ae0  Havok/common/internal/geometryprocessing/hkGeometryProcessing.cpp:570
@@ -1081,13 +1081,13 @@ void hkGeometry_clear(void* target);
 void hkgpMesh_appendToGeometry(VisitorContext* context, void* target, int mode);
 void hkgpMesh_dtor(VisitorContext* context);
 
-void hkGeometryProcessing_weldVertices(void* target)
+void hkGeometryProcessing_weldVertices(void* geometry)
 {
     VisitorContext context;
     hkgpMesh_ctor(&context);
-    hkgpMesh_appendFromGeometry_hkTransformf(&context, target, &g_vectorfConstants_29_m128_f32_0, -1, 0, 0);
-    hkGeometry_clear(target);
-    hkgpMesh_appendToGeometry(&context, target, 0);
+    hkgpMesh_appendFromGeometry_hkTransformf(&context, geometry, &g_vectorfConstants_29_m128_f32_0, -1, 0, 0);
+    hkGeometry_clear(geometry);
+    hkgpMesh_appendToGeometry(&context, geometry, 0);
     hkgpMesh_dtor(&context);
 }
 
@@ -3741,9 +3741,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkArrayBase_hkgpIndexedMesh_EdgeMatch_operator_delete(void* p, uint64_t __formal)
+void hkArrayBase_hkgpIndexedMesh_EdgeMatch_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_operator_delete
 
@@ -3771,9 +3771,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkArrayBase_operator_delete_hkGeometryProcessingInternals(void* p, uint64_t __formal)
+void hkArrayBase_operator_delete_hkGeometryProcessingInternals(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkArrayBase_operator_delete_hkGeometryProcessingInternals
 
@@ -3818,9 +3818,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkgpIndexedMesh_SetInfos_operator_delete(void* p, uint64_t __formal)
+void hkgpIndexedMesh_SetInfos_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkgpIndexedMesh_SetInfos_operator_delete
 
@@ -7782,11 +7782,11 @@ static __forceinline ProjRes projectPointOnEdge(const hkVector4f& p, const hkVec
 	return r;
 }
 
-bool hkGeometryProcessingInternals::TJunctionsQuery::processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& context)
+bool hkGeometryProcessingInternals::TJunctionsQuery::processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::NodeContext& leaf)
 {
 	if (!m_found)
 	{
-		const int vIdx = (int)context.m_node->getData();
+		const int vIdx = (int)leaf.m_node->getData();
 		if (vIdx != m_verticesIndex[0] && vIdx != m_verticesIndex[1] && vIdx != m_verticesIndex[2])
 		{
 			const hkVector4f p = m_geometry.m_vertices[vIdx];
@@ -8194,14 +8194,14 @@ struct BucketTable {
     hkArray<hkArray<Elem12>> m_buckets;
     int m_numItems;
 
-    void hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProcessingInternals(int numBuckets);
+    void hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProcessingInternals(int size);
 };
 
-void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProcessingInternals(int numBuckets) {
+void BucketTable::hkGeometryProcessing_HashTable_setBucketsCount_hkGeometryProcessingInternals(int size) {
     m_buckets.clear();
     m_numItems = 0;
-    m_buckets.setSize(numBuckets);
-    for (int i = 0; i < numBuckets; ++i) {
+    m_buckets.setSize(size);
+    for (int i = 0; i < size; ++i) {
         m_buckets[i].clear();
     }
 }

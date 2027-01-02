@@ -79,13 +79,13 @@ struct StringRange
     const char* m_end;     // 08
 };
 
-void* hkTrackerTypeTreeParser_parseType_hkSubString(const StringRange& range, Context* context)
+void* hkTrackerTypeTreeParser_parseType_hkSubString(const StringRange& typeName, Context* cache)
 {
-    int size = (int)(range.m_end - range.m_start) + 1;
+    int size = (int)(typeName.m_end - typeName.m_start) + 1;
     char* text = LocalHkAllocateStack<char>(size);
-    hkString_strNcpy(text, range.m_start, (int)(range.m_end - range.m_start));
-    text[(int)(range.m_end - range.m_start)] = 0;
-    void* result = hkTrackerTypeTreeParser_parseType_char(text, context);
+    hkString_strNcpy(text, typeName.m_start, (int)(typeName.m_end - typeName.m_start));
+    text[(int)(typeName.m_end - typeName.m_start)] = 0;
+    void* result = hkTrackerTypeTreeParser_parseType_char(text, cache);
     LocalHkDeallocateStack(text, size);
     return result;
 }
@@ -130,17 +130,17 @@ struct hkSubString;
 void hkTrackerTypeTreeParser_parseTokens(QueryResult* result, hkSubString* owner, List* list);
 void* hkTrackerTypeTreeParser_parseType_TokenRange(Range* range, void* key);
 
-void* hkTrackerTypeTreeParser_parseNewType(hkSubString* owner, void* key)
+void* hkTrackerTypeTreeParser_parseNewType(hkSubString* subString, void* cache)
 {
     List list;
     QueryResult query;
-    hkTrackerTypeTreeParser_parseTokens(&query, owner, &list);
+    hkTrackerTypeTreeParser_parseTokens(&query, subString, &list);
     if (!query.ok)
         return 0;
     Range range;
     range.m_start = &list.m_tokens[0];
     range.m_end = list.m_tokens + list.m_numTokens - 1;
-    void* found = hkTrackerTypeTreeParser_parseType_TokenRange(&range, key);
+    void* found = hkTrackerTypeTreeParser_parseType_TokenRange(&range, cache);
     void* result = 0;
     if (range.m_start == range.m_end)
         result = found;

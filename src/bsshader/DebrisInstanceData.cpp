@@ -117,7 +117,7 @@ struct Function
 // src: reasoned
 struct Task
 {
-    int32_t NVFlex_DebrisInstanceData_Write(Function* function);
+    int32_t NVFlex_DebrisInstanceData_Write(Function* writer);
 
     uint8_t unk00[0x10];
     uint8_t argument[0x10]; // 0x10
@@ -125,21 +125,21 @@ struct Task
 };
 
 // Runs the function on the argument and returns the result; the function (passed by value) is destroyed.
-int32_t Task::NVFlex_DebrisInstanceData_Write(Function* function)
+int32_t Task::NVFlex_DebrisInstanceData_Write(Function* writer)
 {
-    if (!function->_Impl)
+    if (!writer->_Impl)
         std::_Xbad_function_call();
-    function->_Impl->_Do_call(argument);
+    writer->_Impl->_Do_call(argument);
     int32_t value = m_array_iSize;
-    if (function->_Impl)
+    if (writer->_Impl)
     {
-        function->_Impl->_Delete_this(function->_Impl != reinterpret_cast<FuncImpl*>(function));
-        function->_Impl = NULL;
+        writer->_Impl->_Delete_this(writer->_Impl != reinterpret_cast<FuncImpl*>(writer));
+        writer->_Impl = NULL;
     }
-    if (function->_Impl)
+    if (writer->_Impl)
     {
-        function->_Impl->_Delete_this(function->_Impl != reinterpret_cast<FuncImpl*>(function));
-        function->_Impl = NULL;
+        writer->_Impl->_Delete_this(writer->_Impl != reinterpret_cast<FuncImpl*>(writer));
+        writer->_Impl = NULL;
     }
     return value;
 }
@@ -776,9 +776,9 @@ uint32_t BSTArray_AddUninitialized_NVFlex(BhkNPCollisionObjectPtrArray* array)
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_Clear_DebrisData(void* array, bool releaseStorage) {
+void BSTArray_Clear_DebrisData(void* array, bool abFreeMemory) {
     if (*static_cast<void**>(array)) {
-        if (releaseStorage) {
+        if (abFreeMemory) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(array);
         }
         auto bytes = static_cast<unsigned char*>(array);

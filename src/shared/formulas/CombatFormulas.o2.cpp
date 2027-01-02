@@ -1981,30 +1981,30 @@ struct BGSObjectInstanceT_TESObjectWEAP {
     uint8_t* spInstanceData;
 };
 
-extern "C" void CombatFormulas_CalcWeaponRanges(Actor* apActor, BGSObjectInstanceT_TESObjectWEAP* b, float* arfMinRange, float* arfMaxRange)
+extern "C" void CombatFormulas_CalcWeaponRanges(Actor* apActor, BGSObjectInstanceT_TESObjectWEAP* arWeapon, float* arfMinRange, float* arfMaxRange)
 {
     *arfMaxRange = 0.0f;
     *arfMinRange = 0.0f;
-    if (b->pObject == nullptr) {
+    if (arWeapon->pObject == nullptr) {
         return;
     }
     float frangeMult = 1.0f;
     if (apActor != nullptr) {
-        BGSEntryPoint_HandleEntryPoint(0x8d, apActor, b, &frangeMult);
+        BGSEntryPoint_HandleEntryPoint(0x8d, apActor, arWeapon, &frangeMult);
     }
-    uint8_t* p = b->spInstanceData;
+    uint8_t* p = arWeapon->spInstanceData;
     float v0;
     if (p != nullptr) {
         v0 = *reinterpret_cast<float*>(p + 0xd0);
     } else {
-        v0 = *reinterpret_cast<float*>(static_cast<uint8_t*>(b->pObject) + 0x268);
+        v0 = *reinterpret_cast<float*>(static_cast<uint8_t*>(arWeapon->pObject) + 0x268);
     }
     *arfMinRange = v0 * frangeMult;
     float v1;
     if (p != nullptr) {
         v1 = *reinterpret_cast<float*>(p + 0xd4);
     } else {
-        v1 = *reinterpret_cast<float*>(static_cast<uint8_t*>(b->pObject) + 0x26c);
+        v1 = *reinterpret_cast<float*>(static_cast<uint8_t*>(arWeapon->pObject) + 0x26c);
     }
     *arfMaxRange = v1 * frangeMult;
 }
@@ -3012,9 +3012,9 @@ namespace ns_AIProcess_ForEachAimModel_lambda_db94416c {
 void AIProcess_ForEachEquippedItem_lambda_54d8df1c(void* owner, uint8_t kind, void* argument);   // the general form
 
 // src: the function's name is not known. AIProcess_ForEachEquippedItem_lambda_54d8df1c with kind 0x2B and the address of a pointer to the second argument.
-void AIProcess_ForEachAimModel_lambda_db94416c(void* owner, void* value)
+void AIProcess_ForEachAimModel_lambda_db94416c(void* owner, void* arFunctor)
 {
-    void* copy = value;
+    void* copy = arFunctor;
     void* pointer = &copy;
     AIProcess_ForEachEquippedItem_lambda_54d8df1c(owner, 0x2b, &pointer);
 }
@@ -3025,9 +3025,9 @@ void AIProcess_ForEachAimModel_lambda_db94416c(void* owner, void* value)
 int AIProcess_ForEachEquippedItem_lambda_54d8df1c(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_94251721(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_94251721(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_54d8df1c(process, 0x2b, &slot);
 }
 
@@ -3062,17 +3062,17 @@ struct Context
 
 extern "C" float CombatFormulas_lambda_a0c20160_operator_call(void* target, float value, void* data);
 
-void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* arFunc, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* array)
+void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* arFunc, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* apPairs)
 {
-    if (!array)
+    if (!apPairs)
         return;
 
     BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = 0;
     BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* begin = 0;
-    if (array->iSize != 0)
+    if (apPairs->iSize != 0)
     {
-        begin = array->pBuffer;
-        end = begin + array->iSize;
+        begin = apPairs->pBuffer;
+        end = begin + apPairs->iSize;
     }
 
     for (BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pair = begin; pair != end; ++pair)
@@ -3380,11 +3380,11 @@ struct SourceStruct
     uint32_t eHitBehavior;
 };
 
-extern "C" int32_t TESObjectWEAP_GetHitBehavior(TargetStruct* self, SourceStruct* source)
+extern "C" int32_t TESObjectWEAP_GetHitBehavior(TargetStruct* self, SourceStruct* apData)
 {
-    if (source != nullptr)
+    if (apData != nullptr)
     {
-        return (int32_t)source->eHitBehavior;
+        return (int32_t)apData->eHitBehavior;
     }
 
     return (int32_t)self->WeaponData_eHitBehavior;
@@ -3568,10 +3568,10 @@ struct UnknownData
     uint8_t unknown2cf;
 };
 
-bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* other)
+bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* apData)
 {
     return object->unknown2cf == 7 ||
-           (other != nullptr ? other->unknown0f8 : object->unknown290) > 0.0f;
+           (apData != nullptr ? apData->unknown0f8 : object->unknown290) > 0.0f;
 }
 
 // @f4 0x140663560  gamebryo/corelibs/nimain/win32/NiMath.inl:142

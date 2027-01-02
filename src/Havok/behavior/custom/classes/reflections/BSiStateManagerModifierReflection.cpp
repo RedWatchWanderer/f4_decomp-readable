@@ -54,10 +54,10 @@ void* getVtableBSIStateManagerModifierBSIStateManagerStateListener()
 // @f4 0x141df1480  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:285
 void BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSIStateManagerModifier(void* apThis)
+void finishLoadedObjectBSIStateManagerModifier(void* p)
 {
-	if (apThis)
-		BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSIStateManagerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df14a0  Havok/behavior/custom/classes/reflections/BSiStateManagerModifierReflection.cpp:291

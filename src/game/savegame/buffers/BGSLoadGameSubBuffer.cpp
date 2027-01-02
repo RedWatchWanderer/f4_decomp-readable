@@ -739,15 +739,15 @@ struct PendingBucket {
 
 struct BGSSaveLoadQueuedSubBufferMap {
     PendingBucket buckets[1];
-    void LoadQueuedSubBuffers(int32_t bucket);
+    void LoadQueuedSubBuffers(int32_t aeType);
 };
 
 void QueuedSubBufferLoadFunctor_operator_call(int32_t* bucket, void* first, void* second);
 
 // Flushes every pending entry in the bucket and resets its counters to the entry count.
-void BGSSaveLoadQueuedSubBufferMap::LoadQueuedSubBuffers(int32_t bucket) {
-    int32_t key = bucket;
-    PendingBucket* slot = &buckets[bucket];
+void BGSSaveLoadQueuedSubBufferMap::LoadQueuedSubBuffers(int32_t aeType) {
+    int32_t key = aeType;
+    PendingBucket* slot = &buckets[aeType];
     PendingEntry* entry = slot->entries;
     if (entry) {
         for (uint32_t remaining = slot->count; remaining != 0;) {
@@ -820,9 +820,9 @@ bool BGSLoadGameSubBuffer_lambda_190d833f_operator_call(unsigned int* apValue, l
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSLoadGameSubBuffer_lambda_73db1553_operator_call(void*, void** handle)
+bool BGSLoadGameSubBuffer_lambda_73db1553_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

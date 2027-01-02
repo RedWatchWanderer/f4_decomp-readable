@@ -190,27 +190,27 @@ inline uint32_t PathingMasterFileReadType()
 // src: RTTI .?AVPathingCell@@, virtual function slot 3; the real name is not known yet.
 // Loads the cell's ids: an exterior cell (no worldspace) reads a raw cell id, an interior one a form id; when the
 // stream is not a master-file stream, an id the cell manager does not know is cleared.
-void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
+void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& arStream)
 {
     bool bsavednonnull = false;
     uint32_t id;
-    stream.DoReadNumericID(&id, &bsavednonnull);
+    arStream.DoReadNumericID(&id, &bsavednonnull);
     ids->Info_WorldSpaceID = id;
     uint32_t cellID;
     if (!id && !bsavednonnull) {
-        stream.DoReadNumericID(&cellID);
+        arStream.DoReadNumericID(&cellID);
         const uint32_t masterType = PathingMasterFileReadType();
-        if (stream.GetType() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
+        if (arStream.GetType() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
             ids->Info_iCellKey = 0;
             return;
         }
         ids->Info_iCellKey = cellID;
         return;
     }
-    stream.DoRead(&cellID);
+    arStream.DoRead(&cellID);
     ids->Info_iCellKey = cellID;
     const uint32_t masterType = PathingMasterFileReadType();
-    if (stream.GetType() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id)) {
+    if (arStream.GetType() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id)) {
         ids->Info_WorldSpaceID = 0;
     }
 }
@@ -648,9 +648,9 @@ struct RefCounted : public BSIntrusiveRefCounted {
     virtual void Release(int flags);
 };
 
-extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounted** self, RefCounted** src)
+extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounted** self, RefCounted** aRhs)
 {
-    RefCounted* incoming = *src;
+    RefCounted* incoming = *aRhs;
     RefCounted* ptmp = *self;
     *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(incoming);
     if (ptmp != nullptr) {
@@ -664,7 +664,7 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_BSPathingSpace(RefCounte
 // @f4 0x1407769c0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPathingCell(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPathingCell(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -673,12 +673,12 @@ void BSTScatterTableBase_KillTable_BSPathingCell(layout::BSTScatterTableBase_uns
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -731,11 +731,11 @@ inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* Find(BS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -746,11 +746,11 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1368,21 +1368,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingCell(BSTScatterT
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingCell_PathingCell_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingCell(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

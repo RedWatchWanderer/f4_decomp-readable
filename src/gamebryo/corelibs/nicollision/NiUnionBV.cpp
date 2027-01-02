@@ -449,7 +449,7 @@ bool NiUnionBV_UnionUnionTestIntersect(float fTime, List* kABV0, void* kV0, List
 }   // namespace ns_NiUnionBV_UnionUnionTestIntersect
 
 // @f4 0x141bf2840  gamebryo/corelibs/nicollision/NiUnionBV.cpp:229
-struct Container{void* field00;void* field08;void** children;unsigned short field18,count;unsigned field1c;unsigned found;void* At(unsigned i) const {return children[i];}};bool NiBoundingVolume_TestTriIntersect(float,void*,void*,void*,void*,void*,void*);bool NiUnionBV_UnionTriTestIntersect(float time,Container* object,void* a,void* b,void* c,void* d,void* e){for(unsigned i=0;i<object->count;++i){if(NiBoundingVolume_TestTriIntersect(time,object->At(i),a,b,c,d,e)){object->found=i;return true;}}return false;}
+struct Container{void* field00;void* field08;void** children;unsigned short field18,count;unsigned field1c;unsigned found;void* At(unsigned i) const {return children[i];}};bool NiBoundingVolume_TestTriIntersect(float,void*,void*,void*,void*,void*,void*);bool NiUnionBV_UnionTriTestIntersect(float fTime,Container* kABV0,void* kV0,void* kVert0,void* kVert1,void* kVert2,void* kV1){for(unsigned i=0;i<kABV0->count;++i){if(NiBoundingVolume_TestTriIntersect(fTime,kABV0->At(i),kV0,kVert0,kVert1,kVert2,kV1)){kABV0->found=i;return true;}}return false;}
 
 // @f4 0x141bf2900  gamebryo/corelibs/nicollision/NiUnionBV.cpp:257
 namespace ns_NiUnionBV_UnionOtherFindIntersect {

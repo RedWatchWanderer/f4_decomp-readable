@@ -3009,15 +3009,15 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_LoadedBehavior_ArrayEqualFunctor_LoadedBehavior(SegmentedPointerArray* array, void* const* value)
+int Find_LoadedBehavior_ArrayEqualFunctor_LoadedBehavior(SegmentedPointerArray* arObjectArena, void* const* arValue)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -3065,7 +3065,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BShkbUtils::CreateStateArrayFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BShkbUtils(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BShkbUtils(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -3085,7 +3085,7 @@ struct CreateStateArrayFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BShkbUtils<BShkbUtils::CreateStateArrayFunctor>(BShkbUtils::CreateStateArrayFunctor& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BShkbUtils<BShkbUtils::CreateStateArrayFunctor>(BShkbUtils::CreateStateArrayFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -3104,7 +3104,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BShkbUtils<BShkbUtils:
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     while (entry != stop && eresult == BSContainer::kContinue) {
-        eresult = functor(entry->Key, entry->Value);
+        eresult = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -3931,14 +3931,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_BSFixedString_int* sentinel;
-    bool SetAt(BSTScatterTableEntry_BSFixedString_int* entries, uint32_t hash, const FixedStr* key, const uint32_t* value);
+    bool SetAt(BSTScatterTableEntry_BSFixedString_int* apTable, uint32_t auiHashValue, const FixedStr* aKey, const uint32_t* aValue);
 };
 
 // src: PC_PDB_2019 0x14170a7b0
-bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_int* entries, uint32_t auiHashValue, const FixedStr* aKey, const uint32_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_int* apTable, uint32_t auiHashValue, const FixedStr* aKey, const uint32_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_int* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BSFixedString_int* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_BSFixedString_int(sentinel, *aKey, *aValue);
             --freeCount;
@@ -3954,11 +3954,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_int* entries, uint32
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_BSFixedString_int* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_int(this, entries);
+                BSTScatterTableEntry_BSFixedString_int* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_int(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_int* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_BSFixedString_int* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedString_int(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -4010,14 +4010,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_BSFixedString_BSFixedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_BSFixedString_BSFixedString* entries, uint32_t hash, const FixedStr* key, const FixedStr* value);
+    bool SetAt(BSTScatterTableEntry_BSFixedString_BSFixedString* apTable, uint32_t auiHashValue, const FixedStr* aKey, const FixedStr* aValue);
 };
 
 // src: PC_PDB_2019 0x14170a920
-bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSFixedString* entries, uint32_t auiHashValue, const FixedStr* aKey, const FixedStr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSFixedString* apTable, uint32_t auiHashValue, const FixedStr* aKey, const FixedStr* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_BSFixedString* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BSFixedString_BSFixedString* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_BSFixedString_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -4033,11 +4033,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSFixedString* entri
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_BSFixedString_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(this, entries);
+                BSTScatterTableEntry_BSFixedString_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_BSFixedString_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -6664,10 +6664,10 @@ struct TargetObject {
     uint64_t pNext;
 };
 
-void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableScrapAllocator(TargetObject* self) {
-    self->pNext = 0;
-    BSFixedString_dtor((uint8_t*)self + 0x08);
-    BSFixedString_dtor(self);
+void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableScrapAllocator(TargetObject* apEntry) {
+    apEntry->pNext = 0;
+    BSFixedString_dtor((uint8_t*)apEntry + 0x08);
+    BSFixedString_dtor(apEntry);
 }
 
 // @f4 0x14170dc40  bscore/BSTArray.inl:1452
@@ -7193,9 +7193,9 @@ uint32_t BSBoneLODExtraData::QNumBoneLOD() const
 
 // @f4 0x14170e4c0  bscore/bstbtree.h:184
 // src: reasoned - indexed pointer at 0x30, index+1
-void* BSTBTreePolicy_Node_QRightEntryNode_hkbNode(void* self, unsigned int index)
+void* BSTBTreePolicy_Node_QRightEntryNode_hkbNode(void* self, unsigned int auiIndex)
 {
-    return ((void**)((char*)self + 0x30))[index + 1];
+    return ((void**)((char*)self + 0x30))[auiIndex + 1];
 }
 
 // @f4 0x14170e4d0  bscore/bsthashmap.h:309

@@ -2288,15 +2288,15 @@ bool Actor_IsOnMount(Actor* obj);
 void PlayerCamera_ProcessWeaponDrawnChange(PlayerCamera* manager, bool flag);
 }
 
-bool WeaponBeginDrawHandler_executeHandler(WeaponBeginDrawHandler* unused, Actor& obj, void* unused2)
+bool WeaponBeginDrawHandler_executeHandler(WeaponBeginDrawHandler* unused, Actor& arActor, void* unused2)
 {
     void* holder[2];
-    holder[0] = &obj;
+    holder[0] = &arActor;
     uint8_t code = 0x2b;
     holder[1] = holder;
 
-    AIProcess* source = obj.pCurrentProcess;
-    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(source, &obj);
+    AIProcess* source = arActor.pCurrentProcess;
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(source, &arActor);
     if (lock)
         lock->Lock();
 
@@ -2311,12 +2311,12 @@ bool WeaponBeginDrawHandler_executeHandler(WeaponBeginDrawHandler* unused, Actor
     if (lock)
         lock->Unlock();
 
-    uint32_t masked = (obj.flags >> 1) & 7u;
+    uint32_t masked = (arActor.flags >> 1) & 7u;
     if ((int32_t)masked < 3) {
         uint64_t output;
         PlayerCamera* manager = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-        BSPointerHandle_Actor* result = Actor_GetActorHandle(&obj, &output);
-        if (result->iBits == manager->hCameraTarget || Actor_IsOnMount(&obj))
+        BSPointerHandle_Actor* result = Actor_GetActorHandle(&arActor, &output);
+        if (result->iBits == manager->hCameraTarget || Actor_IsOnMount(&arActor))
             PlayerCamera_ProcessWeaponDrawnChange(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
     }
 
@@ -6016,7 +6016,7 @@ struct Actor
 
 struct IdleDialogueExitHandler
 {
-    bool IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags);
+    bool IdleDialogueExitHandler_executeHandler(Actor& arActor, uint32_t taskFlags);
 };
 
 ActorPackage* AIProcess_GetCurrentProcessIdle(AIProcess* process);
@@ -6025,9 +6025,9 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void AIProcess_SetupSpecialIdle(AIProcess* process, Actor* actor, uint32_t reason,
                    ActorPackage* package, bool immediate, ObjectReference* target);
 
-bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags)
+bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& arActor, uint32_t taskFlags)
 {
-    AIProcess* pproc = actor.Process();
+    AIProcess* pproc = arActor.Process();
     if (pproc)
     {
         ActorPackage* package = AIProcess_GetCurrentProcessIdle(pproc);
@@ -6039,7 +6039,7 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& acto
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &sptarget.m_pObject);
         const BSPointerHandleSmartPointer target = sptarget;
         if (package)
-            AIProcess_SetupSpecialIdle(pproc, &actor, DO_ACTION_IDLE, package, true, target.m_pObject);
+            AIProcess_SetupSpecialIdle(pproc, &arActor, DO_ACTION_IDLE, package, true, target.m_pObject);
         target.Release();
     }
     return true;
@@ -7099,15 +7099,15 @@ void** BSAnimationGraphEventUtils_QStateExitPayload(void* object);
 void Actor_SetGunState(void* target, int mode, bool flag);
 
 // Notifies the target with a flag saying which of the object's two handles the argument matched; always true.
-bool RelaxedStateChangeHandler_executeHandler(void* object, void* target, BSFixedString* handle)
+bool RelaxedStateChangeHandler_executeHandler(void* object, void* arActor, BSFixedString* arPayload)
 {
     void* first = *BSAnimationGraphEventUtils_QStateEnterPayload(object);
-    if (handle->pData == first) {
-        Actor_SetGunState(target, GUN_STATE_RELAXED, true);
+    if (arPayload->pData == first) {
+        Actor_SetGunState(arActor, GUN_STATE_RELAXED, true);
     } else {
         void* second = *BSAnimationGraphEventUtils_QStateExitPayload(first);
-        if (handle->pData == second) {
-            Actor_SetGunState(target, GUN_STATE_RELAXED, false);
+        if (arPayload->pData == second) {
+            Actor_SetGunState(arActor, GUN_STATE_RELAXED, false);
         }
     }
     return true;
@@ -7307,16 +7307,16 @@ bool TESObjectREFR_SetBoneCulled(Reference* ref, void* arg, bool flag);
 
 struct CullFurnitureBoneHandler {
     virtual void v0();
-    virtual bool executeHandler(Actor& actor, void* arg);
+    virtual bool executeHandler(Actor& arActor, void* arPayload);
 };
 
-bool CullFurnitureBoneHandler::executeHandler(Actor& actor, void* arPayload)
+bool CullFurnitureBoneHandler::executeHandler(Actor& arActor, void* arPayload)
 {
     uint32_t tmp;
     uint32_t a, b;
     const uint32_t* src;
-    if (actor.pCurrentProcess) {
-        a = *AIProcess_GetCurrentFurnitureHandle(actor.pCurrentProcess, &tmp);
+    if (arActor.pCurrentProcess) {
+        a = *AIProcess_GetCurrentFurnitureHandle(arActor.pCurrentProcess, &tmp);
         src = &a;
     } else {
         b = BSUntypedPointerHandle_21_5_hNull;
@@ -7359,16 +7359,16 @@ bool TESObjectREFR_SetBoneCulled(Reference* ref, void* arg, int flag);
 
 struct UncullFurnitureBoneHandler {
     virtual void v0();
-    virtual bool executeHandler(Actor& actor, void* arg);
+    virtual bool executeHandler(Actor& arActor, void* arPayload);
 };
 
-bool UncullFurnitureBoneHandler::executeHandler(Actor& actor, void* arPayload)
+bool UncullFurnitureBoneHandler::executeHandler(Actor& arActor, void* arPayload)
 {
     uint32_t tmp;
     uint32_t a, b;
     const uint32_t* src;
-    if (actor.pCurrentProcess) {
-        a = *AIProcess_GetCurrentFurnitureHandle(actor.pCurrentProcess, &tmp);
+    if (arActor.pCurrentProcess) {
+        a = *AIProcess_GetCurrentFurnitureHandle(arActor.pCurrentProcess, &tmp);
         src = &a;
     } else {
         b = BSUntypedPointerHandle_21_5_hNull;
@@ -8825,16 +8825,16 @@ void Actor_PerformAction_uint(Actor* actor, int state, int unused);  // moves th
 // src: modding community (IHandlerFunctor<Actor, BSFixedString>::ExecuteHandler, vtable slot 1) and RTTI
 // (UpdateSightedHandler). Reads the graph's sighted variable and, when it disagrees with the actor's state
 // (states 6 and 8 count as sighted), switches the actor to state 0x6E (sighted) or 0x6F.
-bool ExecuteHandler(UpdateSightedHandler* handler, Actor& actor, const BSFixedString& tag)
+bool ExecuteHandler(UpdateSightedHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
-    ActorSightedView* view = reinterpret_cast<ActorSightedView*>(&actor);
+    ActorSightedView* view = reinterpret_cast<ActorSightedView*>(&arActor);
     bool isSighted;
     if (view->graphHolder.GetGraphVariableImpl(FixedStrings_strSyncSightedState, isSighted)) {
         if (IsSighted(view) != isSighted) {
             if (isSighted) {
-                Actor_PerformAction_uint(&actor, 0x6E, 0);
+                Actor_PerformAction_uint(&arActor, 0x6E, 0);
             } else {
-                Actor_PerformAction_uint(&actor, 0x6F, 0);
+                Actor_PerformAction_uint(&arActor, 0x6F, 0);
             }
         }
     }
@@ -10135,10 +10135,10 @@ bool AnimationEventHandlers_lambda_bf6f3ed7_operator_call(unsigned int* apValue,
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool AnimationEventHandlers_lambda_0d46dc28_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -10265,9 +10265,9 @@ bool AnimationEventHandlers_lambda_b9970e79_helper_func_cdecl(ManagedObject* con
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool AnimationEventHandlers_lambda_78f95ca7_operator_call(void*, void** handle)
+bool AnimationEventHandlers_lambda_78f95ca7_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -10883,19 +10883,19 @@ struct Actor
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
     AIProcess* pCurrentProcess;
-    int ForEachAttackState(void* value);
+    int ForEachAttackState(void* arFunctor);
 };
 
 int AIProcess_ForEachEquippedItem_lambda_75e11f0a(void* parser, uint8_t op, ParseContext* context);
 void BGSObjectInstance_ctor_TESForm(uint64_t* subobject, int first, int second);
 
 inline int NotRange(uint32_t k) { switch (k) { case 15: case 16: case 17: return 0; } return 1; }
-int Actor::ForEachAttackState(void* value)
+int Actor::ForEachAttackState(void* arFunctor)
 {
     bool bfoundMeleeAttackState = false;
     ParseResult result;
     result.flag = &bfoundMeleeAttackState;
-    result.value = value;
+    result.value = arFunctor;
     ParseContext context;
     context.arFunctor = &result;
 
@@ -11034,9 +11034,9 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_fd800ed5(void* object, FlagValue a
 int AIProcess_ForEachEquippedItem_lambda_75e11f0a(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_3913d00b(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_3913d00b(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_75e11f0a(process, 0x2b, &slot);
 }
 
@@ -11139,9 +11139,9 @@ struct RegistryLockScope
     }
 };
 
-int AIProcess_ForEachEquippedWeapon_lambda_88f31714(AIProcess* registry, VisitorContext* context)
+int AIProcess_ForEachEquippedWeapon_lambda_88f31714(AIProcess* registry, VisitorContext* arFunctor)
 {
-    VisitorContext* visitorContext = context;
+    VisitorContext* visitorContext = arFunctor;
     uint8_t formType = 0x2b;
     RegistryLockScope scope;
     scope.Enter(AIProcess_GetEquippedItemArrayLock(registry));
@@ -11214,15 +11214,15 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+	if (apTable) {
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (m_size - 1)];
 		if (!entry->pNext) {
 			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
@@ -11233,11 +11233,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 				found->Value = aValue;
 				inserted = true;
 			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IHandlerFunctor_256(apTable);
 				if (freeEntry) {
 					unsigned int hash;
 					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
+					BSTScatterTableEntry* home = &apTable[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(freeEntry, entry->pNext, aKey, aValue);
 						entry->pNext = freeEntry;
@@ -11273,17 +11273,17 @@ struct EntryOwner
     void* pTable;
 };
 
-unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IHandlerFunctor_Actor_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IHandlerFunctor_Actor_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
 
-    BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
     unsigned int index = slot;
-    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->pTable, index, item, arg3, arg4);
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IHandlerFunctor_256(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->pTable, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }

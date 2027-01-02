@@ -1895,17 +1895,17 @@ void TESTriggerLeaveEvent_dtor(TESTriggerLeaveEvent* p) {
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }

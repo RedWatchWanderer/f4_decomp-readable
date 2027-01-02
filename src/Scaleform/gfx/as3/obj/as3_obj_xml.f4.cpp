@@ -2911,21 +2911,21 @@ namespace Instances { namespace fl {
 class QName {
 public:
     void AS3toString(ASString& result);
-    static void toStringProto(const ThunkInfo&, VM& vm, const Value& self, Value& result,
+    static void toStringProto(const ThunkInfo&, VM& vm, const Value& _this, Value& result,
                               unsigned argc, const Value* argv);
 };
 
 // src: reasoned from the registered QName method and sibling prototype helpers
-void QName::toStringProto(const ThunkInfo&, VM& vm, const Value& self, Value& result, unsigned, const Value*)
+void QName::toStringProto(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*)
 {
-    if (self.IsObject()) {
-        const Object* object = self.GetObject();
+    if (_this.IsObject()) {
+        const Object* object = _this.GetObject();
         if (object == &vm.GetClassQName().GetPrototype())
             return result.Assign(vm.GetStringManager().GetEmptyString());
     }
-    const Traits& traits = vm.GetValueTraits(self);
+    const Traits& traits = vm.GetValueTraits(_this);
     if (traits.GetTraitsType() == Traits::traitsQName && !traits.IsClassTraits()) {
-        QName* qname = reinterpret_cast<QName*>(self.GetObject());
+        QName* qname = reinterpret_cast<QName*>(_this.GetObject());
         ASString name(vm.GetStringManager().GetManager().GetEmptyStringNode());
         qname->AS3toString(name);
         result.Assign(name);

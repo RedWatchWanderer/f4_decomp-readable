@@ -1353,10 +1353,10 @@ struct Holder {
     Inner* asDebugName;
 };
 
-void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out) {
+void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* arsString) {
     const char* text = self->asDebugName->text;
     if (text) {
-        BSFixedString_operator_shl(out, text);
+        BSFixedString_operator_shl(arsString, text);
         return;
     }
     unsigned int flags = BSFixedString_QEmptyString_local_static_guard;
@@ -1365,7 +1365,7 @@ void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out)
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(out, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(arsString, &BSFixedString_QEmptyString_empty);
 }
 
 } // extern "C"
@@ -2248,11 +2248,11 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager(void* apArg1, int apArg2, int apArg3)
+void* BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_BSInputEnableManager(void* apArg1, int aiReserveSize, int aiInitialSize)
 {
     BSTArrayHeapAllocator_ctor(apArg1);
     BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
+    BSTArray_BSFixedString_BSTArrayHeapAllocator_InitialSetup(apArg1, aiReserveSize, aiInitialSize);
     return apArg1;
 }
 

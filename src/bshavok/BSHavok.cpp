@@ -484,17 +484,17 @@ struct EntryOwner
     void* pTable;
 };
 
-unsigned char BSTScatterTableBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
 
-    BSCRC32_GenerateCRC_uint64(&slot, *item, 0);
+    BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     unsigned int index = slot;
-    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->pTable, index, item, arg3, arg4);
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSThread(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->pTable, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -793,11 +793,11 @@ void BSTSmartPointer_operator_assign_BSHavok(void* target, const void* source);
 
 // Assigns the source to the target: the common part with BSTSmartPointer_operator_assign_BSHavok and the 32-bit value at +0x8, unless both are
 // the same object; returns the target.
-layout::BSTTuple_bhkThreadMemoryRouter* BSTTuple_operator_assign(layout::BSTTuple_bhkThreadMemoryRouter* target, const layout::BSTTuple_bhkThreadMemoryRouter* source)
+layout::BSTTuple_bhkThreadMemoryRouter* BSTTuple_operator_assign(layout::BSTTuple_bhkThreadMemoryRouter* target, const layout::BSTTuple_bhkThreadMemoryRouter* arOtherPair)
 {
-    if (source != target) {
-        BSTSmartPointer_operator_assign_BSHavok(target, source);
-        target->Second = source->Second;
+    if (arOtherPair != target) {
+        BSTSmartPointer_operator_assign_BSHavok(target, arOtherPair);
+        target->Second = arOtherPair->Second;
     }
     return target;
 }
@@ -1143,7 +1143,7 @@ struct Sub
 class Owner
 {
 public:
-    void* BSTHashMapBase_RemoveAt_BSThread(void** key, void* value);
+    void* BSTHashMapBase_RemoveAt_BSThread(void** aKey, void* aValue);
 
     char pad00[8];
     Sub sub;   // 0x08
@@ -1152,12 +1152,12 @@ public:
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, void* key, int flag);
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSThread(Sub* self, void* table, uint32_t hash, void** key, void** value);
 
-void* Owner::BSTHashMapBase_RemoveAt_BSThread(void** aKey, void* value)
+void* Owner::BSTHashMapBase_RemoveAt_BSThread(void** aKey, void* aValue)
 {
     Sub* s = &sub;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    void* v = value;
+    void* v = aValue;
     return BSTScatterTableKernel_ConditionalRemoveAt_BSThread(s, s->table, hash, aKey, &v);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BSThread
@@ -1260,20 +1260,20 @@ inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatt
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;

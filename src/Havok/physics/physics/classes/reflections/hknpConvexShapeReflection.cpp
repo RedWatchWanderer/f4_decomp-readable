@@ -7,10 +7,10 @@
 
 void hknpConvexShape_ctor(void* apThis);
 
-void finishLoadedObjecthknpConvexShape(void* apThis)
+void finishLoadedObjecthknpConvexShape(void* p)
 {
-	if (apThis)
-		hknpConvexShape_ctor(apThis);
+	if (p)
+		hknpConvexShape_ctor(p);
 }
 
 // @f4 0x141df1600  Havok/physics/physics/classes/reflections/hknpConvexShapeReflection.cpp:77

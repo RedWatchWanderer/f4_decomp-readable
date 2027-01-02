@@ -35,10 +35,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* FOCollisionListener_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* FOCollisionListener_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -52,16 +52,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool FOCollisionListener_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool FOCollisionListener_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::FOCollisionListener_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::FOCollisionListener_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -77,9 +77,9 @@ __m128 hkMath_quadReciprocal_FOCollisionListener(const __m128* values)
 
 // @f4 0x140630b20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* FOCollisionListener_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* FOCollisionListener_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -681,14 +681,14 @@ void GrenadeProjectile_ReportCollision(Actor* actor, void* a, void* b, void* c);
 // src: reasoned
 struct Owner
 {
-    void FOCollisionListener_ReportProjectileImpact(Actor* actor, void* a, void* b, void* c);
+    void FOCollisionListener_ReportProjectileImpact(Actor* apCollidingRef, void* arEvent, void* arContactPoint, void* arContactNormal);
 };
 
 // Passes the request on for an actor that has a process and is ready.
-void Owner::FOCollisionListener_ReportProjectileImpact(Actor* actor, void* a, void* b, void* c)
+void Owner::FOCollisionListener_ReportProjectileImpact(Actor* apCollidingRef, void* arEvent, void* arContactPoint, void* arContactNormal)
 {
-    if (actor && actor->IsProjectile() && actor->IsReady())
-        GrenadeProjectile_ReportCollision(actor, a, b, c);
+    if (apCollidingRef && apCollidingRef->IsProjectile() && apCollidingRef->IsReady())
+        GrenadeProjectile_ReportCollision(apCollidingRef, arEvent, arContactPoint, arContactNormal);
 }
 
 // @f4 0x140631430  shared/havok/FOCollisionListener.cpp:98
@@ -763,10 +763,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool FOCollisionListener_lambda_744f803c_operator_call(const uint32_t& key, void* const& item)
+bool FOCollisionListener_lambda_744f803c_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }

@@ -401,13 +401,13 @@ float hkbInternal_hksi_lua_tonumber(void* self, int index);
 int hkbInternal_hksi_lua_isnumber(void* self, int index);
 void hkbInternal_luaL_typerror(void* self, int index, const char* name);
 
-float hkbInternal_luaL_checknumber(void* self, int index)
+float hkbInternal_luaL_checknumber(void* s, int narg)
 {
-    float value = hkbInternal_hksi_lua_tonumber(self, index);
+    float value = hkbInternal_hksi_lua_tonumber(s, narg);
     if (value == 0.0f)
     {
-        if (hkbInternal_hksi_lua_isnumber(self, index) == 0)
-            hkbInternal_luaL_typerror(self, index, "number");
+        if (hkbInternal_hksi_lua_isnumber(s, narg) == 0)
+            hkbInternal_luaL_typerror(s, narg, "number");
     }
     return value;
 }
@@ -1251,14 +1251,14 @@ struct Value
     float value;
 };
 
-int hkbInternal_hks_toIntIndex(const Value* v)
+int hkbInternal_hks_toIntIndex(const Value* key)
 {
-    if ((v->t & 0xf) != 3)
+    if ((key->t & 0xf) != 3)
         return -1;
 
-    int truncated = (int)v->value;
+    int truncated = (int)key->value;
     float back = (float)truncated;
-    if (back == v->value)
+    if (back == key->value)
         return truncated;
 
     return -1;

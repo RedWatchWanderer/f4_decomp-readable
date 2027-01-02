@@ -307,7 +307,7 @@ struct Elem2_0
 	unsigned int u1c;
 };
 
-unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterTexture::VirtualToPhysicalEntry* apArg1)
+unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterTexture::VirtualToPhysicalEntry* amValue)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -315,13 +315,13 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterT
 	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (ploc)
 	{
-	ploc->u0 = apArg1->ID_uiFile;
-	ploc->u4 = apArg1->ID_uiExt;
-	ploc->u8 = apArg1->ID_uiDir;
-	ploc->uc = apArg1->uiRefCount;
-	ploc->u10 = apArg1->pEntry;
-	ploc->u18 = apArg1->uiPriority;
-	ploc->u1c = apArg1->uiLastPrefetchFrame;
+	ploc->u0 = amValue->ID_uiFile;
+	ploc->u4 = amValue->ID_uiExt;
+	ploc->u8 = amValue->ID_uiDir;
+	ploc->uc = amValue->uiRefCount;
+	ploc->u10 = amValue->pEntry;
+	ploc->u18 = amValue->uiPriority;
+	ploc->u1c = amValue->uiLastPrefetchFrame;
 	}
 	return r0;
 }
@@ -408,10 +408,10 @@ public:
 
     // The rvalue overload. It has no -1 test in the game (0x141ce8f70, 0x1402617d0, 0x141d7a2e0); with no move
     // constructor in T it copy-constructs.
-    uint32_t Add(T&& aValue)
+    uint32_t Add(T&& amValue)
     {
         uint32_t iindex = AddUninitialized();
-        new (&static_cast<T*>(this->data)[iindex]) T(aValue);
+        new (&static_cast<T*>(this->data)[iindex]) T(amValue);
         return iindex;
     }
 

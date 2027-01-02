@@ -221,10 +221,10 @@ public:
 };
 
 // src: RTTI (NiPSysBombModifier vtable); Gamebryo's ORDER_FORCE is 4000
-NiPSysBombModifier::NiPSysBombModifier(const char* name, NiAVObject* bombObject, NiPoint3 bombAxis, float decay,
-                                       float deltaV, DecayType decayType, SymmType symmType)
-    : NiPSysModifier(name, 4000), m_pkBombObj(bombObject), m_kBombAxis(bombAxis), m_fDecay(decay), m_fDeltaV(deltaV),
-      m_eDecayType(decayType), m_eSymmType(symmType)
+NiPSysBombModifier::NiPSysBombModifier(const char* pcName, NiAVObject* pkBombObj, NiPoint3 kBombAxis, float fDecay,
+                                       float fDeltaV, DecayType eDecayType, SymmType eSymmType)
+    : NiPSysModifier(pcName, 4000), m_pkBombObj(pkBombObj), m_kBombAxis(kBombAxis), m_fDecay(fDecay), m_fDeltaV(fDeltaV),
+      m_eDecayType(eDecayType), m_eSymmType(eSymmType)
 {
 }
 }   // namespace ns_NiPSysBombModifier_ctor_char
@@ -286,14 +286,14 @@ struct Owner {
     NiObject* m_pkBombObj;   // +0x30
 };
 
-void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
+void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* kCloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, kCloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    kCloning->cloneMap.Lookup((NiObject*)self, clone);
     Owner* dest = (Owner*)clone;
     NiObject* fieldClone;
-    bool cloned = cloning->cloneMap.Lookup(self->m_pkBombObj, fieldClone);
+    bool cloned = kCloning->cloneMap.Lookup(self->m_pkBombObj, fieldClone);
     dest->m_pkBombObj = cloned ? fieldClone : self->m_pkBombObj;
 }
 

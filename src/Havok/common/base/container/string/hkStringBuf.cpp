@@ -106,19 +106,19 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 void* hkArrayUtil_reserve(void*, void*, hkStringBuf*, int, int);
 void* hkString_memCpy(void*, void*, int);
 
-hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int apArg3)
+hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int len)
 {
     int tmp;
     apArg1->m_string_m_size = 0;
     apArg1->m_string_m_data = apArg1->m_string_m_storage;
     apArg1->m_string_m_capacityAndFlags = 0x80000080;
-    if ((apArg3 + 1) > 0x80)
+    if ((len + 1) > 0x80)
     {
-        hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, apArg1, ((apArg3 + 1) < 0x100 ? 0x100 : apArg3 + 1), 1);
+        hkArrayUtil_reserve(&tmp, hkContainerTempAllocator_s_alloc, apArg1, ((len + 1) < 0x100 ? 0x100 : len + 1), 1);
     }
-    (&apArg1->m_string_m_size)[0] = apArg3 + 1;
-    ((unsigned char*)apArg1->m_string_m_data)[(__int64)apArg3] = 0;
-    hkString_memCpy(apArg1->m_string_m_data, b, apArg3);
+    (&apArg1->m_string_m_size)[0] = len + 1;
+    ((unsigned char*)apArg1->m_string_m_data)[(__int64)len] = 0;
+    hkString_memCpy(apArg1->m_string_m_data, b, len);
     return apArg1;
 }
 }   // namespace ns_hkStringBuf_ctor_int
@@ -258,11 +258,11 @@ struct ByteBuffer {
     int32_t m_string_m_size;
 };
 
-int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t start, int32_t end)
+int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t startIndex, int32_t endIndex)
 {
     int32_t last = buffer->m_string_m_size - 1;
-    int32_t limit = end < last ? end : last;
-    for (int32_t i = start; i < limit; ++i) {
+    int32_t limit = endIndex < last ? endIndex : last;
+    for (int32_t i = startIndex; i < limit; ++i) {
         if (buffer->m_string_m_data[i] == value)
             return i;
     }
@@ -410,9 +410,9 @@ hkBool hkStringBuf::operator<(const char* other) const {
 int hkStringBuf_compareTo(const void* apThis, const char* apOther);
 
 // src: PC_PDB_2019 0x14175be50
-unsigned int hkStringBuf_operator_eq(const void* apThis, const char* apOther)
+unsigned int hkStringBuf_operator_eq(const void* apThis, const char* other)
 {
-    return hkStringBuf_compareTo(apThis, apOther) == 0;
+    return hkStringBuf_compareTo(apThis, other) == 0;
 }
 
 // @f4 0x14175be70  Havok/common/base/container/string/hkStringBuf.cpp:195
@@ -999,16 +999,16 @@ extern uint8_t hkContainerTempAllocator_s_alloc;
 uint32_t hkString_strLen(const void*);
 void hkArrayBase_char_insertAt(void*,const void*,uint32_t,const void*,uint32_t);
 
-void hkStringBuf_insert(void* a, int b, void* c, int d)
+void hkStringBuf_insert(void* a, int pos, void* s, int len)
 {
-    if (c == 0)
+    if (s == 0)
         return;
 
-    int value = d;
+    int value = len;
     if (value < 0)
-        value = hkString_strLen(c);
+        value = hkString_strLen(s);
 
-    hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, c, value);
+    hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, pos, s, value);
 }
 
 // @f4 0x14175c940  Havok/common/base/container/string/hkStringBuf.cpp:456
@@ -1171,23 +1171,23 @@ char tolower(char i)
 }
 
 // @f4 0x14175d250  Havok/common/base/container/string/hkStringBuf.cpp:21
-int toupper(char c)
+int toupper(char i)
 {
-    if ((uint8_t)(c - 'a') <= 'z' - 'a')
-        return c - ('a' - 'A');
-    return c;
+    if ((uint8_t)(i - 'a') <= 'z' - 'a')
+        return i - ('a' - 'A');
+    return i;
 }
 
 // @f4 0x14175d270  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hkStringBuf(int apArg1, int apArg2)
+int hkMath_min2_int_int_hkStringBuf(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x14175d280  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkStringBuf(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkStringBuf(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x14175d290  Havok/common/base/container/array/hkArrayUtil.inl:43
@@ -1207,11 +1207,11 @@ void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
 }
 
 // @f4 0x14175d2c0  Havok/common/base/container/array/hkArrayUtil.inl:24
-void hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char* src)
+void hkArrayUtil_constructWithCopy_char_hkStringBuf(char* dst, int n, const char* tcopy)
 {
     long long i = 0;
     while (i < n)
-        dst[i++] = *src;
+        dst[i++] = *tcopy;
 }
 
 // @f4 0x14175d2f0  Havok/common/base/container/array/hkArrayUtil.inl:24

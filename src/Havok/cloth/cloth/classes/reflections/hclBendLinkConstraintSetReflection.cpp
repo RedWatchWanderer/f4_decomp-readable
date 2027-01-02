@@ -242,11 +242,11 @@ struct MemoryInterface {
 };
 struct Buffer {
  void* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& alloc);
 };
-void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(MemoryInterface& alloc) {
  m_size=0;
- if((m_capacityAndFlags&0x80000000)==0) memory.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*20);
+ if((m_capacityAndFlags&0x80000000)==0) alloc.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*20);
  m_data=0; m_capacityAndFlags=0x80000000;
 }
 

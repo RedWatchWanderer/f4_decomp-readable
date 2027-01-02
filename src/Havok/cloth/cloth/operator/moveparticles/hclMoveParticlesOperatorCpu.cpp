@@ -67,14 +67,14 @@ struct Context {
 struct LocalHclMoveParticlesOperator {
     char unused0[0x30];
     int m_simClothIndex;
-    Bool hclMoveParticlesOperator_spuSupported(const Context* context) const;
+    Bool hclMoveParticlesOperator_spuSupported(const Context* clothInstance) const;
 };
 
 // src: RTTI (slot 4 of hclMoveParticlesOperator's vtable). Answers (as a one-byte
 // boolean by value) whether the operator's buffer has at most 0x400 particles.
-Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const Context* context) const
+Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const Context* clothInstance) const
 {
-    if (context->m_simClothInstances_m_data[m_simClothIndex]->m_particlePositions_m_size > 0x400) {
+    if (clothInstance->m_simClothInstances_m_data[m_simClothIndex]->m_particlePositions_m_size > 0x400) {
         return Bool(false);
     }
     return Bool(true);
@@ -123,12 +123,12 @@ void hclMoveParticlesOperator_execute_simd(void* first, void* second, const char
 void hclMoveParticlesOperator_execute_float(void* first, void* second, const char* record);
 
 // Dispatches on bit 0 of the record's flags (+0x20): hclMoveParticlesOperator_execute_simd when it is set, hclMoveParticlesOperator_execute_float otherwise.
-void hclMoveParticlesOperator_executeCpu(void* first, void* second, const char* record)
+void hclMoveParticlesOperator_executeCpu(void* first, void* simClothInstance, const char* referenceMesh)
 {
-    if (record[0x20] & 1) {
-        hclMoveParticlesOperator_execute_simd(first, second, record);
+    if (referenceMesh[0x20] & 1) {
+        hclMoveParticlesOperator_execute_simd(first, simClothInstance, referenceMesh);
     } else {
-        hclMoveParticlesOperator_execute_float(first, second, record);
+        hclMoveParticlesOperator_execute_float(first, simClothInstance, referenceMesh);
     }
 }
 

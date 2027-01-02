@@ -115,11 +115,11 @@ struct Object3
 
 void hkSimdInt_128_setUnsignedDiv(void*, void*, void*);
 
-void hkInt128Vector4_setUnsignedDiv_3(Object3* apArg1, Object2* apArg2, Object* apArg3)
+void hkInt128Vector4_setUnsignedDiv_3(Object3* apArg1, Object2* a, Object* b)
 {
-    hkSimdInt_128_setUnsignedDiv(apArg1, apArg2, apArg3);
-    hkSimdInt_128_setUnsignedDiv(&apArg1->m10, &apArg2->m10, &apArg3->m10);
-    hkSimdInt_128_setUnsignedDiv(&apArg1->m20, &apArg2->m20, &apArg3->m20);
+    hkSimdInt_128_setUnsignedDiv(apArg1, a, b);
+    hkSimdInt_128_setUnsignedDiv(&apArg1->m10, &a->m10, &b->m10);
+    hkSimdInt_128_setUnsignedDiv(&apArg1->m20, &a->m20, &b->m20);
 }
 
 // @f4 0x141ffb620  Havok/common/base/math/largeint/hksimdint.inl:182

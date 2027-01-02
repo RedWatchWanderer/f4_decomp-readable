@@ -254,17 +254,17 @@ struct Node {
     uint8_t pad00[0x90];
     void* m_pDefaultGenerator;
 
-    void getChildren(int flags, ChildrenInfo& childrenInfo);
+    void getChildren(int flags, ChildrenInfo& arChildrenInfo);
 };
 
 // Populates the child info list with the swap generator's active child node.
 // src: PC_PDB_2019 0x1418a4910
-void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
+void Node::getChildren(int flags, ChildrenInfo& arChildrenInfo) {
     (void)flags;
     if (m_pDefaultGenerator != 0) {
-        childrenInfo.m_childInfos->setSize(1);
-        childrenInfo.m_childInfos->m_data[0].m_node = m_pDefaultGenerator;
-        childrenInfo.m_childInfos->m_data[0].m_syncToParent = 1;
+        arChildrenInfo.m_childInfos->setSize(1);
+        arChildrenInfo.m_childInfos->m_data[0].m_node = m_pDefaultGenerator;
+        arChildrenInfo.m_childInfos->m_data[0].m_syncToParent = 1;
     }
 }
 
@@ -347,27 +347,27 @@ struct GraphState
     uint8_t unk3C;
 };
 
-void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, void** sourceSlot, GraphState** graphSlot)
+void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, void** apActiveChildrenOutput, GraphState** arOutput)
 {
     profilePush("TtBSBehaviorGraphSwapGenerator::generate");
 
     if (generator->m_pDefaultGenerator != 0)
     {
-        void* existing = *sourceSlot;
-        if (graphSlot != existing && existing != 0)
-            hkbGeneratorOutputUtils_copyGeneratorOutput(existing, graphSlot);
+        void* existing = *apActiveChildrenOutput;
+        if (arOutput != existing && existing != 0)
+            hkbGeneratorOutputUtils_copyGeneratorOutput(existing, arOutput);
     }
     else
     {
-        (*graphSlot)->unk18 = 1.0f;
+        (*arOutput)->unk18 = 1.0f;
         __m128 zero = _mm_setzero_ps();
-        char* block = (char*)(*graphSlot) + (*graphSlot)->unk14;
+        char* block = (char*)(*arOutput) + (*arOutput)->unk14;
         *(__m128*)block = zero;
         *(__m128*)(block + 0x10) = g_vectorfConstants_32_m128_f32_0;
         *(__m128*)(block + 0x20) = g_vectorfConstants_3_m128_f32_0;
 
-        char* tail = (char*)(*graphSlot) + (int64_t)(*graphSlot)->unk32 * 0x30 + (*graphSlot)->unk34;
-        for (int32_t i = 0; i < (((*graphSlot)->unk04 > 2 && ((*graphSlot)->unk3C & 0x10) == 0) ? (int32_t)(*graphSlot)->unk32 + 1 : 0); )
+        char* tail = (char*)(*arOutput) + (int64_t)(*arOutput)->unk32 * 0x30 + (*arOutput)->unk34;
+        for (int32_t i = 0; i < (((*arOutput)->unk04 > 2 && ((*arOutput)->unk3C & 0x10) == 0) ? (int32_t)(*arOutput)->unk32 + 1 : 0); )
         {
             *(int32_t*)tail = 0;
             ++i;

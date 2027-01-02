@@ -6,10 +6,10 @@
 
 void BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSSpeedSamplerModifier(void* apThis)
+void finishLoadedObjectBSSpeedSamplerModifier(void* p)
 {
-	if (apThis)
-		BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df2a40  Havok/behavior/custom/classes/reflections/BSSpeedSamplerModifierReflection.cpp:148

@@ -3028,9 +3028,9 @@ public:
     virtual void* GetSegmentData();
 };
 
-bool GetGeometryHasSegmentData(Obj* p)
+bool GetGeometryHasSegmentData(Obj* apGeometry)
 {
-    return p ? p->GetSegmentData() != 0 : false;
+    return apGeometry ? apGeometry->GetSegmentData() != 0 : false;
 }
 
 // @f4 0x14282f580  bsshader/BSShaderAccumulator.cpp:1361
@@ -3238,9 +3238,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool BSShaderAccumulator_lambda_84e2b824_operator_call(void* context, void* const& item)
+bool BSShaderAccumulator_lambda_84e2b824_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -3599,8 +3599,8 @@ void BSShaderProperty::SetLastAccumTime(unsigned int auiTime) {
 
 // @f4 0x14282faf0  bsshader/BSShaderPropertyLightData.h:49
 
-void BSShaderPropertyLightData::SetLightListChanged(unsigned int value) {
-    uiLightListChanged = value;
+void BSShaderPropertyLightData::SetLightListChanged(unsigned int auiChanged) {
+    uiLightListChanged = auiChanged;
 }
 
 // @f4 0x142b4bbb0  bsshader/BSShaderAccumulator.cpp:82

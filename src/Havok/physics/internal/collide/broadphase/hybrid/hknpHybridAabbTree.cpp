@@ -21,27 +21,27 @@ void hkMath_prefetch128_hknpHybridAabbTree(const void* p)
 }
 
 // @f4 0x141915ff0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned short apArg2)
+int hkMath_max2_unsigned_short_unsigned_int(unsigned short x, unsigned short y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x141916010  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_unsigned_short_unsigned_int(unsigned short apArg1, unsigned short apArg2)
+int hkMath_min2_unsigned_short_unsigned_int(unsigned short x, unsigned short y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x141916030  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_unsigned_short_unsigned_short(unsigned short apArg1, unsigned short apArg2)
+int hkMath_max2_unsigned_short_unsigned_short(unsigned short x, unsigned short y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x141916050  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_unsigned_short_unsigned_short(unsigned short apArg1, unsigned short apArg2)
+int hkMath_min2_unsigned_short_unsigned_short(unsigned short x, unsigned short y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x141916060  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:49

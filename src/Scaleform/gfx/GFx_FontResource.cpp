@@ -26,15 +26,15 @@
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_assign(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_operator_assign(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -3687,12 +3687,12 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_GFx_ResourceId_ResourcePtr_ImageR
 // @f4 0x142306420  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_FontResource(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_ctor_GFx_FontResource(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -6973,9 +6973,9 @@ void Scaleform_Hash_Add_FontData(HashType* self, const KerningPair& key, const f
 // @f4 0x142308f20  Scaleform/gfx/GFx_FontResource.cpp:1756
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
-void Scaleform_GFx_GFxSystemFontResourceKeyInterface_AddRef(void*, void* value)
+void Scaleform_GFx_GFxSystemFontResourceKeyInterface_AddRef(void*, void* hdata)
 {
-    Scaleform_RefCountImpl_AddRef(value);
+    Scaleform_RefCountImpl_AddRef(hdata);
 }
 
 // @f4 0x142308f30  Scaleform/gfx/GFx_FontResource.cpp:113
@@ -9119,9 +9119,9 @@ struct Source
     uint32_t GlyphInfoTablePos;
 };
 
-uint32_t Scaleform_GFx_CompactedFont_GetGlyphCode(Source* object, uint32_t index)
+uint32_t Scaleform_GFx_CompactedFont_GetGlyphCode(Source* object, uint32_t glyphIndex)
 {
-    uint32_t position = object->GlyphInfoTablePos + index * 8;
+    uint32_t position = object->GlyphInfoTablePos + glyphIndex * 8;
     uint8_t* bytes = *object->Decoder;
     uint32_t high = bytes[position + 1];
     uint32_t low = bytes[position];
@@ -10615,17 +10615,17 @@ int Scaleform_GFx_CompactedFont_GetNumGlyphs_ArrayUnsafeLH_POD(const Scaleform_G
 
 struct IndexedEntries
 {
-    void* Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int a_index) const;
+    void* Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int glyphIndex) const;
 
     unsigned char pad00[0x48];
     void** Glyphs_Data_Data;
     unsigned long long Glyphs_Data_Size;
 };
 
-void* IndexedEntries::Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int a_index) const
+void* IndexedEntries::Scaleform_GFx_FontData_GetPermanentGlyphShape(unsigned int glyphIndex) const
 {
-    if (a_index < Glyphs_Data_Size) {
-        return Glyphs_Data_Data[a_index];
+    if (glyphIndex < Glyphs_Data_Size) {
+        return Glyphs_Data_Data[glyphIndex];
     }
     return 0;
 }
@@ -10920,17 +10920,17 @@ void FontDataBound::Scaleform_GFx_FontDataBound_GetTemporaryGlyphShape()
 // @f4 0x14230bf30  Scaleform/gfx/GFx_FontResource.cpp:1507
 void Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx(void*, void*, void*, void*);
 
-void Scaleform_GFx_FontDataCompactedGfx_GetTemporaryGlyphShape(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void Scaleform_GFx_FontDataCompactedGfx_GetTemporaryGlyphShape(void* apArg1, void* glyphIndex, void* hintedSize, void* shape)
 {
-    Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx(apArg1, apArg2, apArg4, apArg4);
+    Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedGfx(apArg1, glyphIndex, shape, shape);
 }
 
 // @f4 0x14230bf40  Scaleform/gfx/GFx_FontResource.cpp:1372
 void Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf(void*, void*, void*, void*);
 
-void Scaleform_GFx_FontDataCompactedSwf_GetTemporaryGlyphShape(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void Scaleform_GFx_FontDataCompactedSwf_GetTemporaryGlyphShape(void* apArg1, void* glyphIndex, void* hintedSize, void* shape)
 {
-    Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf(apArg1, apArg2, apArg4, apArg4);
+    Scaleform_GFx_GetGlyphShape_Scaleform_GFx_FontDataCompactedSwf(apArg1, glyphIndex, shape, shape);
 }
 
 // @f4 0x14230bf50  Scaleform/render/Render_Font.h:239
@@ -12164,9 +12164,9 @@ uint8_t Scaleform_GFx_PathDataDecoder_ReadChar(Scaleform_GFx_PathDataDecoder* ob
 
 // @f4 0x14230ec90  Scaleform/gfx/gfx_pathdatastorage.h:217
 // src: PDB 1.10.155 name Scaleform::GFx::PathDataDecoder::ReadChar; description (ours): reads a byte from a doubly indirect array using an unsigned index.
-unsigned char Scaleform_GFx_PathDataDecoder_ArrayUnsafeLH_POD_unsigned_char_ReadChar(const unsigned char* const* const* values, unsigned int index)
+unsigned char Scaleform_GFx_PathDataDecoder_ArrayUnsafeLH_POD_unsigned_char_ReadChar(const unsigned char* const* const* values, unsigned int pos)
 {
-    return (**values)[index];
+    return (**values)[pos];
 }
 
 // @f4 0x14230eca0  Scaleform/gfx/GFx_FontResource.cpp:643
@@ -12982,9 +12982,9 @@ uint32_t Scaleform_GFx_PathDataDecoder::Scaleform_GFx_PathDataDecoder_ReadUInt30
 // @f4 0x1423103e0  Scaleform/gfx/GFx_FontResource.cpp:1757
 extern void Scaleform_RefCountImpl_Release(void* value);
 
-void Scaleform_GFx_GFxSystemFontResourceKeyInterface_Release(void*, void* value)
+void Scaleform_GFx_GFxSystemFontResourceKeyInterface_Release(void*, void* hdata)
 {
-    Scaleform_RefCountImpl_Release(value);
+    Scaleform_RefCountImpl_Release(hdata);
 }
 
 // @f4 0x1423103f0  Scaleform/kernel/sf_array.h:114
@@ -13812,9 +13812,9 @@ void FontResource::ResolveTextureGlyphs()
 // @f4 0x142310cb0  Scaleform/kernel/sf_hash.h:1295
 void Scaleform_HashSetBase_Set_ResourcePtr(uint64_t* object, uint64_t* other, uint64_t* values);
 
-void Scaleform_Hash_Set_ResourcePtr(uint64_t* object, uint64_t first, uint64_t second)
+void Scaleform_Hash_Set_ResourcePtr(uint64_t* object, uint64_t key, uint64_t value)
 {
-    uint64_t values[2] = { first, second };
+    uint64_t values[2] = { key, value };
     Scaleform_HashSetBase_Set_ResourcePtr(object, object, values);
 }
 

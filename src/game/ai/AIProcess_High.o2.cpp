@@ -1548,21 +1548,21 @@ struct Self
 
 // Resolves the scene-graph node for the reference's extra data.
 // src: PDB 1.10.155 (name)
-void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
+void FindActorEyeObject(Self* apActor, NiPointer_NiAVObject* arNode)
 {
-    if (self == NULL)
+    if (apActor == NULL)
         return;
 
-    void* list = Actor_GetNPC(self);
+    void* list = Actor_GetNPC(apActor);
     void* pheadpart = TESNPC_GetHeadPart_2(list, BGSHeadPart::HeadPartEyes);
     if (pheadpart == NULL)
         return;
 
     void* owner;
-    if (self == pPlayer)
+    if (apActor == pPlayer)
         owner = ((GlobalVtbl*)((Self*)pPlayer)->m_pVtbl)->GetCurrent3D(pPlayer);
     else
-        owner = self->m_pVtbl->Get3D(self);
+        owner = apActor->m_pVtbl->Get3D(apActor);
 
     bool flag = true;
     NiAVObject* result = (NiAVObject*)BSUtilities_GetObjectByName(owner, (void*)((char*)pheadpart + 0x170), flag, flag);
@@ -2142,7 +2142,7 @@ struct HighProcessData
     uint8_t HeadTrackingTargetFlags[6];
 };
 
-void SetHeadTrackTargetUtil(HighProcessData* arData, void* arMHData, void* apForActor, int index, TESObjectREFR* apRef, void* apFaceAnimData)
+void SetHeadTrackTargetUtil(HighProcessData* arData, void* arMHData, void* apForActor, int aeType, TESObjectREFR* apRef, void* apFaceAnimData)
 {
     uint32_t handle;
     if (apRef && (apRef->m_uiRefCount & 0x3ff) == 0)
@@ -2154,8 +2154,8 @@ void SetHeadTrackTargetUtil(HighProcessData* arData, void* arMHData, void* apFor
         handle = resolved;
     }
 
-    arData->HeadTrackingTargets[index] = handle;
-    arData->HeadTrackingTargetFlags[index] = apRef != 0;
+    arData->HeadTrackingTargets[aeType] = handle;
+    arData->HeadTrackingTargetFlags[aeType] = apRef != 0;
 
     if (apRef)
         OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
@@ -2184,7 +2184,7 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 void* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void*, void*, void*, int);
 void* OnNewHeadTrackTarget(void*, void*, void*, void*);
 
-void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor, int apArg4, TESObjectREFR* apRef, void* apFaceAnimData)
+void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor, int aeType, TESObjectREFR* apRef, void* apFaceAnimData)
 {
     StackObj58 tmp;
     void* result;
@@ -2202,7 +2202,7 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
         L_38: ;
         bisactor = false;
     }
-    ((unsigned char*)arData)[(__int64)apArg4 + 588] = bisactor;
+    ((unsigned char*)arData)[(__int64)aeType + 588] = bisactor;
     int value3;
     if (apRef != 0 && (apRef->m_uiRefCount & 0x3ff) == 0)
     {
@@ -2210,10 +2210,10 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
     }
     else
     {
-        result = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&tmp, apRef, apForActor, apArg4);
+        result = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&tmp, apRef, apForActor, aeType);
         value3 = tmp.m0;
     }
-    ((int*)arData)[(__int64)apArg4 + 141] = value3;
+    ((int*)arData)[(__int64)aeType + 141] = value3;
     if (bisactor)
     {
         OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
@@ -2783,10 +2783,10 @@ class TES;
 extern TES* tes;
 
 // Looks up a value for the owner's source and hands it, with the list, to the next stage; false when the list is empty.
-bool IsSubgraphFinishedLoading(Actor* owner, BSTSmallArray_SubgraphHandle_2* arLoadingSubgraphC)
+bool IsSubgraphFinishedLoading(Actor* arActorC, BSTSmallArray_SubgraphHandle_2* arLoadingSubgraphC)
 {
-    uint32_t epriority = TES_GetCellPriority(tes, owner->pParentCell, 0);
-    if (arLoadingSubgraphC->iSize && BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(owner, arLoadingSubgraphC, &epriority)) {
+    uint32_t epriority = TES_GetCellPriority(tes, arActorC->pParentCell, 0);
+    if (arLoadingSubgraphC->iSize && BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActorC, arLoadingSubgraphC, &epriority)) {
         return true;
     }
     return false;
@@ -5931,12 +5931,12 @@ int Find_MarkerData(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* 
 
 // @f4 0x140e669b0  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_TESObjectREFR* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == key->iBits) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == arValue->iBits) {
             result = i;
         }
     }
@@ -7748,12 +7748,12 @@ struct FindActorsToRespondCrimeAlarmVisitor {
     uint8_t bReported;
 };
 
-extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVisitor_ctor(FindActorsToRespondCrimeAlarmVisitor* self, void* a, void* b, void* c)
+extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVisitor_ctor(FindActorsToRespondCrimeAlarmVisitor* self, void* arActor, void* arCrime, void* arDoors)
 {
-    self->rActor = a;
-    self->rCrime = b;
-    self->rDoorsA = c;
-    uint32_t v = reinterpret_cast<Crime*>(b)->hCriminal;
+    self->rActor = arActor;
+    self->rCrime = arCrime;
+    self->rDoorsA = arDoors;
+    uint32_t v = reinterpret_cast<Crime*>(arCrime)->hCriminal;
     self->spCriminal = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&v, &self->spCriminal);
     self->bReported = 0;
@@ -10274,7 +10274,7 @@ void BSSimpleList_Crime_Remove(BSSimpleList_Crime_ptr* list, void** itemPointer,
 }   // namespace ns_BSSimpleList_Crime_Remove
 
 // @f4 0x140e6d840  bscore/BSTArray.inl:1040
-void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10282,13 +10282,13 @@ void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uin
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 8);
+        array->elements.size -= aiHowMany;
     }
 }
 

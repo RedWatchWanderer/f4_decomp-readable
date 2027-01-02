@@ -9453,17 +9453,17 @@ struct BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor
 uint32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor* counter, const uint64_t* key, const uint8_t* value);
 
 // Number of bytes the record takes when written out; a missing record writes an empty name.
-uint32_t BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(const Record* record)
+uint32_t BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(const Record* akBoundInfo)
 {
-    if (record)
+    if (akBoundInfo)
     {
-        uint32_t nameSize = static_cast<uint32_t>(strlen(BSFixedString_QString(&record->name))) + 5;
+        uint32_t nameSize = static_cast<uint32_t>(strlen(BSFixedString_QString(&akBoundInfo->name))) + 5;
         BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor counter;
         counter.uiSize = 0;
-        uint32_t count = record->countBits >> 3;
+        uint32_t count = akBoundInfo->countBits >> 3;
         for (uint32_t i = 0; i < count; ++i)
         {
-            const RecordEntry& entry = record->entries[i];
+            const RecordEntry& entry = akBoundInfo->entries[i];
             counter.uiSize += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(&counter, &entry.key, entry.value);
         }
         return counter.uiSize + nameSize;
@@ -10472,7 +10472,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_478989bab2b954b9c5ffc12034a88c04_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_478989ba(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_478989ba(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -10494,7 +10494,7 @@ struct AddPropertySizes {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_478989ba<AddPropertySizes>(AddPropertySizes& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_478989ba<AddPropertySizes>(AddPropertySizes& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -10513,7 +10513,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_478989ba<AddPro
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -10579,7 +10579,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_e352e1dbce757d21dde233875143b6f8_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_e352e1db(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_e352e1db(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -10602,7 +10602,7 @@ struct WriteProperties {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e352e1db<WriteProperties>(WriteProperties& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e352e1db<WriteProperties>(WriteProperties& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -10621,7 +10621,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e352e1db<WriteP
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -11162,14 +11162,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, const BSTSmartPointer_BSScript_BoundScript* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_BSScript_BoundScript* aValue);
 };
 
 // src: PC_PDB_2019 0x1426e7c30
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_BSScript_BoundScript* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* aKey, const BSTSmartPointer_BSScript_BoundScript* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -11185,11 +11185,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTScatterTableScrapAllocator(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTScatterTableScrapAllocator(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript((ScatterEntry*)freeEntry, (ScatterEntry*)entry->pNext, (const FixedStr*)aKey, aValue);
                         entry->pNext = freeEntry;
@@ -11246,14 +11246,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const FixedStr* key, const SimpleValue* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const SimpleValue* aValue);
 };
 
 // src: PC_PDB_2019 0x1426e7f30
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const SimpleValue* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const FixedStr* aKey, const SimpleValue* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -11269,11 +11269,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SimpleValue(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SimpleValue(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_SimpleValue(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -11343,14 +11343,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const BSTSmallSharedArray* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmallSharedArray* aValue);
 };
 
 // src: PC_PDB_2019 0x1426e80a0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmallSharedArray* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSTSmallSharedArray* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
@@ -11366,11 +11366,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTSmallSharedArray_BoundScript(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTSmallSharedArray_BoundScript(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_BSTSmallSharedArray_BoundScript(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

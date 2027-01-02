@@ -16,7 +16,7 @@ extern unsigned __int64 BSMeshCombinerComputeShader_pMergeInstancedVertexBufferC
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
 
-void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
+void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 apStream)
 {
 	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	if (r1)
@@ -58,10 +58,10 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	{
 	BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS = 0;
 	}
-	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pMeshCombinerCS, auiArg0);
-	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pVertexBufferCopyCS, auiArg0);
-	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pIndexBufferOffsetCS, auiArg0);
-	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS, auiArg0);
+	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pMeshCombinerCS, apStream);
+	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pVertexBufferCopyCS, apStream);
+	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pIndexBufferOffsetCS, apStream);
+	BSComputeShader_LoadTechniquesFromStream(BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS, apStream);
 }
 
 // @f4 0x14286e0f0  bsshader/BSMeshCombinerComputeShader.cpp:143
@@ -127,9 +127,9 @@ extern uint32_t BSMeshCombinerComputeShader_Threads2ExponentS;
 void BSMeshCombinerComputeShader_ClearShaders();
 
 // Stores the value in the global at 0x1438c99b8, then runs BSMeshCombinerComputeShader_ClearShaders.
-void BSMeshCombinerComputeShader_SetThreadsPerGroup(uint32_t value)
+void BSMeshCombinerComputeShader_SetThreadsPerGroup(uint32_t a2Exponent)
 {
-    BSMeshCombinerComputeShader_Threads2ExponentS = value;
+    BSMeshCombinerComputeShader_Threads2ExponentS = a2Exponent;
     BSMeshCombinerComputeShader_ClearShaders();
 }
 

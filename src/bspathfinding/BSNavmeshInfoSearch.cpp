@@ -1937,9 +1937,9 @@ AStarNode<const BSNavmeshInfo*, DoorPtr>* AStarSearch<const BSNavmeshInfo*, Door
 void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(void* object, void* first, void* second, float start, float value);
 
 // Calls AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 with a start of 0 and the value it is given, the other arguments unchanged.
-void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* object, void* first, void* second, float value)
+void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* object, void* aiKey, void* aNodeData, float afHeuristic)
 {
-    AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(object, first, second, 0.0f, value);
+    AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2(object, aiKey, aNodeData, 0.0f, afHeuristic);
 }
 
 // @f4 0x1424fde80  bspathfinding/astarsearch.h:323
@@ -2417,7 +2417,7 @@ struct StackEntry {
 
 struct EntryStack {
     void BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(bool flag);
-    void BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag);
+    void BSTObjectArena_ClearFront_BSNavmeshInfo(bool abFreeMemory);
 
     StackEntry* pHead;
     uint8_t unk08[0x20];
@@ -2426,7 +2426,7 @@ struct EntryStack {
 };
 
 // Pops the top entry.
-void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag) {
+void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool abFreeMemory) {
     NiRefObject* object = pCurrHeadPos->object;
     if (object) {
         if (_InterlockedDecrement(&object->refCount) == 0) {
@@ -2435,7 +2435,7 @@ void EntryStack::BSTObjectArena_ClearFront_BSNavmeshInfo(bool flag) {
     }
     ++pCurrHeadPos;
     if (pCurrHeadPos >= pHead + 0x200) {
-        BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(flag);
+        BSTObjectArena_RemoveHeadPage_BSNavmeshInfo(abFreeMemory);
     }
     --Size;
 }

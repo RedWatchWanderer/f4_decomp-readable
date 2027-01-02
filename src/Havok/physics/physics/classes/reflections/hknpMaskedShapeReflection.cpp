@@ -70,10 +70,10 @@ void* getVtablehknpMaskedShapeMaskWrapper()
 
 void hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpMaskedShape(void* apThis)
+void finishLoadedObjecthknpMaskedShape(void* p)
 {
-	if (apThis)
-		hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e06600  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:155

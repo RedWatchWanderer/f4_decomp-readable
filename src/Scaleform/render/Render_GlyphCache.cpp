@@ -797,14 +797,14 @@ struct ValueBinding
     SharedValue* Value;
 };
 
-ValueBinding* Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrHashFunctor_int64(ValueBinding* binding, SharedValue* const& source, void* owner)
+ValueBinding* Scaleform_HashsetCachedEntry_ctor_Ptr_Render_VectorGlyphShape_PtrHashFunctor_int64(ValueBinding* binding, SharedValue* const& key, void* next)
 {
-    binding->NextInChain = owner;
-    if (source)
+    binding->NextInChain = next;
+    if (key)
     {
-        source->reference.AddRef();
+        key->reference.AddRef();
     }
-    binding->Value = source;
+    binding->Value = key;
     return binding;
 }
 
@@ -3272,15 +3272,15 @@ struct DataBlock7
     uint32_t TextureId;
 };
 
-extern "C" void Scaleform_ConstructorPOD_Construct_Render(DataBlock7* dest, DataBlock7* src)
+extern "C" void Scaleform_ConstructorPOD_Construct_Render(DataBlock7* dest, DataBlock7* source)
 {
-    dest->SrcX = src->SrcX;
-    dest->SrcY = src->SrcY;
-    dest->DstX = src->DstX;
-    dest->DstY = src->DstY;
-    dest->w = src->w;
-    dest->h = src->h;
-    dest->TextureId = src->TextureId;
+    dest->SrcX = source->SrcX;
+    dest->SrcY = source->SrcY;
+    dest->DstX = source->DstX;
+    dest->DstY = source->DstY;
+    dest->w = source->w;
+    dest->h = source->h;
+    dest->TextureId = source->TextureId;
 }
 
 // @f4 0x142433c70  Scaleform/kernel/sf_allocator.h:281
@@ -3300,12 +3300,12 @@ void Scaleform_ConstructorPOD_ConstructArray_Render(void*, unsigned __int64)
 struct PixelCopyRegion { unsigned char* Img; unsigned int Pitch; unsigned int Sx; unsigned int Sy; };
 // description (ours): copies bytes into a pitched region at a relative pixel offset.
 void Scaleform_Render_ImgBlurWrapperX_CopySpanTo(PixelCopyRegion* region, unsigned int x, unsigned int y,
-    unsigned int count, const void* source)
+    unsigned int len, const void* buf)
 {
     unsigned __int64 offset = (region->Sy + y) * region->Pitch;
     offset += region->Sx;
     offset += x;
-    memcpy(region->Img + offset, source, count);
+    memcpy(region->Img + offset, buf, len);
 }
 
 // @f4 0x142433cc0  Scaleform/render/Render_GlyphCache.cpp:1284
@@ -3316,7 +3316,7 @@ struct Scaleform_Render_ImgBlurWrapperY_CopySpanTo_Struct {
     uint32_t Sy;
 };
 
-extern "C" void Scaleform_Render_ImgBlurWrapperY_CopySpanTo(Scaleform_Render_ImgBlurWrapperY_CopySpanTo_Struct* self, uint32_t x, uint32_t y, uint32_t count, uint8_t* src)
+extern "C" void Scaleform_Render_ImgBlurWrapperY_CopySpanTo(Scaleform_Render_ImgBlurWrapperY_CopySpanTo_Struct* self, uint32_t x, uint32_t y, uint32_t len, uint8_t* buf)
 {
     uint32_t a = self->Sy + x;
     uint32_t b = self->Sx;
@@ -3324,10 +3324,10 @@ extern "C" void Scaleform_Render_ImgBlurWrapperY_CopySpanTo(Scaleform_Render_Img
     uint64_t offset = (uint64_t)c + b + y;
     uint8_t* dst = self->Img + offset;
     do {
-        *dst = *src;
-        src++;
+        *dst = *buf;
+        buf++;
         dst += self->Pitch;
-    } while (--count);
+    } while (--len);
 }
 
 // @f4 0x142433d00  Scaleform/render/Render_GlyphCache.cpp:58
@@ -4217,9 +4217,9 @@ struct InputContainer
     uint64_t data_ptr;
 };
 
-extern "C" void* Scaleform_Render_GlyphCache_GetImage(InputContainer* self, uint32_t index)
+extern "C" void* Scaleform_Render_GlyphCache_GetImage(InputContainer* self, uint32_t textureId)
 {
-    uint64_t base = static_cast<uint64_t>(index) << 7;
+    uint64_t base = static_cast<uint64_t>(textureId) << 7;
     InputContainer* target = reinterpret_cast<InputContainer*>(reinterpret_cast<uint8_t*>(self) + base);
     void* ptr = reinterpret_cast<void*>(target->data_ptr);
 
@@ -4415,16 +4415,16 @@ struct Scaleform_Render_ImgBlurWrapperX_GetPixel_Context
     uint32_t Sy;
 };
 
-extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_ImgBlurWrapperX_GetPixel_Context* self, uint32_t edx, uint32_t r8d)
+extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_ImgBlurWrapperX_GetPixel_Context* self, uint32_t x, uint32_t y)
 {
     uint32_t val10 = self->Sy;
     uint32_t val08 = self->Pitch;
     uint32_t val0c = self->Sx;
     uint64_t base = self->Img;
 
-    uint32_t eax = val10 + r8d;
+    uint32_t eax = val10 + y;
     eax = (eax * val08) + val0c;
-    eax += edx;
+    eax += x;
 
     return *(uint8_t*)(base + eax);
 }
@@ -4564,15 +4564,15 @@ void Scaleform_Render_StrokeStyleType_operator_assign(void* target, Scaleform_Re
 // Reasoned: hands entry i (1-based; 40-byte entries at 0x48) to the target.
 struct Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Table
 {
-    void Scaleform_Render_ShapeDataPacked_GetStrokeStyle(uint32_t number, void* target);
+    void Scaleform_Render_ShapeDataPacked_GetStrokeStyle(uint32_t idx, void* target);
 
     uint8_t              unk00[0x48];
     Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Entry* StrokeStyles_Data_Data; // 0x48
 };
 
-void Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Table::Scaleform_Render_ShapeDataPacked_GetStrokeStyle(uint32_t number, void* target)
+void Scaleform_Render_ShapeDataPacked_GetStrokeStyle_Table::Scaleform_Render_ShapeDataPacked_GetStrokeStyle(uint32_t idx, void* target)
 {
-    Scaleform_Render_StrokeStyleType_operator_assign(target, &StrokeStyles_Data_Data[number - 1]);
+    Scaleform_Render_StrokeStyleType_operator_assign(target, &StrokeStyles_Data_Data[idx - 1]);
 }
 
 // @f4 0x1424351b0  Scaleform/render/render_shapedatapacked.h:437
@@ -4630,9 +4630,9 @@ struct FlaggedWordRef_1424351c0
 };
 
 // Returns the target's word without its top bit; the first argument is not read.
-unsigned int Scaleform_Render_GlyphCache_GetTextureId(void* a_unused, const FlaggedWordRef_1424351c0& a_ref)
+unsigned int Scaleform_Render_GlyphCache_GetTextureId(void* a_unused, const FlaggedWordRef_1424351c0& node)
 {
-	return a_ref.m_target->m_word & ~0x8000;
+	return node.m_target->m_word & ~0x8000;
 }
 
 // @f4 0x1424351d0  Scaleform/render/Render_Stroker.h:295
@@ -4724,12 +4724,12 @@ struct Obj_Scaleform_Render_GlyphCache_GlyphFits
     char pad40[0x84 - 0x40];
     uint32_t MaxSlotHeight;     // 0x84
 
-    bool Scaleform_Render_GlyphCache_GlyphFits(uint32_t value);
+    bool Scaleform_Render_GlyphCache_GlyphFits(uint32_t screenHeight);
 };
 
-bool Obj_Scaleform_Render_GlyphCache_GlyphFits::Scaleform_Render_GlyphCache_GlyphFits(uint32_t value)
+bool Obj_Scaleform_Render_GlyphCache_GlyphFits::Scaleform_Render_GlyphCache_GlyphFits(uint32_t screenHeight)
 {
-    return (float)value < (float)MaxSlotHeight * Param_MaxRasterScale;
+    return (float)screenHeight < (float)MaxSlotHeight * Param_MaxRasterScale;
 }
 
 // @f4 0x1424352c0  Scaleform/render/Render_Font.h:307
@@ -4954,15 +4954,15 @@ struct Object_142435480
     Log_142435480* pLog; // 0x1280
 };
 
-void Object_142435480::Scaleform_Render_GlyphCache_LogError(const char* format, ...)
+void Object_142435480::Scaleform_Render_GlyphCache_LogError(const char* fmt, ...)
 {
     if (pLog)
     {
         va_list args;
-        va_start(args, format);
+        va_start(args, fmt);
         Header_142435480 header;
         header.flags = 0x33000;
-        pLog->LogMessageVarg(&header, format, args);
+        pLog->LogMessageVarg(&header, fmt, args);
     }
 }
 
@@ -7103,16 +7103,16 @@ int Scaleform_Render_PathDataDecoder_ReadSInt30(Reader* self, uint32_t pos, int*
 }
 
 // @f4 0x142436bb0  Scaleform/render/render_pathdatapacker.h:733
-extern "C" uint32_t Scaleform_Render_PathDataDecoder_ReadUInt15(void* self, uint32_t index, uint32_t* out)
+extern "C" uint32_t Scaleform_Render_PathDataDecoder_ReadUInt15(void* self, uint32_t pos, uint32_t* out)
 {
     uint8_t* base = *reinterpret_cast<uint8_t**>(self);
     uint8_t* data = *reinterpret_cast<uint8_t**>(base);
-    uint32_t value = data[index];
+    uint32_t value = data[pos];
     if ((value & 1) == 0) {
         *out = value >> 1;
         return 1;
     }
-    *out = (static_cast<uint32_t>(data[index + 1]) << 7) | (value >> 1);
+    *out = (static_cast<uint32_t>(data[pos + 1]) << 7) | (value >> 1);
     return 2;
 }
 

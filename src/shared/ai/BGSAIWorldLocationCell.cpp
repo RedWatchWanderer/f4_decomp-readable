@@ -50,12 +50,12 @@ struct Holder {
     SomeObj** slot;
 };
 
-bool BGSAIWorldLocationCell_lambda_3763db3e_operator_call(Holder* self, SomeObj* item)
+bool BGSAIWorldLocationCell_lambda_3763db3e_operator_call(Holder* self, SomeObj* arEntry)
 {
     void* ca = (self->obj->hHandle == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
-    void* cb = (item->hHandle == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
+    void* cb = (arEntry->hHandle == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
     if (cb == ca)
-        *self->slot = item;
+        *self->slot = arEntry;
     return *self->slot == nullptr;
 }
 
@@ -155,9 +155,9 @@ float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocati
 // @f4 0x1400073a0  shared/ai/BGSAIWorldLocationCell.cpp:79
 struct SA { char pad[8]; void* pCell; };
 struct SB { char pad[0xb8]; void* pParentCell; };
-bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
+bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* apThatRef) {
     bool r = false;
-    if (other->pParentCell == self->pCell) r = true;
+    if (apThatRef->pParentCell == self->pCell) r = true;
     return r;
 }
 
@@ -493,13 +493,13 @@ struct A04_7920_S {
     void* p;
 };
 
-A04_7920_S* BGSWorldLocation_ctor_NiPoint3(A04_7920_S* dst, A04_7920_S* src, void* p)
+A04_7920_S* BGSWorldLocation_ctor_NiPoint3(A04_7920_S* dst, A04_7920_S* arPoint, void* apSpace)
 {
-    uint32_t a = src->a;
-    dst->p = p;
+    uint32_t a = arPoint->a;
+    dst->p = apSpace;
     dst->a = a;
-    dst->b = src->b;
-    dst->c = src->c;
+    dst->b = arPoint->b;
+    dst->c = arPoint->c;
     return dst;
 }
 

@@ -212,10 +212,10 @@ struct NodeWrapper {
 
 // Publishes a value to the node (when there is one) and clears the flag.
 // src: reasoned name
-void NodeWrapper_SetValue(NodeWrapper* self, void* value)
+void NodeWrapper_SetValue(NodeWrapper* self, void* apObject)
 {
     if (self->pProcess)
-        self->pProcess->pRoot = value;
+        self->pProcess->pRoot = apObject;
     self->bRunning = false;
 }
 
@@ -947,10 +947,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* first, void* second)
+PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* _Eres, void* _This)
 {
-    self->eres = first;
-    self->__this = second;
+    self->eres = _Eres;
+    self->__this = _This;
     return self;
 }
 
@@ -1227,11 +1227,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent>*,BSTEventSink<BSResource::CacheEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2560,14 +2560,14 @@ class CellDetachWatcher
 {
 public:
     virtual ~CellDetachWatcher();
-    virtual int ProcessEvent(const CellAttachDetachEvent& event, void* source);   // slot 1
+    virtual int ProcessEvent(const CellAttachDetachEvent& arEvt, void* source);   // slot 1
 };
 
-int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& event, void* source)
+int CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent& arEvt, void* source)
 {
-    if (event.eType == ::CellAttachDetachEvent::POST_CELL_DETACH && event.rCell->TESObjectCELL_Get3D()) {
-        uint32_t formID = event.rCell->formID;
-        DetachedCellIDA[!event.rCell->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
+    if (arEvt.eType == ::CellAttachDetachEvent::POST_CELL_DETACH && arEvt.rCell->TESObjectCELL_Get3D()) {
+        uint32_t formID = arEvt.rCell->formID;
+        DetachedCellIDA[!arEvt.rCell->TESObjectCELL_Get3D()->IsBit43Set()].AddUnique_unsigned_int_BSTArrayHeapAllocator(formID);
     }
     return Continue;
 }

@@ -600,10 +600,10 @@ TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* ref) throw();
 void* BGSInventoryItem_GetScratchItem() throw();
 void TESContainer_ForEachContainerObject_lambda_b3c08ac7(TESContainer* manager, Visitor* visitor) throw();
 
-bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
+bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* arTestItem)
 {
     bool found = false;
-    Closure closure = { target, &found };
+    Closure closure = { arTestItem, &found };
     TESObjectREFR* player = pPlayer;
     BGSInventoryList* holder = player->pInventoryList;
     if (holder)
@@ -635,11 +635,11 @@ bool ContainerMenuBase_GetPlayerOwnsItem(BGSInventoryItem* target)
 // @f4 0x140b0bae0  game/interface/menus/ContainerMenuBase.cpp:1061
 extern "C" void* InterfaceStrings_QExamineMenu();
 
-extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
+extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arEvent)
 {
     void* result = InterfaceStrings_QExamineMenu();
     uint64_t value = *reinterpret_cast<uint64_t*>(result);
-    if (*reinterpret_cast<uint64_t*>(arg) == value && *(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
+    if (*reinterpret_cast<uint64_t*>(arEvent) == value && *(reinterpret_cast<uint8_t*>(arEvent) + 8) == 0) {
         uint8_t* obj = reinterpret_cast<uint8_t*>(self) - 0xE8;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, void*);
@@ -820,15 +820,15 @@ struct ContainerMenuBase_ClampItemAmountByWeight_Part
 // Reasoned: forwards to the part at 0x418.
 struct ContainerMenuBase_ClampItemAmountByWeight_Owner
 {
-    void ContainerMenuBase_ClampItemAmountByWeight(void* a, void* b, void* c, void* d, bool flag);
+    void ContainerMenuBase_ClampItemAmountByWeight(void* arItem, void* auiStackID, void* auiAmount, void* auiValidAmount, bool abIsDestPlayer);
 
     uint8_t            unk000[0x418];
     ContainerMenuBase_ClampItemAmountByWeight_Part part; // 0x418
 };
 
-void ContainerMenuBase_ClampItemAmountByWeight_Owner::ContainerMenuBase_ClampItemAmountByWeight(void* a, void* b, void* c, void* d, bool flag)
+void ContainerMenuBase_ClampItemAmountByWeight_Owner::ContainerMenuBase_ClampItemAmountByWeight(void* arItem, void* auiStackID, void* auiAmount, void* auiValidAmount, bool abIsDestPlayer)
 {
-    part.DisableHeavyItemsFunc_IsItemTooHeavy(a, b, c, d, flag);
+    part.DisableHeavyItemsFunc_IsItemTooHeavy(arItem, auiStackID, auiAmount, auiValidAmount, abIsDestPlayer);
 }
 
 // @f4 0x140b0c2f0  game/interface/menus/ContainerMenuBase.cpp:909
@@ -3077,13 +3077,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -3351,13 +3351,13 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_ContainerMenuBase(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_ContainerMenuBase(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }
 

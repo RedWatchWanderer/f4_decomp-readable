@@ -1560,10 +1560,10 @@ void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(Function* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(Function* self, uint8_t* a1, uint8_t* _this)
 {
     uint8_t l78[96];
-    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x28) + 0xf0));
+    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)(_this + 0x10) + 0x28) + 0xf0));
     VM* t0 = self->pVM;
     layout::AS3_StringManager* t1 = t0->StringManagerRef;
     layout::ASStringManager* t2 = t1->pStringManager;
@@ -1801,10 +1801,10 @@ void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFunction* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFunction* self, uint8_t* a1, uint8_t* _this)
 {
     uint8_t l78[96];
-    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x48));
+    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)(_this + 0x10) + 0x48));
     VM* t0 = self->pVM;
     layout::AS3_StringManager* t1 = t0->StringManagerRef;
     layout::ASStringManager* t2 = t1->pStringManager;

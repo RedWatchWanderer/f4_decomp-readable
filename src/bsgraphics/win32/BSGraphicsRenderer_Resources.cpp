@@ -667,13 +667,13 @@ void BSGraphics_Renderer_SetSRGB(TextureHeader* desc, uint8_t format);
 bool BSGraphics_LoadTextureDataToArraySlice(Texture* target, const uint8_t* data, uint32_t size, uint32_t flags);
 
 // Reads a whole DDS stream, checks it against the target's description and loads its pixel data.
-bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* stream, Texture* apTexture, uint32_t auiSlice, TextureHeader* apOutSourceHeader)
+bool BSGraphics_Renderer_ReadTextureDataToAraySlice(void* context, BSResourceNiBinaryStream* apStream, Texture* apTexture, uint32_t auiSlice, TextureHeader* apOutSourceHeader)
 {
     NiBinaryStream_BufferInfo kfileinfo;
-    stream->GetBufferInfo(&kfileinfo);
+    apStream->GetBufferInfo(&kfileinfo);
     const uint32_t uifilesize = (uint32_t)kfileinfo.uiTotalSize;
     uint8_t* pbuffer = (uint8_t*)operator new[](uifilesize);
-    reinterpret_cast<NiBinaryStream*>(stream)->Read(pbuffer, uifilesize);
+    reinterpret_cast<NiBinaryStream*>(apStream)->Read(pbuffer, uifilesize);
 
     const DDSFile* file = (const DDSFile*)pbuffer;
     const bool isDX10 = (file->pixelFormat.flags & 4) && file->pixelFormat.fourCC == 0x30315844;

@@ -92,19 +92,19 @@ struct Link
     Target* pObject;       // 0x00
     RefObject* spInstanceData;       // 0x08
 
-    Link* BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r);
+    Link* BGSObjectInstance_ctor_TESForm(Target* apObject, RefObject* apInstanceData);
 };
 
-Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
+Link* Link::BGSObjectInstance_ctor_TESForm(Target* apObject, RefObject* apInstanceData)
 {
     Target** p = &pObject;
-    *p = t;
-    spInstanceData = r;
-    if (r)
-        _InterlockedIncrement(&r->uiRefCount);
-    if (t && t->IsReference() && !r)
+    *p = apObject;
+    spInstanceData = apInstanceData;
+    if (apInstanceData)
+        _InterlockedIncrement(&apInstanceData->uiRefCount);
+    if (apObject && apObject->IsReference() && !apInstanceData)
     {
-        RefObject* newRef = ExtraDataList_GetInstanceData(t->IsReference()->node);
+        RefObject* newRef = ExtraDataList_GetInstanceData(apObject->IsReference()->node);
         RefObject* old = spInstanceData;
         if (newRef != old)
         {
@@ -156,10 +156,10 @@ struct BGSObjectInstance {
     SharedCounted* spInstanceData;
 };
 
-BGSObjectInstance* BGSObjectInstance_operator_assign(BGSObjectInstance* dest, const BGSObjectInstance* src)
+BGSObjectInstance* BGSObjectInstance_operator_assign(BGSObjectInstance* dest, const BGSObjectInstance* arCopy)
 {
-    dest->pObject = src->pObject;
-    SharedCounted* incoming = src->spInstanceData;
+    dest->pObject = arCopy->pObject;
+    SharedCounted* incoming = arCopy->spInstanceData;
     SharedCounted* previous = dest->spInstanceData;
     if (incoming != previous) {
         if (incoming != 0) {

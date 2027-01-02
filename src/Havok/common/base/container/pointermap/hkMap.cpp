@@ -5,9 +5,9 @@
 #include "layout/hkResult.h"
 
 // @f4 0x1416dc500  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hkMap(int apArg1, int apArg2)
+int hkMath_max2_int_int_hkMap(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x1416dc510  Havok/common/base/container/pointermap/hkMap.h:220
@@ -252,9 +252,9 @@ uint64_t hkMapBase_findKey_uint64(hkMapBase* self,uint64_t key)
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_findOrInsertKey(void*, void*, void*, void*);
 
-void hkMap_findOrInsertKey_uint64(void* apArg1, void* apArg2, void* apArg3)
+void hkMap_findOrInsertKey_uint64(void* apArg1, void* key, void* def)
 {
-    hkMapBase_findOrInsertKey(apArg1, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
+    hkMapBase_findOrInsertKey(apArg1, hkContainerHeapAllocator_s_alloc, key, def);
 }
 
 // @f4 0x1416dc7f0  Havok/common/base/container/pointermap/hkMap.cxx:167
@@ -427,9 +427,9 @@ uint32_t hkMapBase_getSize(Unk* obj) {
 }
 
 // @f4 0x1416dc970  Havok/common/base/container/pointermap/hkMap.cxx:410
-uint32_t hkMapBase_getSizeInBytesFor(int count)
+uint32_t hkMapBase_getSizeInBytesFor(int numOfKeys)
 {
-    int needed = count + count;
+    int needed = numOfKeys + numOfKeys;
     int capacity = 8;
     while (capacity < needed)
         capacity += capacity;
@@ -480,10 +480,10 @@ template unsigned __int64 hkMapBase<unsigned __int64, unsigned __int64, hkMapOpe
 }   // namespace ns_hkMapBase_getWithDefault_uint64
 
 // @f4 0x1416dc9f0  Havok/common/base/container/pointermap/hkMap.h:17
-uint32_t hkMapOperations_unsigned_int64_hash(uint64_t value, uint32_t mask)
+uint32_t hkMapOperations_unsigned_int64_hash(uint64_t key, uint32_t mod)
 {
-    uint32_t mixed = (uint32_t)(value >> 4) * 0x9e3779b1u;
-    return mixed & mask;
+    uint32_t mixed = (uint32_t)(key >> 4) * 0x9e3779b1u;
+    return mixed & mod;
 }
 
 // @f4 0x1416dca00  Havok/common/base/container/pointermap/hkMap.cxx:39

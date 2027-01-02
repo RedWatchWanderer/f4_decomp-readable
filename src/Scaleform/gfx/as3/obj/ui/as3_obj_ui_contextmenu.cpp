@@ -3685,7 +3685,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object, void* output, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object, void* result, void* source)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (created != NULL)
@@ -3697,7 +3697,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenu_MakeObject(void* object,
     {
         created = NULL;
     }
-    Scaleform_GFx_AS3_Value_Pick_Object(output, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 
 // @f4 0x142405870  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenubuiltinitems.cpp:79
@@ -4509,7 +4509,7 @@ void Multitouch::maxTouchPointsGet(int32_t* result) {
 // @f4 0x142405ef0  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:301
 extern "C" void Scaleform_GFx_KeyboardState_GetKeyModifiers(void* self, void* out);
 
-extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, uint8_t* out)
+extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, uint8_t* result)
 {
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28);
     void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x80);
@@ -4517,7 +4517,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_numLockGet(void* self, 
     void* s = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0x10);
     uint8_t buf;
     Scaleform_GFx_KeyboardState_GetKeyModifiers(reinterpret_cast<uint8_t*>(s) + 0x2230, &buf);
-    *out = (buf >> 4) & 1;
+    *result = (buf >> 4) & 1;
 }
 
 // @f4 0x142405f40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_mouse.cpp:77

@@ -553,9 +553,9 @@ int BSShadowLight::QGodrayGridResolution() { return uiGodrayGridResolution; }
 
 // @f4 0x1428c9b10  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSShadowLight_lambda_f62cc7fc_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShadowLight_lambda_f62cc7fc_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -577,9 +577,9 @@ bool BSShadowLight_lambda_f62cc7fc_operator_call(unsigned int* apValue, layout::
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShadowLight_lambda_3e471345_operator_call(void*, void** handle)
+bool BSShadowLight_lambda_3e471345_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -928,15 +928,15 @@ struct BSShadowLight_GetProjection_Struct {
     uint8_t* lShadowMapData_pBuffer;
 };
 
-extern "C" void BSShadowLight_GetProjection(BSShadowLight_GetProjection_Struct* self, uint32_t index, uint8_t* out)
+extern "C" void BSShadowLight_GetProjection(BSShadowLight_GetProjection_Struct* self, uint32_t auiMapIndex, uint8_t* aProjection)
 {
-    uint8_t* elem = self->lShadowMapData_pBuffer + static_cast<uint64_t>(index) * 0xF0;
+    uint8_t* elem = self->lShadowMapData_pBuffer + static_cast<uint64_t>(auiMapIndex) * 0xF0;
     __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(elem));
     __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10));
     __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20));
     __m128 v3 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(out), v0);
-    _mm_store_ps(reinterpret_cast<float*>(out + 0x10), v1);
-    _mm_store_ps(reinterpret_cast<float*>(out + 0x20), v2);
-    _mm_store_ps(reinterpret_cast<float*>(out + 0x30), v3);
+    _mm_store_ps(reinterpret_cast<float*>(aProjection), v0);
+    _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x10), v1);
+    _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x20), v2);
+    _mm_store_ps(reinterpret_cast<float*>(aProjection + 0x30), v3);
 }

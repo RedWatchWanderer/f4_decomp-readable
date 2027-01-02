@@ -661,16 +661,16 @@ struct QueryContext {
 void BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(NiRefObject* item, QueryContext* context);
 
 struct ConveyorBelt {
-    uint32_t BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor);
+    uint32_t BGSConveyorBelt_ConveyorBelt_OnInit(Actor* arReference);
 
     uint8_t unk00[0x18];
     uint8_t Target[8];
 };
 
 // Runs the query against the actor's item (1 = continue, 2 = done).
-uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
+uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* arReference) {
     uint32_t result = 1;
-    Process* p3d = actor->Get3D();
+    Process* p3d = arReference->Get3D();
     if (p3d) {
         BSFlattenedBoneRef refData;
         refData.iBone = -1;

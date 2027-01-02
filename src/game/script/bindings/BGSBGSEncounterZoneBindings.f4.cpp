@@ -272,22 +272,22 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 
 // Registers BGSEncounterZone native functions with the Papyrus virtual machine.
 // src: PC_PDB_2019 0x1413a6a30
-void BindBGSEncounterZoneToScript(BSTSmartPointer_BSScript_IVirtualMachine* holder) {
+void BindBGSEncounterZoneToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM) {
     AutoTag guard(0x17);
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(obj0, "CountActors", "EncounterZone", &GameScript_mem_EncounterZone_CountActors, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(obj0, "CountActors", "EncounterZone", &GameScript_mem_EncounterZone_CountActors, apVM));
     } else {
         obj0 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj0);
+    apVM->pPtr->BindNativeMethod(obj0);
     NativeFn* obj1 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj1) {
-        obj1 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_ctor_BGSEncounterZone(obj1, "GetActors", "EncounterZone", &GameScript_mem_EncounterZone_GetActors, holder));
+        obj1 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_ctor_BGSEncounterZone(obj1, "GetActors", "EncounterZone", &GameScript_mem_EncounterZone_GetActors, apVM));
     } else {
         obj1 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj1);
+    apVM->pPtr->BindNativeMethod(obj1);
     NativeFn* obj2 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj2) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj2, "Reset", "EncounterZone", false, 0);
@@ -302,7 +302,7 @@ void BindBGSEncounterZoneToScript(BSTSmartPointer_BSScript_IVirtualMachine* hold
     } else {
         obj2 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj2);
+    apVM->pPtr->BindNativeMethod(obj2);
 }
 }   // namespace ns_GameScript_BindBGSEncounterZoneToScript
 

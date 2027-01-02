@@ -1761,14 +1761,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const NiPointer_BSSubBehaviorGraphSingletonData* value);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_BSSubBehaviorGraphSingletonData* aValue);
 };
 
 // src: PC_PDB_2019 0x141712540
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_BSSubBehaviorGraphSingletonData* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_BSSubBehaviorGraphSingletonData* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1784,11 +1784,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SubgraphHandle(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SubgraphHandle(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
                         entry->pNext = freeEntry;
@@ -4066,12 +4066,12 @@ template bool BSTDefaultScatterTable<SubgraphHandle, NiPointer<BSSubBehaviorGrap
 extern "C" void BSFixedString_operator_assign(void* self, void* ptr);
 extern "C" void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(void* self, void* ptr);
 
-extern "C" void BSTScatterTableBase_GetAtImpl_BSSubBehaviorGraphSingleton(void* self, void** ptrPtr, void* r8, void* r9)
+extern "C" void BSTScatterTableBase_GetAtImpl_BSSubBehaviorGraphSingleton(void* self, void** aWhere, void* aKey, void* aValue)
 {
-    void* ptr = *ptrPtr;
+    void* ptr = *aWhere;
     if (ptr != nullptr) {
-        BSFixedString_operator_assign(r8, ptr);
-        BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(r9, reinterpret_cast<uint8_t*>(*ptrPtr) + 8);
+        BSFixedString_operator_assign(aKey, ptr);
+        BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(aValue, reinterpret_cast<uint8_t*>(*aWhere) + 8);
     }
 }
 

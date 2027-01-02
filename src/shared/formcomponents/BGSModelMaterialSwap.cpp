@@ -890,11 +890,11 @@ uint64_t NiRTTI::GetBaseRTTI() const
 struct BSShaderProperty;
 
 // description (ours): tests the selected bit of the runtime mask.
-bool BSShaderProperty_GetFlag(const BSShaderProperty* object, uint32_t index)
+bool BSShaderProperty_GetFlag(const BSShaderProperty* object, uint32_t auiFlag)
 {
     const uint64_t* mask = reinterpret_cast<const uint64_t*>(
         reinterpret_cast<const uint8_t*>(object) + 0x30);
-    return (*mask & (uint64_t(1) << index)) > 0;
+    return (*mask & (uint64_t(1) << auiFlag)) > 0;
 }
 
 // @f4 0x1400540a0  shared/formcomponents/TESModel.h:90

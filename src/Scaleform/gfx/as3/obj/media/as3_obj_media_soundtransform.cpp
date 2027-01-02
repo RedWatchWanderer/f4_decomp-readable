@@ -1015,7 +1015,7 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* a_owner, const char* a_name, vo
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void* a_value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void* a_value);
 
-void Scaleform_GFx_AS3_Convert_fl_media(void* a_owner, unsigned __int64* a_out, void* a_extra)
+void Scaleform_GFx_AS3_Convert_fl_media(void* a_owner, unsigned __int64* a_out, void* from)
 {
     struct TempValue
     {
@@ -1026,7 +1026,7 @@ void Scaleform_GFx_AS3_Convert_fl_media(void* a_owner, unsigned __int64* a_out, 
     TempValue value;
     value.type = 0;
     value.objectInterface = 0;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(a_owner, Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI, &value, a_extra);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(a_owner, Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI, &value, from);
     *a_out = value.data;
     if (((int)value.type & 0x1F) > 9) {
         if ((unsigned char)(value.type >> 9) & 1) Scaleform_GFx_AS3_Value_ReleaseWeakRef(&value); else Scaleform_GFx_AS3_Value_ReleaseInternal(&value);

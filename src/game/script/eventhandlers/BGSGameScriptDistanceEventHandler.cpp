@@ -1499,18 +1499,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandler(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandler(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(&shared->uiRefCount);
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -2438,15 +2438,15 @@ struct EffectInstance
     uint32_t flags;
 };
 
-EffectInstance* GameScript_Internal_DistanceEventData_ctor(EffectInstance* effect, const ResourceRef& resource,
-                             void* owner, void* target, uint32_t flags, float range)
+EffectInstance* GameScript_Internal_DistanceEventData_ctor(EffectInstance* effect, const ResourceRef& apObject,
+                             void* ahObj1, void* ahObj2, uint32_t aeEventType, float afDistance)
 {
     effect->uiRefCount = 0;
-    effect->pObject.CopyFrom(resource);
-    effect->owner = owner;
-    effect->flags = flags;
-    effect->hObj2 = target;
-    effect->fDistanceSq = range * range;
+    effect->pObject.CopyFrom(apObject);
+    effect->owner = ahObj1;
+    effect->flags = aeEventType;
+    effect->hObj2 = ahObj2;
+    effect->fDistanceSq = afDistance * afDistance;
     return effect;
 }
 
@@ -3582,10 +3582,10 @@ struct ScriptArrayCallbackImpl1 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_80a2a17f893f4b761fa7dc30420eeb9f>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl1* ThreadScrapFunction_80a2a17f_Copy(const ScriptArrayCallbackImpl1* impl, void* where)
+ScriptArrayCallbackImpl1* ThreadScrapFunction_80a2a17f_Copy(const ScriptArrayCallbackImpl1* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(where);
+    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
@@ -3627,10 +3627,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_a3690e0998d05cccf6e570d26a24dd84>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Copy): copies the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_a3690e09_Copy(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_a3690e09_Copy(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -3861,10 +3861,10 @@ struct ScriptArrayCallbackImpl1 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_80a2a17f893f4b761fa7dc30420eeb9f>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl1* ThreadScrapFunction_80a2a17f_Move(const ScriptArrayCallbackImpl1* impl, void* where)
+ScriptArrayCallbackImpl1* ThreadScrapFunction_80a2a17f_Move(const ScriptArrayCallbackImpl1* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(where);
+    ScriptArrayCallbackImpl1* copy = static_cast<ScriptArrayCallbackImpl1*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
@@ -3906,10 +3906,10 @@ struct ScriptArrayCallbackImpl4 {
 // src: RTTI (std::_Func_impl<_Callable_obj<lambda_a3690e0998d05cccf6e570d26a24dd84>, BSTThreadScrapSTLAllocator<void>,
 // bool, BSScrapArray<BSScript::Variable>&>::_Move): moves the stored lambda into the given storage, or into a block
 // from the thread's scrap heap
-ScriptArrayCallbackImpl4* ThreadScrapFunction_a3690e09_Move(const ScriptArrayCallbackImpl4* impl, void* where)
+ScriptArrayCallbackImpl4* ThreadScrapFunction_a3690e09_Move(const ScriptArrayCallbackImpl4* impl, void* _Where)
 {
     ThreadScrapSTLAllocator allocator;
-    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(where);
+    ScriptArrayCallbackImpl4* copy = static_cast<ScriptArrayCallbackImpl4*>(_Where);
     if (!copy) {
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
@@ -3999,10 +3999,10 @@ class ScrapAllocator;
 
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_DistanceEventData(ScrapAllocator*, void* block, unsigned __int64)
+void BSTThreadScrapSTLAllocator_deallocate_DistanceEventData(ScrapAllocator*, void* apPointer, unsigned __int64)
 {
     ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
-    ScrapHeap_Deallocate(heap, block);
+    ScrapHeap_Deallocate(heap, apPointer);
 }
 
 // @f4 0x14147f640  bscore/bstscrapstlallocator.h:114

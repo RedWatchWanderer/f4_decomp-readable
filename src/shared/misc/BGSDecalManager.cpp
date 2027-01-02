@@ -1518,7 +1518,7 @@ struct VObject7 {
     virtual void DeleteThis();
 };
 
-void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
+void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 apTempEffect, __int64 apGeom)
 {
     struct Locals {
         __int64 first;
@@ -1543,20 +1543,20 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
     __int64 ptr = 0;
     locals.first = ptr;
     locals.second = ptr;
-    if (obj2 != 0) {
-        ptr8 = (__int64)(int*)(obj2 + 8);
+    if (apTempEffect != 0) {
+        ptr8 = (__int64)(int*)(apTempEffect + 8);
         _InterlockedIncrement((long*)ptr8);
         ptr = locals.second;
-        locals.first = obj2;
+        locals.first = apTempEffect;
     }
-    if (ptr != obj3) {
+    if (ptr != apGeom) {
         ptr2 = ptr;
-        if (obj3 != 0) {
-            ptr9 = (__int64)(int*)(obj3 + 8);
+        if (apGeom != 0) {
+            ptr9 = (__int64)(int*)(apGeom + 8);
             _InterlockedIncrement((long*)ptr9);
         }
-        ptr = obj3;
-        locals.second = obj3;
+        ptr = apGeom;
+        locals.second = apGeom;
         if (ptr2 != 0) {
             ptr10 = (__int64)(int*)(ptr2 + 8);
             interlockedDecrement = _InterlockedDecrement((long*)ptr10);
@@ -1567,16 +1567,16 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
             ptr = locals.second;
         }
     }
-    if (obj2 != 0) {
-        if (*(__int64*)(obj2 + 0x60) != 0) {
-            if (obj3 != 0) {
-                if (*(__int64 *)&((fields::BSTriShape *)obj3)->spSkinInstance_m_pObject != 0) {
-                    *(__int64*)obj3;
-                    value = ((VObject2*)obj3)->GetSegmentData();
+    if (apTempEffect != 0) {
+        if (*(__int64*)(apTempEffect + 0x60) != 0) {
+            if (apGeom != 0) {
+                if (*(__int64 *)&((fields::BSTriShape *)apGeom)->spSkinInstance_m_pObject != 0) {
+                    *(__int64*)apGeom;
+                    value = ((VObject2*)apGeom)->GetSegmentData();
                     if (value != 0) {
-                        *(__int64*)obj3;
-                        segmentData = ((VObject3*)obj3)->GetSegmentData();
-                        triangleCount = *(int *)&((fields::BSTriShape *)obj3)->TriangleCount;
+                        *(__int64*)apGeom;
+                        segmentData = ((VObject3*)apGeom)->GetSegmentData();
+                        triangleCount = *(int *)&((fields::BSTriShape *)apGeom)->TriangleCount;
                         if ((unsigned int)*(int*)(segmentData + 0x34) <= triangleCount) {
                             *(__int64*)locals.first;
                             ((VObject4*)locals.first)->Initialize();
@@ -2808,15 +2808,15 @@ struct RecordArray {
 
 void BSTArray_ForEach_BGSDecalEmitter(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator(RecordArray* array, bool abFreeMemory)
+void ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator(RecordArray* arArray, bool abFreeMemory)
 {
     DestroyFunctor functor;
-    BSTArray_ForEach_BGSDecalEmitter(array, &functor);
-    if (array->heap.data) {
+    BSTArray_ForEach_BGSDecalEmitter(arArray, &functor);
+    if (arArray->heap.data) {
         if (abFreeMemory) {
-            array->heap.Deallocate();
+            arArray->heap.Deallocate();
         }
-        array->base.size = 0;
+        arArray->base.size = 0;
     }
 }
 }   // namespace ns_ClearArray_BGSDecalEmitter_BSTArrayHeapAllocator

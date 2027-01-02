@@ -139,9 +139,9 @@ extern "C" BSSpinLock ActiveTriggers_TriggerDataLock;
 extern "C" char ActiveTriggers_ActiveTriggersA;
 extern "C" volatile long ActiveTriggers_TriggerDataLock_uiLockCount;
 
-extern "C" void ActiveTriggers_ClearCurrentRefs(layout::BSPointerHandle_TESObjectREFR* self)
+extern "C" void ActiveTriggers_ClearCurrentRefs(layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    uint32_t value = self->iBits;
+    uint32_t value = ahRef->iBits;
     BSSpinLock_Lock(&ActiveTriggers_TriggerDataLock, 0);
     BSTArray_ConditionalRemove_ActiveTriggers(&ActiveTriggers_ActiveTriggersA, &value, false);
     long count = ActiveTriggers_TriggerDataLock_uiLockCount;
@@ -214,10 +214,10 @@ struct Cell {
     void* pParentCell;
 };
 
-extern "C" void* TESTrapListener_GetListener(Cell* self)
+extern "C" void* TESTrapListener_GetListener(Cell* apTrap)
 {
-    if (self != nullptr) {
-        void* pcell = self->pParentCell;
+    if (apTrap != nullptr) {
+        void* pcell = apTrap->pParentCell;
         if (pcell != nullptr) {
             void* pw = TESObjectCELL_GetbhkWorld(pcell);
             if (pw != nullptr) {
@@ -248,10 +248,10 @@ struct TargetOwner {
 extern "C" bool TESObjectACTI_GetCanInteract(void* arg, TargetOwner* owner);
 
 // Hands the check to the target's own handler for the interactive kind, otherwise succeeds.
-bool TESTrapListener_CheckTargetValid(TargetOwner* owner, void* arg)
+bool TESTrapListener_CheckTargetValid(TargetOwner* apTrigger, void* apTarget)
 {
-    if (owner->data_pObjectReference->cFormType == 0x1b)
-        return TESObjectACTI_GetCanInteract(arg, owner);
+    if (apTrigger->data_pObjectReference->cFormType == 0x1b)
+        return TESObjectACTI_GetCanInteract(apTarget, apTrigger);
     return true;
 }
 
@@ -3127,9 +3127,9 @@ void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, 
 // @f4 0x1406442e0  bscore/BSTArray.inl:1076
 extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(void* self, uint32_t index, uint32_t count);
 
-uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* aWhere)
 {
-    ptrdiff_t idx = (*it - *self) / 40;
+    ptrdiff_t idx = (*aWhere - *self) / 40;
     BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(self, static_cast<uint32_t>(idx), 1);
     if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
         *outIt = nullptr;

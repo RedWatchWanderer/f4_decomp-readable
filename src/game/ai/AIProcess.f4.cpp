@@ -3093,13 +3093,13 @@ struct ExtraInteraction
 
 ExtraInteraction* TESObjectREFR_GetInteractionExtra(void* key);
 
-void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
+void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* aFunc)
 {
     ExtraInteraction* pinteractionExtra = TESObjectREFR_GetInteractionExtra(key);
     if (pinteractionExtra)
     {
         AutoLock guard(ExtraInteraction_Lock);
-        pinteractionExtra->InteractionsA.BSTArray_ForEach_lambda_643ddb6f(value);
+        pinteractionExtra->InteractionsA.BSTArray_ForEach_lambda_643ddb6f(aFunc);
     }
 }
 

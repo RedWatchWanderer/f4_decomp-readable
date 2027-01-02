@@ -47,10 +47,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool CombatPathingPolicy_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool CombatPathingPolicy_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -567,18 +567,18 @@ struct ActorStateSnapshot
     bool bCanSwim;  // 0x13
     bool bCanFloat;  // 0x14
 
-    void CombatPathingSearchPolicyStandard_Setup_Actor(Actor* actor);
+    void CombatPathingSearchPolicyStandard_Setup_Actor(Actor* apActor);
 };
 
 // Records the actor's state flags, if there is an actor.
-void ActorStateSnapshot::CombatPathingSearchPolicyStandard_Setup_Actor(Actor* actor)
+void ActorStateSnapshot::CombatPathingSearchPolicyStandard_Setup_Actor(Actor* apActor)
 {
-    if (actor)
+    if (apActor)
     {
-        bLargeActor = Actor_UsesLargeActorPathing(actor);
-        bCanWalk = Actor_DoesWalk(actor);
-        bCanSwim = Actor_FightsInWater(actor);
-        bCanFloat = actor->DoesFloat();
+        bLargeActor = Actor_UsesLargeActorPathing(apActor);
+        bCanWalk = Actor_DoesWalk(apActor);
+        bCanSwim = Actor_FightsInWater(apActor);
+        bCanFloat = apActor->DoesFloat();
     }
 }
 
@@ -636,7 +636,7 @@ void PathingStreamLoadGame_dtor(ResolverObj* resolver);
 void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* sink, const char* data, int length, int flags);
 
 // CombatPathingSearchPolicyStandard_LoadGame
-void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, BGSLoadGameBuffer* sink)
+void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     ResolverObj resolver;
     PathingStreamLoadGame_ctor(&resolver);
@@ -645,11 +645,11 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, BGSLoadGameBuff
     resolver.vtbl->DoReadPathingRequest(&resolver, &result);
     owner->pRequest = result;
 
-    BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[0], 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[1], 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[2], 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[3], 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[4], 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &owner->identifier[0], 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &owner->identifier[1], 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &owner->identifier[2], 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &owner->identifier[3], 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &owner->identifier[4], 1, 1);
 
     ResultObj* held = result;
     if (held != nullptr) {
@@ -664,10 +664,10 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, BGSLoadGameBuff
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatPathingPolicy_lambda_9da8b514_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool CombatPathingPolicy_lambda_9da8b514_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -689,9 +689,9 @@ bool CombatPathingPolicy_lambda_38e1c352_operator_call(unsigned int* apValue, la
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool CombatPathingPolicy_lambda_05016cf5_operator_call(void*, void** handle)
+bool CombatPathingPolicy_lambda_05016cf5_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

@@ -130,15 +130,15 @@ void TESQuest_GetAtRefCollection(void* collection, BGSRefCollectionAlias* alias,
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 void GameScript_LogAliasError(BGSRefCollectionAlias* alias, const char* message, VirtualMachine* vm, uint32_t stackId, int32_t severity);
 
-ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_t auiStackID, BGSRefCollectionAlias* alias, int32_t arg1)
+ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_t auiStackID, BGSRefCollectionAlias* apSelf, int32_t arg1)
 {
     ObjectRef* result = 0;
-    void* pquest = alias->pOwningQuest;
+    void* pquest = apSelf->pOwningQuest;
     if (pquest != 0) {
-        uint32_t uicount = TESQuest_GetRefCollectionCount(pquest, alias);
+        uint32_t uicount = TESQuest_GetRefCollectionCount(pquest, apSelf);
         if ((uint32_t)arg1 < uicount) {
             ObjectRef* object = 0;
-            TESQuest_GetAtRefCollection(pquest, alias, arg1, &object);
+            TESQuest_GetAtRefCollection(pquest, apSelf, arg1, &object);
             ObjectRef* found = object;
             if (found != 0) {
                 NiRefObject* base = &found->refBase;
@@ -152,7 +152,7 @@ ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_
         else {
             char ptemp[0x104];
             FormatTextBuffer(ptemp, sizeof(ptemp), "Index %u for GetAt is outside max range (%u)", arg1, uicount);
-            GameScript_LogAliasError(alias, ptemp, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+            GameScript_LogAliasError(apSelf, ptemp, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     return result;
@@ -254,9 +254,9 @@ void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID
 // @f4 0x1413b3190  game/script/bindings/BGSBGSRefCollectionAliasBindings.cpp:157
 // src: STRING "RefCollectionAlias" (the script object type name it passes); reasoned name. It forwards the type id 0xA5 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSRefCollectionAliasTypeToScript(void** owner)
+void GameScript_BindBGSRefCollectionAliasTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA5, "RefCollectionAlias");
 }
 
@@ -635,18 +635,18 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefCollectionAliasBindings(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefCollectionAliasBindings(Wrapper* apScriptObj, void* akCObj, Allocator* akHandlePolicy, Query* arVM)
 {
     Shared* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (query->GetTypeIDForScriptObject(&shared->sName, &value)) {
-        void* item = allocator->GetHandleForObject(0x40, owner);
-        if (allocator->HandleIsType(value, item) || item == allocator->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(query->GetObjectBindPolicy(), wrapper, item);
+    if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
+        void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
+        if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {

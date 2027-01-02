@@ -237,14 +237,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkMemoryMeshBody_operator_delete(GameObject* object, uint64_t index)
+void hkMemoryMeshBody_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ac2b00  Havok/common/geometryutilities/mesh/hkMeshBody.h:60
@@ -505,7 +505,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -513,7 +513,7 @@ LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, Loc
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 8);
     }
     else
     {
@@ -824,12 +824,12 @@ struct SourceData {
     __m128 m_transform_m_col3;
 };
 
-void hkMemoryMeshBody_getTransform(SourceData* source, __m128* destination)
+void hkMemoryMeshBody_getTransform(SourceData* source, __m128* transform)
 {
-    destination[0] = source->unknown010;
-    destination[1] = source->m_transform_m_col1;
-    destination[2] = source->m_transform_m_col2;
-    destination[3] = source->m_transform_m_col3;
+    transform[0] = source->unknown010;
+    transform[1] = source->m_transform_m_col1;
+    transform[2] = source->m_transform_m_col2;
+    transform[3] = source->m_transform_m_col3;
 }
 
 // @f4 0x141ac30b0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:51
@@ -973,9 +973,9 @@ public:
     uint8_t unknown050[0x30];
 };
 
-void hkMemoryMeshBody_setTransform(hkSimpleLocalFrame* object, const hkTransformf& transform)
+void hkMemoryMeshBody_setTransform(hkSimpleLocalFrame* object, const hkTransformf& matrix)
 {
-    object->m_transform = transform;
+    object->m_transform = matrix;
 }
 
 // @f4 0x141ac3230  Havok/common/base/types/hkrefptr.inl:127

@@ -39,10 +39,10 @@ void target(hkbClipTrigger* p) {
 
 void hkbFootIkControlsModifier_ctor(void* apThis);
 
-void finishLoadedObjecthkbFootIkControlsModifier(void* apThis)
+void finishLoadedObjecthkbFootIkControlsModifier(void* p)
 {
-	if (apThis)
-		hkbFootIkControlsModifier_ctor(apThis);
+	if (p)
+		hkbFootIkControlsModifier_ctor(p);
 }
 
 // @f4 0x141de3c00  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:284

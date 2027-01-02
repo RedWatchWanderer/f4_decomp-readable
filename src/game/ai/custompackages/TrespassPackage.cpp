@@ -264,9 +264,9 @@ struct Record
     float fwarningtimer;
     int iwarning;
 };
-void TrespassPackage_ModWarning(Record* record, int value)
+void TrespassPackage_ModWarning(Record* record, int ainumb)
 {
-    record->iwarning += value;
+    record->iwarning += ainumb;
 }
 
 // @f4 0x140f5be50  game/ai/custompackages/TrespassPackage.cpp:96
@@ -291,51 +291,51 @@ struct Dst {
     uint32_t iBufferPosition;
 };
 
-extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
+extern "C" void TrespassPackage_SaveGame(Src* src, Dst* apSaveGameBuffer)
 {
     TESPackage_SaveGame(src);
 
-    uint32_t idx = dst->iBufferPosition + 4;
+    uint32_t idx = apSaveGameBuffer->iBufferPosition + 4;
     float f = src->fwarningtimer;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<float*>(dst->Buffer + dst->iBufferPosition) = f;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<float*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = f;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     uint32_t u_cc2 = src->iwarning;
     idx += 4;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_cc2;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u_cc2;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     uint32_t u_d82 = src->iCrimeNumber;
     idx += 4;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_d82;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u_d82;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     uint32_t u_dc2 = src->iwarninglevel;
     idx += 4;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_dc2;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u_dc2;
+    apSaveGameBuffer->iBufferPosition = idx;
 
     uint32_t u_e02 = src->iNumberActors;
     idx += 4;
-    if (idx > dst->iBufferSize) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    if (idx > apSaveGameBuffer->iBufferSize) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_e02;
-    dst->iBufferPosition = idx;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u_e02;
+    apSaveGameBuffer->iBufferPosition = idx;
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->pOwner, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, src->pOwner, 0);
 }
 
 // @f4 0x140f5bf70  game/ai/custompackages/TrespassPackage.cpp:111
@@ -359,16 +359,16 @@ void TESPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer);  
 
 // src: RTTI (slot 18 of TrespassPackage's vtable). Loads the base package, the
 // 4-byte fields at +0xC8, +0xCC, +0xD8, +0xDC and +0xE0, then the form at +0xD0 (read as a form ID).
-void TrespassPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* buffer)
+void TrespassPackage_LoadGame(TrespassPackage* package, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    TESPackage_LoadGame(package, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->fwarningtimer, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iwarning, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iCrimeNumber, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iwarninglevel, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iNumberActors, 4, 4);
+    TESPackage_LoadGame(package, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->fwarningtimer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->iwarning, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->iCrimeNumber, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->iwarninglevel, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &package->iNumberActors, 4, 4);
     uint32_t formID = 0;
-    BGSLoadGameBuffer_LoadFormID(buffer, &formID);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
     package->pOwner = TESForm_GetFormByNumericID(formID);
 }
 
@@ -588,13 +588,13 @@ uint32_t TrespassPackage_lambda_81c0d4cd_operator_call(Functor* self, Form** arE
 // @f4 0x140f5c4a0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+int Find_Trespass_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<Trespass::Event>*,BSTEventSink<Trespass::Event>*>& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -607,11 +607,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t iSize;
 };
-int32_t Find_BSTEventSink_Trespass_Event(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_Trespass_Event(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
-        if (array->pBuffer[i] == item) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }

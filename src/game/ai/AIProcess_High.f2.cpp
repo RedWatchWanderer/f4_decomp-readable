@@ -56,16 +56,16 @@ struct Container
     Node* pHigh;
 };
 
-void AIProcess_DelayPackAndProcEval(Container* object, float value)
+void AIProcess_DelayPackAndProcEval(Container* object, float afMinTime)
 {
     Node* node = object->pHigh;
     if (node != NULL)
     {
         float fpackEvalTimer = node->fPackageEvalTimer;
         float fprocEvalTimer = node->fProcedureEvalTimer;
-        fpackEvalTimer = BSMAX(fpackEvalTimer, value);
+        fpackEvalTimer = BSMAX(fpackEvalTimer, afMinTime);
         object->pHigh->fPackageEvalTimer = fpackEvalTimer;
-        fprocEvalTimer = BSMAX(fprocEvalTimer, value);
+        fprocEvalTimer = BSMAX(fprocEvalTimer, afMinTime);
         object->pHigh->fProcedureEvalTimer = fprocEvalTimer;
     }
 }
@@ -667,19 +667,19 @@ extern float fMotionFeedbackMinTime_uValue_str, fMotionFeedbackMinSpeed_uValue_s
 extern float NiPoint3_GetZAngleFromVector(const MotionStep &);
 extern float NiPoint3_GetUnclampedZAngleFromVector(const MotionStep &);
 
-bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const ActorMotionFeedbackData &sample, float dt,
-                   MotionOutput &out) {
+bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const ActorMotionFeedbackData &arData, float afDelta,
+                   MotionOutput &arRetData) {
   bool success;
-  if (tracker->pHigh && dt > 0.0f) {
+  if (tracker->pHigh && afDelta > 0.0f) {
     success = true;
-    float finvDelta = 1.0f / dt;
-    float fspeed = sqrtf(sample.ActualWorldDelta.x * sample.ActualWorldDelta.x +
-                        sample.ActualWorldDelta.y * sample.ActualWorldDelta.y) *
+    float finvDelta = 1.0f / afDelta;
+    float fspeed = sqrtf(arData.ActualWorldDelta.x * arData.ActualWorldDelta.x +
+                        arData.ActualWorldDelta.y * arData.ActualWorldDelta.y) *
                   finvDelta;
-    if (sample.ActualWorldDelta.x != 0.0f || sample.ActualWorldDelta.y != 0.0f) {
+    if (arData.ActualWorldDelta.x != 0.0f || arData.ActualWorldDelta.y != 0.0f) {
 
       float turn =
-          NiPoint3_GetZAngleFromVector(sample.ActualWorldDelta) - sample.fCurrentHeading - sample.fPreviousDirection;
+          NiPoint3_GetZAngleFromVector(arData.ActualWorldDelta) - arData.fCurrentHeading - arData.fPreviousDirection;
       {
         const float pi = 3.1415927f;
         const float lower = -3.14159265358979323846f;
@@ -689,14 +689,14 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const 
         else if (turn < lower)
           turn = fmodf(turn - lower, period) + pi;
       }
-      MotionStep difference = sample.ActualWorldDelta - sample.DesiredWorldDelta;
+      MotionStep difference = arData.ActualWorldDelta - arData.DesiredWorldDelta;
       difference.x *= finvDelta;
       difference.y *= finvDelta;
       float fdiffAngle = 0.0f;
-      if (sample.ActualWorldDelta.planarSquared() > 0.1f * 0.1f &&
-          sample.DesiredWorldDelta.planarSquared() > 0.1f * 0.1f) {
-        float current = NiPoint3_GetUnclampedZAngleFromVector(sample.ActualWorldDelta);
-        fdiffAngle = current - NiPoint3_GetUnclampedZAngleFromVector(sample.DesiredWorldDelta);
+      if (arData.ActualWorldDelta.planarSquared() > 0.1f * 0.1f &&
+          arData.DesiredWorldDelta.planarSquared() > 0.1f * 0.1f) {
+        float current = NiPoint3_GetUnclampedZAngleFromVector(arData.ActualWorldDelta);
+        fdiffAngle = current - NiPoint3_GetUnclampedZAngleFromVector(arData.DesiredWorldDelta);
         {
           const float pi = real_40490fdb;
           const float lower = -3.14159265358979323846f;
@@ -710,7 +710,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const 
       difference.y *= difference.y;
       difference.x *= difference.x;
       float speedDeltaSquared = difference.y + difference.x;
-      tracker->pHigh->fMotionFeedbackTimer += dt;
+      tracker->pHigh->fMotionFeedbackTimer += afDelta;
       const float minimumSpeedDelta = fMotionFeedbackMinSpeedDelta_uValue_str;
       const float minimumSpeedDeltaSquared =
           minimumSpeedDelta * minimumSpeedDelta;
@@ -722,20 +722,20 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const 
           fspeed = 0.0f;
           turn = 0.0f;
         } else {
-          float fmaxRotThisFrame = dt * TWOPI_AIProcess_High;
+          float fmaxRotThisFrame = afDelta * TWOPI_AIProcess_High;
           float lower = -fmaxRotThisFrame;
           BSClamp(turn, lower, fmaxRotThisFrame);
         }
-        out.fSpeed = fspeed;
-        out.fDirection = turn + sample.fPreviousDirection;
+        arRetData.fSpeed = fspeed;
+        arRetData.fDirection = turn + arData.fPreviousDirection;
       } else {
-        out.fSpeed = sample.DesiredWorldDelta.length() * finvDelta;
-        if (out.fSpeed > fMotionFeedbackMinSpeed_uValue_str) {
-          float fzAngle = NiPoint3_GetZAngleFromVector(sample.DesiredWorldDelta);
+        arRetData.fSpeed = arData.DesiredWorldDelta.length() * finvDelta;
+        if (arRetData.fSpeed > fMotionFeedbackMinSpeed_uValue_str) {
+          float fzAngle = NiPoint3_GetZAngleFromVector(arData.DesiredWorldDelta);
           if (fzAngle != FLT_MAX)
-            out.fDirection = fzAngle - sample.fCurrentHeading;
+            arRetData.fDirection = fzAngle - arData.fCurrentHeading;
         } else {
-          out.fDirection = sample.fPreviousDirection;
+          arRetData.fDirection = arData.fPreviousDirection;
         }
       }
     }
@@ -993,28 +993,28 @@ struct Race {
     float unk_184;
 };
 
-extern "C" void CalcRandomIdleChatterTime(Cls* self)
+extern "C" void CalcRandomIdleChatterTime(Cls* apActor)
 {
     void* a = BSTSingletonImplicit_ActorValue_QInstance();
     void* rdi = ((ActorValue*)a)->pIDLE_CHATTER_TIME_MIN;
     void* b = BSTSingletonImplicit_ActorValue_QInstance();
     void* maxInfo = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(b) + 0xf0);
 
-    float xmm7 = reinterpret_cast<ActorValueOwner*>(self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(rdi));
+    float xmm7 = reinterpret_cast<ActorValueOwner*>(apActor->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(rdi));
 
-    float fmax = reinterpret_cast<ActorValueOwner*>(self->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(maxInfo));
+    float fmax = reinterpret_cast<ActorValueOwner*>(apActor->unk58)->GetActorValue(*reinterpret_cast<const ActorValueInfo*>(maxInfo));
 
     __m128 zero = _mm_setzero_ps();
 
     if (xmm7 == reinterpret_cast<Race*>(rdi)->unk_184) {
-        float v = TESRace_GetChatterMinValue(self->pRace);
+        float v = TESRace_GetChatterMinValue(apActor->pRace);
         if (v != _mm_cvtss_f32(zero)) {
             xmm7 = v;
         }
     }
 
     if (fmax == reinterpret_cast<Race*>(maxInfo)->unk_184) {
-        float v = TESRace_GetChatterMaxValue(self->pRace);
+        float v = TESRace_GetChatterMaxValue(apActor->pRace);
         if (v != _mm_cvtss_f32(zero)) {
             fmax = v;
         }

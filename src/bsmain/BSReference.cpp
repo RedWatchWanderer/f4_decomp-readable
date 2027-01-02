@@ -36,19 +36,19 @@ public:
 struct BSReference_LoadBinary_Node
 {
     void NiObject_LoadBinary(NiStream* stream); // the base load
-    void BSReference_LoadBinary(NiStream* stream);
+    void BSReference_LoadBinary(NiStream* arStream);
 
     uint8_t unk00[0x10];
     void*   pName; // 0x10
 };
 
-void BSReference_LoadBinary_Node::BSReference_LoadBinary(NiStream* stream)
+void BSReference_LoadBinary_Node::BSReference_LoadBinary(NiStream* arStream)
 {
-    NiObject_LoadBinary(stream);
-    stream->NiStream_LoadCString(&pName);
-    void* object = stream->BSStream_GetObjectReference(pName);
+    NiObject_LoadBinary(arStream);
+    arStream->NiStream_LoadCString(&pName);
+    void* object = arStream->BSStream_GetObjectReference(pName);
     if (object)
-        stream->ChangeObject(object);
+        arStream->ChangeObject(object);
 }
 
 // @f4 0x141cfb720  bsmain/BSReference.cpp:95
@@ -156,10 +156,10 @@ void BSReference::BSReference_SetName(const char* apName) {
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadMultipleLinkIDs(void*);
 
-void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
+void BSNodeReferences_LoadBinary(void* apArg1, void* arStream)
 {
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadMultipleLinkIDs(apArg2);
+    NiObject_LoadBinary(apArg1, arStream);
+    NiStream_ReadMultipleLinkIDs(arStream);
 }
 
 // @f4 0x141cfb950  bsmain/BSReference.cpp:179

@@ -4758,7 +4758,7 @@ extern "C" void MovementControllerAI_GetInterface_IMovementSetSprinting_Movement
 // @f4 0x140f2c630  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -4767,12 +4767,12 @@ void BSTScatterTableBase_KillTable_MovementMessage(layout::BSTScatterTableBase_u
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -6258,15 +6258,15 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_BSTSmartPointer_MovementMessage(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_BSTSmartPointer_MovementMessage(CountedArray* array, Counted** aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xFFFFFFFF) {
         Counted** slot = &static_cast<Counted**>(array->allocator.data)[iindex];
         if (slot) {
-            *slot = *value;
-            if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->uiRefCount));
+            *slot = *aValue;
+            if (*aValue) {
+                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->uiRefCount));
             }
         }
     }
@@ -7696,9 +7696,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x140f2fae0
-bool LocalRead(BSStream* stream, BSTSmartPointer_MovementMessage& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_MovementMessage& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         MovementMessage* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementMessage();
@@ -7709,7 +7709,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_MovementMessage& aspRetObject) 
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }

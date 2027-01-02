@@ -1821,9 +1821,9 @@ bool PipboyPlayerInfoData_lambda_0ff3f178_operator_call(unsigned int* apValue, l
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool PipboyPlayerInfoData_lambda_03146513_operator_call(void*, void** handle)
+bool PipboyPlayerInfoData_lambda_03146513_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2022,11 +2022,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkPointIncreaseEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_PerkPointIncreaseEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<PerkPointIncreaseEvent>*,BSTEventSink<PerkPointIncreaseEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -2523,10 +2523,10 @@ struct Owner {
 };
 
 // description (ours): (hash-table find returning the mapped value, or 0)
-void* PipboyObject_GetMember_PipboyPrimitiveValue_char(Owner* self, const uint64_t& key)
+void* PipboyObject_GetMember_PipboyPrimitiveValue_char(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(key);
+    ScatterEntry* e = self->table.find(arName);
     if (e)
         value = e->Value;
     return value;

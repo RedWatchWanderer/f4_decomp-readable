@@ -466,12 +466,12 @@ struct LockFreeQueue {
     uint64_t gap3_14;
     volatile long uiQueueAlloced;
 
-    void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* item);
+    void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* apElement);
 };
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* apElement) {
     unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x1ff) == 0) {
@@ -480,7 +480,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0
             break;
         }
     }
-    QueueA[i & 0x1ff] = item;
+    QueueA[i & 0x1ff] = apElement;
     unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x1ff]) {
         do {
@@ -568,7 +568,7 @@ struct State
     uint8_t bOpen;
 };
 
-bool PathManagerServer_AttachTask(State* state, Item** item)
+bool PathManagerServer_AttachTask(State* state, Item** apTask)
 {
     bool bresult;
     if (state->bOpen)
@@ -579,19 +579,19 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
     if (bresult)
     {
         _mm_mfence();
-        _InterlockedIncrement(&(*item)->uiRefCount);
-        (*item)->pNext = 0;
-        (*item)->bYielding = 0;
-        *state->ppTail = *item;
-        state->ppTail = &(*item)->pNext;
-        (*item)->bAttachFailed = 0;
+        _InterlockedIncrement(&(*apTask)->uiRefCount);
+        (*apTask)->pNext = 0;
+        (*apTask)->bYielding = 0;
+        *state->ppTail = *apTask;
+        state->ppTail = &(*apTask)->pNext;
+        (*apTask)->bAttachFailed = 0;
         _mm_mfence();
         _InterlockedExchange(&state->QueueProtect, 0);
         SetEvent(state->HaveWork);
     }
     else
     {
-        (*item)->bAttachFailed = 1;
+        (*apTask)->bAttachFailed = 1;
     }
     return bresult;
 }

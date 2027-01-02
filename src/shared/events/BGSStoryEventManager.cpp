@@ -553,13 +553,13 @@ struct BGSStoryEventManager_GetEventMemberArray_Entry
 // Reasoned: the object of entry i (40-byte entries at 0x00).
 struct BGSStoryEventManager_GetEventMemberArray_Array
 {
-    void* BGSStoryEventManager_GetEventMemberArray(uint32_t index) const;
+    void* BGSStoryEventManager_GetEventMemberArray(uint32_t auiIndex) const;
     BGSStoryEventManager_GetEventMemberArray_Entry* RegisteredEventArray_pBuffer;
 };
 
-void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEventMemberArray(uint32_t index) const
+void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEventMemberArray(uint32_t auiIndex) const
 {
-    return RegisteredEventArray_pBuffer[index].pMemberArray;
+    return RegisteredEventArray_pBuffer[auiIndex].pMemberArray;
 }
 
 // @f4 0x1407ed570  shared/events/BGSStoryEventManager.cpp:296
@@ -964,9 +964,9 @@ struct TableHeader {
 void BGSStoryEvent_ctor_uint(TableEntry* entry, uint32_t a4, void* a5);
 
 // Visits a run of table records, skipping an absent table position.
-void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t aP0, void* aP1) {
-    TableEntry* ploc = table->pBuffer + first;
-    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t aiStartIndex, uint32_t aiCount, uint32_t aP0, void* aP1) {
+    TableEntry* ploc = table->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
         if (ploc)
             BGSStoryEvent_ctor_uint(ploc, aP0, aP1);
     }

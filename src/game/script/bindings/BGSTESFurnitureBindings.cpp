@@ -17,9 +17,9 @@ struct Holder {
 };
 
 // Reports entry 42 as "Furniture".  src: STRING "Furniture"
-void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
+void GameScript_BindTESFurnitureTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(42, "Furniture");
+    apVM->pPtr->RegisterObjectType(42, "Furniture");
 }
 
 // @f4 0x1413f0390  game/script/bindings/BGSTESFurnitureBindings.cpp:29
@@ -97,18 +97,18 @@ struct RegistryEx : Registry {
 
 void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings(Owner* owner, void* key, Container* container, RegistryEx* registry)
+void BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings(Owner* apScriptObj, void* akCObj, Container* akHandlePolicy, RegistryEx* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->pPtr->object) {
-        object = owner->pPtr->object;
+    if (apScriptObj->pPtr->object) {
+        object = apScriptObj->pPtr->object;
         _InterlockedIncrement(&object->refCount);
     }
-    if (registry->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = container->Find(0, key);
-        if (container->HandleIsType(index, item) || item == container->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(registry->GetObjectBindPolicy(), owner, item);
+    if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
+        void* item = akHandlePolicy->Find(0, akCObj);
+        if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (object) {

@@ -4619,7 +4619,7 @@ class CombatBlackboard
 {
 public:
     template <class T, class U>
-    bool HasData(const CombatBlackboardKey<BSTSet<T> >& key, const U& data);
+    bool HasData(const CombatBlackboardKey<BSTSet<T> >& arKey, const U& arData);
 
     // Get (src: PDB 1.10.155)
     ActorHandleSet* Get(const CombatBlackboardKey<ActorHandleSet>& key) const;
@@ -4630,11 +4630,11 @@ public:
 
 template <>
 bool CombatBlackboard::HasData<BSPointerHandle<Actor>, BSPointerHandle<Actor> >(
-    const CombatBlackboardKey<ActorHandleSet>& key, const BSPointerHandle<Actor>& data)
+    const CombatBlackboardKey<ActorHandleSet>& arKey, const BSPointerHandle<Actor>& arData)
 {
     BSAutoReadLock lock(&Lock);
-    ActorHandleSet* set = Get(key);
-    bool found = set && set->BSTSetBase_GetIsElement_Actor(data);
+    ActorHandleSet* set = Get(arKey);
+    bool found = set && set->BSTSetBase_GetIsElement_Actor(arData);
     return found;
 }
 }   // namespace ns_CombatBlackboard_HasData_Actor

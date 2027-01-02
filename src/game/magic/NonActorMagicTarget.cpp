@@ -82,9 +82,9 @@ void* NonActorMagicTarget_GetActiveEffectList(NonActorMagicTarget* self) {
 
 // @f4 0x140c78450  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* NonActorMagicTarget_lambda_de97b4e3_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* NonActorMagicTarget_lambda_de97b4e3_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

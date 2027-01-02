@@ -227,8 +227,8 @@ struct MovementPlannerAgentNavmeshBounds {
     void* pRegisterInterface;
 };
 
-void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* value) {
-    self->pRegisterInterface = value;
+void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* arRegisterInterface) {
+    self->pRegisterInterface = arRegisterInterface;
 }
 
 // @f4 0x142549240  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:106
@@ -415,13 +415,13 @@ void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(voi
 
 // src: RTTI (slot 2 of MovementPlannerAgentNavmeshBounds's vtable). Resets the
 // planner from the agent: two of the agent data's values, FLT_MAX, and the member at +0x2E8 from the argument.
-void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** agent, void* value)
+void MovementPlannerAgentNavmeshBounds_SetNewPath(NavmeshBoundsPlannerView* planner, NavmeshBoundsAgent** aspRequest, void* aspSolution)
 {
-    float first = (*agent)->spDefaultParameters->GetDeceleration();
+    float first = (*aspRequest)->spDefaultParameters->GetDeceleration();
     planner->unk28 = FLT_MAX;
     planner->unk24 = first;
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, value);
-    planner->unk2F0 = (*agent)->spDefaultParameters->GetMaxSpeed();
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(planner->unk2E8, aspSolution);
+    planner->unk2F0 = (*aspRequest)->spDefaultParameters->GetMaxSpeed();
 }
 
 // @f4 0x142549700  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:512
@@ -1866,10 +1866,10 @@ struct BSPathingStreamRead {
 void BSTArray_SetSize_VelocityObstacle(Array* array, uint32_t count);
 void VelocityObstacle_ObstaclePolygon_Read(Element* element, BSPathingStreamRead* source);
 
-bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Array* arRetVal)
+bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* arStream, Array* arRetVal)
 {
     uint32_t isize;
-    source->DoRead(&isize);
+    arStream->DoRead(&isize);
     BSTArray_SetSize_VelocityObstacle(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; i++)
@@ -1877,7 +1877,7 @@ bool BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* source, Ar
         Element* data = (arRetVal->flags & 0x80000000) ? (Element*)((uint8_t*)arRetVal + 8) : arRetVal->data;
         uint32_t index = i;
         Element* element = &data[index];
-        VelocityObstacle_ObstaclePolygon_Read(element, source);
+        VelocityObstacle_ObstaclePolygon_Read(element, arStream);
     }
 
     return true;

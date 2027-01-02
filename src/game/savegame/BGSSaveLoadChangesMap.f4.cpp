@@ -941,16 +941,16 @@ struct BSTScatterTableKernel {
     uint32_t pad0c;
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* pTerminator;
 
-    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries, uint32_t hash, const ScatterKey& key, const BGSFormChanges& val, void* functor);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChanges* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const BGSFormChanges& aValue, void* arPreviousValueHandler);
 };
 
 // Inserts or updates a key-value entry in the scatter table, resolving bucket collisions.
 // src: PC_PDB_2019 0x140cd8f10
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChanges* entries, uint32_t auiHashValue, const ScatterKey& aKey, const BGSFormChanges& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChanges* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const BGSFormChanges& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSFormChanges* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BGSFormChanges* phead = &apTable[(uiSize - 1) & auiHashValue];
         ScatterKey k = aKey;
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_unsigned_int_BGSFormChanges(k, aValue, pTerminator);
@@ -970,11 +970,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_BGSFormChang
             if (found) {
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(this, entries);
+                BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(this, apTable);
                 if (pentry) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_2(&homeHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         new (pentry) BSTScatterTableEntry_unsigned_int_BGSFormChanges(aKey, aValue, phead->pNext);
                         phead->pNext = pentry;

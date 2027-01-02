@@ -215,14 +215,14 @@ inline void decref_25(int * v1, uint64_t * home_8)
     }
 }
 
-bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1,uint8_t *a2, uint8_t *a3,uint8_t *a4, uint8_t *a5)
+bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1,uint8_t *arContext, uint8_t *arStateMachine,uint8_t *arRecursionParams, uint8_t *arNodesToRecurse)
 {
     uint64_t home_10;
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } m_s138;
 
     m_s138.f1 = nullptr;
     m_s138.f2 = 0;
-    BShkbUtils_CreateBehaviorPrependedName (reinterpret_cast<hkbContext*>(a2)->m_behavior,a3 + 0x38,m_s138.f0);
+    BShkbUtils_CreateBehaviorPrependedName (reinterpret_cast<hkbContext*>(arContext)->m_behavior,arStateMachine + 0x38,m_s138.f0);
     char *v4 = "";
     if (m_s138.f1 != nullptr) {
         v4 = m_s138.f1;
@@ -232,9 +232,9 @@ bool StateMachineSpeedInformationInitializationFunctor_operator_call(uint8_t *a1
     bool result = AnimationSpeedInformation_GetContourForStateMachine (*(uint8_t **)(a1 + 8),v3, (uint8_t *) &home_8);
     BSFixedString_dtor((uint8_t *)(&home_10));
     if (result) {
-        reinterpret_cast<fields::hkbStateMachine*>(a3)->m_userData |= 4;
+        reinterpret_cast<fields::hkbStateMachine*>(arStateMachine)->m_userData |= 4;
     }
-    result = BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(a1,a2,a3,a4,a5);
+    result = BShkbUtils_SearchAllStateMachineChildrenFunctor_operator_call(a1,arContext,arStateMachine,arRecursionParams,arNodesToRecurse);
     if (home_8 != nullptr) {
         decref_25((int *)(home_8 + 1), home_8);
     }

@@ -48,10 +48,10 @@ public:
     __m128  m_v020;          // 0x020
 };
 
-void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, CopyTarget* pTarget)
+void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, CopyTarget* internalStateOut)
 {
-    pTarget->m_v010 = pSource->m_translationOut;
-    pTarget->m_v020 = pSource->m_rotationOut;
+    internalStateOut->m_v010 = pSource->m_translationOut;
+    internalStateOut->m_v020 = pSource->m_rotationOut;
 }
 
 // @f4 0x141fcbfc0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState.cpp:29

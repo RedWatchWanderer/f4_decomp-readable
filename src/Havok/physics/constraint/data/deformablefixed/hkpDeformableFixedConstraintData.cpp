@@ -193,10 +193,10 @@ struct Transform
     Matrix m_atoms_m_transforms_m_transformB;
 };
 
-void hkpDeformableFixedConstraintData_setInBodySpace(Transform* transform, const Matrix* first, const Matrix* second)
+void hkpDeformableFixedConstraintData_setInBodySpace(Transform* transform, const Matrix* pivotA, const Matrix* pivotB)
 {
-    transform->m_atoms_m_transforms_m_transformA = *first;
-    transform->m_atoms_m_transforms_m_transformB = *second;
+    transform->m_atoms_m_transforms_m_transformA = *pivotA;
+    transform->m_atoms_m_transforms_m_transformB = *pivotB;
 }
 
 // @f4 0x14192bc10  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:27
@@ -291,17 +291,17 @@ struct Result
     uint32_t m_numSolverResults;
 };
 
-void hkpDeformableFixedConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* result)
+void hkpDeformableFixedConstraintData_getRuntimeInfo(void* unused, uint8_t wantRuntime, Result* infoOut)
 {
-    if (flag)
+    if (wantRuntime)
     {
-        result->m_numSolverResults = 6;
-        result->m_sizeOfExternalRuntime = 0x30;
+        infoOut->m_numSolverResults = 6;
+        infoOut->m_sizeOfExternalRuntime = 0x30;
     }
     else
     {
-        result->m_sizeOfExternalRuntime = 0;
-        result->m_numSolverResults = 0;
+        infoOut->m_sizeOfExternalRuntime = 0;
+        infoOut->m_numSolverResults = 0;
     }
 }
 
@@ -421,14 +421,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpDeformableFixedConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpDeformableFixedConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14192c160

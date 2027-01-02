@@ -253,11 +253,11 @@ struct Obj {
     VirtObj* pData;
 };
 
-void ActorPackage_ReplaceInstanceData(Obj* self, VirtObj* next) {
+void ActorPackage_ReplaceInstanceData(Obj* self, VirtObj* apData) {
     self->PackageLock.Lock();
     VirtObj* prev = self->pData;
-    if (next != prev) {
-        self->pData = next;
+    if (apData != prev) {
+        self->pData = apData;
         delete prev;
     }
     self->PackageLock.Unlock();

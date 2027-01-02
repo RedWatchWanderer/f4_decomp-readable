@@ -716,10 +716,10 @@ public:
 
 // src: reasoned name (one instance of a release template; the first parameter is the unused owner). Drops one
 // reference and deletes the object at zero.
-void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, CountedAt30* object)
+void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, CountedAt30* apObject)
 {
-    if (object && _InterlockedDecrement(&object->iRefCount) == 0) {
-        delete object;
+    if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0) {
+        delete apObject;
     }
 }
 

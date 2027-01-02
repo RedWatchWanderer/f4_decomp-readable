@@ -4345,30 +4345,30 @@ void MagicTarget_RemoveEffect(MagicTarget* target, ActiveEffect* apEffect, bool 
 
 // @f4 0x140c6dc70  game/magic/MagicTarget.cpp:1089
 namespace ns_MagicTarget_DispelFromBoundObject_operator_call {
-uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *a1);
+uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *arspEffect);
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 
 void MagicTarget_QueueSpellDispel(uint8_t *, uint8_t *, uint8_t, uint8_t *);
 inline bool bit_18(uint32_t f) { return (f >> 18) & 1; }
 
-uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *a1)
+uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t *arspEffect)
 {
     bool v2;
     uint32_t home_10;
 
-    int64_t activeEffect = *(int64_t *)a1;
+    int64_t activeEffect = *(int64_t *)arspEffect;
     if (((((activeEffect != 0) && (!bit_18(*(uint32_t *)(activeEffect + 0x84)))) && (*(int64_t *)(activeEffect + 0x48) == *(int64_t *)self)) && (*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(activeEffect + 0x38) == *(int *)(self + 8)))) && (*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(activeEffect + 0x60)))) {
         if ((*(uint8_t **)(self + 0x18) != nullptr) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(activeEffect + 0x50))), v2)) {
             return BSContainer::Continue;
         }
-        if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)a1 + 0x90) == *(int *)(self + 0x28))) {
+        if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)arspEffect + 0x90) == *(int *)(self + 0x28))) {
             if (((*(uint8_t **)(self + 0x20))[0x10] & 1) != 0) {
                 home_10 = *(uint32_t *)(self + 8);
-                MagicTarget_QueueSpellDispel(*(uint8_t **)(self + 0x20),(uint8_t *)(*(uint64_t *)self),(uint8_t)(&home_10),a1);
+                MagicTarget_QueueSpellDispel(*(uint8_t **)(self + 0x20),(uint8_t *)(*(uint64_t *)self),(uint8_t)(&home_10),arspEffect);
                 return BSContainer::Continue;
             }
-            ((ActiveEffect *)(*(uint8_t **)a1))->Dispel(true);
+            ((ActiveEffect *)(*(uint8_t **)arspEffect))->Dispel(true);
         }
     }
     return BSContainer::Continue;
@@ -6099,9 +6099,9 @@ struct FindActiveEffectByIDFunctor
     char* spFoundEffect; // +0x8
 };
 
-uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
+uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arspEffect)
 {
-    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
     if (activeEffect != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
         uint16_t value3 = *reinterpret_cast<uint16_t*>((activeEffect + 0x8C));
@@ -11519,17 +11519,17 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_B
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -11658,9 +11658,9 @@ ForEachResult FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor
 
 // @f4 0x140c72670  game/magic/MagicTarget.cpp:600
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
+uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arspEffect)
 {
-    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
     if (activeEffect != 0) {
         char* value2 = *reinterpret_cast<char**>(arg0);
         char* value3 = *reinterpret_cast<char**>((activeEffect + 0x50));
@@ -12421,12 +12421,12 @@ struct ActiveEffectList_IsInList_Struct {
     uint32_t DataA_iSize;
 };
 
-extern "C" bool ActiveEffectList_IsInList(ActiveEffectList_IsInList_Struct* self, uint64_t value)
+extern "C" bool ActiveEffectList_IsInList(ActiveEffectList_IsInList_Struct* self, uint64_t apEffect)
 {
     uint32_t count = self->DataA_iSize;
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        if (self->DataA_pBuffer[i] == value) {
+        if (self->DataA_pBuffer[i] == apEffect) {
             index = i;
         }
     }

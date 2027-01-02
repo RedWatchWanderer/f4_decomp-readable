@@ -699,9 +699,9 @@ uint32_t BSTArray_Add_MainMenu_ModManager(BSTArray* self, void* aP0) {
 void BSTArray_Add_CreationClubMenu(void*, void*);
 uint32_t Find_BSStringT();
 
-void AddUnique_BSStringT(void* object, void* object2)
+void AddUnique_BSStringT(void* arArray, void* arValue)
 {
     if (Find_BSStringT() == -1) {
-        BSTArray_Add_CreationClubMenu(object, object2);
+        BSTArray_Add_CreationClubMenu(arArray, arValue);
     }
 }

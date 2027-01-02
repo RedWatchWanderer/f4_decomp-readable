@@ -736,10 +736,10 @@ struct LockGuard {
     ~LockGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool MovementPathManagerArbiter_GetCurrentPath(LockedSlot* table, void* source)
+bool MovementPathManagerArbiter_GetCurrentPath(LockedSlot* table, void* aspRetPath)
 {
     LockGuard guard(table->lock);
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(source, &table->value);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(aspRetPath, &table->value);
     return table->value != 0;
 }
 
@@ -1369,13 +1369,13 @@ struct ElementArray
 	unsigned int m_capacity;
 	unsigned int m_size;
 
-	void BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int a_index, unsigned int a_count);
+	void BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int aiStartIndex, unsigned int aiCount);
 };
 
-void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int a_index, unsigned int a_count)
+void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int aiStartIndex, unsigned int aiCount)
 {
-	Element* ploc = m_data + a_index;
-	for (unsigned int i = 0; i < a_count; ++i, ++ploc)
+	Element* ploc = m_data + aiStartIndex;
+	for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
 		new (ploc) Element();
 }
 

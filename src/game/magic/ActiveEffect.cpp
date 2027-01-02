@@ -1473,14 +1473,14 @@ struct RefCounted {
     RefCountBase base;
 };
 
-extern "C" bool ActiveEffect_IsCaster(layout::ActiveEffect* self, void* other)
+extern "C" bool ActiveEffect_IsCaster(layout::ActiveEffect* self, void* apActor)
 {
     uint32_t id = self->hCaster.iBits;
     void* result = nullptr;
     uint32_t key = id;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &result);
     RefCounted* obj = static_cast<RefCounted*>(result);
-    bool same = (obj == other);
+    bool same = (obj == apActor);
     if (obj != nullptr) {
         RefCountBase* base = &obj->base;
         reinterpret_cast<BSHandleRefObject*>(base)->DecRefCount();
@@ -2018,7 +2018,7 @@ struct NiRefObject {
     virtual void DeleteThis();
 };
 
-extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* r8, void* apCallback)
+extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* apCaster, void* apCallback)
 {
     float f = EffectItem_GetMagnitude(self->pEffect);
     self->fMagnitude = f;
@@ -2027,7 +2027,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
         reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(apCallback, self);
     }
     ActiveEffect_Adjust(self, afResistance, 0);
-    void* rdi = r8;
+    void* rdi = apCaster;
     if (rdi == nullptr) {
         uint32_t v = self->hCaster;
         void* out = nullptr;
@@ -3181,8 +3181,8 @@ template unsigned int BSTArray<unsigned short, BSScrapArrayAllocator>::Add(unsig
 // @f4 0x140c51fd0  bscore/BSSimpleList.inl:93
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* context),
-                   void* context)
+void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
     void* value = *item;
     if (value == 0) {
@@ -3194,7 +3194,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, Val
     }
     ValueChainNode* node;
     if (apAllocateFn != 0) {
-        node = apAllocateFn(head->value, context);
+        node = apAllocateFn(head->value, apArg);
     } else {
         void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
