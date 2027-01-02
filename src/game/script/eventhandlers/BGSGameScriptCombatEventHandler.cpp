@@ -245,9 +245,9 @@ class CombatEventHandler : public BSTSingletonSDM<CombatEventHandler, BSTSinglet
 {
 public:
     CombatEventHandler();
-    void HandleEvent(TESHitEvent*) override {}
-    void HandleEvent(TESMagicEffectApplyEvent*) override {}
-    void HandleEvent(BGSRadiationDamageEvent*) override {}
+    void HandleEvent(TESHitEvent*) override;
+    void HandleEvent(TESMagicEffectApplyEvent*) override;
+    void HandleEvent(BGSRadiationDamageEvent*) override;
 
     BSTSmartPointer<void> pVM;
     EventGroup hit;

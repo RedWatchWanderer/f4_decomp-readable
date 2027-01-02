@@ -425,7 +425,7 @@ public:
 class hkbSetWordVariableCommand {
 public:
     hkbSetWordVariableCommand() : m_memSizeAndRefCount(0xffff0001) { m_characterId = 0; }
-    virtual void Reserved() {}
+    virtual void Reserved();
 
     uint32_t m_memSizeAndRefCount;
     uint64_t m_characterId;

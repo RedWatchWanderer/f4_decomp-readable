@@ -225,7 +225,7 @@ public:
 class ReferencedObjectStandIn {
 public:
     ReferencedObjectStandIn() : refCount(0xFFFF0001) {}
-    virtual void DummyRef() {}
+    virtual void DummyRef();
 protected:
     uint32_t refCount;
 };

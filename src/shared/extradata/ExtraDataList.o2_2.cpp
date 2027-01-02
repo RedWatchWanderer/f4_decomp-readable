@@ -1113,7 +1113,7 @@ BSExtraData* ExtraCharge_scalar_deleting_dtor(BSExtraData* object, unsigned int 
 
 // @f4 0x1400ae680
 namespace ns_ExtraCollisionData_scalar_deleting_dtor {
-class ExtraCollisionData { public: virtual void f() {} char pad[8]; };
+class ExtraCollisionData { public: virtual void f();char pad[8]; };
 char* ExtraCollisionData_scalar_deleting_dtor(char* self, uint32_t flags)
 {
     void* p = *(void**)(self + 0x18);
@@ -2314,7 +2314,7 @@ void BSTArrayHeapAllocator_dtor(void*);
 
 class BSExtraData {
 public:
-    virtual void anchor() {}
+    virtual void anchor();
     BSExtraData(uint8_t b) {
         if (b & 1) {
             MemoryManager::Instance().Deallocate(this, false);
@@ -2347,7 +2347,7 @@ void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void*);
 
 class BSExtraData {
 public:
-    virtual void anchor() {}
+    virtual void anchor();
     BSExtraData(uint32_t b) {
         if (b & 1) {
             MemoryManager::Instance().Deallocate(this, false);
@@ -2379,7 +2379,7 @@ public:
 
 class BSExtraData {
 public:
-    virtual void anchor() {}
+    virtual void anchor();
     BSExtraData(uint32_t b) {
         if (b & 1) {
             MemoryManager::Instance().Deallocate(this, false);
@@ -2613,7 +2613,7 @@ void BSTArrayHeapAllocator_dtor(void*);
 
 class BSExtraData {
 public:
-    virtual void anchor() {}
+    virtual void anchor();
     BSExtraData(uint8_t b) {
         if (b & 1) {
             MemoryManager::Instance().Deallocate(this, false);

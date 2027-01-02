@@ -206,7 +206,7 @@ public:
         _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     }
     virtual ~NiRefObject() throw() {}
-    virtual void DeleteThis() throw() {}
+    virtual void DeleteThis() throw();
 
     uint32_t m_uiRefCount;
 };

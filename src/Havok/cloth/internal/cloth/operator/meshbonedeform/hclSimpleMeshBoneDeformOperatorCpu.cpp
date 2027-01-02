@@ -31,7 +31,7 @@ public:
     hkStringPtr m_name;
     int         m_type;
     hclOperator() { hkStringPtr_ctor_char(&m_name, nullptr); m_type = 0x11; }
-    virtual void op() {}
+    virtual void op();
 };
 
 class hclSimpleMeshBoneDeformOperator : public hclOperator {
@@ -41,7 +41,7 @@ public:
     hkArray m_triangleBonePairs;
     hkArray m_localBoneTransforms;
     hclSimpleMeshBoneDeformOperator(int initTag);
-    virtual void deform() {}
+    virtual void deform();
 };
 
 // src: PC_PDB_2019 0x141ebc6b0

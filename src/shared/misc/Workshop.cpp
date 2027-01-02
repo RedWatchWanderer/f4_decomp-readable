@@ -15634,7 +15634,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
@@ -15802,7 +15802,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
@@ -15970,7 +15970,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
@@ -16148,7 +16148,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
@@ -16329,7 +16329,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
@@ -16501,7 +16501,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;
@@ -16679,7 +16679,7 @@ public:
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     }
 
-    virtual void addHit() {}
+    virtual void addHit();
 
     int32_t m_hints;
     hkSimdFloat32 m_earlyOutThreshold;

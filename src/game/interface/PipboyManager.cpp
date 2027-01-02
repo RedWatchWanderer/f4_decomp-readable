@@ -279,9 +279,7 @@ template <class Event>
 class BSTEventSink { // src: RTTI
 public:
     virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) {
-        return kContinue;
-    }
+    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*);
 };
 
 class BSInputEventUser { // src: RTTI

@@ -906,7 +906,7 @@ template <class T, class Alloc>
 class NiTArray {
 public:
     NiTArray(uint16_t count, uint16_t growBy);
-    virtual void Unk00() {}
+    virtual void Unk00();
     T* m_pBase;
     uint16_t m_uiSize;
     uint32_t m_uiAllocated;

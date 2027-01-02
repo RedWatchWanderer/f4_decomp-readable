@@ -115,7 +115,7 @@ struct CachedErrorMessageStorage {
 // src: RTTI (??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@@6B@)
 template <typename T>
 struct CachedErrorMessageImpl : ICachedErrorMessage {
-    virtual void GetMessage() {}
+    virtual void GetMessage();
     CachedErrorMessageImpl(T text) : message(text) {}
     T message;
     CachedErrorMessageStorage storage;

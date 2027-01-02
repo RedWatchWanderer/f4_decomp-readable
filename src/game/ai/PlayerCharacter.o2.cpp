@@ -2221,8 +2221,8 @@ struct BSAnimationGraphChannelData {
 class BSAnimationGraphChannel : public BSAnimationGraphChannelData {
 public:
     BSAnimationGraphChannel(const BSFixedString& name) : ChannelName(name), iValue(0) {}
-    virtual void ChannelVirtual() {}
-    virtual void SmoothedVirtual() {}
+    virtual void ChannelVirtual();
+    virtual void SmoothedVirtual();
 
     BSFixedString ChannelName;
     uint32_t iValue;
@@ -2242,8 +2242,8 @@ template <class T1, class T2, template <class, class> class Channel>
 class BSTAnimationGraphDataChannel : public BSAnimationGraphChannel, public Channel<T1, T2> {
 public:
     BSTAnimationGraphDataChannel(const BSFixedString& name, void* field40, const uint32_t* value);
-    virtual void ChannelVirtual() {}
-    virtual void SmoothedVirtual() {}
+    virtual void ChannelVirtual();
+    virtual void SmoothedVirtual();
 
     void* rotObject;
 };

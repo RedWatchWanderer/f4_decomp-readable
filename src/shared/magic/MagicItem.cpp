@@ -3171,7 +3171,7 @@ TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles
 namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
+template<class T> class BSAutoQueuedResourceCollection { public: virtual void f();};
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
 void BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils(Type* self)
@@ -3578,7 +3578,7 @@ int MagicItemFindFunctor_operator_call(S* self)
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
+template<class T> class BSAutoQueuedResourceCollection { public: virtual void f();};
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
 void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(Type* self, uint32_t flags)

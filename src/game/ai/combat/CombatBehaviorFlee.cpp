@@ -10168,7 +10168,7 @@ public:
         }
     }
 
-    virtual void reservedSlot() {}
+    virtual void reservedSlot();
 
     uint64_t field08;
     uint32_t hActor;

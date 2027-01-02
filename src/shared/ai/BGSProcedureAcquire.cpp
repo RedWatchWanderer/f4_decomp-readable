@@ -226,7 +226,7 @@ template <class Creator, class FactoryManager>
 class AutoRegisterFactory {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
+    virtual void Create();
 };
 
 template <class Product, class FactoryManager>

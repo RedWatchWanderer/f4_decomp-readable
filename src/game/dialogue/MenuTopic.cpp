@@ -105,7 +105,7 @@ struct BSTSingletonSDM {
 
 template <class T>
 struct BSTEventSink {
-    virtual void HandleEvent(T*) {}
+    virtual void HandleEvent(T*);
 };
 
 struct NiPoint3 {

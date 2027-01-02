@@ -17,14 +17,14 @@ class BGSPerkEntry
 public:
     BGSPerkEntry() : unk08(0) {}
 
-    virtual void CheckConditionFilters() {}
-    virtual void GetFunction() {}
-    virtual void GetFunctionData() {}
-    virtual void Unk_03() {}
-    virtual void GetType() {}
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
+    virtual void Unk_03();
+    virtual void GetType();
     virtual void ClearData() {}
-    virtual void InitItem() {}
-    virtual void Load() {}
+    virtual void InitItem();
+    virtual void Load();
     virtual void SetConditionParams() {}
     virtual void Initialize(void* a_arg) {}
     virtual ~BGSPerkEntry() {}

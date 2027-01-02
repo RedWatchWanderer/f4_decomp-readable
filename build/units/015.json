@@ -204058,6 +204058,7 @@
 "?BSTSingletonSDMBase_pinstanceS_Pathing@ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureRange@@3UCountedEntry@1@A":"0x1458cd038",
 "?BSTSmartPointerPrivate_IfHelperDummy@ns_BGSProcedureRange_lambda_3763db3e_operator_call@@YAXXZ":"0x141b45660",
 "?CopyTo@ActionInput@ns_BGSActionData_CopyTo@@IEBAXAEAV12@@Z":"0x14016a9e0",
+"?Create@?$IBSTCreator@U?$BSTDerivedCreator@VBGSProcedurePlayIdle@ns_BGSProcedurePlayIdle_InitSDM@@VIProcedure@@@@@ns_BGSProcedurePlayIdle_InitSDM@@UEBAPEAXXZ":"0x1400144e0",
 "?DEG_10_BSDiagPCH@ns_init_DEG_10_BSDiagPCH@@3MA":"0x14673623c",
 "?DEG_120_BSDiagPCH@ns_init_DEG_120_BSDiagPCH@@3MA":"0x146736224",
 "?DEG_120_TriFileIO@ns_init_DEG_120_TriFileIO@@3MA":"0x146734754",

@@ -96,18 +96,18 @@ namespace ns_StaticAvoidNodeManager_dtor {
 
 template <class T>
 struct BSTEventSink {
-    virtual void OnEvent(T*) {}
+    virtual void OnEvent(T*);
 };
 
 struct SubObject {};
 
 struct StaticAvoidNodeManager {
-    virtual void vf0() {}
-    virtual void AddAvoidNode() {}
-    virtual void RemoveAvoidNode() {}
-    virtual void GetAvoidNodesForNavmesh() {}
-    virtual void vf4() {}
-    virtual void vf5() {}
+    virtual void vf0();
+    virtual void AddAvoidNode();
+    virtual void RemoveAvoidNode();
+    virtual void GetAvoidNodesForNavmesh();
+    virtual void vf4();
+    virtual void vf5();
 
     void* field8;
     char pad[0x10];

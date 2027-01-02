@@ -64,30 +64,30 @@ extern const BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 class NiPSysModifier : public NiObject
 {
 public:
-    virtual void vfn2() {}
-    virtual void vfn3() {}
-    virtual void vfn4() {}
-    virtual void vfn5() {}
-    virtual void vfn6() {}
-    virtual void vfn7() {}
-    virtual void vfn8() {}
-    virtual void vfn9() {}
-    virtual void vfn10() {}
-    virtual void vfn11() {}
-    virtual void vfn12() {}
-    virtual void vfn13() {}
-    virtual void vfn14() {}
-    virtual void vfn15() {}
-    virtual void vfn16() {}
-    virtual void vfn17() {}
-    virtual void vfn18() {}
-    virtual void vfn19() {}
-    virtual void vfn20() {}
-    virtual void vfn21() {}
-    virtual void vfn22() {}
-    virtual void vfn23() {}
-    virtual void vfn24() {}
-    virtual void vfn25() {}
+    virtual void vfn2();
+    virtual const class NiNode* IsNode() const { return 0; }
+    virtual class NiNode* IsNode() { return 0; }
+    virtual class NiSwitchNode* IsSwitchNode() { return 0; }
+    virtual class BSFadeNode* IsFadeNode() { return 0; }
+    virtual class BSMultiBoundNode* IsMultiBoundNode() { return 0; }
+    virtual class BSGeometry* IsGeometry() { return 0; }
+    virtual class NiTriStrips* IsTriStrips() { return 0; }
+    virtual class BSTriShape* IsTriShape() { return 0; }
+    virtual class BSDynamicTriShape* IsDynamicTriShape() { return 0; }
+    virtual class BSSegmentedTriShape* IsSegmentedTriShape() { return 0; }
+    virtual class BSSubIndexTriShape* IsSubIndexTriShape() { return 0; }
+    virtual class NiGeometry* IsNiGeometry() { return 0; }
+    virtual class NiTriBasedGeom* IsNiTriBasedGeom() { return 0; }
+    virtual class NiTriShape* IsNiTriShape() { return 0; }
+    virtual class NiParticles* IsParticlesGeom() { return 0; }
+    virtual class NiParticleSystem* IsParticleSystem() { return 0; }
+    virtual class BSLines* IsLinesGeom() { return 0; }
+    virtual class NiLight* IsLight() { return 0; }
+    virtual class bhkNiCollisionObject* IsBhkNiCollisionObject() { return 0; }
+    virtual class bhkBlendCollisionObject* IsBhkBlendCollisionObject() { return 0; }
+    virtual class bhkRigidBody* IsBhkRigidBody() const { return 0; }
+    virtual class bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint() { return 0; }
+    virtual class bhkNPCollisionObject* IsbhkNPCollisionObject() { return 0; }
 
 protected:
     __declspec(nothrow) NiPSysModifier();
@@ -237,30 +237,30 @@ extern const BSFixedString BSPSysHavokUpdateModifier_HavokUpdateModTagS;
 class NiPSysModifier : public NiObject
 {
 public:
-    virtual void vfn2() {}
-    virtual void vfn3() {}
-    virtual void vfn4() {}
-    virtual void vfn5() {}
-    virtual void vfn6() {}
-    virtual void vfn7() {}
-    virtual void vfn8() {}
-    virtual void vfn9() {}
-    virtual void vfn10() {}
-    virtual void vfn11() {}
-    virtual void vfn12() {}
-    virtual void vfn13() {}
-    virtual void vfn14() {}
-    virtual void vfn15() {}
-    virtual void vfn16() {}
-    virtual void vfn17() {}
-    virtual void vfn18() {}
-    virtual void vfn19() {}
-    virtual void vfn20() {}
-    virtual void vfn21() {}
-    virtual void vfn22() {}
-    virtual void vfn23() {}
-    virtual void vfn24() {}
-    virtual void vfn25() {}
+    virtual void vfn2();
+    virtual const class NiNode* IsNode() const { return 0; }
+    virtual class NiNode* IsNode() { return 0; }
+    virtual class NiSwitchNode* IsSwitchNode() { return 0; }
+    virtual class BSFadeNode* IsFadeNode() { return 0; }
+    virtual class BSMultiBoundNode* IsMultiBoundNode() { return 0; }
+    virtual class BSGeometry* IsGeometry() { return 0; }
+    virtual class NiTriStrips* IsTriStrips() { return 0; }
+    virtual class BSTriShape* IsTriShape() { return 0; }
+    virtual class BSDynamicTriShape* IsDynamicTriShape() { return 0; }
+    virtual class BSSegmentedTriShape* IsSegmentedTriShape() { return 0; }
+    virtual class BSSubIndexTriShape* IsSubIndexTriShape() { return 0; }
+    virtual class NiGeometry* IsNiGeometry() { return 0; }
+    virtual class NiTriBasedGeom* IsNiTriBasedGeom() { return 0; }
+    virtual class NiTriShape* IsNiTriShape() { return 0; }
+    virtual class NiParticles* IsParticlesGeom() { return 0; }
+    virtual class NiParticleSystem* IsParticleSystem() { return 0; }
+    virtual class BSLines* IsLinesGeom() { return 0; }
+    virtual class NiLight* IsLight() { return 0; }
+    virtual class bhkNiCollisionObject* IsBhkNiCollisionObject() { return 0; }
+    virtual class bhkBlendCollisionObject* IsBhkBlendCollisionObject() { return 0; }
+    virtual class bhkRigidBody* IsBhkRigidBody() const { return 0; }
+    virtual class bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint() { return 0; }
+    virtual class bhkNPCollisionObject* IsbhkNPCollisionObject() { return 0; }
 
 protected:
     __declspec(nothrow) NiPSysModifier();

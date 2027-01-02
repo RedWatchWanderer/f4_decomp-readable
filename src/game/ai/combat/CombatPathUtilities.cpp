@@ -18417,7 +18417,7 @@ public:
         BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)BSTSingletonImplicit_QInstance_CombatObjectBase() + 8, key, &self);
     }
 
-    virtual void Unregister() {}
+    virtual void Unregister();
 };
 
 template class AutoRegisterFactory<RetreatCoveredPathCreator, CombatObjectFactoryManager>;

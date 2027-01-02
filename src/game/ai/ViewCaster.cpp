@@ -2925,7 +2925,7 @@ public:
     bool hasValue;
 
     virtual ~BSTValueEventSource();
-    virtual void ProcessEvent(const BSTValueRequestEvent<T>& event) {}
+    virtual void ProcessEvent(const BSTValueRequestEvent<T>& event);
 };
 
 void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(void* source) throw();

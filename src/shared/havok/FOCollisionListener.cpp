@@ -156,7 +156,7 @@ class FOCollisionListener : public SingletonStandIn {
 public:
     FOCollisionListener();
 
-    virtual void update() {}
+    virtual void update();
 
     DamageStandIn DamageImpactA;
 };

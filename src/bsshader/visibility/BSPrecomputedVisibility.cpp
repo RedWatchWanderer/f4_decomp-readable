@@ -2728,7 +2728,7 @@ public:
     void* spPreviousTomeCollection;
     CellArray CellVisibilityDataA;
     TomeCollectionBuildTask();
-    virtual void GenerateKey() {}
+    virtual void GenerateKey();
 };
 
 // src: PC_PDB_2019 0x1427b3b40

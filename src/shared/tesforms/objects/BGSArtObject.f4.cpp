@@ -213,7 +213,7 @@ namespace BSResource {
     struct IEntryDB {
         struct PostFlushNotify {
             virtual ~PostFlushNotify() {}
-            virtual void Unk() {}
+            virtual void Unk();
         };
     };
     template <class T> class EntryDB {};

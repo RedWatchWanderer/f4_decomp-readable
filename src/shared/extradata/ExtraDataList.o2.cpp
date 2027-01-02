@@ -7505,7 +7505,7 @@ class ExtraActorValueStorage : public StorageBase {
 public:
     ExtraActorValueStorage();
 
-    void interfaceMethod() override {}
+    void interfaceMethod() override;
 
 private:
     ActorValueStorage m_values;

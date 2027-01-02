@@ -128,9 +128,9 @@ public:
     typedef void (O::*Method)(R& result, HttpResponseInfo info);
 
     CallbackBind(O* obj, Method method) : m_obj(obj), m_method(method) {}
-    virtual void Invoke(R& result, HttpResponseInfo info) {}
-    virtual void Cancel() const {}
-    virtual void Fail() const {}
+    virtual void Invoke(R& result, HttpResponseInfo info);
+    virtual void Cancel() const;
+    virtual void Fail() const;
     virtual UniquePtr<C> Clone() const;
 
     O* m_obj;

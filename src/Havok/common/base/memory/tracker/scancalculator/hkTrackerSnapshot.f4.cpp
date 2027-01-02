@@ -70,7 +70,7 @@ struct hkArrayStreamWriter : public hkStreamWriter {
             }
         }
     }
-    virtual int write(const void*, int) { return 0; }
+    virtual int write(const void*, int);
     virtual hkBool isOk() const { return true; }
 };
 

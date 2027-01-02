@@ -26,7 +26,7 @@ struct RefCount
 class ReferencedBase
 {
 public:
-    virtual void unk00() {}
+    virtual void unk00();
 
     RefCount m_memSizeAndRefCount;
 };

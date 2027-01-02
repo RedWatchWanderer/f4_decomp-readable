@@ -12495,7 +12495,7 @@ class Callback
 public:
     Callback() : iRequestID(-1), bDone(false), result(), iStatus(0), iCode(-1), info() {}
     virtual ~Callback() {}
-    virtual void Invoke() {}
+    virtual void Invoke();
 
     int64_t iRequestID;   // 0x08
     bool bDone;           // 0x10

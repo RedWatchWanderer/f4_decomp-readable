@@ -11152,7 +11152,7 @@ namespace CombatBehaviorTreeNode_ctor {
 class CombatBehaviorTreeNode {
 public:
     CombatBehaviorTreeNode();
-    virtual void Update() {}
+    virtual void Update();
 };
 }  // namespace CombatBehaviorTreeNode_ctor
 

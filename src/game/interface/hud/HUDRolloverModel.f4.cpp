@@ -205,7 +205,7 @@ class HUDRolloverStateEvent { };
 class PlayerCrosshairModeEvent { };
 class PlayerActivatePickRefEvent { };
 
-template <class T> class BSTEventSink { public: virtual ~BSTEventSink() {} virtual void ProcessEvent() {} };
+template <class T> class BSTEventSink { public: virtual ~BSTEventSink() {} virtual void ProcessEvent();};
 template <class T> struct BSTEventSource { void UnregisterSink(BSTEventSink<T>* s); char pad[8]; };
 template <class T> struct GlobalSource { char pad[0x10]; BSTEventSource<T> src; };
 

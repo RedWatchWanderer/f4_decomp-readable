@@ -238666,6 +238666,8 @@
 "?BSTSingletonSDMBase_pinstanceS_Pathing@ns_CombatPathUtilities_BuildStraightPath_Actor@@3_KA":"0x1458cd038",
 "?BSVirtualPathingNode_ctor_uchar@ns_BSTArray_ConstructItems_BSVirtualPathingNode_uchar@@YAXPEAUBSVirtualPathingNode@1@PEAXE@Z":"0x1424fb800",
 "?BSVirtualPathingNode_ctor_uchar@ns_BSTArray_ConstructItems_BSVirtualPathingNode_uchar@@YAXPEAURangeElement@1@PEAXE@Z":"0x1424fb800",
+"?CalculateRefLocation@CombatPathDestinationActor@@UEAAXAEBVActor@@AEAVTESObjectREFR@@AEAVBGSWorldLocation@@@Z":"0x1411de410",
+"?CalculateRefLocation@CombatPathDestinationRef@@UEAAXAEBVActor@@AEAVTESObjectREFR@@AEAVBGSWorldLocation@@@Z":"0x1411ddc20",
 "?CheckNavmeshLineOfSight@CombatUtilities@ns_CombatPathUtilities_CheckLocationNearPath_NiPoint3@@SA_NAEAVBSPathingLocation@@AEBVNiPoint3@@@Z":"0x1410b4720",
 "?CombatApproachTargetPathController_GetClassType_local_static_guard@ns_AutoRegisterCombatObject_CombatApproachTargetPathController_ctor@@3IA":"0x145ad9024",
 "?CombatApproachTargetPathController_GetClassType_local_static_guard@ns_CombatApproachTargetPathController_GetObjectType@@3IA":"0x145ad9024",

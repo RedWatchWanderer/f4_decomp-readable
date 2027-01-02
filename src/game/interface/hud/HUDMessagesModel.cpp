@@ -1883,7 +1883,7 @@ namespace ns_BSTEventSink_scalar_deleting_dtor_HUDMessageDisplayDataEvent {
 template <class T>
 class BSTEventSink {
 public:
-    virtual void Unk0() {}
+    virtual void Unk0();
     BSTEventSink(uint8_t flags);
 };
 

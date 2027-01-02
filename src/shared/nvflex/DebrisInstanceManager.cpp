@@ -173,7 +173,7 @@ struct NiRefObject {
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     }
-    virtual void DeleteThis() {}
+    virtual void DeleteThis();
     void DecRef()
     {
         if (_InterlockedDecrement(&refCount) == 0)

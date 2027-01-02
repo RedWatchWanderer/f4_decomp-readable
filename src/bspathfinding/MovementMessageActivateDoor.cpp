@@ -977,7 +977,7 @@ class __declspec(novtable) MovementMessageDoor : public MovementMessage
 {
 public:
     MovementMessageDoor() throw() : spDoor_pPtr(0) {}
-    virtual void GetMessageType() {}
+    virtual void GetMessageType();
     uint64_t spDoor_pPtr;
 };
 
@@ -986,9 +986,9 @@ class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFoll
 {
 public:
     MovementMessageActivateDoor() throw() {}
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void a0() {}
+    virtual void v0();
+    virtual void v1();
+    virtual void a0();
 };
 
 class Creator

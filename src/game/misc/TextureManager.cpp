@@ -620,13 +620,13 @@ private:
 
 class TextureUpdateStage {
 public:
-    virtual void Update() throw() {}
+    virtual void Update() throw();
 };
 
 namespace BSShaderProperty {
 class ForEachVisitor {
 public:
-    virtual void Update() throw() {}
+    virtual void Update() throw();
 };
 }
 

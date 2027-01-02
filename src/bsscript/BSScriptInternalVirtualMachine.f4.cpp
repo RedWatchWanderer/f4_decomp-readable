@@ -16159,7 +16159,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T const& aFunctor) throw() : m_functor(aFunctor), m_msg() {}
-    virtual void GetErrorMsg(BSFixedString& arMsg) const {}
+    virtual void GetErrorMsg(BSFixedString& arMsg) const;
 
     T m_functor;
     BSFixedString m_msg;
@@ -16530,7 +16530,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T aData) : kData(aData), kCachedMsg() {}
-    virtual void GetErrorMsg(BSFixedString& arMessage) const {}
+    virtual void GetErrorMsg(BSFixedString& arMessage) const;
 
     T kData;
     BSFixedString kCachedMsg;

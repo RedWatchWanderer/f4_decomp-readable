@@ -67,7 +67,7 @@ extern char NonActorMagicCaster_vftable;
 extern void* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 struct NonActorMagicCaster {
-    virtual void update() {}
+    virtual void update();
 
     char pad0[0x10];
     void* field_18;

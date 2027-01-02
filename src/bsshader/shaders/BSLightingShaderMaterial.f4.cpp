@@ -221,7 +221,7 @@ public:
     }
 
     BSLightingShaderMaterial() throw() {}
-    virtual void Dummy() {}
+    virtual void Dummy();
 
     static BSLightingShaderMaterial* Create();
 };

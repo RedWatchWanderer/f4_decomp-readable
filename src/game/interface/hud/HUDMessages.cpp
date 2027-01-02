@@ -3829,7 +3829,7 @@ template <class Event>
 class BSTEventSink {
 public:
     virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const Event* event, void* source) { return 0; }
+    virtual int ProcessEvent(const Event* event, void* source);
 };
 
 inline void UnregisterValueSink(BSTEventSink<HUDMessageDisplayDataEvent>* sink) {
@@ -3853,7 +3853,7 @@ public:
     };
 
     virtual ~BSTValueEventSink() throw() { UnregisterValueSink(this); }
-    virtual int ProcessEvent(const Event* event, void* source) { return 0; }
+    virtual int ProcessEvent(const Event* event, void* source);
 
     Optional EventDataStruct_OptionalValue;
 };
