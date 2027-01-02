@@ -263,8 +263,8 @@ void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuff
     BGSWorldLocation_SaveGame(self + 0x8, apSaveGameBuffer);
     AITimer_SaveGame(self + 0x20, apSaveGameBuffer);
     AITimeStamp_SaveGame(self + 0x28, apSaveGameBuffer);
-    const uint32_t currentSearchPriority = *reinterpret_cast<const uint32_t*>(self + 0x2c);
-    const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t currentSearchPriority = reinterpret_cast<CombatBehaviorContextSearch*>(self)->uiCurrentSearchPriority;
+    const uint32_t bufferPosition = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->iBufferPosition;
     const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((bufferPosition + 4) <= bufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));

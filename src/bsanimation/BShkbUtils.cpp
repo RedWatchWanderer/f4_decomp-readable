@@ -4725,23 +4725,41 @@ hkbAnimationBindingWithTriggers_Trigger::hkbAnimationBindingWithTriggers_Trigger
 
 // @f4 0x14170bb60  bsanimation/bsanimationgraphdata.h:67
 namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils {
+namespace AnimationGraphData
+{
+struct WeightedClipData
+{
+    uint64_t ulIdentifier; // +0x0
+    char pad8[0x10];
+    uint32_t fPlaybackSpeed; // +0x18
+    uint32_t fWeight; // +0x1C
+    uint32_t fMotionWeight; // +0x20
+    uint32_t fTime; // +0x24
+    uint8_t bMirroredAnimation; // +0x28
+    uint8_t bClipInvalid; // +0x29
+    uint8_t bDynamicallyLoaded; // +0x2A
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint64_t arCopyClip)
 {
-    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arCopyClip);
+    AnimationGraphData::WeightedClipData* pWeightedClipData = reinterpret_cast<AnimationGraphData::WeightedClipData*>(arCopyClip);
+    AnimationGraphData::WeightedClipData* pWeightedClipData2 = reinterpret_cast<AnimationGraphData::WeightedClipData*>(self);
+    pWeightedClipData2->ulIdentifier = pWeightedClipData->ulIdentifier;
     BSFixedString_ctor_2((self + 8), (arCopyClip + 8));
     BSFixedString_ctor_2(self + 0x10, arCopyClip + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
-    const uint8_t mirroredAnimation = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
-    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(mirroredAnimation));
-    const uint8_t clipInvalid = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(clipInvalid));
-    const uint8_t dynamicallyLoaded = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
-    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(dynamicallyLoaded));
+    pWeightedClipData2->fPlaybackSpeed = pWeightedClipData->fPlaybackSpeed;
+    pWeightedClipData2->fWeight = pWeightedClipData->fWeight;
+    pWeightedClipData2->fMotionWeight = pWeightedClipData->fMotionWeight;
+    pWeightedClipData2->fTime = pWeightedClipData->fTime;
+    const uint8_t mirroredAnimation = pWeightedClipData->bMirroredAnimation;
+    pWeightedClipData2->bMirroredAnimation = static_cast<uint8_t>(static_cast<uint32_t>(mirroredAnimation));
+    const uint8_t clipInvalid = pWeightedClipData->bClipInvalid;
+    pWeightedClipData2->bClipInvalid = static_cast<uint8_t>(static_cast<uint32_t>(clipInvalid));
+    const uint8_t dynamicallyLoaded = pWeightedClipData->bDynamicallyLoaded;
+    pWeightedClipData2->bDynamicallyLoaded = static_cast<uint8_t>(static_cast<uint32_t>(dynamicallyLoaded));
     return self;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils

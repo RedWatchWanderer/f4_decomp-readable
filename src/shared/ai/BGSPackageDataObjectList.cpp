@@ -797,6 +797,11 @@ void ObjectListItem_InitLoadGame()
 }
 
 // @f4 0x1406aed70  shared/ai/BGSPackageDataObjectList.cpp:339
+struct ObjectListIterInterface
+{
+    void* ObjList; // +0x0
+};
+
 struct SourceObject
 {
     uint8_t unk00[0x20];
@@ -810,7 +815,7 @@ struct SourceObject
 extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64_t* dest)
 {
     ContainerObject* pSelf = self;
-    SourceObject* pObj = (SourceObject*)*(void**)pSelf;
+    SourceObject* pObj = (SourceObject*)reinterpret_cast<ObjectListIterInterface*>(pSelf)->ObjList;
 
     if (pObj->Array_iSize == 0)
     {

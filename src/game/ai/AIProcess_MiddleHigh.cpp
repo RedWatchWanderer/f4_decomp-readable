@@ -4746,13 +4746,19 @@ void AIProcess::AIProcess_SetRunOnceProcedureIndex(int aiNewIndex)
 
 // @f4 0x140e72cd0  game/ai/AIProcess_MiddleHigh.cpp:2483
 namespace ns_AIProcess_GetRunOnceProcedureIndex {
+struct MiddleHighProcessData
+{
+    char pad0[0x7C];
+    int RunOncePackage_iCurrentProcedureIndex; // +0x7C
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetRunOnceProcedureIndex();
 };
 
-int AIProcess::GetRunOnceProcedureIndex() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x7c) : 0; }
+int AIProcess::GetRunOnceProcedureIndex() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->RunOncePackage_iCurrentProcedureIndex : 0; }
 }   // namespace ns_AIProcess_GetRunOnceProcedureIndex
 
 // @f4 0x140e72cf0  game/ai/AIProcess_MiddleHigh.cpp:2489
@@ -6582,24 +6588,36 @@ void AIProcess::AIProcess_SetFurnitureIdle(void* apFurnitureIdle)
 
 // @f4 0x140e75310  game/ai/AIProcess_MiddleHigh.cpp:4694
 namespace ns_AIProcess_GetFurnitureMarkerID {
+struct MiddleHighProcessData
+{
+    char pad0[0x478];
+    unsigned int iCurrentFurnitureMarkerId; // +0x478
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetFurnitureMarkerID();
 };
 
-int AIProcess::GetFurnitureMarkerID() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x478) : -1; }
+int AIProcess::GetFurnitureMarkerID() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->iCurrentFurnitureMarkerId : -1; }
 }   // namespace ns_AIProcess_GetFurnitureMarkerID
 
 // @f4 0x140e75330  game/ai/AIProcess_MiddleHigh.cpp:4703
 namespace ns_AIProcess_GetOccupiedFurnitureMarkerID {
+struct MiddleHighProcessData
+{
+    char pad0[0x47C];
+    unsigned int iOccupiedFurnitureMarkerId; // +0x47C
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetOccupiedFurnitureMarkerID();
 };
 
-int AIProcess::GetOccupiedFurnitureMarkerID() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x47c) : -1; }
+int AIProcess::GetOccupiedFurnitureMarkerID() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->iOccupiedFurnitureMarkerId : -1; }
 }   // namespace ns_AIProcess_GetOccupiedFurnitureMarkerID
 
 // @f4 0x140e75350  game/ai/AIProcess_MiddleHigh.cpp:4710
@@ -7245,6 +7263,12 @@ void AIProcess::AIProcess_SetFurnitureEntryFootstepDeltaTarget(float afNewTimeTa
 
 // @f4 0x140e75700  game/ai/AIProcess_MiddleHigh.cpp:4807
 namespace ns_AIProcess_GetFurnitureSubgraphID {
+struct MiddleHighProcessData
+{
+    char pad0[0x470];
+    void* CurrentFurnitureSubgraphID; // +0x470
+};
+
 struct AIProcess {
     uint64_t pMiddleLow;
     char* pMiddleHigh;
@@ -7255,7 +7279,7 @@ struct AIProcess {
 bool AIProcess::GetFurnitureSubgraphID(void** arFurnitureSubgraphID)
 {
     if (pMiddleHigh)
-        *arFurnitureSubgraphID = *(void**)(pMiddleHigh + 0x470);
+        *arFurnitureSubgraphID = reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->CurrentFurnitureSubgraphID;
     return pMiddleHigh && *arFurnitureSubgraphID;
 }
 }   // namespace ns_AIProcess_GetFurnitureSubgraphID
@@ -7281,13 +7305,19 @@ extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphI
 
 // @f4 0x140e75750  game/ai/AIProcess_MiddleHigh.cpp:4823
 namespace ns_AIProcess_GetFurnitureIndex {
+struct MiddleHighProcessData
+{
+    char pad0[0x478];
+    unsigned int iCurrentFurnitureMarkerId; // +0x478
+};
+
 struct AIProcess {
     char m_pad_0x0[0x8];
     char* pMiddleHigh;
     int GetFurnitureIndex();
 };
 
-int AIProcess::GetFurnitureIndex() { return pMiddleHigh ? *(int*)(pMiddleHigh + 0x478) : 0; }
+int AIProcess::GetFurnitureIndex() { return pMiddleHigh ? reinterpret_cast<MiddleHighProcessData*>(pMiddleHigh)->iCurrentFurnitureMarkerId : 0; }
 }   // namespace ns_AIProcess_GetFurnitureIndex
 
 // @f4 0x140e75770  game/ai/AIProcess_MiddleHigh.cpp:4829
@@ -10853,6 +10883,12 @@ void AIProcess_GetClothExtraDataCache(void)
 
 // @f4 0x140e79190  game/ai/AIProcess_MiddleHigh.cpp:10024
 namespace ns_AIProcess_SetWeaponIdleSound {
+struct EquippedWeaponData
+{
+    char pad0[0x70];
+    uint64_t hIdleSound; // +0x70
+};
+
 uint64_t AIProcess_GetEquippedWeaponData(uint64_t, uint64_t, uint64_t, uint64_t);
 class NiRefObject {
 public:
@@ -10866,7 +10902,7 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
     const uint64_t callResult231 = AIProcess_GetEquippedWeaponData(self, aEquipIndex, reinterpret_cast<uintptr_t>(&spequippedWeaponData), arg4);
     const uint64_t value281 = spequippedWeaponData;
     if (static_cast<uint8_t>(callResult231) != 0) {
-        *reinterpret_cast<uint64_t*>(value281 + 0x70) = *reinterpret_cast<const uint64_t*>(ahSound);
+        reinterpret_cast<EquippedWeaponData*>(value281)->hIdleSound = *reinterpret_cast<const uint64_t*>(ahSound);
     }
     if (value281 != 0) {
         const uint32_t atomicValue491 = reinterpret_cast<std::atomic<uint32_t>*>(value281 + 0x8)->fetch_sub(1) - 1;

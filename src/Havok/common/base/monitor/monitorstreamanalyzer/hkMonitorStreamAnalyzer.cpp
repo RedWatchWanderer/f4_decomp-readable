@@ -340,6 +340,11 @@ hkMonitorStreamAnalyzer::hkMonitorStreamAnalyzer(int memorySize, int numThreads,
 
 // @f4 0x141a9ee80  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:427
 namespace ns_hkMonitorStreamAnalyzer_captureFrameDetails {
+struct hkBool
+{
+    char m_bool; // +0x0
+};
+
 struct hkMonitorStreamAnalyzer
 {
     char pad0[0x18];
@@ -358,7 +363,7 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     unsigned int value3 = (unsigned int)reinterpret_cast<hkMonitorStreamAnalyzer*>(obj)->m_data_m_capacityAndFlags & 1073741823;
     unsigned int value4 = (unsigned int)monitorStreamEnd - (unsigned int)monitorStreamBegin;
     if ((int)(value3 - reinterpret_cast<hkMonitorStreamAnalyzer*>(obj)->m_data_m_size) < (int)value4) {
-        *(unsigned char*)obj2 = 0;
+        reinterpret_cast<hkBool*>(obj2)->m_bool = 0;
         return obj2;
     }
     __int64 ptr = ((__int64)reinterpret_cast<fields::hkMonitorStreamFrameInfo*>(info)->m_threadId << 4) + *(__int64*)obj;
@@ -380,7 +385,7 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     *(int*)(ptr2 + 0x10) = (unsigned int)*(int*)(info + 0x10);
     *(int*)(ptr2 + 0x14) = (unsigned int)*(int*)(info + 0x14);
     *(int*)(ptr2 + 0x18) = (unsigned int)*(int*)(info + 0x18);
-    *(int*)(ptr2 + 0x1c) = (unsigned int)*(int*)(info + 0x1c);
+    *(int*)(ptr2 + 0x1c) = (unsigned int)reinterpret_cast<fields::hkMonitorStreamFrameInfo*>(info)->m_threadId;
     *(int*)(ptr2 + 0x20) = (unsigned int)*(int*)(info + 0x20);
     *(int*)(ptr2 + 0x24) = (unsigned int)*(int*)(info + 0x24);
     unsigned int value12 = *(int*)(obj + 0x18);

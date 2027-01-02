@@ -6670,8 +6670,8 @@ void PlayerCharacter::PlayerSleep()
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateTheCrimeList();
     ((Actor *)(self))->UpdateMagic(v3);
     ((Main *)(appMain))->HandlePlayerWaitSleep(v3);
-    if (*(uint32_t *)(self + 0xb6c) > isecondsToSleep) {
-        *(uint32_t *)(self + 0xb6c) -= isecondsToSleep;
+    if (reinterpret_cast<fields::PlayerCharacter*>(self)->uiSleepSeconds > isecondsToSleep) {
+        reinterpret_cast<fields::PlayerCharacter*>(self)->uiSleepSeconds -= isecondsToSleep;
     }
     else {
         ((PlayerCharacter *)(self))->WakeUp();
@@ -7401,6 +7401,16 @@ extern "C" void PlayerCharacter_SetLevel(PlayerCharacter* self, uint16_t ausLeve
 
 // @f4 0x140ea1b80  game/ai/PlayerCharacter.cpp:6517
 namespace ns_PlayerCharacter_FinishLevelUp {
+struct ActorValue
+{
+    char pad0[0x8];
+    uint64_t pACTION_POINTS; // +0x8
+    char pad10[0xC8];
+    uint64_t pHEALTH; // +0xD8
+    char padE0[0x160];
+    uint64_t pSTAMINA; // +0x240
+};
+
 class PlayerCharacter;
 class ProcessLists;
 class TESDataHandler;
@@ -7433,24 +7443,24 @@ void PlayerCharacter::FinishLevelUp()
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->InitActorLeveledItems();
     ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists,(uint8_t *)(&visitor));
     uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
-    uint64_t v1 = *(uint64_t *)(instance + 0xd8);
+    uint64_t v1 = reinterpret_cast<ActorValue*>(instance)->pHEALTH;
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     int64_t v2 = *(int64_t *)(self + 0x58);
-    uint64_t v3 = *(uint64_t *)(instance + 0xd8);
+    uint64_t v3 = reinterpret_cast<ActorValue*>(instance)->pHEALTH;
     float v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(instance + 8);
+    v1 = reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS;
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(instance + 8);
+    v3 = reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS;
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(instance + 0x240);
+    v1 = reinterpret_cast<ActorValue*>(instance)->pSTAMINA;
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(instance + 0x240);
+    v3 = reinterpret_cast<ActorValue*>(instance)->pSTAMINA;
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     *(uint32_t *)(self + 0xbd0) = 0;
@@ -13839,7 +13849,7 @@ Actor * PlayerCharacter::GetBumpedActor()
         if (v3 != nullptr) {
             v4 = ((uint8_t *)(TESObjectREFR::FindReferenceFor3D((NiAVObject *)(*(uint8_t **)(v3 + 0x10)))));
             if (v4 != nullptr) {
-                _InterlockedIncrement((long *)&*(int *)(v4 + 0x28));
+                _InterlockedIncrement((long *)&reinterpret_cast<::TESObjectREFR*>(v4)->m_uiRefCount);
                 if (v4[0x1a] == (uint8_t)0x41) {
                     w_v5.v = v4;
                 }
@@ -20595,6 +20605,14 @@ void PlayerCharacter::PlayerCharacter_CheckClampDamageModifier(ActorValueInfo* a
 // @f4 0x140eb7de0  game/ai/PlayerCharacter.cpp:15414
 namespace ns_PlayerCharacter_HandleAttributeDamaged {
 // src: PC_PDB_2019 0x140eb7de0 (declaration types; members are read and written at byte offsets)
+struct ActorValue
+{
+    char pad0[0xD8];
+    uint64_t pHEALTH; // +0xD8
+    char padE0[0x160];
+    uint64_t pSTAMINA; // +0x240
+};
+
 
 extern float fLowHealthTutorialPercentage_uValue_str;
 extern float fLowStaminaTutorialPercentage_uValue_str;
@@ -20616,7 +20634,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
     bool r5;
     if ((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0) {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if ((uint64_t)arInfo == *(uint64_t*)(instance + 0xd8)) {
+        if ((uint64_t)arInfo == reinterpret_cast<ActorValue*>(instance)->pHEALTH) {
             if ((uint8_t)(*(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0) {
                 r1 = HandleShowTutorialMenu(arInfo, afPercentage, fLowHealthTutorialPercentage_uValue_str, DO_HELP_LOW_HEALTH);
                 *(self + 0xdff) = (uint8_t)(*(self + 0xdff) & (uint8_t)0xbf);
@@ -20641,7 +20659,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
             }
         } else {
             instance3 = BSTSingletonImplicit_ActorValue_QInstance();
-            if ((uint64_t)arInfo == *(uint64_t*)(instance3 + 0x240)) {
+            if ((uint64_t)arInfo == reinterpret_cast<ActorValue*>(instance3)->pSTAMINA) {
                 if ((uint8_t)(*(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0) {
                     r5 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, DO_HELP_LOW_STAMINA);
                     *(self + 0xe00) = (uint8_t)(*(self + 0xe00) & (uint8_t)0xfe);

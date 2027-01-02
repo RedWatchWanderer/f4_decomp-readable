@@ -36,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406e6e70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -367,7 +368,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
                     ptr6 = spref.first;
                     if (ptr6 != 0) {
-                        value11 = *(unsigned char*)(ptr6 + 0x1a) == 65 ? ptr6 : 0;
+                        value11 = reinterpret_cast<TESObjectREFR*>(ptr6)->cFormType == 65 ? ptr6 : 0;
                         if (value11 != 0) {
                             cursor = BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value11, obj) != 0 ? end : cursor;
                         }
@@ -386,7 +387,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
             ptr8 = spref.second;
             if (ptr8 != 0) {
-                value15 = *(unsigned char*)(ptr8 + 0x1a) == 65 ? ptr8 : 0;
+                value15 = reinterpret_cast<TESObjectREFR*>(ptr8)->cFormType == 65 ? ptr8 : 0;
                 if (value15 != 0) {
                     BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value15, obj);
                 }

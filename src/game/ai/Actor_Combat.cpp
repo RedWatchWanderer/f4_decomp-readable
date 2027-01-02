@@ -2317,7 +2317,7 @@ extern uint32_t BGSEquipIndex_INVALID;
 
 uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
-    *reinterpret_cast<uint32_t*>(arg2) = BGSEquipIndex_INVALID;
+    reinterpret_cast<BGSEquipIndex*>(arg2)->uiIndex = BGSEquipIndex_INVALID;
     AIProcess* currentProcess = arg1->pCurrentProcess;
     if (currentProcess == 0) {
         return arg2;

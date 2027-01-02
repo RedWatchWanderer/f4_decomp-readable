@@ -9792,6 +9792,18 @@ Scaleform_GFx_DisplayObject* FocusGroupDescr::GetModalClip(void* proot)
 
 // @f4 0x142101320  Scaleform/gfx/GFx_PlayerImpl.cpp:4377
 namespace ns_Scaleform_GFx_MovieImpl_GetModalClip {
+namespace Scaleform
+{
+namespace GFx
+{
+struct DisplayObject
+{
+    char pad0[0x8];
+    int RefCount; // +0x8
+};
+}
+}
+
 uint64_t Scaleform_GFx_CharacterHandle_ResolveCharacter(uint64_t, uint64_t);
 void Scaleform_RefCountNTSImpl_Release(uint64_t);
 
@@ -9804,7 +9816,7 @@ int64_t Scaleform_GFx_MovieImpl_GetModalClip(int64_t self,uint64_t controllerIdx
   if (value1 != 0) {
     value1 = Scaleform_GFx_CharacterHandle_ResolveCharacter((uint64_t)(value1),(uint64_t)(self));
     if (value1 != 0) {
-      ++*(int *)(value1 + 8);
+      ++reinterpret_cast<Scaleform::GFx::DisplayObject*>(value1)->RefCount;
       Scaleform_RefCountNTSImpl_Release((uint64_t)(value1));
       return value1;
     }

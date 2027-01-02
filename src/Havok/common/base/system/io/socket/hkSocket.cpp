@@ -145,6 +145,12 @@ void* hkSocket_WriterAdapter_isOk(hkSocket_WriterAdapter* apArg1, void* apArg2)
 
 // @f4 0x1419978e0  Havok/common/base/system/io/socket/hkSocket.cpp:145
 namespace ns_hkSocketCreate {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkBsdSocket_ctor(uint64_t, uint64_t);
@@ -152,7 +158,7 @@ extern void hkBsdSocket_ctor(uint64_t, uint64_t);
 void hkSocketCreate(void)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x48);
   if (value1 == 0) {
     return;
   }

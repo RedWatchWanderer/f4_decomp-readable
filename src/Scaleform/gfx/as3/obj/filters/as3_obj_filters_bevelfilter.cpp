@@ -11056,6 +11056,18 @@ void DisplacementMapFilter::modeSet(const Value&, const ASString& value)
 
 // @f4 0x1423e08f0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:188
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet {
+namespace Scaleform
+{
+namespace Render
+{
+struct BevelFilter
+{
+    char pad0[0x1C];
+    unsigned int Params_Passes; // +0x1C
+};
+}
+}
+
 class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11084,7 +11096,7 @@ public:
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
     const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
-    *reinterpret_cast<uint32_t*>(result) = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
+    *reinterpret_cast<uint32_t*>(result) = reinterpret_cast<Scaleform::Render::BevelFilter*>(callResult1)->Params_Passes;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet
 

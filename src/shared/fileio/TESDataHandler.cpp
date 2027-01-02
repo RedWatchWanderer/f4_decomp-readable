@@ -6928,6 +6928,12 @@ uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apSt
 
 // @f4 0x1401208c0  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_48af346b {
+struct TES
+{
+    char pad0[0x20];
+    uint64_t pObjRoot; // +0x20
+};
+
 extern uint64_t tes;
 uint64_t GridCellArray_Get(uint64_t, uint32_t, uint32_t);
 void TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
@@ -6954,7 +6960,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
               if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(pcell),*(uint64_t *)(tes + 0x20));
+            TESObjectCELL_AttachToWorld((uint64_t)(pcell),reinterpret_cast<TES*>(tes)->pObjRoot);
             TESObjectCELL_AttachModels((uint64_t)(pcell),(uint8_t)(1));
           }
 finish:

@@ -4187,6 +4187,12 @@ float TESNPC::GetSexFaceOffset()
 
 // @f4 0x1405b4fb0  shared/tesforms/character/TESNPC.cpp:2211
 namespace ns_TESNPC_GetHeadPart {
+struct PlayerCharacter
+{
+    char pad0[0xE0];
+    int64_t data_pObjectReference; // +0xE0
+};
+
 extern uint64_t pPlayer;
 uint32_t TESActorBase_GetSex(void);
 uint64_t TESRace_GetDefaultHeadPart(int64_t a1, int a2, int a3);
@@ -4207,7 +4213,7 @@ uint64_t TESNPC_GetHeadPart(int64_t self, int aeType)
         }
         ++i;
     } while (u4 == 0);
-    if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != *(int64_t*)(pPlayer + 0xe0))) {
+    if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != reinterpret_cast<PlayerCharacter*>(pPlayer)->data_pObjectReference)) {
         u2 = *(uint64_t *)&((fields::TESNPC *)self)->pFormRace;
         u3 = TESActorBase_GetSex();
         return TESRace_GetDefaultHeadPart(u2, u3, aeType);

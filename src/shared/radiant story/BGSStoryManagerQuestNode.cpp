@@ -1284,6 +1284,14 @@ void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_Acc
 
 // @f4 0x1407f5fa0  shared/radiant story/BGSStoryManagerQuestNode.cpp:461
 namespace ns_BGSStoryManagerQuestNode_GetQuestsStarted {
+struct BGSStoryTeller
+{
+    char pad0[0x50];
+    unsigned int QueuedStartQuestsA_iSize; // +0x50
+    char pad54[0x2C];
+    unsigned int QueuedStopQuestsA_iSize; // +0x80
+};
+
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
@@ -1308,7 +1316,7 @@ int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
 finish:
         value2 = 0xffffffff;
         index2 = 0;
-        if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50) != 0) {
+        if (reinterpret_cast<BGSStoryTeller*>(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller)->QueuedStartQuestsA_iSize != 0) {
           index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
@@ -1322,7 +1330,7 @@ finish:
         }
         value2 = 0xffffffff;
         index2 = 0;
-        if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80) != 0) {
+        if (reinterpret_cast<BGSStoryTeller*>(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller)->QueuedStopQuestsA_iSize != 0) {
           index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;

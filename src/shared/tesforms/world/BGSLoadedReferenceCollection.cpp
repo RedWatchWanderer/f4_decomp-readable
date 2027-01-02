@@ -1591,6 +1591,11 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindObjectIterator(void* arFunct
 
 // @f4 0x14037b810  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_c66ea436 {
+struct BGSInventoryItem
+{
+    void* pObject; // +0x0
+};
+
 struct TESBoundObject
 {
     char pad0[0x1A];
@@ -1650,7 +1655,7 @@ extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(TESC
         if (!BGSInventoryItem_CanBePickedUp(inv))
             continue;
         void* cmp = reinterpret_cast<FindObjectIterator*>(other)->pObject;
-        void* key = *(void**)inv;
+        void* key = reinterpret_cast<BGSInventoryItem*>(inv)->pObject;
         if (!((signed char)(cmp ? key == cmp : reinterpret_cast<TESBoundObject*>(key)->cFormType == *(unsigned int*)other)))
             continue;
         char flag = 0;

@@ -762,6 +762,11 @@ void CombatBehaviorParallel_dtor(CombatBehaviorParallel* array)
 
 // @f4 0x1410c4200  game/ai/combat/CombatBehaviorFlowControl.cpp:429
 namespace ns_CombatBehaviorParallel_Enter {
+struct CombatBehaviorParallel
+{
+    int64_t ChildThreadArray_pBuffer; // +0x0
+};
+
 class CombatBehavior;
 class CombatBehaviorThread;
 void CombatBehaviorParallel_Enter(uint8_t *self);
@@ -801,7 +806,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
         m_s38.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_1(self),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
+        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(reinterpret_cast<CombatBehaviorParallel*>(self)->ChildThreadArray_pBuffer + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
             *v2 = (uint64_t)(childThread);
         }
     }

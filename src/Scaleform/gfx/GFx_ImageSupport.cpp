@@ -351,6 +351,18 @@ uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
 
 // @f4 0x1423020f0
 namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct MemoryBufferZlibImage
+{
+    char pad0[0x58];
+    uint64_t Zlib; // +0x58
+};
+}
+}
+
 class DispatchInterface_40 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -390,7 +402,7 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
 {
-    const uint64_t oldZlib = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t oldZlib = reinterpret_cast<Scaleform::GFx::MemoryBufferZlibImage*>(self)->Zlib;
     if (oldZlib != 0) {
         Scaleform_RefCountImpl_Release(oldZlib);
     }

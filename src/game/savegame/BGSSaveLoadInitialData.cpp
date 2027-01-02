@@ -103,6 +103,13 @@ void CellInitialData::Initialize(ExteriorCellInitialDataChar* apExteriorCellInit
 
 // @f4 0x140cea770  game/savegame/BGSSaveLoadInitialData.cpp:82
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort {
+struct ExteriorCellInitialDataShort
+{
+    char pad0[0x2];
+    short sCellX; // +0x2
+    short sCellY; // +0x4
+};
+
 struct CellInitialData
 {
     unsigned int iWorldSpaceID; // +0x0
@@ -114,9 +121,10 @@ extern char* pSaveLoadGame;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* apExteriorCellInitialDataShort)
 {
-    int16_t cellX = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x2));
+    ExteriorCellInitialDataShort* pExteriorCellInitialDataShort = reinterpret_cast<ExteriorCellInitialDataShort*>(apExteriorCellInitialDataShort);
+    int16_t cellX = pExteriorCellInitialDataShort->sCellX;
     *reinterpret_cast<uint32_t*>((self + 0x4)) = cellX;
-    int16_t cellY = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x4));
+    int16_t cellY = pExteriorCellInitialDataShort->sCellY;
     *reinterpret_cast<uint32_t*>((self + 0x8)) = cellY;
     uint32_t detachTime = *reinterpret_cast<uint32_t*>((apExteriorCellInitialDataShort + 0x6));
     *reinterpret_cast<uint32_t*>((self + 0xC)) = detachTime;

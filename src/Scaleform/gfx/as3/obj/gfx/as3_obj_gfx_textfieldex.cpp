@@ -9908,12 +9908,33 @@ void Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_dtor(MouseEventEx* object
 
 // @f4 0x142411330
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct MouseEventEx
+{
+    char pad0[0x68];
+    uint64_t RelatedObj; // +0x68
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_dtor(uint64_t self)
 {
-    const uint64_t oldRelatedObj = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t oldRelatedObj = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::MouseEventEx*>(self)->RelatedObj;
     if (oldRelatedObj != 0) {
         if ((static_cast<uint8_t>(oldRelatedObj) & 1) != 0) {
             *reinterpret_cast<uint64_t*>(self + 0x68) = oldRelatedObj - 0x1;
@@ -12127,15 +12148,39 @@ int64_t * Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone(int64_t arg1,int
 
 // @f4 0x142412680  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepadanalogevent.cpp:212
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_gfx
+{
+struct GamePadAnalogEvent
+{
+    char pad0[0x64];
+    unsigned long ControllerIdx; // +0x64
+    uint64_t XValue; // +0x68
+    uint64_t YValue; // +0x70
+};
+}
+}
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone(uint64_t arg1, uint64_t arg2)
 {
+    Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent* pGamePadAnalogEvent = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent*>(arg1);
     Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(value3 + 0x64) = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
-    *reinterpret_cast<uint64_t*>(value3 + 0x68) = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    *reinterpret_cast<uint64_t*>(value3 + 0x70) = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+    *reinterpret_cast<uint32_t*>(value3 + 0x64) = pGamePadAnalogEvent->ControllerIdx;
+    *reinterpret_cast<uint64_t*>(value3 + 0x68) = pGamePadAnalogEvent->XValue;
+    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent*>(value3)->YValue = pGamePadAnalogEvent->YValue;
     return arg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_Clone

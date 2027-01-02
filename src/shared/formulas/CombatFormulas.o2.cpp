@@ -2680,19 +2680,30 @@ uint32_t CombatFormulas_lambda_c6672402_operator_call(Accumulator* self, ArgObje
 
 // @f4 0x140662740  shared/formulas/CombatFormulas.cpp:2534
 namespace ns_CombatFormulas_lambda_3309ef2b_operator_call {
+struct ActorValue
+{
+    char pad0[0x118];
+    int64_t pLEFT_ATTACK_CONDITION; // +0x118
+    char pad120[0xD8];
+    int64_t pRIGHT_ATTACK_CONDITION; // +0x1F8
+    char pad200[0x128];
+    int64_t pATTACK_CONDITION_ALT1; // +0x328
+    int64_t pATTACK_CONDITION_ALT2; // +0x330
+};
+
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t self,int64_t apInfo)
 {
   int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (*(int64_t *)(instance + 0x1f8) != apInfo) {
+  if (reinterpret_cast<ActorValue*>(instance)->pRIGHT_ATTACK_CONDITION != apInfo) {
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    if (*(int64_t *)(instance + 0x118) != apInfo) {
+    if (reinterpret_cast<ActorValue*>(instance)->pLEFT_ATTACK_CONDITION != apInfo) {
       instance = BSTSingletonImplicit_ActorValue_QInstance();
-      if (*(int64_t *)(instance + 0x328) != apInfo) {
+      if (reinterpret_cast<ActorValue*>(instance)->pATTACK_CONDITION_ALT1 != apInfo) {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if (*(int64_t *)(instance + 0x330) != apInfo) {
+        if (reinterpret_cast<ActorValue*>(instance)->pATTACK_CONDITION_ALT2 != apInfo) {
           return 0;
         }
       }
@@ -2704,19 +2715,30 @@ uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t self,int64_t apInf
 
 // @f4 0x1406627a0  shared/formulas/CombatFormulas.cpp:2534
 namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl {
+struct ActorValue
+{
+    char pad0[0x118];
+    int64_t pLEFT_ATTACK_CONDITION; // +0x118
+    char pad120[0xD8];
+    int64_t pRIGHT_ATTACK_CONDITION; // +0x1F8
+    char pad200[0x128];
+    int64_t pATTACK_CONDITION_ALT1; // +0x328
+    int64_t pATTACK_CONDITION_ALT2; // +0x330
+};
+
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t apInfo)
 {
   int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (*(int64_t *)(instance + 0x1f8) != apInfo) {
+  if (reinterpret_cast<ActorValue*>(instance)->pRIGHT_ATTACK_CONDITION != apInfo) {
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    if (*(int64_t *)(instance + 0x118) != apInfo) {
+    if (reinterpret_cast<ActorValue*>(instance)->pLEFT_ATTACK_CONDITION != apInfo) {
       instance = BSTSingletonImplicit_ActorValue_QInstance();
-      if (*(int64_t *)(instance + 0x328) != apInfo) {
+      if (reinterpret_cast<ActorValue*>(instance)->pATTACK_CONDITION_ALT1 != apInfo) {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if (*(int64_t *)(instance + 0x330) != apInfo) {
+        if (reinterpret_cast<ActorValue*>(instance)->pATTACK_CONDITION_ALT2 != apInfo) {
           return 0;
         }
       }
@@ -2920,6 +2942,17 @@ bool CombatFormulas_lambda_8b8b7bb9_operator_call(CountHolder* self, BGSBodyPart
 
 // @f4 0x140662c30  shared/formulas/CombatFormulas.cpp:2504
 namespace ns_CombatFormulas_lambda_057807cb_operator_call {
+struct ActorValue
+{
+    char pad0[0x118];
+    int64_t pLEFT_ATTACK_CONDITION; // +0x118
+    char pad120[0xD8];
+    int64_t pRIGHT_ATTACK_CONDITION; // +0x1F8
+    char pad200[0x128];
+    int64_t pATTACK_CONDITION_ALT1; // +0x328
+    int64_t pATTACK_CONDITION_ALT2; // +0x330
+};
+
 class ActorValueInfo;
 struct PART_DATA { char pad00[0x80]; ActorValueInfo* pActorValue; char pad88[0x20]; };   // the members used here
 struct BGSBodyPart { char pad00[0x80]; PART_DATA Data; };   // the members used here
@@ -2937,10 +2970,10 @@ uint8_t CombatFormulas_lambda_057807cb_operator_call(lambda_057807cb* self,BGSBo
   ActorValueInfo* pinfo = arBodyPart->Data.pActorValue;
   if (pinfo != 0) {
     value3 = BSTSingletonImplicit_ActorValue_QInstance();
-    if ((((*(int64_t *)(value3 + 0x1f8) != reinterpret_cast<int64_t>(pinfo)) &&
-         (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x118) != reinterpret_cast<int64_t>(pinfo))) &&
-        (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x328) != reinterpret_cast<int64_t>(pinfo))) &&
-       (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x330) != reinterpret_cast<int64_t>(pinfo))) {
+    if ((((reinterpret_cast<ActorValue*>(value3)->pRIGHT_ATTACK_CONDITION != reinterpret_cast<int64_t>(pinfo)) &&
+         (value3 = BSTSingletonImplicit_ActorValue_QInstance(), reinterpret_cast<ActorValue*>(value3)->pLEFT_ATTACK_CONDITION != reinterpret_cast<int64_t>(pinfo))) &&
+        (value3 = BSTSingletonImplicit_ActorValue_QInstance(), reinterpret_cast<ActorValue*>(value3)->pATTACK_CONDITION_ALT1 != reinterpret_cast<int64_t>(pinfo))) &&
+       (value3 = BSTSingletonImplicit_ActorValue_QInstance(), reinterpret_cast<ActorValue*>(value3)->pATTACK_CONDITION_ALT2 != reinterpret_cast<int64_t>(pinfo))) {
       return static_cast<uint8_t>(1);
     }
     crippled = (char)(Actor_IsCrippled((uint64_t)(self->arActor),(uint64_t)(pinfo)));
@@ -3117,6 +3150,12 @@ void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountSt
 
 // @f4 0x140663110  shared/tesforms/character/BGSBodyPartData.h:75
 namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470 {
+struct BGSBodyPart
+{
+    char pad0[0x100];
+    __int64 Data_pActorValue; // +0x100
+};
+
 void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
 {
     __int64 ptr;
@@ -3129,7 +3168,7 @@ void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
     if (result != 0) {
         ptr = *(__int64*)cursor;
         if (ptr != 0) {
-            value = *(__int64*)(ptr + 0x100);
+            value = reinterpret_cast<BGSBodyPart*>(ptr)->Data_pActorValue;
             if (value != 0) {
                 if (value == *(__int64*)(arFunctor + 0x10)) {
                     actor = *(__int64*)(arFunctor + 8);
@@ -4810,11 +4849,17 @@ unsigned char CombatState::QTargetLost() const
 
 // @f4 0x1406638d0  shared/ai/ActorValue.h:268
 namespace ns_ActorValue_QUNARMED_DAMAGE {
+struct ActorValue
+{
+    char pad0[0x260];
+    void* pUNARMED_DAMAGE; // +0x260
+};
+
 void *BSTSingletonImplicit_ActorValue_QInstance();
 
 void *ActorValue_QUNARMED_DAMAGE() {
   char *result = static_cast<char *>(BSTSingletonImplicit_ActorValue_QInstance());
-  return *reinterpret_cast<void **>(result + 0x260);
+  return reinterpret_cast<ActorValue*>(result)->pUNARMED_DAMAGE;
 }
 }   // namespace ns_ActorValue_QUNARMED_DAMAGE
 

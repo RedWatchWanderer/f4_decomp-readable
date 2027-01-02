@@ -365,6 +365,14 @@ BSEventNotifyControl PipboyQuestData::ProcessEvent(
 
 // @f4 0x140c36480  game/interface/PipboyQuestData.cpp:390
 namespace ns_PipboyQuestData_PopulateObjectivesData {
+struct PlayerCharacter
+{
+    char pad0[0x7D8];
+    int64_t* listObjectives_pBuffer; // +0x7D8
+    char pad7E0[0x8];
+    unsigned int listObjectives_iSize; // +0x7E8
+};
+
 extern uint64_t pPlayer;
 extern TESForm* TESForm_GetFormByNumericID(uint32_t);
 extern void PipboyQuestData_AddObjectiveToQuest(uint64_t, uint64_t, uint64_t);
@@ -392,20 +400,20 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
       return;
     }
   }
-  if (*(int *)(pPlayer + 0x7e8) == 0) {
+  if (reinterpret_cast<PlayerCharacter*>(pPlayer)->listObjectives_iSize == 0) {
     value5 = nullptr;
   }
   else {
-    value5 = *(int64_t **)(pPlayer + 0x7d8);
+    value5 = reinterpret_cast<PlayerCharacter*>(pPlayer)->listObjectives_pBuffer;
   }
   while( true ) {
-    if (*(uint32_t *)(pPlayer + 0x7e8) == 0) {
+    if (reinterpret_cast<PlayerCharacter*>(pPlayer)->listObjectives_iSize == 0) {
       value4 = nullptr;
     }
     else {
       value4 = (int64_t *)
                ((uint64_t)*(uint32_t *)(pPlayer + 0x7e8) * 0x10 +
-               *(int64_t *)(pPlayer + 0x7d8));
+               reinterpret_cast<int64_t&>(reinterpret_cast<PlayerCharacter*>(pPlayer)->listObjectives_pBuffer));
     }
     if (value5 == value4) break;
     objInst[0] = *value5;

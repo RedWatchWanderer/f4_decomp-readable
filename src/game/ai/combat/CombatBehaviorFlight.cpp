@@ -1439,6 +1439,12 @@ bool CombatBehaviorPerchAttack_CheckTargetAngle(const CombatBehaviorPerchAttack*
 
 // @f4 0x141152560  game/ai/combat/CombatBehaviorFlight.cpp:1068
 namespace ns_CombatBehaviorFlyingAttack_SaveGame {
+struct BGSSaveFormBuffer
+{
+    char pad0[0x14];
+    unsigned int iBufferPosition; // +0x14
+};
+
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
@@ -1453,7 +1459,7 @@ uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameB
     const float value791 = pCombatBehaviorFlyingAttack->TargetLocation.x;
     const float value841 = pCombatBehaviorFlyingAttack->TargetLocation.y;
     const float value891 = pCombatBehaviorFlyingAttack->TargetLocation.z;
-    const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t bufferPosition = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->iBufferPosition;
     const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((bufferPosition + 12) <= bufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 12));

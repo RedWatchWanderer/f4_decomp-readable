@@ -236,6 +236,12 @@ Refr* GameScript_mem_ReferenceAlias_GetReference(void* apVM, void* auiStackID, B
 
 // @f4 0x1413b1b60  game/script/bindings/BGSBGSRefAliasBindings.cpp:84
 namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo {
+struct BGSRefAlias
+{
+    char pad0[0x10];
+    uint64_t pOwningQuest; // +0x10
+};
+
 uint64_t GameScript_LogAliasError(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
@@ -243,7 +249,7 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     if (arg1 != 0) {
-        const uint64_t owningQuest = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
+        const uint64_t owningQuest = reinterpret_cast<BGSRefAlias*>(apSelf)->pOwningQuest;
         if (owningQuest != 0) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(owningQuest + 0xf4);
             if ((value2 & 1) != 0) {

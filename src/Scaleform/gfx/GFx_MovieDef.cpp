@@ -16038,9 +16038,21 @@ uint64_t Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode(void* unused,
 }   // namespace ns_Scaleform_GFx_GFxMovieDataDefFileKeyInterface_GetHashCode
 
 // @f4 0x1421fa9e0  Scaleform/gfx/GFx_MovieDef.cpp:2277
+namespace Scaleform
+{
+namespace GFx
+{
+struct GFxMovieDefImplKey
+{
+    char pad0[0x18];
+    int64_t pBindStates; // +0x18
+};
+}
+}
+
 uint64_t Scaleform_GFx_GFxMovieDefImplKey_GetHashCode(int64_t self)
 {
-  int64_t bindStates = *(int64_t *)(self + 0x18);
+  int64_t bindStates = reinterpret_cast<Scaleform::GFx::GFxMovieDefImplKey*>(self)->pBindStates;
   return *(uint64_t *)(self + 0x10) ^
          ((*(uint64_t *)(self + 0x10) ^ *(uint64_t *)(bindStates + 0x10) ^
           *(uint64_t *)(bindStates + 0x18) ^ *(uint64_t *)(bindStates + 0x20) ^ *(uint64_t *)(bindStates + 0x30)

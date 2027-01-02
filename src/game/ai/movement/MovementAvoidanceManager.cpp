@@ -265,7 +265,7 @@ void MovementAvoidanceManager_Update(__int64 self)
     v1044 = (unsigned int)(v1006);
     collectAvoidanceData = v1043;
     v1045 = (unsigned char)1;
-    if ((unsigned int)*(int*)((char*)(v1042) + 80) > v1044) {
+    if ((unsigned int)reinterpret_cast<fields::ProcessLists*>(v1042)->HighActorHandleArray_iSize > v1044) {
         LocalL:;
         if (v1045 != (unsigned char)0) {
             v1046 = *(__int64*)((char*)(v1042) + 64);

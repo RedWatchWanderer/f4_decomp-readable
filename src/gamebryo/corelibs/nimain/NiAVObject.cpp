@@ -445,7 +445,7 @@ void ProcessForwardableRequest(void *object, void *arData) {
   void *receiver = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(object) + 0x28);
   if (receiver && !IsRequestForwardingSuppressed(
-                      *reinterpret_cast<const uint32_t *>(data + 0x10))) {
+                      reinterpret_cast<NiUpdateData*>(data)->Flags)) {
     reinterpret_cast<NiNode*>(receiver)->UpdateUpwardPass(*reinterpret_cast<NiUpdateData*>(arData));
   }
 }
@@ -466,7 +466,7 @@ void ProcessAlternateForwardableRequest(void *object, void *arData) {
   void *receiver = *reinterpret_cast<void **>(
       static_cast<uint8_t *>(object) + 0x28);
   if (receiver && !IsRequestForwardingSuppressed(
-                      *reinterpret_cast<const uint32_t *>(data + 0x10))) {
+                      reinterpret_cast<NiUpdateData*>(data)->Flags)) {
     reinterpret_cast<NiNode*>(receiver)->UpdateUpwardPass(*reinterpret_cast<NiUpdateData*>(arData));
   }
 }

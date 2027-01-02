@@ -16,13 +16,19 @@
 
 // @f4 0x141ca7d00  bsmain/QueuedFiles.cpp:159
 namespace ns_QueuedFile_GetChildCount {
+struct QueuedChildren
+{
+    char pad0[0x38];
+    unsigned int pChildrenA_iSize; // +0x38
+};
+
 struct QueuedFile {
     char m_pad_0x0[0x50];
     char* pChildren;
     int GetChildCount();
 };
 
-int QueuedFile::GetChildCount() { return pChildren ? *(int*)(pChildren + 0x38) : 0; }
+int QueuedFile::GetChildCount() { return pChildren ? reinterpret_cast<QueuedChildren*>(pChildren)->pChildrenA_iSize : 0; }
 }   // namespace ns_QueuedFile_GetChildCount
 
 // @f4 0x141ca7d20  bsmain/QueuedFiles.cpp:168

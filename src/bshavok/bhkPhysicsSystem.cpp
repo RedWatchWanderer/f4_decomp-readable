@@ -37,6 +37,7 @@
 #include "layout/hknpMotionId.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "fields/hknpPhysicsSystemData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -686,7 +687,7 @@ struct bhkPhysicsSystem {
     int GetNumBodies();
 };
 
-int bhkPhysicsSystem::GetNumBodies() { return spSystemData ? *(int*)(spSystemData + 0x48) : 0; }
+int bhkPhysicsSystem::GetNumBodies() { return spSystemData ? reinterpret_cast<fields::hknpPhysicsSystemData*>(spSystemData)->m_bodyCinfos_m_size : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumBodies
 
 // @f4 0x141d84050  bshavok/bhkPhysicsSystem.cpp:600
@@ -697,7 +698,7 @@ struct bhkPhysicsSystem {
     int GetNumConstraintCinfo();
 };
 
-int bhkPhysicsSystem::GetNumConstraintCinfo() { return spSystemData ? *(int*)(spSystemData + 0x58) : 0; }
+int bhkPhysicsSystem::GetNumConstraintCinfo() { return spSystemData ? reinterpret_cast<fields::hknpPhysicsSystemData*>(spSystemData)->m_constraintCinfos_m_size : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumConstraintCinfo
 
 // @f4 0x141d84070  bshavok/bhkPhysicsSystem.cpp:608
@@ -708,7 +709,7 @@ struct bhkPhysicsSystem {
     int GetNumMotionCinfo();
 };
 
-int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? *(int*)(spSystemData + 0x38) : 0; }
+int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? reinterpret_cast<fields::hknpPhysicsSystemData*>(spSystemData)->m_motionCinfos_m_size : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumMotionCinfo
 
 // @f4 0x141d84ef0  bshavok/bhkPhysicsSystem.cpp:650

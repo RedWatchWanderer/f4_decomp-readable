@@ -1014,7 +1014,7 @@ struct BSAudioManager {
     int GetAudioThreadSleepTime();
 };
 
-int BSAudioManager::GetAudioThreadSleepTime() { return pUpdateThread ? *(int*)(pUpdateThread + 0x64) : 0; }
+int BSAudioManager::GetAudioThreadSleepTime() { return pUpdateThread ? reinterpret_cast<BSAudioManagerThread*>(pUpdateThread)->iSleepTime : 0; }
 }   // namespace ns_BSAudioManager_GetAudioThreadSleepTime
 
 // @f4 0x141aca530  bsaudio/BSAudioManager.cpp:3586

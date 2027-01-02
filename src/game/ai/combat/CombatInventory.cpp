@@ -3802,7 +3802,7 @@ uint32_t CombatInventory_lambda_e5e79c06_operator_call(lambda_e5e79c06* self, ui
     if (!((value461 + 4) <= value521)) {
         BGSSaveGameBuffer_ExpandBuffer(value431, (value461 + 4));
     }
-    const uint32_t value671 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
+    const uint32_t value671 = reinterpret_cast<BGSSaveFormBuffer*>(value431)->iBufferPosition;
     const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value431 + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value671) + value701) = value381;
     *reinterpret_cast<uint32_t*>(value431 + 0x14) = (value461 + 4);
@@ -4471,6 +4471,12 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
 
 // @f4 0x141046800  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_CombatInventory_lambda_53770f84_operator_call {
+struct BGSInventoryItem
+{
+    __int64 pObject; // +0x0
+    __int64 spStackData; // +0x8
+};
+
 void BGSInventoryItem_ForEachStack_lambda_be1f6e86(__int64, __int64, __int64, int);
 
 struct Closure
@@ -4502,8 +4508,8 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(layout::ContainerObje
         item = *(__int64*)this;
         value = self->pObj;
         count = self->i_count;
-        *(__int64*)item = reinterpret_cast<__int64>(value);
-        target = *(__int64*)(item + 8);
+        reinterpret_cast<BGSInventoryItem*>(item)->pObject = reinterpret_cast<__int64>(value);
+        target = reinterpret_cast<BGSInventoryItem*>(item)->spStackData;
         one = (uint32_t)1;
         if (target != 0)
         {

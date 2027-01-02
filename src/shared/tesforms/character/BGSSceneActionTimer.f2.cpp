@@ -12,7 +12,7 @@ void BGSSceneActionTimer_StartAction(uint64_t self)
     const float value61 = pBGSSceneActionTimer->fSeconds;
     const float value111 = pBGSSceneActionTimer->fMinSeconds;
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 1);
-    *reinterpret_cast<float*>(self + 0x30) = value61;
+    reinterpret_cast<BGSSceneActionTimer*>(self)->fCurrentSeconds = value61;
     if (value61 == value111) {
         return;
     } else {

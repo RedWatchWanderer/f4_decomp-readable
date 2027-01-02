@@ -1144,19 +1144,32 @@ Object2 Umbra_operator_mul_Matrix4x3(Object* apArg1, void* apArg2)
 }   // namespace ns_Umbra_operator_mul_Matrix4x3
 
 // @f4 0x1428f79f0
+namespace Umbra
+{
+struct Matrix4x4
+{
+    uint32_t m_0_0; // +0x0
+    char pad4[0xC];
+    uint32_t m_1_0; // +0x10
+    char pad14[0xC];
+    uint32_t m_2_0; // +0x20
+};
+}
+
 uint64_t Umbra_Matrix4x4_operator_mul_assign(uint64_t, uint64_t);
 
 uint64_t Umbra_operator_mul_Matrix4x3_Matrix4x4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = *reinterpret_cast<const uint32_t*>(arg2);
+    Umbra::Matrix4x4* pMatrix4x4 = reinterpret_cast<Umbra::Matrix4x4*>(arg2);
+    *reinterpret_cast<uint32_t*>(arg1) = pMatrix4x4->m_0_0;
     *reinterpret_cast<uint32_t*>(arg1 + 0x4) = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
     *reinterpret_cast<uint32_t*>(arg1 + 0xc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = pMatrix4x4->m_1_0;
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
     *reinterpret_cast<uint32_t*>(arg1 + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
     *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = pMatrix4x4->m_2_0;
     *reinterpret_cast<uint32_t*>(arg1 + 0x24) = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
     *reinterpret_cast<uint32_t*>(arg1 + 0x28) = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
     *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);

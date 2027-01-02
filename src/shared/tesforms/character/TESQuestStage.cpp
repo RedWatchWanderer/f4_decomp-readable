@@ -787,7 +787,7 @@ void TESQuestStageItem::Resolve(bool abAlwaysPass)
 
     if (m_pOwner && pOwningStage) {
         unsigned int uiquestID = m_pOwner->iFormID;
-        unsigned short usstageID = *(unsigned short*)((char*)pOwningStage + 0x18);
+        unsigned short usstageID = pOwningStage->m_Data.usIndex;
         unsigned char ucitemID = ucIndex;
 
         if (MemoryManager_Instance_uiinitFence != 2)

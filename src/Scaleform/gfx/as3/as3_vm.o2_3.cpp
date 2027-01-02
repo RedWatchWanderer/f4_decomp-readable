@@ -9219,11 +9219,26 @@ void Multiname::ForEachChild_GC(void* prcc, void (*op)(void*, void**))
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_ForEachChild_GC
 
 // @f4 0x14209d520  Scaleform/gfx/as3/as3_object.cpp:395
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct NamespaceSet
+{
+    char pad0[0x30];
+    unsigned __int64 Namespaces_Data_Size; // +0x30
+};
+}
+}
+}
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_NamespaceSet_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
-  uint64_t size = *(uint64_t *)(self + 0x30);
+  uint64_t size = reinterpret_cast<Scaleform::GFx::AS3::NamespaceSet*>(self)->Namespaces_Data_Size;
   for (uint64_t index = 0; index < size; ++index) {
     if (*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) != 0) {
       (*op)(prcc, *(int64_t *)(self + 0x28) + index * 8);
@@ -13827,7 +13842,7 @@ __int64 Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Parent(layout::AS3_AvmDisplayObj* 
             if (value2 - 56 != 0) {
                 ptr2 = *(__int64*)((char*)obj->pDispObj + 0x38);
                 if (ptr2 != 0) {
-                    avmInteractiveObjBase = ((AvmDisplayObjBase*)(ptr2 + ((__int64)(unsigned int)*(unsigned char*)(ptr2 + 0x6d) << 2)))->ToAvmInteractiveObjBase();
+                    avmInteractiveObjBase = ((AvmDisplayObjBase*)(ptr2 + ((__int64)(unsigned int)reinterpret_cast<Scaleform::GFx::InteractiveObject*>(ptr2)->AvmObjOffset << 2)))->ToAvmInteractiveObjBase();
                     if (avmInteractiveObjBase != 0) {
                         ptr3 = avmInteractiveObjBase - 56;
                         goto done;
@@ -14851,6 +14866,20 @@ void* Scaleform_GFx_AS3_Traits_GetAppDomain(Traits* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Traits_GetAppDomain
 
 // @f4 0x1420a1d40  Scaleform/gfx/as3/as3_vm.cpp:1256
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct CheckResult
+{
+    unsigned char Result; // +0x0
+};
+}
+}
+}
+
 __int64 Scaleform_GFx_AS3_Value_Convert2UInt32(__int64, __int64);
 __int64 Scaleform_GFx_AS3_GetArrayInd_ASStringNode(__int64, __int64);
 
@@ -14879,7 +14908,7 @@ __int64 Scaleform_GFx_AS3_GetArrayInd_Multiname(__int64 obj, __int64 obj2)
         *(unsigned char*)result = (unsigned char)convert2UInt;
         return result3;
     }
-    *(unsigned char*)result = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::CheckResult*>(result)->Result = 0;
     return result;
 }
 

@@ -139,6 +139,12 @@ void GameScript_GetSetting(void* astrName)
 
 // @f4 0x1414520a0  game/script/bindings/BGSUtilityBindings.cpp:218
 namespace ns_GameScript_st_Utility_SetINIFloat {
+struct Setting
+{
+    char pad0[0x10];
+    char* pKey; // +0x10
+};
+
 typedef uint64_t vfunc_t(...);
 
 int BSsprintf(char *, unsigned __int64, char const *, ...);
@@ -180,7 +186,7 @@ void GameScript_st_Utility_SetINIFloat(int64_t *apVM,uint32_t auiStackID,uint64_
             goto LAB;
         }
     }
-    SVar1 = Setting_DataType(*(char **)(ptr + 0x10));
+    SVar1 = Setting_DataType(reinterpret_cast<Setting*>(ptr)->pKey);
     if (SVar1 == 5) {
         *(float *)(ptr + 8) = arg2;
         SettingHandlerMap_SettingUpdated(ptr);

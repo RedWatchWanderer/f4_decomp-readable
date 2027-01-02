@@ -2998,6 +2998,12 @@ void BSTScatterTableEntry_SetValue_SavedStateMachineData(BSTScatterTableEntry* c
 
 // @f4 0x141647ce0  bsanimation/BShkbAnimationGraph.cpp:443
 namespace ns_SynchronizedClipNameVisitor_Visit {
+struct hkbBehaviorGraph
+{
+    char pad0[0xE0];
+    int64_t* m_activeNodes; // +0xE0
+};
+
 class hkbNode;
 namespace BShkbUtils {
 class GraphTraverser;
@@ -3047,7 +3053,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
         BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor (traverser);
     }
     else {
-        v2 = *(int64_t **)(v8 + 0xe0);
+        v2 = reinterpret_cast<hkbBehaviorGraph*>(v8)->m_activeNodes;
         v1 = *(uint32_t *)(v2 + 1);
         if (v1 != 0) {
             v9 = (uint64_t)v1;

@@ -319,6 +319,12 @@ int32_t hkbStateMachine::FindStateIDByName(const NameKey* arStateName)
 
 // @f4 0x14172f700  bsanimation/BShkbSaveLoadUtils.cpp:1031
 namespace ns_GetIDFromIdentifier {
+struct hkbGenerator
+{
+    char pad0[0x43];
+    char m_type; // +0x43
+};
+
 class StateInfo;
 struct hkArray_hkbStateMachine_StateInfo_ptr { StateInfo** m_data; int m_size; char pad0c[0x4]; };   // the members used here
 struct hkbStateMachine { char pad00[0xd0]; hkArray_hkbStateMachine_StateInfo_ptr m_states; };   // the members used here
@@ -361,7 +367,7 @@ int GetIDFromIdentifier(uint8_t *arRootBehavior,hkbStateMachine* arStateMachine,
             graph = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
             v1 = *(int64_t *)(index2 + reinterpret_cast<int64_t>(arStateMachine->m_states.m_data));
             v4 = *(int64_t *)(v1 + 0x58);
-            if ((v4 == 0) || (*(char *)(v4 + 0x43) != '\x01')) {
+            if ((v4 == 0) || (reinterpret_cast<hkbGenerator*>(v4)->m_type != '\x01')) {
                 v4 = 0;
             }
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierToTest);

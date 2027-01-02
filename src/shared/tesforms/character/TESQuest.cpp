@@ -10140,7 +10140,7 @@ uint32_t TESQuest_lambda_cfce8604_operator_call(uint64_t self, uint64_t uiformID
     if (!((value451 + 4) <= value511)) {
         BGSSaveGameBuffer_ExpandBuffer(value421, (value451 + 4));
     }
-    const uint32_t value661 = *reinterpret_cast<const uint32_t*>(value421 + 0x14);
+    const uint32_t value661 = reinterpret_cast<BGSSaveGameBuffer*>(value421)->iBufferPosition;
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value421 + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value661) + value691) = value371;
     *reinterpret_cast<uint32_t*>(value421 + 0x14) = (value451 + 4);

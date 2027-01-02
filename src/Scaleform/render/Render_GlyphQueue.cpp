@@ -915,6 +915,17 @@ uint64_t Scaleform_Render_GlyphParamHash_operator_call(void* unused, HashNode** 
 }   // namespace ns_Scaleform_Render_GlyphParamHash_operator_call
 
 // @f4 0x1424734a0  Scaleform/kernel/sf_hash.h:1300
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphParamHash
+{
+    uint64_t Param; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t value)
@@ -925,7 +936,7 @@ void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t val
     };
     LocalHelperState1 localState1;
     localState1.value2 = value;
-    const uint64_t param = *reinterpret_cast<const uint64_t*>(key);
+    const uint64_t param = reinterpret_cast<Scaleform::Render::GlyphParamHash*>(key)->Param;
     localState1.value1 = key;
     const uint16_t blurStrength = *reinterpret_cast<const uint16_t*>(param + 0x12);
     const uint16_t blurY = *reinterpret_cast<const uint16_t*>(param + 0x10);
@@ -1822,6 +1833,18 @@ uint32_t GlyphQueue::ComputeUsedArea()
 
 // @f4 0x142473f90  Scaleform/render/Render_GlyphQueue.cpp:726
 namespace ns_Scaleform_Render_GlyphQueue_CreateNotifier {
+namespace Scaleform
+{
+namespace Render
+{
+struct TextNotifier
+{
+    char pad0[0x18];
+    uint64_t pSlot; // +0x18
+};
+}
+}
+
 struct GlyphNode { char pad00[0x18]; layout::Render_GlyphSlot* pSlot; };   // the members used here
 
 uint64_t Scaleform_ListAllocBase_allocate_TextNotifier(uint64_t);
@@ -1836,7 +1859,7 @@ uint64_t Scaleform_Render_GlyphQueue_CreateNotifier(uint64_t self, GlyphNode* no
             return static_cast<uint64_t>(0);
         }
         const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
-        *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = reinterpret_cast<uint64_t>(value1);
+        reinterpret_cast<Scaleform::Render::TextNotifier*>(callResult1)->pSlot = reinterpret_cast<uint64_t>(value1);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&value1->TextFields);

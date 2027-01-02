@@ -1129,13 +1129,19 @@ void BGSSaveLoadGame::RemoveChange(TESForm* apForm, BGSChangeFlags aiChanges)
 
 // @f4 0x140cdd160  game/savegame/BGSSaveLoadGame.cpp:1718
 namespace ns_BGSSaveLoadGame_ClearChanges {
+struct BGSSaveLoadGame
+{
+    char pad0[0x358];
+    char* pOldChangesMap; // +0x358
+};
+
 void BGSSaveLoadChangesMap_RemoveChanges(char*, uint32_t);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadGame_ClearChanges(char* self, uint32_t aiFormID)
 {
     BGSSaveLoadChangesMap_RemoveChanges(*reinterpret_cast<char**>((self + 0x350)), aiFormID);
-    char* oldChangesMap = *reinterpret_cast<char**>((self + 0x358));
+    char* oldChangesMap = reinterpret_cast<BGSSaveLoadGame*>(self)->pOldChangesMap;
     if (oldChangesMap != 0) {
         BGSSaveLoadChangesMap_RemoveChanges(oldChangesMap, aiFormID);
     }

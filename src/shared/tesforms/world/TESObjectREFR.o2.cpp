@@ -3859,6 +3859,12 @@ uint32_t ReleaseOptionalObjectResource(NiAVObject *apChild) {
 
 // @f4 0x1404177c0  shared/tesforms/world/TESObjectREFR.cpp:18219
 namespace ns_TESObjectREFR_lambda_ea0d1a46_operator_call {
+struct BGSObjectInstance
+{
+    __int64 pObject; // +0x0
+    __int64 spInstanceData; // +0x8
+};
+
 struct TESObjectREFR {
     virtual void s0();
     virtual void s1();
@@ -4126,9 +4132,9 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
             v1007 = 1;
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
-            if (*(__int64*)v1004 == v1102) {
+            if (reinterpret_cast<BGSObjectInstance*>(v1004)->pObject == v1102) {
                 v1103 = *(__int64*)(equippedItem + 8);
-                if (*(__int64*)(v1004 + 8) == v1103) goto LCopy;
+                if (reinterpret_cast<BGSObjectInstance*>(v1004)->spInstanceData == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
             goto LType;
@@ -4162,6 +4168,12 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
 
 // @f4 0x140417960  shared/tesforms/world/TESObjectREFR.cpp:18236
 namespace ns_TESObjectREFR_lambda_cd15dccd_operator_call {
+struct BGSObjectInstance
+{
+    __int64 pObject; // +0x0
+    __int64 spInstanceData; // +0x8
+};
+
 struct TESObjectREFR {
     virtual void s0();
     virtual void s1();
@@ -4429,9 +4441,9 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
             v1007 = 1;
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
-            if (*(__int64*)v1004 == v1102) {
+            if (reinterpret_cast<BGSObjectInstance*>(v1004)->pObject == v1102) {
                 v1103 = *(__int64*)(equippedItem + 8);
-                if (*(__int64*)(v1004 + 8) == v1103) goto LCopy;
+                if (reinterpret_cast<BGSObjectInstance*>(v1004)->spInstanceData == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
             goto LType;

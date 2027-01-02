@@ -6101,6 +6101,12 @@ unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(BSTSmartPointer_Activ
 
 // @f4 0x140c6efc0  game/magic/MagicTarget.cpp:1692
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+struct FindActiveEffectByIDFunctor
+{
+    char pad0[0x8];
+    char* spFoundEffect; // +0x8
+};
+
 uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
@@ -6108,10 +6114,10 @@ uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
         uint16_t value3 = *reinterpret_cast<uint16_t*>((value1 + 0x8C));
         if (value3 == value2) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
+            char* value4 = reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect;
             if (value1 != value4) {
                 long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
+                reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect = value1;
                 if (value4 != 0) {
                     long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
                     if (interlockedDecrement == 0) {

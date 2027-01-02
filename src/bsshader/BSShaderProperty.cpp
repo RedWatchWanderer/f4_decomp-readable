@@ -982,7 +982,7 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
         if ((__int64)((NiAVObject *)apObject)->IsGeometry() == 0) {
             ptr = (__int64)((NiAVObject *)apObject)->IsNode();
             if (ptr != 0) {
-                value = *(unsigned short*)(ptr + 0x132);
+                value = reinterpret_cast<NiNode*>(ptr)->m_kChildren.m_usSize;
                 if (value != 0) {
                     cursor = 0;
                     count = value;

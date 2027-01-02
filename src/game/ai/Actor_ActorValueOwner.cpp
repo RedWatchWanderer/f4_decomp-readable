@@ -2468,61 +2468,80 @@ void DragonSoulGained_NotifyOfDragonSoulGained()
 
 // @f4 0x140df9770  game/ai/Actor_ActorValueOwner.cpp:348
 namespace ns_SetCachedValueFlag {
+struct AIProcess
+{
+    char pad0[0x58];
+    int64_t pCachedValues; // +0x58
+};
+
+struct ActorValue
+{
+    char pad0[0x8];
+    int64_t pACTION_POINTS; // +0x8
+    char pad10[0xC8];
+    int64_t pHEALTH; // +0xD8
+    char padE0[0xF0];
+    int64_t pRADS; // +0x1D0
+    char pad1D8[0x68];
+    int64_t pSTAMINA; // +0x240
+};
+
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 void SetCachedValueFlag(Actor* arActor,int64_t arInfo,char abSet)
 {
   int64_t instance;
   int64_t value1 = reinterpret_cast<int64_t>(arActor->pCurrentProcess);
+  AIProcess* pAIProcess = reinterpret_cast<AIProcess*>(value1);
 
   if (value1 != 0) {
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arInfo == *(int64_t *)(instance + 0xd8)) {
-      value1 = *(int64_t *)(value1 + 0x58);
+    if (arInfo == reinterpret_cast<ActorValue*>(instance)->pHEALTH) {
+      value1 = pAIProcess->pCachedValues;
       if (value1 != 0) {
         if (abSet != '\0') {
-          *(uint32_t *)(value1 + 0x2c) |= 0x200000;
+          reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x200000;
           return;
         }
-        *(uint32_t *)(value1 + 0x2c) &= 0xffdfffff;
+        reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xffdfffff;
         return;
       }
     }
     else {
       instance = BSTSingletonImplicit_ActorValue_QInstance();
-      if (arInfo == *(int64_t *)(instance + 8)) {
-        value1 = *(int64_t *)(value1 + 0x58);
+      if (arInfo == reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS) {
+        value1 = pAIProcess->pCachedValues;
         if (value1 != 0) {
           if (abSet != '\0') {
-            *(uint32_t *)(value1 + 0x2c) |= 0x400000;
+            reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x400000;
             return;
           }
-          *(uint32_t *)(value1 + 0x2c) &= 0xffbfffff;
+          reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xffbfffff;
           return;
         }
       }
       else {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if (arInfo == *(int64_t *)(instance + 0x240)) {
-          value1 = *(int64_t *)(value1 + 0x58);
+        if (arInfo == reinterpret_cast<ActorValue*>(instance)->pSTAMINA) {
+          value1 = pAIProcess->pCachedValues;
           if (value1 != 0) {
             if (abSet != '\0') {
-              *(uint32_t *)(value1 + 0x2c) |= 0x800000;
+              reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x800000;
               return;
             }
-            *(uint32_t *)(value1 + 0x2c) &= 0xff7fffff;
+            reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xff7fffff;
             return;
           }
         }
         else {
           instance = BSTSingletonImplicit_ActorValue_QInstance();
-          if ((arInfo == *(int64_t *)(instance + 0x1d0)) &&
-             (value1 = *(int64_t *)(value1 + 0x58), value1 != 0)) {
+          if ((arInfo == reinterpret_cast<ActorValue*>(instance)->pRADS) &&
+             (value1 = pAIProcess->pCachedValues, value1 != 0)) {
             if (abSet != '\0') {
-              *(uint32_t *)(value1 + 0x2c) |= 0x1000000;
+              reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x1000000;
               return;
             }
-            *(uint32_t *)(value1 + 0x2c) &= 0xfeffffff;
+            reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xfeffffff;
           }
         }
       }

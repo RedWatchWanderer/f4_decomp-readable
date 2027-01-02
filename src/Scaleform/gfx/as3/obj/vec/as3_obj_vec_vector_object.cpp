@@ -15687,7 +15687,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::AS3indexOf(long & re
 
     uint8_t *this_00 = *(uint8_t **)a2;
     if (this_00 != nullptr) {
-        ++*(int *)(this_00 + 0x18);
+        ++reinterpret_cast<::Scaleform::GFx::ASStringNode*>(this_00)->RefCount;
     }
     uint64_t v2 = (uint64_t)(from < 0 ? from + *(int *)(self + 0x60) : from);
     if (v2 < *(uint32_t *)(self + 0x60)) {
@@ -16114,7 +16114,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::AS3lastIndexOf(long 
 
     uint8_t *this_00 = *(uint8_t **)a2;
     if (this_00 != nullptr) {
-        ++*(int *)(this_00 + 0x18);
+        ++reinterpret_cast<::Scaleform::GFx::ASStringNode*>(this_00)->RefCount;
     }
     if (from < 0) {
         from += *(int *)(self + 0x60);

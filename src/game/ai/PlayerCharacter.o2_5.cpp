@@ -4672,6 +4672,12 @@ void ClearAllWaterEffects()
 
 // @f4 0x140ec4e50  game/ai/PlayerCharacter.cpp:2017
 namespace ns_SetZoneAttachDetachTimes {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    uint8_t* pParentCell; // +0xB8
+};
+
 class TESObjectREFR;
 class TESWorldSpace;
 void SetZoneAttachDetachTimes(uint8_t *a1);
@@ -4695,7 +4701,7 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
     uint8_t *worldSpace;
 
     uint8_t *self = nullptr;
-    if (*(uint8_t **)(pPlayer + 0xb8) != nullptr) {
+    if (reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell != nullptr) {
         self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0(pPlayer)))->GetEncounterZone()));
     }
     else {

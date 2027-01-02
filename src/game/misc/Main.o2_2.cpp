@@ -1406,6 +1406,14 @@ void Main::Main_HandlePlayerWaitSleep(double afDelta) {
 
 // @f4 0x140d3bf50  game/misc/Main.cpp:4452
 namespace ns_Main_StartOfFrameUpdate {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    uint8_t* pParentCell; // +0xB8
+    char padC0[0x10];
+    float data_Location_x; // +0xD0
+};
+
 class BSSystemUtility;
 class IMessageBoxCallback;
 class Main;
@@ -1460,8 +1468,8 @@ void Main::StartOfFrameUpdate()
 
     if (Main_bGameDataLoaded != '\0') {
         struct { float f0; float f1; float f2; } point;
-        this_00 = *(uint8_t **)(pPlayer + 0xb8);
-        point.f0 = *(float *)(pPlayer + 0xd0);
+        this_00 = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
+        point.f0 = reinterpret_cast<PlayerCharacter*>(pPlayer)->data_Location_x;
         point.f1 = *(float *)(pPlayer + 0xd4);
         point.f2 = *(float *)(pPlayer + 0xd8);
         if ((this_00 != nullptr) && ((this_00[0x40] & 1) == 0)) {

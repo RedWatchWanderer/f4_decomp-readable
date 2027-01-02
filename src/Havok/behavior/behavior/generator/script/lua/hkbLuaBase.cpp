@@ -4854,7 +4854,7 @@ int hkbLuaBase::hkVector4_setReciprocal4(hkbInternal::lua_State * L)
     hkbLuaBase::checkNumArgs((hkbInternal::lua_State *)(a1), 2, "hkVector4:setReciprocal4");
     uint8_t *check = hkbLuaBase_hkVector4_check(a1,2);
     uint8_t *v2 = hkbLuaBase_hkVector4_check(a1,1);
-    v4 = _mm_rcp_ps(*(__m128 *)check);
+    v4 = _mm_rcp_ps(reinterpret_cast<hkVector4f*>(check)->m_quad);
     v3 = _mm_mul_ps(*(__m128 *)check, v4);
     v3 = _mm_sub_ps(hkMath_hkSse_floatTwo, v3);
     v3 = _mm_mul_ps(v3, v4);
@@ -6864,6 +6864,11 @@ int hkbLuaBase_hkQsTransform_getRotation(void* L)
 
 // @f4 0x1419ffda0  Havok/behavior/behavior/generator/script/lua/hkbluaqstransform.cxx:19
 namespace ns_hkbLuaBase_hkQsTransform_setRotation {
+struct hkQuaternionf
+{
+    __m128 m_vec; // +0x0
+};
+
 struct Quaternion;
 
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
@@ -6875,7 +6880,7 @@ int hkbLuaBase_hkQsTransform_setRotation(void* L)
     hkbLuaBase_checkNumArgs(L, 2, "hkQsTransform:setRotation");
     void* rotation = hkbLuaBase_hkQuaternion_check(L, 2);
     void* target = hkbLuaBase_hkQsTransform_check(L, 1);
-    __m128 value = *(__m128*)rotation;
+    __m128 value = reinterpret_cast<hkQuaternionf*>(rotation)->m_vec;
     *(__m128*)((char*)target + 0x10) = value;
     return 0;
 }

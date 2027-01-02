@@ -11712,15 +11712,16 @@ inline bool bit_7(uint32_t f) { return (f >> 7) & 1; }
 void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const
 {
     uint8_t *self = (uint8_t *)this;
+    ::TESObjectCELL* pTESObjectCELL = reinterpret_cast<::TESObjectCELL*>(self);
     uint8_t *v1;
     uint32_t v2;
 
     if ((apOutBuffer != nullptr) && (auiBufferSize != 0)) {
         v1 = ((uint8_t *)(((TESForm *)(self))->GetFile(0)));
-        if ((v1 != nullptr) && (!bit_7(*(uint32_t *)(self + 0x10)))) {
-            v2 = *(uint32_t *)(self + 0xe8);
+        if ((v1 != nullptr) && (!bit_7(pTESObjectCELL->iFormFlags))) {
+            v2 = pTESObjectCELL->RootVisibilityCellID;
             if (v2 == 0xffffffff) {
-                v2 = *(uint32_t *)(self + 0x14);
+                v2 = pTESObjectCELL->iFormID;
             }
             BSsprintf(apOutBuffer, auiBufferSize, "Data\\Vis\\%s\\%08X.uvd", v1 + 0x70, v2 & 0xffffff);
             return;
@@ -15333,6 +15334,12 @@ bool TESObjectCELL::AttemptNearbyRoomAttach(TESObjectREFR* apRef, NiAVObject* ap
 
 // @f4 0x1403c4670  shared/tesforms/world/TESObjectCELL.cpp:5834
 namespace ns_TESObjectCELL_AttemptMultiboundRefMapAttach {
+struct TESWorldSpace
+{
+    char pad0[0x168];
+    char* pMultiboundRefMap; // +0x168
+};
+
 class NiAVObject;
 class TESObjectREFR;
 // src: reasoned (lambda closure passed to the multibound table ForEach)
@@ -15375,7 +15382,7 @@ bool TESObjectCELL::AttemptMultiboundRefMapAttach(void* apRef, void* apRef3D, bo
     if (sCellFlags & 1)
         table = pLoadedData + 0x60;
     else
-        table = *(char**)(pWorldSpace + 0x168);
+        table = reinterpret_cast<TESWorldSpace*>(pWorldSpace)->pMultiboundRefMap;
     BSTScatterTableBase_ForEachImpl_BSMultiBoundNode(table + 8, &c);
     return foundAttach;
 }

@@ -310,6 +310,12 @@ uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,ui
 
 // @f4 0x1418a9cb0  Havok/behavior/behavior/generator/behaviorreference/hkbBehaviorReferenceGenerator.cpp:87
 namespace ns_hkbBehaviorReferenceGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbBehaviorReferenceGenerator_ctor_2(uint64_t, uint64_t);
@@ -317,7 +323,7 @@ extern void hkbBehaviorReferenceGenerator_ctor_2(uint64_t, uint64_t);
 void hkbBehaviorReferenceGenerator_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }

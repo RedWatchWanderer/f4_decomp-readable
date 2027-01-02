@@ -291,6 +291,19 @@ bool BSTextureDB::DBTraits::UserWaitForEntry(BSResource::EntryBase* apEntry, uns
 
 // @f4 0x141c95d60  bsmain/BSTextureDB.cpp:192
 namespace ns_BSTextureDB_InitSDM {
+namespace BSTextureDB
+{
+struct TextureIDs
+{
+    char pad0[0x4];
+    unsigned int DDSID_uiExt; // +0x4
+    char pad8[0x8];
+    unsigned int DDXID_uiExt; // +0x10
+    char pad14[0x8];
+    unsigned int BTXID_uiExt; // +0x1C
+};
+}
+
 namespace BSResource {
 class IEntryDB;
 class Location;
@@ -329,13 +342,13 @@ void BSTextureDB::InitSDM()
     BSTextureDB::InitNullTextures();
     uint8_t *textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     uint8_t *instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 4), (BSResource::IEntryDB *)(textureDB));
+    BSResource::RegisterDBForExtension(reinterpret_cast<BSTextureDB::TextureIDs*>(instance)->DDSID_uiExt, (BSResource::IEntryDB *)(textureDB));
     textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x10), (BSResource::IEntryDB *)(textureDB));
+    BSResource::RegisterDBForExtension(reinterpret_cast<BSTextureDB::TextureIDs*>(instance)->DDXID_uiExt, (BSResource::IEntryDB *)(textureDB));
     textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(textureDB));
+    BSResource::RegisterDBForExtension(reinterpret_cast<BSTextureDB::TextureIDs*>(instance)->BTXID_uiExt, (BSResource::IEntryDB *)(textureDB));
     if (ITextureDB_pHandler == nullptr) {
         uint64_t *p = (uint64_t *)((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
         if (p != nullptr) {

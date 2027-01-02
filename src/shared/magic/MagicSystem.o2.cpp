@@ -677,7 +677,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
         t5 = *cbuf;
         t6 = *(uint64_t*)(self + 0x10);
         assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)""));
-        *(self + 0x28) = (uint8_t)0x1;
+        reinterpret_cast<GetMagicItemDescriptionFunctor*>(self)->bHitDescription = (uint8_t)0x1;
         v3 = assign2;
     } else {
         v3 = 0;

@@ -34,6 +34,7 @@
 #include "types/hkbCondition.h"
 #include "types/hkaAnimationControl.h"
 #include "types/hkbUnloadedAnimationListener.h"
+#include "types/hkaAnimation.h"
 
 class hkaAnimation;
 
@@ -380,6 +381,12 @@ bool hkbClipGenerator::isValid(const hkbCharacter* character, hkStringPtr& error
 
 // @f4 0x1418ab6a0  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1301
 namespace ns_hkbClipGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
@@ -387,7 +394,7 @@ extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
 void hkbClipGenerator_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x160);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x160);
   if (value1 == 0) {
     return;
   }
@@ -670,6 +677,12 @@ void hkbClipGenerator::setAnimationControl(hkaDefaultAnimationControl* animation
 
 // @f4 0x1418ac690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1584
 namespace ns_hkbClipGenerator_getDurationLocalTime {
+struct hkaAnimationBinding
+{
+    char pad0[0x18];
+    int64_t m_animation; // +0x18
+};
+
 class hkbClipGenerator;
 class hkbClipGenerator {
 public:
@@ -684,9 +697,9 @@ float hkbClipGenerator::getDurationLocalTime() const
     float v2;
 
     if ((*(int64_t *)(self + 0xd0) != 0) && (v1 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 0x38), v1 != 0)) {
-        v1 = *(int64_t *)(v1 + 0x18);
+        v1 = reinterpret_cast<hkaAnimationBinding*>(v1)->m_animation;
         if (v1 != 0) {
-            v2 = *(float *)(v1 + 0x14);
+            v2 = reinterpret_cast<hkaAnimation*>(v1)->m_duration;
         }
         else {
             v2 = 0.01333f;

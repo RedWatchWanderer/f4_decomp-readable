@@ -159,6 +159,12 @@ void hkbHoldFromBlendingTransitionEffect_getChildren(hkbHoldFromBlendingTransiti
 
 // @f4 0x141f513b0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:171
 namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbHoldFromBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
@@ -166,7 +172,7 @@ extern void hkbHoldFromBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
 void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(400);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(400);
   if (value1 == 0) {
     return;
   }

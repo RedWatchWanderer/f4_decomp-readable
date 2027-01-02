@@ -189,6 +189,7 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/OBJ_REFR.h"
 #include "types/ExtraDismemberedLimbs.h"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -4671,6 +4672,12 @@ void Actor::ForceGreetPlayer(TESTopicInfo* apinfo)
 
 // @f4 0x140d711e0  game/ai/Actor.cpp:30971
 namespace ns_Actor_GetForceGreetTopic {
+struct ActorPackage
+{
+    char pad0[0x10];
+    uint8_t* pData; // +0x10
+};
+
 typedef uint64_t vfunc_t(...);
 
 class Actor;
@@ -4710,7 +4717,7 @@ TESTopicInfo * Actor::GetForceGreetTopic()
     if (*(uint8_t **)(self + 0x300) != nullptr) {
         v1 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetActorPackageThatIsRunning()));
         if (v1 != nullptr) {
-            v7 = *(uint8_t **)(v1 + 0x10);
+            v7 = reinterpret_cast<ActorPackage*>(v1)->pData;
         }
         else {
             v7 = nullptr;
@@ -11421,7 +11428,7 @@ void Actor::ResetInventory(bool abLeveledOnly)
     int64_t v3 = (int64_t)((::Actor *)self)->Get3D();
     if (v3 != 0) {
         v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetActorPackageThatIsRunning()));
-        ((TESObjectREFR *)(self))->InitDefaultWorn(!(v4 != 0 && bit_21(*(uint32_t *)(v4 + 0x24))), true);
+        ((TESObjectREFR *)(self))->InitDefaultWorn(!(v4 != 0 && bit_21(reinterpret_cast<ActorPackage*>(v4)->iModifiedPackageFlag)), true);
     }
     if ((*(int64_t *)(self + 0xe0) != 0) && (*(int64_t *)(*(int64_t *)(self + 0xe0) + 0x2a8) != 0)) {
         v5 = (uint8_t *)PowerArmor_GetFrameKeyword();
@@ -15297,7 +15304,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetCurrentPackageTarget(Actor* arg0, char* arg1)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = BSUntypedPointerHandle_21_5_hNull;
+    reinterpret_cast<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >*>(arg1)->iBits = BSUntypedPointerHandle_21_5_hNull;
     layout::AIProcess* currentProcess = reinterpret_cast<layout::AIProcess*>(arg0->pCurrentProcess);
     if (currentProcess != 0) {
         *reinterpret_cast<uint32_t*>(arg1) = currentProcess->CurrentPackage.hTarget.iBits;
@@ -20666,7 +20673,7 @@ void Actor::UpdateCommandState()
     }
     v1 = ((Actor *)(self))->IsFollowing((Actor *)(pPlayer));
     if (v1) {
-        *(float *)(pPlayer + 0xcd8) -= appTimer_fDelta;
+        reinterpret_cast<fields::PlayerCharacter*>(pPlayer)->fCommandTimer -= appTimer_fDelta;
     }
     float awarePlayerTimer = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
     if (awarePlayerTimer > 0.0f) {
@@ -24636,7 +24643,7 @@ void Actor::InitiateFindWeaponorArrow(bool baArrow, int aiNumber) throw()
     if (!baArrow)
         PackageTarget_SetTargObjectType(package->pPackTarg, POTYPE_WEAP);
     else
-        PackageTarget_SetTargObjectType(*(PackageTarget**)((char*)package + 0x40), POTYPE_AMMO);
+        PackageTarget_SetTargObjectType(package->pPackTarg, POTYPE_AMMO);
 
     AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
 

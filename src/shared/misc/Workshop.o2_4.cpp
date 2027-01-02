@@ -12879,6 +12879,12 @@ extern "C" bool Workshop_GetNavcutCollisionLayer(int* arLayer)
 // @f4 0x140216b10  shared/misc/Workshop.cpp:10502
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
+struct hknpBody
+{
+    char pad0[0x44];
+    unsigned int m_collisionFilterInfo; // +0x44
+};
+
 extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
 
 uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
@@ -12886,7 +12892,7 @@ uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
   int64_t value1;
 
   if (((apColObj == 0) || (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), !value1)) ||
-     (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), ((*(uint32_t *)(value1 + 0x44) & 0x7f) - 2) != 0)) {
+     (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), ((reinterpret_cast<hknpBody*>(value1)->m_collisionFilterInfo & 0x7f) - 2) != 0)) {
     ++*(int *)*self;
     return 0;
   }

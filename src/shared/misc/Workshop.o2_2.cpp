@@ -895,11 +895,17 @@ void* ActorValue_QLOGIC_OUTPUT()
 
 // @f4 0x140248780  shared/ai/ActorValue.h:296
 namespace ns_ActorValue_QPOWER_GENERATED {
+struct ActorValue
+{
+    char pad0[0x340];
+    void* pPOWER_GENERATED; // +0x340
+};
+
 void *BSTSingletonImplicit_ActorValue_QInstance();
 
 void *ActorValue_QPOWER_GENERATED() {
   char *result = static_cast<char *>(BSTSingletonImplicit_ActorValue_QInstance());
-  return *reinterpret_cast<void **>(result + 0x340);
+  return reinterpret_cast<ActorValue*>(result)->pPOWER_GENERATED;
 }
 }   // namespace ns_ActorValue_QPOWER_GENERATED
 

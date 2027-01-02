@@ -13,6 +13,12 @@
 #include "fields/hkObjectCopier.h"
 
 // @f4 0x1419c8da0  Havok/common/serialize/copier/hkObjectCopier.cpp:43
+struct hkObjectCopier
+{
+    char pad0[0x14];
+    uint32_t m_layoutOut; // +0x14
+};
+
 extern uint8_t hkObjectCopier_vftable[];
 
 uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layoutOut,uint32_t flags)
@@ -23,7 +29,7 @@ uint64_t * hkObjectCopier_ctor(uint64_t *self,uint32_t *layoutIn,uint32_t *layou
   *(uint32_t *)(self + 2) = *layoutIn;
   uint32_t value1 = *layoutOut;
   *(uint32_t *)(self + 3) = flags;
-  *(uint32_t *)((int64_t)self + 0x14) = value1;
+  reinterpret_cast<hkObjectCopier*>(self)->m_layoutOut = value1;
   *(bool *)&((fields::hkObjectCopier *)self)->m_byteSwap_m_bool =
        *(char *)&((fields::hkObjectCopier *)self)->m_layoutIn_m_rules_m_littleEndian != *(char *)&((fields::hkObjectCopier *)self)->m_layoutOut_m_rules_m_littleEndian;
   return self;

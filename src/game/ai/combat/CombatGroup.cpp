@@ -5183,6 +5183,12 @@ void CombatGroup_UnreserveSearchDoor(void* key, TESObjectREFR* apDoor)
 
 // @f4 0x14102e560  game/ai/combat/CombatGroup.cpp:4190
 namespace ns_CombatGroup_GetCombatGroupIsAggressor {
+struct Actor
+{
+    char pad0[0x300];
+    int64_t* pCurrentProcess; // +0x300
+};
+
 typedef uint64_t code_t(...);
 
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
@@ -5202,7 +5208,7 @@ uint8_t CombatGroup_GetCombatGroupIsAggressor(int64_t self)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(h8, spmember);
     l3 = spmember[0];
     if (spmember[0] != 0) {
-      int64_t* pProcess = *(int64_t**)(l3 + 0x300);
+      int64_t* pProcess = reinterpret_cast<Actor*>(l3)->pCurrentProcess;
       if (pProcess != 0) {
         baggressor = AIProcess_GetIsAggressor(pProcess);
       }

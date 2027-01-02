@@ -20073,6 +20073,17 @@ namespace hkbInternal
 {
 namespace hks
 {
+struct Debugger_manageEntryPC
+{
+    uint8_t* m_debugger; // +0x0
+};
+}
+}
+
+namespace hkbInternal
+{
+namespace hks
+{
 struct Debugger
 {
     char pad0[0x8];
@@ -20104,7 +20115,7 @@ uint8_t * hkbInternal_hks_Debugger_manageEntryPC_ctor(uint8_t *self,uint8_t *dbg
 
     uint8_t *pc = nullptr;
     if (reinterpret_cast<hkbInternal::hks::Debugger*>(dbg)->m_entryPC == 0) {
-        *(uint8_t **)self = dbg;
+        reinterpret_cast<hkbInternal::hks::Debugger_manageEntryPC*>(self)->m_debugger = dbg;
         v1 = (int)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18);
         if (v1 >= 0) {
             pc = ((uint8_t *)(((hkbInternal::hks::CallStack *)(s + 0x18))->getPC((hkbInternal::lua_State *)(s), v1)));
@@ -25798,6 +25809,18 @@ namespace hkbInternal
 {
 namespace hks
 {
+struct GarbageCollector
+{
+    char pad0[0x60];
+    int m_phase; // +0x60
+};
+}
+}
+
+namespace hkbInternal
+{
+namespace hks
+{
 struct StructInst
 {
     char pad0[0x18];
@@ -25835,7 +25858,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, layout:
         locals.third = result;
         ptr3 = reinterpret_cast<__int64>(&ptr2->m_collector);
         value3 = result;
-        if (*(int*)(ptr3 + 0x60) == 1) {
+        if (reinterpret_cast<hkbInternal::hks::GarbageCollector*>(ptr3)->m_phase == 1) {
             hkbInternal_hks_GarbageCollector_writeBarrier(ptr3, obj, (__int64)&locals);
             result = value3;
         }
@@ -25950,6 +25973,18 @@ namespace hkbInternal
 {
 namespace hks
 {
+struct GarbageCollector
+{
+    char pad0[0x60];
+    int m_phase; // +0x60
+};
+}
+}
+
+namespace hkbInternal
+{
+namespace hks
+{
 struct StructInst
 {
     char pad0[0x18];
@@ -25986,7 +26021,7 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, l
         tk.third = result;
         ptr3 = reinterpret_cast<__int64>(&ptr2->m_collector);
         value4 = result;
-        if (*(int*)(ptr3 + 0x60) == 1) {
+        if (reinterpret_cast<hkbInternal::hks::GarbageCollector*>(ptr3)->m_phase == 1) {
             hkbInternal_hks_GarbageCollector_writeBarrier(ptr3, obj, (__int64)&tk);
             result = value4;
         }

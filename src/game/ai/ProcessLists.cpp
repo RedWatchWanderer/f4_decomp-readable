@@ -3299,6 +3299,14 @@ void ProcessLists::RemoveCrimeFactionCrime(TESFaction*apFaction){List**begin=Glo
 
 // @f4 0x140f0c4b0  game/ai/ProcessLists.cpp:1577
 namespace ns_ProcessLists_ResetJobs {
+namespace ProcessListJobs
+{
+struct ActorProcessData
+{
+    __int64 spActor; // +0x0
+};
+}
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual int DeleteThis();
@@ -3332,7 +3340,7 @@ void ProcessLists_ResetJobs(void)
         if (value != 0) {
             count = value;
             do {
-                ptr = *(__int64*)cursor;
+                ptr = reinterpret_cast<ProcessListJobs::ActorProcessData*>(cursor)->spActor;
                 if (ptr != 0) {
                     ptr2 = ptr + 32;
                     value = (unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr2 + 8), (long)(int)(value | -1)) - 1;

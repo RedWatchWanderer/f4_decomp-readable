@@ -320,6 +320,12 @@ void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* apFul
 }   // namespace ns_BSShadowFrustumLight_Accumulate
 
 // @f4 0x1428d9650  bsshader/BSShadowFrustumLight.cpp:301
+struct BSShadowFrustumLight
+{
+    char pad0[0x198];
+    uint64_t lShadowMapData_pBuffer; // +0x198
+};
+
 uint64_t BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(uint64_t);
 uint64_t BSShadowLight_RenderShadowMap(uint64_t, uint64_t);
 
@@ -327,7 +333,7 @@ extern unsigned char BSGraphics_gRenderTargetManager[];
 
 void BSShadowFrustumLight_Render(uint64_t self)
 {
-    const uint64_t shadowMapDataBuffer = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t shadowMapDataBuffer = reinterpret_cast<BSShadowFrustumLight*>(self)->lShadowMapData_pBuffer;
     const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
     *reinterpret_cast<uint32_t*>(shadowMapDataBuffer + 0x50) = static_cast<uint32_t>(callResult1);
     BSShadowLight_RenderShadowMap(self, *reinterpret_cast<const uint64_t*>(self + 0x198));

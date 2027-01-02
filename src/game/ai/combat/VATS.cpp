@@ -3361,7 +3361,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
                         if (ActionPoints_IsMeleeAttackAction((unsigned int)*(int*)(arCommand + 4)) != 0) {
                             if (Actor_IsSneaking(arActor) != 0) {
                                 ptr = *(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject;
-                                value = *(unsigned char*)(ptr + 0x1a) == 65 ? ptr : 0;
+                                value = reinterpret_cast<TESObjectREFR*>(ptr)->cFormType == 65 ? ptr : 0;
                                 if (value != 0) {
                                     if ((int)(unsigned int)Actor_RequestDetectionLevel(value, arActor, DETECTION_PRIORITY_NORMAL) <= 0) {
                                         *(unsigned char*)(arCommand + 0x122) |= (unsigned char)32;

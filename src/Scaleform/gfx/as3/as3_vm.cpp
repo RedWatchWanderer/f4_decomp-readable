@@ -17302,6 +17302,21 @@ extern "C" Multiname* Scaleform_GFx_AS3_Multiname_ctor_Instances(Multiname* self
 
 // @f4 0x1420615e0  Scaleform/gfx/as3/as3_object.cpp:559
 namespace ns_Scaleform_GFx_AS3_Multiname_ctor_AS3_All {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct GASRefCountBase
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+
 struct Scaleform_GFx_AS3_Multiname {
     uint32_t Kind;
     uint8_t unknown4[4];
@@ -17331,7 +17346,7 @@ uint64_t Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname* typed1, const Scale
     typed1->Obj = value41;
     if (value41 != 0) {
         const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value41 + 0x20);
-        *reinterpret_cast<uint32_t*>(value41 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
+        reinterpret_cast<Scaleform::GFx::AS3::GASRefCountBase*>(value41)->RefCount = ((refCount + 1) & 0x8fbfffffu);
     }
     typed1->Name_Flags = other->Name_Flags;
     typed1->Name_Bonus = other->Name_Bonus;

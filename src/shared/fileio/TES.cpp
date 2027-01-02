@@ -5214,6 +5214,12 @@ void TES::UpdateMultiBoundVisibility(BSCullingProcess* apCullingProcess)
 
 // @f4 0x1400fe760  shared/fileio/TES.cpp:9158
 namespace ns_TES_ResetAllMultiBoundNodes {
+struct ShadowSceneNode
+{
+    char pad0[0x238];
+    int64_t pBSPortalGraph; // +0x238
+};
+
 class BSPortalGraphEntry;
 void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *a1,bool a2,bool a3);
 class BSPortalGraphEntry {
@@ -5241,8 +5247,8 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *apCullingProcess,bool ab
     uint32_t ui;
 
     ((BSPortalGraphEntry *)(*(uint8_t * *)&((fields::BSCullingProcess *)apCullingProcess)->pPortalGraphEntry))->ResetRoomAccumList();
-    if (*(int64_t *)(BSShaderManager_St + 0x238) != 0) {
-        v2 = *(uint64_t **)(*(int64_t *)(BSShaderManager_St + 0x238) + 0x10);
+    if (reinterpret_cast<ShadowSceneNode*>(BSShaderManager_St)->pBSPortalGraph != 0) {
+        v2 = *(uint64_t **)(reinterpret_cast<ShadowSceneNode*>(BSShaderManager_St)->pBSPortalGraph + 0x10);
         while (v2 != nullptr) {
             v4 = (int64_t *)(v2 + 2);
             v2 = (uint64_t *)*v2;

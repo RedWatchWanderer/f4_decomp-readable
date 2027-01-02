@@ -7268,6 +7268,21 @@ void ConstructorMov<RangeData<Ptr<Render::Text::TextFormat> >>::DestructArray(Ra
 }   // namespace ns_Scaleform_ConstructorMov_DestructArray_TextFormat
 
 // @f4 0x14227a590  Scaleform/render/text/Text_StyledText.cpp:1261
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Paragraph
+{
+    __int64 Text_pText; // +0x0
+    unsigned __int64 Text_Size; // +0x8
+};
+}
+}
+}
+
 __int64 Scaleform_Render_Text_StyledText_AppendNewParagraph(__int64, int, __int64);
 __int64 Scaleform_Render_Text_Paragraph_AppendTermNull(__int64, layout::Text_Allocator*, layout::Text_TextFormat*);
 
@@ -7293,9 +7308,9 @@ void Scaleform_Render_Text_StyledText_EnsureTermNull(layout::Text_StyledText* ob
     result = Scaleform_Render_Text_StyledText_AppendNewParagraph(reinterpret_cast<__int64>(obj), 0, ptr);
     if (result == 0) goto done3;
     done:
-    value3 = *(__int64*)(result + 8);
+    value3 = reinterpret_cast<Scaleform::Render::Text::Paragraph*>(result)->Text_Size;
     if (value3 != 0) {
-        value4 = *(__int64*)result;
+        value4 = reinterpret_cast<Scaleform::Render::Text::Paragraph*>(result)->Text_pText;
         value5 = value3 - 1;
         if (value4 != 0 && (unsigned __int64)value5 < (unsigned __int64)value3) {
             ptr2 = value4 + (value5 << 1);

@@ -2391,7 +2391,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
                     if (value4 != 0) {
                         BSShaderUtil_PrepareObjectWithNoLightingRecurse(value4);
                     }
-                    value5 = *(unsigned short*)(ptr2 + 0x132);
+                    value5 = reinterpret_cast<NiNode*>(ptr2)->m_kChildren.m_usSize;
                     ++index;
                 } while (index < value5);
             }

@@ -84,6 +84,14 @@ bool SummonCreatureEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x140c851c0  game/magic/SummonCreatureEffect.cpp:399
 namespace ns_SummonCreatureEffect_ctor {
+struct SummonCreatureEffect
+{
+    char pad0[0xB0];
+    uint32_t hSummonedCreature; // +0xB0
+    char padB4[0x4];
+    char* spSummonVisual; // +0xB8
+};
+
 void ActiveEffect_ctor(char*);
 extern char SummonCreatureEffect_vftable[];
 extern float NiPoint3_ZERO;
@@ -95,8 +103,8 @@ char* SummonCreatureEffect_ctor(char* self)
 {
     ActiveEffect_ctor(self);
     *reinterpret_cast<char**>(self) = SummonCreatureEffect_vftable;
-    *reinterpret_cast<uint32_t*>((self + 0xB0)) = 0;
-    *reinterpret_cast<char**>((self + 0xB8)) = 0;
+    reinterpret_cast<SummonCreatureEffect*>(self)->hSummonedCreature = 0;
+    reinterpret_cast<SummonCreatureEffect*>(self)->spSummonVisual = 0;
     *reinterpret_cast<uint16_t*>((self + 0xC0)) = static_cast<uint16_t>(0);
     *((self + 0xC2)) = static_cast<uint8_t>(0);
     *reinterpret_cast<float*>((self + 0x98)) = NiPoint3_ZERO;
@@ -147,12 +155,18 @@ void SummonCreatureEffect_dtor(ActiveEffect *self) // SummonCreatureEffect::~Sum
 }   // namespace ns_SummonCreatureEffect_dtor
 
 // @f4 0x140c852c0  game/magic/SummonCreatureEffect.cpp:412
+struct SummonCreatureEffect
+{
+    char pad0[0xB8];
+    char* spSummonVisual; // +0xB8
+};
+
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SummonCreatureEffect_ClearTargetImpl(char* self)
 {
-    char* summonVisual = *reinterpret_cast<char**>((self + 0xB8));
+    char* summonVisual = reinterpret_cast<SummonCreatureEffect*>(self)->spSummonVisual;
     if (summonVisual != 0) {
         *reinterpret_cast<char**>((summonVisual + 0x30)) = 0;
     }

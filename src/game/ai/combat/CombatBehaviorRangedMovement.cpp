@@ -727,6 +727,12 @@ void CombatBehaviorMaintainOptimalRange::Enter()
 
 // @f4 0x14118cc40  game/ai/combat/CombatBehaviorRangedMovement.cpp:755
 namespace ns_CombatBehaviorMaintainOptimalRange_SaveGame {
+struct BGSSaveFormBuffer
+{
+    char pad0[0x14];
+    unsigned int iBufferPosition; // +0x14
+};
+
 struct CombatBehaviorMaintainOptimalRange
 {
     char pad0[0x10];
@@ -747,7 +753,7 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apS
     const float value521 = pCombatBehaviorMaintainOptimalRange->TargetLocation_x;
     const float value571 = pCombatBehaviorMaintainOptimalRange->TargetLocation_y;
     const float value621 = pCombatBehaviorMaintainOptimalRange->TargetLocation_z;
-    const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t bufferPosition = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer)->iBufferPosition;
     const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((bufferPosition + 12) <= bufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 12));
@@ -5686,6 +5692,11 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement
 
 // @f4 0x141194260  game/ai/combat/CombatBehaviorTreeNode.inl:107
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget {
+struct CombatBehaviorThread
+{
+    __int64 Stack_pBuffer; // +0x0
+};
+
 typedef float (*Callback)(__int64);
 extern float fCombatCheckRangedTargetInitialUpdateTime_uValue_str;
 extern float AITimer_fTimer;
@@ -5702,13 +5713,13 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget(__int64
     CombatBehaviorStack_CheckBuffer(apThread, value);
     unsigned int oldStackSize = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = value;
-    __int64 ptr = oldStackSize + *(__int64*)apThread;
+    __int64 ptr = oldStackSize + reinterpret_cast<CombatBehaviorThread*>(apThread)->Stack_pBuffer;
     if (ptr != 0) {
         CombatBehaviorIdle_ctor(ptr, ((Callback)*(__int64*)(obj + 0x28))(CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(obj + 48)));
         *(int*)(ptr + 8) = -8388609;
         *(int*)(ptr + 0xc) = -8388609;
     }
-    __int64 ptr2 = (unsigned int)*(int *)&((fields::CombatBehaviorThread *)apThread)->uiStackPosition + *(__int64*)apThread;
+    __int64 ptr2 = (unsigned int)*(int *)&((fields::CombatBehaviorThread *)apThread)->uiStackPosition + reinterpret_cast<CombatBehaviorThread*>(apThread)->Stack_pBuffer;
     CombatBehaviorMovementIdle_Enter(ptr2);
     if (*(int*)(CombatBehaviorController_pCurrentThread + 0x14c) == 1) {
         f = fCombatCheckRangedTargetInitialUpdateTime_uValue_str;

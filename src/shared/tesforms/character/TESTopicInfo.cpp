@@ -4757,12 +4757,18 @@ void TESTopicInfo_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndSt
 
 // @f4 0x140623100  shared/tesforms/character/TESTopicInfo.cpp:1758
 namespace ns_TESTopicInfo_CloneResponseList {
+struct TESTopicInfo
+{
+    char pad0[0x30];
+    uint64_t pDataInfo; // +0x30
+};
+
 uint64_t ResponseListWrapper_CopyResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t TESTopicInfo_GetResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWrapper, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t dataInfo = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t dataInfo = reinterpret_cast<TESTopicInfo*>(self)->pDataInfo;
     if (dataInfo != 0) {
         return TESTopicInfo_GetResponseList(dataInfo, aResponseListWrapper, arg3, arg4);
     }

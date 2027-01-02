@@ -2455,11 +2455,17 @@ namespace BSAttachTechniques { class BSAttachTechnique; }
 template void BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::NoOpFunctor(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x140175620  shared/misc/BGSAttachTechniques.cpp:704
+struct RefAttachTechniqueInput
+{
+    char pad0[0x30];
+    uint64_t pHavokWorld; // +0x30
+};
+
 uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
 
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
-    const uint64_t havokWorld = *reinterpret_cast<const uint64_t*>(arData + 0x30);
+    const uint64_t havokWorld = reinterpret_cast<RefAttachTechniqueInput*>(arData)->pHavokWorld;
     if (havokWorld != 0) {
         const uint64_t attaching = *reinterpret_cast<const uint64_t*>(arData + 0x10);
         bhkWorld_AddObjects(havokWorld, attaching, 1, 0, *reinterpret_cast<const uint32_t*>(arData + 0x38), 0, 0);

@@ -3439,6 +3439,11 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorEquipContext(int64_t 
 
 // @f4 0x1410dead0  game/ai/combat/CombatBehaviorTreeNode.inl:119
 namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel {
+struct CombatBehaviorThread
+{
+    int64_t Stack_pBuffer; // +0x0
+};
+
 void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *self,uint8_t *a1);
 
 uint64_t CombatBehaviorController_GetCurrentCombatInventory();
@@ -3456,7 +3461,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *se
     ((CombatBehaviorStack *)(apThread))->CheckBuffer(stack_uiSize + 0x28U);
     uint32_t stack_uiSize2 = ((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     ((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = stack_uiSize + 0x28U;
-    uint8_t *this_00 = (uint8_t *)((uint64_t)stack_uiSize2 + *(int64_t *)apThread);
+    uint8_t *this_00 = (uint8_t *)((uint64_t)stack_uiSize2 + reinterpret_cast<CombatBehaviorThread*>(apThread)->Stack_pBuffer);
     if (this_00 != nullptr) {
         w_v3.v = *(uint32_t *)(self + 0x30);
         currentCombatInventory = CombatBehaviorController_GetCurrentCombatInventory();
@@ -3466,7 +3471,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *se
         *(uint32_t *)(this_00 + 0x18) = w_v3.v;
         *(uint32_t *)(this_00 + 0x20) = v5;
     }
-    ((CombatBehaviorSpawnParallel *)((uint8_t *)((uint64_t)((fields::CombatBehaviorThread *)apThread)->uiStackPosition + *(int64_t *)apThread)))->Enter();
+    ((CombatBehaviorSpawnParallel *)((uint8_t *)((uint64_t)((fields::CombatBehaviorThread *)apThread)->uiStackPosition + reinterpret_cast<CombatBehaviorThread*>(apThread)->Stack_pBuffer)))->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel
 

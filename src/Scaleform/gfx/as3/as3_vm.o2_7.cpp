@@ -19423,6 +19423,21 @@ void VM::exec_inclocal_i(unsigned long index) {
 
 // @f4 0x1420e7ab0  Scaleform/gfx/as3/as3_codeexecute.cpp:1274
 namespace ns_Scaleform_GFx_AS3_VM_exec_increment {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0x40];
+    uint64_t OpStack_pCurrent; // +0x40
+};
+}
+}
+}
+
 uint64_t Scaleform_GFx_AS3_Value_Convert2NumberInline(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetNumber(uint64_t, double);
 
@@ -19430,7 +19445,7 @@ void Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
 {
     uint8_t outputValue1;
     double outputValue2;
-    const uint64_t current = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    const uint64_t current = reinterpret_cast<Scaleform::GFx::AS3::VM*>(self)->OpStack_pCurrent;
     Scaleform_GFx_AS3_Value_Convert2NumberInline(current, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     if (outputValue1 == 0) {
         return;

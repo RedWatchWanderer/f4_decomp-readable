@@ -1270,17 +1270,25 @@ void ThirdPersonState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ThirdPersonState_SaveGame
 
 // @f4 0x1412529a0  game/ai/camera/ThirdPersonState.cpp:1257
+struct ThirdPersonState
+{
+    char pad0[0x60];
+    uint32_t TargetShoulderOffset_x; // +0x60
+    char pad64[0x84];
+    uint32_t fTargetZoomOffset; // +0xE8
+};
+
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
 void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    *reinterpret_cast<uint32_t*>(self + 0x6c) = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    *reinterpret_cast<uint32_t*>(self + 0x6c) = reinterpret_cast<ThirdPersonState*>(self)->TargetShoulderOffset_x;
     *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(self + 0x64);
     *reinterpret_cast<uint32_t*>(self + 0x74) = *reinterpret_cast<const uint32_t*>(self + 0x68);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xe8, 4, 4);
-    *reinterpret_cast<uint32_t*>(self + 0xec) = *reinterpret_cast<const uint32_t*>(self + 0xe8);
+    *reinterpret_cast<uint32_t*>(self + 0xec) = reinterpret_cast<ThirdPersonState*>(self)->fTargetZoomOffset;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);

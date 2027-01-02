@@ -850,6 +850,17 @@ void* hkbCharacter::getLuaState()
 
 // @f4 0x14187f0a0  Havok/behavior/behavior/character/hkbCharacter.cpp:171
 namespace ns_hkbCharacter_clearUnsupportedBits {
+struct hkbCharacterData
+{
+    char pad0[0x30];
+    int64_t m_characterControllerSetup_m_controllerCinfo; // +0x30
+    char pad38[0x60];
+    int64_t m_footIkDriverInfo; // +0x98
+    int64_t m_handIkDriverInfo; // +0xA0
+    char padA8[0x10];
+    int64_t m_mirroredSkeletonInfo; // +0xB8
+};
+
 extern void hkbCharacter_ensureDriversSupportCapabilities(uint64_t, uint64_t);
 
 void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool ensureDriverSupport)
@@ -864,16 +875,16 @@ void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool 
     *capabilities &= 0xffffffa5;
   }
   else {
-    if (*(int64_t *)(value1 + 0x30) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_characterControllerSetup_m_controllerCinfo == 0) {
       *capabilities &= 0xffffffef;
     }
-    if (*(int64_t *)(value1 + 0x98) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_footIkDriverInfo == 0) {
       *capabilities &= 0xffffffbf;
     }
-    if (*(int64_t *)(value1 + 0xa0) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_handIkDriverInfo == 0) {
       *capabilities &= 0xfffffff7;
     }
-    if (*(int64_t *)(value1 + 0xb8) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_mirroredSkeletonInfo == 0) {
       *capabilities &= 0xfffffffd;
     }
   }

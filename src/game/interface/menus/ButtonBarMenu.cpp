@@ -735,6 +735,12 @@ ButtonBarMenu::ButtonBarMenu()
 }   // namespace ns_ButtonBarMenu_ctor
 
 // @f4 0x140b05de0  game/interface/menus/ButtonBarMenu.cpp:89
+struct ButtonHintDataVector
+{
+    char pad0[0x18];
+    unsigned __int64 DataAux; // +0x18
+};
+
 uint64_t BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(uint64_t, uint32_t, float);
 uint64_t ButtonHintDataVector_SetSourceButtons(uint64_t, uint64_t);
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
@@ -759,7 +765,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     localState1.value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     localState1.value3 = value10;
-    localState1.value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    localState1.value4 = reinterpret_cast<ButtonHintDataVector*>(value1)->DataAux;
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     if ((static_cast<uint8_t>((value14 >> 6)) & 1) == 0) {
         const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x90);

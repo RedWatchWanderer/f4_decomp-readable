@@ -54,6 +54,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "types/CombatDelegateBase.h"
+#include "types/CombatBlackboard.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -2007,7 +2008,7 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
             void* v1023 = reinterpret_cast<Actor*>(pObject)->pCombatController;
             if (v1023 != 0) {
                 void* v1025 = *(void**)((char*)v1023 + 0x58);
-                *(int*)((char*)v1025 + 0x48) &= ~CombatBlackboardDisableMovementRequestFlag_uiFlag;
+                reinterpret_cast<CombatBlackboard*>(v1025)->uiFlags &= ~CombatBlackboardDisableMovementRequestFlag_uiFlag;
             }
         }
     }

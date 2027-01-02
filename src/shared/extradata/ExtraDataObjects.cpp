@@ -6493,6 +6493,12 @@ ExtraEditorRef3DData::ExtraEditorRef3DData() : BSExtraData(0x4a), m_spData3D(0),
 
 // @f4 0x1400bcfb0  shared/extradata/ExtraDataObjects.cpp:2999
 namespace ns_ExtraEditorRef3DData_dtor {
+struct BSLines
+{
+    char pad0[0x28];
+    int64_t* m_pkParent; // +0x28
+};
+
 extern uint8_t BSExtraData_vftable;
 extern uint8_t ExtraEditorRef3DData_vftable;
 
@@ -6526,7 +6532,7 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
     }
     v2 = *(int64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject;
     if (v2 != 0) {
-        v3 = *(int64_t **)(v2 + 0x28);
+        v3 = reinterpret_cast<BSLines*>(v2)->m_pkParent;
         if (v3 != nullptr) {
             ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
         }

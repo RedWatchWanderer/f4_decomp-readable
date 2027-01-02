@@ -1355,6 +1355,18 @@ void* AllocEngine::allocBitSet(unsigned __int64 size, unsigned __int64 alignSize
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocBitSet
 
 // @f4 0x1422f5750  Scaleform/kernel/heappt/HeapPT_AllocEngine.cpp:490
+namespace Scaleform
+{
+namespace Heap
+{
+struct HeapSegment
+{
+    char pad0[0x20];
+    unsigned __int64 UseCount; // +0x20
+};
+}
+}
+
 int64_t Scaleform_HeapPT_AllocBitSet2_Alloc(uint64_t *a1, uint64_t a2, int64_t *a3);
 uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(layout::HeapPT_AllocEngine* a1);
 int64_t Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(layout::HeapPT_AllocEngine* a1, int64_t a2, uint64_t a3, uint64_t a4, char *a5);
@@ -1367,7 +1379,7 @@ int64_t Scaleform_HeapPT_AllocEngine_allocBitSet_2(layout::HeapPT_AllocEngine* s
   do {
     int64_t alloc = Scaleform_HeapPT_AllocBitSet2_Alloc((uint64_t *)(&self->Allocator), size, &seg);
     if (alloc != 0) {
-      ++*(int64_t *)(seg + 0x20);
+      ++reinterpret_cast<Scaleform::Heap::HeapSegment*>(seg)->UseCount;
       return alloc;
     }
     uint64_t mask = self->MinAlignMask;

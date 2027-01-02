@@ -3535,6 +3535,17 @@ void* QHUDRainRenderer()
 
 // @f4 0x14127d9a0  game/interface/menus/HUDMenu.cpp:277
 namespace ns_PowerArmorHUDUtils_InitPAHUDActorValuePointers {
+struct ActorValue
+{
+    char pad0[0x198];
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION; // +0x198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION; // +0x1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION; // +0x1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION; // +0x1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION; // +0x1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION; // +0x1C0
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint64_t PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue;
 extern "C" uint64_t PowerArmorHUDUtils_powerArmorHUDStatusA_1_pActorValue;
@@ -3546,17 +3557,17 @@ extern "C" uint64_t PowerArmorHUDUtils_powerArmorHUDStatusA_5_pActorValue;
 extern "C" void PowerArmorHUDUtils_InitPAHUDActorValuePointers()
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue = *reinterpret_cast<uint64_t*>(p + 0x198);
+    PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_HEAD_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    PowerArmorHUDUtils_powerArmorHUDStatusA_1_pActorValue = *reinterpret_cast<uint64_t*>(p + 0x1A0);
+    PowerArmorHUDUtils_powerArmorHUDStatusA_1_pActorValue = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_TORSO_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    PowerArmorHUDUtils_powerArmorHUDStatusA_2_pActorValue = *reinterpret_cast<uint64_t*>(p + 0x1A8);
+    PowerArmorHUDUtils_powerArmorHUDStatusA_2_pActorValue = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_LEFT_ARM_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    PowerArmorHUDUtils_powerArmorHUDStatusA_3_pActorValue = *reinterpret_cast<uint64_t*>(p + 0x1B0);
+    PowerArmorHUDUtils_powerArmorHUDStatusA_3_pActorValue = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_RIGHT_ARM_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    PowerArmorHUDUtils_powerArmorHUDStatusA_4_pActorValue = *reinterpret_cast<uint64_t*>(p + 0x1B8);
+    PowerArmorHUDUtils_powerArmorHUDStatusA_4_pActorValue = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_LEFT_LEG_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    PowerArmorHUDUtils_powerArmorHUDStatusA_5_pActorValue = *reinterpret_cast<uint64_t*>(p + 0x1C0);
+    PowerArmorHUDUtils_powerArmorHUDStatusA_5_pActorValue = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_RIGHT_LEG_CONDITION;
 }
 }   // namespace ns_PowerArmorHUDUtils_InitPAHUDActorValuePointers
 

@@ -209,12 +209,18 @@ void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContex
 
 // @f4 0x1406e8400  shared/ai/BGSProcedureLockUnlock.cpp:139
 namespace ns_BGSProcedureLock_InitExecState {
+struct BGSProcessContext
+{
+    char pad0[0x8];
+    uint64_t rExecState; // +0x8
+};
+
 uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BGSProcedureBase_ParameterArray_GetParam_2(uint64_t, uint32_t, uint64_t);
 
 void BGSProcedureLock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t execState = reinterpret_cast<BGSProcessContext*>(arContext)->rExecState;
     BGSProcedureBase_AllocateLocation(self, arContext, 0, execState + 0x8);
     *reinterpret_cast<uint8_t*>(execState + 0x10) = 1;
     const uint64_t params = *reinterpret_cast<const uint64_t*>(arContext);

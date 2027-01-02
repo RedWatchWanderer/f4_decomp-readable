@@ -1129,7 +1129,7 @@ struct PlayerCharacter {
     int GetNumberActorsInCombat();
 };
 
-int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? *(int*)(pCombatGroup + 0x18) : 0; }
+int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? reinterpret_cast<fields::CombatGroup*>(pCombatGroup)->TargetArray_iSize : 0; }
 }   // namespace ns_PlayerCharacter_GetNumberActorsInCombat
 
 // @f4 0x140efe5b0  game/ai/PlayerCharacter_Combat.cpp:1071

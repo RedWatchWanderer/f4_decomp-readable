@@ -11127,7 +11127,7 @@ found:
     if (!slot)
         goto notfound;
 
-    uint32_t valueType = *(uint32_t*)value & 0xf;
+    uint32_t valueType = value->t & 0xf;
     if (valueType)
     {
         uint8_t slotType = slot->m_type;

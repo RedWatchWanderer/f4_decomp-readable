@@ -40,6 +40,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "TESForm.h"
 
 // @f4 0x14016c090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -735,7 +736,7 @@ int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(lambda_e7548c45* self
   uint64_t value2;
 
   arEquippedItem = (int64_t *)*arEquippedItem;
-  if (*(char *)((int64_t)arEquippedItem + 0x1a) == *(char *)self->aeFormType) {
+  if (reinterpret_cast<char&>(reinterpret_cast<TESForm*>(arEquippedItem)->cFormType) == *(char *)self->aeFormType) {
     value1 = self->arFunctor->arFunctor;
     value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1->arTag));
     *(uint64_t *)value1->psound = value2;

@@ -170,6 +170,12 @@ PatrolActorPackageData::PatrolActorPackageData()
 
 // @f4 0x140f574f0  game/ai/custompackages/PatrolPackage.cpp:40
 namespace ns_PatrolActorPackageData_dtor {
+struct TESDataHandler
+{
+    char pad0[0x100D];
+    char bClearingData; // +0x100D
+};
+
 extern uint8_t PatrolActorPackageData_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -182,7 +188,7 @@ extern void BSTArrayHeapAllocator_dtor(uint64_t);
 void PatrolActorPackageData_dtor(uint64_t *self)
 {
   *self = reinterpret_cast<uint64_t>(PatrolActorPackageData_vftable);
-  if (*(char *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == '\0') {
+  if (reinterpret_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->bClearingData == '\0') {
     PatrolActorPackageData_ClearReservedPatrolRef();
   }
   if (self[3] != 0) {

@@ -9057,7 +9057,7 @@ Scaleform_GFx_ASString* Scaleform_GFx_AS3_InstanceTraits_fl_String_StringSubstri
         p = Scaleform_GFx_ASConstString_SubstringNode(self, start, start + length);
     }
     result->pNode = p;
-    ++*(int*)((uint8_t*)p + 0x18);
+    ++reinterpret_cast<Scaleform::GFx::ASStringNode*>(p)->RefCount;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_StringSubstring
@@ -10328,6 +10328,21 @@ namespace GFx
 {
 namespace AS3
 {
+struct VMAppDomain
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
 struct VM
 {
     char pad0[0x1A0];
@@ -10422,7 +10437,7 @@ void Scaleform_GFx_AS3_Classes_fl_Domain_currentDomainGet(uint8_t* self, uint8_t
         frameAppDomain = Scaleform_GFx_AS3_VM_GetFrameAppDomain((uint8_t*)t4);
         *(uint64_t*)(alloc + 0x40) = (uint64_t)frameAppDomain;
         if ((uint64_t)frameAppDomain != (uint64_t)0) {
-            *(uint32_t*)(frameAppDomain + 0x20) = ((*(uint32_t*)(frameAppDomain + 0x20) + 1) & 0x8fbfffffu);
+            reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(frameAppDomain)->RefCount = ((reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(frameAppDomain)->RefCount + 1) & 0x8fbfffffu);
             v0 = frameAppDomain;
         } else {
             v0 = 0;

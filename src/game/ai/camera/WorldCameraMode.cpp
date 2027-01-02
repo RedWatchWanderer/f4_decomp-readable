@@ -488,6 +488,18 @@ void WorldCameraMode_DoCameraMoveTransition()
 
 // @f4 0x140840fa0  game/ai/camera/WorldCameraMode.cpp:369
 namespace ns_WorldCameraMode_UndoCameraMoveTransition {
+struct PlayerRegionState
+{
+    char pad0[0x48];
+    uint64_t MyData_pLastKnownWeatherRegion; // +0x48
+};
+
+struct TES
+{
+    char pad0[0x98];
+    uint8_t* pSky; // +0x98
+};
+
 class Sky;
 class WorldCameraMode;
 class Sky {
@@ -540,12 +552,12 @@ void WorldCameraMode::UndoCameraMoveTransition()
         }
         BGSTerrainChunk::SetMapMode(false);
         BGSDistantObjectBlock::SetMapMode(false);
-        self = *(uint8_t **)(tes + 0x98);
+        self = reinterpret_cast<TES*>(tes)->pSky;
         if (self != nullptr) {
             ((Sky *)(self))->PerformWeatherStateOp((Sky::WeatherStateOperation)(1));
             {
                 uint64_t saved = WorldCameraMode_pPreviousRegion;
-                *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48) = saved;
+                reinterpret_cast<PlayerRegionState*>(BSTSingletonSDMBase_pinstanceS_PlayerRegionState)->MyData_pLastKnownWeatherRegion = saved;
             }
             {
                 uint8_t mode = WorldCameraMode_bPreviousUnderwater;

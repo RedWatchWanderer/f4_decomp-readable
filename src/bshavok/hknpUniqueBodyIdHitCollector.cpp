@@ -258,7 +258,7 @@ Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* _
     (&apArg1->m_next)[0] = (void*)(value & 0xfffffffffffffffc);
     apArg1->m_object = object;
     uintptr_t low = *(uint32_t*)_slots & 3;
-    *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = low | (uintptr_t)apArg1;
     apArg1->m0 = hkSignal2_Slot_vftable_hknpBodyId;
     return apArg1;
 }

@@ -2148,6 +2148,20 @@ void Scaleform_Render_Renderer2DImpl_OnHALEvent(Renderer2DImpl* self, int type) 
 
 // @f4 0x142325400  Scaleform/render/Renderer2DImpl.cpp:115
 namespace ns_Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam {
+namespace Scaleform
+{
+namespace Render
+{
+struct Renderer2DImpl
+{
+    char pad0[0x50];
+    uint64_t pHal; // +0x50
+    char pad58[0xD88];
+    unsigned int mGlyphCacheParam_TextureWidth; // +0xDE0
+};
+}
+}
+
 class HAL {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2160,7 +2174,7 @@ uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint64_t param)
 {
-    *reinterpret_cast<uint32_t*>(self + 0xde0) = *reinterpret_cast<const uint32_t*>(param);
+    reinterpret_cast<Scaleform::Render::Renderer2DImpl*>(self)->mGlyphCacheParam_TextureWidth = *reinterpret_cast<const uint32_t*>(param);
     *reinterpret_cast<uint32_t*>(self + 0xde4) = *reinterpret_cast<const uint32_t*>(param + 0x4);
     *reinterpret_cast<uint32_t*>(self + 0xde8) = *reinterpret_cast<const uint32_t*>(param + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0xdec) = *reinterpret_cast<const uint32_t*>(param + 0xc);
@@ -2174,7 +2188,7 @@ void Scaleform_Render_Renderer2DImpl_SetGlyphCacheParam(uint64_t self, uint64_t 
     *reinterpret_cast<uint32_t*>(self + 0xe0c) = *reinterpret_cast<const uint32_t*>(param + 0x2c);
     *reinterpret_cast<uint32_t*>(self + 0xe10) = *reinterpret_cast<const uint32_t*>(param + 0x30);
     *reinterpret_cast<uint32_t*>(self + 0xe14) = *reinterpret_cast<const uint32_t*>(param + 0x34);
-    const uint64_t callResult1 = reinterpret_cast<HAL*>(*reinterpret_cast<const uint64_t*>(self + 0x50))->IsInitialized();
+    const uint64_t callResult1 = reinterpret_cast<HAL*>(reinterpret_cast<Scaleform::Render::Renderer2DImpl*>(self)->pHal)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }

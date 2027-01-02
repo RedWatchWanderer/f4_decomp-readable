@@ -3651,6 +3651,15 @@ int AssetVisitor::BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_F
 namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack {
 namespace BSScript
 {
+struct Stack
+{
+    char pad0[0x80];
+    unsigned int uiStackID; // +0x80
+};
+}
+
+namespace BSScript
+{
 namespace Internal
 {
 struct SuspendedStack
@@ -3671,7 +3680,7 @@ uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedS
         return BSContainer::Continue;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
+    uint32_t outputValue1 = reinterpret_cast<BSScript::Stack*>(value1)->uiStackID;
     BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(value4, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2);
     BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, *reinterpret_cast<const uint64_t*>(arg1 + 0x8));

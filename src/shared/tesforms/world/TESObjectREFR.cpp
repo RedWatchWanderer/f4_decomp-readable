@@ -19267,7 +19267,7 @@ extern "C" bool TESObjectREFR_ShouldAttachLightsFor3D()
             } else {
                 void* rax = obj->pLoadedData;
                 if (rax != nullptr) {
-                    *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(rax) + 0x20) |= 0x4000;
+                    reinterpret_cast<LOADED_REF_DATA*>(rax)->iFlags |= 0x4000;
                 }
             }
         }

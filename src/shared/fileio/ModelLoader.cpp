@@ -3249,6 +3249,12 @@ unsigned int GetExternalCountCallback()
 }   // namespace ns_GetExternalCountCallback
 
 // @f4 0x1400e6910  shared/fileio/ModelLoader.cpp:1727
+struct ModelLoader
+{
+    char pad0[0x1300];
+    uint8_t* pBackgroundProcessThread; // +0x1300
+};
+
 struct BackgroundProcessThread
 {
     char pad0[0x40];
@@ -3268,7 +3274,7 @@ __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(
 // src: reasoned name
 void WaitForWorkerThread()
 {
-    uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
+    uint8_t* worker = reinterpret_cast<ModelLoader*>(BSTSingletonSDMBase_pinstanceS_ModelLoader)->pBackgroundProcessThread;
     uint32_t threadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (threadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
@@ -3287,7 +3293,7 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 // src: reasoned name
 void SignalWorkerFromOtherThread()
 {
-    uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
+    uint8_t* worker = reinterpret_cast<ModelLoader*>(BSTSingletonSDMBase_pinstanceS_ModelLoader)->pBackgroundProcessThread;
     uint32_t workerThreadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (workerThreadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);

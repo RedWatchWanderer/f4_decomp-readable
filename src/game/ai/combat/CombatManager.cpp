@@ -1930,7 +1930,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
             v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(v1008);
-                if ((unsigned int)*(int*)((char*)(v1014) + 48) > v1015) {
+                if ((unsigned int)reinterpret_cast<fields::CombatGroup*>(v1014)->MemberArray_iSize > v1015) {
                     do {
                         v1016 = v1015;
                         t4 = v1016 << 1;
@@ -2017,7 +2017,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
             v1012 = *(__int64*)((char*)(v1010) + (v1011)*8);
             if (v1012 != (__int64)0) {
                 v1013 = (unsigned int)(v1007);
-                if ((unsigned int)*(int*)((char*)(v1012) + 48) > v1013) {
+                if ((unsigned int)reinterpret_cast<fields::CombatGroup*>(v1012)->MemberArray_iSize > v1013) {
                     do {
                         v1014 = v1013;
                         t4 = v1014 << 1;

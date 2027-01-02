@@ -8,6 +8,17 @@
 #include "types/BSMagicShaderParticles.h"
 
 // @f4 0x1401cc790  shared/misc/BSMagicShaderParticles.cpp:156
+struct BSFadeNode
+{
+    char pad0[0x108];
+    uint64_t m_uFlags; // +0x108
+    char pad110[0x90];
+    uint32_t fCurrentFade; // +0x1A0
+    uint32_t fCurrentDecalFade; // +0x1A4
+    char pad1A8[0xC];
+    uint32_t fPreviousMaxA; // +0x1B4
+};
+
 extern uint8_t MSParticleRootName;
 extern uint8_t BSXFlags_TagS;
 void BSMagicShaderParticles_Update3D(uint8_t *, uint8_t *);
@@ -51,10 +62,10 @@ void BSMagicShaderParticles_Apply_NiNode(uint8_t *self,uint8_t *apNode,uint32_t 
         if (bit_14(*(uint64_t *)(spParticlesRoot_m_pObject3 + 0x21))) {
             v3 = (int64_t)((NiNode *)spParticlesRoot_m_pObject3)->IsFadeNode();
             if (v3 != 0) {
-                *(uint32_t *)(v3 + 0x1b4) = 0x3f800000;
-                *(uint32_t *)(v3 + 0x1a4) = 0x3f800000;
-                *(uint32_t *)(v3 + 0x1a0) = 0x3f800000;
-                set_bit37(*(uint64_t *)(v3 + 0x108));
+                reinterpret_cast<BSFadeNode*>(v3)->fPreviousMaxA = 0x3f800000;
+                reinterpret_cast<BSFadeNode*>(v3)->fCurrentDecalFade = 0x3f800000;
+                reinterpret_cast<BSFadeNode*>(v3)->fCurrentFade = 0x3f800000;
+                set_bit37(reinterpret_cast<BSFadeNode*>(v3)->m_uFlags);
             }
         }
         BSMagicShaderParticles_Update3D(self,apNode);

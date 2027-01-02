@@ -2236,6 +2236,15 @@ NotifyControl GameVM::ProcessEvent(const TESUniqueIDChangeEvent& arEvt, EventSou
 
 // @f4 0x141373ab0  game/script/BGSGameVM.cpp:1665
 namespace ns_GameVM_SaveGame {
+namespace BSStorageDefs
+{
+struct StreamBuffer
+{
+    char pad0[0x10];
+    uint16_t* pHead; // +0x10
+};
+}
+
 class BSStorage;
 class GameVM;
 namespace BSStorageDefs {
@@ -2313,7 +2322,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
                 EVar6 = ((uint32_t)(((BSStorage *)(arStorage))->PrepareStreamBuffer(2)));
                 if (EVar6 == 0) {
                     v3 = *(int64_t *)(arStorage + 0x10);
-                    **(uint16_t **)(v3 + 0x10) = home_18;
+                    *reinterpret_cast<BSStorageDefs::StreamBuffer*>(v3)->pHead = home_18;
                     v2 = (int64_t *)(v3 + 0x10);
                     *v2 += 2;
                     return;

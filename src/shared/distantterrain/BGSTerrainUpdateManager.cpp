@@ -470,6 +470,12 @@ char BGSQueuedTerrainInitialLoad_QReady(QueuedTerrainInitialLoad* self)
 
 // @f4 0x1407c8a30  shared/distantterrain/BGSTerrainUpdateManager.cpp:355
 namespace ns_BGSQueuedTerrainInitialLoad_Perform {
+struct BGSTerrainNode
+{
+    char pad0[0x38];
+    uint64_t pParent; // +0x38
+};
+
 struct BGSQueuedTerrainInitialLoad
 {
     char pad0[0x8];
@@ -489,7 +495,7 @@ void BGSQueuedTerrainInitialLoad_Perform(uint64_t self)
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) & 0xffffffe5u);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) | 4);
     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t parent = *reinterpret_cast<const uint64_t*>(value551 + 0x38);
+    const uint64_t parent = reinterpret_cast<BGSTerrainNode*>(value551)->pParent;
     if (parent == 0) {
         return;
     } else {

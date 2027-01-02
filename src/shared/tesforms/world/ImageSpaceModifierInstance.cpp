@@ -631,6 +631,12 @@ void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* objec
 
 // @f4 0x140396f60  shared/tesforms/world/ImageSpaceModifierInstance.cpp:282
 namespace ns_ImageSpaceModifierInstanceForm_TriggerCrossFade {
+struct ImageSpaceModifierInstanceForm
+{
+    char pad0[0x24];
+    unsigned int uiFlags; // +0x24
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -667,7 +673,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
     if (oldCurrentCrossFadeInstance != 0) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = oldCurrentCrossFadeInstance;
         *(int*)(oldCurrentCrossFadeInstance + 0x24) &= -3;
-        *(int*)(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance + 0x24) |= 4;
+        reinterpret_cast<ImageSpaceModifierInstanceForm*>(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->uiFlags |= 4;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }

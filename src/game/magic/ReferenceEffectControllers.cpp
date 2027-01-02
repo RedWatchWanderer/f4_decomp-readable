@@ -2364,7 +2364,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   if (l10 == 0) {
     return;
   }
-  if (*(short *)(l10 + 0x134) == 0) {
+  if (reinterpret_cast<NiNode*>(l10)->m_kChildren.m_usESize == 0) {
     return;
   }
   if ((*(uint8_t *)(*(int64_t *)&((fields::WeaponEnchantmentController *)self)->pShader + 0xeb) & 1) != 0) {

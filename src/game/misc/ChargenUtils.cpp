@@ -664,12 +664,18 @@ Part* BGSChargenUtils::BGSChargenUtils_GetWeight()
 
 // @f4 0x140cace60  game/misc/ChargenUtils.cpp:240
 namespace ns_BGSChargenUtils_SetWeight {
+struct BGSChargenUtils
+{
+    char pad0[0x60];
+    char* pTargetNPC; // +0x60
+};
+
 void TESNPC_SetMorphWeight(char*);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSChargenUtils_SetWeight(char* self)
 {
-    TESNPC_SetMorphWeight(*reinterpret_cast<char**>((self + 0x60)));
+    TESNPC_SetMorphWeight(reinterpret_cast<BGSChargenUtils*>(self)->pTargetNPC);
     reinterpret_cast<TESNPC*>(*reinterpret_cast<char**>((self + 0x60)))->AddChange(0x4000);
     *((self + 0x516)) = 0x1;
 }
@@ -4019,13 +4025,25 @@ void BGSChargenUtils::RandomizeFacialMorphSliders()
 
 // @f4 0x140caf880  game/misc/ChargenUtils.cpp:1154
 namespace ns_BGSChargenUtils_GetSkinToneColorCount {
+namespace BGSCharacterTint
+{
+namespace Template
+{
+struct Palette
+{
+    char pad0[0x40];
+    unsigned int ColorValuesA_iSize; // +0x40
+};
+}
+}
+
 struct BGSChargenUtils {
     char m_pad_0x0[0x350];
     char* pSkinToneCustomizationPalette;
     int GetSkinToneColorCount();
 };
 
-int BGSChargenUtils::GetSkinToneColorCount() { return pSkinToneCustomizationPalette ? *(int*)(pSkinToneCustomizationPalette + 0x40) : 0; }
+int BGSChargenUtils::GetSkinToneColorCount() { return pSkinToneCustomizationPalette ? reinterpret_cast<BGSCharacterTint::Template::Palette*>(pSkinToneCustomizationPalette)->ColorValuesA_iSize : 0; }
 }   // namespace ns_BGSChargenUtils_GetSkinToneColorCount
 
 // @f4 0x140caf8a0  game/misc/ChargenUtils.cpp:1161
@@ -6757,6 +6775,12 @@ int ChargenUtils_lambda_ee98ac1f_operator_call(Target** slot)
 
 // @f4 0x140cb18b0  game/misc/ChargenUtils.cpp:171
 namespace ns_CopyNPCFaceData {
+struct TESNPC
+{
+    char pad0[0x300];
+    char* pTintingData; // +0x300
+};
+
 void TESNPC_CopyMorphAndHeadDataFromNPC();
 char* Actor_GetNPC(char*);
 char* PlayerCharacter_FreeTintingData(char*, char*);
@@ -6769,7 +6793,7 @@ void CopyNPCFaceData(char* arCopyTo)
     TESNPC_CopyMorphAndHeadDataFromNPC();
     char* npc = Actor_GetNPC(pPlayer);
     if (arCopyTo == npc) {
-        char* oldTintingData = *reinterpret_cast<char**>((arCopyTo + 0x300));
+        char* oldTintingData = reinterpret_cast<TESNPC*>(arCopyTo)->pTintingData;
         char* player = pPlayer;
         if (oldTintingData != 0) {
             BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<char**>((player + 0xD00)), oldTintingData);
@@ -6783,6 +6807,12 @@ void CopyNPCFaceData(char* arCopyTo)
 
 // @f4 0x140cb1910  game/misc/ChargenUtils.cpp:187
 namespace ns_CopyNPCFaceDataToActor {
+struct TESNPC
+{
+    char pad0[0x300];
+    uint64_t pTintingData; // +0x300
+};
+
 uint64_t Actor_GetNPC(uint64_t);
 uint64_t TESNPC_CopyMorphAndHeadDataFromNPC(uint64_t, uint64_t);
 class TESActorBase {
@@ -6832,7 +6862,7 @@ uint8_t CopyNPCFaceDataToActor(uint64_t arCopyTo, uint64_t apNPCToCopyFrom)
             TESNPC_CopyMorphAndHeadDataFromNPC(callResult131, apNPCToCopyFrom);
             const uint64_t callResult491 = Actor_GetNPC(pPlayer);
             if (callResult131 == callResult491) {
-                const uint64_t oldTintingData = *reinterpret_cast<const uint64_t*>(callResult131 + 0x300);
+                const uint64_t oldTintingData = reinterpret_cast<TESNPC*>(callResult131)->pTintingData;
                 const uint64_t player = pPlayer;
                 if (oldTintingData != 0) {
                     BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(player + 0xd00), oldTintingData);

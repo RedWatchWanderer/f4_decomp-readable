@@ -2429,6 +2429,23 @@ int InventoryUserUIInterface_lambda_b2c7cb96_operator_call(Target** slot)
 
 // @f4 0x140af1700  game/interface/InventoryUserUIInterface.cpp:98
 namespace ns_InitResistanceActorValuePointers {
+struct ActorValue
+{
+    char pad0[0xA8];
+    uint64_t pDAMAGE_RESISTANCE; // +0xA8
+    char padB0[0xD8];
+    uint64_t pPOISON_RESISTANCE; // +0x188
+    char pad190[0x150];
+    uint64_t pFIRE_RESISTANCE; // +0x2E0
+    uint64_t pELECTRICAL_RESISTANCE; // +0x2E8
+    uint64_t pFROST_RESISTANCE; // +0x2F0
+    uint64_t pMAGIC_RESISTANCE; // +0x2F8
+    uint64_t pRAD_INGESTION_RESISTANCE; // +0x300
+    uint64_t pRAD_EXPOSURE_RESISTANCE; // +0x308
+    char pad310[0x8];
+    uint64_t pENERGY_RESISTANCE; // +0x318
+};
+
 extern uint64_t Resistances;
 extern uint64_t Resistances_1_pResistance;
 extern uint64_t Resistances_2_pResistance;
@@ -2443,23 +2460,23 @@ uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 void InitResistanceActorValuePointers(void)
 {
   int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances = *(uint64_t *)(instance + 0xa8);
+  Resistances = reinterpret_cast<ActorValue*>(instance)->pDAMAGE_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_1_pResistance = *(uint64_t *)(instance + 0x2e8);
+  Resistances_1_pResistance = reinterpret_cast<ActorValue*>(instance)->pELECTRICAL_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_2_pResistance = *(uint64_t *)(instance + 0x2f8);
+  Resistances_2_pResistance = reinterpret_cast<ActorValue*>(instance)->pMAGIC_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_3_pResistance = *(uint64_t *)(instance + 0x318);
+  Resistances_3_pResistance = reinterpret_cast<ActorValue*>(instance)->pENERGY_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_4_pResistance = *(uint64_t *)(instance + 0x300);
+  Resistances_4_pResistance = reinterpret_cast<ActorValue*>(instance)->pRAD_INGESTION_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_5_pResistance = *(uint64_t *)(instance + 0x308);
+  Resistances_5_pResistance = reinterpret_cast<ActorValue*>(instance)->pRAD_EXPOSURE_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_6_pResistance = *(uint64_t *)(instance + 0x2e0);
+  Resistances_6_pResistance = reinterpret_cast<ActorValue*>(instance)->pFIRE_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_7_pResistance = *(uint64_t *)(instance + 0x2f0);
+  Resistances_7_pResistance = reinterpret_cast<ActorValue*>(instance)->pFROST_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_8_pResistance = *(uint64_t *)(instance + 0x188);
+  Resistances_8_pResistance = reinterpret_cast<ActorValue*>(instance)->pPOISON_RESISTANCE;
 }
 }   // namespace ns_InitResistanceActorValuePointers
 

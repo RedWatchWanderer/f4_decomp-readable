@@ -334,6 +334,12 @@ void NavMeshSearchLOS::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNav
 }   // namespace ns_NavMeshSearchLOS_SetNodeData
 
 // @f4 0x14078b630  shared/pathfinding/searches/NavMeshSearchLOS.cpp:305
+struct NavMeshSearchLOS
+{
+    char pad0[0x1E0];
+    float fClosestNodeDistanceSquared; // +0x1E0
+};
+
 struct Point { volatile float x; volatile float y; volatile float z; };
 
 struct vc0 {
@@ -352,7 +358,7 @@ __forceinline void Help_1(float& v1048, float v1046, float& v1049, float v1047, 
 
 static inline bool Cond_1(float v1075, __int64 v1004)
 {
-    return !(v1075 >= *(float*)((char*)(v1004) + 480));
+    return !(v1075 >= reinterpret_cast<NavMeshSearchLOS*>(v1004)->fClosestNodeDistanceSquared);
 }
 
 static __forceinline void Help_2(float& v1068, float v1066, __int64 v1006, float& v1069, float v1065)
@@ -405,7 +411,7 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
             v1043 = v1040 * v1040;
             do {
                 v1046 = v1041 - *(float*)((char*)(v1029));
-                v1047 = v1042 - *(float*)((char*)(v1029) + 4);
+                v1047 = v1042 - reinterpret_cast<NiPoint3*>(v1029)->y;
                 Help_1(v1048, v1046, v1049, v1047, v1050);
                 if (v1050 < v1043) goto LocalL;
                 i = i + (unsigned int)1;

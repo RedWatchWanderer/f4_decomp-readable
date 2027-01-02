@@ -1897,6 +1897,17 @@ uint32_t PowerArmor_lambda_bce2b7a5_operator_call(VisitedItem* const& item)
 
 // @f4 0x1409d0430  game/ai/PowerArmor.cpp:113
 namespace ns_PowerArmor_ResetModLimbConditionActorValues {
+struct ActorValue
+{
+    char pad0[0x198];
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION; // +0x198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION; // +0x1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION; // +0x1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION; // +0x1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION; // +0x1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION; // +0x1C0
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint64_t pModLimbConditionActorValuesA;
 extern "C" uint64_t pModLimbConditionActorValuesA_1;
@@ -1908,17 +1919,17 @@ extern "C" uint64_t pModLimbConditionActorValuesA_5;
 extern "C" void PowerArmor_ResetModLimbConditionActorValues()
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA = *reinterpret_cast<uint64_t*>(p + 0x198);
+    pModLimbConditionActorValuesA = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_HEAD_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_1 = *reinterpret_cast<uint64_t*>(p + 0x1A0);
+    pModLimbConditionActorValuesA_1 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_TORSO_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_2 = *reinterpret_cast<uint64_t*>(p + 0x1A8);
+    pModLimbConditionActorValuesA_2 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_LEFT_ARM_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_3 = *reinterpret_cast<uint64_t*>(p + 0x1B0);
+    pModLimbConditionActorValuesA_3 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_RIGHT_ARM_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_4 = *reinterpret_cast<uint64_t*>(p + 0x1B8);
+    pModLimbConditionActorValuesA_4 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_LEFT_LEG_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_5 = *reinterpret_cast<uint64_t*>(p + 0x1C0);
+    pModLimbConditionActorValuesA_5 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_RIGHT_LEG_CONDITION;
 }
 }   // namespace ns_PowerArmor_ResetModLimbConditionActorValues
 
@@ -4299,6 +4310,14 @@ extern "C" int PowerArmor_lambda_6471e187_operator_call(lambda_6471e187* self, B
 
 // @f4 0x1409d3590  game/ai/PowerArmor.cpp:1536
 namespace ns_GetPowerArmorConditionProtectedByArmor {
+struct BGSBodyPart
+{
+    char pad0[0x100];
+    uint64_t Data_pActorValue; // +0x100
+    char pad108[0xD];
+    unsigned char Data_cType; // +0x115
+};
+
 extern uint8_t pModLimbConditionActorValuesA[];
 extern uint64_t TESObjectARMO_Protects(uint64_t, uint64_t, uint64_t);
 extern uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t, uint64_t);
@@ -4321,9 +4340,9 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
       return result;
     }
     value4 = BGSBodyPartData_GetBodyPart_ActorValueInfo(value2, (uint64_t)(*value5));
-    value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (uint64_t)(*(uint8_t *)(value4 + 0x115)));
+    value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (uint64_t)(reinterpret_cast<BGSBodyPart*>(value4)->Data_cType));
     if ((value4 != 0) &&
-       (value1 = (char)(TESObjectARMO_Protects(arArmor, *(uint64_t *)(value4 + 0x100), (uint64_t)(0))), value1 != '\0')) {
+       (value1 = (char)(TESObjectARMO_Protects(arArmor, reinterpret_cast<BGSBodyPart*>(value4)->Data_pActorValue, (uint64_t)(0))), value1 != '\0')) {
       result = *value5;
     }
     ++i;

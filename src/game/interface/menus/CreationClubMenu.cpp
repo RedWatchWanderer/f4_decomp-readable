@@ -8432,6 +8432,19 @@ void BSPlatform_BSCreation_dtor(BSCreation* owner)
 
 // @f4 0x140b5b440
 namespace ns_BSPlatform_BSLegalDocument_dtor {
+namespace BSPlatform
+{
+struct BSLegalDocument
+{
+    char pad0[0x8];
+    char* sInternalName_pString; // +0x8
+    char pad10[0x8];
+    char* sInternalType_pString; // +0x18
+    char pad20[0x8];
+    char* sInternalURL_pString; // +0x28
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8440,34 +8453,35 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSPlatform_BSLegalDocument_dtor(char* self)
 {
+    BSPlatform::BSLegalDocument* pBSLegalDocument = reinterpret_cast<BSPlatform::BSLegalDocument*>(self);
     char* value2 = *reinterpret_cast<char**>((self + 0x38));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    char* value5 = *reinterpret_cast<char**>((self + 0x28));
+    char* value5 = pBSLegalDocument->sInternalURL_pString;
     if (value5 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((self + 0x28)) = 0;
+        pBSLegalDocument->sInternalURL_pString = 0;
     }
-    char* value11 = *reinterpret_cast<char**>((self + 0x18));
+    char* value11 = pBSLegalDocument->sInternalType_pString;
     if (value11 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value11, false);
-        *reinterpret_cast<char**>((self + 0x18)) = 0;
+        pBSLegalDocument->sInternalType_pString = 0;
     }
-    char* value17 = *reinterpret_cast<char**>((self + 0x8));
+    char* value17 = pBSLegalDocument->sInternalName_pString;
     if (value17 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>((self + 0x8)) = 0;
+        pBSLegalDocument->sInternalName_pString = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_dtor

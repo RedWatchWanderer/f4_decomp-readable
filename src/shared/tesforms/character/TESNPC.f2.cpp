@@ -29,6 +29,12 @@
 #include "fields/TESNPC.h"
 
 // @f4 0x1405b4500  shared/tesforms/character/TESNPC.cpp:5991
+struct TESNPC
+{
+    char pad0[0x2F8];
+    __int64 pMorphSliderValues; // +0x2F8
+};
+
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -103,9 +109,9 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 } else {
                     v1030 = v1039;
                 }
-                *(__int64*)((char*)(self) + 760) = v1030;
+                reinterpret_cast<TESNPC*>(self)->pMorphSliderValues = v1030;
             }
-            v1045 = *(__int64*)((char*)(self) + 760) + (__int64)8;
+            v1045 = reinterpret_cast<TESNPC*>(self)->pMorphSliderValues + (__int64)8;
             BSCRC32_GenerateCRC_2((void *)(&lframe), (int)(v1005), (int)(0));
             v1059 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
             v1060 = *(__int64*)((char*)(v1045) + 32);

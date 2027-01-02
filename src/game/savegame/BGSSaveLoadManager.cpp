@@ -6666,6 +6666,16 @@ void BSScript_MergedBoundScript_dtor(MergedBoundScript* self)
 
 // @f4 0x140cf8470
 namespace ns_SavefileMetadata_dtor {
+struct SavefileMetadata
+{
+    char pad0[0x128];
+    char* PlayerName_pString; // +0x128
+    char pad130[0x8];
+    char* PlayerLocID_pString; // +0x138
+    char pad140[0x8];
+    char* PlayTime_pString; // +0x148
+};
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6674,29 +6684,30 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void SavefileMetadata_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x148));
+    SavefileMetadata* pSavefileMetadata = reinterpret_cast<SavefileMetadata*>(self);
+    char* value1 = pSavefileMetadata->PlayTime_pString;
     if (value1 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((self + 0x148)) = 0;
+        pSavefileMetadata->PlayTime_pString = 0;
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0x138));
+    char* value5 = pSavefileMetadata->PlayerLocID_pString;
     if (value5 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((self + 0x138)) = 0;
+        pSavefileMetadata->PlayerLocID_pString = 0;
     }
-    char* value9 = *reinterpret_cast<char**>((self + 0x128));
+    char* value9 = pSavefileMetadata->PlayerName_pString;
     if (value9 != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
-        *reinterpret_cast<char**>((self + 0x128)) = 0;
+        pSavefileMetadata->PlayerName_pString = 0;
     }
 }
 }   // namespace ns_SavefileMetadata_dtor
@@ -7696,14 +7707,21 @@ void* SavefileMetadata::GetPlayerID()
 
 // @f4 0x140cfa5b0  game/savegame/BGSSaveLoadFile.h:78
 namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress {
+struct BGSSaveLoadFileEntry
+{
+    char pad0[0x3C];
+    uint32_t fLevelProgress; // +0x3C
+    uint32_t fLevelThreshold; // +0x40
+};
+
 void BGSSaveLoadFileEntry_LoadData(char*);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, char* afThreshold)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    *reinterpret_cast<uint32_t*>(afProgress) = *reinterpret_cast<uint32_t*>((self + 0x3C));
-    *reinterpret_cast<uint32_t*>(afThreshold) = *reinterpret_cast<uint32_t*>((self + 0x40));
+    *reinterpret_cast<uint32_t*>(afProgress) = reinterpret_cast<BGSSaveLoadFileEntry*>(self)->fLevelProgress;
+    *reinterpret_cast<uint32_t*>(afThreshold) = reinterpret_cast<BGSSaveLoadFileEntry*>(self)->fLevelThreshold;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress
 

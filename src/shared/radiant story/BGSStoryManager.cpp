@@ -444,6 +444,12 @@ void BGSStoryManager::GetQuestsForEvent(const BGSStoryEvent *apEvent,
 
 // @f4 0x1407eebb0  shared/radiant story/BGSStoryManager.cpp:158
 namespace ns_BGSStoryManager_Revert {
+struct BGSStoryManager
+{
+    char pad0[0x48];
+    uint64_t pVisitor; // +0x48
+};
+
 class BGSStoryManagerQuestFinder {
 public:
     virtual void ReservedSlot0() = 0;
@@ -455,7 +461,7 @@ public:
 
 void BGSStoryManager_Revert(uint64_t self)
 {
-    const uint64_t visitor = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t visitor = reinterpret_cast<BGSStoryManager*>(self)->pVisitor;
     reinterpret_cast<BGSStoryManagerQuestFinder*>(visitor)->Revert();
     *reinterpret_cast<uint32_t*>(self + 0x50) = (*reinterpret_cast<const uint32_t*>(self + 0x50) + 1);
 }

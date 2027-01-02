@@ -26073,6 +26073,15 @@ void hkbInternal_hks_HeapVisualizer_pre_UserData(HeapVisualizer* self, UserData*
 namespace ns_hkbInternal_hks_HeapVisualizer_pre_cclosure {
 namespace hkbInternal
 {
+struct HksObject
+{
+    char pad0[0x8];
+    __int64 v; // +0x8
+};
+}
+
+namespace hkbInternal
+{
 namespace hks
 {
 struct HeapVisualizer
@@ -26116,7 +26125,7 @@ void hkbInternal_hks_HeapVisualizer_pre_cclosure(__int64 obj, __int64 obj2)
         do {
             if (cursor != 0) {
                 if (hkbInternal_hks_heavy(cursor) != 0) {
-                    hkbInternal_hks_HeapVisualizer_print_field_link(obj, index + 1, *(__int64*)(cursor + 8), 0);
+                    hkbInternal_hks_HeapVisualizer_print_field_link(obj, index + 1, reinterpret_cast<hkbInternal::HksObject*>(cursor)->v, 0);
                 }
             }
             value = pCclosure->m_numUpvalues;

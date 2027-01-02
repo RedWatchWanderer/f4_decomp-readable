@@ -559,6 +559,14 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
 
 // @f4 0x141743e10  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2192
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0 {
+struct hkbNodeInfo
+{
+    char pad0[0x8];
+    int64_t* m_nodeClone; // +0x8
+    char pad10[0x2C];
+    char m_flags; // +0x3C
+};
+
 uint8_t hkStringPtr_ctor(uint8_t *);
 void hkStringPtr_dtor(uint8_t *);
 inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
@@ -574,8 +582,8 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint
     int v1 = *(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
     for (v4 = 0; v4 < v1; ++v4) {
         v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + v4 * 8);
-        if (bit_1((uint32_t)(int)*(char *)(v2 + 0x3c))) {
-            v3 = *(int64_t **)(v2 + 8);
+        if (bit_1((uint32_t)(int)reinterpret_cast<hkbNodeInfo*>(v2)->m_flags)) {
+            v3 = reinterpret_cast<hkbNodeInfo*>(v2)->m_nodeClone;
             reinterpret_cast<uint64_t&>(reinterpret_cast<hkbContext*>(context)->m_behavior) = *(uint64_t *)(v2 + 0x10);
             (*(void (**)(int64_t *, uint8_t *))(*v3 + 200))(v3,context);
         }

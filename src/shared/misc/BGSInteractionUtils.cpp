@@ -3622,6 +3622,14 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor(layout
 }   // namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor
 
 // @f4 0x1401a06a0  bscore/BSTArray.inl:155
+struct CollectQualifyingSubgraphsHelperData
+{
+    char pad0[0x8];
+    int64_t ActorKeywordA_pBuffer; // +0x8
+    char pad10[0x8];
+    unsigned int ActorKeywordA_iSize; // +0x18
+};
+
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
@@ -3634,9 +3642,9 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(la
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        if (*(int64_t *)(value1 + 8) != 0) {
+        if (reinterpret_cast<CollectQualifyingSubgraphsHelperData*>(value1)->ActorKeywordA_pBuffer != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1));
-          *(uint32_t *)(value1 + 0x18) = 0;
+          reinterpret_cast<CollectQualifyingSubgraphsHelperData*>(value1)->ActorKeywordA_iSize = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 0x18));
         value1 += 0x30;
@@ -4638,9 +4646,9 @@ void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(layout::BSTArray_Collec
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        if (*(int64_t *)(value1 + 8) != 0) {
+        if (reinterpret_cast<CollectQualifyingSubgraphsHelperData*>(value1)->ActorKeywordA_pBuffer != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1));
-          *(uint32_t *)(value1 + 0x18) = 0;
+          reinterpret_cast<CollectQualifyingSubgraphsHelperData*>(value1)->ActorKeywordA_iSize = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 0x18));
         value1 += 0x30;
@@ -4664,6 +4672,17 @@ template void BSTArray<ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAlloc
 
 // @f4 0x1401a1aa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear {
+namespace InteractionUtils
+{
+struct InteractionData
+{
+    char pad0[0x8];
+    int64_t ClipData_pBuffer; // +0x8
+    char pad10[0x8];
+    unsigned int ClipData_iSize; // +0x18
+};
+}
+
 void BSFixedString_dtor(uint64_t);
 void AnimationSystemUtils_UtilsClipData_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
@@ -4682,9 +4701,9 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value4 + 0x28));
-        value1 = *(int64_t *)(value4 + 8);
+        value1 = reinterpret_cast<InteractionUtils::InteractionData*>(value4)->ClipData_pBuffer;
         if (value1 != 0) {
-          if (*(uint32_t *)(value4 + 0x18) != 0) {
+          if (reinterpret_cast<InteractionUtils::InteractionData*>(value4)->ClipData_iSize != 0) {
             value3 = (uint64_t)*(uint32_t *)(value4 + 0x18);
             do {
               AnimationSystemUtils_UtilsClipData_dtor((uint64_t)(value1));
@@ -4693,7 +4712,7 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
             } while (value3 != 0);
           }
           BSScrapArrayAllocator_Deallocate((uint64_t)(value4));
-          *(uint32_t *)(value4 + 0x18) = 0;
+          reinterpret_cast<InteractionUtils::InteractionData*>(value4)->ClipData_iSize = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value4 + 0x18));
         value4 += 0x38;

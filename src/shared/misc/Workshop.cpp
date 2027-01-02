@@ -1610,18 +1610,29 @@ uint32_t AddUnique_TESObjectREFR_BSTArrayHeapAllocator(ElementArray* arArray, El
 }   // namespace ns_AddUnique_TESObjectREFR_BSTArrayHeapAllocator
 
 // @f4 0x14021efe0  bscore/bstarrayalg.h:395
+namespace PowerUtils
+{
+struct GridSaveLoadData
+{
+    unsigned int uiNode; // +0x0
+    unsigned int kConnection_uiConnection; // +0x4
+    unsigned int kConnection_uiConnector; // +0x8
+};
+}
+
 uint64_t Find_GridSaveLoadData(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTObjectArena_Reserve_PowerUtils(uint64_t);
 
 uint64_t AddUnique_PowerUtils(uint64_t arObjectArena, uint64_t arValue, uint64_t arFunctor, uint64_t arg4)
 {
+    PowerUtils::GridSaveLoadData* pGridSaveLoadData = reinterpret_cast<PowerUtils::GridSaveLoadData*>(arValue);
     const uint64_t callResult1 = Find_GridSaveLoadData(arObjectArena, arValue, arFunctor, arg4);
     if (static_cast<uint32_t>(callResult1) == 0xffffffffu) {
         const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arObjectArena);
         if (callResult2 != 0) {
-            *reinterpret_cast<uint32_t*>(callResult2) = *reinterpret_cast<const uint32_t*>(arValue);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
+            *reinterpret_cast<uint32_t*>(callResult2) = pGridSaveLoadData->uiNode;
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = pGridSaveLoadData->kConnection_uiConnection;
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = pGridSaveLoadData->kConnection_uiConnector;
             const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arObjectArena + 0x38);
             return static_cast<uint64_t>((value9 - 1));
         }

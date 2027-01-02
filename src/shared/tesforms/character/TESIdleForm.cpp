@@ -1480,6 +1480,13 @@ void TESIdleForm::InsertChildAfterIdle(TESIdleForm* apPrevIdle, TESIdleForm* apN
 
 // @f4 0x1405a96a0  shared/tesforms/character/TESIdleForm.cpp:933
 namespace ns_TESIdleForm_RemoveChildAtIndex {
+struct NiFormArray
+{
+    char pad0[0x14];
+    unsigned int m_uiSize; // +0x14
+    unsigned int m_uiESize; // +0x18
+};
+
 uint64_t NiFormArray_GetFormAt(uint64_t, uint64_t);
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(uint64_t);
 
@@ -1501,15 +1508,15 @@ void TESIdleForm_RemoveChildAtIndex(int64_t self,uint32_t aiIndex)
       *(uint64_t *)(value3 + 0x40) = formAt;
     }
     value3 = *(int64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
-    if (aiIndex < *(uint32_t *)(value3 + 0x14)) {
+    if (aiIndex < reinterpret_cast<NiFormArray*>(value3)->m_uiSize) {
       value1 = *(int64_t *)(*(int64_t *)(value3 + 8) + (uint64_t)aiIndex * 8);
       *(uint64_t *)(*(int64_t *)(value3 + 8) + (uint64_t)aiIndex * 8) = 0;
       if (value1 != 0) {
-        --*(int *)(value3 + 0x18);
+        --reinterpret_cast<NiFormArray*>(value3)->m_uiESize;
       }
-      value2 = *(int *)(value3 + 0x14) - 1;
+      value2 = reinterpret_cast<NiFormArray*>(value3)->m_uiSize - 1;
       if (aiIndex == value2) {
-        *(uint32_t *)(value3 + 0x14) = value2;
+        reinterpret_cast<NiFormArray*>(value3)->m_uiSize = value2;
       }
     }
     NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact((uint64_t)(*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles));

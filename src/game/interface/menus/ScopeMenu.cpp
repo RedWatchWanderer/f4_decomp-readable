@@ -81,6 +81,14 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
+struct ScopeMenu
+{
+    char pad0[0xE0];
+    char* spFadeCallback; // +0xE0
+    char* spInputLayer; // +0xE8
+    char* spImageSpaceMod; // +0xF0
+};
+
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
@@ -94,6 +102,7 @@ extern char* pPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenu_dtor(char* self)
 {
+    ScopeMenu* pScopeMenu = reinterpret_cast<ScopeMenu*>(self);
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     *((pPlayer + 0xE01)) &= 0xF7;
@@ -102,27 +111,27 @@ void ScopeMenu_dtor(char* self)
         Interface3D_Renderer_Disable(prenderer);
         Interface3D_Renderer_Release(prenderer);
     }
-    char* value6 = *reinterpret_cast<char**>((self + 0xF0));
+    char* value6 = pScopeMenu->spImageSpaceMod;
     if (value6 != 0) {
         ImageSpaceModifierInstance_Stop(value6);
-        char* value8 = *reinterpret_cast<char**>((self + 0xF0));
+        char* value8 = pScopeMenu->spImageSpaceMod;
         if (value8 != 0) {
-            *reinterpret_cast<char**>((self + 0xF0)) = 0;
+            pScopeMenu->spImageSpaceMod = 0;
             reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
         }
     }
-    char* value15 = *reinterpret_cast<char**>((self + 0xF0));
+    char* value15 = pScopeMenu->spImageSpaceMod;
     if (value15 != 0) {
         reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
     }
-    char* oldInputLayer = *reinterpret_cast<char**>((self + 0xE8));
+    char* oldInputLayer = pScopeMenu->spInputLayer;
     if (oldInputLayer != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
             MemoryManager::Instance().Deallocate(oldInputLayer, false);
         }
     }
-    char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
+    char* oldFadeCallback = pScopeMenu->spFadeCallback;
     if (oldFadeCallback != 0) {
         long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((oldFadeCallback + 0x8)));
         if (interlockedDecrement3 == 0) {

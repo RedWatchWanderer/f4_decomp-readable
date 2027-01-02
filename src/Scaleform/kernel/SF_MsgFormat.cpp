@@ -4875,6 +4875,15 @@ void StrFormatter::Scaleform_StrFormatter_Convert() { IsConverted = true; }
 // @f4 0x1421b7150  Scaleform/kernel/SF_MsgFormat.cpp:131
 namespace Scaleform
 {
+struct StringDataPtr
+{
+    __int64 pStr; // +0x0
+    unsigned __int64 Size; // +0x8
+};
+}
+
+namespace Scaleform
+{
     struct SwitchFormatter
     {
         char pad0[0x10];
@@ -4894,20 +4903,21 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
     if (((Scaleform::SwitchFormatter*)obj)->IsConverted == 0) {
         value = obj + 24;
         ptr = obj + 40;
+        Scaleform::StringDataPtr* pStringDataPtr = reinterpret_cast<Scaleform::StringDataPtr*>(ptr);
         stringDataPtr = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(obj + 32, value);
         if (stringDataPtr >= 0) {
             ptr2 = *(__int64*)(obj + 0x20) + ((stringDataPtr + (stringDataPtr << 2) + 4) << 3);
             if (ptr2 != 0) {
                 if (ptr == 0) goto done2;
-                *(__int64*)ptr = *(__int64*)(ptr2 + 8);
+                pStringDataPtr->pStr = *(__int64*)(ptr2 + 8);
                 value3 = *(__int64*)(ptr2 + 0x10);
                 goto done;
             }
         }
-        *(__int64*)ptr = *(__int64*)(obj + 0x38);
+        pStringDataPtr->pStr = *(__int64*)(obj + 0x38);
         value3 = *(__int64*)(obj + 0x40);
         done:
-        *(__int64*)(ptr + 8) = value3;
+        pStringDataPtr->Size = value3;
         done2:
         ((Scaleform::SwitchFormatter*)obj)->IsConverted = 1;
     }

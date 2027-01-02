@@ -1292,6 +1292,15 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
 
 // @f4 0x141b1cd20  bscore/BSSmallBlockAllocator.cpp:700
 namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage {
+namespace BSSmallBlockAllocatorUtil
+{
+struct BlockPage
+{
+    char pad0[0x8];
+    uint64_t pRight; // +0x8
+};
+}
+
 struct BSSmallBlockAllocator
 {
     char pad0[0x1250];
@@ -1301,7 +1310,7 @@ struct BSSmallBlockAllocator
 
 void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
 {
-    *reinterpret_cast<uint64_t*>(apPage + 0x8) = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
+    reinterpret_cast<BSSmallBlockAllocatorUtil::BlockPage*>(apPage)->pRight = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
     *reinterpret_cast<uint16_t*>(apOwner + 0x1ffff8) = (*reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8) + 1);
     *reinterpret_cast<uint64_t*>(apOwner + 0x1ffff0) = apPage;
     *reinterpret_cast<uint16_t*>(apPage + 0x1e) = static_cast<uint16_t>(0xfeed);

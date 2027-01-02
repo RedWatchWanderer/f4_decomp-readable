@@ -525,6 +525,12 @@ void BGSProcessContext_SetNodeFailed(UnkObject* self) {
 }
 
 // @f4 0x140717110  shared/ai/BGSProcessContext.cpp:149
+struct BGSVisitProceduresGetSandboxExecState
+{
+    char pad0[0x8];
+    uint64_t pResult; // +0x8
+};
+
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -560,7 +566,7 @@ void BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProce
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    reinterpret_cast<BGSVisitProceduresGetSandboxExecState*>(self)->pResult = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
 }
 
 // @f4 0x140717160  bsmain/BSQueuedResourceCollection.h:216

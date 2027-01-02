@@ -3369,6 +3369,12 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
 
 // @f4 0x140dce660  game/ai/AIProcess.h:1453
 namespace ns_Actor_lambda_f6a63d52_operator_call {
+struct EquippedItem
+{
+    char pad0[0x18];
+    uint32_t EquipIndex; // +0x18
+};
+
 void Actor_AdjustArrowsInQuiver(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -3381,7 +3387,7 @@ uint32_t Actor_lambda_f6a63d52_operator_call(char* self, char* arEquippedItem)
     char* value6 = *reinterpret_cast<char**>((value2 + 0x10));
     if (value6 == value5) {
         char* value7 = *reinterpret_cast<char**>((value1 + 0x8));
-        uint32_t value8 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
+        uint32_t value8 = reinterpret_cast<EquippedItem*>(arEquippedItem)->EquipIndex;
         char* result10 = (*reinterpret_cast<char* (***)(char*)>(value7))[162](value7);
         Actor_AdjustArrowsInQuiver(*reinterpret_cast<char**>((value1 + 0x8)), result10, value8, 0);
     }

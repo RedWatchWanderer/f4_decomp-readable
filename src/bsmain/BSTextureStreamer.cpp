@@ -11035,6 +11035,21 @@ void BSTextureStreamer_Manager_ReleaseBatch(BSTextureStreamer::Manager* self, Te
 
 // @f4 0x141cb9070  bsmain/BSTextureStreamer.cpp:1155
 namespace ns_BSTextureStreamer_Manager_ReleaseRequest {
+namespace BSTextureStreamer
+{
+struct TextureRequest
+{
+    char pad0[0xC8];
+    void* spTexture; // +0xC8
+    char padD0[0x8];
+    void* puiUserTag; // +0xD8
+    uint64_t pInputBuffer; // +0xE0
+    char padE8[0x23];
+    uint8_t bQueueAllocated; // +0x10B
+    uint8_t bNeedTagSignal; // +0x10C
+};
+}
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -11053,18 +11068,18 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(__int64, __
 void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
 {
     uint8_t* req = *apReq;
-    StatCounter* stat = (StatCounter*)(*(void**)(req + 0xd8));
+    StatCounter* stat = (StatCounter*)(reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->puiUserTag);
     if (stat != 0) {
         unsigned int uitag = stat->count;
         req = *apReq;
-        ((StatCounter*)(*(void**)(req + 0xd8)))->count = *(req + 0x10c) + uitag;
+        ((StatCounter*)(reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->puiUserTag))->count = reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->bNeedTagSignal + uitag;
     }
 
     req = *apReq;
     __int64 zero = (unsigned int)0;
     void* obj = *(void**)(req + 0xc8);
     if (obj != 0) {
-        *(void**)(req + 0xc8) = (void*)(uintptr_t)zero;
+        reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->spTexture = (void*)(uintptr_t)zero;
         long n = _InterlockedDecrement((long*)((uint8_t*)obj + 8));
         if (n == 0) {
             ((NiRefObject*)obj)->DeleteThis();
@@ -11084,9 +11099,9 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
     BSFixedString_dtor((__int64)pTemp);
 
     req = *apReq;
-    *(uint64_t*)(req + 0xe0) = (uint64_t)zero;
+    reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->pInputBuffer = (uint64_t)zero;
     req = *apReq;
-    *(uint64_t*)(req + 0xd8) = (uint64_t)zero;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->puiUserTag) = (uint64_t)zero;
     req = *apReq;
     *(req + 0x10a) = (uint8_t)zero;
     req = *apReq;
@@ -11095,7 +11110,7 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
     *(req + 0x10d) = (uint8_t)zero;
 
     req = *apReq;
-    if (*(req + 0x10b) != (uint8_t)zero) {
+    if (reinterpret_cast<BSTextureStreamer::TextureRequest*>(req)->bQueueAllocated != (uint8_t)zero) {
         BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self + 0x90280, (__int64)req);
     }
 

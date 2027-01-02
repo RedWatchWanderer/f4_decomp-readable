@@ -1035,6 +1035,12 @@ void LocalFn(BSPathing* self, BSNavmesh* apNavmesh) {
 
 // @f4 0x142494320  bspathfinding/BSPathfind.cpp:3142
 namespace ns_TrianglePathWaterAndLedgeSplitter_ctor {
+struct BSPathingRequest
+{
+    char pad0[0xC0];
+    uint32_t ActorAttributes_fRadius; // +0xC0
+};
+
 uint64_t GenerateNodeForArcParameters_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 
@@ -1044,7 +1050,7 @@ uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t self, uint64_t arReques
 {
     *reinterpret_cast<uint64_t*>(self + 0x8) = arRequest;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
-    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
+    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = reinterpret_cast<BSPathingRequest*>(arRequest)->ActorAttributes_fRadius;
     GenerateNodeForArcParameters_ctor((self + 0x14));
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);

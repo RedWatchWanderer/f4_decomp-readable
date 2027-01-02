@@ -18,6 +18,7 @@
 #include "types/NiStream.h"
 #include "layout/BSShaderAccumulator.h"
 #include "MemoryManager.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1427ca350  bsshader/shaders/BSEffectShaderProperty.cpp:323
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -1199,6 +1200,14 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObjec
 
 // @f4 0x1427cbe60  bsshader/shaders/BSEffectShaderProperty.cpp:814
 namespace ns_DoSetColor_operator_call {
+struct NiColorA
+{
+    uint32_t r; // +0x0
+    uint32_t g; // +0x4
+    uint32_t b; // +0x8
+    uint32_t a; // +0xC
+};
+
 struct DoSetColor
 {
     uint64_t kColor; // +0x0
@@ -1242,11 +1251,12 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = reinterpret_cast<DoSetColor*>(arg1)->kColor;
+                    NiColorA* pNiColorA = reinterpret_cast<NiColorA*>(value931);
                     const uint64_t value961 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = *reinterpret_cast<const uint32_t*>(value931);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = *reinterpret_cast<const uint32_t*>(value931 + 0x4);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = *reinterpret_cast<const uint32_t*>(value931 + 0x8);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = *reinterpret_cast<const uint32_t*>(value931 + 0xc);
+                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = pNiColorA->r;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = pNiColorA->g;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = pNiColorA->b;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = pNiColorA->a;
                 }
             }
         }
@@ -1359,7 +1369,7 @@ struct BSShaderProperty {
     float GetFadeAlpha();
 };
 
-float BSShaderProperty::GetFadeAlpha() { return *(float*)(pFadeNode + 0x1a0); }
+float BSShaderProperty::GetFadeAlpha() { return reinterpret_cast<BSFadeNode*>(pFadeNode)->fCurrentFade; }
 
 // @f4 0x1427cc000  bsshader/shaders/BSEffectShaderMaterial.h:82
 struct BSEffectShaderMaterial {

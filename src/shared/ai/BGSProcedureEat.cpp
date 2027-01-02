@@ -451,6 +451,12 @@ int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x1406cc5b0  shared/ai/BGSProcedureEat.cpp:312
 namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call {
+struct BGSProcedureEatExecState
+{
+    char pad0[0x10];
+    unsigned int uiTargetFoodType; // +0x10
+};
+
 struct Inner {
     void* unk00;
     uint64_t key;
@@ -466,7 +472,7 @@ uint8_t TESPackage_FormMatchesPackageObjectType(uint64_t value, int kind);
 bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, BGSInventoryItem* arItem)
 {
     Inner* inner = obj->__this;
-    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), *(int*)((uint8_t*)inner + 0x10)))
+    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), reinterpret_cast<BGSProcedureEatExecState*>(inner)->uiTargetFoodType))
         *obj->bfoundItem = 1;
     return *obj->bfoundItem == 0;
 }

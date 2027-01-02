@@ -2282,12 +2282,18 @@ extern "C" void Actor_CreateActorKnowledge(Actor* rcx, Actor* apTarget)
 
 // @f4 0x140daa310  game/ai/Actor.cpp:29140
 namespace ns_Actor_GetDetectionState {
+struct Actor
+{
+    char pad0[0x300];
+    char* pCurrentProcess; // +0x300
+};
+
 char* AIProcess_GetActorKnowledge(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetDetectionState(char* self)
 {
-    char* currentProcess = *reinterpret_cast<char**>((self + 0x300));
+    char* currentProcess = reinterpret_cast<Actor*>(self)->pCurrentProcess;
     if (currentProcess != 0) {
         char* actorKnowledge = AIProcess_GetActorKnowledge(currentProcess);
         if (actorKnowledge != 0) {

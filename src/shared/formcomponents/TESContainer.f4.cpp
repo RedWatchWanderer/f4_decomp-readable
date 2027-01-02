@@ -7,6 +7,12 @@
 
 // @f4 0x14014e890  shared/formcomponents/TESContainer.cpp:804
 namespace ns_TESContainer_FreeObjectList {
+struct ContainerObject
+{
+    char pad0[0x10];
+    uint8_t* pItemExtra; // +0x10
+};
+
 class TESContainer;
 class TESContainer {
 public:
@@ -34,7 +40,7 @@ void TESContainer::FreeObjectList()
     for (i = 0; i < *(uint32_t *)(self + 0x10); ++i) {
         v2 = *(uint8_t **)(*(int64_t *)(self + 8) + (uint64_t)i * 8);
         if (v2 != nullptr) {
-            this_00 = *(uint8_t **)((int64_t)v2 + 0x10);
+            this_00 = reinterpret_cast<ContainerObject*>(v2)->pItemExtra;
             if (this_00 != nullptr) {
                 ContainerItemExtra_dtor(this_00);
                 MemoryManager::Instance().Deallocate((void *)(this_00), false);

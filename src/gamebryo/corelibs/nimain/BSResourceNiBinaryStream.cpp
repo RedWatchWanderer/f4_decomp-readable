@@ -301,13 +301,22 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, ui
 
 // @f4 0x141b93ce0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:429
 namespace ns_BSResourceNiBinaryStream_GetSize {
+namespace BSResource
+{
+struct Stream
+{
+    char pad0[0x8];
+    unsigned int uiTotalSize; // +0x8
+};
+}
+
 struct BSResourceNiBinaryStream {
     char m_pad_0x0[0x10];
     char* spStream;
     int GetSize();
 };
 
-int BSResourceNiBinaryStream::GetSize() { return spStream ? *(int*)(spStream + 0x8) : 0; }
+int BSResourceNiBinaryStream::GetSize() { return spStream ? reinterpret_cast<BSResource::Stream*>(spStream)->uiTotalSize : 0; }
 }   // namespace ns_BSResourceNiBinaryStream_GetSize
 
 // @f4 0x141b93d00  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:220

@@ -3779,6 +3779,14 @@ int ItemScrappedToMiscStatHandler_ProcessEvent()
 
 // @f4 0x140d68fe0  game/misc/TESTrackedEvents.cpp:633
 namespace ns_ItemsPickpocketedToMiscStatHandler_ProcessEvent {
+namespace ItemPickpocketed
+{
+struct Event
+{
+    uint64_t pPickpocket; // +0x0
+};
+}
+
 uint64_t MiscStatManager_Increment(uint64_t, uint8_t);
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
@@ -3789,7 +3797,7 @@ uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t
 {
     const uint64_t victim = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
     if (victim != 0) {
-        const uint64_t pickpocket = *reinterpret_cast<const uint64_t*>(arEvt);
+        const uint64_t pickpocket = reinterpret_cast<ItemPickpocketed::Event*>(arEvt)->pPickpocket;
         if (pickpocket != 0) {
             if (pickpocket == TESObjectREFR_pPlayerRefr) {
                 const uint8_t firstItemTaken = *reinterpret_cast<const uint8_t*>(arEvt + 0x10);

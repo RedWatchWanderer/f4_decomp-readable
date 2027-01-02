@@ -10022,9 +10022,9 @@ uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, S
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (translationX + value9);
-    *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + arSweptShape->Translation.y);
+    reinterpret_cast<NiPoint3*>(arg1)->y = (value8 + arSweptShape->Translation.y);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    *reinterpret_cast<float*>(arg1 + 0x8) = (arSweptShape->Translation.z + value14);
+    reinterpret_cast<NiPoint3*>(arg1)->z = (arSweptShape->Translation.z + value14);
     return arg1;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_4
@@ -10700,9 +10700,9 @@ uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, Sw
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (translationX + value9);
-    *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + arSweptShape->Translation.y);
+    reinterpret_cast<NiPoint3*>(arg1)->y = (value8 + arSweptShape->Translation.y);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    *reinterpret_cast<float*>(arg1 + 0x8) = (arSweptShape->Translation.z + value14);
+    reinterpret_cast<NiPoint3*>(arg1)->z = (arSweptShape->Translation.z + value14);
     return arg1;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_4

@@ -3822,6 +3822,15 @@ int hkbInternal_hksi_hks_load(void* pState, const void* pOptions, void* pReader,
 
 // @f4 0x141a044f0  Havok/script/vm/virtualmachine/vm-core.cpp:407
 namespace ns_hkbInternal_hksi_hks_newstate {
+namespace hkbInternal
+{
+struct lua_State
+{
+    char pad0[0x10];
+    uint8_t* m_global; // +0x10
+};
+}
+
 typedef uint64_t vfunc_t(...);
 
 namespace hkbInternal {
@@ -3889,7 +3898,7 @@ hkbInternal::lua_State * hkbInternal::hksi_hks_newstate(hkbInternal::HksStateSet
     uint8_t *v1 = ((uint8_t *)(((hkbInternal::hks::MemoryManager *)(self))->allocateMainState()));
     memset(v1 + 0x10,0,0xd8);
     *(uint8_t **)(self + 0x200) = v1;
-    *(uint8_t **)(v1 + 0x10) = self;
+    reinterpret_cast<hkbInternal::lua_State*>(v1)->m_global = self;
     *(uint32_t *)(v1 + 0xc0) = 2;
     *(uint32_t *)(self + 0x1c4) = 1;
     hkbInternal_hks_GarbageCollector_initialize(self + 0x58,v1,*(int *)a1,*(int *)(a1 + 4), (vfunc_t *)&hkbInternal_gcDisabledPolicy,*(int *)(a1 + 0x88));
@@ -9386,6 +9395,18 @@ namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_UserData_Create
 
 // @f4 0x141a07e70  Havok/script/vm/virtualmachine/memory/GarbageCollector.cpp:1829
+namespace hkbInternal
+{
+namespace hks
+{
+struct GarbageCollector
+{
+    char pad0[0x48];
+    int64_t m_mainState; // +0x48
+};
+}
+}
+
 extern void hkbInternal_hks_closePendingUpvalues(uint64_t, uint64_t);
 extern void hkbInternal_hks_RemoveLuaPlusReferencesToCoroutine(uint64_t);
 
@@ -9394,7 +9415,7 @@ void hkbInternal_hks_GarbageCollector_processAllCoroutines(layout::hks_GarbageCo
   uint8_t *value1;
   int value2;
 
-  uint8_t *value3 = (uint8_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self) + 0x48) + 0xb0);
+  uint8_t *value3 = (uint8_t *)(reinterpret_cast<hkbInternal::hks::GarbageCollector*>(self)->m_mainState + 0xb0);
   for (value1 = *(uint8_t **)value3; value1 != nullptr; value1 = *(uint8_t **)(value1 + 0xb0)) {
     if ((*value1 & 1) == 0) {
       hkbInternal_hks_closePendingUpvalues((uint64_t)(value1), *(uint64_t *)(value1 + 0x60));

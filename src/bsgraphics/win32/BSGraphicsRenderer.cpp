@@ -5722,6 +5722,15 @@ void BSGraphics_Renderer_VSSetBufferSR_ByteBuffer(void* apArg1, unsigned int aSl
 
 // @f4 0x141d0da80  bsgraphics/win32/BSGraphicsRenderer.cpp:4698
 namespace ns_BSGraphics_Renderer_CreateByteBuffer {
+namespace BSGraphics
+{
+struct RendererData
+{
+    char pad0[0x8];
+    uint8_t* D3DResourceCreator; // +0x8
+};
+}
+
 class BSD3DResourceCreator;
 namespace BSGraphics {
 class Buffer;
@@ -5757,7 +5766,7 @@ BSGraphics::ByteBuffer * BSGraphics::Renderer::CreateByteBuffer(unsigned int aDa
     bufferCreationRequest.f2 = aDataSize;
     bufferCreationRequest.f3 = BSD3DResourceCreator_bCreateBypassHeap;
     uint8_t *buffer = ((uint8_t *)(((BSD3DResourceCreator *)(*(uint8_t **)(self + 0x18)))->AddBufferToCreate(*(BSD3DResourceCreator::BufferCreationRequest const *)(bufferCreationRequest.f0), (void const *)(a2))));
-    BSD3DResourceCreator_AddSRVToCreate_Buffer(*(uint8_t **)(BSGraphics_pData + 8),buffer);
+    BSD3DResourceCreator_AddSRVToCreate_Buffer(reinterpret_cast<BSGraphics::RendererData*>(BSGraphics_pData)->D3DResourceCreator,buffer);
     return (BSGraphics::ByteBuffer *)(buffer);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateByteBuffer

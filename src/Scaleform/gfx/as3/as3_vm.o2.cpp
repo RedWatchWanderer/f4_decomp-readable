@@ -896,6 +896,17 @@ namespace Scaleform
 {
 namespace GFx
 {
+struct ASString
+{
+    uint64_t pNode; // +0x0
+};
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
 namespace AS3
 {
 struct Value
@@ -914,7 +925,7 @@ extern unsigned char Scaleform_GFx_AS3_MovieRoot_StickyVarNode_vftable[];
 uint64_t Scaleform_GFx_AS3_MovieRoot_StickyVarNode_ctor(uint64_t self, uint64_t name, uint64_t value, uint8_t permanent)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_MovieImpl_StickyVarNode_vftable);
-    const uint64_t node = *reinterpret_cast<const uint64_t*>(name);
+    const uint64_t node = reinterpret_cast<Scaleform::GFx::ASString*>(name)->pNode;
     *reinterpret_cast<uint64_t*>(self + 0x8) = node;
     *reinterpret_cast<uint32_t*>(node + 0x18) = (*reinterpret_cast<const uint32_t*>(node + 0x18) + 1);
     *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
@@ -1436,6 +1447,22 @@ Traits* Scaleform_GFx_AS3_ClassTraits_Traits_ctor_AS3_All(Traits* apArg1, VM* vm
 namespace ns_Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo {
 namespace Scaleform
 {
+namespace GFx
+{
+namespace AS3
+{
+struct TypeInfo
+{
+    char pad0[0x6];
+    unsigned short ClassMethodNum; // +0x6
+    unsigned short ClassMemberNum; // +0x8
+};
+}
+}
+}
+
+namespace Scaleform
+{
     namespace GFx
     {
         namespace AS3
@@ -1532,7 +1559,7 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
     }
     v1097 = *(__int64*)((char*)(ci));
     v1098 = 0;
-    classMemberNum = *(unsigned short*)((char*)(v1097) + 8);
+    classMemberNum = reinterpret_cast<Scaleform::GFx::AS3::TypeInfo*>(v1097)->ClassMemberNum;
     if ((int)(classMemberNum) > 0) {
         do {
             v1100 = (unsigned int)(v1098);
@@ -1544,7 +1571,7 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
     }
     v1119 = *(__int64*)((char*)(ci));
     v1120 = 0;
-    classMethodNum = *(unsigned short*)((char*)(v1119) + 6);
+    classMethodNum = reinterpret_cast<Scaleform::GFx::AS3::TypeInfo*>(v1119)->ClassMethodNum;
     if ((int)(classMethodNum) > 0) {
         do {
             v1122 = (unsigned int)(v1120);
@@ -8116,6 +8143,21 @@ void Scaleform_GFx_AS3_AvmBitmap_dtor(AvmBitmap* instance)
 
 // @f4 0x14206b7c0  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:40
 namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct AvmDisplayObj
+{
+    char pad0[0x8];
+    uint64_t pAS3CollectiblePtr; // +0x8
+};
+}
+}
+}
+
 class MemoryHeap {
 public:
     virtual void ReservedSlot0() = 0;
@@ -8143,10 +8185,10 @@ uint64_t Scaleform_GFx_AS3_AvmDisplayObj_dtor(uint64_t self)
     const uint64_t oldClassName = *reinterpret_cast<const uint64_t*>(self + 0x20);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_AvmDisplayObj_vftable);
     reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldClassName);
-    const uint64_t oldAs3CollectiblePtr = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t oldAs3CollectiblePtr = reinterpret_cast<Scaleform::GFx::AS3::AvmDisplayObj*>(self)->pAS3CollectiblePtr;
     if (oldAs3CollectiblePtr != 0) {
         if ((static_cast<uint8_t>(oldAs3CollectiblePtr) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x8) = oldAs3CollectiblePtr - 0x1;
+            reinterpret_cast<Scaleform::GFx::AS3::AvmDisplayObj*>(self)->pAS3CollectiblePtr = oldAs3CollectiblePtr - 0x1;
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
             return reinterpret_cast<uintptr_t>(Scaleform_GFx_AvmDisplayObjBase_vftable);
         }
@@ -12082,6 +12124,33 @@ void Scaleform_Render_StrokeStyleType_dtor(void* self) {
 
 // @f4 0x14206e100  Scaleform/gfx/as3/as3_tracer.cpp:4354
 namespace ns_Scaleform_GFx_AS3_Tracer_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace TR
+{
+struct State
+{
+    char pad0[0x18];
+    uint8_t* Registers_Data_Data; // +0x18
+    unsigned __int64 Registers_Data_Size; // +0x20
+    char pad28[0x10];
+    uint8_t* OpStack_Data_Data; // +0x38
+    unsigned __int64 OpStack_Data_Size; // +0x40
+    char pad48[0x10];
+    uint8_t* ScopeStack_Data_Data; // +0x58
+    unsigned __int64 ScopeStack_Data_Size; // +0x60
+    char pad68[0x10];
+    uint64_t RegistersAlive_pData; // +0x78
+};
+}
+}
+}
+}
+
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t Scaleform_GFx_AS3_FlashUI_vftable;
@@ -12116,14 +12185,15 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
     if (size != 0) {
         do {
             v7 = *(int64_t *)(reinterpret_cast<int64_t>(self->States.Data.Data) + index * 8);
+            Scaleform::GFx::AS3::TR::State* pState = reinterpret_cast<Scaleform::GFx::AS3::TR::State*>(v7);
             if (v7 != 0) {
-                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x78));
-                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(*(uint8_t **)(v7 + 0x58),*(uint64_t *)(v7 + 0x60));
-                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x58));
-                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(*(uint8_t **)(v7 + 0x38),*(uint64_t *)(v7 + 0x40));
-                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x38));
-                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(*(uint8_t **)(v7 + 0x18),*(uint64_t *)(v7 + 0x20));
-                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,*(uint64_t *)(v7 + 0x18));
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,pState->RegistersAlive_pData);
+                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(pState->ScopeStack_Data_Data,pState->ScopeStack_Data_Size);
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t&>(pState->ScopeStack_Data_Data));
+                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(pState->OpStack_Data_Data,pState->OpStack_Data_Size);
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t&>(pState->OpStack_Data_Data));
+                Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(pState->Registers_Data_Data,pState->Registers_Data_Size);
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t&>(pState->Registers_Data_Data));
                 (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v7);
             }
             ++index;
@@ -12838,6 +12908,20 @@ void Value::Scaleform_GFx_AS3_Value_dtor() throw()
 
 // @f4 0x14206ef90  Scaleform/gfx/as3/as3_valuestack.cpp:250
 namespace ns_Scaleform_GFx_AS3_ValueRegisterFile_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct WeakProxy
+{
+    int RefCount; // +0x0
+};
+}
+}
+}
+
 struct MemoryHeap;
 struct Object2;
 struct ValueRegisterFile;
@@ -12906,7 +12990,7 @@ void Scaleform_GFx_AS3_ValueRegisterFile_dtor(ValueRegisterFile* apThis)
             if (((uint8_t)(flags >> 9) & 1) != 0)
             {
                 void* ref = value->Bonus;
-                if (--(*(int*)ref) == 0)
+                if (--(reinterpret_cast<Scaleform::GFx::AS3::WeakProxy*>(ref)->RefCount) == 0)
                 {
                     Scaleform_Memory_pGlobalHeap->Free(ref);
                 }

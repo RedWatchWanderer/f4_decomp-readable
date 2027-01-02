@@ -8233,13 +8233,19 @@ void* NiObjectNET::GetExtraDataAt(uint16_t usExtraDataIndex) {
 
 // @f4 0x140693ef0  gamebryo/corelibs/nimain/NiObjectNET.inl:37
 namespace ns_NiObjectNET_GetExtraDataSize {
+struct NiObjectNET
+{
+    char pad0[0x20];
+    uint64_t pExtra; // +0x20
+};
+
 uint64_t BSReadWriteLock_LockForRead(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
 uint32_t NiObjectNET_GetExtraDataSize(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     uint32_t result;
-    const uint64_t extra = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t extra = reinterpret_cast<NiObjectNET*>(self)->pExtra;
     if (extra != 0) {
         BSReadWriteLock_LockForRead(extra + 0x18, arg2, arg3, arg4);
         const uint32_t value321 = *reinterpret_cast<const uint32_t*>(extra + 0x10);

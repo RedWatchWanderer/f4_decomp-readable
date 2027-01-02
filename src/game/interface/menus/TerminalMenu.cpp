@@ -1587,6 +1587,12 @@ int __fastcall LocalFn(int aeFlag) {
 
 // @f4 0x140bcb6b0  game/interface/menus/TerminalMenu.cpp:276
 namespace ns_TerminalMenuUtils_PrepareTextForDisplay {
+struct TESObjectREFR
+{
+    char pad0[0x100];
+    __int64 spExtraList; // +0x100
+};
+
 extern __int64 TerminalMenuUtils_spTerminalRef;
 __int64 ExtraDataList_GetTextData(__int64);
 __int64 ExtraTextDisplayData_ReplaceTagsInString(__int64, __int64);
@@ -1597,7 +1603,7 @@ __int64 TerminalMenuUtils_PrepareTextForDisplay(__int64 arString)
     TerminalMenuUtils_StripCarriageReturns();
     __int64 result = TerminalMenuUtils_spTerminalRef;
     if (result != 0) {
-        result = ExtraDataList_GetTextData(*(__int64*)(result + 0x100));
+        result = ExtraDataList_GetTextData(reinterpret_cast<TESObjectREFR*>(result)->spExtraList);
         if (result != 0) {
             return ExtraTextDisplayData_ReplaceTagsInString(result, arString);
         }
@@ -1739,7 +1745,7 @@ uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(lambda_0be2aa1e* self, layou
             ExtraDataList_GetUniqueID(value6, value7, reinterpret_cast<char*>(self->aruiCurrentHolotapeBaseID));
             ExtraDataList* value10 = arItem->spStackData.pPtr->spExtra.pPtr;
             char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-            self->arhHolotapeOriginalRef->iBits = *reinterpret_cast<uint32_t*>(result11);
+            self->arhHolotapeOriginalRef->iBits = reinterpret_cast<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >*>(result11)->iBits;
         }
     }
     return 0;
@@ -4948,13 +4954,22 @@ WordBucket* HackingGame_WordBucket_ctor(WordBucket* object, void* auiID)
 
 // @f4 0x140bd1000
 namespace ns_HackingGame_WordMapping_ctor_TerminalMenu {
+namespace HackingGame
+{
+struct WordMapping
+{
+    char pad0[0x8];
+    unsigned int uiPosition; // +0x8
+};
+}
+
 void BSFixedStringCS_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
 {
     BSFixedStringCS_ctor_2(self);
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
+    reinterpret_cast<HackingGame::WordMapping*>(self)->uiPosition = reinterpret_cast<HackingGame::WordMapping*>(arg1)->uiPosition;
     uint8_t value3 = *((arg1 + 0xC));
     *((self + 0xC)) = value3;
     return self;
@@ -5210,13 +5225,22 @@ HackingGame::WordBucket::~WordBucket()
 
 // @f4 0x140bd1610
 namespace ns_HackingGame_WordMapping_operator_assign {
+namespace HackingGame
+{
+struct WordMapping
+{
+    char pad0[0x8];
+    unsigned int uiPosition; // +0x8
+};
+}
+
 void BSFixedStringCS_operator_assign(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* HackingGame_WordMapping_operator_assign(char* arg0, char* arg1)
 {
     BSFixedStringCS_operator_assign(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
+    reinterpret_cast<HackingGame::WordMapping*>(arg0)->uiPosition = reinterpret_cast<HackingGame::WordMapping*>(arg1)->uiPosition;
     uint8_t value3 = *((arg1 + 0xC));
     *((arg0 + 0xC)) = value3;
     return arg0;
@@ -6341,13 +6365,21 @@ template unsigned int BSTScatterTableDefaultHashPolicy<void*>::Hash(void* const&
 
 // @f4 0x140bd2cf0  game/interface/menus/TerminalMenu.cpp:166
 namespace ns_TerminalRunResultsCallback_Load {
+struct TerminalRunResultsCallback
+{
+    char pad0[0x10];
+    unsigned int uiMode; // +0x10
+    char pad14[0x4];
+    char* uiTimeout; // +0x18
+};
+
 void REFREventCallbacks_IEventCallback_Load(char*);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void TerminalRunResultsCallback_Load(char* self)
 {
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = 0xFFFFFFFF;
-    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    reinterpret_cast<TerminalRunResultsCallback*>(self)->uiMode = 0xFFFFFFFF;
+    reinterpret_cast<TerminalRunResultsCallback*>(self)->uiTimeout = 0;
     REFREventCallbacks_IEventCallback_Load(self);
 }
 }   // namespace ns_TerminalRunResultsCallback_Load

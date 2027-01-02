@@ -64,6 +64,7 @@
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/UI.h"
 
 // @f4 0x140c4e190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -707,7 +708,7 @@ void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.1
         uiFlags |= 0x40000;
         pEffect->uiFlags = uiFlags;
         if (abForceNow
-            || *(unsigned int *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1E0) > 0
+            || reinterpret_cast<UI*>(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)->uiMenuMode > 0
             || !ActiveEffect_ShouldUpdate(pEffect))
         {
             ActiveEffect_UpdateEffect(pEffect, 0.0f);

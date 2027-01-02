@@ -7579,6 +7579,12 @@ uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
 
 // @f4 0x140f6f270  game/ai/animation/AnimationEventHandlers.cpp:3644
 namespace ns_UseStealthBoyHandler_executeHandler {
+struct PipboyManager
+{
+    char pad0[0x1B0];
+    __int64 pItemAnimOnClose; // +0x1B0
+};
+
 struct TBO_InstanceData {
     virtual void Unk_00(int);
 };
@@ -7651,7 +7657,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
             }
             if (arActor == TESObjectREFR_pPlayerRefr) {
                 ptr3 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                *(__int64*)(ptr3 + 0x1b0) = 0;
+                reinterpret_cast<PipboyManager*>(ptr3)->pItemAnimOnClose = 0;
             }
             result = 1;
             return result;

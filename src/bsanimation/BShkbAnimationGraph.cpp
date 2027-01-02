@@ -13085,15 +13085,24 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_SavedLayer
 
 // @f4 0x141631b90  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_SavedLookAtModifierData {
+namespace BShkbUtils
+{
+struct SavedLookAtModifierData
+{
+    uint8_t bPrevLookAtTarget; // +0x0
+    uint8_t bTargetOutsideLimitsPrev; // +0x1
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 
 uint64_t BSTScatterTableEntry_ctor_SavedLookAtModifierData(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    const uint8_t prevLookAtTarget = *reinterpret_cast<const uint8_t*>(aValue);
+    const uint8_t prevLookAtTarget = reinterpret_cast<BShkbUtils::SavedLookAtModifierData*>(aValue)->bPrevLookAtTarget;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(prevLookAtTarget));
-    const uint8_t targetOutsideLimitsPrev = *reinterpret_cast<const uint8_t*>(aValue + 0x1);
+    const uint8_t targetOutsideLimitsPrev = reinterpret_cast<BShkbUtils::SavedLookAtModifierData*>(aValue)->bTargetOutsideLimitsPrev;
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(targetOutsideLimitsPrev));
     const uint8_t useCustomRefPose = *reinterpret_cast<const uint8_t*>(aValue + 0x2);
     *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(useCustomRefPose));

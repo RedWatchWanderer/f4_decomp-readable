@@ -662,6 +662,12 @@ bool BGSTerrainManager_QPendingLoads()
 
 // @f4 0x1407c2770  shared/distantterrain/BGSTerrainManager.cpp:659
 namespace ns_BGSTerrainManager_GetCurrentWorldHasLOD {
+struct BGSTerrainManager
+{
+    char pad0[0x3D];
+    char bHasLOD; // +0x3D
+};
+
 class TES;
 extern TES* tes;
 uint64_t TES_GetWorldSpace(uint64_t);
@@ -677,7 +683,7 @@ uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
     terrainManager = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
     if (terrainManager != 0) {
       value2 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
-      if (*(char *)(value2 + 0x3d) != '\0') {
+      if (reinterpret_cast<BGSTerrainManager*>(value2)->bHasLOD != '\0') {
         return 1;
       }
     }
