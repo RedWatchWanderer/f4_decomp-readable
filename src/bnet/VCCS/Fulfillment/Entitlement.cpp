@@ -89,23 +89,23 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 void bnet_VCCS_Fulfillment_Entitlement_dtor(uint64_t arg1)
 {
     bnet::VCCS::Fulfillment::Entitlement* pEntitlement = reinterpret_cast<bnet::VCCS::Fulfillment::Entitlement*>(arg1);
-    const uint64_t dynamicBuffer = pEntitlement->m_categoryName_m_dynamicBuffer__Myfirst;
-    if (dynamicBuffer != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(dynamicBuffer);
+    const uint64_t categoryName = pEntitlement->m_categoryName_m_dynamicBuffer__Myfirst;
+    if (categoryName != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(categoryName);
         pEntitlement->m_categoryName_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
         pEntitlement->m_categoryName_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
         pEntitlement->m_categoryName_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t dynamicBuffer2 = pEntitlement->m_businessId_m_dynamicBuffer__Myfirst;
-    if (dynamicBuffer2 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(dynamicBuffer2);
+    const uint64_t businessId = pEntitlement->m_businessId_m_dynamicBuffer__Myfirst;
+    if (businessId != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(businessId);
         pEntitlement->m_businessId_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
         pEntitlement->m_businessId_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
         pEntitlement->m_businessId_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
     }
-    const uint64_t dynamicBuffer3 = pEntitlement->m_name_m_dynamicBuffer__Myfirst;
-    if (dynamicBuffer3 != 0) {
-        bnet_impl_detail_ToValue_ctor_helper_address(dynamicBuffer3);
+    const uint64_t name = pEntitlement->m_name_m_dynamicBuffer__Myfirst;
+    if (name != 0) {
+        bnet_impl_detail_ToValue_ctor_helper_address(name);
         pEntitlement->m_name_m_dynamicBuffer__Myfirst = static_cast<uint64_t>(0);
         pEntitlement->m_name_m_dynamicBuffer__Mylast = static_cast<uint64_t>(0);
         pEntitlement->m_name_m_dynamicBuffer__Myend = static_cast<uint64_t>(0);
