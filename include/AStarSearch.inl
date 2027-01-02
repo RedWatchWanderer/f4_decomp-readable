@@ -3,6 +3,14 @@
 #pragma once
 #include "AStarSearch.h"
 
+namespace BSPathManagerUtils
+{
+bool QIsTaskletThread();
+}
+
+inline bool BSPrecisionTimer::IsSet() const { return iTargetTime != 0; }
+inline bool BSPrecisionTimer::Check() const { return GetTimer() - iStartTime > iTargetTime; }
+
 template<class NodeType, class LinkType> void AStarQueue<NodeType, LinkType>::RemoveNode(AStarNode<NodeType, LinkType>* apNode)
 {
     if (apNode->ppPrevNode)
@@ -47,8 +55,8 @@ template<class NodeType, class LinkType> void AStarQueue<NodeType, LinkType>::Ad
         ppcurrent = &(*ppcurrent)->pNextNode;
     if (*ppcurrent)
         (*ppcurrent)->ppPrevNode = &apNode->pNextNode;
-    apNode->ppPrevNode = ppcurrent;
     apNode->pNextNode = *ppcurrent;
+    apNode->ppPrevNode = ppcurrent;
     *ppcurrent = apNode;
 }
 
@@ -79,4 +87,96 @@ AStarNode<NodeType, LinkType>* AStarSearch<NodeType, LinkType, NodeCount>::AddGo
     pastarNode->SetHeuristic(afHeuristic);
     SearchQueue.AddNode(pastarNode);
     return pastarNode;
+}
+
+template<class NodeType, class LinkType, int NodeCount>
+AStarNode<NodeType, LinkType>* AStarSearch<NodeType, LinkType, NodeCount>::AddStartNode(unsigned __int64 aiKey, const NodeType& arNodeData, float afHeuristic)
+{
+    return AddStartNode(aiKey, arNodeData, 0.0f, afHeuristic);
+}
+
+template<class NodeType, class LinkType, int NodeCount>
+void AStarSearch<NodeType, LinkType, NodeCount>::BuildPathStart()
+{
+    if (!QSearchStarted())
+    {
+        pLastSearchedNode = SearchQueue.PopFront();
+        pBestNodeSoFar = pLastSearchedNode;
+    }
+}
+
+// one node of the queue; returns whether it is a goal
+template<class NodeType, class LinkType, int NodeCount>
+bool AStarSearch<NodeType, LinkType, NodeCount>::BuildPathStep()
+{
+    if (IsGoalNode(pLastSearchedNode))
+    {
+        pBestNodeSoFar = pLastSearchedNode;
+        pLastSearchedNode = nullptr;
+        return true;
+    }
+
+    ConnectedNodes.Clear(false);
+    GetNodeConnections(pLastSearchedNode, ConnectedNodes);
+    for (unsigned int i = 0; i < ConnectedNodes.size; ++i)
+    {
+        AStarNode<NodeType, LinkType>* pconnectedNode = ConnectedNodes[i];
+        float fcost = pconnectedNode->QCost();
+        float fheuristic = pconnectedNode->QHeuristic();
+        SearchQueue.RemoveNode(pconnectedNode);
+        if (fcost < pLastSearchedNode->QCost())
+            pconnectedNode->SetCost(pLastSearchedNode->QCost());
+        if (pLastSearchedNode->QParentNode() == pconnectedNode)
+        {
+            pLastSearchedNode = nullptr;    // the nodes would form a ring
+            break;
+        }
+        pconnectedNode->SetParentNode(pLastSearchedNode);
+        SearchQueue.AddNode(pconnectedNode);
+        if (fheuristic < pBestNodeSoFar->QHeuristic())
+            pBestNodeSoFar = pconnectedNode;
+    }
+    pLastSearchedNode = SearchQueue.PopFront();
+    return false;
+}
+
+template<class NodeType, class LinkType, int NodeCount>
+bool AStarSearch<NodeType, LinkType, NodeCount>::CheckSearchTimer() const
+{
+    return SearchTimer.IsSet() && SearchTimer.Check();
+}
+
+template<class NodeType, class LinkType, int NodeCount>
+AStarNode<NodeType, LinkType>* AStarSearch<NodeType, LinkType, NodeCount>::BuildNodePath()
+{
+    BuildPathStart();
+    bool bresult = false;
+    while (!bresult && pLastSearchedNode && !CheckSearchTimer())
+        bresult = BuildPathStep();
+    return bresult ? pBestNodeSoFar : nullptr;
+}
+
+template<class NodeType, class LinkType, int NodeCount> template<class Alloc>
+bool AStarSearch<NodeType, LinkType, NodeCount>::Search(BSTArray<NodeType, Alloc>& aReturnArray, BSTArray<LinkType, Alloc>& aReturnLinkArray, bool abReturnBestPathIfFailed)
+{
+    bIsRunningInTasklet = BSPathManagerUtils::QIsTaskletThread();
+    bool bretValue;
+    AStarNode<NodeType, LinkType>* pbestNode;
+    AStarNode<NodeType, LinkType>* psolutionNode = BuildNodePath();
+    if (psolutionNode)
+    {
+        pbestNode = psolutionNode;
+        bretValue = true;
+    }
+    else if (abReturnBestPathIfFailed)
+    {
+        pbestNode = pBestNodeSoFar;
+        bretValue = false;
+    }
+    else
+        return false;
+
+    if (pbestNode && QSearchFinished())
+        GetPathToNode(pbestNode, aReturnArray, aReturnLinkArray);
+    return bretValue;
 }

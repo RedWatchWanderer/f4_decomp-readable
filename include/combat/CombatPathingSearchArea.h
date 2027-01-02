@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 (the type record: bases, members, virtual functions)
 #pragma once
 #include "f4_common.h"
+#include "enums/BSContainer.h"
 #include "combat/CombatMathUtilities.h"
 #include "combat/CombatObject.h"
 

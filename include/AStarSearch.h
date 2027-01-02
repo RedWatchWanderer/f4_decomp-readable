@@ -55,11 +55,34 @@ public:
 template<class NodeType, class LinkType> class AStarQueue
 {
 public:
-    AStarQueue();
+    AStarQueue() : fMaxFitness(-1.0f) { memset(Buckets, 0, sizeof(Buckets)); }
     ~AStarQueue() {}
     void SetMaxFitness(float afMaxFitness);
     void AddNode(AStarNode<NodeType, LinkType>* apNode);
-    AStarNode<NodeType, LinkType>* PopFront();
+    // the node with the least fitness: the first of the first bucket that is not empty
+    AStarNode<NodeType, LinkType>* PopFront()
+    {
+        AStarNode<NodeType, LinkType>* pret = nullptr;
+        for (unsigned int i = 0; i < 20; ++i)
+        {
+            AStarNode<NodeType, LinkType>*& bucket = Buckets[i];
+            if (bucket)
+            {
+                pret = bucket;
+                if (bucket->pNextNode)
+                {
+                    bucket->pNextNode->ppPrevNode = &bucket;
+                    bucket = bucket->pNextNode;
+                }
+                else
+                    bucket = nullptr;
+                pret->ppPrevNode = nullptr;
+                pret->pNextNode = nullptr;
+                break;
+            }
+        }
+        return pret;
+    }
     void RemoveNode(AStarNode<NodeType, LinkType>* apNode);
     void Clear();
     unsigned int GetBucketForNode(AStarNode<NodeType, LinkType>* apNode);
@@ -114,6 +137,7 @@ public:
             pStartAStarNode = pnode;
         return pnode;
     }
+    NodeT* AddStartNode(unsigned __int64 aiKey, const NodeType& arNodeData, float afHeuristic);
     void AddNode(NodeT* apNode) { SearchQueue.AddNode(apNode); }
     NodeT* AddNode(unsigned __int64 aiKey, const NodeType& arNodeData, float afCost, float afHeuristic);
     NodeT* AddGoalNode(const NodeType& arNodeData, float afCost, float afHeuristic);
@@ -138,7 +162,6 @@ protected:
     {
         return GetOrCreateAStarNode(aiKey, afCost, DefaultConstructNodeHelper<NodeType, LinkType>(NodeHeap), arpRetNode);
     }
-    template<class HelperType> CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(unsigned __int64 aiKey, float afCost, const HelperType& arHelper, NodeT*& arpRetNode);
     virtual bool GetNodeConnections(const NodeT* apNode, BSTSmallArray<NodeT*, NodeCount>& arNodes) = 0;
     virtual bool IsGoalNode(const NodeT* apNode) = 0;
     void SetSearchTime(float afTime);
@@ -153,4 +176,7 @@ protected:
     BSPrecisionTimer SearchTimer;
     BSTSmallArray<NodeT*, NodeCount> ConnectedNodes;
     bool bIsRunningInTasklet;
+
+private:
+    template<class HelperType> CREATE_ASTARNODE_RESULT GetOrCreateAStarNode(unsigned __int64 aiKey, float afCost, const HelperType& arHelper, NodeT*& arpRetNode);
 };

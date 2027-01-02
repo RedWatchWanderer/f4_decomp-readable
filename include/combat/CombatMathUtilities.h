@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 (the type records: bases, members, methods)
 #pragma once
 #include "f4_common.h"
+#include "enums/BSContainer.h"
 #include "BSTArray_inst.h"
 #include "BSTSmallArray.h"
 #include "CombatFlagsT.h"
