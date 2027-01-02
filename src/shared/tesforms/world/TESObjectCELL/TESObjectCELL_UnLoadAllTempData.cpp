@@ -196,11 +196,11 @@ struct ReadLock {
 class ExtraDataList {
 public:
   void *referenceData;
-  BaseExtraList list;
+  BaseExtraList ExtraData;
   BSReadWriteLock lock;
   BSExtraData *get(unsigned char type) {
     ReadLock guard(&lock);
-    return BaseExtraList_GetExtraData(&list, type);
+    return BaseExtraList_GetExtraData(&ExtraData, type);
   }
 };
 struct ArenaVisitor {

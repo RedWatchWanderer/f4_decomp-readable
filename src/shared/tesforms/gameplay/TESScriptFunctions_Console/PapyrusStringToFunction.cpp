@@ -53,6 +53,19 @@ public:
             p->DeleteThis(1);
     }
 
+    BSTSmartPointer& operator=(T* apOther)
+    {
+        T* pold = pPtr;
+        if (pold != apOther) {
+            if (apOther)
+                const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apOther))->IncRef();
+            pPtr = apOther;
+            if (pold && const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(pold))->DecRef() == 0)
+                pold->DeleteThis(1);
+        }
+        return *this;
+    }
+
     T* operator->() const { return pPtr; }
     operator T*() const { return pPtr; }
     T* GetPtr() const { return pPtr; }
@@ -83,7 +96,12 @@ public:
 extern const void* const std_Func_impl_vftable_lambda_de5fa4cf[];
 
 namespace BSScript {
-class IFunction;
+// the first virtual function is the destructor, called with the flag that frees the object
+class IFunction : public BSIntrusiveRefCounted
+{
+public:
+    virtual void DeleteThis(unsigned int auiFlags) = 0;
+};
 class Object;
 class ObjectTypeInfo;
 }
@@ -167,8 +185,11 @@ class ObjectTypeInfo : public IComplexType
 {
 public:
     bool GetStaticFunction(const BSFixedString& asName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& apFunc, bool abCheckValid) const;
+    bool GetStateFunction(const BSFixedString& asState, const BSFixedString& asName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& apFunc, bool abCheckValid) const;
 
-    uint8_t _Do_call[0x48];
+    BSFixedString sName;                                                            // 0x10
+    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;   // 0x18
+    uint8_t unk20[0x38];
 };
 
 class Object
@@ -254,24 +275,20 @@ public:
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
+extern const BSFixedString sEmptyStateNameC_TESScriptFunctions_Console;   // the name of the empty state: no text
+
 bool GetFunctionFromPapyrusObject(const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& apObjType,
                    const BSFixedString& asFunction,
                    BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount>& arpFunction)
 {
-    const BSScript::ObjectTypeInfo* pInfo = apObjType.pPtr;
-    unsigned int uiLimit = asFunction.QLength();
-    while (pInfo) {
-        for (unsigned int i = 0; i < uiLimit; ++i) {
-            if (pInfo->GetStaticFunction(asFunction, arpFunction, (i & 1) != 0) && arpFunction.GetPtr() != 0)
-                return true;
-            if (pInfo->GetStaticFunction(asFunction, arpFunction, (i & 2) != 0) && arpFunction.GetPtr() != 0)
-                return true;
-            if (pInfo->GetStaticFunction(asFunction, arpFunction, (i & 4) != 0) && arpFunction.GetPtr() != 0)
-                return true;
-        }
-        pInfo = pInfo->GetRawType() ? pInfo : 0;
+    // the function of the empty state, in the type of the object or the first of its parents that has it
+    arpFunction = 0;
+    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> ptype(apObjType);
+    while (ptype.GetPtr() != 0 && arpFunction.GetPtr() == 0) {
+        ptype->GetStateFunction(sEmptyStateNameC_TESScriptFunctions_Console, asFunction, arpFunction, true);
+        ptype = ptype->pParentTypeInfo.GetPtr();
     }
-    return false;
+    return arpFunction.GetPtr() != 0;
 }
 
 struct Z0 { ~Z0() {} };

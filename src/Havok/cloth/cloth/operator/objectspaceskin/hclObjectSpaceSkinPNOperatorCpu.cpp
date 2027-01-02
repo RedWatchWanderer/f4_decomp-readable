@@ -2117,9 +2117,9 @@ struct hclVectorBuffer {
 
 namespace hclNSObjectSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUlong vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
@@ -2988,9 +2988,9 @@ struct hclVectorBuffer {
 
 namespace hclNSObjectSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUlong vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {

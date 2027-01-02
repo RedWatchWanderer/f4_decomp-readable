@@ -472,7 +472,7 @@ class ActorValue
 {
 public:
     uint8_t unk_000[0x1D0];   // +0x000
-    ActorValueInfo* activeValue;        // +0x1D0
+    ActorValueInfo* pRADS;        // +0x1D0
 };
 
 class ActiveEffect
@@ -522,7 +522,7 @@ class ValueModifierEffect : public ActiveEffect
 bool ValueModifierEffect_IsCausingRadDamage(ValueModifierEffect* self)
 {
     if (self->GetMagnitude() > 0.0f) {
-        void* value = BSTSingletonImplicit<ActorValue>::QInstance().activeValue;
+        void* value = BSTSingletonImplicit<ActorValue>::QInstance().pRADS;
         if (value == self->actorValue) {
             if (self->ShouldModifyOnUpdate()) {
                 return true;

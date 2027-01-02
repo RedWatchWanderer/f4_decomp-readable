@@ -394,7 +394,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
-
 // Holds a write lock for its scope.
 class BSAutoWriteLock {
 public:
@@ -415,7 +414,6 @@ public:
 
     uint32_t uiHandle;
 };
-
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -440,7 +438,6 @@ template <class T>
 struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
 };
 
-
 class RangeLeaderInfo {
 public:
     RangeLeaderInfo() : fExpiration(-FLT_MAX) {}
@@ -457,7 +454,6 @@ struct BSTScatterTableEntry {
     Value value;                    // 08
     BSTScatterTableEntry* pNext;    // 10
 };
-
 
 template <class Key, class Value>
 class BSTScatterTableKernel {
@@ -532,8 +528,6 @@ template <class Key, class Value>
 class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
 };
 
-
-
 class BGSRangeFormationsSingleton : public BSTSingletonSDM<BGSRangeFormationsSingleton, BSTSingletonSDMOpStaticBuffer> {
 public:
     void AddFollower(ActorHandle ahFollower, ActorHandle ahLeader, int aiGroup, float afRowSpacing);
@@ -559,53 +553,3 @@ void BGSRangeFormationsSingleton::AddFollower(ActorHandle ahFollower, ActorHandl
     pinfo->AddFollower(ahFollower, ahLeader, aiGroup, afRowSpacing);
 }
 }   // namespace ns_BGSRangeFormationsSingleton_AddFollower
-
-// @f4 0x140022920  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureRange : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureRange();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureRange_IProcedure_Create()
-{
-    return new BGSProcedureRange();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Create

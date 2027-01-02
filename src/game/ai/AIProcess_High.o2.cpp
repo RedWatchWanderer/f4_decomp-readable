@@ -8280,7 +8280,6 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High
 // @f4 0x140e6a7f0  gamebryo/corelibs/nimain/nismartpointer.h:155
 template NiPointer<ActorKnowledge>& NiPointer<ActorKnowledge>::operator=(ActorKnowledge*);
 
-
 // @f4 0x140e6a830  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_StandardDetectionListener_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
@@ -10878,32 +10877,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High
 
-// @f4 0x142aa8000  shared/ai/BGSProcedure.h:361
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High);
-}
-
-// @f4 0x142aa8020  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High
-
 // @f4 0x142aa8040  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_High {
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
@@ -11380,26 +11353,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High()
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess_High
-
-// @f4 0x142bdf530
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_AIProcess_High
-
-// @f4 0x142bdf540
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_AIProcess_High
 
 // @f4 0x142bdf550
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_AIProcess_High {

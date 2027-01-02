@@ -876,7 +876,7 @@ struct hkArray_hclAction_ptr
 struct hclWorld
 {
     char pad0[0x30];
-    hkArray_hclAction_ptr m_array;  // +0x30
+    hkArray_hclAction_ptr m_actions;  // +0x30
     void addAction(hclAction* aEntry);
 };
 
@@ -900,7 +900,7 @@ void hclWorld::addAction(hclAction* action)
     if (*(unsigned short*)((char*)action + 0x0A) != 0)
         AddRef16(&action->m_memSizeAndRefCount);
 
-    hkArray_hclAction_ptr* array = &m_array;
+    hkArray_hclAction_ptr* array = &m_actions;
     if (array->m_size == (int)(array->m_capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
     array->m_data[array->m_size] = action;

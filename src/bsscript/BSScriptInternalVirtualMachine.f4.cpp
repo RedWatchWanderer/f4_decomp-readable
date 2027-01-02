@@ -7393,7 +7393,19 @@ public:
 
     bool GetAt(const TMapKey& rKey, TMapValue& rValue) const;
     void Grow();
-    // Q14: inline body matching BSTScatterTable::SetAt (0x1427562d0) so c2 sees rValue does not escape
+    // An unused entry of the table, searched backwards from the last one that was given out (0x142766e70).
+    Entry* GetNewEntry()
+    {
+        if (!uiFreeCount)
+            return 0;
+        do
+            uiLastFree = (uiLastFree - 1) & (uiSize - 1);
+        while (pEntries[uiLastFree].pNext);
+        --uiFreeCount;
+        return &pEntries[uiLastFree];
+    }
+    // The insert of BSTScatterTable, 0x1427562d0, false when the table is full. Its body is in view because the compiler looks at what
+    // it does with rValue.
     bool SetAt(const TMapKey& rKey, const TMapValue& rValue)
     {
         if (!pEntries)
@@ -7404,8 +7416,8 @@ public:
         Entry* pEntry = &pEntries[uiIdx];
         if (!pEntry->pNext)
         {
-            pEntry->key = rKey;
-            pEntry->value = rValue;
+            new (&pEntry->key) TMapKey(rKey);
+            new (&pEntry->value) TMapValue(rValue);
             pEntry->pNext = pSentinel;
             --uiFreeCount;
             return true;
@@ -7418,14 +7430,38 @@ public:
                 return true;
             }
         }
-        return false;
+        Entry* pFree = GetNewEntry();
+        if (!pFree)
+            return false;
+        BSCRC32::GenerateCRC(uiHash, pEntry->key, 0);
+        Entry* pOther = &pEntries[uiHash & (uiSize - 1)];
+        if (pOther == pEntry)
+        {
+            // the entry here belongs here: the new one goes behind it
+            new (&pFree->key) TMapKey(rKey);
+            new (&pFree->value) TMapValue(rValue);
+            pFree->pNext = pEntry->pNext;
+            pEntry->pNext = pFree;
+        }
+        else
+        {
+            // it belongs to the chain of another place: it moves away
+            while (pOther->pNext != pEntry)
+                pOther = pOther->pNext;
+            memcpy_s(pFree, sizeof(Entry), pEntry, sizeof(Entry));
+            pOther->pNext = pFree;
+            new (&pEntry->key) TMapKey(rKey);
+            new (&pEntry->value) TMapValue(rValue);
+            pEntry->pNext = pSentinel;
+        }
+        return true;
     }
 
     uint64_t unknown000;
     uint32_t uiPad08;
     uint32_t uiSize;
     uint32_t uiFreeCount;
-    uint32_t uiPad14;
+    uint32_t uiLastFree;
     Entry* pSentinel;
     uint64_t unknown020;
     Entry* pEntries;
@@ -7443,6 +7479,9 @@ public:
     ~Stack();
     static void* operator new(uint64_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* pStack) { MemoryManager::Instance().Deallocate(pStack, false); }
+
+private:
+    uint64_t unknown008[20];   // the object has 0xa8 bytes
 };
 
 class IStackCallbackFunctor : public BSIntrusiveRefCounted
@@ -7655,7 +7694,7 @@ inline void BSScript::Internal::VirtualMachine::CreateStackImpl(uint32_t uiStack
 {
     BSAutoLock<BSSpinLock> kLock(kRunningStacksLock);
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
-    if (!kAllRunningStacks.GetAt(uiStackID, spExisting))
+    if (!kAllRunningStacks.GetAt(uiStackID, spExisting) || !spExisting)
     {
         AutoMemContext kMemContext(MC_VM_SYSTEM);
         rStack = new Stack(rkMemoryPagePolicy, pProfilePolicy, uiStackID, eStackType, rCallback, rObj);
@@ -7672,11 +7711,11 @@ inline void BSScript::Internal::VirtualMachine::CreateStack(Stack::StackType eSt
     CreateStackImpl(uiNextStackID, eStackType, rCallback, rObj, rStack);
     ++uiNextStackID;
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
-    while (kAllRunningStacks.GetAt(uiNextStackID, spExisting))
+    while (kAllRunningStacks.GetAt(uiNextStackID, spExisting) && spExisting)
     {
         char swarningText[1024];
         BSsprintf(swarningText, sizeof(swarningText), "warning: stack id %u already used - checking next one", uiNextStackID);
-        rkErrorLogger.PostError(swarningText, ErrorLogger::kError);
+        rkErrorLogger.PostError(swarningText, ErrorLogger::kWarning);
         ++uiNextStackID;
     }
 }

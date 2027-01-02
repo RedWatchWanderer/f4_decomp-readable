@@ -2648,7 +2648,7 @@ class BSShaderAccumulator
 public:
     uint8_t pad000[0x558];
     ShadowSceneNode* pActiveShadowSceneNode;
-    uint32_t uiRenderMode;
+    uint32_t eRenderMode;
     uint32_t pad564;
     uint8_t pad568[8];
     NiPoint3Raw kEyePosition;
@@ -2734,7 +2734,7 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
         DrawPassFunctor functor = { this };
         spAccum->pActiveShadowSceneNode = apSSN;
         spAccum->kEyePosition = apCamera->m_kWorld_m_Translate;
-        spAccum->uiRenderMode = 0;
+        spAccum->eRenderMode = 0;
 
         for (BSGeometryPassEntry& entry : pGeom->Passes) { if (!functor(entry.pPass)) break; }
 

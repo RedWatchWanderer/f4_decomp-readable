@@ -5251,6 +5251,14 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
+    ~BSTArray()
+    {
+        if (this->QBuffer())
+        {
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 

@@ -175,7 +175,6 @@ struct TESPackage
     long uiRefCount; // +0xC4
 };
 
-
 extern uint64_t pPlayer;
 bool TESPackage_GetIsCreated(uint8_t*);
 void BSSpinLock_Lock(uint8_t*, uint8_t*);
@@ -422,7 +421,6 @@ struct TESPackage {
     char pad1[0xc0 - 0x18];
     int32_t ePROCEDURE_TYPE;          // 0xc0
 };
-
 
 struct ActorPackage {
     BSSpinLock PackageLock;           // 0x00
@@ -896,20 +894,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage
 
-// @f4 0x142aa7720  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage();
-
-void init_BGSProcedureTyped_ProcedureTypeName_ActorPackage()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage
-
 // @f4 0x142aa7740  shared/ai/BGSTypedItem.h:57
 extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
 void BSFixedString_ctor(void*);
@@ -1067,16 +1051,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage()
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorPackage
-
-// @f4 0x142bdf1c0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage
 
 // @f4 0x142bdf1d0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage {

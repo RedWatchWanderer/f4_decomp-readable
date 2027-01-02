@@ -565,7 +565,7 @@ public:
     char pad000[0xd8];
     const ActorValueInfo* pHealth;            // 0xd8
     char pad0e0[0x438 - 0xe0];
-    ActorValueInfoArray SecondaryValues;      // 0x438
+    ActorValueInfoArray ConditionActorValuesA;      // 0x438
 };
 
 class ActiveEffect
@@ -642,7 +642,7 @@ void StimpakEffect::StimpakEffect_ModifyActorValue(Actor* apActor, float afModif
     {
         ValueModifierEffect::ModifyActorValue(apActor, afModifier, 0);
         float fsecondaryMagnitude = GetSecondaryMagnitude() * afModifier;
-        ForEachValue(BSTSingletonImplicit<ActorValue>::QInstance().SecondaryValues, ApplySecondary(this, apActor, fsecondaryMagnitude));
+        ForEachValue(BSTSingletonImplicit<ActorValue>::QInstance().ConditionActorValuesA, ApplySecondary(this, apActor, fsecondaryMagnitude));
     }
     else
     {

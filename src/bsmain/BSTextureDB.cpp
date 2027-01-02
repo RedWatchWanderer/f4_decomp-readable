@@ -138,8 +138,8 @@ namespace BSTextureDB {
 
     struct TextureIDs {
         ExtensionRegistration dds;
-        ExtensionRegistration tga;
-        ExtensionRegistration bgsm;
+        ExtensionRegistration DDXID;
+        ExtensionRegistration BTXID;
     };
 
     void KillSDM();
@@ -225,8 +225,8 @@ void BSTextureDB::KillSDM()
     context.Enter(17);
 
     BSResource::IEntryDB* pDB;
-    BSResource::UnregisterDBExtension(BSTSingletonImplicit<TextureIDs>::QInstance().bgsm.extensionID, pDB);
-    BSResource::UnregisterDBExtension(BSTSingletonImplicit<TextureIDs>::QInstance().tga.extensionID, pDB);
+    BSResource::UnregisterDBExtension(BSTSingletonImplicit<TextureIDs>::QInstance().BTXID.extensionID, pDB);
+    BSResource::UnregisterDBExtension(BSTSingletonImplicit<TextureIDs>::QInstance().DDXID.extensionID, pDB);
     BSResource::UnregisterDBExtension(BSTSingletonImplicit<TextureIDs>::QInstance().dds.extensionID, pDB);
 
     BSTSingletonSDMBase_pinstanceS_BSTextureDB->Flush();

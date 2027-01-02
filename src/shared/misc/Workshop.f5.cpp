@@ -311,7 +311,7 @@ typedef BSPointerHandleSmartPointer<ReferenceHandles> RefrPointer;
 class ActorValue {
 public:
   char pad[0x400];
-  ActorValueInfo *pInfo;
+  ActorValueInfo *pWORKSHOP_POWER_CONNECTION;
 };
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 class bhkWorld {
@@ -340,7 +340,7 @@ extern BGSKeyword *WorkshopStackedItemParentObject_pForm;
 extern TESForm *WorkshopAcousticSpaceKeyword_DO_pForm;
 
 __forceinline bool IsPowerRelated(TESObjectREFR &arRefr) {
-  ActorValueInfo &rInfo = *BSTSingletonImplicit_ActorValue_QInstance().pInfo;
+  ActorValueInfo &rInfo = *BSTSingletonImplicit_ActorValue_QInstance().pWORKSHOP_POWER_CONNECTION;
   return arRefr.avOwner.GetActorValue(rInfo) != 0.0f || arRefr.keywords.HasKeyword(PowerUtils_PowerConnectionKeyword_pForm, 0);
 }
 

@@ -1,7 +1,6 @@
 // Functions of shared/ai/BGSProcedureFollow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NewOverloads.h"
-#include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
@@ -19,8 +18,6 @@
 #include "shared/BGSPackageDataList.h"
 #include "BSPointerHandle.h"
 #include "shared/IAIWorldLocation.h"
-#include "shared/IProcedure.h"
-#include "shared/IBSTCreator.h"
 #include "types/TESPackage.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 
@@ -42,10 +39,6 @@ public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
-
-
-
-
 
 struct HandleEntry {
     volatile uint32_t uiFlags;
@@ -123,7 +116,6 @@ struct ActorBodyBlock {
     uint64_t f00, f08, f10, f18, f20, f28, f30, f38;
     uint64_t f40, f48, f50, f58, f60, f68, f70, f78;
 };
-
 
 class AITargetContext {
 public:
@@ -254,7 +246,6 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
 namespace ns_BGSProcedureFollow_Process {
 class TESQuest;
 class IPackageData;
-
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -714,106 +705,6 @@ void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollow
 	BGSProcedureFollowExecState_ClearTargetNotFollowingPathData();
 }
 }   // namespace ns_BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest
-
-// @f4 0x1406e06e0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { unk18 = false; }
-
-    UnkArray unk00;
-    bool unk18;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureFollow : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureFollow();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create()
-{
-    return new BGSProcedureFollow();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFollow_IProcedure_Create
-
-// @f4 0x1406e0780  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-
-
-template<class T, class Allocator> class BSTArray {
-    Allocator allocator;
-    BSTArrayBase arrayBase;
-public:
-    BSTArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&arrayBase);
-    }
-};
-
-class BGSPackageFlagOverrides;
-class BGSProcedureBase : public IProcedure {
-    struct ParameterArray {
-        struct Parameter;
-        BSTArray<Parameter, BSTArrayHeapAllocator> ParametersA;
-        bool bPointerMode;
-        ParameterArray() : bPointerMode(false) {}
-    } Parameters;
-    unsigned uiFlags;
-    BGSPackageFlagOverrides* pFlagOverrides;
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-};
-class BGSProcedureFollowTo : public BGSProcedureBase {
-    bool bProtectLeader;
-public:
-    BGSProcedureFollowTo() : bProtectLeader(false) {}
-    virtual ~BGSProcedureFollowTo();
-};
-
-template<class Derived, class Base> class BSTDerivedCreator : public IBSTCreator<Base> {
-public:
-    virtual Base* Create() const;
-};
-
-template<>
-// src: PC_PDB_2019 0x1406e0780
-IProcedure* BSTDerivedCreator<BGSProcedureFollowTo, IProcedure>::Create() const
-{
-    return new BGSProcedureFollowTo;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFollowTo_IProcedure_Create
 
 // @f4 0x142a5b170  shared/ai/BGSProcedureFollow.cpp:71
 namespace ns_init_bEndOfPathTracksTargetWhenTargetNotFollowingPathS {

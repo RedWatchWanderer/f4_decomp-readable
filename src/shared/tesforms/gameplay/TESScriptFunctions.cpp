@@ -9939,7 +9939,7 @@ public:
     void* unk9E8;
     void* unk9F0;
     DialoguePackage* pClosestConversation;
-    void* lastScene;  // A00
+    void* pAIConversationRunning;  // A00
 };
 
 struct TESPackage {
@@ -10008,7 +10008,7 @@ bool Script_StartConversation(void* apParameters, void* apCompiledParams, TESObj
                 actor->InitiateDialogue(other, firstState, secondState);
                 TESPackage* ppack = Actor_GetCurrentPackage(actor);
                 if (ppack && ppack->PackData_cPackType == PTYPE_IN_GAME_DIALOGUE)
-                    pPlayer->lastScene = ppack;
+                    pPlayer->pAIConversationRunning = ppack;
             }
         } else {
             TESObjectREFR_ActivateRef(apRefObject, ptarget, 0, 1, false, false, false);

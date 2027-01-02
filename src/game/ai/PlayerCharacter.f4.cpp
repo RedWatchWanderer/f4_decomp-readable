@@ -5495,7 +5495,7 @@ public:
     unsigned int GetTotalAccumulatedCrimeGold(const TESFaction* apFaction) const;
 
     char cData00[0x638];
-    BSTHashMap_TESFaction_ptr_CrimeGoldStruct_BSTDefaultScatterTable kCrimeGold;   // 0x638
+    BSTHashMap_TESFaction_ptr_CrimeGoldStruct_BSTDefaultScatterTable CrimeGoldMap;   // 0x638
 };
 
 // The gold the player owes the faction for both kinds of crime.
@@ -5507,7 +5507,7 @@ unsigned int PlayerCharacter::GetTotalAccumulatedCrimeGold(const TESFaction* apF
     {
         BSAutoReadLock kLock(CrimeGoldMapLock);
         CrimeGoldStruct pgoldstruct;
-        kCrimeGold.GetAt(apFaction, pgoldstruct);
+        CrimeGoldMap.GetAt(apFaction, pgoldstruct);
         uiTotal = pgoldstruct.iTotalNonViolentAccumulated + pgoldstruct.iTotalViolentAccumulated;
     }
     return uiTotal;

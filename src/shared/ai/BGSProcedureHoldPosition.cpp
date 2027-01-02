@@ -4,23 +4,17 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <atomic>
-#include "shared/AutoRegisterFactory.h"
-#include "shared/BGSProcedureParamInfo.h"
-#include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/IPackageData.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
-#include "shared/PolymorphicObject.h"
 #include "BSFixedString.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -119,8 +113,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -138,24 +130,6 @@ bool BGSProcedureHoldPosition_lambda_4b841932_operator_call(void* unused, Record
     return true;
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_4b841932_operator_call
-
-// @f4 0x1406e3ee0  shared/ai/BGSProcedureHoldPosition.cpp:58
-namespace ns_BGSProcedureHoldPosition_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureHoldPosition@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureHoldPosition {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-    virtual bool BGSProcedureHoldPosition_GetCombatProcedure();  // vtable slot 25
-    virtual bool BGSProcedureHoldPosition_GetMentalOnly();  // vtable slot 32
-};
-
-// Returns the constant 3 for this class.
-uint32_t BGSProcedureHoldPosition::GetNumParamsExpected()
-{
-    return 3;
-}
-}   // namespace ns_BGSProcedureHoldPosition_GetNumParamsExpected
 
 // @f4 0x1406e3ef0  shared/ai/BGSProcedureHoldPosition.cpp:79
 namespace ns_BGSProcedureHoldPosition_Process {
@@ -194,115 +168,6 @@ void BGSProcedureHoldPosition::Process(BGSProcessContext & arContext) const
     }
 }
 }   // namespace ns_BGSProcedureHoldPosition_Process
-
-// @f4 0x1406e4040  shared/ai/BGSProcedureHoldPosition.cpp:65
-namespace ns_BGSProcedureHoldPosition_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureHoldPosition; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure> ProcedureHoldPositionCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureHoldPosition;
-extern "C" uint32_t      S14_BGSProcedureHoldPosition;
-extern "C" void          atexit_BGSProcedureHoldPosition_InitSDM_autoRegBGSProcedureHoldPosition();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureHoldPositionFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes.Assign( "HoldPosition" );
-
-    if ( ( S14_BGSProcedureHoldPosition & 1 ) == 0 )
-    {
-        S14_BGSProcedureHoldPosition |= 1;
-        void* self = new ( &autoRegBGSProcedureHoldPosition )
-            AutoRegisterFactory<ProcedureHoldPositionCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureHoldPosition )
-            AutoRegisterCreator<BGSProcedureHoldPosition, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureHoldPosition_InitSDM_autoRegBGSProcedureHoldPosition );
-    }
-}
-}   // namespace ns_BGSProcedureHoldPosition_InitSDM
 
 // @f4 0x1406e4170  shared/ai/BGSProcedureHoldPosition.cpp:196
 namespace ns_BGSProcedureHoldPositionExecState_dtor {
@@ -436,8 +301,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -482,7 +345,6 @@ public:
     virtual const BSFixedString& GetSaveTypeName() const;
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
 };
-
 
 // src: PC_PDB_2019 (BGSProcedureHoldPositionExecState)
 class BGSProcedureHoldPositionExecState : public IProcedureTreeExecState
@@ -550,7 +412,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
 {
@@ -583,7 +444,6 @@ public:
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -634,9 +494,7 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
-
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -654,7 +512,6 @@ struct BSTSmartPointer
 
     T* m_pointer;
 };
-
 
 // src: PC_PDB_2019 (BGSProcedureHoldPositionExecState)
 class BGSProcedureHoldPositionExecState : public IProcedureTreeExecState
@@ -1020,369 +877,6 @@ int BGSProcedureHoldPosition_lambda_33f53dbf_operator_call(TypeMatcher* matcher,
 }
 }   // namespace ns_BGSProcedureHoldPosition_lambda_33f53dbf_operator_call
 
-// @f4 0x1406e4b80  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoldPosition {
-class BGSProcedureHoldPosition;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureHoldPosition, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureHoldPosition, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureHoldPosition
-
-// @f4 0x1406e4bd0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoldPosition {
-// Constructs an auto-registering factory object: stores its vtable, runs the base
-// initialiser, then registers the object's subobject with the manager passed in.
-// Returns the object.
-
-extern void* AutoRegisterFactory_vftable_BGSProcedureHoldPosition;
-
-FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
-
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHoldPosition(AutoRegisterFactory* object, void* aIdentifier) {
-    object->vtable = &AutoRegisterFactory_vftable_BGSProcedureHoldPosition;
-    AutoRegisterFactory* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHoldPosition
-
-// @f4 0x1406e4c20
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoldPositionParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoldPositionParamTypes_ctor
-
-// @f4 0x1406e4c80  shared/ai/BGSProcedureHoldPosition.h:49
-namespace ns_BGSProcedureHoldPosition_ctor {
-struct ConditionList
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
-};
-
-struct SpinLock
-{
-    uint32_t owner;
-    uint32_t depth;
-};
-
-ConditionList* BSTArrayHeapAllocator_ctor(ConditionList* conditions);
-SpinLock* BSTArrayBase_ctor(SpinLock* lock);
-
-struct ParameterArray
-{
-    ConditionList ParametersA;
-    SpinLock lock;
-    bool bPointerMode;
-
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&ParametersA);
-        BSTArrayBase_ctor(&lock);
-        bPointerMode = false;
-    }
-};
-
-class BGSPackageFlagOverrides;
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : elapsed(0), target(0) {}
-    virtual void Execute();
-
-private:
-    ParameterArray conditions;
-    uint32_t elapsed;
-    BGSPackageFlagOverrides* target;
-};
-
-class BGSProcedureHoldPosition : public BGSProcedureBase
-{
-public:
-    BGSProcedureHoldPosition() {}
-    BGSProcedureHoldPosition* BGSProcedureHoldPosition_ctor();
-    virtual void Execute();
-};
-
-BGSProcedureHoldPosition* BGSProcedureHoldPosition::BGSProcedureHoldPosition_ctor()
-{
-    this->BGSProcedureHoldPosition::BGSProcedureHoldPosition();
-    return this;
-}
-}   // namespace ns_BGSProcedureHoldPosition_ctor
-
-// @f4 0x1406e4d20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHoldPosition {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   AutoRegisterCreator<BGSProcedureHoldPosition, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureHoldPosition_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHoldPosition
-
-// @f4 0x1406e4d70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHoldPosition
-
-// @f4 0x1406e4dc0
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoldPositionParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoldPositionParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoldPositionParamTypes
-
-// @f4 0x1406e4e20
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureHoldPosition {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureHoldPosition_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureHoldPosition
-
-// @f4 0x1406e4e70
-namespace ns_BGSProcedureHoldPosition_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureHoldPosition, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureHoldPosition
-{
-public:
-	virtual ~BGSProcedureHoldPosition() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureHoldPosition_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureHoldPosition::BGSProcedureHoldPosition_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureHoldPosition::~BGSProcedureHoldPosition();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureHoldPosition_scalar_deleting_dtor
-
-// @f4 0x1406e4f70  bssystem/bstcreatefactory.h:111
-class BGSProcedureHoldPosition;
-template void BSTDerivedCreator<BGSProcedureHoldPosition, IProcedure>::Destroy(const IProcedure*) const;
-
-// @f4 0x1406e4f90  shared/ai/BGSProcedureHoldPosition.h:57
-namespace ns_BGSProcedureHoldPosition_GetCombatProcedure {
-// src: RTTI .?AVBGSProcedureHoldPosition@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureHoldPosition {
-public:
-    virtual uint32_t BGSProcedureHoldPosition_GetNumParamsExpected();  // vtable slot 17
-    virtual bool GetCombatProcedure();  // vtable slot 25
-    virtual bool GetMentalOnly();  // vtable slot 32
-};
-
-// Always answers true for this class.
-bool BGSProcedureHoldPosition::GetCombatProcedure()
-{
-    return true;
-}
-}   // namespace ns_BGSProcedureHoldPosition_GetCombatProcedure
-
-// @f4 0x1406e4fa0  shared/ai/BGSProcedureHoldPosition.h:56
-namespace ns_BGSProcedureHoldPosition_GetMentalOnly {
-// src: RTTI .?AVBGSProcedureHoldPosition@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureHoldPosition {
-public:
-    virtual uint32_t BGSProcedureHoldPosition_GetNumParamsExpected();  // vtable slot 17
-    virtual bool GetCombatProcedure();  // vtable slot 25
-    virtual bool GetMentalOnly();  // vtable slot 32
-};
-
-// Always answers true for this class.
-bool BGSProcedureHoldPosition::GetMentalOnly()
-{
-    return true;
-}
-}   // namespace ns_BGSProcedureHoldPosition_GetMentalOnly
-
-// @f4 0x1406e4fb0  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];
-
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureHoldPositionParamTypes[iparamIndex].type;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes
-
 // @f4 0x1406e4fd0  shared/ai/BGSProcessContext.h:373
 struct BGSProcedureCleanUpContext {
     uint64_t rActor;
@@ -1391,89 +885,6 @@ struct BGSProcedureCleanUpContext {
 
 void* BGSProcedureCleanUpContext_QActorPackage(BGSProcedureCleanUpContext* self) {
     return self->rActorPackage;
-}
-
-// @f4 0x1406e4fe0  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];
-
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureHoldPositionParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoldPositionParamTypes
-
-// @f4 0x1406e5000  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureHoldPositionParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureHoldPositionParamTypes(void* unused_rcx, uint32_t iparamIndex) {
-    uint64_t index = (uint64_t)iparamIndex * 3;
-    return kProcedureHoldPositionParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x1406e5020  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureHoldPositionParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureHoldPositionParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes(uint32_t iparamIndex)
-{
-    kProcedureHoldPositionParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoldPositionParamTypes
-
-// @f4 0x1406e5040  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_QType_kProcedureHoldPositionParamTypes {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_QType_kProcedureHoldPositionParamTypes
-
-// @f4 0x1406e5050  shared/ai/BGSProcedure.h:314
-// Returns the address of the static data object bound at this address.
-extern "C" const char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-
-const char* BGSProcedureTyped_QTypeS_kProcedureHoldPositionParamTypes()
-{
-    return &BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
 }
 
 // @f4 0x142a5c720  bsmain/bspointerhandlemanager.h:615
@@ -1543,34 +954,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHoldPositi
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHoldPosition);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHoldPosition
-
-// @f4 0x142a5c7a0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition
-
-// @f4 0x142a5c7c0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition
 
 // @f4 0x142a5c7e0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureHoldPosition {
@@ -1951,26 +1334,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHoldPosi
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHoldPosition
 
-// @f4 0x142bbaa40
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHoldPosition
-
-// @f4 0x142bbaa50
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoldPositionParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_BGSProcedureHoldPosition
-
 // @f4 0x142bbaa60
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureHoldPosition {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
@@ -2080,14 +1443,3 @@ void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureHoldPosition() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureHoldPosition
-
-// @f4 0x142bbab10
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureHoldPosition::InitSDM::autoRegBGSProcedureHoldPosition'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureHoldPosition;
-
-void atexit_BGSProcedureHoldPosition_InitSDM_autoRegBGSProcedureHoldPosition()
-{
-    autoRegBGSProcedureHoldPosition = &IBSTCreator_IProcedure_vftable;
-}

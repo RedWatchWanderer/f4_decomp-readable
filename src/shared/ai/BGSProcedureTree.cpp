@@ -124,7 +124,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -146,7 +145,6 @@ bool BGSProcedureTree_lambda_4b841932_operator_call(void* unused, Record** aHand
 // @f4 0x140705810  shared/ai/BGSProcedureTree.cpp:603
 namespace ns_LoadProcedureTreeItem {
 class TESFile;
-
 
 // An object made by a factory: slot 3 (vtable offset 0x18) loads it.
 class IProcedureTreeItem {
@@ -477,7 +475,6 @@ public:
 
 ProcedureItemFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
-
 inline IProcedure* CreateProcedureItem(const BSFixedString& name)
 {
     IProcedure* result = 0;
@@ -530,7 +527,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -582,7 +578,6 @@ public:
     Entry m_storage[N];         // 20
     Entry* m_entries;           // 20 + N * 0x18
 };
-
 
 // src: PC_PDB_2019
 enum CHUNK_ID
@@ -676,7 +671,6 @@ void BGSProcedureTreeProcedure::Load(TESFile* apFile)
 // @f4 0x140705c70  shared/ai/BGSProcedureTree.cpp:248
 namespace ns_BGSProcedureTreeProcedure_InitItem {
 extern "C" void TESCondition_InitItem(void* self);
-
 
 extern "C" void BGSProcedureTreeProcedure_InitItem(BGSProcedureTreeProcedure* self, TESForm* apForm)
 {
@@ -1205,7 +1199,6 @@ public:
     const char* data;
 };
 
-
 extern __declspec(thread) unsigned etMemContextS;
 
 extern void TESCondition_Copy(TESCondition* self, const TESCondition* apCopy, TESForm* apOwner);
@@ -1398,7 +1391,6 @@ public:
     bool GetChunkData(void* apData, uint32_t auiSize);
 };
 
-
 // A list of conditions.  src: PC_PDB_2019 0x140706260 (callee TESCondition::LoadCompact)
 class TESCondition {
 public:
@@ -1406,7 +1398,6 @@ public:
 
     TESConditionItem* pHead;
 };
-
 
 // src: PC_PDB_2019 0x140706260 (callee name)
 IProcedureTreeItem* LoadProcedureTreeItem(TESFile* apFile);
@@ -1798,7 +1789,6 @@ public:
     virtual uint64_t SaveGame(uint64_t, uint64_t) = 0;
 };
 
-
 void BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
 {
     const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSProcedureTreeOneChildExecState*>(self)->pChildState);
@@ -1855,7 +1845,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
 };
-
 
 // stand-in: the parameters a procedure tree is processed with
 struct BGSProcessParams
@@ -1999,7 +1988,6 @@ class BSTFactoryManager
 public:
     const Creator* GetFactory(const Key& key);
 };
-
 
 // src: symbol map (BGSProcedureTreeExecStateFactory)
 class BGSProcedureTreeExecStateFactory
@@ -2147,7 +2135,6 @@ extern "C" void BGSProcedureTreeSequenceExecState_SaveGame(BGSProcedureTreeSeque
 namespace ns_BGSProcedureTreeSequenceExecState_LoadGame {
 // Loads a sequence procedure state from a save: its base state, then the index of its active child.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 class BGSLoadGameBuffer
@@ -2541,7 +2528,6 @@ struct HeapAllocatorFunctor
     BSTArrayHeapAllocator* pAllocator;
 };
 
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -2653,7 +2639,6 @@ uint32_t SortedInsert(BSTArray<T, Allocator>& arArray, const T& arItem)
     }
     return uiIndex;
 }
-
 
 class Actor
 {
@@ -3328,7 +3313,6 @@ public:
     T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
 };
 
-
 // stand-in: the parameters a procedure tree is processed with
 struct BGSProcessParams
 {
@@ -3780,7 +3764,6 @@ struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
     void* unk40;
 };
 
-
 extern "C" void BGSProcedureTreeRandomExecState_InitLoadGame(BGSProcedureTreeRandomExecState* rcx)
 {
     void* obj = rcx->pChildState;
@@ -3876,12 +3859,10 @@ struct ActorPackage
     uint32_t iModifiedPackageFlag;
 };
 
-
 struct HandleManager
 {
     uint32_t unk00;
 };
-
 
 struct Actor
 {
@@ -4199,7 +4180,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, N, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -4251,7 +4231,6 @@ public:
     Entry m_storage[N];         // 20
     Entry* m_entries;           // 20 + N * 0x18
 };
-
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -4848,12 +4827,10 @@ template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(
 
 // @f4 0x140708db0  shared/ai/BGSProcedureTree.h:117
 
-
 bool BGSProcedureTreeProcedure::CanHaveFlagOverrides() const
 {
     return true;
 }
-
 
 // @f4 0x140708dc0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSProcedureTreeSimultaneousExecState {
@@ -5301,22 +5278,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureTree()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureTree
 
-// @f4 0x142a604a0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree
-
 // @f4 0x142a604c0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree {
 struct GlobalObject;
@@ -5650,16 +5611,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureTree()
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureTree
-
-// @f4 0x142bbbe30
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureTree
 
 // @f4 0x142bbbe40
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureTree {

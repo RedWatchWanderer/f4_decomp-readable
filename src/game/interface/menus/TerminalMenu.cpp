@@ -6038,7 +6038,7 @@ class PlayerCharacter
 {
 public:
     char pad00[0xa40];
-    BGSNote* playingHolotape;
+    BGSNote* pCurrHolotape;
 };
 
 extern NiPointer<TESObjectREFR> TerminalMenuUtils_spTerminalRef;
@@ -6055,8 +6055,8 @@ namespace TerminalMenuUtils
             top = static_cast<BGSTerminal*>(TerminalMenuUtils_spTerminalRef->data.pObjectReference);
         else if (TerminalMenuUtils_pDefaultTerminalObj)
             top = TerminalMenuUtils_pDefaultTerminalObj;
-        else if (pPlayer->playingHolotape)
-            top = pPlayer->playingHolotape->GetNoteTerminal();
+        else if (pPlayer->pCurrHolotape)
+            top = pPlayer->pCurrHolotape->GetNoteTerminal();
         return top;
     }
 

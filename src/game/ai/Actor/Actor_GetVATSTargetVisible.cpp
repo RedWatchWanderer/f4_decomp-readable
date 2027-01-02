@@ -460,6 +460,7 @@ public:
     virtual BGSDecalGroup* GetDecalGroup() const;
 protected:
     virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
+    virtual bool HasKeywordHelper(const BGSKeyword*, const TBO_InstanceData*) const;
 public:
     virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
 

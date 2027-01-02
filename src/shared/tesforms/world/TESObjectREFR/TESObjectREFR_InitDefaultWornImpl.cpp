@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "NewOverloads.h"
 #include "BSTArray.h"
+#include "BSTSmallArrayHeapAllocator.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -521,16 +522,25 @@ public:
     int eBipedObject;                            // 30
 };
 
-struct InstanceDataList
+// src: PDB 1.10.155 (class template, the base): the first N elements lie in the array itself
+template <class T, int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> >
 {
-    unsigned int uiCount;
-    TBO_InstanceData* pData[8];
+public:
+    ~BSTSmallArray()
+    {
+        if (this->QBuffer())
+        {
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
 };
 
 // src: PDB 1.10.155 (the gatherer of a stack's instance data, used through BGSInventoryItem::ForEachStack)
 struct InstanceDataGatherer
 {
-    InstanceDataList* pList;
+    BSTSmallArray<TBO_InstanceData*, 64>& rInstanceDataA;
 };
 
 struct ScratchItemScoring
@@ -556,19 +566,19 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
         for (BSTArrayConstIterator<BGSInventoryItem> iter = pList->DataA.begin(), iterEnd = pList->DataA.end(); iter != iterEnd; ++iter)
         {
             const BGSInventoryItem& rItem = *iter;
-            InstanceDataList kDataList;
-            kDataList.uiCount = 0;
-            InstanceDataGatherer kGatherer = { &kDataList };
+            BSTSmallArray<TBO_InstanceData*, 64> kInstanceDataA;
+            InstanceDataGatherer kGatherer = { kInstanceDataA };
             rItem.ForEachStack(kGatherer);
 
             BSContainer::ForEachResult eResult = BSContainer::Continue;
-            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::Continue; ++i)
-                eResult = kFunctor(rItem, BGSObjectInstance(rItem.pObject, kDataList.pData[i]));
+            for (BSTArrayConstIterator<TBO_InstanceData*> data = kInstanceDataA.begin(), dataEnd = kInstanceDataA.end();
+                 data != dataEnd && eResult == BSContainer::Continue; ++data)
+                eResult = kFunctor(rItem, BGSObjectInstance(rItem.pObject, *data));
             if (eResult != BSContainer::Continue)
                 break;
         }
     }
-    else if (void* pContainer = TESForm_GetFormComponent_2(data.pObjectReference, 'CCNT'))
+    else if (void* pContainer = TESForm_GetFormComponent_2(data.pObjectReference, 'TNCC'))
     {
         ScratchItemScoring kScoring = { &BGSInventoryItem::GetScratchItem(), &kFunctor };
         TESContainer_ForEachContainerObject_lambda_9b7a32b3(pContainer, kScoring);

@@ -232,12 +232,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arSrc) { this->uiHandle = arSrc.uiHandle; }
 };
 
-
-
-
-
-
-
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
 {
@@ -302,7 +296,6 @@ class BGSAIWorldLocationRefRadius : public IAIWorldLocation
 public:
     static BGSAIWorldLocationRefRadius* Allocate(const NiPointer<TESObjectREFR>& aspRef, float afRadius);
 };
-
 
 class BGSProcedureDialogueActivateExecState : public IProcedureTreeExecState
 {
@@ -436,7 +429,6 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
@@ -517,7 +509,6 @@ struct IBSTCreator
     virtual T* Create() const = 0;
     virtual void Destroy(const T* obj) const = 0;
 };
-
 
 template <class Key, class Creator, int Size, template <class> class Singleton>
 class BSTFactoryManager
@@ -600,7 +591,6 @@ void BGSProcedureDialogueActivateExecState::RecycleChildren()
 namespace ns_BGSProcedureDialogueActivateExecState_LoadGame {
 class BGSProcedureDialogueExecState;
 
-
 // src: PC_PDB_2019 (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -676,7 +666,6 @@ extern BSFixedString BGSTypedItem_TypeName_BGSProcedureDialogueExecState;
 class BGSProcedureDialogueExecState : public BGSTypedItem<BGSProcedureDialogueExecState, IProcedureTreeExecState>
 {
 };
-
 
 // Fixed-capacity hash map of creators keyed by type name.
 template <class K, class V, unsigned int N>
@@ -1217,14 +1206,12 @@ public:
     bool SetPathfindingGoal(TESObjectREFR* apTarget, float afGoalRadius, BSPathingAvoidNodeArray* apAvoidNodes);
 };
 
-
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
 class BSUntypedPointerHandle {
 public:
     unsigned int iBits;
 };
-
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1236,7 +1223,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
@@ -1327,10 +1313,8 @@ protected:
     uint32_t AddEvent(uint32_t auiEventIndex, const void* apEvent);
 };
 
-
 // The player.
 extern Actor* pPlayer;
-
 
 // src: PC_PDB_2019 BGSProcedureDialogueActivateExecState
 class BGSProcedureDialogueActivateExecState : public BGSTypedItem<BGSProcedureDialogueActivateExecState, IProcedureTreeExecState> {
@@ -1374,53 +1358,3 @@ void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext& arCont
     arContext.SetNodeSucceeded();
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_ProcessLow
-
-// @f4 0x1406cb840  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureDialogueActivate : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureDialogueActivate();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Create()
-{
-    return new BGSProcedureDialogueActivate();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureDialogueActivate_IProcedure_Create

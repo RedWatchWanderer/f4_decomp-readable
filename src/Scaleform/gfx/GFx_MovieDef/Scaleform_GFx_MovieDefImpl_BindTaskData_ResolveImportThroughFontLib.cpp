@@ -875,14 +875,42 @@ public:
     };
     typedef HashUncachedLH<
         ResourceId, ResourceHandle, ResourceId::HashOp>  ResourceHash;
+    enum MovieLoadState
+    {
+        LS_Uninitialized,
+        LS_LoadingFrames,
+        LS_LoadFinished,
+        LS_LoadCanceled,
+        LS_LoadError
+    };
+    // the members this file uses, at their places
     class LoadTaskData : public LoadTaskDataBase
     {
-        ResourceHash        Resources;
+        unsigned char       unk010[0xd4];
+        MovieLoadState      LoadState;      // 0xe4
+        unsigned char       unk0e8[0x60];
+        mutable Lock        ResourceLock;   // 0x148
+        unsigned char       unk170[8];
+        ResourceHash        Resources;      // 0x178
     public:
         bool                GetResourceHandle(ResourceHandle* phandle, ResourceId rid) const;
         struct ResourceLocker
         {
-            ResourceLocker(const LoadTaskData* ploadData);
+            const LoadTaskData *pLoadData;
+            ResourceLocker(const LoadTaskData* ploadData)
+            {
+                pLoadData = 0;
+                if (ploadData->LoadState < LS_LoadFinished)
+                {
+                    pLoadData = ploadData;
+                    pLoadData->ResourceLock.DoLock();
+                }
+            }
+            ~ResourceLocker()
+            {
+                if (pLoadData)
+                    pLoadData->ResourceLock.Unlock();
+            }
         };
     };
     Ptr<LoadTaskData>  pData;

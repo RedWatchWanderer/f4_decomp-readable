@@ -97,7 +97,6 @@ bool CombatController::ToggleCombatAI()
     return result;
 }
 
-
 // @f4 0x140551740  game/ai/combat/CombatDebugManager.h:420
 namespace ns_CombatDebugManager_ToggleDebug {
 // Does nothing (an empty override or callback).
@@ -4720,7 +4719,6 @@ extern "C" {
     void* BSFixedString_ctor_2(void* dst, const void* src);
 }
 
-
 struct SetPapyrusVarFunctor {
     RefCounted* pvm;
     BSFixedString strVar;
@@ -6810,36 +6808,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFun
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions_Console
 
-// @f4 0x1429d1f20  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console
-
-// @f4 0x1429d1f40  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console {
-void BSFixedString_ctor(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console();
-extern uint64_t BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console() {
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console
-
 // @f4 0x1429d1f60  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console {
 void BSFixedString_ctor(void* object);
@@ -7389,26 +7357,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptF
 {
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESScriptFunctions_Console
-
-// @f4 0x142b6c9f0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_TESScriptFunctions_Console
-
-// @f4 0x142b6ca00
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes_TESScriptFunctions_Console
 
 // @f4 0x142b6ca10
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_TESScriptFunctions_Console {

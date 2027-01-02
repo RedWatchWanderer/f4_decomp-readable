@@ -52,7 +52,6 @@ public:
     long uiRefCount;  // 08
 };
 
-
 // src: PC_PDB_2019 (TESBoundObject: a TESForm at 0; its members are not used here)
 class TESBoundObject : public TESForm
 {
@@ -76,7 +75,6 @@ public:
     // src: PC_PDB_2019 0x140db8920 (Actor::GetProcessLevel; its decorated name is not in the symbol map)
     int GetProcessLevel() const;
 };
-
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry
@@ -596,53 +594,3 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_1f523da6
-
-// @f4 0x1406cd170  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureEat : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureEat();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureEat_IProcedure_Create()
-{
-    return new BGSProcedureEat();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureEat_IProcedure_Create

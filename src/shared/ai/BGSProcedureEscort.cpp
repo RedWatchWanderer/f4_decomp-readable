@@ -14,12 +14,8 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/ActorHandle.h"
-#include "shared/AutoRegisterFactory.h"
-#include "shared/BGSProcedureParamInfo.h"
-#include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/IPackageData.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
@@ -133,8 +129,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -152,22 +146,6 @@ bool BGSProcedureEscort_lambda_4b841932_operator_call(void* unused, Record** aHa
     return true;
 }
 }   // namespace ns_BGSProcedureEscort_lambda_4b841932_operator_call
-
-// @f4 0x1406cd400  shared/ai/BGSProcedureEscort.cpp:110
-namespace ns_BGSProcedureEscort_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureEscort@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureEscort {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 17 for this class.
-uint32_t BGSProcedureEscort::GetNumParamsExpected()
-{
-    return 17;
-}
-}   // namespace ns_BGSProcedureEscort_GetNumParamsExpected
 
 // @f4 0x1406cd410  shared/ai/BGSProcedureEscort.cpp:128
 namespace ns_BGSProcedureEscort_InitExecState {
@@ -439,114 +417,6 @@ unsigned char* GetDataAfterPrefix(const void*, const BGSProcessContext* arContex
     return arContext->rExecState + 16;
 }
 }   // namespace ns_BGSProcedureEscort_GetEscortTargets
-
-// @f4 0x1406cd690  shared/ai/BGSProcedureEscort.cpp:117
-namespace ns_BGSProcedureEscort_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureEscort; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureEscort, IProcedure>       ProcedureEscortCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureEscort;
-extern "C" uint32_t      S14_BGSProcedureEscort;
-extern "C" void          atexit_BGSProcedureEscort_InitSDM_autoRegBGSProcedureEscort();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureEscortFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes.Assign( "Escort" );
-
-    if ( ( S14_BGSProcedureEscort & 1 ) == 0 )
-    {
-        S14_BGSProcedureEscort |= 1;
-        void* self = new ( &autoRegBGSProcedureEscort )
-            AutoRegisterFactory<ProcedureEscortCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureEscort ) AutoRegisterCreator<BGSProcedureEscort, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureEscort_InitSDM_autoRegBGSProcedureEscort );
-    }
-}
-}   // namespace ns_BGSProcedureEscort_InitSDM
 
 // @f4 0x1406cf170  shared/ai/BGSProcedureEscort.cpp:902
 namespace ns_BGSProcedureEscort_InitFollowers {
@@ -900,7 +770,6 @@ struct BGSProcedureEscortExecState
     BSActorPathingMessageQueue* spEscortedToGoalMessageQueue_pPtr; // +0x60
 };
 
-
 struct Object3
 {
     int uiRefCount; // +0x0
@@ -934,7 +803,6 @@ struct PathingRequest
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureEscortExecState_vftable[];
@@ -1093,7 +961,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -1181,8 +1049,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
 {
@@ -1195,14 +1061,14 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     template <class U>
     BSTSmartPointer(const BSTSmartPointer<U>& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     T* m_pointer;
@@ -1287,7 +1153,6 @@ struct AITimeStamp
     float fTimeStamp;
 };
 
-
 // src: PC_PDB_2019 (BGSProcedureEscortExecState)
 class BGSProcedureEscortExecState : public IProcedureTreeExecState
 {
@@ -1345,7 +1210,7 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     apSaveGameBuffer->Write(fDistEscorterToGoal);
     apSaveGameBuffer->Write(fDistEscortedToGoal);
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -1358,7 +1223,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
@@ -1391,7 +1256,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
 template <class T, class Allocator>
@@ -1430,9 +1294,6 @@ public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
 
-
-
-
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
 {
@@ -1465,7 +1326,6 @@ public:
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1526,7 +1386,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1539,9 +1398,9 @@ struct BSTSmartPointer
         T* old = m_pointer;
         if (pointer != old) {
             if (pointer)
-                _InterlockedIncrement(&pointer->m_refCount);
+                _InterlockedIncrement(&pointer->uiRefCount);
             m_pointer = pointer;
-            if (old && _InterlockedDecrement(&old->m_refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1590,9 +1449,6 @@ struct AITimeStamp
 
     float fTimeStamp;
 };
-
-
-
 
 // src: PC_PDB_2019 (BGSProcedureEscortExecState)
 class BGSProcedureEscortExecState : public IProcedureTreeExecState
@@ -1660,7 +1516,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
         bInitialized = false;
     }
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamLoadGame_dtor();
 }
@@ -2032,209 +1888,6 @@ bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const layo
 }
 }   // namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR
 
-// @f4 0x1406d1120  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureEscort {
-class BGSProcedureEscort;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEscort, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureEscort, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureEscort, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEscort, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureEscort, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEscort, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureEscort
-
-// @f4 0x1406d1170  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscort {
-// Constructs an auto-registering factory object: stores its vtable, runs the base
-// initialiser, then registers the object's subobject with the manager passed in.
-// Returns the object.
-
-extern void* AutoRegisterFactory_vftable_BGSProcedureEscort;
-
-FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
-
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureEscort(AutoRegisterFactory* object, void* aIdentifier) {
-    object->vtable = &AutoRegisterFactory_vftable_BGSProcedureEscort;
-    AutoRegisterFactory* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureEscort
-
-// @f4 0x1406d11c0
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ctor
-
-// @f4 0x1406d1280  shared/ai/BGSProcedureEscort.h:67
-namespace ns_BGSProcedureEscort_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureEscort)
-
-
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureEscort : public BGSProcedureBase
-{
-public:
-    BGSProcedureEscort();
-};
-
-BGSProcedureEscort::BGSProcedureEscort()
-{
-}
-}   // namespace ns_BGSProcedureEscort_ctor
-
 // @f4 0x1406d1360  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted : public BSIntrusiveRefCounted {
@@ -2256,57 +1909,6 @@ template const BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>
     BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(PathingRequest*);
 
 
-// @f4 0x1406d1450
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscort {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscort(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscort
-
-// @f4 0x1406d14a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEscort {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEscort(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEscort
-
-// @f4 0x1406d14f0
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureEscortParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEscortParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureEscortParamTypes
-
 // @f4 0x1406d1550
 extern char IProcedureTreeExecState_vftable;
 
@@ -2322,51 +1924,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureEscortExecState(PolymorphicO
 
     return object;
 }
-
-// @f4 0x1406d15a0
-namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_scalar_deleting_dtor {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   BSTDerivedCreator<BGSProcedureEscort, IProcedure>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureEscort_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureEscort_IProcedure_scalar_deleting_dtor
-
-// @f4 0x1406d15f0
-namespace ns_BGSProcedureEscort_scalar_deleting_dtor {
-extern const unsigned char BGSProcedureEscort_vftable[];
-
-extern "C" void BGSProcedureBase_dtor(void* object);
-
-struct BGSProcedureEscort {
-    const void* __vftable;
-};
-
-// src: PDB 1.10.155 BGSProcedureEscort::`scalar deleting destructor'
-BGSProcedureEscort* BGSProcedureEscort_scalar_deleting_dtor(BGSProcedureEscort* object, int flags) {
-    object->__vftable = BGSProcedureEscort_vftable;
-    BGSProcedureBase_dtor(object);
-    if ((flags & 1) != 0) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_BGSProcedureEscort_scalar_deleting_dtor
 
 // @f4 0x1406d1650
 namespace ns_BGSProcedureEscortExecState_scalar_deleting_dtor {
@@ -2385,20 +1942,6 @@ void* BGSProcedureEscortExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1406d16c0  bscore/BSTArray.inl:602
 template unsigned int BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>&&);
-
-// @f4 0x1406d17e0  bssystem/bstcreatefactory.h:111
-class BGSProcedureEscort;
-template void BSTDerivedCreator<BGSProcedureEscort, IProcedure>::Destroy(const IProcedure*) const;
-
-// @f4 0x1406d1800  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes {
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
-
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureEscortParamTypes[iparamIndex].type;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes
 
 // @f4 0x1406d1820  bssystem/BSTSmartPointer.h:76
 // An object that hands out the pointer it keeps at offset 0.  src: reasoned from the field read
@@ -2446,59 +1989,6 @@ void* BGSProcessParams_QActorPackage(BGSProcessParams* self) {
     return self->rActorPackage;
 }
 
-// @f4 0x1406d1850  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes {
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
-
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureEscortParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes
-
-// @f4 0x1406d1870  shared/ai/BGSProcedure.h:336
-namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes {
-
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes_0_pTypeCheck[];
-
-// src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
-// Looks up the parameter name stored in the table entry for the given index.
-const char* BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes(const void* object, uint32_t iparamIndex)
-{
-    return kProcedureEscortParamTypes_0_pTypeCheck[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamType_kProcedureEscortParamTypes
-
-// @f4 0x1406d1890  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureEscortParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureEscortParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes(uint32_t iparamIndex)
-{
-    kProcedureEscortParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureEscortParamTypes
-
 // @f4 0x1406d18b0  bspathfinding/BSPathingGoal.h:158
 struct C {
     long long unk00;
@@ -2525,30 +2015,6 @@ float BSPathingRequest_QNormalizedSpeedAtGoal(layout::BSPathingRequest* object)
     return object->Goal.fNormalizedSpeedAtGoal;
 }
 
-// @f4 0x1406d18d0  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QType
-
 // @f4 0x1406d18e0  shared/ai/BGSTypedItem.h:46
 class BSFixedString;
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureEscortExecState;
@@ -2569,18 +2035,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureEscortExecState, IProcedureTreeExe
 {
     return BGSTypedItem_TypeName_BGSProcedureEscortExecState;
 }
-
-// @f4 0x1406d18f0  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QTypeS {
-// src: reasoned name
-
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes[];
-
-void* BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QTypeS()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_QTypeS
 
 // @f4 0x1406d1900  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release {
@@ -2793,34 +2247,6 @@ void* atexit_atonexit(void*);
 void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEscort(void) {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEscort);
 }
-
-// @f4 0x142a59570  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEscort {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEscort();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEscort()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEscort);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEscort
-
-// @f4 0x142a59590  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort
 
 // @f4 0x142a595b0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEscort {
@@ -3373,24 +2799,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEscort()
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureEscort
 
-// @f4 0x142bb9b00
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureEscort() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-
-// @f4 0x142bb9b10
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureEscortParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureEscortParamTypes_BGSProcedureEscort
-
 // @f4 0x142bb9b20
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureEscort {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
@@ -3508,16 +2916,3 @@ void BGSDefaultObject_dtor(void *object);
 
 void atexit_ActionEscortWaitDO_SC() { BGSDefaultObject_dtor(&ActionEscortWaitDO_SC); }
 }   // namespace ns_atexit_ActionEscortWaitDO_SC
-
-// @f4 0x142bb9be0
-namespace ns_atexit_BGSProcedureEscort_InitSDM_autoRegBGSProcedureEscort {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureEscort::InitSDM::autoRegBGSProcedureEscort'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureEscort;
-
-void atexit_BGSProcedureEscort_InitSDM_autoRegBGSProcedureEscort()
-{
-    autoRegBGSProcedureEscort = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureEscort_InitSDM_autoRegBGSProcedureEscort

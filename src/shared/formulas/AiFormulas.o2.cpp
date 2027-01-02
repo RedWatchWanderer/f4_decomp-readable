@@ -829,7 +829,7 @@ class ActorValue
 {
 public:
     char pad00[8];
-    const ActorValueInfo* pHealth;          // 0x08
+    const ActorValueInfo* pACTION_POINTS;          // 0x08
     char pad10[0x1e0 - 0x10];
     const ActorValueInfo* pFatigue;         // 0x1e0
 };
@@ -864,9 +864,9 @@ public:
 // src: PC_PDB_2019 0x14065dbe0
 float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const ActorValueInfo&)
 {
-    const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
+    const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS;
     float fbaseMaxAP = apOwner->GetPermanentActorValue(pInfo);
-    pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
+    pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS;
     float ftempMaxAP = apOwner->GetModifier(AVM_TEMPORARY, pInfo);
     float ftotalMaxAP = ftempMaxAP + fbaseMaxAP;
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pFatigue;

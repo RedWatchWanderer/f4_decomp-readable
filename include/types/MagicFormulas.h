@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
 #include "f4_common.h"
+#include "enums/SOUL_LEVEL.h"
 
 class ActorValueInfo;
 class ActorValueOwner;
@@ -14,7 +15,7 @@ public:
     static float CalcAccumulatingModifierEffectRate(const ActorValueInfo &, float, float);
     static float CalcActiveEffectMagnitude(float, float, float, float, float);
     static float CalcDualCastCost(ActorValueOwner *, float);
-    static int GetActorSoulLevel(unsigned int, bool);
+    static SOUL_LEVEL GetActorSoulLevel(unsigned int, bool);
     static unsigned int CalcMaxPlayerRunes();
 
 public:

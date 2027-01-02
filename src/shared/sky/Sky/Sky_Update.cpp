@@ -220,10 +220,10 @@ public:
 class BGSSaveLoadGame
 {
 public:
-    bool GetGlobalFlag(unsigned int auiBit) const { return ((uiGlobalFlags >> auiBit) & 1) != 0; }
+    bool GetGlobalFlag(unsigned int auiBit) const { return ((iGlobalFlags >> auiBit) & 1) != 0; }
 
     uint8_t unk000[0x360];
-    unsigned int uiGlobalFlags;  // 360
+    unsigned int iGlobalFlags;  // 360
 };
 extern BGSSaveLoadGame* pSaveLoadGame;
 

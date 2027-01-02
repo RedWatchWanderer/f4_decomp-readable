@@ -602,7 +602,7 @@ class ActorValueInfo;
 class ActorValue {
 public:
   char pad[0xd8];
-  ActorValueInfo *pInfo;
+  ActorValueInfo *pHEALTH;
 };
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 class AIProcess {
@@ -722,7 +722,7 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
   } else {
     if (bPositionReserved && currentProcess) {
       BSTSingletonSDMBase_pinstanceS_CombatPositionMap->UnreservePosition(hPlayer, CombatPositionMap::POSITION_2);
-      ResetRegenDelay(*BSTSingletonImplicit_ActorValue_QInstance().pInfo, *BSTSingletonImplicit_ActorValue_QInstance().pInfo);
+      ResetRegenDelay(*BSTSingletonImplicit_ActorValue_QInstance().pHEALTH, *BSTSingletonImplicit_ActorValue_QInstance().pHEALTH);
     }
     bPositionReserved = false;
     if (currentProcess)

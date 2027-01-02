@@ -16,7 +16,11 @@ class PipboySubMenu : public BSTEventSink<PipboyValueChangedEvent>
 {
 public:
     // virtual functions of this class in vftable order
+#if defined(BSTEVENTSINK_SPECIAL_MEMBERS)
+    virtual ~PipboySubMenu() {}   // opt-in with that of its base; the compiler's in the original
+#else
     virtual ~PipboySubMenu();
+#endif
     virtual BSEventNotifyControl ProcessEvent(const PipboyValueChangedEvent &, BSTEventSource<PipboyValueChangedEvent> *);
     virtual void UpdateData() = 0;
     PipboySubMenu(const PipboySubMenu &);
@@ -25,6 +29,7 @@ public:
     static void UpdateCSStringDataEntryIfPresent(const PipboyObject *, const BSFixedString &, const BSFixedStringCS &, Scaleform::GFx::Value &);
     static void UpdateStringDataEntry(const PipboyObject *, const BSFixedString &, const BSFixedStringCS &, Scaleform::GFx::Value &);
     static void UpdateCSStringDataEntry(const PipboyObject *, const BSFixedString &, const BSFixedStringCS &, Scaleform::GFx::Value &);
+    template <class ScaleformType, class PipboyType> static void UpdateSimpleDataEntry(const PipboyObject *, const BSFixedString &, const BSFixedStringCS &, Scaleform::GFx::Value &);   // PipboySubMenu.inl
 protected:
     void InvalidateData();
 public:

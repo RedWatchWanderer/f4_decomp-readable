@@ -160,7 +160,7 @@ public:
     struct Node
     {
         char pad00[0x10];
-        int m_type;     // 0x10
+        int type;     // 0x10
     };
 
     hkResult parse(hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reader);
@@ -182,7 +182,7 @@ hkResult hkXmlParser::parse(hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reade
         return hkResult(1);
     if (!n)
         return hkResult(0);
-    if (n->m_type != 1)
+    if (n->type != 1)
     {
         m_lastError.printf("Document does not start with an element.");
         return hkResult(1);

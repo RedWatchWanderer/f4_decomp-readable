@@ -8595,8 +8595,8 @@ extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class BGSSaveLoadGame {
 public:
   char pad00[0x360];
-  unsigned int uiFlags;
-  bool TestFlag(unsigned int auiBit) const { return (uiFlags >> auiBit) & 1; }
+  unsigned int iGlobalFlags;
+  bool TestFlag(unsigned int auiBit) const { return (iGlobalFlags >> auiBit) & 1; }
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
 

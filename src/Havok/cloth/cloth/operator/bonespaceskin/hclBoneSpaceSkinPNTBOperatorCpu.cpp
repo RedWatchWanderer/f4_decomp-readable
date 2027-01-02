@@ -395,9 +395,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        const hclVectorBuffer *buffer = m_buffer;
+        const hclVectorBuffer *buffer = m_vectorBuffer;
         value.store<3, HK_IO_NATIVE_ALIGNED>(
             reinterpret_cast<hkFloat32 *>(buffer->m_bufferStart + buffer->m_stride * vertexIndex));
     }
@@ -514,10 +514,10 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        hkUint8 *base = m_buffer->m_bufferStart;
-        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_buffer->m_stride * vertexIndex));
+        hkUint8 *base = m_vectorBuffer->m_bufferStart;
+        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -632,9 +632,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct PackedBlockData {
@@ -749,9 +749,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct PackedBlockData {
@@ -866,9 +866,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct PackedBlockData {
@@ -983,16 +983,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -1107,16 +1107,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -1231,16 +1231,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -1355,9 +1355,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
@@ -1479,15 +1479,15 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        const hclVectorBuffer *buffer = m_buffer;
+        const hclVectorBuffer *buffer = m_vectorBuffer;
         value.store<3, HK_IO_NATIVE_ALIGNED>(
             reinterpret_cast<hkFloat32 *>(buffer->m_bufferStart + buffer->m_stride * vertexIndex));
     }
@@ -1604,15 +1604,15 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        const hclVectorBuffer *buffer = m_buffer;
+        const hclVectorBuffer *buffer = m_vectorBuffer;
         value.store<3, HK_IO_NATIVE_ALIGNED>(
             reinterpret_cast<hkFloat32 *>(buffer->m_bufferStart + buffer->m_stride * vertexIndex));
     }
@@ -1729,16 +1729,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        hkUint8 *base = m_buffer->m_bufferStart;
-        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_buffer->m_stride * vertexIndex));
+        hkUint8 *base = m_vectorBuffer->m_bufferStart;
+        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -1853,16 +1853,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        hkUint8 *base = m_buffer->m_bufferStart;
-        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_buffer->m_stride * vertexIndex));
+        hkUint8 *base = m_vectorBuffer->m_bufferStart;
+        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -1977,16 +1977,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        hkUint8 *base = m_buffer->m_bufferStart;
-        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_buffer->m_stride * vertexIndex));
+        hkUint8 *base = m_vectorBuffer->m_bufferStart;
+        value.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32 *>(base + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct PackedBlockData {
@@ -2101,10 +2101,10 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -2215,10 +2215,10 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -2329,10 +2329,10 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -2443,9 +2443,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct UnpackedBlockData {
@@ -2556,9 +2556,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct UnpackedBlockData {
@@ -2669,9 +2669,9 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct UnpackedBlockData {
@@ -2782,16 +2782,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -2902,16 +2902,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -3022,16 +3022,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -3142,16 +3142,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -3262,16 +3262,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {
@@ -3382,16 +3382,16 @@ struct hclVectorBuffer {
 
 namespace hclNSBoneSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUint32 vertexIndex, const hkVector4f &value) const {
         value.store<3, HK_IO_NATIVE_ALIGNED>(
-            reinterpret_cast<hkFloat32 *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex));
+            reinterpret_cast<hkFloat32 *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex));
     }
 };
 struct UnpackedBlockData {

@@ -153,7 +153,6 @@ public:
     volatile long iRefCount;
 };
 
-
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
@@ -386,53 +385,3 @@ done:
         ractor->pCurrentProcess->SetActorsAnimation(ractor, 0x41, true);
 }
 }   // namespace ns_BGSProcedurePatrol_ProcessStaticPath
-
-// @f4 0x1406f1e80  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedurePatrol : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedurePatrol();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create()
-{
-    return new BGSProcedurePatrol();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePatrol_IProcedure_Create

@@ -768,7 +768,7 @@ class PlayerCharacter
 {
 public:
     char cData00[0x8b0];
-    TESWorldSpace* pMapWorldOverride;   // 0x8b0
+    TESWorldSpace* pCachedWorldspace;   // 0x8b0
 };
 
 extern PlayerCharacter* pPlayer;   // the player
@@ -789,7 +789,7 @@ public:
 // src: PC_PDB_2019 0x140841230
 TESWorldSpace* WorldCameraMode::DetermineMapWorld()
 {
-    TESWorldSpace* pworld = pPlayer->pMapWorldOverride;
+    TESWorldSpace* pworld = pPlayer->pCachedWorldspace;
     if (!pworld)
         pworld = tes->GetWorldSpace();
     while (pworld && pworld->GetParentWorldSimple())
@@ -890,7 +890,7 @@ class PlayerCharacter
 {
 public:
     uint8_t unk000[0x8b0];
-    TESWorldSpace* pWorldSpace;
+    TESWorldSpace* pCachedWorldspace;
 };
 
 struct tagRECT
@@ -954,7 +954,7 @@ inline void CullCellNodes(TESObjectCELL* apCell)
 void WorldCameraMode::SwitchWorldToLOD()
 {
     TESWorldSpace* pworld = DetermineMapWorld();
-    for (TESWorldSpace* pnonMapworld = pPlayer->pWorldSpace;
+    for (TESWorldSpace* pnonMapworld = pPlayer->pCachedWorldspace;
          pnonMapworld && pnonMapworld != pworld && pnonMapworld->GetTerrainManager(false);
          pnonMapworld = pnonMapworld->GetParentWorldSimple())
     {

@@ -6120,20 +6120,20 @@ public:
     const BSTSmartPointer<BipedAnim>& Actor_GetBiped() const;   // Actor::GetBiped() (src: CommonLibF4 TESObjectREFRs.h, slot A2)
 };
 
-// src: RTTI (PlayerCharacter; Actor first), firstPersonBipedAnim after CommonLibF4 PlayerCharacter.h
+// src: RTTI (PlayerCharacter; Actor first); sp1stPersonBipedAnim: PDB 1.10.155
 class PlayerCharacter : public Actor
 {
 public:
     const BSTSmartPointer<BipedAnim>& GetBiped(bool firstPerson) const;   // src: CommonLibF4 TESObjectREFRs.h (TESObjectREFR slot A1; vtable from the f4decomp symbol map)
 
     unsigned char unknown008[0xB68];
-    BSTSmartPointer<BipedAnim> firstPersonBipedAnim;   // B70
+    BSTSmartPointer<BipedAnim> sp1stPersonBipedAnim;   // B70
 };
 
 const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped(bool abFirstPerson) const
 {
     if (abFirstPerson)
-        return firstPersonBipedAnim;
+        return sp1stPersonBipedAnim;
     return Actor_GetBiped();
 }
 }   // namespace ns_PlayerCharacter_GetBiped_bool

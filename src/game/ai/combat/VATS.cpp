@@ -2801,6 +2801,7 @@ public:
     float damageMultiplier;
     float uiLoadedAmmoCount;
     uint8_t attackCount;
+    uint8_t flags;                // 0x121
 };
 
 static_assert(offsetof(VATSCommand, actionType) == 0x04, "VATSCommand::actionType offset");
@@ -2818,14 +2819,36 @@ namespace VATSUtils
     void StopCommandAction(const VATSCommand& command, Actor& attacker);
 }
 
-// src: reasoned name for the stateless command removal predicate (lambda in VATS::FreeHeadAction)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1
+    };
+}
+
+// The lambda of VATS::FreeHeadAction (the name is ours): a melee attack is to be removed when its target is gone or
+// dead, or when it is flagged and the target has more health than iVATSStrangerMaxHP.
 struct InvalidCommandPredicate
 {
-    bool operator()(const VATSCommandPtr& command) const
-    {
-        return command.pointer == nullptr;
-    }
+    BSContainer::ForEachResult operator()(VATSCommandPtr& command, bool& remove) const;
 };
+
+bool GetSmartPointer(const ObjectRefHandle& handle, NiPointer<TESObjectREFR>& pointer);   // src: PC_PDB_2019 0x14000ab60
+extern int iVATSStrangerMaxHP_uValue_str;
+
+// src: PC_PDB_2019 0x140fe8870
+inline BSContainer::ForEachResult InvalidCommandPredicate::operator()(VATSCommandPtr& command, bool& remove) const
+{
+    if (ActionPoints_IsAttackAction(command->actionType)) {
+        NiPointer<TESObjectREFR> target = { nullptr };
+        GetSmartPointer(command->targetHandle, target);
+        remove = !target.pointer || target.pointer->IsDead(false) ||
+            ((command->flags & 1) && target.pointer->GetHealth() > static_cast<float>(iVATSStrangerMaxHP_uValue_str));
+    }
+    return BSContainer::Continue;
+}
 
 // src: PC_PDB_2019 BSTArrayIterator
 template <class T>
@@ -2895,18 +2918,22 @@ public:
         return result;
     }
 
-    // Q14: Stand-in body for BSTArray::ConditionalRemove<lambda> (0x140fe9d40), a header
-    // template defined in VATS.cpp whose body the compiler inspects to see the empty
-    // predicate is untouched, keeping the second home slot free for saved registers.
+    void RemoveFast(uint32_t index, uint32_t count);
+
+    // src: PC_PDB_2019 0x140fe9d40
+    // Removes the elements the predicate marks, until it asks to stop. Its body is in view here because the compiler
+    // looks at it for the caller's stack.
     void ConditionalRemove(const InvalidCommandPredicate& predicate, bool fastRemove)
     {
+        BSContainer::ForEachResult result = BSContainer::Continue;
         T* it = empty() ? nullptr : GetData();
-        while (it != (empty() ? nullptr : GetData() + size)) {
-            if (predicate(*it)) {
+        while (it != (empty() ? nullptr : GetData() + size) && result == BSContainer::Continue) {
+            bool remove = false;
+            result = predicate(*it, remove);
+            if (remove) {
                 uint32_t idx = static_cast<uint32_t>(it - GetData());
                 if (fastRemove) {
-                    Remove(idx, 1);
-                    Remove(idx, 1);
+                    RemoveFast(idx, 1);
                 } else {
                     RemoveRange(idx, 1);
                 }

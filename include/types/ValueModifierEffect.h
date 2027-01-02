@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "types/ActiveEffect.h"
 
+namespace ActiveEffectFactory { struct CheckTargetArgs; }
 class ActiveEffect;
 class Actor;
 class ActorValueInfo;
@@ -13,7 +14,7 @@ class MagicItem;
 class ValueModifierEffect : public ActiveEffect
 {
 public:
-    virtual ~ValueModifierEffect();
+    ValueModifierEffect(Actor *, MagicItem *, EffectItem *, const ActorValueInfo &);
     virtual bool ShouldModifyOnStart() const;
     virtual void ModifyOnStart();
     virtual bool ShouldModifyOnUpdate() const;
@@ -23,6 +24,7 @@ public:
     virtual void ModifyActorValue(Actor *, float, const ActorValueInfo *);
     virtual void ClearTargetImpl();
     static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &);
     virtual bool IsCausingHealthDamage();
     Actor *GetTarget();
     virtual void Start();

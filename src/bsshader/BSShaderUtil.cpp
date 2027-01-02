@@ -338,7 +338,7 @@ public:
     unsigned __int64 uiUnknown220; // meaning unknown
     unsigned __int64 uiUnknown228; // meaning unknown
     unsigned __int64 uiUnknown230; // meaning unknown
-    BSPortalGraph* pPortalGraph; // name inferred from SetPortalGraph
+    BSPortalGraph* pBSPortalGraph; // src: PDB 1.10.155
 };
 
 extern ShadowSceneNode* BSShaderManager_St; // the main shadow scene node (guess)
@@ -353,7 +353,7 @@ public:
 bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& akViewPoint, NiCullingProcess& akCuller, BSMultiBoundShape* apMultiBoundShape)
 {
     bool bresult = true;
-    NiTListItem<BSOcclusionShape*>* kiter = BSShaderManager_St->pPortalGraph->kOccluders.pHead;
+    NiTListItem<BSOcclusionShape*>* kiter = BSShaderManager_St->pBSPortalGraph->kOccluders.pHead;
     while (kiter && bresult)
     {
         BSOcclusionShape*& rpShape = kiter->Element;

@@ -813,7 +813,7 @@ class BGSSaveLoadGame
 {
 public:
     uint8_t aucUnk00[0x360];   // 0x00
-    uint32_t uiFlags360;       // 0x360
+    uint32_t iGlobalFlags;       // 0x360
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;
@@ -847,7 +847,7 @@ void BGSInstanceNamingRules::BGSInstanceNamingRules_MergeWith(BGSInstanceNamingR
     }
 
     // Bit 1 of the save manager's flag word: merges are not recorded while it is set.
-    if (!TestFlagBit(pSaveLoadGame->uiFlags360, 1))
+    if (!TestFlagBit(pSaveLoadGame->iGlobalFlags, 1))
     {
         BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>& kSources = MergeSourceA;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(&kSources);

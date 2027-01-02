@@ -1177,7 +1177,7 @@ struct ExtraSet
 struct ExtraDataList
 {
     uint64_t unk00;
-    char extras[0x18];
+    char ExtraData[0x18];
     char lock[0x8];
 };
 
@@ -1196,7 +1196,7 @@ void TESObjectREFR::RemoveAnimSound(const uint64_t* arSoundKey)
         ReadGuard guard;
         guard.lock = list->lock;
         BSReadWriteLock_LockForRead(guard.lock);
-        pextra = (ExtraSet*)BaseExtraList_GetExtraData(list->extras, EXTRA_ANIM_SOUNDS);
+        pextra = (ExtraSet*)BaseExtraList_GetExtraData(list->ExtraData, EXTRA_ANIM_SOUNDS);
         if (guard.lock)
             BSReadWriteLock_UnlockRead(guard.lock);
     }

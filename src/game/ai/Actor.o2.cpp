@@ -14455,8 +14455,8 @@ namespace ns_Actor_GetAnimationCanBeInterpolated {
 class BGSSaveLoadGame {
 public:
   unsigned char pad_0000[0x360];
-  unsigned int uiFlags;
-  bool HasFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
+  unsigned int iGlobalFlags;
+  bool HasFlag(unsigned int auiBit) const { return ((iGlobalFlags >> auiBit) & 1) != 0; }
 };
 
 class NiCamera {

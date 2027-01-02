@@ -13,6 +13,7 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "types/ControlMap.h"
 #include "types/UI.h"
+#define BSFIXEDSTRINGCS_SPECIAL_MEMBERS
 #include "types/BSFixedStringCS.h"
 #include "BSTSingletonSDM.h"
 

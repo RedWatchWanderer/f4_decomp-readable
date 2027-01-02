@@ -5,18 +5,13 @@
 #define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "BSTArray.h"
 #include <new>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
-#include "shared/AutoRegisterFactory.h"
-#include "shared/BGSProcedureParamInfo.h"
-#include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/IPackageData.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
@@ -119,8 +114,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -138,22 +131,6 @@ bool BGSProcedureFlightGrab_lambda_4b841932_operator_call(void* unused, Record**
     return true;
 }
 }   // namespace ns_BGSProcedureFlightGrab_lambda_4b841932_operator_call
-
-// @f4 0x1406d8870  shared/ai/BGSProcedureFlightGrab.cpp:65
-namespace ns_BGSProcedureFlightGrab_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureFlightGrab@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureFlightGrab {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 2 for this class.
-uint32_t BGSProcedureFlightGrab::GetNumParamsExpected()
-{
-    return 2;
-}
-}   // namespace ns_BGSProcedureFlightGrab_GetNumParamsExpected
 
 // @f4 0x1406d8880  shared/ai/BGSProcedureFlightGrab.cpp:125
 namespace ns_BGSProcedureFlightGrab_InitActorLocation {
@@ -331,115 +308,6 @@ void BGSProcedureFlightGrab_Process_Object::BGSProcedureFlightGrab_Process(BGSPr
         break;
     }
 }
-
-// @f4 0x1406d8a70  shared/ai/BGSProcedureFlightGrab.cpp:70
-namespace ns_BGSProcedureFlightGrab_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureFlightGrab; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>   ProcedureFlightGrabCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureFlightGrab;
-extern "C" uint32_t      S17_BGSProcedureFlightGrab;
-extern "C" void          atexit_BGSProcedureFlightGrab_InitSDM_autoRegBGSProcedureFlightGrab();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureFlightGrabFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes.Assign( "FlightGrab" );
-
-    if ( ( S17_BGSProcedureFlightGrab & 1 ) == 0 )
-    {
-        S17_BGSProcedureFlightGrab |= 1;
-        void* self = new ( &autoRegBGSProcedureFlightGrab )
-            AutoRegisterFactory<ProcedureFlightGrabCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureFlightGrab )
-            AutoRegisterCreator<BGSProcedureFlightGrab, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureFlightGrab_InitSDM_autoRegBGSProcedureFlightGrab );
-    }
-}
-}   // namespace ns_BGSProcedureFlightGrab_InitSDM
 
 // @f4 0x1406d9550  shared/ai/BGSProcedureFlightGrab.cpp:358
 namespace ns_BGSProcedureFlightGrabExecState_ctor {
@@ -695,7 +563,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -788,8 +656,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -797,7 +663,7 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     T* m_pointer;
@@ -835,9 +701,6 @@ struct PathingStreamSaveGame
     BGSSaveGameBuffer* m_buffer;    // 08
 };
 
-
-
-
 // src: PC_PDB_2019 (BGSProcedureFlightGrabExecState)
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState
 {
@@ -864,7 +727,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     apSaveGameBuffer->Write(bInitInFlight);
     apSaveGameBuffer->Write(bGrabStarted);
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -1163,215 +1026,6 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyAction(Pathing
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction
 
-// @f4 0x1406d9cb0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureFlightGrab {
-// vtables of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>, ...> and
-// AutoRegisterCreator<BGSProcedureFlightGrab, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
-extern const void* const AutoRegisterCreator_vftable_BGSProcedureFlightGrab;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IProcedure();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSProcedureFlightGrab, BSTCreateFactoryManager<...>> (constructor): registers the
-// creator under its name with the procedure factory manager.
-const void** AutoRegisterCreator_BGSProcedureFlightGrab(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IProcedure()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSProcedureFlightGrab;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureFlightGrab
-
-// @f4 0x1406d9d00  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrab {
-// Constructs an auto-registering factory object: stores its vtable, runs the base
-// initialiser, then registers the object's subobject with the manager passed in.
-// Returns the object.
-
-extern void* AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
-
-FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
-
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureFlightGrab(AutoRegisterFactory* object, void* aIdentifier) {
-    object->vtable = &AutoRegisterFactory_vftable_BGSProcedureFlightGrab;
-    AutoRegisterFactory* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureFlightGrab
-
-// @f4 0x1406d9d50
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_ctor
-
-// @f4 0x1406d9e00  shared/ai/BGSProcedureFlightGrab.h:50
-namespace ns_BGSProcedureFlightGrab_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureFlightGrab)
-
-
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureFlightGrab : public BGSProcedureBase
-{
-public:
-    BGSProcedureFlightGrab();
-};
-
-BGSProcedureFlightGrab::BGSProcedureFlightGrab()
-{
-}
-}   // namespace ns_BGSProcedureFlightGrab_ctor
-
-// @f4 0x1406d9f10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlightGrab {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlightGrab(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlightGrab
-
-// @f4 0x1406d9f60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlightGrab {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlightGrab(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlightGrab
-
-// @f4 0x1406d9fb0
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureFlightGrabParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFlightGrabParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureFlightGrabParamTypes
-
 // @f4 0x1406da010
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureFlightGrabExecState {
 extern char IProcedureTreeExecState_vftable;
@@ -1389,54 +1043,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFlightGrabExecState(Polymorp
     return object;
 }
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureFlightGrabExecState
-
-// @f4 0x1406da060
-namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_scalar_deleting_dtor {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlightGrab_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_scalar_deleting_dtor
-
-// @f4 0x1406da0b0
-namespace ns_BGSProcedureFlightGrab_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureFlightGrab, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureFlightGrab
-{
-public:
-	virtual ~BGSProcedureFlightGrab() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureFlightGrab_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureFlightGrab::BGSProcedureFlightGrab_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureFlightGrab::~BGSProcedureFlightGrab();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureFlightGrab_scalar_deleting_dtor
 
 // @f4 0x1406da110
 namespace ns_BGSProcedureFlightGrabExecState_scalar_deleting_dtor {
@@ -1476,70 +1082,6 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
 }
 }   // namespace ns_BGSProcedureFlightGrabExecState_scalar_deleting_dtor
 
-// @f4 0x1406da250  bssystem/bstcreatefactory.h:111
-class BGSProcedureFlightGrab;
-template void BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>::Destroy(const IProcedure*) const;
-
-// @f4 0x1406da270  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes {
-extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
-
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureFlightGrabParamTypes[iparamIndex].type;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes
-
-// @f4 0x1406da290  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes {
-extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
-
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureFlightGrabParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes
-
-// @f4 0x1406da2b0  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureFlightGrabParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamTypes(void* unused_rcx, uint32_t iparamIndex) {
-    uint64_t index = (uint64_t)iparamIndex * 3;
-    return kProcedureFlightGrabParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x1406da2d0  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureFlightGrabParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureFlightGrabParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes(uint32_t iparamIndex)
-{
-    kProcedureFlightGrabParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes
-
 // @f4 0x1406da2f0  shared/ai/BGSProcessContext.h:99
 struct BGSVisitProceduresInitActorLocation {
     uint64_t unk00;
@@ -1553,28 +1095,6 @@ struct BGSVisitProceduresInitActorLocation {
 
 unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(BGSVisitProceduresInitActorLocation* self) {
     return self->bLookingForSafePos;
-}
-
-// @f4 0x1406da300  shared/ai/BGSProcedure.h:313
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
 }
 
 // @f4 0x1406da310  shared/ai/BGSTypedItem.h:46
@@ -1599,18 +1119,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureFlightGrabExecState, IProcedureTre
     return BGSTypedItem_TypeName_BGSProcedureFlightGrabExecState;
 }
 }   // namespace ns_BGSTypedItem_QType_BGSProcedureFlightGrabExecState
-
-// @f4 0x1406da320  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_QTypeS {
-// src: reasoned name
-
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes[];
-
-void* BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_QTypeS()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureFlightGrabParamTypes_QTypeS
 
 // @f4 0x1406da330  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFly_Release {
@@ -1779,34 +1287,6 @@ void* atexit_atonexit(void*);
 void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab(void) {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab);
 }
-
-// @f4 0x142a5aaf0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab
-
-// @f4 0x142a5ab10  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab
 
 // @f4 0x142a5ab30  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureFlightGrab {
@@ -2179,26 +1659,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGr
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureFlightGrab
 
-// @f4 0x142bba040
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureFlightGrab
-
-// @f4 0x142bba050
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureFlightGrabParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureFlightGrabParamTypes_BGSProcedureFlightGrab
-
 // @f4 0x142bba060
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureFlightGrab {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
@@ -2304,16 +1764,3 @@ void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFlightGrab() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureFlightGrab
-
-// @f4 0x142bba110
-namespace ns_atexit_BGSProcedureFlightGrab_InitSDM_autoRegBGSProcedureFlightGrab {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureFlightGrab::InitSDM::autoRegBGSProcedureFlightGrab'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureFlightGrab;
-
-void atexit_BGSProcedureFlightGrab_InitSDM_autoRegBGSProcedureFlightGrab()
-{
-    autoRegBGSProcedureFlightGrab = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureFlightGrab_InitSDM_autoRegBGSProcedureFlightGrab

@@ -305,9 +305,9 @@ struct Actor {
 
 struct PlayerCharacter : Actor {
     uint8_t unk2d8[0x164];
-    uint32_t flags43c;
+    uint32_t uiFlags;
 
-    bool IsFlag12Set() const { return (flags43c >> 12) & 1; }
+    bool IsFlag12Set() const { return (uiFlags >> 12) & 1; }
 };
 
 struct Requirement {
