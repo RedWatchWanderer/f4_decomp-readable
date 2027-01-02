@@ -17,7 +17,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/DispatchObject.h"
@@ -1636,7 +1636,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::ScalarDelete(unsigned int flags)
 {
     this->~BSTScatterTableEntry();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1662,7 +1662,7 @@ CachedErrorMessageImpl_96ccd348* CachedErrorMessageImpl_96ccd348::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     vtable = BSScript_ICachedErrorMessage_vftable; // inlined ICachedErrorMessage destructor
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1688,7 +1688,7 @@ CachedErrorMessageImpl_c7936a9e* CachedErrorMessageImpl_c7936a9e::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     vtable = BSScript_ICachedErrorMessage_vftable; // inlined ICachedErrorMessage destructor
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1721,7 +1721,7 @@ void* BSScript_ErrorLogger_scalar_deleting_dtor(ErrorLogger* apArg1, int apArg2)
     BSTEventSource_BSScript_LogEvent_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1733,7 +1733,7 @@ extern uint8_t BSScript_ICachedErrorMessage_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_ICachedErrorMessage_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1761,7 +1761,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts
 

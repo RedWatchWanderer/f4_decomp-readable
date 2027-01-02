@@ -6,6 +6,7 @@
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include <new>
@@ -55,6 +56,7 @@
 #include "BSTHashMap.h"
 #include "fields/CombatManager.h"
 #include "shared/bscoremath.h"
+#include "fields/CombatGroup.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -334,9 +336,6 @@ class CombatGroup {
 public:
   ~CombatGroup() throw();
   bool IsEmpty() const throw();
-  static void operator delete(void *apMem) throw() {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 
 
@@ -853,7 +852,7 @@ bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t 
   if (l6 == 0) {
     return 0;
   }
-  uint32_t itargetCount = *(uint32_t *)(l6 + 0x18);
+  uint32_t itargetCount = reinterpret_cast<fields::CombatGroup*>(l6)->TargetArray_iSize;
   uint32_t i = 0;
   if (itargetCount != 0) {
     index = 0;
@@ -1173,10 +1172,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-struct TargetEntry {
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > handle;
-    char pad[0xd0 - 4];
-};
+class TargetEntry;
 
 struct TargetArray {
     char pad0[8];
@@ -1554,8 +1550,7 @@ unsigned int CombatManager_lambda_0170166f_operator_call(Object* apThis, unsigne
 
 // @f4 0x141087420  game/ai/combat/CombatManager.cpp:643
 namespace ns_CalculatePlayerCombatStrength {
-class CombatGroup {
-};
+class CombatGroup;
 
 struct MemberStrengthCapture {
     const bool& rbDetectedOnly;
@@ -1928,7 +1923,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
             v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(v1008);
-                if ((unsigned int)*(int*)((char*)(v1014) + 48) > v1015) {
+                if ((unsigned int)reinterpret_cast<fields::CombatGroup*>(v1014)->MemberArray_iSize > v1015) {
                     do {
                         v1016 = v1015;
                         t4 = v1016 << 1;
@@ -1951,7 +1946,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                             }
                         }
                         v1015 = v1015 + (unsigned int)1;
-                    } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
+                    } while (v1015 < (unsigned int)reinterpret_cast<fields::CombatGroup*>(v1014)->MemberArray_iSize);
                 }
             }
             combatGroupsSize = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
@@ -2015,7 +2010,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
             v1012 = *(__int64*)((char*)(v1010) + (v1011)*8);
             if (v1012 != (__int64)0) {
                 v1013 = (unsigned int)(v1007);
-                if ((unsigned int)*(int*)((char*)(v1012) + 48) > v1013) {
+                if ((unsigned int)reinterpret_cast<fields::CombatGroup*>(v1012)->MemberArray_iSize > v1013) {
                     do {
                         v1014 = v1013;
                         t4 = v1014 << 1;
@@ -2033,7 +2028,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
                             }
                         }
                         v1013 = v1013 + (unsigned int)1;
-                    } while (v1013 < (unsigned int)*(int*)((char*)(v1012) + 48));
+                    } while (v1013 < (unsigned int)reinterpret_cast<fields::CombatGroup*>(v1012)->MemberArray_iSize);
                 }
             }
             combatGroupsSize = (unsigned int)(*(unsigned short*)((char*)(self) + 26));
@@ -2453,7 +2448,7 @@ void* BSTHashMap_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_int64((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2476,7 +2471,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2501,7 +2496,7 @@ void* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor(N
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -2533,7 +2528,7 @@ NiTArray<T, Allocator>::NiTArray(unsigned int destroy) {
     // additional bookkeeping pass over the array.
     NiFree(m_pBase);
     if (destroy & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -2549,7 +2544,7 @@ void* CombatCoverMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatCoverMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2564,7 +2559,7 @@ void* CombatDebugManager_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
     BSTSingletonSDMBase_pinstanceS_CombatDebugManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2579,7 +2574,7 @@ void* CombatDialogueManager_scalar_deleting_dtor(void* apArg1, unsigned char apA
     BSTSingletonSDMBase_pinstanceS_CombatDialogueManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2596,7 +2591,7 @@ CombatObject* CombatGroup_scalar_deleting_dtor(CombatObject* object, unsigned fl
     CombatGroup_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2624,7 +2619,7 @@ CombatMagicEffectDataManager* CombatMagicEffectDataManager::CombatMagicEffectDat
     BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2639,7 +2634,7 @@ void* CombatPathManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPathManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2654,7 +2649,7 @@ void* CombatPositionMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPositionMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2669,7 +2664,7 @@ void* CombatTargetMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatTargetMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2684,7 +2679,7 @@ void* CombatThreatMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatThreatMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

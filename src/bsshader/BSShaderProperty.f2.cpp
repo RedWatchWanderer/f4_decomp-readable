@@ -7,9 +7,9 @@
 
 float BSShaderProperty_SetAlpha(BSShaderProperty* self, float afAlpha)
 {
-    const float value1 = self->fAlpha;
+    const float alpha = self->fAlpha;
     const float value51 = 1.0f;
-    if (value1 < value51) {
+    if (alpha < value51) {
         if (!(afAlpha < value51)) {
             self->iLastRenderPassState = 0x7fffffff;
         }
@@ -17,7 +17,7 @@ float BSShaderProperty_SetAlpha(BSShaderProperty* self, float afAlpha)
         if (afAlpha < value51) {
             self->iLastRenderPassState = 0x7fffffff;
         } else {
-            if (!(value1 >= value51)) {
+            if (!(alpha >= value51)) {
                 if (!(afAlpha < value51)) {
                     self->iLastRenderPassState = 0x7fffffff;
                 }

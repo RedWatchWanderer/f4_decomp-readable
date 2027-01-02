@@ -1,7 +1,7 @@
 // Functions of game/script/BGSGameScriptLogger in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x14131baf0  game/script/BGSGameScriptLogger.cpp:18
@@ -38,7 +38,7 @@ GameScript::Logger::~Logger() throw()
     if (pBuffer != NULL)
     {
         BSLog_dtor(pBuffer);
-        MemoryManager::Instance().Deallocate(pBuffer, false);
+        operator delete(pBuffer);
     }
 }
 }   // namespace ns_GameScript_Logger_dtor
@@ -134,7 +134,7 @@ void* GameScript_Logger::GetResource()
     void* result = 0;
     if (bVMEnableLogging_uValue_str) {
         if (!pLog) {
-            void* mem = MemoryManager::Instance().Allocate(0x58, 0, false);
+            void* mem = operator new(0x58);
             if (mem)
                 result = BSLog_ctor(mem, BSFixedString_QString(&sLogName), BSFixedString_QString(&sLogFolder), true, 4, 0x800);
             pLog = result;
@@ -153,7 +153,7 @@ void* GameScript_Logger_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_Logger_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

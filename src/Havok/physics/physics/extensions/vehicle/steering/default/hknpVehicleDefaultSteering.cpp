@@ -21,13 +21,7 @@ namespace ns_hknpVehicleDefaultSteering_calcSteering {
 // Source file: Havok/Physics/Physics/Extensions/Vehicle/Steering/Default/hknpVehicleDefaultSteering.cpp
 
 struct hknpVehicleInstance;
-struct FilteredDriverInputOutput {
-    float m_acceleratorPedalInput;
-    float m_brakePedalInput;
-    float m_steeringWheelInput;
-    char m_handbrakeOn;
-    char m_tryingToReverse;
-};
+struct FilteredDriverInputOutput;
 
 struct hknpVehicleSteering {
     struct SteeringAnglesOutput {
@@ -45,14 +39,7 @@ struct hknpVehicleSteering {
     virtual void deleteThisReferencedObject() = 0;
 };
 
-struct hknpVehicleInstance {
-    char gap[128];
-    struct WheelInfoArray {
-        void* data;
-        unsigned int size;
-        unsigned int capacity;
-    } m_wheelsInfo;
-};
+class hknpVehicleInstance;
 
 struct hknpVehicleDefaultSteering : hknpVehicleSteering {
     float m_maxSteeringAngle;
@@ -264,9 +251,6 @@ public:
 	char m_currentGear;
 	hkBool m_delayed;
 	float m_clutchDelayCountdown;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {

@@ -30,7 +30,7 @@
 #include "types/EffectSetting.h"
 #include "types/BGSScene.h"
 #include "types/MenuModeChangeEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/DialogueQueuedControlsSwitch.h"
 #include "NiPoint3.h"
@@ -72,12 +72,7 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 
 static inline void* AllocateGameMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-static inline void FreeGameMemory(void* block)
-{
-    MemoryManager::Instance().Deallocate(block, false);
+    return operator new(size);
 }
 
 // A spin lock as its constructor leaves it.
@@ -1066,7 +1061,7 @@ PlayerCharacter::PlayerCharacter()
         BSSimpleList<BSPointerHandle>* const node = DroppedRefList.m_pkNext;
         if (node) {
             BSSimpleList_dtor(node);
-            FreeGameMemory(node);
+            operator delete(node);
         }
         DroppedRefList.m_pkNext = next;
     }

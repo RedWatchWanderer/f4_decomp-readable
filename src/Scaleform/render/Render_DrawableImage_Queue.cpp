@@ -848,9 +848,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -932,12 +929,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1011,9 +1006,7 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
@@ -1236,9 +1229,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -2119,18 +2110,18 @@ namespace ns_Scaleform_Render_DICommandQueue_isQueueEmpty_NTS {
 struct DICommandQueue {
     uint8_t unk00[0xa0];
     uint8_t unk_a0[0x10];
-    uint8_t unk_b0[0x10];
-    uint8_t unk_c0[0x10];
+    uint8_t Queues_1[0x10];
+    uint8_t Queues_2[0x10];
 };
 
 extern "C" bool Scaleform_Render_DICommandQueue_isQueueEmpty_NTS(DICommandQueue* self)
 {
-    uint8_t* a = self->unk_c0;
+    uint8_t* a = self->Queues_2;
     if (*reinterpret_cast<uint8_t**>(a + 8) != a) {
         goto fail;
     }
     {
-        uint8_t* b = self->unk_b0;
+        uint8_t* b = self->Queues_1;
         if (*reinterpret_cast<uint8_t**>(b + 8) != b) {
             goto fail;
         }
@@ -2154,15 +2145,15 @@ extern "C" void Scaleform_WaitCondition_Wait(void* self, void* src, int32_t coun
 
 struct DICommandQueue {
     uint8_t unk00[0x20];
-    uint8_t unk20[0x28];
-    uint8_t unk48[0x08];
+    uint8_t CommandSetMutex[0x28];
+    uint8_t CommandSetWC[0x08];
 };
 
 extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(DICommandQueue* self, void** pcommands)
 {
-    Scaleform_Mutex_DoLock(self->unk20);
+    Scaleform_Mutex_DoLock(self->CommandSetMutex);
     while (*pcommands != nullptr) {
-        Scaleform_WaitCondition_Wait(self->unk48, self->unk20, -1);
+        Scaleform_WaitCondition_Wait(self->CommandSetWC, self->CommandSetMutex, -1);
     }
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_lockCommandSetAndWait
@@ -2175,9 +2166,6 @@ namespace ns_Scaleform_Render_DICommandQueue_popCommandSet {
 
 namespace Scaleform {
 struct AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
 };
 template<class O>
@@ -2264,12 +2252,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2291,9 +2274,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2338,9 +2318,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -2376,9 +2354,7 @@ namespace Scaleform { namespace Render {
 class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
 {
 };
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 class Image;

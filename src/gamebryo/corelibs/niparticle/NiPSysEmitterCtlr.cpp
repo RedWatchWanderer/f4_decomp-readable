@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <new>
@@ -507,7 +508,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 {
 	if (!auiArg1)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x30);
 	if (!r1)
 	{
 	return 0;
@@ -516,7 +517,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	}
 	if (auiArg1 == 1)
 	{
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x30);
 	if (r4)
 	{
 	return NiBoolInterpolator_ctor_bool(r4, 0);
@@ -543,7 +544,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 {
 	if (!auiArg1)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	if (!r1)
 	{
 	return 0;
@@ -552,7 +553,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	}
 	if (auiArg1 == 1)
 	{
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x50);
 	if (r4)
 	{
 	return NiBlendBoolInterpolator_ctor_bool(r4, auiArg2, afArg4, auiArg5);
@@ -1000,7 +1001,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
     }
     NiPSysModifierCtlr_dtor(this);
     if ((a2 & 1u) != 0) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

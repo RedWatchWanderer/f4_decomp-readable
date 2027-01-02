@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -395,7 +396,6 @@ public:
     bool bPermanent;                                  // +0x30
     NiPointer<BSDeferredDecal::BSDFDecal> spDecal;    // +0x38
 
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void *, size_t) {}
     BSTempEffectScreenSpaceDecal(BSDeferredDecal::BSDFDecal *apDecal, const DECAL_CREATION_DATA &arData);
     bool IsValidDecal() const { return spDecal != 0; }

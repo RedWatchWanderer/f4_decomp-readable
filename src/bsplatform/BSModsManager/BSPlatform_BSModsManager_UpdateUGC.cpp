@@ -4,16 +4,13 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
     extern const char str_empty[];
 }
 
-__forceinline void* __cdecl operator new(size_t sz) {
-    return MemoryManager::Instance().Allocate(sz, 0, false);
-}
 void __cdecl operator delete(void* p) throw();
 
 #include <functional>
@@ -28,13 +25,7 @@ namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSSearchParams;
-class BSUserContent {
-public:
-    enum AbuseType { kAbuse_Default = 0 };
-    uint8_t data[0x158];
-    ~BSUserContent();
-    void Clear();
-};
+class BSUserContent;
 
 typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 } // namespace BSPlatform

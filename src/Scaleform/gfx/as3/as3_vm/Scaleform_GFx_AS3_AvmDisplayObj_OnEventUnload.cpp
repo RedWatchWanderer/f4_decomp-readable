@@ -1027,29 +1027,7 @@ class AvmButtonBase;
 class AvmTextFieldBase;
 class AvmDisplayObjContainerBase;
 
-// src: PDB 1.10.155 (class, member Id, the event codes this text uses); the members after Id are one gap
-class EventId
-{
-public:
-    enum IdCode
-    {
-        Event_Load = 1,
-        Event_EnterFrame = 2,
-        Event_Initialize = 0x200,
-        Event_Construct = 0x40000,
-        Event_Added = 0x100000f,
-        Event_Removed = 0x1000010,
-        Event_Activate = 0x1000011,
-        Event_Deactivate = 0x1000012,
-        Event_Render = 0x1000013,
-        Event_Resize = 0x1000014,
-        Event_FrameConstructed = 0x1000015,
-        Event_ExitFrame = 0x1000016
-    };
-
-    unsigned long Id;
-    unsigned char unknown004[0x10];
-};
+class EventId;
 
 // src: PDB 1.10.155 (class, base, member pMovieImpl, the first five slots, CheckAvm); the members after it are
 // one gap
@@ -1215,10 +1193,7 @@ public:
     bool IsTimelineObjectFlagSet() const { return (Flags & Mask_TimelineObject) != 0; }
 };
 
-// src: PDB 1.10.155 (class, base)
-class InteractiveObject : public DisplayObject
-{
-};
+class InteractiveObject;
 
 // src: PDB 1.10.155 (class, the first twelve slots)
 class AvmDisplayObjBase

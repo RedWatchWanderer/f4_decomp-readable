@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
@@ -305,8 +305,6 @@ public:
 class ObjectTypeInfo : public RefCountedObject, public BSIntrusiveRefCounted {
 public:
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint64_t unk10[9];
 

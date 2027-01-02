@@ -3,7 +3,7 @@
 #include "Actor.h"
 #include "BSSimpleList.h"
 #include "BSTSingletonSDM.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "types/ExtraDataList.h"
@@ -14,16 +14,6 @@
 // its global list and the victim's player crime list, the victim and the
 // crime's faction stop being hostile to the player, and the crime is returned
 // in a newly allocated list.
-
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class Crime;
 

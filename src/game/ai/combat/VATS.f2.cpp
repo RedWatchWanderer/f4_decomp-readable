@@ -895,7 +895,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
       if (abSyncedAnim != (bool)0) {
           v1001 = (__int64)(arVATSTarget->m_pObject);
           v1009 = (unsigned int)0;
-          v1010 = ((&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009;
+          v1010 = ((&reinterpret_cast<TESObjectREFR*>(v1001)->cFormType)[0] == (unsigned char)65) ? v1001 : v1009;
           sptarget = v1010;
           if (v1010 != (__int64)0) {
               t4 = (__int64)&*(int*)((char*)(v1010) + 40);

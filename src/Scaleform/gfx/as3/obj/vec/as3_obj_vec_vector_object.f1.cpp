@@ -901,45 +901,6 @@ typedef Pair<const Value*, unsigned long> ValuePtrIdxPair;
 typedef Pair<double, unsigned long> DoubleIdxPair;
 typedef Triple<double, const Value*, unsigned long> DoubleValIdxTriple;
 
-class CompareOn {
-    VM& Vm;
-    const ArrayDH<Value, 2, ArrayDefaultPolicy>& Fields;
-    const ArrayDH<unsigned long, 2, ArrayDefaultPolicy>& Flags;
-
-    double Compare(const Value& a, const Value& b) const;
-public:
-    __forceinline bool operator()(const ValuePtrIdxPair& a, const ValuePtrIdxPair& b) const
-    {
-        return Compare(*a.First, *b.First) < 0.0;
-    }
-};
-
-class CompareValuePtr {
-    const bool Desc;
-    VM& Vm;
-    const Value& Func;
-
-    int Compare(const Value& a, const Value& b) const;
-public:
-    __forceinline bool operator()(const ValuePtrIdxPair& a, const ValuePtrIdxPair& b) const
-    {
-        if (Desc)
-            return Compare(*b.First, *a.First) < 0;
-        return Compare(*a.First, *b.First) < 0;
-    }
-};
-
-class CompareAsNumber {
-    const bool Desc;
-public:
-    __forceinline bool operator()(const DoubleValIdxTriple& a, const DoubleValIdxTriple& b) const
-    {
-        if (Desc)
-            return b.First < a.First;
-        return a.First < b.First;
-    }
-};
-
 class CompareAsNumberInd {
     const bool Desc;
 public:
@@ -1181,20 +1142,6 @@ struct Triple {
 
 typedef Pair<ASString, unsigned long> StringIdxPair;
 typedef Triple<ASString, const Value*, unsigned long> StringValIdxTriple;
-
-class CompareAsString {
-    const bool Desc;
-    const bool CaseInsensitive;
-    const bool UseLocale;
-
-    __declspec(nothrow) int Compare(const ASString& a, const ASString& b) const;
-public:
-
-    __declspec(nothrow) __forceinline bool operator()(const StringValIdxTriple& a, const StringValIdxTriple& b) const
-    {
-        return Compare(a.First, b.First) < 0;
-    }
-};
 
 class CompareAsStringInd {
     const bool Desc;

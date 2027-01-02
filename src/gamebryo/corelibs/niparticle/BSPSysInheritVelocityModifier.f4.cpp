@@ -8,7 +8,7 @@
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiPSysModifier.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c5c6a0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:96
 namespace ns_BSPSysInheritVelocityModifier_CreateClone {
@@ -25,7 +25,6 @@ class BSPSysInheritVelocityModifier : public NiPSysModifier {
 public:
     BSPSysInheritVelocityModifier();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     NiAVObject* pEmitter;
     NiPoint3 PreviousPosition;
     NiPoint3 CurrentVelocity;
@@ -76,7 +75,7 @@ public:
 NiObject* BSPSysInheritVelocityModifier::CreateObject()
 {
     MemoryContextScope context(62);
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);  // sizeof(BSPSysInheritVelocityModifier)
+    void* memory = operator new(0x60);  // sizeof(BSPSysInheritVelocityModifier)
     if (memory) {
         return static_cast<BSPSysInheritVelocityModifier*>(memory)->BSPSysInheritVelocityModifier_ctor();
     }

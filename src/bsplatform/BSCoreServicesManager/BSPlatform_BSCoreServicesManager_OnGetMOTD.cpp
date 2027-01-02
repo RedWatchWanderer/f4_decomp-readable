@@ -25,13 +25,7 @@ public:
     _impl::FixedString m_additionalInformation;
 };
 }
-class HttpResponseInfo {
-public:
-    int m_status;
-    int m_code;
-    char m_serverMessage[0x210];
-    char m_additionalInformation[0x210];
-};
+class HttpResponseInfo;
 template <class T> class UniquePtr {
 public:
     T* m_ptr;
@@ -42,7 +36,6 @@ public:
 namespace BSPlatform {
 enum class BNetResult : int { BNET_RESULT_OK = 0 };
 class BSCoreServicesManager;
-class BSBethesdaPlatform {};
 class BSAsyncRequestBase {
 public:
     virtual ~BSAsyncRequestBase();

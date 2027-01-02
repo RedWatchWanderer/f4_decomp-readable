@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
@@ -270,7 +270,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequest(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -281,7 +281,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequest(PolymorphicObject*
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequest {
 inline void FreeCreator(void* creator)
 {
-    MemoryManager::Instance().Deallocate(creator, false);
+    operator delete(creator);
 }
 
 
@@ -316,7 +316,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -340,7 +340,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequest_ScalarDeletingDe
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -362,7 +362,7 @@ PathingRequest* PathingRequest_scalar_deleting_dtor(PathingRequest* request, uin
     BSPathingRequest_dtor(request);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(request, false);
+        operator delete(request);
     }
     return request;
 }
@@ -382,7 +382,7 @@ void BSPathingRequest_ctor(BSPathingRequest*);
 
 BSPathingRequest* BSTDerivedCreator_PathingRequest_BSPathingRequest_Create()
 {
-	BSPathingRequest* r1 = static_cast<BSPathingRequest*>(MemoryManager::Instance().Allocate(0x140, 0, false));
+	BSPathingRequest* r1 = static_cast<BSPathingRequest*>(operator new(0x140));
 	if (r1)
 	{
 	BSPathingRequest_ctor(r1);

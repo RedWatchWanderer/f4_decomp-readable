@@ -146,7 +146,7 @@ struct BNetOptionValues
     int m_userActivationSettings;           // 0x014
     unsigned char m_18[0x1c8 - 0x18];       // 0x018
     int m_systemActivationSettings;         // 0x1c8
-    unsigned short m_1cc;                   // 0x1cc
+    unsigned short m_platformOptions;                   // 0x1cc
     unsigned char m_1ce[0x1d8 - 0x1ce];     // 0x1ce
     unsigned __int64 m_consoleLogLength;    // 0x1d8
     char m_consoleLog[0x208 - 0x1e0];       // 0x1e0
@@ -450,7 +450,7 @@ InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* s
     , m_fingerprint()
     , m_buildNumber(0)
     , m_random(static_cast<unsigned long>(std::chrono::system_clock::now().time_since_epoch().count()))
-    , m_serverFlags(option->m_1cc)
+    , m_serverFlags(option->m_platformOptions)
     , m_jobProcessors()
     , m_terminated(serverInfo->m_2bc0)
     , m_sessionId()

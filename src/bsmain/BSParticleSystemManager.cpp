@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiRefObject.h"
@@ -72,7 +73,7 @@ struct BSParticleSystemManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    unsigned char m140; // +0x140
+    unsigned char AddQueue; // +0x140
 };
 
 struct Object2
@@ -92,8 +93,8 @@ void* ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(void*, 
 void BSParticleSystemManager_dtor(BSParticleSystemManager* apArg1)
 {
     apArg1->m0 = BSParticleSystemManager_vftable;
-    ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(&apArg1->m140, 1);
-    Object2* sub = (Object2*)&apArg1->m140;
+    ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(&apArg1->AddQueue, 1);
+    Object2* sub = (Object2*)&apArg1->AddQueue;
     if (sub->m0 != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
@@ -1154,8 +1155,7 @@ void BSParticleSystemManager::FlushAddQueue()
                             system->AddEmitterObj(pq->emitters[j]);
                     }
                 }
-                pq->~QueuedMPS();
-                MemoryManager::Instance().Deallocate(pq, false);
+                delete pq;
                 AddQueue.RemoveFast(i);
                 if (root)
                     root->DecRefCount();
@@ -1839,7 +1839,7 @@ uint32_t BSTArray_ForEach_BSParticleSystemManager(ItemArray* items)
         if (item)
         {
             BSParticleSystemManager_QueuedMPS_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         }
     }
     return BSContainer::Continue;
@@ -2014,7 +2014,7 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
     if (apArg2 != 0)
     {
         BSParticleSystemManager_QueuedMPS_dtor(apArg2, apArg2);
-        MemoryManager::Instance().Deallocate(apArg2, false);
+        operator delete(apArg2);
     }
     return BSContainer::Continue;
 }
@@ -2157,7 +2157,7 @@ void* BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor(void* apArg1, int a
     BSParticleSystemManager_QueuedMPS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

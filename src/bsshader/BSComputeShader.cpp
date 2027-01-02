@@ -10,7 +10,7 @@
 #include "types/BSReloadShaderI.h"
 #include "types/BSShaderManager.h"
 #include "types/BSComputeShader.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428dccb0  bsshader/BSComputeShader.cpp:22
 namespace ns_BSComputeShader_ctor {
@@ -387,7 +387,7 @@ void* BSComputeShader_scalar_deleting_dtor(BSComputeShader* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,6 +1,6 @@
 // Functions of game/ai/movement/MovementParametersFixed in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -426,7 +426,7 @@ IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deletin
 {
     IMovementParameters::~IMovementParameters();
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

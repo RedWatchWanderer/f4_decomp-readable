@@ -5,6 +5,7 @@
 #include <atomic>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -2039,10 +2040,10 @@ struct CombatInventoryItemMagicT {
     uint8_t unk0c[4];
     uint8_t unk10[0x14];
     uint32_t Flags;
-    uint8_t unk28[8];
+    uint8_t Slot_pEquipSlot[8];
     uint32_t Slot_Slot;
     uint8_t unk34[0x18];
-    uint8_t unk4c[8];
+    uint8_t Range[8];
 };
 
 extern "C" CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(CombatInventoryItemMagicT* self)
@@ -2053,10 +2054,10 @@ extern "C" CombatInventoryItemMagicT* CombatInventoryItemMagicT_ctor_CombatInven
     self->vtable = CombatInventoryItem_vftable;
     BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
     self->Flags = 0;
-    *reinterpret_cast<void**>(&self->unk28[0]) = nullptr;
+    *reinterpret_cast<void**>(&self->Slot_pEquipSlot[0]) = nullptr;
     self->Slot_Slot = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    *reinterpret_cast<void**>(&self->unk4c[0]) = nullptr;
+    *reinterpret_cast<void**>(&self->Range[0]) = nullptr;
     self->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
     return self;
 }
@@ -5281,7 +5282,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterArmor(
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5318,7 +5319,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterBoundI
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5348,7 +5349,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterChamel
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5379,7 +5380,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterCloak(
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5410,7 +5411,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterDisarm
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5441,7 +5442,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterInvisi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5472,7 +5473,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterLight(
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5503,7 +5504,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterOffens
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5537,7 +5538,7 @@ CombatCreatorRegistration* CombatCreatorRegistration::AutoRegisterCombatMagicCas
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5567,7 +5568,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterReanim
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5598,7 +5599,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterRestor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5629,7 +5630,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterScript
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5660,7 +5661,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterStagge
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5691,7 +5692,7 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterSummon
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5717,7 +5718,7 @@ extern "C" void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicC
     *(void**)self = vt;
     if (reg & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5747,7 +5748,7 @@ void* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_scalar_deleting_dtor(M
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5817,7 +5818,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5886,7 +5887,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5955,7 +5956,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6024,7 +6025,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6093,7 +6094,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6162,7 +6163,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6231,7 +6232,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6300,7 +6301,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6369,7 +6370,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6438,7 +6439,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6507,7 +6508,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6576,7 +6577,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6645,7 +6646,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6714,7 +6715,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6783,7 +6784,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6852,7 +6853,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6921,7 +6922,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6990,7 +6991,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7059,7 +7060,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7128,7 +7129,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7197,7 +7198,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7219,7 +7220,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCombatObject_scalar_deleting_dtor_Com
                                            uint32_t deletionFlags) {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (deletionFlags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -7288,7 +7289,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7357,7 +7358,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7426,7 +7427,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7495,7 +7496,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7564,7 +7565,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7633,7 +7634,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7702,7 +7703,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7721,11 +7722,6 @@ public:
     IBSTCreator* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterSummon(uint32_t flags);
 };
 
-inline void FreeMemory(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
-
 // Scalar deleting destructor: destroys the creator and frees it when bit 0 of the flags is set.
 template <class T>
 IBSTCreator<T>* IBSTCreator<T>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterSummon(uint32_t flags)
@@ -7733,7 +7729,7 @@ IBSTCreator<T>* IBSTCreator<T>::AutoRegisterCombatObject_scalar_deleting_dtor_Co
     this->IBSTCreator<T>::~IBSTCreator();
     if (flags & 1)
     {
-        FreeMemory(this);
+        operator delete(this);
     }
     return this;
 }
@@ -7804,7 +7800,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7873,7 +7869,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7942,7 +7938,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8011,7 +8007,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8080,7 +8076,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8149,7 +8145,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8218,7 +8214,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8238,7 +8234,7 @@ public:
         this->IBSTCreator::~IBSTCreator();
         if (flags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -8310,7 +8306,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8379,7 +8375,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8448,7 +8444,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8517,7 +8513,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8586,7 +8582,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8655,7 +8651,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8724,7 +8720,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8793,7 +8789,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8862,7 +8858,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8931,7 +8927,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9000,7 +8996,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9022,7 +9018,7 @@ StaffCombatItemRegistration* StaffCombatItemRegistration::AutoRegisterCombatObje
     dispatch = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9091,7 +9087,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9160,7 +9156,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9229,7 +9225,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9298,7 +9294,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9367,7 +9363,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9436,7 +9432,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9505,7 +9501,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9574,7 +9570,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9643,7 +9639,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9712,7 +9708,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9781,7 +9777,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9850,7 +9846,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9919,7 +9915,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9988,7 +9984,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10053,7 +10049,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterArmor>*
 {
     object->AutoRegisterCombatObject<CombatMagicCasterArmor>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10118,7 +10114,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterBoundIt
 {
     object->AutoRegisterCombatObject<CombatMagicCasterBoundItem>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10183,7 +10179,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterChamele
 {
     object->AutoRegisterCombatObject<CombatMagicCasterChameleon>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10248,7 +10244,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterCloak>*
 {
     object->AutoRegisterCombatObject<CombatMagicCasterCloak>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10313,7 +10309,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterDisarm>
 {
     object->AutoRegisterCombatObject<CombatMagicCasterDisarm>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10378,7 +10374,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterInvisib
 {
     object->AutoRegisterCombatObject<CombatMagicCasterInvisibility>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10443,7 +10439,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterLight>*
 {
     object->AutoRegisterCombatObject<CombatMagicCasterLight>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10508,7 +10504,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterOffensi
 {
     object->AutoRegisterCombatObject<CombatMagicCasterOffensive>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10573,7 +10569,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterParalyz
 {
     object->AutoRegisterCombatObject<CombatMagicCasterParalyze>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10638,7 +10634,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterReanima
 {
     object->AutoRegisterCombatObject<CombatMagicCasterReanimate>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10703,7 +10699,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterRestore
 {
     object->AutoRegisterCombatObject<CombatMagicCasterRestore>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10768,7 +10764,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterScript>
 {
     object->AutoRegisterCombatObject<CombatMagicCasterScript>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10833,7 +10829,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterStagger
 {
     object->AutoRegisterCombatObject<CombatMagicCasterStagger>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10898,7 +10894,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterSummon>
 {
     object->AutoRegisterCombatObject<CombatMagicCasterSummon>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10963,7 +10959,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterTargetE
 {
     object->AutoRegisterCombatObject<CombatMagicCasterTargetEffect>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11028,7 +11024,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterWard>* 
 {
     object->AutoRegisterCombatObject<CombatMagicCasterWard>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11088,7 +11084,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11148,7 +11144,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11208,7 +11204,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11268,7 +11264,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11310,7 +11306,7 @@ void* AutoRegisterCreator<DisarmItemMagic, CombatObjectFactoryManager>::AutoRegi
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11370,7 +11366,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11430,7 +11426,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11490,7 +11486,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11550,7 +11546,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11610,7 +11606,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11670,7 +11666,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11730,7 +11726,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11790,7 +11786,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11850,7 +11846,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11910,7 +11906,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11970,7 +11966,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12030,7 +12026,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12090,7 +12086,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12150,7 +12146,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12210,7 +12206,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12270,7 +12266,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12330,7 +12326,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12390,7 +12386,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12450,7 +12446,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12510,7 +12506,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12570,7 +12566,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12630,7 +12626,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12690,7 +12686,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12750,7 +12746,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12810,7 +12806,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12870,7 +12866,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12930,7 +12926,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12990,7 +12986,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13050,7 +13046,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13110,7 +13106,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13170,7 +13166,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13230,7 +13226,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13290,7 +13286,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13350,7 +13346,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13410,7 +13406,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13470,7 +13466,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13530,7 +13526,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
 {
     object->AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13554,7 +13550,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13578,7 +13574,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -13601,7 +13597,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13624,7 +13620,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13646,7 +13642,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_scalar_deleting_dtor_CombatIn
                                            uint32_t deletionFlags) {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (deletionFlags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -13669,7 +13665,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13692,7 +13688,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13716,7 +13712,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -13728,7 +13724,7 @@ namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_C
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -13774,7 +13770,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13798,7 +13794,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -13821,7 +13817,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13845,7 +13841,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13869,7 +13865,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -13892,7 +13888,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13915,7 +13911,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13938,7 +13934,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -13949,7 +13945,7 @@ namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_C
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for CombatObjectBase factories: the virtual destructor releases the object when the delete flag is set.
@@ -13991,7 +13987,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14015,7 +14011,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14038,7 +14034,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14062,7 +14058,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
 {
     object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14086,7 +14082,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterArmor_Scalar
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14110,7 +14106,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterBoundItem_Sc
 {
     object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14133,7 +14129,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14157,7 +14153,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterCloak_Scalar
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14180,7 +14176,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14204,7 +14200,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterInvisibility
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14227,7 +14223,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14251,7 +14247,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterOffensive_Sc
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14274,7 +14270,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14297,7 +14293,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14317,7 +14313,7 @@ CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterR
     creator->vtable = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14340,7 +14336,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14364,7 +14360,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterStagger_Scal
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -14393,7 +14389,7 @@ CombatObjectBaseDerivedCreator* CombatObjectBaseDerivedCreator::AutoRegisterCrea
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -14415,7 +14411,7 @@ CombatMagicCasterTargetEffectCreator* AutoRegisterCreator_scalar_deleting_dtor_C
 {
     apCreator->vfptr = const_cast<void*>(static_cast<const void*>(IBSTCreator_CombatObjectBase_vftable));
     if (aFlags & 1) {
-        MemoryManager::Instance().Deallocate(apCreator, false);
+        operator delete(apCreator);
     }
     return apCreator;
 }
@@ -14438,7 +14434,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14461,7 +14457,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14484,7 +14480,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14507,7 +14503,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14530,7 +14526,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14553,7 +14549,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14576,7 +14572,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14599,7 +14595,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14622,7 +14618,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14633,7 +14629,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_C
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for combat object factories.
@@ -14674,7 +14670,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14697,7 +14693,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14720,7 +14716,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14732,7 +14728,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_C
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -14781,7 +14777,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14804,7 +14800,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14827,7 +14823,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14850,7 +14846,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14873,7 +14869,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14896,7 +14892,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14919,7 +14915,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14942,7 +14938,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14965,7 +14961,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14988,7 +14984,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15011,7 +15007,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15033,7 +15029,7 @@ IBSTCreator<CombatObjectBase>* CombatObjectBaseCreator_ScalarDeletingDestructor(
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -15056,7 +15052,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15079,7 +15075,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15102,7 +15098,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15124,7 +15120,7 @@ CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dt
     dispatch = IBSTCreator_CombatObjectBase_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -15146,7 +15142,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterFactory_scalar_deleting_dtor_CombatIn
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -15169,7 +15165,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15192,7 +15188,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15215,7 +15211,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15260,7 +15256,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15283,7 +15279,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15306,7 +15302,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15329,7 +15325,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15352,7 +15348,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15375,7 +15371,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15441,7 +15437,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15464,7 +15460,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15487,7 +15483,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15510,7 +15506,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15533,7 +15529,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15556,7 +15552,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15579,7 +15575,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15602,7 +15598,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15625,7 +15621,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15639,7 +15635,7 @@ void* DeleteCombatObjectCreator(void* creator, unsigned int flags)
 {
     *static_cast<const void**>(creator) = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -15662,7 +15658,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15685,7 +15681,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15708,7 +15704,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15731,7 +15727,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15754,7 +15750,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15777,7 +15773,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15800,7 +15796,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15823,7 +15819,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15846,7 +15842,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15869,7 +15865,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15892,7 +15888,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15915,7 +15911,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15937,7 +15933,7 @@ IBSTCreator<CombatObjectBase>* IBSTCreator<CombatObjectBase>::AutoRegisterFactor
     this->IBSTCreator::~IBSTCreator();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -15960,7 +15956,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -15983,7 +15979,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16006,7 +16002,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16029,7 +16025,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16052,7 +16048,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16075,7 +16071,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16098,7 +16094,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16119,7 +16115,7 @@ template<class T>
 IBSTCreator<T>::IBSTCreator(uint8_t flags) throw()
 {
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -16153,7 +16149,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -16176,7 +16172,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -42,7 +42,7 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct ObjectListValidTargetFunctor;
 
@@ -797,28 +797,33 @@ void ObjectListItem_InitLoadGame()
 }
 
 // @f4 0x1406aed70  shared/ai/BGSPackageDataObjectList.cpp:339
+struct ObjectListIterInterface
+{
+    void* ObjList; // +0x0
+};
+
 struct SourceObject
 {
     uint8_t unk00[0x20];
-    uint64_t unk20;
+    uint64_t Array_pBuffer;
     uint32_t unk28;
     uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t Array_iSize;
 };
 
 
 extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64_t* dest)
 {
     ContainerObject* pSelf = self;
-    SourceObject* pObj = (SourceObject*)*(void**)pSelf;
+    SourceObject* pObj = (SourceObject*)reinterpret_cast<ObjectListIterInterface*>(pSelf)->ObjList;
 
-    if (pObj->unk30 == 0)
+    if (pObj->Array_iSize == 0)
     {
         *dest = 0;
     }
     else
     {
-        uint64_t val = pObj->unk20;
+        uint64_t val = pObj->Array_pBuffer;
         *dest = val;
     }
     return dest;
@@ -1093,7 +1098,7 @@ struct SubStruct
     uint64_t unk10;
     uint64_t unk18;
     uint32_t unk20;
-    uint32_t unk24;
+    uint32_t uiAcquireType;
 };
 
 extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
@@ -1104,7 +1109,7 @@ extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
     }
 
     SubStruct* sub = (SubStruct*)self->Array_pBuffer;
-    return (int32_t)sub->unk24;
+    return (int32_t)sub->uiAcquireType;
 }
 
 // @f4 0x1406af430  shared/ai/BGSPackageDataObjectList.cpp:544
@@ -2277,7 +2282,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataObjectList_ScalarDe
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2301,7 +2306,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataO
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2323,7 +2328,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataObjectList_ScalarDele
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2338,7 +2343,7 @@ void* BGSPackageDataObjectList_scalar_deleting_dtor(void* object, uint32_t flags
     BGSPackageDataObjectList_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2383,7 +2388,7 @@ void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char 
     apArg1->m0 = IAIWorldLocationHandle_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2455,7 +2460,7 @@ extern "C" void* BGSPackageDataObjectList_ctor(void* self);
 
 extern "C" void* BSTDerivedCreator_BGSPackageDataObjectList_IPackageData_Create()
 {
-    void* p = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* p = operator new(0x40);
     if (p != nullptr) {
         void* q = BGSPackageDataObjectList_ctor(p);
         if (q != nullptr) {

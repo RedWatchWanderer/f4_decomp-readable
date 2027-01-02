@@ -6,21 +6,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 
 // src: PC_PDB_2019 0x1400030d0
-void* operator new(uint64_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140003110
-void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 
 namespace Workshop

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -224,7 +224,7 @@ void* BSStateMachineCallbackSingleton_scalar_deleting_dtor(BSStateMachineCallbac
     apArg1->m0 = IStateMachineCallbackSingleton_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -244,7 +244,7 @@ void* ScalarDeletingDestructor(IStateMachineCallbackSingleton* object, unsigned 
 {
     object->IStateMachineCallbackSingleton::~IStateMachineCallbackSingleton();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -34,6 +34,7 @@
 #include "types/NiCullingProcess.h"
 #include "types/BSSceneGraph.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 
 // @f4 0x141cde650  bsmain/BSSceneGraph.cpp:100
@@ -115,7 +116,7 @@ void BSSceneGraph_dtor(BSSceneGraph* apArg1)
     {
         void* oldVisArray = apArg1->pVisArray;
         NiFree_NiMemoryDefines(apArg1->pVisArray->m_ppkArray);
-        MemoryManager::Instance().Deallocate(oldVisArray, false);
+        operator delete(oldVisArray);
         value8 = oldVisArray;
     }
     if (apArg1->spCamera != 0)
@@ -249,7 +250,7 @@ void NiFree_NiMemoryDefines(void* storage);
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 NiVisibleArray* NiVisibleArray_scalar_deleting_dtor(NiVisibleArray* owner, uint32_t deleteFlags)

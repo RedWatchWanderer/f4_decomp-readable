@@ -10,9 +10,7 @@ namespace ns_hknpConvexConvexCollisionDetector_destructAndKillJacobian {
 struct hknpContactJacobian
 {
 };
-struct hknpCollisionCacheStream
-{
-};
+class hknpCollisionCacheStream;
 
 struct hknpWorld
 {

@@ -5,15 +5,10 @@
 #include "f4_common.h"
 #include <list>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // Bethesda's memory-manager front end for operator new (inlined into the
 // target; this is its out-of-line body).  src: PC_PDB_2019 0x1400030d0
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // std::list<std::pair<double,double>>'s allocator base.
 // src: PC_PDB_2019 0x140273270 (std::_List_alloc<0,...>::_Buyheadnode)

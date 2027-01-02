@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "types/BGSKeyword.h"
 #include "types/BGSEquipSlot.h"
@@ -390,22 +391,6 @@ public:
     TESRace* pDefaultDataRace;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
-
-
-class TESSpellList : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
-
-
-
-
 class BGSAttackDataForm : public BaseFormComponent
 {
 public:
@@ -743,8 +728,6 @@ class BGSAttackData : public NiRefObject {
 public:
     BGSAttackData();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BGSAttackData& operator=(const BGSAttackData& other)
     {
@@ -1198,7 +1181,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };

@@ -376,17 +376,6 @@ public:
     T0 Flags;
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x8)
-class CombatCoverData
-{
-public:
-    COVER_TYPE eCoverType;                    // 00
-    unsigned char ucMinCoverHeight;           // 04
-    unsigned char ucMaxCoverHeight;           // 05
-    CombatFlagsT<short> Flags;                // 06
-};
-
-
 class CombatCoverLocation;
 
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, the size, 0x10)

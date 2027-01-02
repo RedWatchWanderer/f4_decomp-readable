@@ -1,11 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
-
-// The engine's global operator delete (header inline, routes every free through the MemoryManager).
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 #include <string>
 #include <vector>

@@ -9,7 +9,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ChainTarget.h"
 #include "shared/EntryManager.h"
 #include "shared/HashEntry.h"
@@ -44,7 +44,7 @@ uint64_t * PipboyLogData_ctor(uint64_t *self,uint64_t arThrottleManager,uint64_t
   *(uint64_t *)((int64_t)self + 0xb4) = 0;
   self[0x18] = (uint64_t)(&BSTScatterTableKernel_deadbeef_BSFixedString_PipboyObject);
   ((fields::PipboyLogData *)self)->StatMap_uiLastFree = 0;
-  self[0x1a] = 0;
+  ((fields::PipboyLogData*)self)->StatMap_pTable = 0;
   return self;
 }
 
@@ -514,7 +514,7 @@ void* PipboyLogData_scalar_deleting_dtor(PipboyLogData* apArg1, int apArg2)
     BSTEventSource_PipboyValueChangedEvent_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

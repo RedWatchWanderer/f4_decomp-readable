@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -123,7 +124,7 @@ void DestructibleObjectStage::Copy(DestructibleObjectStage* apCopy)
     }
 
     if (apCopy->pReplacementModel) {
-        void* block = MemoryManager::Instance().Allocate(0x40, 0, false);
+        void* block = operator new(0x40);
         BGSModelMaterialSwap* clone = nullptr;
         if (block)
             clone = static_cast<BGSModelMaterialSwap*>(BGSModelMaterialSwap_ctor(block));
@@ -328,7 +329,7 @@ void DestructibleObjectData_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BGSDestructibleObjectForm_ClearDataComponent(BGSDestructibleObjectForm* self) {
@@ -600,7 +601,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_AddStage(DestructibleO
     }
 
     DestructibleObjectStage** oldItems = pData->pStagesArray;
-    MemoryManager::Instance().Deallocate(oldItems, false);
+    operator delete[](oldItems);
     pData->cNumStages = cnewStagesCount;
     pData->pStagesArray = pnewStages;
 }
@@ -688,13 +689,13 @@ void BGSDestructibleObjectForm::RemoveStage(unsigned int aiIndex)
                 if (pStage->pReplacementModel)
                     pStage->pReplacementModel->Destroy(1);
                 pStage->cSequenceName.~BSFixedString();
-                MemoryManager::Instance().Deallocate(pStage, false);
+                operator delete(pStage);
             }
         }
     }
 
     DestructibleObjectStage** ppOldStages = this->pData->pStagesArray;
-    MemoryManager::Instance().Deallocate(ppOldStages, false);
+    operator delete[](ppOldStages);
     this->pData->cNumStages = cnewStagesCount;
     this->pData->pStagesArray = pnewStages;
 }
@@ -1131,7 +1132,6 @@ namespace ns_BGSDestructibleObjectForm_FindBlastNodes {
 struct Type{const char* name;Type* parent;};extern Type BSBlastNode_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
 struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetRTTI();virtual void slot3();virtual Node* IsNode();unsigned char base[0x13a];unsigned char low,high;};
-struct Node:Object{};
 struct NiNode{unsigned char base[0x10];void* m_kName;unsigned char middle[0x110];Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode(Object*);};
 struct BGSDestructibleObjectForm{void BGSDestructibleObjectForm_FindBlastNodes(Object*,unsigned,Result*);};
@@ -1141,6 +1141,14 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_FindBlastNodes(Object*
 
 // @f4 0x14013bc50  shared/formcomponents/BGSDestructibleObjectForm.cpp:927
 namespace ns_BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes {
+struct NiNode
+{
+    char pad0[0x10];
+    __int64 m_kName; // +0x10
+    char pad18[0x11A];
+    unsigned short m_kChildren_m_usSize; // +0x132
+};
+
 typedef __int64 (*Callback)(__int64);
 extern unsigned char FixedStrings_strRefAttachNode[];
 extern unsigned char BSDebrisNode_ms_RTTI[];
@@ -1154,7 +1162,7 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
     __int64 pParentCell2;
     __int64 value7;
     unsigned int spawnDebrisAtDebrisNodes;
-    unsigned int value9;
+    unsigned int kChildrenSize;
     if (apRoot == 0) {
         return 0;
     }
@@ -1174,15 +1182,16 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ap
         }
     }
     __int64 ptr3 = ((Callback)*(__int64*)((char*)*(__int64*)apRoot + 0x20))(apRoot);
-    if (ptr3 != 0 && *(__int64*)(ptr3 + 0x10) != *(__int64*)FixedStrings_strRefAttachNode) {
-        if ((unsigned short)value5 < *(unsigned short*)(ptr3 + 0x132)) {
+    NiNode* pNiNode = reinterpret_cast<NiNode*>(ptr3);
+    if (ptr3 != 0 && pNiNode->m_kName != *(__int64*)FixedStrings_strRefAttachNode) {
+        if ((unsigned short)value5 < pNiNode->m_kChildren_m_usSize) {
             do {
                 value7 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
                 spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, apDebris, (unsigned int)aiStageIndex, apRef, (unsigned int)aiNumParticles);
-                value9 = *(unsigned short*)(ptr3 + 0x132);
+                kChildrenSize = pNiNode->m_kChildren_m_usSize;
                 value5 = (unsigned int)value5 + 1;
                 uinumDebris += spawnDebrisAtDebrisNodes;
-            } while ((unsigned int)value5 < value9);
+            } while ((unsigned int)value5 < kChildrenSize);
         }
     }
     return uinumDebris;
@@ -1252,7 +1261,6 @@ namespace ns_BGSDestructibleObjectForm_FindDamageStageNodes {
 struct Type{const char* name;Type* parent;};extern Type BSDamageStage_ms_RTTI;extern void* FixedStrings_strRefAttachNode;
 struct Node;
 struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetRTTI();virtual void slot3();virtual Node* IsNode();unsigned char base[0x13a];unsigned char low,high;};
-struct Node:Object{};
 struct NiNode{unsigned char base[0x10];void* m_kName;unsigned char middle[0x110];Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
 struct Result{void BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSDamageStage(Object*);};
 struct BGSDestructibleObjectForm{void BGSDestructibleObjectForm_FindDamageStageNodes(Object*,unsigned,Result*);};
@@ -1410,7 +1418,7 @@ void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObjec
         EnterCriticalSection(Destructible_PreloadedModelLock);
         if (pData->spPreloadedReplacementModels == 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x60, 0, false);
+            void* memory = operator new(0 + 0x60);
             Object3* value5 = (Object3*)memory;
             if (memory != 0)
             {
@@ -1597,7 +1605,7 @@ void BGSDestructibleObjectForm::ClearStages()
     pData->cNumStages = 0;
     void* payload = pData->pStagesArray;
 
-    MemoryManager::Instance().Deallocate(payload, false);
+    operator delete[](payload);
     pData->pStagesArray = NULL;
 }
 }   // namespace ns_BGSDestructibleObjectForm_ClearStages
@@ -2449,7 +2457,7 @@ void* DeleteNiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedI
     NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2491,7 +2499,7 @@ ReferenceMap* NiTMapBase_scalar_deleting_dtor_BSPointerHandle(ReferenceMap* map,
     map->ReferenceMap::~ReferenceMap();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(map, false);
+        operator delete(map);
     }
     return map;
 }
@@ -2519,7 +2527,7 @@ BGSDestructibleObjectForm_scalar_deleting_dtor::BGSDestructibleObjectForm_scalar
     BGSDestructibleObjectForm_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_BGSDestructibleObjectForm_scalar_deleting_dtor
@@ -2532,7 +2540,7 @@ void* DestructibleObjectData_scalar_deleting_dtor(void* object, unsigned int fla
 {
     DestructibleObjectData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2566,7 +2574,7 @@ void* DestructibleObjectStage_scalar_deleting_dtor(DestructibleObjectStage* apAr
     BSFixedString_dtor(&apArg1->cSequenceName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2623,11 +2631,6 @@ struct DestructibleObjectData
 {
     DestructibleObjectData() throw() : iHealth(0), b(0), pStagesArray(0), pDamageTypesA(0), iReplacementModelRefCount(0), spPreloadedReplacementModels(0) {}
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     uint32_t iHealth;         // 0x00
     uint16_t b;         // 0x04
     void* pStagesArray;            // 0x08
@@ -2656,7 +2659,7 @@ void BGSDestructibleObjectForm::BGSDestructibleObjectForm_CreateData()
 namespace ns_DFALL_Deallocate_uint {
 void DFALL_Deallocate_uint(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_Deallocate_uint
 
@@ -2674,7 +2677,7 @@ struct NiTMapItem
 void NiTMap_DeleteItem_uint(AllocationOwner*, NiTMapItem* pkItem)
 {
     pkItem->m_val = 0;
-    return MemoryManager::Instance().Deallocate(pkItem, false);
+    return operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_DeleteItem_uint
 
@@ -2975,7 +2978,7 @@ void DestructibleObjectData_dtor(DestructibleObjectData* record);
 
 inline void FreeRecordMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 void BGSDestructibleObjectForm::RemoveData()

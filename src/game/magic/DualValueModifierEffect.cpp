@@ -1,7 +1,7 @@
 // Functions of game/magic/DualValueModifierEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -640,7 +640,7 @@ void* ScalarDeletingDestructor(DualValueModifierEffect* object, unsigned int fla
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

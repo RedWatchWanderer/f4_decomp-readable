@@ -121,13 +121,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* block, unsigned int size);
-};
-
 struct ThreadContext {
     char unk00[0x58];
     hkMemoryAllocator* allocator;  // 58
@@ -157,7 +150,7 @@ namespace ns_hknpBodyManager_allocateBody_hknpBodyId {
 #endif
 class hknpWorld;
 class hknpMotionManager;
-struct hknpBodyIdBaseDiscriminant; struct hknpBodyIdBaseDiscriminant {}; class hknpBodyManager
+struct hknpBodyIdBaseDiscriminant;  class hknpBodyManager
 {
 public:
     hkResult allocateBody(hknpBodyId bodyId);
@@ -337,9 +330,6 @@ public:
 	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsActive;
 	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsInactive;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
 class hknpBody
 {
 public:
@@ -382,15 +372,6 @@ struct hknpBodyCinfo
 	hkQuaternionf m_orientation;
 	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
 	hkRefPtr<hkLocalFrame> m_localFrame;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
 };
 void hknpBodyManager::initializeStaticBody(hknpBody * __restrict body, hknpBodyId bodyId, hknpBodyCinfo const & cInfo)
 {
@@ -544,9 +525,6 @@ public:
 	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsActive;
 	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsInactive;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
 class hknpBody
 {
 public:
@@ -589,15 +567,6 @@ struct hknpBodyCinfo
 	hkQuaternionf m_orientation;
 	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
 	hkRefPtr<hkLocalFrame> m_localFrame;
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
 };
 void hknpBodyManager::initializeDynamicBody(hknpBody * __restrict body, hknpBodyId bodyId, hknpBodyCinfo const & cInfo)
 {
@@ -977,9 +946,7 @@ struct hknpBodyManager {
     void clearPropertyFromAllBodies(uint16_t key);
 };
 
-struct PropertyBuffer {
-    uint64_t unk00;
-};
+struct PropertyBuffer;
 
 hkResult* hkMapBase_get(void* table, uint32_t* keyOut, uint16_t key, PropertyBuffer** entryOut);
 void hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations(void* table, uint32_t* keyOut, uint16_t key);
@@ -1174,13 +1141,6 @@ struct hknpBody
     int m_motionId;              // 0x68
     uint32_t m_broadPhaseId;             // 0x6c
     char pad70[0x20];
-};
-
-struct hknpMotion
-{
-    char pad00[0x3e];
-    uint8_t m_cellIndex;          // 0x3e
-    char pad3f[0x41];
 };
 
 struct hknpMotionManager
@@ -1692,7 +1652,6 @@ void hknpBodyManager::hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId first
 
 // @f4 0x1416e5010  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:596
 namespace ns_hknpBodyManager_removeSingleBodyFromActiveList {
-struct hknpBodyIdBaseDiscriminant {};
 
 
 struct hknpBody
@@ -2095,12 +2054,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void* blockAlloc(unsigned int size);
-};
-
 struct ThreadContext {
     char unk00[0x58];
     hkMemoryAllocator* allocator;  // 58
@@ -2340,15 +2293,15 @@ void hkMapBase_clear_ushort(hkMapBase* self)
 {
   int64_t index;
   int value1 = self->m_hashMod + 1;
-  int64_t value3 = (int64_t)value1;
+  int64_t i = (int64_t)value1;
 
   if (0 < value1) {
     index = 0;
     do {
       *(uint16_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffff;
-      --value3;
+      --i;
       index += 0x10;
-    } while (value3 != 0);
+    } while (i != 0);
   }
   self->m_numElems &= 0x80000000;
 }

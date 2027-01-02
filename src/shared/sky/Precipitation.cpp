@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -351,20 +352,20 @@ struct Precipitation
 struct Object3
 {
     uint8_t pad0[0x320];
-    Object5* m320;
+    Object5* spWetnessEnvMap;
 };
 
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern Object3* BSShaderManager_St;
@@ -388,17 +389,17 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
         BSResource_RHandleType_operator_assign_TESDataHandler(&hWaterEnvMapTexture, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        if (value1->m320 != (void*)value2)
+        if (value1->spWetnessEnvMap != (void*)value2)
         {
-            Object5* value4 = value1->m320;
+            Object5* value4 = value1->spWetnessEnvMap;
             if (value2 != 0)
             {
-                _InterlockedIncrement((long*)&value2->m8);
+                _InterlockedIncrement((long*)&value2->m_uiRefCount);
             }
-            value1->m320 = (Object5*)value2;
+            value1->spWetnessEnvMap = (Object5*)value2;
             if (value4 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value4->m8);
+                long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;
@@ -563,7 +564,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 {
     apThis->spCamera_m_pObject = 0;
     apThis->spAccumulator_m_pObject = 0;
-    void* result2 = MemoryManager::Instance().Allocate(0x1a0, 0, false);
+    void* result2 = operator new(0x1a0);
     void* value4;
     if (result2 != 0)
     {
@@ -603,7 +604,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    void* result9 = MemoryManager::Instance().Allocate(0x590, 0, false);
+    void* result9 = operator new(0x590);
     Object4* value15 = 0;
     if (result9 != 0)
     {
@@ -1601,7 +1602,7 @@ void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
     BSCuller_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1616,7 +1617,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
     Precipitation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1632,7 +1633,7 @@ void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
     CullingJob_SubGroup_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1932,14 +1933,7 @@ void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1::BSTObjectArena_B
 namespace ns_BSTObjectArena_RemoveHeadPage_CullingJob {
 extern "C" void BSCullingGroup_CullerArenaAlloc_Deallocate();
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
+struct Node;
 
 struct BSTObjectArena {
     Node* pHead;

@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/character/BGSCharacterTint in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
@@ -21,8 +21,6 @@ struct EntryBase {
 };
 
 struct Group : EntryBase {
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-
     Group() : ID(-1), ChargenIndex(0) {}
 
     int32_t ID;
@@ -212,10 +210,6 @@ namespace BGSCharacterTint
         class Group
         {
         public:
-            static void operator delete(void* apMemory)
-            {
-                MemoryManager::Instance().Deallocate(apMemory, false);
-            }
 
             BGSLocalizedString Name;
             unsigned int ID;

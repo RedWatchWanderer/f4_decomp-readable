@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <cstdint>
 #include "shared/FactoryMapEntry.h"
@@ -1407,7 +1407,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1425,7 +1425,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1445,7 +1445,7 @@ struct BSTDerivedCreator_PathingDoor {
 BSTDerivedCreator_PathingDoor *BSTDerivedCreator_PathingDoor_BSPathingDoor_scalar_deleting_dtor(BSTDerivedCreator_PathingDoor *thisPtr, char shouldDelete) {
     thisPtr->vtable = &IBSTCreator_BSPathingDoor_vftable;
     if (shouldDelete & 1) {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -1459,7 +1459,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingDoor(OwnedObject* objec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1481,7 +1481,7 @@ IBSTCreator<BSPathingDoor>* IBSTCreator_BSPathingDoor_ScalarDeletingDestructor(I
 {
     creator->IBSTCreator<BSPathingDoor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1497,7 +1497,7 @@ void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1523,11 +1523,6 @@ class PathingDoor : public BSPathingDoor
 {
 public:
 	virtual ~PathingDoor() throw() {}
-
-	static void operator delete(void* memory)
-	{
-		MemoryManager::Instance().Deallocate(memory, false);
-	}
 
 	void* PathingDoor_scalar_deleting_dtor(uint32_t flags);
 

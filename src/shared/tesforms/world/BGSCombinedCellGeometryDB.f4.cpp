@@ -2988,10 +2988,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3139,10 +3136,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3598,10 +3592,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3749,10 +3740,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

@@ -26,6 +26,7 @@
 #include <new>
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <cstring>
 #include <DirectXMath.h>
@@ -911,7 +912,7 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
     __int64 v1119;
     unsigned int decalNodeSize;
     __int64 v1121;
-    __int64 v1122;
+    __int64 decalNode;
     {
       char v_lh1;
       char v_lh0;
@@ -965,12 +966,12 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
               if (decalNodeSize != (unsigned int)0) {
                   v1121 = decalNodeSize;
                   do {
-                      v1122 = *(__int64*)((char*)(v1119));
-                      if (v1122 != (__int64)0) {
-                          t29 = (__int64)&*(int*)((char*)(v1122) + 8);
+                      decalNode = *(__int64*)((char*)(v1119));
+                      if (decalNode != (__int64)0) {
+                          t29 = (__int64)&*(int*)((char*)(decalNode) + 8);
                           t31 = (int)_InterlockedDecrement((long*)(t29));
                           if (t31 == 0) {
-                              ((NiRefObject*)(v1122))->DeleteThis();
+                              ((NiRefObject*)(decalNode))->DeleteThis();
                           }
                       }
                       v1119 = v1119 + (__int64)8;
@@ -1292,7 +1293,7 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
     uint8_t *dATA;
     uint8_t *this_01;
 
-    uint8_t *this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0xd0, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(operator new(0xd0)));
     uint64_t v5 = 0;
     if (this_00 != nullptr) {
         dATA = (uint8_t *)BSTempEffectGeometryDecal_ctor_DECAL_CREATION_DATA(this_00,arDecalData,BGSDecalManager_fDecalLifetime_uValue_str,apGeom);
@@ -1844,6 +1845,10 @@ template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 {
 public:
+    virtual bool Push(const T&);
+    virtual bool TryPush(const T&);
+    virtual bool Pop(T&);
+    virtual bool TryPop(T&);
     // Storage the lockless queue object is constructed into (placement new in the manager's constructor).
     __declspec(align(128)) char cQueueBuffer[0x2000];
     void* pQueue;
@@ -2340,6 +2345,12 @@ int BGSDecalManager_lambda_71b4343a_operator_call(UpdateVisitor* visitor, BGSDec
 
 // @f4 0x140183950  shared/misc/BGSDecalManager.cpp:625
 namespace ns_BGSDecalManager_lambda_71b4343a_helper_func_cdecl {
+struct BSTempEffectParticle
+{
+    char pad0[0xE8];
+    uint64_t pDecalEmitter; // +0xE8
+};
+
 extern "C" void BGSDecalEmitter_Update(void* self);
 extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
 
@@ -2355,7 +2366,7 @@ extern "C" int BGSDecalManager_lambda_71b4343a_helper_func_cdecl(Cls* pemitter, 
         void* q = pemitter->ptr;
         if (*(reinterpret_cast<uint8_t*>(q) + 4) != 0) {
             void* r = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(q) + 0x10);
-            *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(r) + 0xe8) = 0;
+            reinterpret_cast<BSTempEffectParticle*>(r)->pDecalEmitter = 0;
             void* s = pemitter->ptr;
             if (s != nullptr) {
                 BGSDecalEmitter_scalar_deleting_dtor(s, 1);
@@ -2595,12 +2606,18 @@ extern "C" int32_t BGSDecalManager_lambda_1a4c5243_operator_call(BGSDecalManager
 
 // @f4 0x140183e80  shared/misc/BGSDecalManager.cpp:1664
 namespace ns_BGSDecalManager_lambda_5b5d2d1a_operator_call {
+struct BSTempEffectParticle
+{
+    char pad0[0x18];
+    void* pCell; // +0x18
+};
+
 extern "C" void BGSDecalEmitter_scalar_deleting_dtor(void* self, int flag);
 
 struct Cls {
     void* unk00;
     uint8_t unk08[0x08];
-    void* unk10;
+    void* spParticleData;
     uint8_t unk18[0xd0];
     uint64_t unkE8;
 };
@@ -2609,11 +2626,11 @@ extern "C" int BGSDecalManager_lambda_5b5d2d1a_operator_call(void** self, Cls* p
 {
     Cls* r10 = pemitter;
     if (pemitter != nullptr) {
-        void* r9 = pemitter->unk10;
+        void* r9 = pemitter->spParticleData;
         if (r9 != nullptr) {
             void* v = *self;
             void* v2 = *static_cast<void**>(v);
-            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r9) + 0x18) == v2) {
+            if (reinterpret_cast<BSTempEffectParticle*>(r9)->pCell == v2) {
                 *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(r9) + 0xe8) = 0;
                 BGSDecalEmitter_scalar_deleting_dtor(r10, 1);
                 *abRemove = 1;
@@ -3171,9 +3188,9 @@ public:
     void* unk110;
     void* unk118;
     void* unk120;
-    ChildPointer* unk128;
+    ChildPointer* m_kChildren_m_pBase;
     short unk130;
-    ChildCount unk132;
+    ChildCount m_kChildren_m_usSize;
 };
 
 // Called for every leaf; a result of 1 stops the walk.
@@ -3190,9 +3207,9 @@ int BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(NiAVObject* apAVObject,
         } else {
             Unknown_Node* pnode = apAVObject->IsNode();
             if (pnode) {
-                unsigned int icount = pnode->unk132;
+                unsigned int icount = pnode->m_kChildren_m_usSize;
                 for (unsigned int i = 0; i < icount && econtrol != 1; ++i) {
-                    NiAVObject* child = pnode->unk128[i];
+                    NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                     econtrol = BSVisit_TraverseScenegraphGeometries_lambda_09e6c714(child, visitor);
                 }
             }
@@ -4558,7 +4575,7 @@ extern uint8_t BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BGSDecalManager(void** self, uint32_t flags) {
@@ -4582,7 +4599,7 @@ void* BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4609,7 +4626,7 @@ void* ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectScreenSpaceDeca
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4635,7 +4652,7 @@ NiRefObject** NiPointer_BGSDecalNode_scalar_deleting_dtor(NiRefObject** object, 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4662,7 +4679,7 @@ NiRefObject** NiPointer_BSTempEffect_scalar_deleting_dtor(NiRefObject** object, 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4714,7 +4731,7 @@ void* BGSDecalEmitter_scalar_deleting_dtor(BGSDecalEmitter* obj, unsigned int fl
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }
@@ -4807,7 +4824,7 @@ void* BSTempEffectScreenSpaceDecal_scalar_deleting_dtor(BSTempEffectScreenSpaceD
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4825,7 +4842,7 @@ void* ITempEffectFactory_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4880,7 +4897,7 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5046,7 +5063,7 @@ struct ScreenSpaceDecal {
 ScreenSpaceDecal* CreateScreenSpaceDecal()
 {
     ScreenSpaceDecal* decal =
-        static_cast<ScreenSpaceDecal*>(MemoryManager::Instance().Allocate(sizeof(ScreenSpaceDecal), false, false));
+        static_cast<ScreenSpaceDecal*>(operator new(sizeof(ScreenSpaceDecal)));
     if (decal != NULL) {
         BSTempEffect_ctor(decal);
         decal->flag30 = 0;
@@ -6936,12 +6953,12 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6961,16 +6978,16 @@ void BGSDecalManager::RemoveAllPermanentDecals()
     if (sub->m0 != 0)
     {
         Object3* value8 = (Object3*)sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object3* cur = (Object3*)sub->m0;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -6982,7 +6999,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value10 = value8;
     }
 }

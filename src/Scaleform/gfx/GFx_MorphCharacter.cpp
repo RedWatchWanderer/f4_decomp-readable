@@ -314,6 +314,19 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH(Scaleform_ArrayDat
 // @f4 0x14231fce0  Scaleform/gfx/GFx_MorphCharacter.cpp:36
 // src: PC_PDB_2019 0x14231fce0 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+namespace GFx
+{
+struct MorphCharacterDef
+{
+    char pad0[0x28];
+    uint64_t pShape1; // +0x28
+    uint64_t pShape2; // +0x30
+};
+}
+}
+
 extern uint8_t Scaleform_GFx_Resource_vftable[];
 extern uint8_t Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern uint8_t Scaleform_GFx_MorphCharacterDef_vftable[];
@@ -322,10 +335,10 @@ void Scaleform_RefCountImpl_Release(uint8_t*);
 void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* self)
 {
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_MorphCharacterDef_vftable;
-    if (*(uint64_t*)(self + 0x30) != (uint64_t)0) {
+    if (reinterpret_cast<Scaleform::GFx::MorphCharacterDef*>(self)->pShape2 != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x30));
     }
-    if (*(uint64_t*)(self + 0x28) != (uint64_t)0) {
+    if (reinterpret_cast<Scaleform::GFx::MorphCharacterDef*>(self)->pShape1 != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x28));
     }
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeBaseCharacterDef_vftable;
@@ -357,10 +370,7 @@ struct ShapeBaseCharacterDef;
 struct GFxObjectInterface;
 struct MemoryHeap;
 
-struct ConstShapeWithStyles
-{
-    void* vfptr;
-};
+struct ConstShapeWithStyles;
 
 struct ShapeBaseCharacterDef
 {

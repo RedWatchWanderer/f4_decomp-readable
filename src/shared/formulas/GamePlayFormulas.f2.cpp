@@ -1,6 +1,7 @@
 // Functions of shared/formulas/GamePlayFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/bscoremath.h"
+#include "ActorValue.h"
 
 // @f4 0x140663c30  shared/formulas/GamePlayFormulas.cpp:658
 namespace ns_GamePlayFormulas_GetActorWalkSpeed {
@@ -128,8 +129,8 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDiff
             lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f50);
         xmm6 = p->unk08;
     } else {
-        void* instance3 = BSTSingletonImplicit_ActorValue_QInstance();
-        if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance3) + 0xd0)) {
+        ActorValue* instance3 = reinterpret_cast<ActorValue*>(BSTSingletonImplicit_ActorValue_QInstance());
+        if (rbx == instance3->pEXPERIENCE) {
             Cls* p = *reinterpret_cast<Cls**>(
                 lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f88);
             xmm6 = p->unk08;

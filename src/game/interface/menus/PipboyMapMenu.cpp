@@ -9,7 +9,7 @@
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
@@ -298,7 +298,7 @@ void PipboyMapMenu_Destroy(PipboyMapMenu* self)
         if (pDetached)
         {
             BSScaleformExternalTexture_dtor(pDetached);
-            MemoryManager::Instance().Deallocate(pDetached, false);
+            operator delete(pDetached);
         }
         nsPipboy_LocalMap_LocalMapTexture = 0;
     }
@@ -320,43 +320,6 @@ void PipboyMapMenu_Destroy(PipboyMapMenu* self)
 namespace ns_PipboyMapMenu_ClearMapPageObj {
 // Releases the held object.  src: reasoned name
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* aObject, void* aSub, void* aExtra);
-
-// The flag word.  src: reasoned name
-struct Flags
-{
-    unsigned int b0 : 1;
-    unsigned int b1 : 1;
-    unsigned int b2 : 1;
-    unsigned int b3 : 1;
-    unsigned int b4 : 1;
-    unsigned int b5 : 1;
-    unsigned int b6 : 1;  // bit 6
-    unsigned int b7 : 1;
-    unsigned int b8 : 1;
-    unsigned int b9 : 1;
-    unsigned int b10 : 1;
-    unsigned int b11 : 1;
-    unsigned int b12 : 1;
-    unsigned int b13 : 1;
-    unsigned int b14 : 1;
-    unsigned int b15 : 1;
-    unsigned int b16 : 1;
-    unsigned int b17 : 1;
-    unsigned int b18 : 1;
-    unsigned int b19 : 1;
-    unsigned int b20 : 1;
-    unsigned int b21 : 1;
-    unsigned int b22 : 1;
-    unsigned int b23 : 1;
-    unsigned int b24 : 1;
-    unsigned int b25 : 1;
-    unsigned int b26 : 1;
-    unsigned int b27 : 1;
-    unsigned int b28 : 1;
-    unsigned int b29 : 1;
-    unsigned int b30 : 1;
-    unsigned int b31 : 1;
-};
 
 // The flag word, also addressable as a whole.  src: reasoned name
 union SubFlags
@@ -693,9 +656,7 @@ void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* arMarkerArray, int32_t ae
 // @f4 0x140b86ee0  game/interface/menus/PipboyMapMenu.cpp:659
 namespace ns_PipboyMapMenu_UpdateDoorMarkers {
 class PipboyMapMenu;
-struct Entry {
-    uint8_t x;
-};
+struct Entry;
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -1212,7 +1173,7 @@ struct Object4
     uint8_t pad0[0x88];
     unsigned char m88;
     uint8_t pad89[0x2f];
-    void* mb8;
+    void* pParentCell;
 };
 
 extern "C" {
@@ -1301,9 +1262,9 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     nsPipboy_LocalMap_GetLoadedAreaExtents_bool(&minExtent, &maxExtent, abIsCompanion);
     LocalMapCamera_SetExtents((uint8_t*)pmapRenderer + 0x1a0, &maxExtent, &minExtent);
     Object4* __restrict playerObj = (Object4*)pPlayer;
-    if (playerObj->mb8 != 0)
+    if (playerObj->pParentCell != 0)
     {
-        float rot = TESObjectCELL_GetNorthRotation(playerObj->mb8);
+        float rot = TESObjectCELL_GetNorthRotation(playerObj->pParentCell);
         LocalMapCamera_SetZRotation((uint8_t*)pmapRenderer + 0x1a0, -rot);
     }
     return pmapRenderer;
@@ -1358,7 +1319,7 @@ void nsPipboy_LocalMap_DestroyRenderer()
     if (obj != nullptr)
     {
         LocalMapRenderer_dtor(obj);
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     long count = nsPipboy_LocalMap_RendererLock_uiLockCount;
     nsPipboy_LocalMap_pMapRenderer = nullptr;
@@ -1424,7 +1385,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
 
             BSScaleformExternalTexture* manager = nsPipboy_LocalMap_LocalMapTexture;
             if (manager == 0) {
-                void* storage = MemoryManager::Instance().Allocate(0x18, 0, false);
+                void* storage = operator new(0x18);
                 if (storage != 0)
                     manager = BSScaleformExternalTexture_ctor(storage);
                 else
@@ -1628,7 +1589,7 @@ unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsign
     char* const labelBuffer = markerLabel.GetData();
     PipboyMapMenu::UpdateMarker(*sfQuestMarker, apQuestMarker, labelBuffer ? labelBuffer : "", type);
     if (labelBuffer) {
-        MemoryManager::Instance().Deallocate(labelBuffer, false);
+        operator delete[](labelBuffer);
     }
 
     arMarkerArray->PushBack(*sfQuestMarker);
@@ -3429,7 +3390,7 @@ void* BSScaleformExternalTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformExternalTexture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3444,7 +3405,7 @@ void* LocalMapRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     LocalMapRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3462,7 +3423,7 @@ void* ScalarDeletingDestructor(PipboyMapMenu* object, unsigned int flags)
 {
     PipboyMapMenu_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

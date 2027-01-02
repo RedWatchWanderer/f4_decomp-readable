@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiPoint3.h"
@@ -13,11 +14,6 @@
 #include <new>
 #include "types/BSShaderMaterial.h"
 
-// The engine routes every heap allocation through its memory manager.
-inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
-inline void operator delete[](void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
 int FormatTextBuffer(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
 void ProcessForwardableRequest(void* apObject, void* apData);

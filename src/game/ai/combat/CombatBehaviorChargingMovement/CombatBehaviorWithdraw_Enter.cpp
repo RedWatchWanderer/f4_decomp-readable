@@ -15,7 +15,7 @@
 #include "shared/CombatBehaviorAction.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatActorHitEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -532,12 +532,7 @@ void CombatBehaviorWithdraw::Enter()
     }
     sptarget.pActor = pResolvedTarget;
 
-    void* const pStorage = MemoryManager::Instance().Allocate(
-        sizeof(CombatDisableActionController), 0, false);
-
-    spDisableActionController.AssignThen(pStorage != 0
-        ? new (pStorage) CombatDisableActionController(pAttacker)
-        : 0, pResolvedTarget, sptarget);
+    spDisableActionController.AssignThen(new CombatDisableActionController(pAttacker), pResolvedTarget, sptarget);
 
     CombatBehaviorContextChargingMovement& rContext = GetContext();
     const ActorHandle hMoveTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::

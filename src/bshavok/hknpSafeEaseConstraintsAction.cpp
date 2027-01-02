@@ -101,7 +101,7 @@ struct hknpSafeEaseConstraintsAction
 
 struct Object2
 {
-    int m0;
+    int m_value;
 };
 
 void* hknpActionManager_removeAction(void*, void*, hknpSafeEaseConstraintsAction*);
@@ -121,7 +121,7 @@ void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg
         cur2 = (Object2*)m_constraintIds_m_data;
         do
         {
-            if (cur2->m0 == aConstraintId)
+            if (cur2->m_value == aConstraintId)
             {
                 if (cur != -1)
                 {

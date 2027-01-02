@@ -361,16 +361,6 @@ struct CombatHandlePtr_Actor {
   }
 };
 
-class CombatInventory {
-public:
-  char inventoryState[0x1b4];
-  float fOptimalMinRange;
-};
-class CombatState {
-public:
-  char trackingState[0x22];
-  bool bTargetKnown;
-};
 template <class T> class CombatFlagsT;
 class CombatController {
 public:

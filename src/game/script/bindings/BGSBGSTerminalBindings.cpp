@@ -19,7 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b84d0  bsmain/BSModelDB.h:365
 TwoPointers* BGSBGSTerminalBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -345,7 +345,7 @@ void* BSScript_NativeFunction0_BGSTerminal_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -19,6 +19,7 @@
 #include "TESObjectREFR.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "shared/ArrayQuickSortFunctor.h"
@@ -2517,7 +2518,7 @@ uint32_t AIProcess::AIProcess_GetPackageIdleDone() const
 // @f4 0x140e2ae10  game/ai/AIProcess.cpp:2052
 namespace ns_AIProcess_ClearAcquireList {
 inline void FreeStorage(void *object) {
-  MemoryManager::Instance().Deallocate(object, false);
+  operator delete(object);
 }
 struct ExtraDataList {
   long uiRefCount;
@@ -3356,7 +3357,6 @@ class EquippedItemData : public NiRefObject {};
 class EquippedWeaponData : public EquippedItemData {
 public:
     char weaponState[0x98];
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     EquippedWeaponData(Actor*, const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex);
 };
 class EquippedItem {
@@ -3820,7 +3820,7 @@ struct AIProcess
 struct Object2
 {
     uint8_t pad0[0x40];
-    void* m40;
+    void* pPackTarg;
 };
 
 struct BSPointerHandle_TESObjectREFR
@@ -3831,7 +3831,7 @@ struct BSPointerHandle_TESObjectREFR
 struct Object4
 {
     uint8_t pad0[0x10];
-    unsigned int m10;
+    unsigned int iFormFlags;
 };
 
 struct Object5
@@ -3869,20 +3869,20 @@ void AIProcess::ResetTarget(Actor* apActor)
         value2 = (Object2*)CurrentPackage_pPackage;
     }
     void* value16 = value2;
-    if (value2 != 0 && value2->m40 != 0)
+    if (value2 != 0 && value2->pPackTarg != 0)
     {
-        BSPointerHandle_TESObjectREFR* result2 = PackageTarget_GetTargReference(value2->m40, tmp);
+        BSPointerHandle_TESObjectREFR* result2 = PackageTarget_GetTargReference(value2->pPackTarg, tmp);
         void* value15 = value2;
         if (result2->iBits != 0)
         {
-            PackageTarget_GetTargReference(value2->m40, &hpref);
+            PackageTarget_GetTargReference(value2->pPackTarg, &hpref);
             spref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hpref, &spref);
             void* value14 = spref;
             if (spref != 0)
             {
                 Object5* value10 = (Object5*)spref;
-                if (((uint8_t)(spref->m10 >> 5) & 1) == 0 && hpref != hTarget)
+                if (((uint8_t)(spref->iFormFlags >> 5) & 1) == 0 && hpref != hTarget)
                 {
                     void* value9;
                     if (pMiddleHigh != 0)
@@ -4494,7 +4494,7 @@ struct AIProcess
 struct Object2
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
 };
 
 struct Object3
@@ -4561,7 +4561,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
     else
     {
         L_7d: ;
-        ptarg = (Object3*)(sptarget->m1a == 0x41 ? sptarget : 0);
+        ptarg = (Object3*)(sptarget->cFormType == 0x41 ? sptarget : 0);
         void* value21;
         if (ptarg->pCurrentProcess != 0 && ptarg->pCurrentProcess->bEndAlarmOnActor != 0)
         {
@@ -6633,8 +6633,8 @@ struct ContainerVisitor
         if (pObject)
         {
             BGSInventoryItem* item = pItem;
-            uint32_t count = pObject->uiCount;
-            item->pObject = pObject->pObject;
+            uint32_t count = pObject->i_count;
+            item->pObject = pObject->pObj;
             Stack* stack = item->spStackData;
             if (stack)
             {
@@ -7054,7 +7054,7 @@ void BSSimpleList_ObjectstoAcquire_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ObjectstoAcquire_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -7315,7 +7315,7 @@ namespace ns_BSSimpleList_ObjectstoAcquire_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct ReleasedObject;
@@ -7360,7 +7360,7 @@ void* BGSVisitProceduresInitActorAnimPose::ScalarDeletingDestructor(unsigned int
 {
     this->BGSVisitProceduresInitActorAnimPose::~BGSVisitProceduresInitActorAnimPose();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7388,7 +7388,7 @@ void* BGSVisitProceduresProcess::ScalarDeletingDestructor(unsigned int flags)
 {
     this->BGSVisitProceduresProcess::~BGSVisitProceduresProcess();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7494,7 +7494,7 @@ void BSSimpleList_ObjectstoAcquire_AddHead(ValueChainNode* head, void** item, Va
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -7675,7 +7675,7 @@ struct ObjectstoAcquire {
         ExtraDataList* old = records;
         if (old && !_InterlockedDecrement(&old->uiRefCount)) {
             ExtraDataList_dtor(old);
-            MemoryManager::Instance().Deallocate(old, false);
+            operator delete(old);
         }
     }
 };
@@ -7987,7 +7987,7 @@ struct BSSimpleList_ObjectstoAcquire_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_ObjectstoAcquire_RemoveAll(BSSimpleList_ObjectstoAcquire_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

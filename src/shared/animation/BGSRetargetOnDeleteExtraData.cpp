@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "fields/BGSRetargetOnDeleteExtraData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400371b0  shared/animation/BGSRetargetOnDeleteExtraData.cpp:17
 namespace ns_BGSRetargetOnDeleteExtraData_ctor {
@@ -178,7 +178,7 @@ void* BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData_scalar_deleting
 {
     BGSRetargetOnDeleteExtraData_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

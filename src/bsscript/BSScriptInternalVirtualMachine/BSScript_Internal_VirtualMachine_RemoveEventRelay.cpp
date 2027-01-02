@@ -2,17 +2,13 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* apPtr)
-{
-	MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x142735af0 (function and parameter names)
 // src: PDB 1.10.155 (class, member and method names; layouts of the stand-in types)

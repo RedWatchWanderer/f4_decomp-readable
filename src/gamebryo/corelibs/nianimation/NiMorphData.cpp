@@ -12,7 +12,7 @@
 #include "NiObject.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c3f800  gamebryo/corelibs/nianimation/NiMorphData.cpp:189
 void NiObject_LinkObject();
@@ -356,7 +356,7 @@ struct MorphTarget {
 void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorphData::MorphTarget::~MorphTarget
 {
     void* targetVerts = self->m_aTargetVerts;
-    MemoryManager::Instance().Deallocate(targetVerts, false);
+    operator delete[](targetVerts);
 
     NiInterpolator* interpolator = self->m_spLegacyInterpolator;
     if (interpolator != nullptr) {
@@ -385,7 +385,7 @@ void NiMorphData_MorphTarget_ReplaceTargetVerts(void** slot, void* aTargetVerts)
 {
     void* old = *slot;
 
-    MemoryManager::Instance().Deallocate(old, false);
+    operator delete[](old);
 
     *slot = aTargetVerts;
 }
@@ -398,7 +398,6 @@ namespace ns_NiMorphData_MorphTarget_LoadBinary {
 struct NiPoint3
 {
     float x, y, z;
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 // The raw stream under a load stream: its read function and running position.
@@ -632,7 +631,7 @@ void* NiMorphData_scalar_deleting_dtor(NiMorphData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

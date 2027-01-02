@@ -1432,11 +1432,6 @@ struct Node
     void* value;
 };
 
-struct Pool
-{
-    char data[8];
-};
-
 Node* BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next(void* pool) throw();
 Node* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve(void* pool) throw();
 void BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add(void* list, Node* node) throw();
@@ -1552,7 +1547,7 @@ extern "C" void* BSTObjectArena_Reserve_BSAnimationGraphManager(void* self);
 struct QueueWithOverflow {
     uint8_t unk00[0xe00];
     BSSpinLock OverflowLock;
-    uint8_t unk_e08[8];
+    uint8_t OverflowA[8];
 };
 
 extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(QueueWithOverflow* self, layout::BSTSmartPointer_BSAnimationGraphManager* aItem)
@@ -1562,7 +1557,7 @@ extern "C" void QueueWithOverflow_Push_BSAnimationGraphManager(QueueWithOverflow
     }
     BSSpinLock* lock = &self->OverflowLock;
     BSSpinLock_Lock(lock, 0);
-    void* slot = BSTObjectArena_Reserve_BSAnimationGraphManager(&self->unk_e08);
+    void* slot = BSTObjectArena_Reserve_BSAnimationGraphManager(&self->OverflowA);
     if (slot != nullptr) {
         *static_cast<void**>(slot) = aItem->pPtr;
         void* obj = aItem->pPtr;

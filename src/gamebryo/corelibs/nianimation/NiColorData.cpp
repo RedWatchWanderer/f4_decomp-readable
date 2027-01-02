@@ -32,10 +32,7 @@ struct NiColorData;
 void NiObject_LoadBinary(NiColorData* data, NiStream& stream);                       // NiObject::LoadBinary
 void NiColorData_ReplaceAnim(NiColorData* data, void* keys, uint32_t count, int32_t type);     // NiColorData::ReplaceAnim
 
-// src: RTTI (.?AVNiColorData@@)
-struct NiColorData {
-    uint8_t unk00[8];
-};
+class NiColorData;
 
 // src: RTTI (slot 27 of NiColorData's vtable) and Gamebryo (NiColorData::LoadBinary): the base object, the key count
 // and, when there are keys, their type and the keys read by that type's loader.
@@ -249,7 +246,7 @@ struct Object
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 class NiColorKey;
@@ -295,7 +292,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     NiRefObject* value8 = (NiRefObject*)spDeepCopy;
     if (spDeepCopy != 0)
     {
-        _InterlockedIncrement((long*)&spDeepCopy->m8);
+        _InterlockedIncrement((long*)&spDeepCopy->m_uiRefCount);
     }
     if (m_uiNumKeys != 0)
     {
@@ -306,20 +303,20 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         apArg4->m_pObject = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -333,7 +330,7 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     if (spDeepCopy != 0)
     {
         NiRefObject* value12 = (NiRefObject*)spDeepCopy;
-        if (_InterlockedDecrement((long*)&spDeepCopy->m8) == 0)
+        if (_InterlockedDecrement((long*)&spDeepCopy->m_uiRefCount) == 0)
         {
             value12->DeleteThis();
         }

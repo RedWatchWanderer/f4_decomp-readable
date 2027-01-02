@@ -80,9 +80,6 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-struct MemAddressStub { };
-}
 namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
@@ -540,11 +537,7 @@ typedef float   CoordType;
 typedef size_t  UPInt;
 typedef unsigned char UByte;
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 // Page-based array: fixed-size pages of 1 << PageSh elements, allocated
 // on first use.
@@ -748,13 +741,8 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-struct MemAddressStub { };
-}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -808,9 +796,6 @@ class TessBase
 namespace Scaleform { namespace Render {
 class StrokeSorter : public TessBase
 {
-    struct PathType
-    {
-    };
 public:
     struct VertexType
     {
@@ -876,13 +861,8 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-struct MemAddressStub { };
-}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -1020,11 +1000,7 @@ namespace Render {
 typedef float  CoordType;
 typedef size_t UPInt;
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 // Page-based array: fixed-size pages of 1 << PageSh elements, allocated
 // on first use.
@@ -2717,9 +2693,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2728,8 +2704,8 @@ Arg1* Scaleform_Render_StrokeSorter_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_StretchTo
@@ -2743,9 +2719,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2754,8 +2730,8 @@ Arg1* Scaleform_Render_Stroker_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Stroker_StretchTo
@@ -2817,9 +2793,7 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType {
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* heap, uint64_t size);
 
-struct LinearHeap {
-    char unk00[8];
-};
+struct LinearHeap;
 
 struct Scaleform_Render_ArrayPaged {
     LinearHeap* pHeap;   // +0x00
@@ -3633,13 +3607,8 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-struct MemAddressStub { };
-}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:

@@ -54,18 +54,6 @@ struct hkContainerHeapAllocator
     static Allocator hkContainerHeapAllocator_s_alloc;
 };
 
-struct hkContainerTempAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerTempAllocator_s_alloc; }
-
-    // hkContainerTempAllocator::s_alloc
-    static Allocator hkContainerTempAllocator_s_alloc;
-};
-
 class hkArrayUtil
 {
 public:

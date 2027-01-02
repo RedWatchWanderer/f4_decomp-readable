@@ -280,11 +280,7 @@ private:
 class FmtResource
 {
 public:
-    struct TAttrs
-    {
-        unsigned int Num;
-        unsigned __int64* Attrs;
-    };
+    struct TAttrs;
 
     virtual ~FmtResource();
     virtual unsigned int Reflect(const TAttrs*& attrs) const;

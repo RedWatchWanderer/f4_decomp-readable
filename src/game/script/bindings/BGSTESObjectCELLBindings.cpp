@@ -9,7 +9,7 @@
 #include <new>
 #include "shared/PapyrusVariable.h"
 #include "shared/Form.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
@@ -151,7 +151,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -1057,7 +1057,7 @@ void* BSScript_NativeFunction0_TESObjectCELL_TESFaction_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1071,7 +1071,7 @@ void* BSScript_NativeFunction0_TESObjectCELL_TESNPC_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1086,7 +1086,7 @@ void* BSScript_NativeFunction0_TESObjectCELL_void_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1101,7 +1101,7 @@ void* BSScript_NativeFunction0_TESObjectCELL_bool_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1115,7 +1115,7 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_float_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1129,7 +1129,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1144,7 +1144,7 @@ void* BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1164,7 +1164,7 @@ ManagedObject* ManagedObject::BSScript_NativeFunction1_TESObjectCELL_void_bool_s
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1179,7 +1179,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1193,7 +1193,7 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_TESObjectCELL(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2671,15 +2671,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 

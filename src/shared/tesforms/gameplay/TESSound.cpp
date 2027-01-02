@@ -5,7 +5,7 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <stdint.h>
@@ -484,32 +484,6 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           
 
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 class BGSSoundDescriptorForm;
 
 // src: symbol map (TESSoundDefs::RepeaterData, read with TESFile::GetChunkDataStructStream)
@@ -594,6 +568,12 @@ bool TESSound::Load(TESFile* apFile)
 
 // @f4 0x140559d60  shared/tesforms/gameplay/TESSound.cpp:124
 namespace ns_TESSound_InitItemImpl {
+struct TESSound
+{
+    char pad0[0x68];
+    uint64_t pDescriptor; // +0x68
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -615,7 +595,7 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
             const uint64_t callResult551 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult871 = RTDynamicCast(callResult551, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x68) = callResult871;
+            reinterpret_cast<TESSound*>(self)->pDescriptor = callResult871;
         }
         TESForm_SetInitialized(self, 1);
     }
@@ -1040,7 +1020,7 @@ TESSoundFormFactory* ConcreteObjectFormFactory_TESSound_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x12);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1064,7 +1044,7 @@ void* TESSound::TESSound_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESSound::~TESSound();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1090,7 +1070,7 @@ void TESBoundAnimObject_ctor(Result1*);
 
 Result1* ConcreteFormFactory_TESSound_18_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x80, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x80));
 	if (r1)
 	{
 	TESBoundAnimObject_ctor(r1);

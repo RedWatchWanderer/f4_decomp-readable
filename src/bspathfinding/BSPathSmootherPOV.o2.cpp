@@ -14,6 +14,7 @@
 #include "types/BSPathSmootherPOV.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x1424cd7d0  bspathfinding/BSPathSmootherPOV.cpp:355
 namespace ns_BSPathSmootherPOVSearch_AddPOVForVert {
@@ -73,10 +74,6 @@ struct BSFastNavmeshTriangleHandle {
     return *this;
   }
 };
-struct BSFastNavmeshEdgeHandle {
-  BSFastNavmeshTriangleHandle Triangle;
-  int iEdgeIndex;
-};
 
 struct PathEdgeVert {
   BSFastNavmeshVertHandle Vert;
@@ -100,11 +97,6 @@ struct BSPathSmootherPOV {
   BSFastNavmeshEdgeHandle EdgeHandle;
   float fCostFactor;
   BSPathSmootherPOV *pAvoidNode;
-};
-
-struct BSPathingRequest {
-  char pad00[0xc0];
-  float fRadius;
 };
 
 struct IPathSmootherTracker {
@@ -134,7 +126,7 @@ void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &ar
   ppov->eType = abMakeLeftPOV ? ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX : ::BSPathSmootherPOV::POV_TYPE_RIGHT_VERTEX;
   ppov->EdgeHandle = arVerts[aiIndex].Edge;
   ppov->SphereData.Center = rVert.Location();
-  ppov->SphereData.fRadius = rRequest.fRadius;
+  ppov->SphereData.fRadius = rRequest.ActorAttributes.fRadius;
   if (abMakeLeftPOV)
     LeftPOVs.Add(ppov);
   else
@@ -203,16 +195,6 @@ template unsigned int AngleSinCosArcArray::Add<AngleSinCos, AngleSinCos, ANGLE_D
 namespace ns_BSTArray_Add_PathEdgeVert {
 // src: PC_PDB_2019 0x1424d1760
 
-class BSNavmesh;
-
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aSrc)
-        : pNavMesh(aSrc.pNavMesh), usTriangle(aSrc.usTriangle) {}
-
-    BSNavmesh* pNavMesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-};
 
 struct BSFastNavmeshVertHandle
 {
@@ -221,14 +203,6 @@ struct BSFastNavmeshVertHandle
 
     BSNavmesh* pNavMesh;    // 0x00
     unsigned short usVertex; // 0x08
-};
-
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& aSrc)
-        : BSFastNavmeshTriHandle(aSrc), iEdgeIndex(aSrc.iEdgeIndex) {}
-
-    int iEdgeIndex;  // 0x10
 };
 
 struct PathEdgeVert

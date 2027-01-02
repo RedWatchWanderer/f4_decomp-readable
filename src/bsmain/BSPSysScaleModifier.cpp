@@ -15,7 +15,7 @@
 #include "shared/NiQuaternion.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 
 // @f4 0x141cfe280  bsmain/BSPSysScaleModifier.cpp:80
@@ -82,7 +82,7 @@ void BSTableCurve_LoadBinary(void*, void*);
 void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 {
     NiPSysModifier_LoadBinary(apArg1, kStream);
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+    void* memory = operator new(0 + 0x20);
     Object2* value5 = (Object2*)memory;
     if (memory != 0)
     {
@@ -192,7 +192,7 @@ void* BSPSysScaleModifier_CreateObject()
 {
     Marker marker;
 
-    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)operator new(0x38);
     if (pkObject != nullptr)
     {
         NiPSysModifier_ctor(pkObject);
@@ -425,7 +425,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

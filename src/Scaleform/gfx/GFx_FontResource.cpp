@@ -2703,25 +2703,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -3032,25 +3014,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -4219,21 +4183,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -5520,7 +5470,7 @@ struct FontData
 {
     void* m0;
     uint8_t pad8[0x20];
-    unsigned char m28;
+    unsigned char hRef;
     uint8_t pad29[0xf];
     void* Name;
     void* pTGData;
@@ -5564,7 +5514,7 @@ struct Object4
 
 struct Object5
 {
-    void* m0;
+    void* pObject;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -5622,9 +5572,9 @@ void Scaleform_GFx_FontData_dtor(FontData* apArg1)
     Object5* cur5 = (Object5*)value14;
     while ((cur6) != 0)
     {
-        if (cur5->m0 != 0)
+        if (cur5->pObject != 0)
         {
-            Scaleform_RefCountImpl_Release(cur5->m0);
+            Scaleform_RefCountImpl_Release(cur5->pObject);
         }
         cur5 = (Object5*)((uint8_t*)cur5 - 0x8);
         --cur6;
@@ -5635,7 +5585,7 @@ void Scaleform_GFx_FontData_dtor(FontData* apArg1)
         Scaleform_RefCountNTSImpl_Release(apArg1->pTGData);
     }
     apArg1->m0 = Scaleform_Render_Font_vftable;
-    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->m28);
+    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->hRef);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_FontData_dtor
@@ -5691,7 +5641,7 @@ struct FontDataCompactedGfx
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
+    unsigned char hRef; // +0x28
     uint8_t pad29[0xf];
     void* __restrict Container_Data; // +0x38
     uint8_t pad40[0x10];
@@ -5735,7 +5685,7 @@ void Scaleform_GFx_FontDataCompactedGfx_dtor(FontDataCompactedGfx* apArg1)
     Scaleform_RefCountNTSImplCore_dtor(compacted);
     Scaleform_Memory_pGlobalHeap->Free((apArg1->Container_Data));
     apArg1->m0 = Scaleform_Render_Font_vftable;
-    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->m28);
+    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->hRef);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_dtor
@@ -5749,9 +5699,9 @@ struct FontDataCompactedSwf
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
+    unsigned char hRef; // +0x28
     uint8_t pad29[0xf];
-    unsigned char m38; // +0x38
+    unsigned char Container; // +0x38
     uint8_t pad39[0x27];
     unsigned char m60; // +0x60
     uint8_t pad61[0x27];
@@ -5792,9 +5742,9 @@ void Scaleform_GFx_FontDataCompactedSwf_dtor(FontDataCompactedSwf* apArg1)
         Scaleform_Memory_pGlobalHeap->Free(apArg1->CompactedFontValue_Name_Data);
     }
     Scaleform_RefCountNTSImplCore_dtor(compacted);
-    Scaleform_ArrayPagedBase_ClearAndRelease_uchar(&apArg1->m38);
+    Scaleform_ArrayPagedBase_ClearAndRelease_uchar(&apArg1->Container);
     apArg1->m0 = Scaleform_Render_Font_vftable;
-    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->m28);
+    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->hRef);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_dtor
@@ -5844,12 +5794,12 @@ uint64_t Scaleform_GFx_FontResource_dtor(uint64_t self)
     }
     const uint64_t oldKeyDataHandle = pThis->FontKey_hKeyData;
     const uint64_t callResult1 = reinterpret_cast<KeyInterface*>(keyInterface)->Release(oldKeyDataHandle);
-    const uint64_t value6 = pThis->pFont;
-    if (value6 == 0) {
+    const uint64_t font = pThis->pFont;
+    if (font == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     }
-    Scaleform_RefCountImpl_Release(value6);
+    Scaleform_RefCountImpl_Release(font);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
 }
@@ -15676,10 +15626,6 @@ namespace Scaleform
             DataDesc* pData;
             UPInt HeapTypeBits;
         };
-    };
-
-    class StringLH : public String
-    {
     };
 
     namespace GFx

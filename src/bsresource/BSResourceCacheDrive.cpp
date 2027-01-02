@@ -20,6 +20,7 @@
 #include <string.h>
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/CountedList.h"
@@ -3176,7 +3177,7 @@ struct Op { char pad00[0x8]; unsigned int uiRefCount; };   // the members used h
 struct BSTSmartPointer_BSResource_CacheDrive_Op { Op* pPtr; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_CacheDrive(BSTSmartPointer_BSResource_CacheDrive_Op* self, uint32_t flags) {
@@ -3238,7 +3239,7 @@ void* BSResource_CacheDrive_scalar_deleting_dtor(CacheDrive* object, uint32_t fl
         lambda_b53adc36_operator_call_data(object);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3260,7 +3261,7 @@ void* ScalarDeletingDestructor(BSResource::ICacheDriveOp* object, unsigned int f
 {
     object->BSResource::ICacheDriveOp::~ICacheDriveOp();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3274,7 +3275,7 @@ void* BSResource_CacheDrive_Impl_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_CacheDrive_Impl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3287,7 +3288,7 @@ void BSTArray_dtor_CacheDrive(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSResource_CacheDrive_Task_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3395,7 +3396,7 @@ struct Impl {
     void* spTask;
     uint32_t uiState;
     uint32_t uiInitialTargetPriority;
-    uint64_t unk78;
+    uint64_t uiCurrentPriority;
 };
 
 extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
@@ -3407,7 +3408,7 @@ extern "C" void BSResource_CacheDrive_Impl_Begin(Impl* self)
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, uint32_t, void*);
         Func fn = reinterpret_cast<Func>(vtable[1]);
-        fn(obj, id, &self->unk78);
+        fn(obj, id, &self->uiCurrentPriority);
     }
 }
 }   // namespace ns_BSResource_CacheDrive_Impl_Begin

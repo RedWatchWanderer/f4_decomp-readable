@@ -21,7 +21,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403134f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -733,7 +733,7 @@ ConcreteFormFactory<TESFlora, 41>* ConcreteFormFactory_TESFlora_41_scalar_deleti
 {
     object->ConcreteFormFactory<TESFlora, 41>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -764,7 +764,7 @@ ConcreteFormFactory<TESFlora, 41>* ConcreteObjectFormFactory_TESFlora_41_21_3_sc
 {
     object->ConcreteFormFactory<TESFlora, 41>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -780,7 +780,7 @@ TESFlora* TESFlora_scalar_deleting_dtor(TESFlora* flora, uint32_t flags)
     TESFlora_dtor(flora);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(flora, false);
+        operator delete(flora);
     }
     return flora;
 }
@@ -808,7 +808,7 @@ TESFlora* ConcreteFormFactory<TESFlora, static_cast<ENUM_FORM_ID>(41)>::DoCreate
     const int initialized = 2;
 
     const size_t formSize = 0x168;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESFlora_ctor(storage);
     }

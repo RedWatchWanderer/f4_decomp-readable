@@ -1,16 +1,11 @@
 #include "f4_common.h"
 #include <list>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14025cd00 (std::_List_alloc<...pair<double, double>...>::_Buynode0)
 // std::_List_alloc<0, _List_base_types<pair<double, double>>>::_Buynode0: allocates a list node through the engine's
 // operator new and links it to next/prev (or to itself for the head). The engine builds its STL without
 // exceptions, so the try/catch of the library source is not there.
-
-inline void* __cdecl operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 namespace std
 {

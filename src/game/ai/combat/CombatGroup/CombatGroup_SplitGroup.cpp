@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
@@ -37,7 +37,6 @@ public:
     BSPathingLOSGridMap();
     void CopyTo(BSPathingLOSGridMap& arDest) const;
     virtual ~BSPathingLOSGridMap();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     void DecRef() { if (_InterlockedDecrement(&iRefCount) == 0) delete this; }
     unsigned char pad_0008[0x78];

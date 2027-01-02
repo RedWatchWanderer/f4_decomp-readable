@@ -20,7 +20,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementTweenerAgentOutputData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142569f40  bspathfinding/PathFollowerStateTurnToAngle.cpp:32
 namespace ns_PathFollowerStateTurnToAngle_ctor {
@@ -326,7 +326,7 @@ void* PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle_scalar_deleting
 {
 	this->PathFollowerStateTurnToAngle::~PathFollowerStateTurnToAngle();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

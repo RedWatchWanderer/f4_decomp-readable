@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -11,12 +11,6 @@
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSFixedString, GameScript::Internal::StatsEventList, <lambda_a46d6316c232e61a5baa923f7276f6a7> >, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)

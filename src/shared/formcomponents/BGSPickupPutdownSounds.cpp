@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stddef.h>
 #include "BaseFormComponent.h"
@@ -350,15 +350,15 @@ struct GameSettings
     uint64_t unk508;
     uint64_t unk510;
     uint64_t unk518;
-    void*    unk520;
+    void*    pObjectArray_160;
     void*    unk528;
-    void*    unk530;
+    void*    pObjectArray_162;
     void*    unk538;
-    void*    unk540;
+    void*    pObjectArray_164;
     void*    unk548;
-    void*    unk550;
+    void*    pObjectArray_166;
     void*    unk558;
-    void*    unk560;
+    void*    pObjectArray_168;
 };
 
 extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfdelta, void* srctype, void* targettype, int isreference);
@@ -388,19 +388,19 @@ void* BGSPickupPutdownSounds_GetPutdownSound(TESForm* apForm, bool abReturnDefau
     {
     case ARMO_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        return settings->unk540;
+        return settings->pObjectArray_164;
     case BOOK_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        return settings->unk550;
+        return settings->pObjectArray_166;
     case INGR_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        return settings->unk560;
+        return settings->pObjectArray_168;
     case WEAP_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        return settings->unk530;
+        return settings->pObjectArray_162;
     default:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        return settings->unk520;
+        return settings->pObjectArray_160;
     }
 }
 }   // namespace ns_BGSPickupPutdownSounds_GetPutdownSound
@@ -420,7 +420,7 @@ BaseFormComponent* BGSPickupPutdownSounds_scalar_deleting_dtor(BaseFormComponent
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

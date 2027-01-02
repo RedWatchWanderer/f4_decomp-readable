@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiLinPosKey in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
@@ -20,10 +20,6 @@ public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
 
-    static void* operator new[](unsigned __int64 uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
     static void operator delete[](void*) {}
 
     float m_fTime;
@@ -57,11 +53,6 @@ NiAnimationKey* NiLinPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 // src: PDB 1.10.155 name NiLinPosKey::CreateArray.
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;
@@ -98,14 +89,6 @@ public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
 
-    static void* operator new[](unsigned __int64 uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
-    static void operator delete[](void* pvMem)
-    {
-        MemoryManager::Instance().Deallocate(pvMem, false);
-    }
 
     static bool OkayToInsert(float fTime, const NiAnimationKey* pkKeys, unsigned int uiNumKeys,
         unsigned int& uiInsertAt, unsigned char ucSize);

@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSimpleList.h"
 #include <float.h>
@@ -100,7 +100,7 @@ void TESRegionPointList::TESRegionPointList_dtor()
 	TESRegionPointList_Clear();
 	void* block = pLastScaleResult;
 	if (block)
-		MemoryManager::Instance().Deallocate(block, false);
+		operator delete(block);
 	BSSimpleList_TESRegionPoint_dtor();
 }
 }   // namespace ns_TESRegionPointList_dtor
@@ -133,7 +133,7 @@ void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance) { this-
 
 // @f4 0x140297670  shared/regions/TESRegionPointList.cpp:309
 namespace ns_TESRegionPointList_RemoveRPL {
-class TESRegionPoint{public:NiPoint2 Point;};
+class TESRegionPoint;
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
 void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList<TESRegionPoint*>*,bool,bool);void operator_delete_BGSAIWorldLocation(void*);
 class TESRegionPointList:public BSSimpleList<TESRegionPoint*>{public:void*pLastScaleResult;bool bOwnsPointMemory;NiPoint2 Minimums,Maximums;unsigned iDistanceInsideAtMax,iCount;TESRegionPoint*Find(TESRegionPoint*,float);bool RemoveRPL(TESRegionPoint*,float);};
@@ -173,13 +173,13 @@ extern "C" void TESRegionPointList_Clear(TESRegionPointList* self)
                 self->m_item = rax2;
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rdi) + 8) = nullptr;
                 BSSimpleList_TESRegionPoint_RemoveAll(rdi, nullptr, nullptr);
-                MemoryManager::Instance().Deallocate(rdi, false);
+                operator delete(rdi);
             } else {
                 self->m_item = nullptr;
             }
             --self->iCount;
             if (pdelete != nullptr && self->bOwnsPointMemory != 0) {
-                MemoryManager::Instance().Deallocate(pdelete, false);
+                operator delete(pdelete);
             }
         } while (self->iCount > 0);
     }
@@ -371,7 +371,7 @@ TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
     TESRegionPointList* destination = apCopyInto;
     if (apCopyInto == nullptr)
     {
-        TESRegionPointList* allocated = (TESRegionPointList*)MemoryManager::Instance().Allocate(0x38, 0, false);
+        TESRegionPointList* allocated = (TESRegionPointList*)operator new(0x38);
         if (allocated != nullptr)
         {
             destination = allocated;
@@ -399,7 +399,7 @@ TESRegionPointList* TESRegionPointList::Copy(TESRegionPointList* apCopyInto)
             TESRegionPoint* ppointCopy = TESRegionPoint_Copy(pcurrent->m_item, nullptr);
             if (!TESRegionPointList_Add(destination, ppointCopy, 0.0f))
             {
-                MemoryManager::Instance().Deallocate(ppointCopy, false);
+                operator delete(ppointCopy);
             }
         }
         else
@@ -765,7 +765,7 @@ void BSSimpleList_TESRegionPoint_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionPoint_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -789,7 +789,7 @@ Cls* Cls::BSSimpleList_TESRegionPoint_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegionPoint_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -813,7 +813,7 @@ void BSSimpleList_TESRegionPoint_AddHead(ValueChainNode* head, void** item, Valu
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -930,7 +930,7 @@ void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList_TESRegionPoint_ptr* head
             if (node)
             {
                 BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
-                MemoryManager::Instance().Deallocate(node, false);
+                operator delete(node);
             }
         }
         head->m_pkNext = pkSave;
@@ -976,7 +976,7 @@ void BSSimpleList_TESRegionPoint_RemoveHead(ItemList* list, NodeCallback apDeall
         else
         {
             BSSimpleList_TESRegionPoint_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

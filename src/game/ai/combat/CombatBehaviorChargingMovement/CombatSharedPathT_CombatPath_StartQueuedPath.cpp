@@ -19,7 +19,7 @@ public:
 #include "AITimer.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
@@ -28,10 +28,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 
 class BSPathingSolution : public BSIntrusiveRefCounted
@@ -253,7 +249,7 @@ bool CombatSharedPathT<CombatPath>::StartQueuedPath()
         CombatPathController* pController;
         if (spactor && sppartner)
         {
-            void* pMemory = MemoryManager::Instance().Allocate(sizeof(CombatFollowTargetPathController), 0, false);
+            void* pMemory = operator new(sizeof(CombatFollowTargetPathController));
             pController = 0;
             if (pMemory)
             {

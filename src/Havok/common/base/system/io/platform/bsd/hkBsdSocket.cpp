@@ -175,7 +175,7 @@ struct hkResult
 struct Object4
 {
     uint8_t pad0[0x12];
-    short m12;
+    short h_length;
     uint8_t pad14[0x4];
     Object5* m18;
 };
@@ -250,7 +250,7 @@ void* hkBsdSocket_connect(hkBsdSocket* self, hkResult* ret, Object* servername, 
             goto tail_p2;
         }
         hp = host->m18;
-        hkString_memCpy(&server.sin_addr, hp->m0, host->m12);
+        hkString_memCpy(&server.sin_addr, hp->m0, host->h_length);
     }
     if (self->m_socket != ~(unsigned long long)0)
     {

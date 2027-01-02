@@ -583,7 +583,7 @@ struct bhkCharRigidBodyManager {
     uint8_t pad1c[0x4];
     uint32_t RigidBodyControllersA_iSize;
     uint8_t pad24[0x34];
-    uint8_t field58;
+    uint8_t DeferredCommandsA;
 
     void bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t arg2, hkTaskGraph* arr, void* arg4);
 };
@@ -598,14 +598,14 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
         prof->cur = h + 1;
     }
 
-    BSTArray_SetSize_bhkCharRigidBodyManager(&this->field58, aiNumThreads + 1);
+    BSTArray_SetSize_bhkCharRigidBodyManager(&this->DeferredCommandsA, aiNumThreads + 1);
 
     for (uint32_t i = 0; i < this->RigidBodyControllersA_iSize; ++i) {
         bhkCharRigidBodyController* pcontroller = this->RigidBodyControllersA_pBuffer[i];
         if (pcontroller->CharRigidBody_spCharRigidObject->flag != 0) {
             TlsAlloc* tlsAlloc = (TlsAlloc*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = tlsAlloc->alloc->blockAlloc(0x30);
-            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(pcontroller, apSolverData, &this->field58, this->pDeferredReleaseColObjs);
+            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(pcontroller, apSolverData, &this->DeferredCommandsA, this->pDeferredReleaseColObjs);
 
             if (apTaskGraphOut->m_tasks_m_size == (apTaskGraphOut->m_tasks_m_capacityAndFlags & 0x3fffffff)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, apTaskGraphOut, 0x10);

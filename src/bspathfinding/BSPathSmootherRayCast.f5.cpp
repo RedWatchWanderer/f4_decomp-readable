@@ -26,7 +26,7 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdge;
     BSFastNavmeshEdgeHandle() {}
     BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &other) {
-        pNavmesh = other.pNavmesh;
+        pNavMesh = other.pNavMesh;
         usTriangle = other.usTriangle;
         iEdge = other.iEdge;
     }

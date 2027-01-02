@@ -51,6 +51,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "types/bhkRagdollSystem.h"
+#include "NewOverloads.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -339,7 +340,7 @@ struct hknpBodyId;
 struct Result0
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int m_flags;
 };
 
 struct Local10
@@ -361,7 +362,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 {
 	Local10 kLocal10;
 	Result0* body = bhkNPCollisionObject_GetBody();
-	if (body->u40 & 0x100)
+	if (body->m_flags & 0x100)
 	{
 	hknpBodyId* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal10);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
@@ -998,6 +999,13 @@ int SegmentedPointerArray_IndexOf(BSTObjectArena_bhkRagdollSystem_ptr_BSTObjectA
 // @f4 0x141db7190  bshavok/bhkPhysicsSystem.h:124
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+struct hknpPhysicsSystem
+{
+    char pad0[0x20];
+    int64_t m_bodyIds_m_data; // +0x20
+    int m_bodyIds_m_size; // +0x28
+};
+
 
 extern void hknpWorld_disableBodyFlags(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t bhkNPCollisionObject_Getbhk_hknpBSWorld(uint64_t, uint64_t);
@@ -1018,7 +1026,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
   int64_t value1_copy = spSystemInstance_m_pntr2;
   if ((spSystemInstance_m_pntr2) && (value6 = 0, 0 < *(int *)(spSystemInstance_m_pntr2 + 0x28))) {
     do {
-      uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
+      uint64_t arg2 = (uint64_t)(reinterpret_cast<hknpPhysicsSystem*>(spSystemInstance_m_pntr2)->m_bodyIds_m_data + (int64_t)value6 * 4);
       uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
       pcolObj = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
       if ((0 != pcolObj) && (value3 = bhkNPCollisionObject_GetBody(pcolObj), (static_cast<uint32_t>(value3->m_flags.m_storage) & 0x100) != 0)) {
@@ -1027,7 +1035,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
         hknpWorld_disableBodyFlags(accessWorld, (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
       ++value6;
-    } while (value6 < *(int *)(spSystemInstance_m_pntr2 + 0x28));
+    } while (value6 < reinterpret_cast<hknpPhysicsSystem*>(spSystemInstance_m_pntr2)->m_bodyIds_m_size);
   }
 }
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_0feebe27
@@ -1669,7 +1677,7 @@ void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apA
     bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

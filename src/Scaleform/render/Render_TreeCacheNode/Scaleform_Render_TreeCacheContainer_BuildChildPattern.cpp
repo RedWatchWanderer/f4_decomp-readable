@@ -378,12 +378,7 @@ public:
 class String
 {
 protected:
-    struct DataDesc
-    {
-        UPInt         Size;
-        volatile int  RefCount;
-        char          Data[1];
-    };
+    struct DataDesc;
     union
     {
         DataDesc* pData;
@@ -427,22 +422,7 @@ class StateData
     friend class StateBag;
 
 public:
-    class Interface
-    {
-        StateType   Type;
-    public:
-        Interface(StateType type);
-        virtual ~Interface();
-        inline StateType GetType() const { return Type; }
-        enum RefBehaviour
-        {
-            Ref_All,
-            Ref_NoTreeNode,
-            Ref_ReleaseTreeNodeOnly
-        };
-        virtual void     AddRef(void*, RefBehaviour) = 0;
-        virtual void     Release(void*, RefBehaviour) = 0;
-    };
+    class Interface;
 
 protected:
     union {
@@ -833,10 +813,6 @@ public:
     {
         Match(other, &mergeDepth);
     }
-};
-
-class Bundle : public RefCountBase<Bundle, StatRender_RenderPipeline_Mem>
-{
 };
 
 class Renderer2DImpl;

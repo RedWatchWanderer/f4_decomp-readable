@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/IRendererResourceManager.h"
 
 // @f4 0x141ba0750  gamebryo/corelibs/nimain/IRendererResourceManager.cpp:19
@@ -21,7 +21,7 @@ void* ScalarDeletingDestructor(IRendererResourceManager* object, unsigned int fl
 {
     object->IRendererResourceManager::~IRendererResourceManager();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

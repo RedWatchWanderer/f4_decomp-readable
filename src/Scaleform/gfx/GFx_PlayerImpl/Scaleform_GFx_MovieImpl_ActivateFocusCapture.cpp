@@ -10,9 +10,6 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -56,17 +53,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -144,9 +131,6 @@ class ConstructorMov
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH     : AllocatorBaseDH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform { namespace Render {
-class Color
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -202,9 +186,6 @@ enum GStatRenderer
 }
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 enum StatMovieView
@@ -460,9 +441,6 @@ class FileTypeConstants
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 };
@@ -489,14 +467,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
-class TreeContainer : public TreeNode
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -505,9 +475,6 @@ class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -542,9 +509,7 @@ public:
 }}
 namespace Scaleform {
 namespace GFx {
-struct FocusGroupDescr
-{
-};
+struct FocusGroupDescr;
 struct ProcessFocusKeyInfo : public NewOverrideBase<StatMV_Other_Mem>
 {
     FocusGroupDescr*        pFocusGroup;

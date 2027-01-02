@@ -12,16 +12,16 @@ extern "C" void NiTriShape_CopyMembers(void* self, void* other);
 
 struct Obj {
     uint8_t unk000[0x150];
-    uint32_t unk150;
-    uint32_t unk154;
+    uint32_t uiNumPrimitivesA_0;
+    uint32_t uiNumPrimitivesA_1;
     uint32_t unk158;
 };
 
 extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
 {
     NiTriShape_CopyMembers(self, other);
-    other->unk150 = self->unk150;
-    other->unk154 = self->unk154;
+    other->uiNumPrimitivesA_0 = self->uiNumPrimitivesA_0;
+    other->uiNumPrimitivesA_1 = self->uiNumPrimitivesA_1;
     other->unk158 = self->unk158;
 }
 

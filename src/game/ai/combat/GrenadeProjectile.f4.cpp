@@ -19,7 +19,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hknpCollisionTypes.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
@@ -67,9 +67,6 @@ struct BGSDecalGroup {
     BSTArray<DECAL_CREATION_DATA*> PendingDecalsA;
 
     BGSDecalGroup() : bPermanentGroup(true), bManualSaveLoad(true) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class GrenadeProjectile : public Projectile {
@@ -453,17 +450,6 @@ public:
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
-
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
 
 class NiAVObject;
 
@@ -1043,8 +1029,6 @@ public:
     unsigned int uiFilter;
 };
 
-struct hknpBodyIdBaseDiscriminant {};
-struct hknpMaterialIdBaseDiscriminant {};
 struct hknpCollisionQueryType { enum Enum { UNDEFINED = 0 }; };
 
 // size 0x60
@@ -1278,17 +1262,6 @@ void GrenadeProjectile::Handle3DLoaded()
 namespace ns_GrenadeProjectile_SetVelocityDamping {
 struct hknpMotionIdBaseDiscriminant;
 
-
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-    hknpMotionId() {}
-};
-
-struct hknpMotionPropertiesId
-{
-    hknpMotionPropertiesId() {}
-    hkUint16 m_value;
-};
 
 class __declspec(align(16)) hknpMotionProperties
 {

@@ -14,7 +14,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingRequestSafeStraightLine.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407a6630  shared/pathfinding/builders/PathBuilderSafeStraightLine.cpp:44
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
@@ -235,7 +235,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStra
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

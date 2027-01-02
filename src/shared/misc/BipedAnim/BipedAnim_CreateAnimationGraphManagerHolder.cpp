@@ -1,6 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -15,18 +15,6 @@
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
 // and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -297,14 +285,6 @@ public:
     OBJ_REFR data;
     unsigned char unknown0f0[0x20];
 };
-
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
-
 
 namespace BSModelDB
 {

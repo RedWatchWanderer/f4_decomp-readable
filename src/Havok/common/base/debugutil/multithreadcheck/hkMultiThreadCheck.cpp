@@ -88,7 +88,7 @@ struct hkMemoryAllocator;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -111,7 +111,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0x28);
+    void* memory = result->m_heap->blockAlloc(0x28);
     if (memory != 0)
     {
         hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(memory, 0x3e8);

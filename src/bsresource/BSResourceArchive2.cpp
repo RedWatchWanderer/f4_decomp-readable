@@ -15,6 +15,7 @@
 #include <string.h>
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <type_traits>
 #include <stddef.h>
@@ -160,10 +161,7 @@ StreamOpenedEvent::StreamOpenedEvent(BSFixedString&& amStreamName, BSFixedString
 
 // @f4 0x141b6f490  bsresource/BSResourceArchive2.cpp:1920
 namespace ns_BSResource_Archive2_StreamOpenedEvent_dtor {
-struct StreamOpenedEvent {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct StreamOpenedEvent;
 
 void BSFixedString_dtor(StreamOpenedEvent* obj);
 
@@ -565,7 +563,7 @@ void BSTSmartPointer_operator_assign_BGSLocalizedString(void* result, void* stre
 
 void BSResource_Archive2_ReaderStream_DoClone(void* self, void* arspResult)
 {
-    void* clone = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* clone = operator new(0x40);
     if (clone != nullptr)
         clone = BSResource_Archive2_ReaderStream_ctor(clone, self);
     BSTSmartPointer_operator_assign_BGSLocalizedString(arspResult, clone);
@@ -1837,7 +1835,7 @@ struct Cursor
     uint32_t uiPosA[16];
     uint32_t uiDepth;
     uint32_t unk144;
-    uint64_t unk148;
+    uint64_t E;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
@@ -1874,7 +1872,7 @@ bool BSResource_SDirectory2_Exists(Cursor* arCursor, void* arID)
             uint32_t level = treeDepth - 1;
             TreeEntry* entry;
             if (arCursor->GetEntry(level, entry))
-                BSResource_Archive2_Index_Entry_operator_assign(&arCursor->unk148, entry);
+                BSResource_Archive2_Index_Entry_operator_assign(&arCursor->E, entry);
         }
     }
     return bresult;
@@ -2039,7 +2037,7 @@ struct Stream {
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual int unk38(int8_t* success, int count, uint64_t value, uint64_t* outValue) = 0;
+    virtual int DoReadAt(int8_t* success, int count, uint64_t value, uint64_t* outValue) = 0;
     uint32_t unk08Data;
     uint8_t state;
 };
@@ -2069,7 +2067,7 @@ int BSResourceArchive2_lambda_09e90382_operator_call(Context* context)
     if (inner->state & 1)
         result = 8;
     else
-        result = inner->unk38(&success, 1, value, &nread);
+        result = inner->DoReadAt(&success, 1, value, &nread);
     context->__this->CurrentRelativeOffset += success + 1;
     return result;
 }
@@ -2086,7 +2084,7 @@ struct Stream
     virtual void unk20() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual uint32_t unk38(uint32_t* value, int count, uint64_t offset, uint64_t* resultCount) = 0;
+    virtual uint32_t DoReadAt(uint32_t* value, int count, uint64_t offset, uint64_t* resultCount) = 0;
     uint32_t unk08Value;
     uint8_t flags;
 };
@@ -2121,7 +2119,7 @@ uint32_t BSResourceArchive2_lambda_3026cdb7_operator_call(Context* context)
     if (sub->flags & 1)
         eresult = 8;
     else
-        eresult = sub->unk38(value, 4, offset, &resultCount);
+        eresult = sub->DoReadAt(value, 4, offset, &resultCount);
 
     context->__this->CurrentRelativeOffset += 4;
     context->__this->CompressedSize -= context->__this->CurrentRelativeOffset;
@@ -3247,11 +3245,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3262,9 +3260,9 @@ void* BSTObjectArena_ctor_Archive2(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3280,7 +3278,7 @@ uint32_t RoundUpToPowerOfTwo(uint32_t v);
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 inline uint32_t Capacity(uint32_t n)
@@ -3675,11 +3673,7 @@ extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2(Entry*
 namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2 {
 extern "C" void BSFixedString_ctor(void* self);
 
-struct Entry {
-    void* unk00;
-    uint32_t NameID_uiDir;
-    uint32_t unk0c;
-};
+struct Entry;
 
 extern "C" Entry* BSResource_Archive2_Index_Entry_ctor_BSResourceArchive2_2(Entry* self)
 {
@@ -3747,8 +3741,6 @@ public:
 
 namespace Archive2 {
 
-class RegisteredEvent {};
-struct ClearRegistryEvent {};
 
 struct IndexVtblBase {
     void* Vtbl[2];
@@ -4893,7 +4885,7 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, BSR
 	apThing->k160.~BSFixedString();
 	}
 	apThing->E_StringName.~BSFixedString();
-	MemoryManager::Instance().Deallocate(apThing, false);
+	operator delete(apThing);
 	}
 	return BSContainer::Continue;
 }
@@ -4920,7 +4912,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSThreadEvent::ThreadEvent>* object,
 {
     object->BSTEventSink<BSThreadEvent::ThreadEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4942,7 +4934,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::AsyncReaderStream* object, 
 {
     BSResource_Archive2_AsyncReaderStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4972,7 +4964,7 @@ void* ScalarDeletingDestructor(BSResource::AsyncStream* object, unsigned int fla
 {
     object->BSResource::AsyncStream::~AsyncStream();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5003,7 +4995,7 @@ Cursor* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Cursor* apArg1, int a
     BSFixedString_dtor(&apArg1->E_StringName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5034,7 +5026,7 @@ Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int a
     BSFixedString_dtor(&apArg1->StringName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5056,7 +5048,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::Index* object, unsigned int
 {
     BSResource_Archive2_Index_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5071,7 +5063,7 @@ void* BSResource_Archive2_Index_Loose_scalar_deleting_dtor(void* apArg1, int apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5089,7 +5081,7 @@ void* BSResource_Archive2_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_Archive2_Manager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5118,7 +5110,7 @@ namespace BSResource
 			{
 				this->MemoryCacheLocation::~MemoryCacheLocation();
 				if (flags & 1) {
-					MemoryManager::Instance().Deallocate(this, false);
+					operator delete(this);
 				}
 				return this;
 			}
@@ -5143,7 +5135,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::ReaderStream* object, unsig
 {
     BSResource_Archive2_ReaderStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5158,7 +5150,7 @@ void* BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor(void
     inflateEnd_2(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5188,7 +5180,7 @@ void* ScalarDeletingDestructor(BSResource::Stream* object, unsigned int flags)
 {
     object->BSResource::Stream::~Stream();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5210,7 +5202,7 @@ void* ScalarDeletingDestructor(BSResource::StreamBase* object, unsigned int flag
 {
     object->BSResource::StreamBase::~StreamBase();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5232,7 +5224,7 @@ void* ScalarDeletingDestructor(BSResource::SDirectory2::ThreadCursor* object, un
 {
     BSResource_SDirectory2_ThreadCursor_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6987,15 +6979,9 @@ bool BSBTreeFile::BPTree<
 
 // @f4 0x141b78430  bsresource/BSResourceArchive2.cpp:1235
 namespace ns_BSResource_Archive2_AsyncReaderStream_DoClone {
-// The node the new object is built against.  src: reasoned name
-struct AsyncReaderStream {
-    char pad00[0x10];
-};
+struct AsyncReaderStream;
 
-// The object the new instance is attached to.  src: reasoned name
-struct Target {
-    char pad00[0x08];
-};
+struct Target;
 
 // A stored copy of the per-thread allocation context word.  src: reasoned name
 struct ContextWord {
@@ -7017,7 +7003,7 @@ void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Targ
     saved.value = etMemContextS;
     etMemContextS = 9;
 
-    void* object = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* object = operator new(0x38);
     if (object != NULL)
         object = BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(object, self);
 
@@ -7277,10 +7263,7 @@ enum ErrorCode {
     kUnsupported = 8
 };
 
-// A buffer for packet-aligned reads.  src: modding community (CommonLibF4 BSResource::AsyncStream::PacketAlignedBuffer)
-struct PacketAlignedBuffer {
-    uint64_t uiResultOffset;
-};
+struct PacketAlignedBuffer;
 
 // An asynchronous resource stream: flags at 0xc (bit 0: unusable), slot 7 starts a packet-aligned read.  src: modding community (CommonLibF4 BSResource::AsyncStream)
 class AsyncStream {
@@ -7499,7 +7482,7 @@ ErrorCode BSResource_Stream_DoWaitTags(const Stream*, volatile uint32_t*, uint32
 // @f4 0x141b78720  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_Archive2 {
 struct Page { char pad00[0x500]; Page* pNext; };   // the members used here
-struct BSTObjectArena { char pad00[0x18]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
+struct BSTObjectArena { uintptr_t pCurrPos; uintptr_t pCurrPage; char pad10[0x8]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
 
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena* fields, uintptr_t* result) {
@@ -7509,8 +7492,8 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena* fields, ui
         Page* next = chunk->pNext;
         pcurrPos = next ? reinterpret_cast<uintptr_t>(next) : pcurrPos;
     }
-    result[0] = pcurrPos;
-    result[1] = 0;
+    ((BSTObjectArena*)result)->pCurrPos = pcurrPos;
+    ((BSTObjectArena*)result)->pCurrPage = 0;
     return result;
 }
 }   // namespace ns_BSTObjectArena_End_Archive2
@@ -8223,22 +8206,6 @@ public:
 } // namespace BSResource
 
 namespace BGSCombinedCellGeometryDB {
-class CDXInfoKey {
-public:
-    uint64_t HighBits;
-    uint64_t LowBits;
-
-    __forceinline const CDXInfoKey& GetKey() const { return *this; }
-    __forceinline bool operator==(const CDXInfoKey& o) const {
-        return HighBits == o.HighBits && LowBits == o.LowBits;
-    }
-    __forceinline bool operator<(const CDXInfoKey& o) const {
-        return HighBits < o.HighBits || (HighBits == o.HighBits && LowBits < o.LowBits);
-    }
-    __forceinline bool operator>(const CDXInfoKey& o) const {
-        return HighBits > o.HighBits || (HighBits == o.HighBits && LowBits > o.LowBits);
-    }
-};
 namespace CDX { class Pager; }
 } // namespace BGSCombinedCellGeometryDB
 
@@ -8278,23 +8245,9 @@ struct Entry {
 };
 }
 
-class MasterTexture {
-public:
-    struct IDToVirtualEntry {
-        BSResource::ID ID;
-        uint32_t uiVirtualIndex;
-
-        __forceinline const BSResource::ID& GetKey() const { return ID; }
-    };
-};
+class MasterTexture;
 
 } // namespace BSTextureArray
-
-namespace BSGraphics {
-struct TextureHeader {
-    uint64_t ui64;
-};
-}
 
 namespace BSTextureStreamer {
 class Pager;

@@ -14,7 +14,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <stdlib.h>
 #include <windows.h>
@@ -1404,10 +1404,7 @@ void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
 namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr {
 int BSClothExtraData_lambda_85e82267_operator_call(void* a, void* b);
 
-struct Node {
-    void* Entries[6];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
 {
@@ -1457,8 +1454,8 @@ struct BSTScatterTableBase
 
 struct Object2
 {
-    void* m0;
-    void* m8;
+    void* Item;
+    void* pNext;
 };
 
 struct hkReferencedObject
@@ -1502,16 +1499,16 @@ void BSTScatterTableBase_KillTable_hkRefPtr(BSTScatterTableBase* apArg1, void* a
     {
         for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            if (pentry->m8 != zero)
+            if (pentry->pNext != zero)
             {
                 ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                (&pentry->m8)[0] = zero;
-                void* value = pentry->m0;
+                (&pentry->pNext)[0] = zero;
+                void* value = pentry->Item;
                 if (value != nullptr)
                 {
                     HkRemoveReference(value);
                 }
-                pentry->m0 = zero;
+                pentry->Item = zero;
             }
             pentry = (Object2*)((uint8_t*)pentry + 0x10);
         }
@@ -1796,7 +1793,7 @@ struct NamedVariant
 struct hkRootLevelContainer_NamedVariant
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_className; // +0x8
     uint8_t pad9[0x7];
     void* m_variant; // +0x10
 };
@@ -1821,7 +1818,7 @@ static inline void HkAddReference(void* p)
 void* hkRootLevelContainer_NamedVariant_ctor_BSClothExtraData(hkRootLevelContainer_NamedVariant* apArg1, NamedVariant* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_ctor_2(&apArg1->m_className, &apArg2->m8);
     if (apArg2->m_variant_m_pntr != 0)
     {
         HkAddReference(apArg2->m_variant_m_pntr);
@@ -2169,16 +2166,16 @@ extern "C" {
 struct TargetObject {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+    uint64_t SectionA_pBuffer;
+    uint32_t iSize;
 };
 
 void BSClothUtils_BSInstantiationUtil_Mesh_dtor(TargetObject* self) {
     TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->SectionA_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->iSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
@@ -2307,7 +2304,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkRefPtr(void* apArg1, int apArg
     BSTScatterTableEntry_dtor_hkRefPtr(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2362,7 +2359,7 @@ void* BSClothExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSClothExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2407,7 +2404,7 @@ extern "C" void* BSClothUtils_BSInstantiationUtil_Mesh_scalar_deleting_dtor(Mesh
     BSTArrayBase_dtor(pSize);
 
     if (uiFlags & 1) {
-        MemoryManager::Instance().Deallocate(pArray, false);
+        operator delete(pArray);
     }
     return pArray;
 }
@@ -2496,7 +2493,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_hkRefPtr(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 16;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkRefPtr
 
@@ -2739,7 +2736,7 @@ void ConstructHavokReferencePair(void* apEntry, void* apNext, const hkRefPtr_hka
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkRefPtr {
 void BSTScatterTableHeapAllocator_Deallocate_hkRefPtr(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkRefPtr
 
@@ -2991,7 +2988,7 @@ void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefP
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3020,7 +3017,7 @@ void BSTScatterTableBase_Rehash_hkRefPtr(Table_BSTScatterTableBase_Rehash_hkRefP
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_hkRefPtr

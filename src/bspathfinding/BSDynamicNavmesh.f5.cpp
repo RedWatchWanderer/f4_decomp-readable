@@ -1863,20 +1863,6 @@ struct hknpMaterialIdBaseDiscriminant;
 
 
 
-// src: PDB 1.10.155 (the enumerators)
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        UNDEFINED = 0,
-        RAY_CAST = 1,
-        SHAPE_CAST = 2,
-        POINT_QUERY = 3,
-        GET_CLOSEST_POINTS = 4,
-        QUERY_AABB = 5
-    };
-};
-
 // src: PDB 1.10.155 (the position, normal, fraction and body info members, the trailing gap named by its offset, the size, 0x60)
 struct hknpCollisionResult
 {
@@ -1951,14 +1937,6 @@ public:
 
 private:
     hkInplaceArray<hknpCollisionResult, 10> m_hits;
-};
-
-// src: PDB 1.10.155 (the shape member, the gaps named by their offsets, the size, 0x90)
-struct hknpBody
-{
-    uint8_t unknown000[0x48];
-    const hknpShape* m_shape;
-    uint8_t unknown050[0x90 - 0x50];
 };
 
 // src: PDB 1.10.155 (the bodies member and the body getter, the gaps named by their offsets, the size, 0xc8)

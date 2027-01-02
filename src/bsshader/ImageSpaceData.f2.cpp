@@ -54,30 +54,30 @@ void ImageSpaceData::NormalizeColors()
 // @f4 0x14284d0d0  bsshader/ImageSpaceData.cpp:339
 struct Src {
     uint8_t unk00[0x98];
-    float unk98;
-    float unk9c;
+    float kModData_fDataA_16;
+    float kModData_fDataA_17;
 };
 
 struct Dst {
     uint8_t unk00[0x40];
-    float unk40;
-    float unk44;
+    float fDataA_16;
+    float fDataA_17;
 };
 
 extern "C" void ImageSpaceData_ApplyModifierDataLimited(Src* self, Dst* aData)
 {
-    if (0.0f < aData->unk44) {
-        float a = self->unk98;
-        float b = aData->unk40;
+    if (0.0f < aData->fDataA_17) {
+        float a = self->kModData_fDataA_16;
+        float b = aData->fDataA_16;
         if (b <= a) {
             b = a;
         }
-        float c = self->unk9c;
-        self->unk98 = b;
-        float d = aData->unk44;
+        float c = self->kModData_fDataA_17;
+        self->kModData_fDataA_16 = b;
+        float d = aData->fDataA_17;
         if (d <= c) {
             d = c;
         }
-        self->unk9c = d;
+        self->kModData_fDataA_17 = d;
     }
 }

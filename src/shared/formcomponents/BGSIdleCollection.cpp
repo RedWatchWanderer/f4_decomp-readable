@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <intrin.h>
@@ -233,9 +234,7 @@ namespace ns_BGSIdleCollection_GetIdlesForActor {
 class Actor;
 class TESObjectREFR;
 
-struct TESIdleForm {
-    char dummy;
-};
+class TESIdleForm;
 
 struct LocalActor {
     char dummy;
@@ -478,7 +477,7 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
     BGSIdleCollection_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 

@@ -52,6 +52,7 @@
 #include "BSTArray.inl"
 #include "types/ImageSpaceModifierInstanceDOF.h"
 #include "shared/bscoremath.h"
+#include "fields/CombatGroup.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -1129,7 +1130,7 @@ struct PlayerCharacter {
     int GetNumberActorsInCombat();
 };
 
-int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? *(int*)(pCombatGroup + 0x18) : 0; }
+int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? reinterpret_cast<fields::CombatGroup*>(pCombatGroup)->TargetArray_iSize : 0; }
 }   // namespace ns_PlayerCharacter_GetNumberActorsInCombat
 
 // @f4 0x140efe5b0  game/ai/PlayerCharacter_Combat.cpp:1071
@@ -3010,7 +3011,7 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
         __int64 group = arr[i];
         if (group != 0) {
             if (AcceptGroup(arFunctor, group)) {
-                for (uint32_t j = 0; j < *(uint32_t*)(group + 0x30); ++j) {
+                for (uint32_t j = 0; j < reinterpret_cast<fields::CombatGroup*>(group)->MemberArray_iSize; ++j) {
                     __int64 members = *(__int64*)(group + 0x20);
                     uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
                     int64_t spmember = GetSmartPointer(handle);

@@ -30,10 +30,10 @@ extern "C" void NiPSysModifier_CopyMembers(void* self, void* other);
 
 struct Obj_141c7eba0 {
     uint8_t unk00[0x30];
-    uint32_t unk30;
+    uint32_t BoundOffset_x;
     uint32_t unk34;
     uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t BoundExtents_x;
     uint32_t unk40;
     uint32_t unk44;
 };
@@ -41,10 +41,10 @@ struct Obj_141c7eba0 {
 extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_141c7eba0* apDest)
 {
     NiPSysModifier_CopyMembers(self, apDest);
-    apDest->unk30 = self->unk30;
+    apDest->BoundOffset_x = self->BoundOffset_x;
     apDest->unk34 = self->unk34;
     apDest->unk38 = self->unk38;
-    apDest->unk3c = self->unk3c;
+    apDest->BoundExtents_x = self->BoundExtents_x;
     apDest->unk40 = self->unk40;
     apDest->unk44 = self->unk44;
 }
@@ -149,11 +149,6 @@ namespace ns_BSPSysRecycleBoundModifier_SaveBinary {
 struct BSPSysRecycleBoundModifier;
 class NiStream;
 
-
-struct NiPoint3
-{
-	char data[0xc];
-};
 
 struct BSPSysRecycleBoundModifier
 {

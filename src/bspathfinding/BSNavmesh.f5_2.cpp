@@ -5,7 +5,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <math.h>
 #include <new>
@@ -28,12 +28,6 @@
 namespace ns_BSNavmesh_AddTrianglesToGrid {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// The game's global delete, which releases through the memory manager (src: PDB 1.10.155 memory types)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x1424b1450 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, parameter and local names, bases, layouts and

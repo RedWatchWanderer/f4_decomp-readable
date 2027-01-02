@@ -3,7 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <string.h>
@@ -13,17 +13,6 @@
 
 // src: PC_PDB_2019 0x141c030d0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
-
-// src: PDB 1.10.155 (the game's global array new and delete over the memory manager, and their parameters)
-inline void* operator new[](unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete[](void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (Gamebryo's block allocation)
 void* NiMalloc(unsigned __int64 stSizeInBytes);

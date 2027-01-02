@@ -1,6 +1,6 @@
 // Functions of shared/ai/BGSProcedureUseIdleMarker in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 
 // @f4 0x14070b5e0  bssystem/bstcreatefactory.h:110
@@ -31,10 +31,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

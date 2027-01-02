@@ -37,7 +37,7 @@
 #include "types/TESPackage.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -527,12 +527,6 @@ public:
 };
 
 class CustomActorPackageData;
-
-
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
 
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
@@ -1623,7 +1617,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSt
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1646,7 +1640,7 @@ IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSt
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1668,7 +1662,7 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget(IP
 {
     object->IPackageDataTypeCheck::~IPackageDataTypeCheck();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1683,7 +1677,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes(void* 
 {
     BGSProcedureBase_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1704,7 +1698,7 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayE
 {
     object->IProcedureTreeExecState::~IProcedureTreeExecState();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1727,7 +1721,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scala
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1752,7 +1746,7 @@ void* BGSProcedureStayAway::BGSProcedureStayAway_scalar_deleting_dtor(unsigned i
 {
 	this->BGSProcedureStayAway::~BGSProcedureStayAway();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1771,7 +1765,7 @@ void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleti
 {
     BGSProcedureStayAwayExecState_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

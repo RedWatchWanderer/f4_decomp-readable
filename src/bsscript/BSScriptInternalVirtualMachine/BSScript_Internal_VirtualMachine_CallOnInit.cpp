@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSIntrusiveRefCounted.h"
@@ -226,8 +227,6 @@ class RawFuncCallQuery : public IFuncCallQuery {
         : eCallType(aeCallType), pObjType(aspObjectType), sName(asFuncName), kSelf(akSelf),
           kArgs(akArguments) {}
     virtual ~RawFuncCallQuery();
-    static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 
 class VirtualMachine;

@@ -406,7 +406,7 @@ struct MemoryHeap {
 struct ButtonDef {
     void* vtable;
     uint8_t unk08[0x18];
-    uint8_t unk20[0x18];
+    uint8_t ButtonRecords[0x18];
     void** ButtonActions_Data_Data;
     uint64_t ButtonActions_Data_Size;
     uint8_t unk48[8];
@@ -437,7 +437,7 @@ void Scaleform_GFx_ButtonDef_dtor(ButtonDef* obj)
     }
 
     Scaleform_Memory_pGlobalHeap->Free(obj->ButtonActions_Data_Data);
-    Scaleform_ArrayDataBase_dtor_ButtonRecord(&obj->unk20);
+    Scaleform_ArrayDataBase_dtor_ButtonRecord(&obj->ButtonRecords);
     obj->vtable = &Scaleform_GFx_Resource_vftable;
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_dtor

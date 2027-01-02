@@ -60,19 +60,19 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
 {
     BSShadowFrustumLight* pThis = reinterpret_cast<BSShadowFrustumLight*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowFrustumLight_vftable);
-    const uint64_t value191 = pThis->lShadowMapData_pBuffer;
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
-    if (value261 != 0) {
-        *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
-        const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1;
+    const uint64_t lShadowMapDataBuffer = pThis->lShadowMapData_pBuffer;
+    const uint64_t camera = *reinterpret_cast<const uint64_t*>(lShadowMapDataBuffer + 0x40);
+    if (camera != 0) {
+        *reinterpret_cast<uint64_t*>(lShadowMapDataBuffer + 0x40) = 0;
+        const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(camera + 0x8)->fetch_sub(1) - 1;
         if (atomicValue431 == 0) {
-            reinterpret_cast<NiRefObject*>(value261)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(camera)->DeleteThis();
         }
     }
     const uint64_t value551 = pThis->lShadowMapData_pBuffer;
-    const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
-    if (value621 != 0) {
-        reinterpret_cast<BSCullingProcess*>(value621)->Invoke(1);
+    const uint64_t cullingProcess = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
+    if (cullingProcess != 0) {
+        reinterpret_cast<BSCullingProcess*>(cullingProcess)->Invoke(1);
     }
     const uint64_t value881 = pThis->lShadowMapData_pBuffer;
     *reinterpret_cast<uint64_t*>(value881 + 0xe0) = 0;
@@ -320,6 +320,12 @@ void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* apFul
 }   // namespace ns_BSShadowFrustumLight_Accumulate
 
 // @f4 0x1428d9650  bsshader/BSShadowFrustumLight.cpp:301
+struct BSShadowFrustumLight
+{
+    char pad0[0x198];
+    uint64_t lShadowMapData_pBuffer; // +0x198
+};
+
 uint64_t BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(uint64_t);
 uint64_t BSShadowLight_RenderShadowMap(uint64_t, uint64_t);
 
@@ -327,7 +333,7 @@ extern unsigned char BSGraphics_gRenderTargetManager[];
 
 void BSShadowFrustumLight_Render(uint64_t self)
 {
-    const uint64_t shadowMapDataBuffer = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t shadowMapDataBuffer = reinterpret_cast<BSShadowFrustumLight*>(self)->lShadowMapData_pBuffer;
     const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
     *reinterpret_cast<uint32_t*>(shadowMapDataBuffer + 0x50) = static_cast<uint32_t>(callResult1);
     BSShadowLight_RenderShadowMap(self, *reinterpret_cast<const uint64_t*>(self + 0x198));

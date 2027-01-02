@@ -29,7 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140713f50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
@@ -891,7 +891,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureWait(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -909,7 +909,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWait(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -924,7 +924,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureWaitParamTypes(void* apAr
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -940,7 +940,7 @@ void* BSTDerivedCreator_BGSProcedureWait_IProcedure_scalar_deleting_dtor(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -965,7 +965,7 @@ void* BGSProcedureWait::BGSProcedureWait_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSProcedureWait::~BGSProcedureWait();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

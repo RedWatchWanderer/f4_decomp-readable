@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSTArray_inst.h"
 #include "BSScript_ICachedErrorMessage.h"
@@ -16,12 +17,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/ScrapHeap.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x14274a990 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member and template names; layouts of the stand-in types; untouched ranges are gaps)

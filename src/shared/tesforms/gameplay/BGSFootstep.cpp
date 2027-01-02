@@ -10,7 +10,7 @@
 #include "shared/IFormFactory.h"
 #include "types/BGSImpactDataSet.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404a9f80  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -70,10 +70,6 @@ uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* 
 
 // @f4 0x1404aa020  shared/tesforms/gameplay/BGSFootstep.cpp:27
 namespace ns_BGSFootstep_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct BGSFootstep
 {
@@ -238,10 +234,7 @@ ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory()
 
 // @f4 0x1404aa470
 namespace ns_BGSFootstep_dtor {
-struct BGSFootstep {
-    uint8_t pad0[0x20];
-    uintptr_t vtable;
-};
+class BGSFootstep;
 
 void BSFixedString_dtor(BGSFootstep* obj);
 void TESForm_dtor(BGSFootstep* obj);
@@ -277,7 +270,7 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteFormFactory_BGSFootstep_114_scala
 {
     object->ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -308,7 +301,7 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteObjectFormFactory_BGSFootstep_114
 {
     object->ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -322,7 +315,7 @@ void TESForm_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSFootstep_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -375,8 +368,7 @@ public:
 // The form factory's create function: allocates and constructs a BGSFootstep.
 BGSFootstep* ConcreteFormFactory_BGSFootstep_114_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BGSFootstep), 0, false);
-    return new (memory) BGSFootstep();
+    return new BGSFootstep();
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_Create
 

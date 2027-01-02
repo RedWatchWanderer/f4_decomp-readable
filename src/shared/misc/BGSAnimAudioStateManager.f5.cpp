@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
@@ -236,7 +237,6 @@ class AnimSoundEntry
 public:
     AnimSoundEntry(const BGSSoundDescriptorForm* pDescriptor, float fMaxDistanceSqr, const BSFixedString& rNodeName, bool bAudible, bool bLoop);
 
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void AddRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -295,7 +295,6 @@ class RefAnimSounds
 public:
     RefAnimSounds() : table(), uiRefCount(0) {}
 
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void AddRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }

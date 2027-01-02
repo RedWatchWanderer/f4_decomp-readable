@@ -6,7 +6,7 @@
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
@@ -641,7 +641,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 {
     object->BSTEventSink<BinkMovieStoppedPlayingEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -658,7 +658,7 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -676,7 +676,7 @@ extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor(void* self,
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }

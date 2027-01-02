@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiMorphData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x141c3f690  gamebryo/corelibs/nianimation/NiMorphData.cpp:169
@@ -63,10 +63,6 @@ struct MorphTarget
     MorphTarget() throw() : m_aTargetVerts(NULL), m_fLegacyWeight(0), m_spLegacyInterpolator(NULL) {}
     ~MorphTarget();
 
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 // src: RTTI

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <cstring>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
@@ -833,8 +834,8 @@ protected:
 
 namespace BSScript
 {
-    class IVMSaveLoadInterface { public: virtual ~IVMSaveLoadInterface(); };
-    struct IHandleReaderWriter { virtual ~IHandleReaderWriter(); };
+    class IVMSaveLoadInterface;
+    struct IHandleReaderWriter;
 }
 
 struct Entry
@@ -2062,7 +2063,7 @@ void BSTScatterTableBase_KillTable_StatsEventList(BSTScatterTableBase* table, Ki
                     BSTArray_Clear_Object_int(&pValue->Objects, true);
                     BSTArrayBase_dtor(&pValue->Objects.count);
                     BSTArrayHeapAllocator_dtor(&pValue->Objects.allocator);
-                    MemoryManager::Instance().Deallocate(pValue, false);
+                    operator delete(pValue);
                 }
                 BSFixedString_dtor(&pentry->Key);
             }
@@ -2070,7 +2071,7 @@ void BSTScatterTableBase_KillTable_StatsEventList(BSTScatterTableBase* table, Ki
         if (abFreeMemory)
         {
             BSTScatterTableEntry* pEntries = table->pTable;
-            MemoryManager::Instance().Deallocate(pEntries, false);
+            ourFree(pEntries);
             table->uiSize = 0;
             table->pTable = nullptr;
         }
@@ -2867,7 +2868,7 @@ extern "C" void BSTTuple_dtor_BSScript(BSTTuple* self)
         return;
     }
     BSScript_Object_dtor(ptr);
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 }   // namespace ns_BSTTuple_dtor_BSScript
 
@@ -3074,7 +3075,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_StatsEventList(BSTScatterTableEn
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3125,7 +3126,7 @@ CachedErrorMessageImpl_1a42f860* CachedErrorMessageImpl_1a42f860::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3151,7 +3152,7 @@ CachedErrorMessageImpl_256019cf* CachedErrorMessageImpl_256019cf::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3180,7 +3181,7 @@ CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dto
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3216,7 +3217,7 @@ extern "C" void* GameScript_Internal_StatsEventList_scalar_deleting_dtor(void* s
     BSTArrayBase_dtor(p + 0x18);
     BSTArrayHeapAllocator_dtor(p + 8);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3265,7 +3266,7 @@ void* GameScript_TrackedStatsEventHandler_scalar_deleting_dtor(TrackedStatsEvent
     BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3349,7 +3350,7 @@ void BSScript_Object_dtor(void* p);
 
 static inline void FreeMemory(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void EntryArray::BSTArray_Clear_Object_int(bool abFreeMemory)
@@ -3452,7 +3453,7 @@ void BSTArray_DestructItems_int(BSTArray* table, uint32_t aiStartIndex, uint32_t
             void* block = ploc->First;
             if (block && !BSScript_Object_DecRef(block)) {
                 BSScript_Object_dtor(block);
-                MemoryManager::Instance().Deallocate(block, false);
+                ourFree(block);
             }
     }
 }
@@ -3641,7 +3642,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_StatsEventList(StatsEventList* apP
         BSTArray_Clear_Object_int(&apPtr->allocator, true);
         BSTArrayBase_dtor(&apPtr->base);
         BSTArrayHeapAllocator_dtor(&apPtr->allocator);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_StatsEventList

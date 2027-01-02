@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028d140  shared/regions/TESRegionDataLandscape.cpp:145
 
@@ -14,7 +14,7 @@ public:
     ~BSStringT() {
         T* buffer = pString;
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             pString = 0;
         }
     }

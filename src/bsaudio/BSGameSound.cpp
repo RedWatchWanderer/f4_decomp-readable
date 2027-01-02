@@ -7,7 +7,7 @@
 #include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -168,18 +168,6 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
 
 // @f4 0x141aeeec0  bsaudio/BSGameSound.cpp:367
 namespace ns_BSGameSound_UpdateFrequencyModifier {
-
-struct Source {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual float GetLimit();      // 0x20 slot below
-};
 
 struct Actor {
   virtual void v0();
@@ -1582,7 +1570,7 @@ void* BSGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

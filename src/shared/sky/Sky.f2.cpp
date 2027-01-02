@@ -3,7 +3,7 @@
 #include <math.h>
 #include <string.h>
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -639,9 +639,7 @@ struct TESWeather {
     uint8_t weatherFlags;
 };
 
-struct TESRegion {
-    uint64_t unk00;
-};
+class TESRegion;
 
 struct TESRegionListNode {
     TESRegion* region;
@@ -1429,7 +1427,7 @@ void Sky::UpdateSound()
 
     if (bCleanList) {
         SkySoundList* memKept = static_cast<SkySoundList*>(
-            MemoryManager::Instance().Allocate(sizeof(SkySoundList), 0, false));
+            operator new(sizeof(SkySoundList)));
         SkySoundList* kept;
         if (memKept) {
             memKept->m_item = 0;
@@ -1449,11 +1447,11 @@ void Sky::UpdateSound()
                 if (sound->kind == 3)
                     --SkySound_ucThunderCount;
                 sound->Release(true);
-                MemoryManager::Instance().Deallocate(sound, false);
+                operator delete(sound);
             } else {
                 if (kept->m_item) {
                     SkySoundList* memDisp = static_cast<SkySoundList*>(
-                        MemoryManager::Instance().Allocate(sizeof(SkySoundList), 0, false));
+                        operator new(sizeof(SkySoundList)));
                     SkySoundList* displaced;
                     if (memDisp) {
                         SkySound* prevItem = kept->m_item;
@@ -1487,7 +1485,7 @@ void Sky::UpdateSound()
                     continue;
                 oldHandle->Release(true);
             }
-            MemoryManager::Instance().Deallocate(oldHandle, false);
+            operator delete(oldHandle);
         }
 
         SkySoundList* head;
@@ -1500,7 +1498,7 @@ void Sky::UpdateSound()
                 SkySoundList* removed = head->m_pkNext;
                 if (removed) {
                     BSSimpleList_SkySound_dtor(removed);
-                    MemoryManager::Instance().Deallocate(removed, false);
+                    operator delete(removed);
                 }
                 head->m_pkNext = next;
             }
@@ -1510,7 +1508,7 @@ void Sky::UpdateSound()
         SkySoundList* previousList = pSkySoundList;
         if (previousList) {
             BSSimpleList_SkySound_dtor(previousList);
-            MemoryManager::Instance().Deallocate(previousList, false);
+            operator delete(previousList);
         }
 
         pSkySoundList = kept;
@@ -2427,15 +2425,6 @@ enum ForEachResult {
 };
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
 template <class T>
 class NiPointer {
 public:
@@ -2820,7 +2809,7 @@ class TESClimate
 {
 public:
     uint8_t unk00[0x84];  // 0x00
-    uint8_t unk84;        // 0x84
+    uint8_t ucData_4;        // 0x84
 };
 
 class TESWeather
@@ -2838,8 +2827,8 @@ float Sky::GetCurrentWeatherDuration() const
     float fduration = 0.1f;
     if (pCurrentClimate && pCurrentWeather)
     {
-        float fadjustedVolatility = (float)pCurrentClimate->unk84 * pCurrentWeather->fVolatilityMult;
-        BSClamp(fadjustedVolatility, 0.0f, 255.0f);
+        float fadjustedVolatility = (float)pCurrentClimate->ucData_4 * pCurrentWeather->fVolatilityMult;
+        BSClamp (fadjustedVolatility, 0.0f, 255.0f);
 
         fduration = (fWeatherDurationMax_uValue_str - fWeatherDurationMin_uValue_str) * (255.0f - fadjustedVolatility) * 0.003921569f + fWeatherDurationMin_uValue_str;
     }

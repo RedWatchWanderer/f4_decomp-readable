@@ -1450,10 +1450,7 @@ void ValueHashSet::Add<ValueNode::NodeRef>(const ValueNode::NodeRef& key)
 
 // @f4 0x14229dfc0  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_Value_HashFunctor_NodeRef {
-struct Value
-{
-    char data[0x20];
-};
+struct Value;
 
 struct HashFunctor
 {
@@ -3211,14 +3208,9 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot,
 
 // @f4 0x14229f0e0  Scaleform/gfx/as3/as3_marshalling.h:2268
 namespace ns_Scaleform_GFx_AS3_UnboxArgV1_long_long_ctor {
-struct VM {
-};
+struct VM;
 
-struct Value {
-    unsigned long Flags;
-    void* Bonus;
-    unsigned long long value;
-};
+struct Value;
 
 struct DefArgs1 {
     long _0;
@@ -3747,10 +3739,7 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1, Scaleform::
 namespace ns_Scaleform_GFx_AS3_ZStream_ctor {
 void inflateInit_2(void* self, const char* version, size_t size);
 
-struct ZStream
-{
-    uint8_t unk00[0x58];
-};
+struct ZStream;
 
 ZStream* Scaleform_GFx_AS3_ZStream_ctor(ZStream* self)
 {
@@ -6294,7 +6283,7 @@ struct Dictionary
     uint8_t pad0[0x40];
     unsigned char WeakKeys; // +0x40
     uint8_t pad41[0x7];
-    unsigned char m48; // +0x48
+    unsigned char ValueH; // +0x48
 };
 
 void Scaleform_GFx_AS3_Object_ForEachChild_GC(void*, void*, void*);
@@ -6303,7 +6292,7 @@ void Scaleform_GFx_AS3_ForEachChild_GC_bool(void*, int, void*, void*);
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_ForEachChild_GC(Dictionary* apArg1, void* prcc, void* op)
 {
     Scaleform_GFx_AS3_Object_ForEachChild_GC(apArg1, prcc, op);
-    Scaleform_GFx_AS3_ForEachChild_GC_bool(prcc, apArg1->WeakKeys, &apArg1->m48, op);
+    Scaleform_GFx_AS3_ForEachChild_GC_bool(prcc, apArg1->WeakKeys, &apArg1->ValueH, op);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_ForEachChild_GC
 
@@ -9446,10 +9435,6 @@ void ByteArray::endianGet(ASString& result)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_endianSet {
 struct FindResult;
 
-struct ASStringNode {
-    const char* pData;
-};
-
 struct ASString {
     ASStringNode* pNode;
 };
@@ -9765,9 +9750,7 @@ void Proxy::flash_proxygetProperty()
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxyhasProperty {
 struct FindResult;
 
-struct VM {
-    uint64_t unk00;
-};
+struct VM;
 
 struct Traits {
     uint64_t unk00;
@@ -10478,13 +10461,7 @@ public:
 namespace GFx {
 namespace AS3 {
 
-class Value {
-public:
-    unsigned long Flags;
-    void* Bonus;
-    void* value;
-    void* value2;
-};
+class Value;
 
 namespace Instances {
 namespace fl {
@@ -11369,7 +11346,7 @@ struct IntervalTimer
 struct Object3
 {
     uint8_t pad0[0x80];
-    Object4* m80; // +0x80
+    Object4* pVM; // +0x80
 };
 
 struct Object4
@@ -11394,7 +11371,7 @@ int Timer::reset()
         unsigned char result = pCoreTimer->IsActive();
         if (result != 0)
         {
-            void* value2 = m28->m80->m2d0->m10;
+            void* value2 = m28->pVM->m2d0->m10;
             Scaleform_GFx_MovieImpl_ClearIntervalTimer(value2, pCoreTimer->GetId());
         }
     }
@@ -11426,7 +11403,7 @@ struct IntervalTimer
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual unsigned char vf3(void*);
+    virtual unsigned char IsActive(void*);
 };
 
 struct Object3
@@ -11439,7 +11416,7 @@ void Timer::runningGet(Object3* result)
 {
     if (pCoreTimer != 0)
     {
-        if (pCoreTimer->vf3(result) != 0)
+        if (pCoreTimer->IsActive(result) != 0)
         {
             result->m0 = 1;
             return;
@@ -12300,14 +12277,7 @@ class ASString : public ASConstString {
 
 namespace AS3 {
 
-class Value {
-public:
-    unsigned long Flags;
-    unsigned long pad;
-    void* Bonus;
-    void* pValue;
-    void* pad2;
-};
+class Value;
 
 class VM {
 public:
@@ -12586,11 +12556,7 @@ public:
     void ThrowSecurityError(const Error& err) throw();
 };
 
-class Value
-{
-public:
-    unsigned long Flags;
-};
+class Value;
 
 struct Traits
 {

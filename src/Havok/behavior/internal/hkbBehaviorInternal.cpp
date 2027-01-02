@@ -7,6 +7,19 @@
 #include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x141881380  Havok/behavior/internal/hkbBehaviorInternal.cpp:32
+struct hkbNode
+{
+    char pad0[0x29];
+    char m_hasEnableChanged; // +0x29
+};
+
+struct hkbNodeInfo
+{
+    char pad0[0x8];
+    int64_t m_nodeClone; // +0x8
+    int64_t m_behavior; // +0x10
+};
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t HK_flyingcolors_behavior;
 extern void hkbBehaviorGraph_requestUpdateActiveNodes(uint64_t, uint64_t, uint64_t, uint8_t);
@@ -32,10 +45,10 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
     if (0 < value6) {
       do {
         value3 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + value4 * 8);
-        if ((value3 != 0) && (value1 = *(int64_t *)(value3 + 8), *(char *)(value1 + 0x29) != '\0')) {
-          context[2] = *(int64_t *)(value3 + 0x10);
+        if ((value3 != 0) && (value1 = reinterpret_cast<hkbNodeInfo*>(value3)->m_nodeClone, reinterpret_cast<hkbNode*>(value1)->m_hasEnableChanged != '\0')) {
+          context[2] = reinterpret_cast<hkbNodeInfo*>(value3)->m_behavior;
           hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(self), (uint64_t)(context), (uint64_t)(value1), (uint8_t)(1));
-          *(uint8_t *)(value1 + 0x29) = 0;
+          reinterpret_cast<hkbNode*>(value1)->m_hasEnableChanged = 0;
         }
         ++value4;
       } while (value4 < value6);

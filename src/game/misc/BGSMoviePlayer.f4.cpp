@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d1d310  game/misc/BGSMoviePlayer.cpp:31
 
@@ -134,7 +134,7 @@ extern BGSMoviePlayer* pMoviePlayer;
 void BGSMoviePlayer::Create()
 {
     AutoMemContext memContext(MC_MOVIE_PLAYER, false, 0, 0);
-    pMoviePlayer = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
+    pMoviePlayer = new BGSMoviePlayer();
 }
 
 // @f4 0x142a9e930  game/misc/BGSMoviePlayer.cpp:28

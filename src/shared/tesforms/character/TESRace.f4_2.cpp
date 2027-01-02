@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/FixedString.h"
@@ -440,11 +441,11 @@ void TESRace_InitItemImpl(TESRace* race) {
     MorphMap* map;
     if ((bool)((race->Data_iFlags >> 1) & 1) && (map = &race->morphs, map->Size() == 0)) {
         if (!race->pFaceRelatedData[0]) {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(FaceRelatedData),0,false);
+            void* storage = operator new(sizeof(FaceRelatedData));
             race->pFaceRelatedData[0] = storage ? new (storage) FaceRelatedData() : 0;
         }
         if (!race->pFaceRelatedData[1]) {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(FaceRelatedData),0,false);
+            void* storage = operator new(sizeof(FaceRelatedData));
             race->pFaceRelatedData[1] = storage ? new (storage) FaceRelatedData() : 0;
         }
         const char* pSliderMorphsA[18][2] = {
@@ -912,10 +913,10 @@ public:
 BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX aeSex, const char* apName)
 {
     if (!pFaceRelatedData[aeSex]) {
-        pFaceRelatedData[aeSex] = new (MemoryManager::Instance().Allocate(sizeof(FaceRelatedData), 0, false)) FaceRelatedData();
+        pFaceRelatedData[aeSex] = new FaceRelatedData();
     }
     if (!pFaceRelatedData[aeSex]->pTintingTemplate) {
-        pFaceRelatedData[aeSex]->pTintingTemplate = new (MemoryManager::Instance().Allocate(sizeof(BGSCharacterTint::Template::Groups), 0, false)) BGSCharacterTint::Template::Groups();
+        pFaceRelatedData[aeSex]->pTintingTemplate = new BGSCharacterTint::Template::Groups();
     }
     return pFaceRelatedData[aeSex]->pTintingTemplate->AddGroup(apName);
 }

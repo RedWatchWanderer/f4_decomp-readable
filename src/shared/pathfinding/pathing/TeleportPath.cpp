@@ -61,7 +61,7 @@ extern "C" void BSTArray_CopyTo_TeleportLink(void* self, void* src);
 struct TeleportPath {
     uint8_t unk00[0x10];
     uint8_t unk10[8];
-    uint8_t unk18[0x10];
+    uint8_t Doors[0x10];
     uint8_t unk28[8];
     uint32_t Start_x;
     uint32_t Start_y;
@@ -76,10 +76,10 @@ extern "C" TeleportPath* TeleportPath_ctor_2(TeleportPath* self, TeleportPath* a
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->unk10);
-    BSTArrayHeapAllocator_ctor(&self->unk18);
+    BSTArrayHeapAllocator_ctor(&self->Doors);
     BSTArrayBase_ctor(&self->unk28);
     BSTArray_CopyTo_ParentSpaceNode(aPath, self);
-    BSTArray_CopyTo_TeleportLink(&aPath->unk18, &self->unk18);
+    BSTArray_CopyTo_TeleportLink(&aPath->Doors, &self->Doors);
     self->Start_x = aPath->Start_x;
     self->Start_y = aPath->Start_y;
     self->Start_z = aPath->Start_z;

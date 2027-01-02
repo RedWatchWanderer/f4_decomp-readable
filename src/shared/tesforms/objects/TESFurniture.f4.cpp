@@ -19,7 +19,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSExtraData.h"
 #include <new>
@@ -964,7 +964,6 @@ public:
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1180,25 +1179,6 @@ class TESFullName : public BaseFormComponent
 public:
     uint64_t uiUnknown08;   // meaning unknown
 };
-
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;     // +08
-    uint64_t uiUnknown10;     // meaning unknown
-    uint64_t uiUnknown18;     // meaning unknown
-    uint64_t uiUnknown20;     // meaning unknown
-    uint32_t uiUnknown28;     // meaning unknown
-};
-
-
-
-
-
-
-
-
-
 
 class TESWaterForm;
 
@@ -1984,8 +1964,6 @@ class TESContainer
 public:
     TESContainer();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cPad00[0x18];
 };

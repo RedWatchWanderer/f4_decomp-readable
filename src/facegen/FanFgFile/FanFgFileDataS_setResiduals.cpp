@@ -1,12 +1,7 @@
 #include "f4_common.h"
 #include <vector>
 #include <new>
-#include "MemoryManager.h"
-
-void operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
+#include "NewOverloads.h"
 
 void fr2Assert(const char* file, unsigned int line); // fr2Assert
 

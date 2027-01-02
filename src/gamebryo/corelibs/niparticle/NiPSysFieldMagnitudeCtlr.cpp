@@ -7,7 +7,7 @@
 #include "shared/DispatchObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c71ff0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:61
 namespace ns_NiPSysFieldMagnitudeCtlr_CreateClone {
@@ -38,7 +38,7 @@ struct NiPSysFieldMagnitudeCtlr
 NiObject* NiPSysFieldMagnitudeCtlr_CreateClone(NiPSysFieldMagnitudeCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldMagnitudeCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysFieldMagnitudeCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysFieldMagnitudeCtlr));
 	NiPSysFieldMagnitudeCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -264,7 +264,7 @@ void* NiPSysFieldMagnitudeCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

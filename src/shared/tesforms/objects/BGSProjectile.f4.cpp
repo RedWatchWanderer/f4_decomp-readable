@@ -40,13 +40,6 @@ public:
     virtual ~TESBoundObject();
     uint8_t pad20[0x48];
 };
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -61,13 +54,6 @@ public:
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
     DestructibleObjectData* data;
-};
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)

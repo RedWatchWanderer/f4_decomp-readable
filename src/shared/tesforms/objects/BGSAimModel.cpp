@@ -5,7 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -44,27 +44,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -748,7 +727,7 @@ ConcreteFormFactory<BGSAimModel, 141>* ConcreteFormFactory_BGSAimModel_141_scala
 {
     object->ConcreteFormFactory<BGSAimModel, 141>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -779,7 +758,7 @@ ConcreteFormFactory<BGSAimModel, 141>* ConcreteObjectFormFactory_BGSAimModel_141
 {
     object->ConcreteFormFactory<BGSAimModel, 141>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -796,7 +775,7 @@ void* BGSAimModel_scalar_deleting_dtor(void* object, uint32_t flags)
     TESForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -825,7 +804,7 @@ BGSAimModel* ConcreteFormFactory<BGSAimModel, static_cast<ENUM_FORM_ID>(141)>::D
     const int initialized = 2;
 
     const size_t objectSize = 0x60;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAimModel_ctor(storage);
     }

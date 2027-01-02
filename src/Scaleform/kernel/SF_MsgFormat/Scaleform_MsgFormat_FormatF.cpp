@@ -124,13 +124,7 @@ public:
     virtual ~FmtResource() { };
 
 public:
-    struct TAttrs
-    {
-        TAttrs() : Num(0), Attrs(NULL) { }
-
-        unsigned Num;
-        UPInt*   Attrs;
-    };
+    struct TAttrs;
 
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;

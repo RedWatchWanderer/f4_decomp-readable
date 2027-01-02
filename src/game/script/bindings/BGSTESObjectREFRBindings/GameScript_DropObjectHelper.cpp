@@ -1,7 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "shared/BSStorage.h"
@@ -24,18 +24,6 @@ public:
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x141405020 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout names of the stand-in
@@ -277,21 +265,6 @@ namespace GameScript
         virtual bool LoadImpl(const BSStorage& aStorage, const unsigned int aScriptSaveVersion, bool& arDataValid) = 0;
 
         unsigned int uiStackID;
-    };
-
-    class FormOrInventoryObj
-    {
-    public:
-        FormOrInventoryObj(unsigned __int64 ahObj);
-        FormOrInventoryObj();
-
-        TESForm* GetForm() const;
-        TESObjectREFR* GetContainer() const;
-        unsigned short GetUniqueID() const;
-
-        TESForm* pFormOrContainer;
-        unsigned short usUniqueID;
-        uint8_t unknown00A[6];
     };
 
     void LogFormError(const TESForm* apObj, const char* apError, BSScript::IVirtualMachine* apVM, const unsigned int aStackID,

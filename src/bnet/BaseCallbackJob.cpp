@@ -352,8 +352,8 @@ struct Cls {
 };
 
 struct Cls_b {
-    void* unk00;
-    void* unk08;
+    void* m_ptr;
+    void* m_deleter;
 };
 
 extern "C" void bnet_BaseCallbackJob_SetCallbackData(Cls* self, Cls_b* other)
@@ -363,18 +363,18 @@ extern "C" void bnet_BaseCallbackJob_SetCallbackData(Cls* self, Cls_b* other)
         uint8_t* b = static_cast<uint8_t*>(p);
         b[0x10] = 1;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        void* rax = other->unk08;
+        void* rax = other->m_deleter;
         void* rcx = *reinterpret_cast<void**>(b + 0x20);
         *reinterpret_cast<void**>(b + 0x20) = rax;
-        rax = other->unk00;
-        other->unk08 = rcx;
+        rax = other->m_ptr;
+        other->m_deleter = rcx;
         rcx = *reinterpret_cast<void**>(b + 0x18);
         *reinterpret_cast<void**>(b + 0x18) = rax;
-        rax = other->unk08;
-        other->unk00 = rcx;
+        rax = other->m_deleter;
+        other->m_ptr = rcx;
         if (rax != nullptr) {
             reinterpret_cast<void(*)()>(rax)();
         }
-        other->unk00 = nullptr;
+        other->m_ptr = nullptr;
     }
 }

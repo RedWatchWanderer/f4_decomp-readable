@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/NiQuaternion.h"
@@ -270,7 +271,6 @@ struct hknpCollisionResult;
 
 // Private stand-ins until include/ has these types.
 // src: PDB 1.10.155 (member layout)
-struct hknpMaterialIdBaseDiscriminant {};
 
 struct hknpQueryFilterData
 {
@@ -1355,9 +1355,6 @@ class Parent : public BSIntrusiveRefCounted {
     NiPoint3 Pos;
     float fScale;
 public:
-    static void operator delete(void* ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
-    }
 };
 }
 

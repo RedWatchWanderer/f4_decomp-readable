@@ -19,6 +19,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiPointer_NiTexture.h"
 #include "NiTransform.h"
@@ -341,10 +342,7 @@ void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* apDecal)
 namespace ns_ShadowSceneNode_RemoveDecal {
 extern void (*imp_Sleep)(unsigned long);
 
-struct BSDFDecal
-{
-    void* unk00;
-};
+struct BSDFDecal;
 
 struct BSNonReentrantSpinLock
 {
@@ -3841,7 +3839,7 @@ namespace ns_NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor {
 struct NiPointer_BSDeferredDecal_BSDFDecal { layout::BSDeferredDecal_BSDFDecal* m_pObject; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(NiPointer_BSDeferredDecal_BSDFDecal* self, uint32_t flags) {
@@ -3859,7 +3857,7 @@ void* NiPointer_BSDeferredDecal_BSDFDecal_scalar_deleting_dtor(NiPointer_BSDefer
 // @f4 0x142816fd0
 namespace ns_NiPointer_BSLight_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSLight_scalar_deleting_dtor(layout::NiPointer_BSLight* self, uint32_t flags) {

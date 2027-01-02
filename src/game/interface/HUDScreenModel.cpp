@@ -8,7 +8,7 @@
 #include "BSFixedString.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/Interface3D.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a02f50  game/interface/HUDScreenModel.cpp:66
 extern "C" void* HUDScreenModel_vftable;
@@ -213,7 +213,7 @@ void* HUDScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDScreenModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

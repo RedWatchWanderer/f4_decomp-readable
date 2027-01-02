@@ -196,7 +196,7 @@ public:
 typedef Size<unsigned long> ImageSize;
 enum RenderBufferType { RBuffer_DepthStencil = 5, RBuffer_UserDepthStencil = 6 };
 enum ImageFormat { NoFormat };
-class DepthStencilSurface : public RefCountVImpl {};
+class DepthStencilSurface;
 // The nonvirtual release call binds to this copy of the implementation.
 extern void Scaleform_RefCountImpl_Release(void* self);
 struct SurfaceRef {

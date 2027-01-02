@@ -2427,10 +2427,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -2514,10 +2511,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -2699,10 +2693,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -2900,10 +2891,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -2987,10 +2975,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -3317,10 +3302,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -3511,10 +3493,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -3758,10 +3737,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {
@@ -3921,10 +3897,7 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
-// The argument passed on to the new object.  src: reasoned name
-struct Source {
-    char unknown000[1];
-};
+struct Source;
 
 // The object being created.  src: reasoned name
 struct Created {

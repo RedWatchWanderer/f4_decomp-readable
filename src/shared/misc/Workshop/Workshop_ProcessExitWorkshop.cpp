@@ -7,7 +7,7 @@
 #include <stddef.h>
 #include "NiPointer.h"
 #include "Workshop_ContextData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSource.h"
@@ -190,7 +190,7 @@ void Workshop::ProcessExitWorkshop(const ContextData& arContext, bool aAllowReen
     if (pLayer) {
         Workshop_spInputLayer = 0;
         if (pLayer->DecRef() == 0) {
-            MemoryManager::Instance().Deallocate(pLayer, false);
+            operator delete(pLayer);
         }
     }
 

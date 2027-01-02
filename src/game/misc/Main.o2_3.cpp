@@ -1,6 +1,7 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <time.h>
 #include <windows.h>
@@ -42,7 +43,7 @@ void BSTEventSource_MainStatus_StageEvent_Notify(void* p, int* a);
 
 static inline void* HeapAlloc_FUN(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct ContextSave {
@@ -211,7 +212,7 @@ extern IOManager* pIOManager;
 
 struct Flags940_FUN {
     char unk000[0x940];
-    bool unk940;
+    bool kQueuedTargetLoc_bIsValid;
 };
 extern Flags940_FUN* pPlayer;
 extern bool bPipboyCompanionEnabled_uValue_str;
@@ -659,7 +660,7 @@ bool Main_StartUp()
         SendState(2);
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
-            if (!pPlayer->unk940) {
+            if (!pPlayer->kQueuedTargetLoc_bIsValid) {
                 void* pstartcell = 0;
                 startGame = Main_InitStartCell(&pstartcell);
                 if (!startGame) {
@@ -1757,6 +1758,12 @@ void Main::OnIdle()
 // Main_LaunchVisibilityQueries: 201 bytes.
 // src: reasoned name (unknown; placeholder accepted, flagged Q9)
 
+struct SceneGraph
+{
+    char pad0[0x140];
+    void* spCamera; // +0x140
+};
+
 extern "C" {
 float PlayerCamera_GetAdjustedWorldFOV(void* self);
 unsigned char UI_UseFreezeFrameMenuBackground(void* self);
@@ -1801,7 +1808,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
         if (bFreezeFrameTargetCopied != 0) return;
     L95:
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
-        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
+        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, reinterpret_cast<SceneGraph*>(Main_spWorldRoot)->spCamera);
     }
 }
 

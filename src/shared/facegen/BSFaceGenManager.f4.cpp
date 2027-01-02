@@ -16,6 +16,7 @@
 #include "NiObject.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
@@ -512,9 +513,6 @@ class QueuedHandles : public QueuedFile {
 
 public:
   QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 } // namespace BSTextureDB
 template <class T> class BSAutoQueuedResourceCollection {

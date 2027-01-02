@@ -120,10 +120,6 @@ public:
 class TESFile;
 
 // src: PC_PDB_2019 0x1406a21a0
-struct TESFileContainer
-{
-    BSTArray<TESFile*>* array; // src: reasoned name for the source file array
-};
 
 
 // src: modding community (record type IDs)
@@ -187,12 +183,6 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class IKeywordFormBase
 {

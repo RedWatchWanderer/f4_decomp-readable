@@ -11,6 +11,7 @@
 #include "types/TESFullName.h"
 #include "types/MESSAGEBOX_BUTTON.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404b59f0  shared/tesforms/gameplay/BGSMessage.cpp:440
 namespace ns_BGSMessage_GetConvertedDescription {
@@ -52,7 +53,7 @@ protected:
 class DynamicMemoryManagementPol {
 public:
     static void Deallocate(void* memory) {
-        ::MemoryManager::Instance().Deallocate(memory, false);
+        operator delete[](memory);
     }
 };
 

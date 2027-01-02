@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <wchar.h>
 #include <stdlib.h>
@@ -338,14 +339,14 @@ struct BSFile {
     void* vtable;
     uint8_t unk08[0x190];
     PageCache* spPageCache;
-    uint8_t unk_1a0[0x10];
+    uint8_t PathID[0x10];
 };
 
 extern "C" void BSFile_dtor(BSFile* self)
 {
     self->vtable = &BSFile_vftable;
     BSFile_Close(self);
-    BSSystemFileStreamer_ID_dtor(&self->unk_1a0);
+    BSSystemFileStreamer_ID_dtor(&self->PathID);
     PageCache* rbx = self->spPageCache;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
@@ -496,7 +497,7 @@ void BSFile::BSFile_Close() {
     BSSystemFile_dtor(&guard);
     void* block = m_pBuffer;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         m_pBuffer = 0;
     }
     m_bGood = false;
@@ -534,7 +535,7 @@ public:
 
 static inline void ReleaseBlock(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 bool BSFile::OpenByFilePointer(BSSystemFile* apFile)
@@ -1497,13 +1498,13 @@ void BSFile::AllocateBuffer(unsigned __int64 auiNewSize)
 	unsigned __int64 u302 = m_pBuffer;
 	if (u302)
 	{
-	MemoryManager::Instance().Deallocate((void*)u302, false);
+	operator delete[]((void*)u302);
 	m_pBuffer = 0;
 	}
 	m_uiBufferAllocSize = auiNewSize;
 	if (auiNewSize)
 	{
-	unsigned __int64 r3 = (unsigned __int64)MemoryManager::Instance().Allocate(auiNewSize, 0, false);
+	unsigned __int64 r3 = (unsigned __int64)operator new[](auiNewSize);
 	m_pBuffer = r3;
 	}
 }
@@ -1533,7 +1534,7 @@ void __fastcall BSFile_FreeBuffer(NiFile* file)
     char* m_pBuffer = file->m_pBuffer;
     if (m_pBuffer != nullptr)
     {
-        MemoryManager::Instance().Deallocate(m_pBuffer, false);
+        operator delete[](m_pBuffer);
         file->m_pBuffer = nullptr;
     }
 }
@@ -1769,7 +1770,7 @@ void* ScalarDeletingDestructor(BSFile* object, unsigned int flags)
 {
     BSFile_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1797,7 +1798,7 @@ namespace BSFile
 		{
 			this->PhysReadType::~PhysReadType();
 			if (flags & 1) {
-				MemoryManager::Instance().Deallocate(this, false);
+				operator delete(this);
 			}
 			return this;
 		}
@@ -1829,10 +1830,6 @@ namespace ns_DynamicMemoryManagementPol_wchar_t_1_Allocate {
 struct Element16 {
     uint16_t value;
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 // Allocates a buffer for the given number of 16-bit elements and returns the element
@@ -1851,7 +1848,7 @@ namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate {
 extern "C" void DynamicMemoryManagementPol_wchar_t_1_Deallocate(void* self, void** arpArray)
 {
     void* node = *arpArray;
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete[](node);
     *arpArray = nullptr;
 }
 }   // namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate

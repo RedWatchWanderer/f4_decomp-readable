@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSTIteratorBase.h"
 #include "shared/FormFactoryBase.h"
@@ -457,12 +458,6 @@ void BGSInstanceNamingRules::Export() {
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTArray_ConditionalRemove_BGSInstanceNamingRules {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)

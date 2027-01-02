@@ -455,12 +455,6 @@ class TESObjectREFR;
 
 void* TESObjectREFR_GetOriginalObjectReference(const void*);
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
-};
-
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -2526,12 +2520,6 @@ struct ActorValue
 
 ActorValue& BSTSingletonImplicit_ActorValue_QInstance() throw();
 
-struct IKeywordFormBase
-{
-    virtual void V00() throw();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const void* data) const throw();
-};
-
 struct ActorValueOwner
 {
     virtual void V00() throw();
@@ -3052,10 +3040,6 @@ void GenerateCRC(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
 }
 
 namespace PowerUtils {
-struct GridConnection {
-  unsigned aToNode;
-  unsigned aConnection;
-};
 struct ConnSet;
 
 struct MapEntry {

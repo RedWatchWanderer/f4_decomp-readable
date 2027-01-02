@@ -19,6 +19,7 @@
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a76600  game/interface/hud/HUDPerkVaultBoy.cpp:37
 namespace ns_HUDPerkVaultBoy_dtor {
@@ -1082,7 +1083,7 @@ void* BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor(BSTV
 {
     p->BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor

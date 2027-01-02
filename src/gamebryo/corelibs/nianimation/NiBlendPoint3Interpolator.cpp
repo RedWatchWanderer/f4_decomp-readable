@@ -3,7 +3,7 @@
 #include <new>
 #include <stdint.h>
 #include "types/NiInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c32400  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:146
 namespace ns_NiBlendPoint3Interpolator_CopyMembers {
@@ -229,7 +229,7 @@ void* NiBlendPoint3Interpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

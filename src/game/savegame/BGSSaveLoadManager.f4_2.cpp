@@ -10,6 +10,7 @@
 #include "types/Main.h"
 #include "enums/WARNING_TYPES.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ced6f0  game/savegame/BGSSaveLoadManager.cpp:1603
 namespace ns_BGSSaveLoadManager_DoLoadGame {
@@ -203,13 +204,11 @@ struct LoadGameMissingContentCallBack {
   const void *const *vtable;
   unsigned refCount;
   LoadGameMissingContentCallBack() : refCount(0) { vtable = LoadGameMissingContentCallBack_vftable; }
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 class BGSSaveLoadFile {
 public:
   char pSaveFileName[MAX_PATH];
-  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
   ~BGSSaveLoadFile() { BGSSaveLoadFile_dtor(this); }
 };
 
@@ -333,7 +332,7 @@ bool BGSSaveLoadManager::DoLoadGame(const char *apFileName, int aiDeviceID, unsi
           MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", ptext ? ptext : "",
                         reinterpret_cast<IMessageBoxCallback *>(pcallback), WARN_SAVELOAD, false, false);
           if (ptext)
-            MemoryManager::Instance().Deallocate(ptext, false);
+            operator delete[](ptext);
         }
       } else {
         bresult = false;
@@ -404,8 +403,6 @@ class BGSSaveLoadFileEntry
 public:
 	~BGSSaveLoadFileEntry();
 	bool IsQuicksave();
-
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	char* pFileName;
 };
@@ -591,9 +588,6 @@ public:
   virtual bool Open(bool, bool);
   size_t position;
   char fileState[0x1a0];
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   size_t Read(void *buffer, size_t size) {
     size_t n = ReadData(buffer, size);
     position += n;
@@ -638,7 +632,7 @@ void BGSSaveLoadManager::ConvertSaveGames() {
             new BSFile(pnewSavePath, NiFile::WriteOnly, 0x200000, false);
         pnewFile->Open(false, false);
         void *pbuffer =
-            MemoryManager::Instance().Allocate(0xaa000, 0, false);
+            operator new[](0xaa000);
         size_t remaining = data.nFileSizeLow;
         pfile->Seek(0xd000, NiFile_ms_iSeekSet);
         remaining -= 0xd000;
@@ -657,7 +651,7 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         }
         delete pnewFile;
         delete pfile;
-        MemoryManager::Instance().Deallocate(pbuffer, false);
+        operator delete[](pbuffer);
         DeleteFileA(poldSavePath);
       }
     } while (FindNextFileA(handle, &data));

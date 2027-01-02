@@ -418,7 +418,7 @@ struct Checkable {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual bool unk28();
+    virtual bool requiresLua();
 };
 
 bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
@@ -429,7 +429,7 @@ bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
     for (int index = 0; index < owner->m_size; ++index)
     {
         Checkable* item = (Checkable*)owner->m_data[index].unk28;
-        if (item != 0 && item->unk28())
+        if (item != 0 && item->requiresLua())
             return true;
     }
     return false;

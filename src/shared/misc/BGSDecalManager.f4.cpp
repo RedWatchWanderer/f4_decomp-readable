@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiAVObject.h"
@@ -43,6 +44,11 @@
 #include "types/BGSImpactData.h"
 #include "types/BSTempEffectParticle.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/BGSLoadGameBuffer.h"
+#include "types/BSUtilities.h"
+#include "types/NiNode.h"
+#include "types/hknpCollisionQuery.h"
+#include "types/hknpRayCastQuery.h"
 
 // @f4 0x140180860  shared/misc/BGSDecalManager.cpp:811
 namespace ns_BGSDecalManager_AddDecal {
@@ -395,6 +401,10 @@ template <class T, unsigned int N>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T>
 {
 public:
+	virtual bool Push(const T&);
+	virtual bool TryPush(const T&);
+	virtual bool Pop(T&);
+	virtual bool TryPop(T&);
 	char cStorage[0x2100 - 8];
 };
 
@@ -445,14 +455,6 @@ void BGSDecalManager::ProcessQueuedSkinnedDecals()
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BGSDecalManager_LoadAllDecals {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
-
 
 class NiNode;
 
@@ -555,7 +557,6 @@ struct BSDecalGeometry
 class BSTempEffect : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     BSTempEffect();
     virtual void TempEffect10();
     virtual void TempEffect18();
@@ -731,7 +732,6 @@ namespace ns_BGSDecalEmitter_Update {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 class TESObjectCELL;
-class BGSTextureSet;
 
 extern const __m128 DirectX_g_XMInfinity;   // g_XMInfinity
 
@@ -798,12 +798,6 @@ namespace DecalCaster
 	};
 	unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
 }
-
-class BSUtilities
-{
-public:
-	static void GetRotationZToVectorTranspose(const NiPoint3A& av3Dir, NiMatrix3& arMat);
-};
 
 // src: Havok 2014.1.0 SDK, hknpBodyId
 struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseDiscriminant>
@@ -970,20 +964,6 @@ public:
 };
 
 
-class hknpCollisionFilter;
-struct hknpCollisionQuery
-{
-	hknpCollisionFilter* m_filter;                      // 00
-	hknpQueryFilterData m_filterData;    // 08
-	hkUint8 m_levelOfDetail;             // 18
-};
-
-// src: PDB 1.10.155 (struct hknpRayCastQuery: the ray and the flags at their offsets, the size, 0x60)
-struct hknpRayCastQuery : public hknpCollisionQuery
-{
-	hkcdRay m_ray;                       // 20
-	hkUint32 m_flags;                    // 50
-};
 
 extern float fBS2HkScaleSC_BGSDecalManager;   // the scale from game units to Havok units
 
@@ -1133,16 +1113,6 @@ public:
 	DecalData DData;                      // 0x98
 };
 
-// src: PC_PDB_2019 (NiAVObject: the world transform at its offset)
-class NiAVObject
-{
-public:
-	hkUint64 unknown000[0xe];
-	NiMatrix3 kWorldRotate;               // 0x70
-	NiPoint3 kWorldTranslate;             // 0xa0
-	float m_kWorld_m_fScale;                    // 0xac
-};
-
 // src: PC_PDB_2019 (BSTempEffect: the lifetime, the cell and the age; BSTempEffectParticle: the particle object)
 class BSTempEffectParticle : public NiRefObject
 {
@@ -1230,9 +1200,9 @@ void BGSDecalEmitter::Update()
 	if (spParticleData->pParentCell && spParticleData->spParticleObject && iDecalsToEmit > 0 && pDecalImpactData &&
 		spParticleData->fAge <= spParticleData->fLifetime)
 	{
-		AlignedPoint3A dir(LoadRow(spParticleData->spParticleObject->kWorldRotate.m_pEntry[2]));
+		AlignedPoint3A dir(LoadRow(spParticleData->spParticleObject->m_kWorld.m_Rotate.m_pEntry[2]));
 		dir.Unitize();
-		AlignedPoint3A origin = spParticleData->spParticleObject->kWorldTranslate;
+		AlignedPoint3A origin = spParticleData->spParticleObject->m_kWorld.m_Translate;
 
 		float fSize = BSRandom::Float(pDecalImpactData->DData.fDecalMinWidth, pDecalImpactData->DData.fDecalMaxWidth);
 
@@ -1813,18 +1783,6 @@ public:
 
 
 class BGSParticleObjectCloneTask;
-class BSTempEffectParticle : public BSTempEffect {
-public:
-    NiPointer<NiAVObject> spParticleObject;
-    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
-    void* ModelHandle;
-    NiPointer<NiNode> spParentNode;
-    NiMatrix3 Rotation;
-    NiPoint3 Position;
-    float fScale;
-    unsigned uiFlags;
-    NiPointer<NiAVObject> spFollowObject;
-};
 
 extern "C" char BSTempEffectScreenSpaceDecal_ms_RTTI[];   // the RTTI object of the decal temp effect
 
@@ -1932,12 +1890,6 @@ class BGSImpactData;
 class BGSDecalEmitter;
 class BGSParticleObjectCloneTask;
 
-
-
-
-
-class NiNode : public NiAVObject {
-};
 
 
 
@@ -2333,18 +2285,6 @@ public:
 
 
 class BGSParticleObjectCloneTask;
-class BSTempEffectParticle : public BSTempEffect {
-public:
-    NiPointer<NiAVObject> spParticleObject;
-    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
-    void* ModelHandle;
-    NiPointer<NiNode> spParentNode;
-    NiMatrix3 Rotation;
-    NiPoint3 Position;
-    float fScale;
-    unsigned uiFlags;
-    NiPointer<NiAVObject> spFollowObject;
-};
 
 extern "C" char BSTempEffectScreenSpaceDecal_ms_RTTI[];   // the RTTI object of the decal temp effect
 
@@ -2445,7 +2385,6 @@ class BGSDecalEmitter {
 public:
     int iDecalsToEmit;bool bFinished;BGSImpactData* pDecalImpactData;NiPointer<BSTempEffectParticle> spParticleData;
     ~BGSDecalEmitter(){spParticleData=0;}
-    static void operator delete(void* memory){MemoryManager::Instance().Deallocate(memory,false);}
 };
 namespace BSContainer {
     enum ForEachResult { Stop,Continue };

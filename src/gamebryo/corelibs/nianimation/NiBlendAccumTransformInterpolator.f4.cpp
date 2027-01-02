@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c27bf0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:646
 namespace ns_NiBlendAccumTransformInterpolator_CreateObject {
@@ -31,7 +31,7 @@ public:
 NiObject* NiBlendAccumTransformInterpolator::CreateObject()
 {
     MemoryContextScope context(116);
-    void* memory = MemoryManager::Instance().Allocate(0x78, 0, false);  // sizeof(NiBlendAccumTransformInterpolator)
+    void* memory = operator new(0x78);  // sizeof(NiBlendAccumTransformInterpolator)
     if (memory) {
         return static_cast<NiBlendAccumTransformInterpolator*>(memory)->NiBlendAccumTransformInterpolator_ctor();
     }
@@ -46,8 +46,6 @@ namespace ns_NiBlendAccumTransformInterpolator_ReallocateArrays {
 // Base of Gamebryo objects that use the engine heap.  src: Gamebryo
 class NiMemObject {
 public:
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
 // src: PC_PDB_2019 (class name)

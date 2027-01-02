@@ -5,7 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include <string.h>
@@ -135,15 +135,15 @@ typedef void (*StoredCallback1)(uint64_t);
 void BGSTextureSet_InitializeData(int64_t self)
 {
   int64_t *value1 = (int64_t *)(self + 0x80);
-  int64_t value2 = 8;
+  int64_t i = 8;
   int64_t *value3 = value1;
 
   do {
     (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x10)))((uint64_t)(value3));
     value3 += 2;
     value1 += 2;
-    --value2;
-  } while (value2 != 0);
+    --i;
+  } while (i != 0);
   *(uint64_t *)&((fields::BGSTextureSet *)self)->pDecalData = 0;
   ((fields::BGSTextureSet *)self)->iFlags = 0;
 }
@@ -319,23 +319,6 @@ public:
     BSFixedString TextureName;    // 08
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // Decal data of a texture set (DODT).  src: symbol map (LoadDecalData takes a DecalData&)
 class DecalData
 {
@@ -456,7 +439,7 @@ bool BGSTextureSet::Load(TESFile* apFile)
         }
         case CHUNK_DODT:
             if (!pDecalData) {
-                void* memory = MemoryManager::Instance().Allocate(sizeof(DecalData), 0, false);
+                void* memory = operator new(sizeof(DecalData));
                 pDecalData = memory ? static_cast<DecalData*>(memory)->DecalData_ctor() : 0;
             }
             LoadDecalData(*pDecalData, apFile);
@@ -1217,7 +1200,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteFormFactory_BGSTextureSet_9_scala
 {
     object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1248,7 +1231,7 @@ ConcreteFormFactory<BGSTextureSet, 9>* ConcreteObjectFormFactory_BGSTextureSet_9
 {
     object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1265,7 +1248,7 @@ void* BGSTextureSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSTextureSet_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1295,7 +1278,7 @@ BSShaderTextureSet* BSShaderTextureSet_scalar_deleting_dtor(BSShaderTextureSet* 
     object->vtable = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1319,7 +1302,7 @@ BSTextureSet* BSTextureSet::BSTextureSet_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1335,7 +1318,7 @@ void* DecalData_scalar_deleting_dtor(void* object, uint32_t flags)
     DecalData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1349,7 +1332,7 @@ AllocatedObject* BGSTextureSet_ctor(void* memory);
 AllocatedObject* ConcreteFormFactory_BGSTextureSet_9_Create()
 {
     const size_t objectSize = 0x350;
-    void* memory = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* memory = operator new(objectSize);
     return memory ? BGSTextureSet_ctor(memory) : 0;
 }
 

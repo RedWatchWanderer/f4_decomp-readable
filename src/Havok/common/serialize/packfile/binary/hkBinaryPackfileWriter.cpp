@@ -609,14 +609,6 @@ StreamWriter* hkSubStreamWriter_ctor(StreamWriter* writer, void* stream)
 namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e1650)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -1188,7 +1180,7 @@ template void hkArrayBase<ns_hkArrayBase_hkRelocationInfo_Global_setSize::Global
 
 // @f4 0x1417e1ef0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_WriteLocation_setSize {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -1455,14 +1447,6 @@ template void hkArrayBase<ns_hkArrayBase_hkRelocationInfo_clear::hkRelocationInf
 // @f4 0x1417e21c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_WriteLocation_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417e21c0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

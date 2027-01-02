@@ -18,6 +18,7 @@
 #include "shared/TableEntry.h"
 #include "shared/ScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "types/PathingTaskData.h"
 #include "shared/BSEventFlag.h"
@@ -698,7 +699,7 @@ void ReleaseReferencedResourceStorage(PathingTaskData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         PathingTaskData_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release

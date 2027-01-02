@@ -9,7 +9,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/bhkWorld.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14081c330  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLimbIKModifierUtility_lambda_3917b636_operator_call {
@@ -221,10 +221,6 @@ public:
     CastInfoBase_BSLimbIKModifierCastInfo_ctor() throw();
     virtual ~CastInfoBase_BSLimbIKModifierCastInfo_ctor();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 };
 
@@ -391,18 +387,13 @@ public:
     BSLimbIKModifierUtility* BSLimbIKModifierUtility_scalar_deleting_dtor(uint32_t flags);
 };
 
-inline void FreeMemory(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
-
 // Scalar deleting destructor: tears the utility down and frees it when bit 0 of the flags is set.
 BSLimbIKModifierUtility* BSLimbIKModifierUtility::BSLimbIKModifierUtility_scalar_deleting_dtor(uint32_t flags)
 {
     this->BSLimbIKModifierUtility::~BSLimbIKModifierUtility();
     if (flags & 1)
     {
-        FreeMemory(this);
+        operator delete(this);
     }
     return this;
 }
@@ -427,7 +418,7 @@ void* BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor(BSLimbIKModifierUtili
     self->vtable = &BSLimbIKModifierUtilityCastInfo_vftable;
     BSLimbIKModifierCastInfo_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

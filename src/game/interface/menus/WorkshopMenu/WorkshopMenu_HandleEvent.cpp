@@ -15,7 +15,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "IAnimationGraphManagerHolder.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "OBJ_REFR.h"
 #include "Scaleform_GFx_Value.h"
@@ -258,19 +258,13 @@ public:
 
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > ObjectRefSmartPtr;
 
-// The game's free wrapper (name ours): the pointer is read before MemoryManager::Instance() runs.
-inline void FreeMemory(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
-
 // src: PC_PDB_2019 0x140043380 (DynamicMemoryManagementPol<char,-1>::Deallocate, param arpArray)
 class DynamicMemoryManagementPol
 {
 public:
     void Deallocate(char*& arpArray)
     {
-        FreeMemory(arpArray);
+        operator delete[](arpArray);
         arpArray = 0;
     }
 };

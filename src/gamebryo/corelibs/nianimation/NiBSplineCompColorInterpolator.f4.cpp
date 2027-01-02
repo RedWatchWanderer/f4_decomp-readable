@@ -6,7 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c36ab0  gamebryo/corelibs/nianimation/NiBSplineCompColorInterpolator.cpp:128
 
@@ -36,7 +36,6 @@ public:
      }
     virtual ~NiBSplineCompColorInterpolator();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float m_afCompScalars[2];
 };
 static_assert(sizeof(NiBSplineCompColorInterpolator) == 80, "class layout");

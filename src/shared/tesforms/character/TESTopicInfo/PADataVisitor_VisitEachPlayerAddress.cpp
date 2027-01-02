@@ -5,18 +5,13 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
 #include "shared/BSEventFlag.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-	MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (namespace and enumeration names and enumerators of the stand-in types)
 namespace BSContainer

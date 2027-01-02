@@ -19,7 +19,7 @@
 #include <float.h>
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementArbiter.h"
@@ -284,12 +284,6 @@ struct RefObject
     long refCount;
 };
 
-struct IMovementState
-{
-    virtual void unk00();
-    virtual uint32_t DoGetNumericID();
-};
-
 struct Embedded
 {
     virtual void unk00();
@@ -310,10 +304,10 @@ struct MovementPlannerArbiter
 
 struct Globals
 {
-    RefObject* field00;
+    RefObject* spVectorAdd;
     void* field08;
-    RefObject* field10;
-    RefObject* field18;
+    RefObject* spVectorMaxWeight;
+    RefObject* spParametersMaxWeight;
 };
 
 extern Globals* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
@@ -336,17 +330,17 @@ void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
     context->MyID = context->pMovementState->DoGetNumericID();
 
     RefObject* ref1;
-    retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);
+    retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spVectorAdd);
     context->embedded.SetTranslationArbitration(&ref1);
     releaseRef(ref1);
 
     RefObject* ref2;
-    retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field10);
+    retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spVectorMaxWeight);
     context->embedded.SetAngleArbitration(&ref2);
     releaseRef(ref2);
 
     RefObject* ref3;
-    retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field18);
+    retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spParametersMaxWeight);
     context->embedded.SetMovementParametersArbitration(&ref3);
     releaseRef(ref3);
 }
@@ -1865,7 +1859,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1888,7 +1882,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1911,7 +1905,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1934,7 +1928,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPlannerArbiter_ScalarDel
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1955,7 +1949,7 @@ void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgent(Trigg
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1968,7 +1962,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_IMovementPlannerAgent[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementAgentNullTracker_scalar_deleting_dtor_IMovementPlannerAgent(void** self, uint32_t flags) {
@@ -1987,7 +1981,7 @@ extern uint8_t WeightedModifierVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* VisitReturnData_scalar_deleting_dtor_BSTSmartPointer(void** self, uint32_t flags) {
@@ -2018,7 +2012,7 @@ void* WeightedModifierVisitor<MovementVector>::VisitReturnData_scalar_deleting_d
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2043,7 +2037,7 @@ void* WeightedModifierVisitor<NiPoint3>::VisitReturnData_scalar_deleting_dtor_Ni
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2067,7 +2061,7 @@ EventSink* EventSink::WeightedModifierVisitor_scalar_deleting_dtor(uint32_t flag
     vftable = WeightedModifierVisitor_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2092,7 +2086,7 @@ void* WeightedModifierVisitor<MovementVector>::WeightedModifierVisitor_MovementV
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2117,7 +2111,7 @@ void* WeightedModifierVisitor<NiPoint3>::WeightedModifierVisitor_NiPoint3_scalar
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2141,7 +2135,7 @@ void* IMovementPlannerSetArbitration::IMovementPlannerSetArbitration_scalar_dele
 {
 	this->IMovementPlannerSetArbitration::~IMovementPlannerSetArbitration();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2171,7 +2165,7 @@ MovementPlannerAgent* MovementPlannerAgent_ScalarDeletingDestructor(MovementPlan
     IPipelineStageInterface_dtor(&object->vtableIMovementPlannerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2207,7 +2201,7 @@ void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlan
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2222,7 +2216,7 @@ void* MovementPlannerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPlannerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2486,7 +2480,7 @@ MovementArbiter* MovementPlannerArbiter_ctor(void* memory);  // MovementPlannerA
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
+    void* memory = operator new(0x70);
     if (memory) {
         return MovementPlannerArbiter_ctor(memory);
     }

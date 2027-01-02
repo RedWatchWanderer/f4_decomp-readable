@@ -17,6 +17,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "BSExtraData.h"
@@ -1451,7 +1452,7 @@ struct BSTHashMap {
     }
 
     // Frees a block of entries.  src: reasoned (BSTScatterTableHeapAllocator)
-    static void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    static void Deallocate(Entry* block) { ourFree(block); }
 
     uint8_t pad00[0xc];
     uint32_t uiSize;     // +0C
@@ -4494,8 +4495,7 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
     if (ModBuildConfirm) {
         if (bhasRequired) {
             UIUtils::PlayMenuSound("UIMenuCancel");
-            void* pMem = MemoryManager::Instance().Allocate(0x20, 0, false);
-            ExamineConfirmMenu::InitData* pData = pMem ? new (pMem) ExamineConfirmMenu::InitData(sMustBuildBaseBot_uValue_str, "$OK", false) : 0;
+            ExamineConfirmMenu::InitData* pData = new ExamineConfirmMenu::InitData(sMustBuildBaseBot_uValue_str, "$OK", false);
             ShowConfirmMenu(pData, 0);
         } else {
             void* pCbMem = MemoryManager::Instance().Allocate(0x28, 0, false);
@@ -4506,15 +4506,15 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
             ShowConfirmMenu(pScrap, pFavCb);
         }
     } else if (bhasRequired) {
-        void* pCbMem = MemoryManager::Instance().Allocate(0x10, 0, false);
+        void* pCbMem = operator new(0x10);
         BaseBotConfirmCallback* pBotCb = pCbMem ? new (pCbMem) BaseBotConfirmCallback(this) : 0;
-        void* pDataMem = MemoryManager::Instance().Allocate(0x40, 0, false);
+        void* pDataMem = operator new(0x40);
         ExamineConfirmMenu::InitData* pBuild = pDataMem ? MakeBuildData(pDataMem, this, pGlobal, totalConsumedItems) : 0;
         ShowConfirmMenu(pBuild, pBotCb);
     } else {
-        void* pCbMem = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* pCbMem = operator new(0x28);
         FavoriteMissingComponentsConfirmCallback* pFavCb = pCbMem ? new (pCbMem) FavoriteMissingComponentsConfirmCallback(this, requiredCopy) : 0;
-        void* pDataMem = MemoryManager::Instance().Allocate(0x40, 0, false);
+        void* pDataMem = operator new(0x40);
         ExamineConfirmMenu::InitData* pScrap = pDataMem ? reinterpret_cast<ExamineConfirmMenu::InitData*>(
             new (pDataMem) ExamineConfirmMenu::InitDataScrap(sCannotBuildBaseBot_uValue_str, sFavoriteComponents_uValue_str, sRequiredComponents_uValue_str, requiredCopy)) : 0;
         ShowConfirmMenu(pScrap, pFavCb);

@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "types/FileFinder.h"
 #include "types/NiFile.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 typedef uint64_t vfunc_t(...);
 
 enum ARCHIVE_TYPE {};
@@ -28,7 +28,7 @@ uint8_t * FileFinder_GetFile_2(char *apName,uint32_t aeMode,uint32_t aiSize,uint
     v3 = (uint8_t *)0x0;
     if (FileFinder_pFinder != (uint8_t *)0x0) {
         if (aeMode == 1) {
-            v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x1b0, 0, false)));
+            v2 = ((uint8_t *)(operator new(0x1b0)));
             if (v2 != (uint8_t *)0x0) {
                 v3 = (uint8_t *)BSFile_ctor_char(v2,apName,NiFile::WRITE_ONLY,(uint64_t)aiSize,false);
             }

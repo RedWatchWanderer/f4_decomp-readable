@@ -8,7 +8,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -186,6 +186,12 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
 
 // @f4 0x140f5bdf0  game/ai/custompackages/TrespassPackage.cpp:82
 namespace ns_TrespassPackage_dtor {
+struct PlayerCharacter
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 extern "C" void* TrespassPackage_vftable;
 extern "C" void* pPlayer;
 extern "C" void ExtraDataList_ClearTrespassPackage(void* self, void* obj);
@@ -196,7 +202,7 @@ extern "C" void TrespassPackage_dtor(void* self)
     *reinterpret_cast<void**>(self) = &TrespassPackage_vftable;
     void* global = pPlayer;
     if (global != nullptr) {
-        ExtraDataList_ClearTrespassPackage(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x100), self);
+        ExtraDataList_ClearTrespassPackage(reinterpret_cast<PlayerCharacter*>(global)->spExtraList, self);
     }
     TESPackage_dtor(self);
 }
@@ -690,7 +696,7 @@ struct TrespassPackage
 struct Object2
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
+    void* spExtraList; // +0x100
 };
 
 extern Object2* pPlayer;
@@ -703,12 +709,12 @@ void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
     apArg1->m0 = TrespassPackage_vftable;
     if (pPlayer != 0)
     {
-        ExtraDataList_ClearTrespassPackage(pPlayer->m100, apArg1);
+        ExtraDataList_ClearTrespassPackage(pPlayer->spExtraList, apArg1);
     }
     TESPackage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

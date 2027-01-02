@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <cstdint>
 #include "BSSoundHandle.h"
@@ -306,7 +307,6 @@ namespace SoundMgrInternal {
 
 class WaitingOnSoundScripts : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
@@ -374,7 +374,7 @@ struct WaitingOnSoundScripts {
 
 struct Entry {
     uint64_t m_00;
-    WaitingOnSoundScripts* m_08;
+    WaitingOnSoundScripts* Value;
     uint64_t pNext;
 };
 
@@ -406,8 +406,8 @@ void SoundCallbackMgr::DropAllRunningData() {
         while (n != 0) {
             --n;
             if (e->pNext) {
-                BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(e, &e->m_08);
-                WaitingOnSoundScripts* obj = e->m_08;
+                BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(e, &e->Value);
+                WaitingOnSoundScripts* obj = e->Value;
                 e->pNext = 0;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
                     BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(obj->arr);

@@ -52,9 +52,9 @@ struct HUDRollover;
 struct ShowRolloverParameters
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char ActivateButtonText;
     uint8_t pad9[0x7];
-    unsigned char m10;
+    unsigned char ActivateButtonTextSecondary;
     uint8_t pad11[0x7];
     unsigned char ActivateButtonEnabled;
     unsigned char SecondaryButtonEnabled;
@@ -99,7 +99,7 @@ void BSGFxDisplayObjectScopedUpdate_SetVisible(void*, unsigned char);
 void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
 {
     HUDComponentBase_EnableWidgetDisplay(this, arRolloverParams);
-    uint32_t result2 = BSFixedString_QLength(&arRolloverParams->m8);
+    uint32_t result2 = BSFixedString_QLength(&arRolloverParams->ActivateButtonText);
     {
         __int64 tmp;
         unsigned char tmp2[464];
@@ -109,7 +109,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         }
         else
         {
-            void* result4 = BSFixedString_QString(&arRolloverParams->m8);
+            void* result4 = BSFixedString_QString(&arRolloverParams->ActivateButtonText);
             ButtonHintData_SetButtonVisible(&m3e0, 1);
             ButtonHintData_SetButtonText(&m3e0, BSFixedStringCS_ctor_char(&tmp, result4));
             BSFixedStringCS_dtor(&tmp);
@@ -129,10 +129,10 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
             UIUtils_SetText(&m100, result13, 0, true);
         }
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
-        uint32_t result18 = BSFixedString_QLength(&arRolloverParams->m10);
+        uint32_t result18 = BSFixedString_QLength(&arRolloverParams->ActivateButtonTextSecondary);
         if (result18 != 0)
         {
-            void* result19 = BSFixedString_QString(&arRolloverParams->m10);
+            void* result19 = BSFixedString_QString(&arRolloverParams->ActivateButtonTextSecondary);
             ButtonHintData_SetButtonVisible(&m478, 1);
             ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, result19));
             BSFixedStringCS_dtor(&tmp);
@@ -1962,7 +1962,7 @@ struct ShowRolloverParameters;
 struct ShowRolloverParameters
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char ActivateButtonText; // +0x8
     uint8_t pad9[0x7];
     void* ActivateButtonTextSecondary; // +0x10
 };
@@ -1972,7 +1972,7 @@ void* BSFixedString_dtor(void*);
 void* ShowRolloverParameters_scalar_deleting_dtor(ShowRolloverParameters* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->ActivateButtonTextSecondary);
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->ActivateButtonText);
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

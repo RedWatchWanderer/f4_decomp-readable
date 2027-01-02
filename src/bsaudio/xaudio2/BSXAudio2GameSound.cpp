@@ -16,6 +16,7 @@
 #include <xaudio2.h>
 #include <cstring>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSTEventSink.h"
 #include <type_traits>
@@ -68,8 +69,7 @@ struct MemoryContextScope {
 };
 
 namespace BSResource {
-    struct FileID { uint32_t uiFile; uint32_t uiExt; };
-    struct ID : FileID { uint32_t uiDir; };
+    struct ID;
 }
 
 #pragma pack(push, 1)
@@ -1068,10 +1068,10 @@ extern unsigned __int64 pDefaultStereoOutputMatrix;
 void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 {
 	unsigned __int64 oldDefaultMonoOutputMatrix = pDefaultMonoOutputMatrix;
-	MemoryManager::Instance().Deallocate((void*)oldDefaultMonoOutputMatrix, false);
+	operator delete((void*)oldDefaultMonoOutputMatrix);
 	unsigned __int64 oldDefaultStereoOutputMatrix = pDefaultStereoOutputMatrix;
 	pDefaultMonoOutputMatrix = 0;
-	MemoryManager::Instance().Deallocate((void*)oldDefaultStereoOutputMatrix, false);
+	operator delete((void*)oldDefaultStereoOutputMatrix);
 	pDefaultStereoOutputMatrix = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices
@@ -2309,7 +2309,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSXAudio2StreamEvent>* object, unsig
 {
     object->BSTEventSink<BSXAudio2StreamEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2324,7 +2324,7 @@ void* BSXAudio2GameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSXAudio2GameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2339,7 +2339,7 @@ void* BSXAudio2StreamState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSXAudio2StreamState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2887,7 +2887,7 @@ void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
 
 inline void FreeResource(BSXAudio2StreamState* resource)
 {
-    MemoryManager::Instance().Deallocate(resource, false);
+    operator delete(resource);
 }
 
 void BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release(BSXAudio2StreamState* apPtr)

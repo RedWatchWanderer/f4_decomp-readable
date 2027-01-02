@@ -8,14 +8,6 @@
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
-}
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
 template <class T>

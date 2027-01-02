@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "BSSpinLock.h"
@@ -306,7 +306,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -320,7 +320,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

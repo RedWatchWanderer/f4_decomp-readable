@@ -352,7 +352,6 @@ public:
     char pad60[0x328 - 0x60];
     AIProcess *currentProcess;
 };
-class PlayerCharacter : public Actor {};
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 class CombatFormulas {

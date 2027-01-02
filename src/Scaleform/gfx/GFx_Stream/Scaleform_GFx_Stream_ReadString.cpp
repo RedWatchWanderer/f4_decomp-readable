@@ -80,14 +80,11 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -280,9 +277,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -302,9 +297,7 @@ class File : public RefCountBase<File, Stat_Default_Mem>, public FileConstants
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform {
 namespace GFx {

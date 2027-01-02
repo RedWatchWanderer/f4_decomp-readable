@@ -218,8 +218,7 @@ class hkVtableClassRegistry : public hkReferencedObject {
 };
 class hkTypeInfoRegistry : public hkReferencedObject {
 };
-class hkDataClassNative : public hkReferencedObject {
-};
+class hkDataClassNative;
 // The registries of the classes built into the program.  src: modding community (Buffout 4 PDB); slot order
 // src: reasoned
 class hkBuiltinTypeRegistry : public hkReferencedObject {

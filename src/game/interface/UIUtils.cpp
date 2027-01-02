@@ -14,6 +14,7 @@
 #include <type_traits>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -60,6 +61,10 @@
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "TESObjectREFR.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
+#include "types/MenuCursor.h"
 
 class UpdateHPGainFunctor;
 
@@ -478,7 +483,7 @@ struct std_basic_string_char {
     {
         if (_Myres >= sizeof(_Bx.local)) {
             char* storage = _Bx.heap;
-            MemoryManager::Instance().Deallocate(storage, false);
+            operator delete(storage);
         }
     }
 };
@@ -1206,7 +1211,7 @@ struct UIUtils_GetSPECIALActorValueInfoByFormID_Struct {
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t auiActorValueFormID)
@@ -1221,7 +1226,7 @@ extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t auiActorValue
         }
 
         UIUtils_GetSPECIALActorValueInfoByFormID_Struct* item = reinterpret_cast<UIUtils_GetSPECIALActorValueInfoByFormID_Struct*>(array[i]);
-        if (item->unk14 == auiActorValueFormID) {
+        if (item->iFormID == auiActorValueFormID) {
             idx = i;
         }
 
@@ -1392,7 +1397,7 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
+    if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
         *(float*)a = UIUtils_fMouseScreenX;
         *(float*)b = UIUtils_fMouseScreenY;
         return UIUtils_bMouseOverScreen;
@@ -1416,7 +1421,7 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* aX, uint32_t* aY) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
+    if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
         *(float*)aX = UIUtils_fRefractionOffsetX;
         *(float*)aY = UIUtils_fRefractionOffsetY;
         return UIUtils_bMouseOverScreen;
@@ -1541,8 +1546,8 @@ uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
     uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, *reinterpret_cast<char**>((self + 0x10)));
     char* value5 = *reinterpret_cast<char**>(self);
     *value5 = result4;
-    char* value6 = *reinterpret_cast<char**>(self);
-    uint8_t value7 = *value6;
+    char* shouldShowASlot = *reinterpret_cast<char**>(self);
+    uint8_t value7 = *shouldShowASlot;
     return value7 == 0;
 }
 }   // namespace ns_UIUtils_lambda_a7279062_operator_call
@@ -1561,7 +1566,7 @@ struct Task {
 
 struct BGSInventoryList {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* DataA;
     uint8_t unk60[0x18];
     void* RWLock;
 };
@@ -1591,7 +1596,7 @@ bool PlayerHasWeapons(void* apWorkbenchRef)
     {
         void* listener = &context->RWLock;
         BSReadWriteLock_LockForRead(listener);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&context->unk58, &query);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&context->DataA, &query);
         if (listener)
             BSReadWriteLock_UnlockRead(listener);
     }
@@ -2006,7 +2011,7 @@ struct BGSInventoryItem_Stack
 struct Object10
 {
     uint8_t pad0[0xb18];
-    void* mb18;
+    void* pObjectArray_351;
 };
 
 struct Object11
@@ -2052,7 +2057,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     void* hoist0 = apArg1->apItem->m0->spStackData->spExtra;
                     unsigned char canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, apArg1->apItem->m0->pObject, hoist0);
                     Object10* result6 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->mb18);
+                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->pObjectArray_351);
                     if ((busable != 0 && canBeUsedOnForm != 0) && isNullMod == 0)
                     {
                         apArg1->bretVal->m0 = 1;
@@ -2606,11 +2611,6 @@ bool UIUtils_lambda_ecb1a0ce_helper_func_cdecl(void* aHandle)
 // @f4 0x1412c31d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREFR {
 // A reference-counted object the array keeps pointers to.
-struct TESObjectREFR {
-    void* dispatch;
-    uint64_t unk08[4];
-    long m_uiRefCount;
-};
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct NiPointer_TESObjectREFR {
@@ -2619,7 +2619,7 @@ struct NiPointer_TESObjectREFR {
     explicit NiPointer_TESObjectREFR(TESObjectREFR* value) : m_pObject(value)
     {
         if (value)
-            _InterlockedIncrement(&value->m_uiRefCount);
+            _InterlockedIncrement((long*)&value->m_uiRefCount);
     }
 };
 
@@ -2951,22 +2951,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -3007,15 +2994,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* list,
 namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af {
 namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-class ExtraDataList {
-public:
- void GetUniqueID(unsigned short&,unsigned int&)const;
- BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESBoundObject:public TESForm {};
-class BGSNote:public TESBoundObject {};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -3085,22 +3065,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -3318,8 +3285,8 @@ template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::GetAt(
 namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_char {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3340,16 +3307,16 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* con
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedStringCS_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3681,7 +3648,7 @@ void BSFixedStringCS_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -3762,7 +3729,7 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
-    bool tESObjectREFR;
+    bool conditionsTrue;
     uint64_t t2;
     uint64_t t3;
     bool checkConditions;
@@ -3774,8 +3741,8 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     if (v0 != (uint64_t)0) {
         if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
             t0 = pPlayer;
-            tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
-            if ((uint8_t)tESObjectREFR != (uint8_t)0x0) {
+            conditionsTrue = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
+            if ((uint8_t)conditionsTrue != (uint8_t)0x0) {
                 t2 = pPlayer;
                 t3 = *(uint64_t*)((uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
@@ -3806,7 +3773,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char(void* apArg
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3861,7 +3828,7 @@ RobotSelectionCallback* RobotSelectionCallback_scalar_deleting_dtor(RobotSelecti
 	apThis->pVtable = IMessageBoxCallback_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

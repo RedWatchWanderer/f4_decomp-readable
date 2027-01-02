@@ -36,15 +36,7 @@ namespace hknpCollisionCacheDestructReason
 
 
 
-// src: PDB 1.10.155 (the members used, at their offsets, the size, 0x30, gaps named by their offset)
-struct hknpSolverStep
-{
-    hkPadSpu<int> m_currentStep;
-    unsigned char unknown004[0xc];
-    hkSimdFloat32 m_intregratePositionFactor;
-    hkPadSpu<int> m_flags;
-    unsigned char unknown024[0xc];
-};
+struct hknpSolverStep;
 
 // src: PDB 1.10.155 (base, the constructors, operator int, the size, 0x4)
 struct hknpCollisionFlags : public hkFlags<void, int>

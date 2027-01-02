@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 
@@ -322,7 +323,7 @@ void BSScript::LinkerProcessor::LoadAndLinkClass(BSFixedString const& asName, bo
 	bool bFound = rClassMap.table.Get(asName, pobjTypeInfo);
 	if (!bFound || !pobjTypeInfo.pPtr)
 	{
-		void* pMem = MemoryManager::Instance().Allocate(0x58, 0, false);
+		void* pMem = operator new(0x58);
 		ObjectTypeInfo* pNew = pMem ? BSScript_ObjectTypeInfo_ctor(pMem, &asName) : 0;
 		pobjTypeInfo.Set(pNew);
 

@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiEulerRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <intrin.h>
 #include <cstdint>
@@ -318,7 +318,7 @@ inline void NiFree(void* apMemory)
     {
         void* pHeader = (char*)apMemory - 8;
 
-        MemoryManager::Instance().Deallocate(pHeader, false);
+        operator delete[](pHeader);
     }
 }
 
@@ -358,7 +358,7 @@ bool __fastcall NiEulerRotKey_Insert(float fTime, NiFloatKey** pkKeys, unsigned 
 {
     if (*uiNumKeys == 0)
     {
-        void* block = MemoryManager::Instance().Allocate(0x60, 0, false);
+        void* block = operator new[](0x60);
         NiEulerRotKey* key;
         if (block != nullptr)
         {
@@ -647,7 +647,7 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
   uint32_t *value4 = (uint32_t *)(pkKeys + 0x14);
   int64_t *value1 = (int64_t *)(pkKeys + 0x30);
 
-  for (int64_t value2 = 3; value2 != 0; --value2) {
+  for (int64_t i = 3; i != 0; --i) {
     if (*value1 != 0) {
       (*reinterpret_cast<const StoredCallback1*>(((int64_t)(int)value4[3] * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_fillderived))))((uint64_t)(*value1), (uint64_t)(*value4), (uint64_t)(*(uint8_t *)(index + 0x2c + pkKeys)));
     }

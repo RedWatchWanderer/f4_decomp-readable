@@ -216,13 +216,7 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<
 };
 
 
-// src: PDB 1.10.155 (bases, members, the size, 0x70)
-class TESObjectANIO : public TESForm, public BGSModelMaterialSwap
-{
-public:
-    BSFixedString cFormEditorID;    // 60
-    BSFixedString UnloadEventName;  // 68
-};
+class TESObjectANIO;
 
 // src: PDB 1.10.155 (class, virtual slots 0 to 15, the protected SetAnimationGraphTargets with its
 // parameters; the size, 0x8)

@@ -1888,11 +1888,6 @@ int stbi__create_png_image_raw(stbi__png* a, stbi_uc* raw, stbi__uint32 raw_len,
 
 // @f4 0x140b49d10  sdk/stb/stb_image.h:4140
 namespace ns_stbi_create_png_image_CreationClubMenu {
-struct stbi__context {
-    unsigned int img_x;
-    unsigned int img_y;
-    int img_n;
-};
 
 struct stbi__png {
     stbi__context* s;
@@ -4765,131 +4760,7 @@ namespace ns_CreationClub_GetAsyncRequestByID {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 
@@ -5140,131 +5011,7 @@ namespace ns_CreationClub_AddAsyncRequest_NoCreate {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
@@ -8349,6 +8096,19 @@ void BSPlatform_BSCreation_dtor(BSCreation* owner)
 
 // @f4 0x140b5b440
 namespace ns_BSPlatform_BSLegalDocument_dtor {
+namespace BSPlatform
+{
+struct BSLegalDocument
+{
+    char pad0[0x8];
+    char* sInternalName_pString; // +0x8
+    char pad10[0x8];
+    char* sInternalType_pString; // +0x18
+    char pad20[0x8];
+    char* sInternalURL_pString; // +0x28
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8357,34 +8117,35 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSPlatform_BSLegalDocument_dtor(char* self)
 {
+    BSPlatform::BSLegalDocument* pBSLegalDocument = reinterpret_cast<BSPlatform::BSLegalDocument*>(self);
     char* value2 = *reinterpret_cast<char**>((self + 0x38));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    char* value5 = *reinterpret_cast<char**>((self + 0x28));
-    if (value5 != 0) {
+    char* sInternalURL = pBSLegalDocument->sInternalURL_pString;
+    if (sInternalURL != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((self + 0x28)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalURL, false);
+        pBSLegalDocument->sInternalURL_pString = 0;
     }
-    char* value11 = *reinterpret_cast<char**>((self + 0x18));
-    if (value11 != 0) {
+    char* sInternalType = pBSLegalDocument->sInternalType_pString;
+    if (sInternalType != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value11, false);
-        *reinterpret_cast<char**>((self + 0x18)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalType, false);
+        pBSLegalDocument->sInternalType_pString = 0;
     }
-    char* value17 = *reinterpret_cast<char**>((self + 0x8));
-    if (value17 != 0) {
+    char* sInternalName = pBSLegalDocument->sInternalName_pString;
+    if (sInternalName != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>((self + 0x8)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalName, false);
+        pBSLegalDocument->sInternalName_pString = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_dtor

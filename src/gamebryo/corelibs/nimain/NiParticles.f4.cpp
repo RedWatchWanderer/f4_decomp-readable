@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "types/BSFadeNode.h"
@@ -41,11 +42,6 @@ public:
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 
 class NiRTTI;

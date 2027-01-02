@@ -1914,7 +1914,7 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSea
                                                        arNode.Location.Distance(goalPosition));
     if (pnode) {
         pnode->pParentAStarNode = apParentNode;
-        pnode->ParentLink.pNavmesh = arLink.pNavmesh;
+        pnode->ParentLink.pNavMesh = arLink.pNavMesh;
         pnode->ParentLink.usTriangle = arLink.usTriangle;
         pnode->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }
@@ -5233,7 +5233,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -5495,7 +5495,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -6016,7 +6016,7 @@ struct CombatSharedPathT_CombatCoveredPath {
     uint8_t unk18[0x60];
     void* spPath;
     uint8_t unk80[0x20];
-    uint8_t unk_a0[0x18];
+    uint8_t PartnerArray[0x18];
     uint32_t eInternalState;
     uint8_t unk_bc[0xc];
     float fPathLength;
@@ -6032,7 +6032,7 @@ extern "C" void CombatSharedPathT_CombatCoveredPath_UpdateQueuedPath(CombatShare
             self->fPathLength = v;
             if (v < 0.0f) {
                 void* tmp = self;
-                BSTArray_ConditionalRemove_lambda_700a7aa9(self->unk_a0, &tmp, 0);
+                BSTArray_ConditionalRemove_lambda_700a7aa9(self->PartnerArray, &tmp, 0);
             }
             CombatPath_SetState(self, self->eState);
             self->eInternalState = 8;
@@ -6062,7 +6062,7 @@ struct CombatSharedPathT_CombatPath {
     uint8_t unk18[0x28];
     void* spPath;
     uint8_t unk48[0x20];
-    uint8_t unk68[0x18];
+    uint8_t PartnerArray[0x18];
     uint32_t eInternalState;
     uint8_t unk84[0xc];
     float fPathLength;
@@ -6079,7 +6079,7 @@ extern "C" void CombatSharedPathT_CombatPath_UpdateQueuedPath(CombatSharedPathT_
             self->fPathLength = v;
             if (v < 0.0f) {
                 void* tmp2 = self;
-                BSTArray_ConditionalRemove_lambda_7ce62c09(&self->unk68, &tmp2, 0);
+                BSTArray_ConditionalRemove_lambda_7ce62c09(&self->PartnerArray, &tmp2, 0);
             }
             CombatPath_SetState(self, self->eState);
             self->eInternalState = 8;

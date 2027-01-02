@@ -102,7 +102,7 @@ public:
     static void* __stdcall Alloc(UPInt size, const AllocInfo& info)                ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -316,9 +316,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore

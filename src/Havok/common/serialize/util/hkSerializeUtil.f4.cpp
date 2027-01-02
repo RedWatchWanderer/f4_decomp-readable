@@ -1048,7 +1048,7 @@ public:
                                    const hkTypeInfoRegistry *) const;
   virtual const char *getContentsTypeName() const;
 };
-class hkObjectResource : public hkResource {};
+class hkObjectResource;
 class hkDataObjectImpl {
 public:
   virtual ~hkDataObjectImpl();

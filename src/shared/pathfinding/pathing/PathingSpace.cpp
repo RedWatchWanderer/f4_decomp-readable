@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingSpace in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
@@ -289,7 +289,7 @@ void* BSPathingSpace_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -307,7 +307,7 @@ void* PathingSpace_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

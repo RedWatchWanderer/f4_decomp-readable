@@ -11,6 +11,12 @@
 
 // @f4 0x141935880  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:29
 namespace ns_hkMemoryStreamReader_dtor {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 extern const void* const hkMemoryStreamReader_vftable[];
 extern const void* const hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -35,7 +41,7 @@ void hkMemoryStreamReader_dtor(hkMemoryStreamReader* reader)
     {
         void* buffer = (void*)reader->m_buf;
         void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_easyFree(*(void**)((char*)tls + 0x58), buffer);
+        hkMemoryRouter_easyFree(reinterpret_cast<hkMemoryRouter*>(tls)->m_heap, buffer);
     }
 
     reader->vtable = hkBaseObject_vftable;

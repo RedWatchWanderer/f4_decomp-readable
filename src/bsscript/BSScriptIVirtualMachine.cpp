@@ -8,7 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1426fcec0  bsscript/BSScriptIVirtualMachine.cpp:19
 namespace ns_BSScript_ZeroFunctionArguments {
@@ -191,7 +191,7 @@ extern uint8_t BSScript_ITypeLinkedCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_ITypeLinkedCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -220,7 +220,7 @@ IVMDebugInterface* IVMDebugInterface::BSScript_IVMDebugInterface_scalar_deleting
     vftable = BSScript_IVMDebugInterface_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -233,7 +233,7 @@ extern uint8_t BSScript_IVMSaveLoadInterface_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IVMSaveLoadInterface_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -252,7 +252,7 @@ extern uint8_t BSScript_IVirtualMachine_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IVirtualMachine_scalar_deleting_dtor(void** self, uint32_t flags) {

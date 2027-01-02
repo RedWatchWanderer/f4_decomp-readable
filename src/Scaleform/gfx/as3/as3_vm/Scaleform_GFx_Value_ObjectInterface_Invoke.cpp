@@ -92,7 +92,6 @@ public:
 class RefCountNTSImplCore { };
 class RefCountImpl : public RefCountImplCore { };
 class RefCountNTSImpl : public RefCountNTSImplCore { };
-class RefCountWeakSupportImpl : public RefCountNTSImpl { };
 template<class Base, int StatType> class RefCountBaseStatImpl : public Base { };
 template<class C, int Stat> class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat> { };
 template<class C> class Ptr {

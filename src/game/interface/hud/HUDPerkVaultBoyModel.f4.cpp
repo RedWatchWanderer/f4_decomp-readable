@@ -18,7 +18,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a7ad60  game/interface/hud/HUDPerkVaultBoyModel.cpp:32
 namespace ns_HUDPerkVaultBoyModel_dtor {
@@ -791,7 +791,7 @@ void* BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor(BS
 {
     p->BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor

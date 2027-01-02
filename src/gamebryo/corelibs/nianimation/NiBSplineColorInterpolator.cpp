@@ -11,7 +11,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiBSplineColorInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 
 // @f4 0x141c36410  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:147
@@ -479,7 +479,7 @@ void* NiBSplineColorInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBSplineInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

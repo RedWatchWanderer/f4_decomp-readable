@@ -245,14 +245,7 @@ __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld,
 
 namespace hkcdStaticTree
 {
-struct Codec3Axis6
-{
-    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
-
-    hkUint8 m_xyz[3];
-    hkUint8 m_hiData;
-    hkUint16 m_loData;
-};
+struct Codec3Axis6;
 
 class DynamicStorage6;
 

@@ -48,12 +48,7 @@ struct hkbPoweredRagdollControlData
     float m_pad[3];
 };
 
-struct hkbRigidBodyRagdollControlData
-{
-    char m_keyFrameControlData[48];
-    float m_durationToBlend;
-    char m_pad[12];
-};
+struct hkbRigidBodyRagdollControlData;
 
 template <typename T>
 class hkFixedArray

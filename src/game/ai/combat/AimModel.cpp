@@ -33,6 +33,7 @@
 #include "BSScrapArray.inl"
 #include "MemoryManager.h"
 #include "shared/bscoremath.h"
+#include "NewOverloads.h"
 
 // @f4 0x140842090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -1043,7 +1044,7 @@ AimModelComponent* AimModelComponent::AimModel_Component_scalar_deleting_dtor(ui
     vtable = AimModel_Component_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

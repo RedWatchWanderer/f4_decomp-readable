@@ -369,7 +369,7 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                 spProjectile->SetFlag(0x10, BSRandom_Float0To1() <= 1.0f / frequency);
         }
         if (arData.pHomingTarget)
-            spProjectile->hDesiredTarget = GetHandle(arData.pHomingTarget);
+            spProjectile->hDesiredTarget = ::GetHandle(arData.pHomingTarget);
         if (binitialize) {
             Actor *pactor = 0;
             if (arData.pShooter) {
@@ -433,5 +433,5 @@ ProjectileHandle Projectile::Launch(const ProjectileLaunchData &arData) {
                 Projectile_Initialize(spProjectile);
         }
     }
-    return GetHandle(spProjectile.ptr);
+    return ::GetHandle(spProjectile.ptr);
 }

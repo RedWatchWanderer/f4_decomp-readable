@@ -360,11 +360,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-class IMovementState : public IMovementInterface
-{
-};
-
-
 // The flight states an actor can be in.
 enum FLY_STATE
 {

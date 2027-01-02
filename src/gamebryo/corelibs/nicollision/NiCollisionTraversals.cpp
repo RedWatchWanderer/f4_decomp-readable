@@ -17,7 +17,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiAVObject.h"
@@ -295,7 +295,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
     } else {
         void* v = p->IsGeometry();
         if (v) {
-            void* p2 = MemoryManager::Instance().Allocate(0x78, 0, false);
+            void* p2 = operator new(0x78);
             NiCollisionData_CreateWorldVertices(p2 ? NiCollisionData_ctor_NiAVObject(p2, p) : nullptr);
         }
     }
@@ -3444,7 +3444,7 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
 // @f4 0x141bdf140
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, uint32_t flags) {
@@ -3474,7 +3474,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 {
     object->NiCollisionTraversals::IFindIntersections::~IFindIntersections();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

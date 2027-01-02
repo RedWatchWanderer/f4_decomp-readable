@@ -73,13 +73,6 @@ protected:
 public:
     bool m_enable;          // +50
 };
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray {
@@ -131,15 +124,6 @@ public:
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
-class hkbGenerator : public hkbNode {
-protected:
-    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
-    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
-    uint64_t pad80;
-};
 class hkLocalFrame;
 class hkbCharacter;
 class hkbRigidBody : public hkReferencedObject {
@@ -300,10 +284,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
 
 
 

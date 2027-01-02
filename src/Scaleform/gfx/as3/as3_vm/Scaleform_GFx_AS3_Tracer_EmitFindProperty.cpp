@@ -64,7 +64,7 @@ public:
   static MemoryHeap *pGlobalHeap;
   static void __stdcall Free(void *p) { return pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat> class NewOverrideBase {
 public:
@@ -143,7 +143,7 @@ inline int __cdecl SFstrcmp(const char* dest, const char* src) { return strcmp(d
 namespace Scaleform {
 class String {
 protected:
-  struct DataDesc { };
+  struct DataDesc;
   union {
     DataDesc* pData;
     UPInt HeapTypeBits;
@@ -259,8 +259,7 @@ template<class Builtin_Type, unsigned Builtin_Count> class ASStringBuiltinManage
 }}
 namespace Scaleform { namespace GFx { namespace AS3 {
 enum BuiltinType { AS3BuiltinConst_Count_ = 65 };
-class StringManager
-  : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> { };
+class StringManager;
 }}}
 namespace Scaleform { enum { Mem_Stat = GFx::StatMV_VM }; }
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -288,7 +287,7 @@ private:
   mutable ObjType* pObject;
 };
 namespace ClassTraits { class Traits; }
-struct TypeInfo { };
+struct TypeInfo;
 struct ThunkInfo;
 namespace Abc {
   typedef UPInt TCodeOffset;

@@ -14,7 +14,7 @@
 #include <Windows.h>
 #include "BSSpinLock.h"
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <float.h>
 #include <intrin.h>
@@ -775,7 +775,7 @@ struct BGSLoadGameSubBuffer
 void BGSLoadGameSubBuffer::DeleteBuffer()
 {
     void* link = Buffer;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     Buffer = NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_DeleteBuffer
@@ -787,7 +787,7 @@ class BGSSaveLoadBuffer;
 void BGSSaveLoadBuffer_DeleteBuffer(BGSSaveLoadBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    operator delete[](lValue);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BGSSaveLoadBuffer_DeleteBuffer
@@ -1158,11 +1158,6 @@ template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTabl
 namespace ns_BGSRefAlias_HasKeyword {
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> struct BSTScatterTableTraits {};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -2697,7 +2692,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCal
         else
         {
             BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -2746,7 +2741,7 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDealloc
         else
         {
             BSSimpleList_SayOnceTopicInfos_dtor(pkNext);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -3059,11 +3054,6 @@ struct Arg2
 {
 	char pad00[0xc];
 	Memberc_Arg2 kc;
-};
-
-struct NiPoint3
-{
-	char data[0x8];
 };
 
 struct BSPathingSplineKey
@@ -4014,7 +4004,7 @@ void init_BreakableFXManager_LoadedBreakableFXMap()
     BreakableFXManager_LoadedBreakableFXMap_uiLastFree = count;
 
     Bucket* buckets = static_cast<Bucket*>(
-        MemoryManager::Instance().Allocate(count * sizeof(Bucket), 0, false));
+        ourMalloc(count * sizeof(Bucket)));
     BreakableFXManager_LoadedBreakableFXMap_pTable = buckets;
 
     if (buckets != NULL) {

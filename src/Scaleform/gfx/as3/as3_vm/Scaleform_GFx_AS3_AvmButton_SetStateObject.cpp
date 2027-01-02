@@ -18,9 +18,6 @@ namespace Scaleform {
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -64,29 +61,13 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-class SysAlloc : public SysAllocBase
-{
-};
 template<class A, class B>
 class SysAllocBase_SingletonSupport : public B
 {
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -196,9 +177,7 @@ class ArrayPagedBase : public Allocator
 };
 }
 namespace Scaleform {
-class String
-{
-};
+class String;
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -233,9 +212,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -347,11 +323,6 @@ enum StatMovieView
       StatMV_Tessellate_Cnt
 };
 }}
-namespace Scaleform { namespace GFx {
-struct ASStringNode
-{
-};
-}}
 namespace Scaleform
 {
 enum { Mem_Stat = GFx::StatMV_VM };
@@ -369,16 +340,10 @@ namespace ClassTraits
 {
     class Traits;
 }
-struct TypeInfo
-{
-};
 struct ThunkInfo;
 }}}
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
-class KeyboardState : public RefCountBase<KeyboardState, Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -448,9 +413,6 @@ namespace InstanceTraits
 {
     class Traits;
 }
-class Value
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat = Stat_Default_Mem>
@@ -476,21 +438,6 @@ class Object : public GASRefCountBase
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class Slots
-{
-};
-class Traits : public GASRefCountBase, public Slots
-{
-};
-namespace ClassTraits
-{
-    class Traits : public AS3::Traits
-    {
-    };
-}
-}}}
 namespace Scaleform {
 template <class Allocator>
 class FixedBitSetBase
@@ -499,15 +446,6 @@ class FixedBitSetBase
 }
 namespace Scaleform { namespace GFx { namespace AS3
 {
-namespace InstanceTraits
-{
-    class Traits : public AS3::Traits
-    {
-    };
-    class CTraits : public Traits
-    {
-    };
-}
 class Instance : public AS3::Object
 {
 };
@@ -523,43 +461,10 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class FlashUI
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class VSBase
-{
-};
-class VRFBase
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 template<class C, int SID = Stat_Default_Mem>
 class MultinameHash
 {
 };
-class VM : public NewOverrideBase<StatMV_VM_VM_Mem>
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace TR
-{
-    class StackReader
-    {
-    };
-    class MnReader
-    {
-    };
-    struct ReadArgs : public StackReader
-    {
-    };
-}
 }}}
 namespace Scaleform {
 struct MemPoolImmediateFree
@@ -578,18 +483,6 @@ class FileTypeConstants
 {
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class CharacterDef : public Resource
-{
-};
-class TimelineDef : public CharacterDef
-{
-};
-class TimelineIODef : public TimelineDef
 {
 };
 }}
@@ -645,9 +538,6 @@ class TreeNode : public Context::Entry
 public:
     inline TreeNode*  GetParent() const;
 };
-class TreeNodeArray
-{
-};
 class TreeContainer : public TreeNode
 {
 public:
@@ -662,9 +552,6 @@ inline TreeNode* TreeNode::GetParent() const
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 };
@@ -685,9 +572,7 @@ class MovieDef : public Resource, public StateBag
 }}
 namespace Scaleform {
 namespace GFx {
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -706,15 +591,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
                           public LogBase<DisplayObjectBase>
 {
 public:
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 public:
     AvmDisplayObjBase*      GetAvmObjImpl();
     InteractiveObject*      GetParent() const                   { return pParent; }
@@ -753,9 +632,7 @@ protected:
         DisplayObject*              pMaskCharacter;
         DisplayObject*              pMaskOwner;
     };
-    struct ScrollRectInfo : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct ScrollRectInfo;
     ScrollRectInfo*                 pScrollRect;
     UInt16                          Flags;
 };
@@ -798,9 +675,7 @@ class AvmInteractiveObjBase : public AvmDisplayObjBase
 };
 }}
 namespace Scaleform { namespace GFx {
-class EventId
-{
-};
+class EventId;
 }}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -884,9 +759,7 @@ public:
         MouseOver
     };
 };
-class ButtonDef : public CharacterDef
-{
-};
+class ButtonDef;
 }}
 namespace Scaleform { namespace GFx {
 class AvmButtonBase : public AvmInteractiveObjBase

@@ -115,7 +115,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -382,11 +382,6 @@ namespace Scaleform { namespace Render {
     };
 }}
 namespace Scaleform { namespace Render {
-class Color
-{
-};
-}}
-namespace Scaleform { namespace Render {
 class HAL;
 }}
 namespace Scaleform { namespace Render {
@@ -416,9 +411,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -428,9 +421,6 @@ protected:
     AtomicPtr<Texture> pTexture;
     ImageUpdateSync*   pUpdateSync;
     Matrix2F*          pInverseMatrix;
-};
-struct ImageFillMode
-{
 };
 }}
 namespace Scaleform { namespace Render {
@@ -471,9 +461,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-struct AttributeType
-{
-};
 struct VertexElement
 {
 };

@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
@@ -43,6 +44,9 @@
 #include "types/BSTempEffect.h"
 #include "types/TESWaterObject.h"
 #include "enums/BSResource.h"
+#include "shared/BSPrecisionTimer.h"
+#include "types/NiObjectGarbage.h"
+#include "types/TESWorldSpace.h"
 
 // @f4 0x1407db7b0  shared/water/TESWater.cpp:2540
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -745,14 +749,6 @@ public:
     BGSTerrainManager* GetTerrainManager(bool bCreate);   // map 0x140493070
 };
 
-// src: reasoned layout (the water object's scene node at 0x20)
-class TESWaterObject
-{
-public:
-    char pad_000[0x20];
-    NiPointer<NiAVObject> spWaterObject;   // 0x20
-};
-
 // src: PC_PDB_2019 (TESWaterSystem layout: WaterObjects at 0x18, pCustomWorldSpace at 0xa0, bWaterVisible at 0xb2)
 class TESWaterSystem
 {
@@ -1010,14 +1006,6 @@ public:
     T* m_pObject;
 };
 
-class BSWaterShaderMaterial
-{
-public:
-    virtual ~BSWaterShaderMaterial();
-
-    long uiRefCount;  // 08
-};
-
 template <class T>
 class SourcePointer
 {
@@ -1030,9 +1018,9 @@ public:
         if (rhs != old)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->uiRefCount);
+                _InterlockedIncrement((long*)&rhs->uiRefCount);
             pPtr = rhs;
-            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
+            if (old && _InterlockedDecrement((long*)&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1284,17 +1272,7 @@ namespace ns_TESWaterSystem_ctor {
 
 class BGSWaterAudio;
 class BSTriShape;
-class NiCollisionObject;
-class NiExtraDataContainer;
 class NiNode;
-class NiTimeController;
-class TESObjectCELL;
-class TESWaterDisplacement;
-class TESWaterForm;
-class TESWaterNormals;
-class TESWaterObject;
-class TESWaterReflections;
-class TESWorldSpace;
 class WadingWaterData;
 
 namespace BSStringPool {
@@ -1304,10 +1282,6 @@ namespace BSStringPool {
 class BSFixedString {
 public:
     explicit BSFixedString(const char* apString);
-
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BSStringPool::Entry* pData;
 };
@@ -1385,74 +1359,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
-};
-
-class NiAVObject : public NiObjectNET {
-public:
-    virtual void AvSlot08();
-    virtual void AvSlot09();
-    virtual void AvSlot10();
-    virtual void AvSlot11();
-    virtual void AvSlot12();
-    virtual void AvSlot13();
-    virtual void AvSlot14();
-    virtual void AvSlot15();
-    virtual void AvSlot16();
-    virtual void AvSlot17();
-    virtual void AvSlot18();
-    virtual void AvSlot19();
-    virtual void AvSlot20();
-    virtual void AvSlot21();
-    virtual void AvSlot22();
-    virtual void AvSlot23();
-    virtual void AvSlot24();
-    virtual void AvSlot25();
-    virtual void AvSlot26();
-    virtual void AvSlot27();
-    virtual void AvSlot28();
-    virtual void AvSlot29();
-    virtual void AvSlot30();
-    virtual void AvSlot31();
-    virtual void AvSlot32();
-    virtual void AvSlot33();
-    virtual void AvSlot34();
-    virtual void AvSlot35();
-    virtual void AvSlot36();
-    virtual void AvSlot37();
-    virtual void AvSlot38();
-    virtual void AvSlot39();
-    virtual void AvSlot40();
-    virtual void AvSlot41();
-    virtual void AvSlot42();
-    virtual void AvSlot43();
-    virtual void AvSlot44();
-    virtual void AvSlot45();
-    virtual void AvSlot46();
-    virtual void AvSlot47();
-    virtual void AvSlot48();
-    virtual void AvSlot49();
-    virtual void AvSlot50();
-    virtual void AvSlot51();
-    virtual void AvSlot52();
-    virtual void AvSlot53();
-    virtual void AvSlot54();
-    virtual void AvSlot55();
-    virtual void AvSlot56();
-    virtual void AvSlot57();
-
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
 };
 
 class BSTriShape : public NiAVObject {};
@@ -1767,8 +1673,6 @@ TESWaterSystem::TESWaterSystem()
 namespace ns_TESWaterSystem_RemoveWater {
 class TESWaterObject;
 class TESWaterDisplacement;
-class TESWorldSpace;
-class BSMultiBoundAABB;
 
 template<class T>class NiPointer
 {
@@ -1824,10 +1728,6 @@ public:
  NiPointer<TESWaterDisplacement> spWaterDisplacement;
  BSTArray<NiPointer<BSMultiBoundAABB> > MultiBoundShapeA;
  unsigned char ucFlags;
-};
-class NiObjectGarbage
-{
-public:static bool Add(const NiPointer<NiRefObject>&);
 };
 
 class TESWaterSystem:public BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>

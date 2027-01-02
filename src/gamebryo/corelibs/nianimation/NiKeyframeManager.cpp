@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/OwnedRef.h"
 #include "NiPointer.h"
 #include "shared/NiTMapItem.h"
@@ -496,7 +496,7 @@ void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequen
     NiTMapBase_RemoveAll_NiPointer(object);
     NiFree_NiMemoryDefines(object->m_ppkHashTable);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -516,7 +516,7 @@ void* DeleteNiTPointerMapCharConstNiPointerNiSequence(void* object, uint32_t fla
     NiTMapBase_RemoveAll_NiPointer(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -531,7 +531,7 @@ void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1
     NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -546,7 +546,7 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTPointerMap(void* apArg1, int 
     NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -560,7 +560,7 @@ void NiTimeController_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

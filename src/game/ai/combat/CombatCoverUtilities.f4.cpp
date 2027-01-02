@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
@@ -842,7 +843,6 @@ class CombatPathingTweener : public NiRefObject
 {
 public:
     CombatPathingTweener(Actor* apActor, const NiPoint3& arLocation, float afHeading, float afTime, float afEndTime);
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     unsigned char pad_0010[0x20];
 };
@@ -1737,7 +1737,7 @@ void* CombatCoverLocation_scalar_deleting_dtor(CombatCoverLocation* pLocation, u
 {
     pLocation->CombatCoverLocation::~CombatCoverLocation();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pLocation, false);
+        operator delete(pLocation);
     return pLocation;
 }
 }   // namespace ns_CombatCoverLocation_scalar_deleting_dtor
@@ -1816,7 +1816,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFindCover(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -1980,7 +1980,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x14101cce0
 CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(SharedPath), 0, false);
+    void* storage = operator new(sizeof(SharedPath));
     return new (storage) SharedPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities
@@ -2050,7 +2050,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x14101d0d0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -2856,14 +2856,6 @@ class BSPathingRequest;
 class CombatObject;
 class CombatObjectSaveLoadManager;
 
-// The raw block a save game buffer fills.
-class BGSSaveLoadBuffer
-{
-public:
-    void* pBuffer;                  // 0x00
-};
-
-
 // A pathing object that carries its own reference count after its vtable.
 class BSPathingRequest
 {
@@ -3019,15 +3011,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 template <class T>
 class NiPointer

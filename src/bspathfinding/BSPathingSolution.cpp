@@ -18,6 +18,7 @@
 #include <cstdint>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <xlocale>
 #include "shared/ArrayCount.h"
@@ -1412,10 +1413,6 @@ public:
 
 class BSPathingSpline {
 public:
-    class SqrLengthFromPointFunctor {
-    public:
-        const NiPoint3& rPoint;
-    };
 
     BSPathingSpline();
     void SetKeys(
@@ -2252,7 +2249,7 @@ IBSTCreator<BSPathingSolution>* AutoRegisterCreator_BSPathingSolution_BSTSmartPo
 {
     object->IBSTCreator<BSPathingSolution>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2275,7 +2272,7 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterFactory_scalar_deleting_dtor_B
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2298,7 +2295,7 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterPathing_scalar_deleting_dtor_B
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2322,7 +2319,7 @@ IBSTCreator<BSPathingSolution>* BSTDerivedCreator_BSPathingSolution_ScalarDeleti
 {
     creator->IBSTCreator<BSPathingSolution>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2344,7 +2341,7 @@ IBSTCreator<BSPathingSolution>* IBSTCreator_BSPathingSolution_ScalarDeletingDest
 {
     creator->IBSTCreator<BSPathingSolution>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2359,7 +2356,7 @@ void* BSVirtualPathingNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSVirtualPathingNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2519,7 +2516,7 @@ BSPathingSolution* BSPathingSolution_ctor(void* memory);  // BSPathingSolution's
 // engine heap for this creator.
 BSPathingSolution* Create(BSTDerivedCreator<BSPathingSolution, BSPathingSolution>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     if (memory) {
         return BSPathingSolution_ctor(memory);
     }
@@ -2540,7 +2537,7 @@ void BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy(void* unused,
 
     BSPathingSolution_dtor(apCreatedObject);
 
-    MemoryManager::Instance().Deallocate(apCreatedObject, false);
+    operator delete(apCreatedObject);
 }
 }   // namespace ns_BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy
 

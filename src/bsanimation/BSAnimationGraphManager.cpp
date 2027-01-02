@@ -45,6 +45,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141607a50  bsanimation/BSAnimationGraphManager.cpp:60
 namespace ns_BSAnimationGraphManager_ctor {
@@ -2055,7 +2056,7 @@ void* BSTObjectArena_scalar_deleting_dtor_BSFixedString(void* apArg1, int apArg2
     BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2070,7 +2071,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper(voi
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2084,7 +2085,7 @@ void* BSAnimationGraphManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimationGraphManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2112,7 +2113,7 @@ extern "C" void* BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deletin
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

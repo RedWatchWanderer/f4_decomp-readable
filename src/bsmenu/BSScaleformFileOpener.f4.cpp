@@ -11,7 +11,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142114720  bsmenu/BSScaleformFileOpener.cpp:168
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -594,7 +594,7 @@ namespace ScaleformFile
         {
             uint64_t ulread = 0;
             unsigned int uisize = arspStream->uiTotalSize;
-            void* pMemory = MemoryManager::Instance().Allocate(uisize + sizeof(FileData), 0, false);
+            void* pMemory = ourMalloc(uisize + sizeof(FileData));
             pResult = new (pMemory) FileData(uisize, aArgs.RealPath);
             arspStream->Read(pResult->GetBuffer(), uisize, ulread);
             arspStream->Close();
@@ -898,10 +898,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1139,10 +1136,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

@@ -949,6 +949,12 @@ bool CombatBehaviorContextGun::StartCharge() throw()
 
 // @f4 0x14088fd20  game/ai/combat/CombatBehaviorRangedGun.cpp:408
 namespace ns_CombatBehaviorContextGun_StopSuppression {
+struct CombatProjectileAimController
+{
+    char pad0[0x34];
+    uint32_t Flags; // +0x34
+};
+
 extern "C" void CombatAimController_ClearAim(void* self);
 
 class CombatProjectileAimController;
@@ -957,9 +963,9 @@ extern "C" void CombatBehaviorContextGun_StopSuppression(CombatBehaviorContextGu
 {
     void* p10 = self->spAimController;
     if (p10 != nullptr && self->spSuppressionAimController != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p10) + 0x34) &= 0xFFFFBFFFU;
+        reinterpret_cast<CombatProjectileAimController*>(p10)->Flags &= 0xFFFFBFFFU;
         void* p18 = self->spSuppressionAimController;
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p18) + 0x34) |= 2U;
+        reinterpret_cast<CombatProjectileAimController*>(p18)->Flags |= 2U;
         CombatAimController_ClearAim(p18);
         self->pCurrentAimController = self->spAimController;
     }
@@ -3599,9 +3605,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextGun(void* apThis)
 
 // @f4 0x140893fd0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextGun {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;

@@ -55,6 +55,7 @@
 #include "NiPointer.h"
 #include "shared/TESDataHandler.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -103,6 +104,7 @@
 #include "layout/ImageSpaceManager.h"
 #include "layout/NiTPrimitiveArray_ImageSpaceEffect.h"
 #include "layout/TESObjectREFR.h"
+#include "types/UI.h"
 
 // @f4 0x1405179d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -585,7 +587,7 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
 {
     const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value111 = *reinterpret_cast<const uint8_t*>(value41 + 0x248);
-    *reinterpret_cast<uint8_t*>(value41 + 0x248) = static_cast<uint8_t>(value111 == 0);
+    reinterpret_cast<UI*>(value41)->bMenuSystemVisible = static_cast<uint8_t>(value111 == 0);
     const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
@@ -878,15 +880,6 @@ class NiAVObject;
 
 
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-
 class NiObject : public NiRefObject
 {
 public:
@@ -962,10 +955,6 @@ public:
     uint8_t cMeshLODFadingLevel;
     uint8_t ucCurrentMeshLODLevel;
     uint8_t ucPreviousMeshLODLevel;
-};
-
-class NiCamera : public NiAVObject
-{
 };
 
 class BSSceneGraph
@@ -3268,10 +3257,6 @@ struct LOADED_CELL_DATA {
     ScatterTableLayout EmittanceSourceRefMap, EmittanceLightRefMap, MultiboundRefMap, RefMultiboundMap;
     BSTArray<NiNode*> PreCombinedA;
 };
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 class INTERIOR_DATA;
 class TESObjectLAND;
 class NavMeshArray;
@@ -3414,7 +3399,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int iFormID; // +0x14
 };
 
 struct TESObjectREFR
@@ -3527,7 +3512,7 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
         Script_pScopeRef = spref;
         Object2* value5 = (Object2*)spref;
         Console_SetTargetREFR(TESObjectREFR_GetHandle(spref, tmp3));
-        tmp4 = value5->m14;
+        tmp4 = value5->iFormID;
         Script_PutNumericIDInFloat(&tmp4, afReturnValue);
         value9 = (TESObjectREFR*)value5;
     }
@@ -6413,11 +6398,6 @@ extern "C" {
     extern char BSShaderManager_St[];
 }
 
-namespace Script_ParseParameters {
-    struct Params { int a; };
-}
-
-
 bool Script::ToggleTestLight(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
@@ -7324,11 +7304,7 @@ public:
     virtual void* IsNode();  // 4
 };
 
-// An animation sequence (only its state is used: nonzero while it plays).
-struct NiControllerSequence {
-    uint8_t pad00[0x68];  // 00
-    int32_t m_eState;        // 68
-};
+class NiControllerSequence;
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
 struct NiControllerManager {
@@ -8315,6 +8291,12 @@ bool Script_TestAllCellsFunction(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x1405247f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9832
 namespace ns_Script_RenderTestCellFunction {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 class PlayerCharacter;
 extern "C" PlayerCharacter* pPlayer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -8323,7 +8305,7 @@ extern "C" void ConsoleLog_PrintLine(void* self, const char* msg);
 
 extern "C" bool Script_RenderTestCellFunction()
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer) + 0xb8);
+    void* p = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
     if (p != nullptr) {
         TESObjectCELL_RenderTestCell(p, 0, 0);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "RenderTestCell complete. Check warnings file for more info.");
@@ -8347,28 +8329,8 @@ struct Unknown_MatrixRow {
 
 // src: PC_PDB_2019 NiMatrix3
 
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-
 // src: PC_PDB_2019 NiAVObject (the members this function reads)
 class NiTimeController;
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-    uint32_t m_uiRefCount;
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 class TESObjectCELL;
 
@@ -10632,9 +10594,7 @@ struct MobIterOperator {
     uint32_t eType;
 };
 
-struct SCRIPT_PARAMETER {
-    const void* data[3];
-};
+struct SCRIPT_PARAMETER;
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 class PlayerCharacter;
@@ -15928,7 +15888,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     ConsoleLog_PrintLine(rcx, rdx);
     void* rbx = details.pString;
     if (rbx != nullptr) {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
     return true;
 }
@@ -16264,13 +16224,6 @@ struct __declspec(align(16)) NiPoint3A
     float x;
     float y;
     float z;
-};
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    BaseObject* pObjectReference;
 };
 
 class TESFileArray;

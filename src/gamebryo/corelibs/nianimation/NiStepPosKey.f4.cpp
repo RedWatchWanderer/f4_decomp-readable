@@ -4,6 +4,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x141c51450  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:139
@@ -27,7 +28,7 @@ public:
 	// Carves a block for a key array out of the engine heap.
 	static void* AllocateKeyArray(UPInt size)
 	{
-		return ::MemoryManager::Instance().Allocate(size, 0, false);
+		return operator new[](size);
 	}
 };
 
@@ -78,11 +79,6 @@ NiAnimationKey* NiStepPosKey::CreateFromStream(NiStream& stream, unsigned int ui
 // src: PDB 1.10.155 name NiStepPosKey::CreateArray.
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;
@@ -119,14 +115,6 @@ public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
 
-    static void* operator new[](unsigned __int64 uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
-    static void operator delete[](void* pvMem)
-    {
-        MemoryManager::Instance().Deallocate(pvMem, false);
-    }
 
     static bool OkayToInsert(float fTime, const NiAnimationKey* pkKeys, unsigned int uiNumKeys,
         unsigned int& uiInsertAt, unsigned char ucSize);

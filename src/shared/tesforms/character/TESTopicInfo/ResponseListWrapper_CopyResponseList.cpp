@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14061f190
 // Shared/TESForms/Character/TESTopicInfo.cpp
@@ -25,11 +25,6 @@ public:
 
     TESResponse* pHead; // 0x00
 };
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // Runs the enclosed code in a memory context and restores the thread's previous
 // context on the way out.

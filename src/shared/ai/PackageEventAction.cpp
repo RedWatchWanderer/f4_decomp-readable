@@ -16,10 +16,6 @@
 
 // @f4 0x140725120  shared/ai/PackageEventAction.cpp:55
 namespace ns_PackageEventAction_ctor {
-struct BGSTopicSubtypeUnion
-{
-	char data[0x8];
-};
 
 struct PackageEventAction
 {

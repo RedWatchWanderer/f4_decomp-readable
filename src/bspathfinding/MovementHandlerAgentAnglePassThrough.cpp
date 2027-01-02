@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142547f30  bspathfinding/MovementHandlerAgentAnglePassThrough.cpp:23
 namespace ns_MovementHandlerAgentAnglePassThrough_ctor {
@@ -306,7 +306,7 @@ namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentAngleP
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 template <class Agent>
@@ -346,7 +346,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -369,7 +369,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -392,7 +392,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAnglePassThrou
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -406,7 +406,7 @@ void* MovementHandlerAgentAnglePassThrough_scalar_deleting_dtor(void* apArg1, in
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -432,7 +432,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentAnglePassThrough* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentAnglePassThrough)
 MovementHandlerAgentAnglePassThrough* CreateMovementHandlerAgentAnglePassThrough()
 {
-    MovementHandlerAgentAnglePassThrough* object = static_cast<MovementHandlerAgentAnglePassThrough*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentAnglePassThrough), 0, false));
+    MovementHandlerAgentAnglePassThrough* object = static_cast<MovementHandlerAgentAnglePassThrough*>(operator new(sizeof(MovementHandlerAgentAnglePassThrough)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentAnglePassThrough_vftable_MovementAgent;

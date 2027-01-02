@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiLinColorKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 
@@ -20,11 +20,6 @@ public:
     NiColorA m_kColor;
     NiLinColorKey() throw() {}
     ~NiLinColorKey() throw() {}
-
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static NiAnimationKey* CreateArray(unsigned int uiNumKeys) throw();
 };

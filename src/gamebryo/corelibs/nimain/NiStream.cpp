@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <cstring>
 #include "NiObject.h"
@@ -1427,12 +1428,7 @@ struct StreamObjectGroups
 // src: reasoned name from the stream's object-to-link-ID map
 class RegisteredObjectMap
 {
-    struct Entry
-    {
-        Entry* next;
-        const NiObject* object;
-        uint32_t linkID;
-    };
+    struct Entry;
 
     virtual ~RegisteredObjectMap();
     uint32_t bucketCount;
@@ -1669,13 +1665,6 @@ struct NiObject {
     virtual void SaveBinary(NiStream* stream);
 
     long m_uiRefCount;
-};
-
-struct NiBinaryStream {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual uint64_t GetPosition();
 };
 
 struct ObjectSizes {
@@ -2512,17 +2501,7 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
 }   // namespace ns_NiStream_SaveObjectGroups
 
 // @f4 0x141bbca80  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
-struct Stream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
-	virtual void F5();
-	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-};
+struct Stream;
 
 void NiBinaryStreamSave_bool(Stream* os, const void* pValue, unsigned int uiNumEls)
 {
@@ -3643,7 +3622,7 @@ void* NiTArray_scalar_deleting_dtor_NiStream(ArrayObject* self, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3669,7 +3648,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface(NiTLargeArray_unsign
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3695,7 +3674,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiPointer(NiTLargeArray* self, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3721,7 +3700,7 @@ void* NiTLargeArray_scalar_deleting_dtor_BSFixedString(NiTLargeArray_BSFixedStri
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3747,7 +3726,7 @@ void* NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor(NiTLargeObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3773,7 +3752,7 @@ void* NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor(NiTLargeObjectArray
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3799,7 +3778,7 @@ void* NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor(NiTLargePrimitive
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3831,7 +3810,7 @@ NiTMapBase* NiTMapBase::NiTMapBase_scalar_deleting_dtor_ushort(uint32_t flags)
     NiFree_NiMemoryDefines(m_ppkHashTable);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3859,7 +3838,7 @@ void* NiTMapBase_scalar_deleting_dtor_char_NiObject(NiTMapBase* apArg1, int apAr
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3887,7 +3866,7 @@ void* NiTMapBase_scalar_deleting_dtor_NiTPointerAllocator_NiObject(NiTMapBase* a
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3918,7 +3897,7 @@ void* NiTPointerMap_char_unsigned_short_scalar_deleting_dtor(NiTPointerMap_char_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3949,7 +3928,7 @@ void* NiTPointerMap_char_NiObject_cdecl_void_scalar_deleting_dtor(NiTPointerMap_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3983,7 +3962,7 @@ void* NiTPointerMap_NiObject_unsigned_int_scalar_deleting_dtor(NiTMap* self, uns
     NiFree(self->m_pData);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4008,7 +3987,7 @@ void* NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor(ArrayO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4027,7 +4006,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<unsigned short>* object, unsi
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4047,7 +4026,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<NiObject* (*)()>* object, uns
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4067,7 +4046,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, u
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4089,7 +4068,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, N
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4107,7 +4086,7 @@ void* ScalarDeletingDestructor(NiStream* object, unsigned int flags)
 {
     NiStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4534,7 +4513,7 @@ void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 namespace ns_NiTNewInterface_BSFixedString_Deallocate {
 inline void Free_141bbe410(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* pArray)
@@ -5630,11 +5609,7 @@ uint32_t NiTArray_SetAtGrow_NiStream(NiTArray* object, uint32_t uiIndex, void* e
 
 // @f4 0x141bbf470  gamebryo/corelibs/nimain/NiTLargeArray.inl:185
 namespace ns_NiTLargeArray_SetAtGrow {
-// A slot of the sparse array: one reference-counted pointer.
-struct Slot
-{
-    void* m_pObject;  // 0x00
-};
+struct Slot;
 
 // The sparse slot array; only the fields this wrapper touches are modelled.
 struct NiTLargeArray

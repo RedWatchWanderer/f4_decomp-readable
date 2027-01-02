@@ -18,7 +18,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140073520  shared/magic/EnchantmentItem.cpp:51
 namespace ns_EnchantmentItem_dtor {
@@ -1364,7 +1364,7 @@ ConcreteFormFactory<EnchantmentItem, 24>* ConcreteFormFactory_EnchantmentItem_24
 {
     object->ConcreteFormFactory<EnchantmentItem, 24>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1395,7 +1395,7 @@ ConcreteFormFactory<EnchantmentItem, 24>* ConcreteObjectFormFactory_EnchantmentI
 {
     object->ConcreteFormFactory<EnchantmentItem, 24>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1435,7 +1435,7 @@ EnchantmentItem* EnchantmentItem_ScalarDeletingDestructor(EnchantmentItem* objec
     MagicItem_RemoveAllEffects(object);
     MagicItem_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1475,7 +1475,7 @@ EnchantmentItem* ConcreteFormFactory<EnchantmentItem, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t formSize = 0x100;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return EnchantmentItem_ctor(storage);
     }

@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ChainNode.h"
 #include "shared/ChainTable.h"
 #include "shared/FixedStr.h"
@@ -1941,73 +1942,6 @@ namespace BSScript
         };
     }
 
-    class IVirtualMachine
-    {
-    public:
-        virtual ~IVirtualMachine();
-        virtual void SetLoader();
-        virtual void SetLinkedCallback();
-        virtual void Update();
-        virtual void UpdateTasklets();
-        virtual void SetOverstressed();
-        virtual void IsCompletelyFrozen();
-        virtual void RegisterObjectType();
-        virtual void Unk08();
-        virtual void Unk09();
-        virtual void Unk0A();
-        virtual void Unk0B();
-        virtual void GetTypeIDForScriptObject();
-        virtual void GetScriptObjectsWithATypeID();
-        virtual void GetParentNativeType();
-        virtual void TypeIsValid();
-        virtual void ReloadType();
-        virtual void TasksToJobs();
-        virtual void CalculateFullReloadList();
-        virtual void GetScriptStructType();
-        virtual void GetScriptStructTypeNoLoad();
-        virtual void GetChildStructTypes();
-        virtual void Unk16();
-        virtual void Unk17();
-        virtual void CreateStruct();
-        virtual void Unk19();
-        virtual void Unk1A();
-        virtual void BindNativeMethod();
-        virtual void Unk1C();
-        virtual void Unk1D();
-        virtual void ForEachBoundObject();
-        virtual void FindBoundObject();
-        virtual void MoveBoundObjects();
-        virtual void ResetAllBoundObjects();
-        virtual void CastObject();
-        virtual void SetPropertyValue();
-        virtual void GetPropertyValue();
-        virtual void Unk25();
-        virtual void Unk26();
-        virtual void HandleImplementsEvent();
-        virtual void AddEventRelay();
-        virtual void RemoveEventRelay();
-        virtual void RemoveAllEventRelays();
-        virtual void SendEvent();
-        virtual void DispatchStaticCall();
-        virtual void Unk2D();
-        virtual void Unk2E();
-        virtual void DispatchUnboundMethodCall();
-        virtual void IsWaitingOnLatent();
-        virtual void ReturnFromLatent();
-        virtual void GetErrorLogger();
-        virtual void Unk33();
-        virtual void Unk34();
-        virtual void Unk35();
-        virtual void Unk36();
-        virtual void GetSavePatcherInterface();
-        virtual void RegisterForLogEvent();
-        virtual void UnregisterForLogEvent();
-        virtual void RegisterForStatsEvent();
-        virtual void UnregisterForStatsEvent();
-        virtual void Unk3C();
-        virtual void PostError(const ICachedErrorMessage& arMessage, ErrorLogger::Severity aeSeverity) const;    // 0x3d
-    };
-
     class IVMSaveLoadInterface
     {
     public:
@@ -2614,7 +2548,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -4175,7 +4109,7 @@ public:
         T* released = pPtr;
         if (released && released->DecRef() == 0) {
             released->~T();
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
         }
     }
 
@@ -5447,7 +5381,7 @@ void* BSTEventSink<LooksMenuEvent>::BSTEventSink_LooksMenuEvent_scalar_deleting_
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -5472,7 +5406,7 @@ void* BSTEventSink<TutorialEvent>::BSTEventSink_TutorialEvent_scalar_deleting_dt
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -5494,7 +5428,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     pNext = nullptr;
     BSTScatterTableDefaultKVStorage_dtor_EventRegistrationObjectList(this);
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5520,7 +5454,7 @@ CachedErrorMessageImpl_4cddb4c3* CachedErrorMessageImpl_4cddb4c3::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5546,7 +5480,7 @@ CachedErrorMessageImpl_87334e7a* CachedErrorMessageImpl_87334e7a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5572,7 +5506,7 @@ CachedErrorMessageImpl_911f8ecd* CachedErrorMessageImpl_911f8ecd::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5598,7 +5532,7 @@ CachedErrorMessageImpl_cf9010ab* CachedErrorMessageImpl_cf9010ab::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5690,7 +5624,7 @@ void* GameScript_Internal_EventRegistrationObjectList_scalar_deleting_dtor(Event
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5705,7 +5639,7 @@ void* GameScript_MenuEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_MenuEventHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

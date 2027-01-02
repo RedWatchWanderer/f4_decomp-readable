@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiRotKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44840  gamebryo/corelibs/nianimation/NiRotData.cpp:108
 
@@ -49,9 +49,5 @@ public:
 NiObject* NiRotData::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiRotData), 0, false);
-    if (memory) {
-        return new (memory) NiRotData;
-    }
-    return 0;
+    return new NiRotData;
 }

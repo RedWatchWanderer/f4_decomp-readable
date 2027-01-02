@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -45,6 +46,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "TESForm.h"
 
 // @f4 0x14016c090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -736,15 +738,15 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(lambda_e7548c45* self,int64_t *arEquippedItem)
 {
-  const lambda_d652fd56* value1;
+  const lambda_d652fd56* functor;
   uint64_t value2;
 
   arEquippedItem = (int64_t *)*arEquippedItem;
-  if (*(char *)((int64_t)arEquippedItem + 0x1a) == *(char *)self->aeFormType) {
-    value1 = self->arFunctor->arFunctor;
-    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1->arTag));
-    *(uint64_t *)value1->psound = value2;
-    return *(int64_t *)value1->psound == 0;
+  if (reinterpret_cast<char&>(reinterpret_cast<TESForm*>(arEquippedItem)->cFormType) == *(char *)self->aeFormType) {
+    functor = self->arFunctor->arFunctor;
+    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(functor->arTag));
+    *(uint64_t *)functor->psound = value2;
+    return *(int64_t *)functor->psound == 0;
   }
   return true;
 }
@@ -1576,8 +1578,8 @@ struct Cls {
 
 struct Entry {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
@@ -1585,14 +1587,14 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
-                pentry->unk10 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                RefCounted* rbx = static_cast<RefCounted*>(pentry->Value);
+                pentry->pNext = nullptr;
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&rbx->refCount) == 0) {
                         BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-                        MemoryManager::Instance().Deallocate(rbx, false);
+                        operator delete(rbx);
                     }
                 }
                 BSFixedString_dtor(pentry);
@@ -1601,7 +1603,7 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -1680,7 +1682,7 @@ void ClearFormTable(FormTable* table, const void* aFunctor, bool abFreeMemory)
 
         if (abFreeMemory) {
             FormTableEntry* entries = table->entries;
-            MemoryManager::Instance().Deallocate(entries, false);
+            ourFree(entries);
             table->capacity = 0;
             table->entries = nullptr;
         }
@@ -2438,7 +2440,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_RefAnimSounds(void* object, uint
     BSTScatterTableEntry_dtor_RefAnimSounds(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2454,7 +2456,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AnimSoundEntry(void* object, uin
     BSTScatterTableEntry_dtor_AnimSoundEntry(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2469,7 +2471,7 @@ void* AnimSoundEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2486,7 +2488,7 @@ void* RefAnimSounds_scalar_deleting_dtor(void* self, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_AnimSoundEntry(static_cast<uint8_t*>(self) + 8, BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, 1);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2510,7 +2512,7 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnony
 // Allocates the entry block for count entries.
 void* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RefAnimSounds(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RefAnimSounds
 
@@ -2532,7 +2534,7 @@ struct BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPoi
 // Allocates the entry block for count entries.
 void* BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_AnimSoundEntry(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimSoundEntry
 
@@ -2540,7 +2542,7 @@ void* BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPoin
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds {
 void BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds
 
@@ -2548,7 +2550,7 @@ void BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds(void*, void* apBlock)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry {
 void BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry
 
@@ -2848,7 +2850,7 @@ void BSTScatterTableBase_Rehash_RefAnimSounds(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2868,7 +2870,7 @@ void BSTScatterTableBase_Rehash_RefAnimSounds(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_RefAnimSounds
@@ -2898,7 +2900,7 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2918,7 +2920,7 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AnimSoundEntry

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <string.h>
@@ -161,14 +162,7 @@ namespace BSResource
 
 namespace BSExternalAudioIO
 {
-    // src: PDB 1.10.155 (base class, members at their offsets, the size, 0x18)
-    struct ExternalLoad : public BSIntrusiveRefCounted
-    {
-        unsigned int uiBufferSize;
-        unsigned int uiSourceSize;
-        unsigned int uiStreamOffset;
-        void* pBuffer;
-    };
+    struct ExternalLoad;
 }
 
 
@@ -258,17 +252,7 @@ public:
         unsigned char* pbBuffer;
     };
 
-    struct StreamPacket : public BSIntrusiveRefCounted
-    {
-        unsigned int uiPlaybackBufferUtilization;
-        unsigned int uiDataOffset;
-        unsigned int uiFlags;
-        unsigned int uiReleasesQueued;
-        unsigned int uiSubmitOrdinal;
-        unsigned int pDPDSPackets[70];
-        unsigned char pPlaybackBuffer[65536];
-        unsigned char unknown10130[0x28];
-    };
+    struct StreamPacket;
 
     BSXAudio2DataSrc(const BSXAudio2DataSrc&);
     BSXAudio2DataSrc();
@@ -305,7 +289,7 @@ void BSXAudio2DataSrc::ReleaseStreamPacket(StreamPacket* apPacket)
     if (PacketPool.size >= 8)
     {
         if (apPacket)
-            MemoryManager::Instance().Deallocate(apPacket, false);
+            operator delete(apPacket);
     }
     else
     {
@@ -1380,7 +1364,7 @@ void* BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor(XAudio2DataSrc* pSour
 {
     pSource->XAudio2DataSrc::~XAudio2DataSrc();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pSource, false);
+        operator delete(pSource);
     return pSource;
 }
 }   // namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor

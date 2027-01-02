@@ -710,7 +710,7 @@ extern "C" float BSFadeNode_fLODFadeOutActorMult;
 
 struct Cls {
     uint8_t unk00[0xb8];
-    void* unk_b8;
+    void* pParentCell;
 };
 
 struct Cls2 {
@@ -740,7 +740,7 @@ extern "C" void Main_OnIdle_ScaleLOD()
     void* g = pPlayer;
     if (g != nullptr) {
         Cls* obj = static_cast<Cls*>(g);
-        void* c = obj->unk_b8;
+        void* c = obj->pParentCell;
         if (c != nullptr) {
             Cls2* c2 = static_cast<Cls2*>(c);
             if ((c2->flags & 1) != 0) {
@@ -1224,6 +1224,12 @@ void Main_OnIdle_PostThreadsProcess()
 
 // @f4 0x140d3b4e0  game/misc/Main.cpp:4832
 namespace ns_Main_UpdateNonRenderSafeAITasks {
+struct ShadowSceneNode
+{
+    char pad0[0x238];
+    void* pBSPortalGraph; // +0x238
+};
+
 extern "C" void TaskQueueInterface_ProcessQueues(void* self, float value, uint32_t count);
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" void BGSStoryEventManager_ProcessEvents(void* self);
@@ -1262,7 +1268,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
     TESObjectCELL_PerformQueuedLoadedRefArrayOperations();
     BGSGrassManager_ProcessAttachQueue(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
     void* p = BSShaderManager_St;
-    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x238);
+    void* q = reinterpret_cast<ShadowSceneNode*>(p)->pBSPortalGraph;
     if (q != nullptr) {
         BSPortalGraph_ProcessQueue(q);
     }
@@ -1402,6 +1408,14 @@ void Main::Main_HandlePlayerWaitSleep(double afDelta) {
 
 // @f4 0x140d3bf50  game/misc/Main.cpp:4452
 namespace ns_Main_StartOfFrameUpdate {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    uint8_t* pParentCell; // +0xB8
+    char padC0[0x10];
+    float data_Location_x; // +0xD0
+};
+
 class BSSystemUtility;
 class IMessageBoxCallback;
 class Main;
@@ -1456,8 +1470,8 @@ void Main::StartOfFrameUpdate()
 
     if (Main_bGameDataLoaded != '\0') {
         struct { float f0; float f1; float f2; } point;
-        this_00 = *(uint8_t **)(pPlayer + 0xb8);
-        point.f0 = *(float *)(pPlayer + 0xd0);
+        this_00 = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
+        point.f0 = reinterpret_cast<PlayerCharacter*>(pPlayer)->data_Location_x;
         point.f1 = *(float *)(pPlayer + 0xd4);
         point.f2 = *(float *)(pPlayer + 0xd8);
         if ((this_00 != nullptr) && ((this_00[0x40] & 1) == 0)) {
@@ -3215,7 +3229,7 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
 {
     NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(apObject);
     NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arDelta);
-    float v1004;
+    float translateX;
     float v1005;
     float v1006;
     float v1009;
@@ -3230,11 +3244,11 @@ void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
     unsigned int v1074;
     __int64 v1084;
     if (apObject != (__int64)0) {
-        v1004 = pNiAVObject->m_kWorld.m_Translate.x;
+        translateX = pNiAVObject->m_kWorld.m_Translate.x;
         v1005 = pNiPoint3->y;
         v1006 = pNiPoint3->z;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1009 = v1004 + pNiPoint3->x;
+        v1009 = translateX + pNiPoint3->x;
         v1010 = v1005 + pNiAVObject->m_kWorld.m_Translate.y;
         v1011 = v1006 + pNiAVObject->m_kWorld.m_Translate.z;
         Help_1(apObject, v1009, v1010, v1011, v1012);
@@ -8536,10 +8550,7 @@ void HelpMessageManager_Data_dtor(char* self)
 
 // @f4 0x140d48170
 namespace ns_MovementControllerActiveSetDescription_Description_dtor {
-struct Description {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Description;
 
 void BSFixedString_dtor(Description* obj);
 
@@ -10117,9 +10128,9 @@ struct Data;
 struct Data
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char strEvent; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char strMsg; // +0x10
     uint8_t pad11[0x7];
     void* strContext; // +0x18
 };
@@ -10129,8 +10140,8 @@ void* BSFixedString_dtor(void*);
 void* HelpMessageManager_Data_scalar_deleting_dtor(Data* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->strContext);
-    BSFixedString_dtor(&apArg1->m10);
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->strMsg);
+    BSFixedString_dtor(&apArg1->strEvent);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);
@@ -10781,7 +10792,7 @@ struct SubtitleManager;
 struct SubtitleManager
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char SubtitlePriorityArray; // +0x8
     uint8_t pad9[0x1f];
     unsigned char SubtitleDisplayData[0x28]; // +0x28
 };
@@ -10793,7 +10804,7 @@ void* BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(void*, int);
 void* SubtitleManager_scalar_deleting_dtor(SubtitleManager* apArg1, int apArg2)
 {
     BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(apArg1->SubtitleDisplayData, apArg2);
-    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->SubtitlePriorityArray);
     BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
     if ((apArg2 & 1) != 0)
     {

@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140046f80  shared/formcomponents/BGSAttachParentArray.cpp:124
 class BGSKeyword;
@@ -111,7 +112,7 @@ void BGSAttachParentArray::SetParentGroupNumber(BGSKeyword *apParent,
   table.Get(this, pgroupA);
   if (auiGroupID) {
     if (!pgroupA) {
-      void *mem = MemoryManager::Instance().Allocate(sizeof(ParentGroups), 0, false);
+      void *mem = operator new(sizeof(ParentGroups));
       pgroupA = mem ? new (mem) ParentGroups : 0;
       ParentGroups *value = pgroupA;
       const BGSAttachParentArray *key = this;

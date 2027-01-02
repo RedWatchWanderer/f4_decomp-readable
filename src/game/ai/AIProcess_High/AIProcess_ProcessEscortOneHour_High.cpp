@@ -15,18 +15,12 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSSpinLock.h"
 #include "AITimer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "shared/TESPackageData.h"
 #include "types/BGSListForm.h"
 #include "types/ActorPackageData.h"
 #include "types/CachedValues.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class Actor;
 class PlayerCharacter;

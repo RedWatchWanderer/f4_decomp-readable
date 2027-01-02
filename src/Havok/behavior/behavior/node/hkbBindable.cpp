@@ -22,9 +22,7 @@ void hkbBindable_collectBindables(void* arg, TargetObject* target)
 namespace ns_hkbBindable_copyVariablesToMembers {
 class hkbBehaviorGraph;
 class hkbBindable;
-struct hkbSyncVariableSetup {
-  char m_data[0x50];
-};
+struct hkbSyncVariableSetup;
 
 class hkbVariableBindingSet : public hkReferencedObject {
 public:
@@ -385,6 +383,12 @@ template void hkArrayBase<hkbBindable*>::_optimizeCapacity(hkMemoryAllocator&, i
 template void hkArrayBase<hkbBindable*>::_pushBack(hkMemoryAllocator&, hkbBindable* const&);
 
 // @f4 0x1418bb260  Havok/behavior/behavior/node/hkbBindable.inl:74
+struct hkbVariableBindingSet
+{
+    char pad0[0x25];
+    char m_initializedOffsets; // +0x25
+};
+
 extern void hkbVariableBindingSet_copyVariableToEnable(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
@@ -395,7 +399,7 @@ void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVar
   int64_t index;
 
   if (pHkbVariableBindingSet->m_indexOfBindingToEnable != -1) {
-    if (*(char *)(variableBindingSet + 0x25) == '\0') {
+    if (reinterpret_cast<hkbVariableBindingSet*>(variableBindingSet)->m_initializedOffsets == '\0') {
       if (0 < (int)reinterpret_cast<uint32_t&>(pHkbVariableBindingSet->m_bindings_m_size)) {
         index = 0;
         value1 = (uint64_t)reinterpret_cast<uint32_t&>(pHkbVariableBindingSet->m_bindings_m_size);
@@ -405,7 +409,7 @@ void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVar
           --value1;
         } while (value1 != 0);
       }
-      *(uint8_t *)(variableBindingSet + 0x25) = 1;
+      reinterpret_cast<hkbVariableBindingSet*>(variableBindingSet)->m_initializedOffsets = 1;
     }
     hkbVariableBindingSet_copyVariableToEnable((uint64_t)(variableBindingSet), syncVariableSetup, bindable, rootBehavior);
   }

@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include <type_traits>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "NiPointer.h"
@@ -51,15 +51,7 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -689,15 +681,7 @@ bool bhkNPCollisionObject::GetTransform(hkTransformf& arTransf) const
 
 // @f4 0x141d81170  bshavok/bhkNPCollisionObject.cpp:67
 namespace ns_bhkNPCollisionObject_UpdateWorldData {
-// Scene-graph side (NetImmerse). Layouts as used by this function.
-class NiUpdateData {
-public:
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
+class NiUpdateData;
 
 class __declspec(align(16)) NiMatrix3 {
 public:

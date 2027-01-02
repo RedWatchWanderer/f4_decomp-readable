@@ -1,7 +1,7 @@
 // Functions of shared/pathfinding/searches/PathingRequestLOS in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -625,7 +625,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -643,7 +643,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -661,7 +661,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -685,7 +685,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestLOS_ScalarDeletin
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -699,7 +699,7 @@ void* PathingRequestLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequestLOS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -728,7 +728,7 @@ PathingRequestLOS* BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Creat
     const int initialized = 2;
 
     const size_t objectSize = 0x178;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestLOS_ctor(storage);
     }

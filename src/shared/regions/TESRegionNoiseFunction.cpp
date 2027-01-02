@@ -6,7 +6,7 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPoint2.h"
 #include "types/TESRegionPoint.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402933e0  shared/regions/TESRegionNoiseFunction.cpp:222
 namespace ns_TESRegionNoiseFunction_SmoothedNoise {
@@ -370,7 +370,7 @@ void* TESRegionNoiseFunction_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

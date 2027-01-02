@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <ctype.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
@@ -727,7 +727,7 @@ void SPECIALMenu_VirtualKeyboardUserCancelled(void* apData)
 namespace ns_SPECIALMenu_UpdateMenu {
 struct Movie;
 struct Scaleform_GFx_Value;
-struct ObjectInterface { void* methods; Movie* movie; };
+struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Scaleform_GFx_Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Scaleform_GFx_Value*, void*);
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, Scaleform_GFx_Value*);
@@ -1223,7 +1223,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* sou
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_14(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -1343,7 +1343,7 @@ void* ScalarDeletingDestructor(nsSPECIALMenu::ConfirmResetPointsCallback* object
 {
     object->nsSPECIALMenu::ConfirmResetPointsCallback::~ConfirmResetPointsCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

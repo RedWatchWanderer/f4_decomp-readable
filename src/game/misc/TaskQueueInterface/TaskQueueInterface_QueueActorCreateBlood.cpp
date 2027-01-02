@@ -2,7 +2,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -61,8 +61,7 @@ void TaskQueueInterface::QueueActorCreateBlood(TESObjectREFR* apTarget, const Hi
     if (apTarget) {
         _InterlockedIncrement(&apTarget->m_uiRefCount);
     }
-    void* mem = MemoryManager::Instance().Allocate(0xe0, 0, false);
-    HitData* copy = mem ? new (mem) HitData(arHitData) : 0;
+    HitData* copy = new HitData(arHitData);
     task.hitData = copy;
 
     if (TaskQueueInterface_bActive) {

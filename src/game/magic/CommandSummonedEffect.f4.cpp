@@ -32,11 +32,6 @@ public:
 template <class Handle>
 class BSPointerHandleManager {
 public:
-    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
 };
 
 

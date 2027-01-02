@@ -7,6 +7,7 @@
 #include "BSExtraData.h"
 #include "types/BGSScene.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14008ba70  shared/extradata/ExtraDataList.cpp:8375
 namespace ns_ExtraDataList_RemoveRunOnceDayPackage {
@@ -29,8 +30,6 @@ class TESPackage;
 
 // src: PC_PDB_2019 (struct name).  Reasoned field.
 struct RunOncePackage {
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
-
     TESPackage* pPackage;  // 00
 };
 
@@ -41,7 +40,7 @@ void BSSimpleList_RunOncePackage_dtor(BSSimpleList<RunOncePackage*>* apNode);
 static __forceinline void DeleteNode(BSSimpleList<RunOncePackage*>* apNode)
 {
     BSSimpleList_RunOncePackage_dtor(apNode);
-    MemoryManager::Instance().Deallocate(apNode, false);
+    operator delete(apNode);
 }
 
 // BSSimpleList<T>::Remove, inlined.
@@ -125,33 +124,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
-
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class BSPointerHandle_TESObjectREFR {
 public:
@@ -172,7 +144,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -365,7 +336,7 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
                 plist->m_item = pNext->m_item;
                 pNext->m_pkNext = nullptr;
                 BSSimpleList_REF_ACTIVATE_DATA_dtor(pNext);
-                MemoryManager::Instance().Deallocate(pNext, false);
+                operator delete(pNext);
             } else {
                 plist->m_item = nullptr;
             }
@@ -401,33 +372,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
-
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class ObjectRefHandle {
 public:
@@ -448,7 +392,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -515,7 +458,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;

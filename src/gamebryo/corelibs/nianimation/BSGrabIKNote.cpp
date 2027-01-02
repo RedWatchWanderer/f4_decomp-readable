@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/BSGrabIKNote in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
@@ -125,7 +125,6 @@ namespace ns_BSGrabIKNote_CreateClone {
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 
@@ -378,13 +377,7 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* is, uint64_t a
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
+class NiStream;
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -573,7 +566,7 @@ void* BSGrabIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNote_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

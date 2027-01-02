@@ -20,6 +20,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiTFlags_unsigned_int64.h"
 #include "shared/bscoremath.h"
+#include "types/BSFadeNode.h"
 
 // @f4 0x1400b7e30  shared/extradata/ExtraDataObjects.cpp:523
 struct ObjectReference;
@@ -393,7 +394,7 @@ extern unsigned char real_3f800000[];
 
 unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedArrows3D_DataItem* self)
 {
-    NiAVObject* v1002;
+    NiAVObject* arrow3D;
     __int64 flags;
     __int64 v1001;
     __int64 v1004;
@@ -403,16 +404,16 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
     {
     unsigned char t2;
     unsigned char t6;
-    v1002 = self->spArrow3D.m_pObject;
-    if (v1002 != (__int64)0) {
+    arrow3D = self->spArrow3D.m_pObject;
+    if (arrow3D != (__int64)0) {
         __int64 v1018;
-          flags = *(unsigned int*)(&v1002->m_uFlags);
+          flags = *(unsigned int*)(&arrow3D->m_uFlags);
         v1001 = (__int64)((unsigned __int64)(flags) >> (unsigned char)14);
         t2 = (unsigned char)((unsigned char)(v1001) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             {
                   __int64& v1004_in1 = v1004;
-                  NiAVObject* v1002_in1 = v1002;
+                  NiAVObject* v1002_in1 = arrow3D;
                   __int64& v1001_in1 = v1001;
                   v1004_in1 = *(__int64*)((char*)(v1002_in1));
                   v1001_in1 = ((NiObject*)(v1002_in1))->IsFadeNode();
@@ -422,7 +423,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
                 v1018 = (__int64)((unsigned __int64)(v1017) >> (unsigned char)38);
                 t6 = (unsigned char)((unsigned char)(v1018) & (unsigned char)1);
                 if (t6 == (unsigned char)0) {
-                    v1019 = *(float*)((char*)(v1001) + 416);
+                    v1019 = reinterpret_cast<BSFadeNode*>(v1001)->fCurrentFade;
                     if (v1019 <= (float)0) goto LocalL;
                     if (v1019 >= *(float*)real_3f800000) goto LocalL;
                 }

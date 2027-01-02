@@ -3352,44 +3352,6 @@ namespace hclNSBoneSpaceDeformer
 		}
 	};
 
-	struct UnpackedBlockData
-	{
-		const hkVector4f* m_currentUnpacked;
-
-		__forceinline UnpackedBlockData(const hkVector4f* unpacked) : m_currentUnpacked(unpacked) {}
-		__forceinline void next() { ++m_currentUnpacked; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& blendData)
-		{
-			blendData.m_component = *m_currentUnpacked;
-		}
-	};
-
-	struct SIMDComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline SIMDComponent(const hclVectorBuffer& buffer, unsigned short, unsigned short)
-			: m_vectorBuffer(buffer) {}
-
-		__forceinline void store(unsigned int vertexIndex, VertexData& vertexData) const
-		{
-			*hkAddByteOffset(static_cast<hkVector4f*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride) = vertexData.m_blendValue;
-		}
-
-		__forceinline void store(unsigned int vertexIndex, BlendData& blendData) const
-		{
-			*hkAddByteOffset(static_cast<hkVector4f*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride) = blendData.m_component;
-		}
-
-		__forceinline void store(unsigned int vertexIndex, const hkVector4f& v) const
-		{
-			*hkAddByteOffset(static_cast<hkVector4f*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride) = v;
-		}
-
-		__forceinline void nextBatch() {}
-	};
-
 	struct FloatComponent : public BaseComponent
 	{
 		const hclVectorBuffer& m_vectorBuffer;
@@ -3817,19 +3779,6 @@ namespace hclNSBoneSpaceDeformer
 		}
 	};
 
-	struct UnpackedBlockData
-	{
-		const hkVector4f* m_currentUnpacked;
-
-		__forceinline UnpackedBlockData(const hkVector4f* unpacked) : m_currentUnpacked(unpacked) {}
-		__forceinline void next() { ++m_currentUnpacked; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& blendData)
-		{
-			blendData.m_component = *m_currentUnpacked;
-		}
-	};
-
 	struct SIMDComponent : public BaseComponent
 	{
 		const hclVectorBuffer& m_vectorBuffer;
@@ -3855,30 +3804,6 @@ namespace hclNSBoneSpaceDeformer
 		__forceinline void nextBatch() {}
 	};
 
-	struct FloatComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline FloatComponent(const hclVectorBuffer& buffer, unsigned short, unsigned short)
-			: m_vectorBuffer(buffer) {}
-
-		__forceinline void store(unsigned int vertexIndex, VertexData& vertexData) const
-		{
-			vertexData.m_blendValue.store<3, HK_IO_NATIVE_ALIGNED>(hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride));
-		}
-
-		__forceinline void store(unsigned int vertexIndex, BlendData& blendData) const
-		{
-			blendData.m_component.store<3, HK_IO_NATIVE_ALIGNED>(hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride));
-		}
-
-		__forceinline void store(unsigned int vertexIndex, const hkVector4f& v) const
-		{
-			v.store<3, HK_IO_NATIVE_ALIGNED>(hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride));
-		}
-
-		__forceinline void nextBatch() {}
-	};
 }
 
 class hclBoneSpaceDeformer
@@ -4279,19 +4204,6 @@ namespace hclNSBoneSpaceDeformer
 		__forceinline void unpack(BaseComponent::BlendData& blendData)
 		{
 			m_currentPacked->unpack(blendData.m_component);
-		}
-	};
-
-	struct UnpackedBlockData
-	{
-		const hkVector4f* m_currentUnpacked;
-
-		__forceinline UnpackedBlockData(const hkVector4f* unpacked) : m_currentUnpacked(unpacked) {}
-		__forceinline void next() { ++m_currentUnpacked; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& blendData)
-		{
-			blendData.m_component = *m_currentUnpacked;
 		}
 	};
 
@@ -4747,19 +4659,6 @@ namespace hclNSBoneSpaceDeformer
 		};
 	};
 
-	struct PackedBlockData
-	{
-		const hkPackedVector3* m_currentPacked;
-
-		__forceinline PackedBlockData(const hkPackedVector3* packed) : m_currentPacked(packed) {}
-		__forceinline void next() { ++m_currentPacked; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& blendData)
-		{
-			m_currentPacked->unpack(blendData.m_component);
-		}
-	};
-
 	struct UnpackedBlockData
 	{
 		const hkVector4f* m_currentUnpacked;
@@ -4771,31 +4670,6 @@ namespace hclNSBoneSpaceDeformer
 		{
 			blendData.m_component = *m_currentUnpacked;
 		}
-	};
-
-	struct SIMDComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline SIMDComponent(const hclVectorBuffer& buffer, unsigned short, unsigned short)
-			: m_vectorBuffer(buffer) {}
-
-		__forceinline void store(unsigned int vertexIndex, VertexData& vertexData) const
-		{
-			hclBufferUtils::accessVectorSIMD(m_vectorBuffer, vertexIndex) = vertexData.m_blendValue;
-		}
-
-		__forceinline void store(unsigned int vertexIndex, BlendData& blendData) const
-		{
-			hclBufferUtils::accessVectorSIMD(m_vectorBuffer, vertexIndex) = blendData.m_component;
-		}
-
-		__forceinline void store(unsigned int vertexIndex, const hkVector4f& v) const
-		{
-			hclBufferUtils::accessVectorSIMD(m_vectorBuffer, vertexIndex) = v;
-		}
-
-		__forceinline void nextBatch() {}
 	};
 
 	struct FloatComponent : public BaseComponent
@@ -5285,19 +5159,6 @@ namespace hclNSBoneSpaceDeformer
 		};
 	};
 
-	struct PackedBlockData
-	{
-		const hkPackedVector3* m_currentPacked;
-
-		__forceinline PackedBlockData(const hkPackedVector3* packed) : m_currentPacked(packed) {}
-		__forceinline void next() { ++m_currentPacked; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& blendData)
-		{
-			m_currentPacked->unpack(blendData.m_component);
-		}
-	};
-
 	struct UnpackedBlockData
 	{
 		const hkVector4f* m_currentUnpacked;
@@ -5336,30 +5197,6 @@ namespace hclNSBoneSpaceDeformer
 		__forceinline void nextBatch() {}
 	};
 
-	struct FloatComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline FloatComponent(const hclVectorBuffer& buffer, unsigned short, unsigned short)
-			: m_vectorBuffer(buffer) {}
-
-		__forceinline void store(unsigned int vertexIndex, VertexData& vertexData) const
-		{
-			vertexData.m_blendValue.store<3, HK_IO_NATIVE_ALIGNED>(hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride));
-		}
-
-		__forceinline void store(unsigned int vertexIndex, BlendData& blendData) const
-		{
-			blendData.m_component.store<3, HK_IO_NATIVE_ALIGNED>(hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride));
-		}
-
-		__forceinline void store(unsigned int vertexIndex, const hkVector4f& v) const
-		{
-			v.store<3, HK_IO_NATIVE_ALIGNED>(hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride));
-		}
-
-		__forceinline void nextBatch() {}
-	};
 }
 
 class hclBoneSpaceDeformer
@@ -5750,19 +5587,6 @@ namespace hclNSBoneSpaceDeformer
 		};
 	};
 
-	struct PackedBlockData
-	{
-		const hkPackedVector3* m_currentPacked;
-
-		__forceinline PackedBlockData(const hkPackedVector3* packed) : m_currentPacked(packed) {}
-		__forceinline void next() { ++m_currentPacked; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& blendData)
-		{
-			m_currentPacked->unpack(blendData.m_component);
-		}
-	};
-
 	struct UnpackedBlockData
 	{
 		const hkVector4f* m_currentUnpacked;
@@ -6134,41 +5958,9 @@ public:
         uint16_t m_vertexIndices[16];
         uint16_t m_boneIndices[16];
     };
-    struct LocalBlockP {
-        hkVector4f m_localPosition[16];
-    };
     struct LocalBlockPN {
         hkVector4f m_localPosition[16];
         hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockUnpackedPN {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-    };
-    struct LocalBlockUnpackedPNT {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-    };
-    struct LocalBlockUnpackedPNTB {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-        hkVector4f m_localBiTangent[16];
     };
 
     template <class BLOCK, class DATA, class POS, class NRM, class TAN, class BIT, class ENTRY>
@@ -6216,13 +6008,6 @@ namespace hclNSBoneSpaceDeformer {
         __forceinline void next() { m_currentPacked++; }
     };
 
-    struct UnpackedBlockData {
-        const hkVector4f* m_currentUnpacked;
-        __forceinline UnpackedBlockData(const hkVector4f* p = 0) : m_currentUnpacked(p) {}
-        __forceinline void unpack(hkVector4f& vOut) const { vOut = *m_currentUnpacked; }
-        __forceinline void next() { m_currentUnpacked++; }
-    };
-
     struct FloatComponent : public BaseComponent {
         const hclVectorBuffer& m_vectorBuffer;
         explicit FloatComponent(const hclVectorBuffer& vectorBuffer) : m_vectorBuffer(vectorBuffer) {}
@@ -6235,15 +6020,6 @@ namespace hclNSBoneSpaceDeformer {
         }
     };
 
-    struct SIMDComponent : public BaseComponent {
-        const hclVectorBuffer& m_vectorBuffer;
-        explicit SIMDComponent(const hclVectorBuffer& vectorBuffer) : m_vectorBuffer(vectorBuffer) {}
-        __forceinline void store(uint32_t vertexIndex, const hkVector4f& v) const
-        {
-            *reinterpret_cast<hkVector4f*>(static_cast<uint8_t*>(m_vectorBuffer.m_bufferStart) +
-                                           m_vectorBuffer.m_stride * vertexIndex) = v;
-        }
-    };
 }
 
 // src: PC_PDB_2019 0x141e67ac0
@@ -6308,11 +6084,7 @@ namespace hclNSBoneSpaceDeformer
 			__forceinline void transform(const hkMatrix4f&) {}
 		};
 
-		struct VertexData
-		{
-			__forceinline void initBlend() {}
-			__forceinline void blend(BlendData&) {}
-		};
+		struct VertexData;
 
 		__forceinline void store(unsigned int, const hkVector4f&) const {}
 		__forceinline void store(unsigned int, BlendData&) const {}
@@ -6488,11 +6260,7 @@ namespace hclNSBoneSpaceDeformer
 			__forceinline void transform(const hkMatrix4f&) {}
 		};
 
-		struct VertexData
-		{
-			__forceinline void initBlend() {}
-			__forceinline void blend(BlendData&) {}
-		};
+		struct VertexData;
 
 		__forceinline void store(unsigned int, const hkVector4f&) const {}
 		__forceinline void store(unsigned int, BlendData&) const {}
@@ -6740,41 +6508,9 @@ public:
         uint16_t m_vertexIndices[16];
         uint16_t m_boneIndices[16];
     };
-    struct LocalBlockP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockPN {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkVector4f m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
     struct LocalBlockUnpackedPN {
         hkVector4f m_localPosition[16];
         hkVector4f m_localNormal[16];
-    };
-    struct LocalBlockUnpackedPNT {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-    };
-    struct LocalBlockUnpackedPNTB {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
-        hkVector4f m_localBiTangent[16];
     };
 
     template <class BLOCK, class DATA, class POS, class NRM, class TAN, class BIT, class ENTRY>
@@ -6815,13 +6551,6 @@ namespace hclNSBoneSpaceDeformer {
     struct BaseComponent {
     };
 
-    struct PackedBlockData {
-        const hkPackedVector3* m_currentPacked;
-        __forceinline PackedBlockData(const hkPackedVector3* p = 0) : m_currentPacked(p) {}
-        __forceinline void unpack(hkVector4f& vOut) const { m_currentPacked->unpack(vOut); }
-        __forceinline void next() { m_currentPacked++; }
-    };
-
     struct UnpackedBlockData {
         const hkVector4f* m_currentUnpacked;
         __forceinline UnpackedBlockData(const hkVector4f* p = 0) : m_currentUnpacked(p) {}
@@ -6841,15 +6570,6 @@ namespace hclNSBoneSpaceDeformer {
         }
     };
 
-    struct SIMDComponent : public BaseComponent {
-        const hclVectorBuffer& m_vectorBuffer;
-        explicit SIMDComponent(const hclVectorBuffer& vectorBuffer) : m_vectorBuffer(vectorBuffer) {}
-        __forceinline void store(uint32_t vertexIndex, const hkVector4f& v) const
-        {
-            *reinterpret_cast<hkVector4f*>(static_cast<uint8_t*>(m_vectorBuffer.m_bufferStart) +
-                                           m_vectorBuffer.m_stride * vertexIndex) = v;
-        }
-    };
 }
 
 // src: PC_PDB_2019 0x141e67ea0
@@ -6914,11 +6634,7 @@ namespace hclNSBoneSpaceDeformer
 			__forceinline void transform(const hkMatrix4f&) {}
 		};
 
-		struct VertexData
-		{
-			__forceinline void initBlend() {}
-			__forceinline void blend(BlendData&) {}
-		};
+		struct VertexData;
 
 		__forceinline void store(unsigned int, const hkVector4f&) const {}
 		__forceinline void store(unsigned int, BlendData&) const {}
@@ -7094,11 +6810,7 @@ namespace hclNSBoneSpaceDeformer
 			__forceinline void transform(const hkMatrix4f&) {}
 		};
 
-		struct VertexData
-		{
-			__forceinline void initBlend() {}
-			__forceinline void blend(BlendData&) {}
-		};
+		struct VertexData;
 
 		__forceinline void store(unsigned int, const hkVector4f&) const {}
 		__forceinline void store(unsigned int, BlendData&) const {}

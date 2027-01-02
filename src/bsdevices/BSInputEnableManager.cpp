@@ -20,6 +20,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -48,7 +49,7 @@ struct BSInputEnableLayer {
     if (remaining == 1)
       BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id);
     else if (!remaining) {
-      MemoryManager::Instance().Deallocate(this, false);
+      operator delete(this);
     }
   }
 };
@@ -148,9 +149,7 @@ BSInputEnableManager::BSInputEnableManager(bool abEnableDebugNames)
       kDebugNames(abEnableDebugNames), IsCurrentlyInSaveLoad(false) {
   MemoryContext context(86);
   for (unsigned uicurLayer = 0; uicurLayer < 100; ++uicurLayer) {
-    void *memory =
-        MemoryManager::Instance().Allocate(sizeof(BSInputEnableLayer), 0, false);
-    BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(uicurLayer);
+    BSInputEnableLayer *layer = new BSInputEnableLayer(uicurLayer);
     static_cast<LayerHandle *>(kLayerWrappers.storage.data)[uicurLayer].set(layer);
   }
   context.restore();
@@ -1505,7 +1504,7 @@ extern "C" uint8_t BSInputEnableManager_lambda_6bafdd82_operator_call(Cls* self)
         uint32_t* rax2 = self->auiLayer;
         uint8_t* rdx2 = self->__this;
         uint32_t ecx = *rax2;
-        if (ecx < *reinterpret_cast<uint32_t*>(rdx2 + 0x170)) {
+        if (ecx < reinterpret_cast<fields::BSInputEnableManager*>(rdx2)->kDebugNames_iSize) {
             uint8_t* rax3 = *reinterpret_cast<uint8_t**>(rdx2 + 0x160);
             uint64_t* rbx = reinterpret_cast<uint64_t*>(rax3 + static_cast<uint64_t>(ecx) * 8);
             void* r = BSFixedString_QEmptyString();
@@ -2495,7 +2494,7 @@ extern uint8_t BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d(void** self, uint32_t flags) {

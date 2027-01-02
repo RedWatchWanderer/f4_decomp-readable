@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -397,13 +398,13 @@ void TESFaction_ClearData(TESFaction* apThis)
 	if (uc02)
 	{
 	TESCondition_dtor(uc02);
-	MemoryManager::Instance().Deallocate((void*)uc02, false);
+	operator delete((void*)uc02);
 	}
 	Type2_50* p502 = apThis->pCrimeGoldMap;
 	if (p502)
 	{
 	BSTScatterTableBase_dtor_TESNPC_uint(&p502->k8);
-	MemoryManager::Instance().Deallocate(p502, false);
+	operator delete(p502);
 	}
 }
 }   // namespace ns_TESFaction_ClearData
@@ -565,7 +566,7 @@ bool TESFaction::Load(TESFile* apFile)
             break;
         case 'CTIC':
             {
-                void* conditions = MemoryManager::Instance().Allocate(8, 0, false);
+                void* conditions = operator new(8);
                 if (conditions)
                     conditions = TESCondition_ctor(conditions);
                 else
@@ -690,7 +691,7 @@ bool TESFaction::Load(TESFile* apFile)
         case 'MANX':
             {
                 ContextSave context(0x62);
-                void* reaction = MemoryManager::Instance().Allocate(0x10, 0, false);
+                void* reaction = operator new(0x10);
                 TESFile_GetChunkDataStructStream_GROUP_REACTION(apFile, reaction);
                 if (reaction)
                     {
@@ -1760,8 +1761,6 @@ typedef BSTScatterTableTraits<const TESNPC*, uint32_t, BSTScatterTableDefaultKVS
 // src: PC_PDB_2019 (BSTHashMap<const TESNPC*, uint32_t, BSTDefaultScatterTable>; layout from the code)
 struct CrimeGoldHashMap
 {
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint8_t pad00[0x08];
     BSTScatterTable<CrimeGoldTraits> m_table;       // 08
@@ -1864,7 +1863,7 @@ void TESFaction::ModCrimeGoldValue(TESNPC* apNPC, int32_t aiValue)
         return;
     }
     if (!pCrimeGoldMap) {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSTHashMap_TESNPC_ptr_unsigned_int_BSTDefaultScatterTable), 0, false);
+        void* memory = operator new(sizeof(BSTHashMap_TESNPC_ptr_unsigned_int_BSTDefaultScatterTable));
         pCrimeGoldMap = memory ? new (memory) BSTHashMap_TESNPC_ptr_unsigned_int_BSTDefaultScatterTable : NULL;
     }
     BSTHashMap_TESNPC_ptr_unsigned_int_BSTDefaultScatterTable* map = pCrimeGoldMap;
@@ -2149,7 +2148,7 @@ void TESFaction::TESFaction_ClearRankDataList()
             rankData->TextureInsignia.TESTexture_dtor();
             rankData->FemaleRankTitle.BSFixedStringCS_dtor();
             rankData->MaleRankTitle.BSFixedStringCS_dtor();
-            MemoryManager::Instance().Deallocate(rankData, false);
+            operator delete(rankData);
         }
         BSSimpleList_RANK_DATA_ptr* node = m_rankDataList_m_pkNext;
         if (node)
@@ -2158,7 +2157,7 @@ void TESFaction::TESFaction_ClearRankDataList()
             m_rankDataList_m_item = node->m_item;
             node->m_pkNext = NULL;
             node->BSSimpleList_RANK_DATA_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         else
         {
@@ -2197,7 +2196,7 @@ protected:
 static __forceinline void FreeNode(BSSimpleList<RANK_DATA*>* pNext)
 {
     BSSimpleList_RANK_DATA_RemoveAll(pNext, 0);
-    MemoryManager::Instance().Deallocate(pNext, false);
+    operator delete(pNext);
 }
 
 // src: PC_PDB_2019 0x1405a6300
@@ -2270,7 +2269,7 @@ __forceinline void AddHeadItem(BSSimpleList<RANK_DATA*>* list, RANK_DATA* item)
         list->m_item = item;
         return;
     }
-    void* mem = MemoryManager::Instance().Allocate(sizeof(BSSimpleList<RANK_DATA*>), 0, false);
+    void* mem = operator new(sizeof(BSSimpleList<RANK_DATA*>));
     BSSimpleList<RANK_DATA*>* node = mem ? ConstructNode(static_cast<BSSimpleList<RANK_DATA*>*>(mem), list->m_item) : 0;
     node->m_pkNext = list->m_pkNext;
     list->m_pkNext = node;
@@ -2643,7 +2642,7 @@ namespace ns_RANK_DATA_ctor {
 struct RANK_DATA
 {
     uint8_t pad000[8];
-    uint8_t field08[8];   // +0x08
+    uint8_t FemaleRankTitle[8];   // +0x08
     uint8_t field10[8];   // +0x10
 };
 
@@ -2656,7 +2655,7 @@ extern "C" void TESTexture_ctor(void* member);
 RANK_DATA* RANK_DATA_ctor(RANK_DATA* self)
 {
     BGSLocalizedString_ctor(self);
-    BGSLocalizedString_ctor(self->field08);
+    BGSLocalizedString_ctor(self->FemaleRankTitle);
     TESTexture_ctor(self->field10);
     return self;
 }
@@ -2673,7 +2672,7 @@ void BSSimpleList_RANK_DATA_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_RANK_DATA_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -2861,7 +2860,7 @@ Cls* Cls::BSSimpleList_RANK_DATA_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_RANK_DATA_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2876,7 +2875,7 @@ void* BSTHashMap_scalar_deleting_dtor_TESNPC(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_TESNPC_uint((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2887,7 +2886,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESNPC_BSTScatterTableDef
 struct BSTScatterTableEntry_TESNPC_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESNPC_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESNPC_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESNPC_ptr_unsigned_int* self, uint32_t flags) {
@@ -2911,7 +2910,7 @@ void* DeleteConcreteFormFactoryOfTESFaction(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(14);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2929,7 +2928,7 @@ void* DeleteConcreteObjectFormFactoryOfTESFaction(void* object, uint32_t flags) 
     IFormFactory_UnregisterFormFactory(14);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2947,7 +2946,7 @@ extern "C" void* RANK_DATA_scalar_deleting_dtor(void* self, int flags)
     BSFixedStringCS_dtor(p + 0x8);
     BSFixedStringCS_dtor(p);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -2963,7 +2962,7 @@ void* TESFaction_scalar_deleting_dtor(void* object, uint32_t flags)
     TESFaction_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2987,7 +2986,7 @@ void BSSimpleList_RANK_DATA_AddHead(ValueChainNode* head, void** item, ValueChai
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3011,7 +3010,7 @@ struct BSSimpleList_RANK_DATA_ptr
 
 inline void* AllocateNode(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 inline BSSimpleList_RANK_DATA_ptr* ConstructNode(void* memory, void* item)
@@ -3076,7 +3075,7 @@ public:
 // Allocates and constructs a new TESFaction.
 TESForm* TESFactionFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x100, 0, false);  // sizeof(TESFaction)
+    void* memory = operator new(0x100);  // sizeof(TESFaction)
     if (memory) {
         return static_cast<TESFaction*>(memory)->TESFaction_ctor();
     }
@@ -3469,7 +3468,7 @@ namespace ns_BSSimpleList_RANK_DATA_RemoveAll {
 struct BSSimpleList_RANK_DATA_ptr { RANK_DATA* m_item; BSSimpleList_RANK_DATA_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_RANK_DATA_RemoveAll(BSSimpleList_RANK_DATA_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -3532,7 +3531,7 @@ void BSSimpleList_RANK_DATA_RemoveHead(ItemList* list, NodeCallback apDeallocate
         else
         {
             BSSimpleList_RANK_DATA_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
 #include "shared/TESRegionData.h"
@@ -40,7 +40,7 @@ void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
 {
     TESRegionData_ctor(apArg1);
     apArg1->m0 = TESRegionDataLandscape_vftable;
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
+    void* memory = operator new(0 + 0x10);
     TESTexture* value6;
     if (memory != 0)
     {
@@ -127,13 +127,19 @@ unsigned int TESRegionDataLandscape_GetID(const TESRegionDataLandscape*)
 
 // @f4 0x14028cf80  shared/regions/TESRegionDataLandscape.cpp:96
 namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture {
+struct TESRegionDataLandscape
+{
+    char pad0[0x10];
+    void* pCanopyShadowTexture; // +0x10
+};
+
 class TESRegionDataLandscape;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flag);
 
 extern "C" void TESRegionDataLandscape_GetCanopyShadowTexture(void* self, void* aDest)
 {
-    void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10);
+    void* ptr = reinterpret_cast<TESRegionDataLandscape*>(self)->pCanopyShadowTexture;
     if (ptr == nullptr) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(aDest, "", 0);
         return;
@@ -186,7 +192,7 @@ void TESRegionDataLandscape_ctor_2(void*, void*);
 
 void TESRegionDataLandscape_Copy(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(24, 0, false);
+    void* result = operator new(24);
     if (result != 0) {
         TESRegionDataLandscape_ctor_2(result, object);
     }
@@ -335,7 +341,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::TESRegionDataLandscape_scalar_de
         delete pCanopyShadowTexture;
     TESRegionData_dtor();
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     return this;
 }
 }   // namespace ns_TESRegionDataLandscape_scalar_deleting_dtor

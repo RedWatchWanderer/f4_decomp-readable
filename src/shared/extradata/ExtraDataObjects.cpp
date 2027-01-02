@@ -323,6 +323,12 @@ void ExtraAnimGraphManager::SetAnimationGraphManager(BSAnimationGraphManager** a
 
 // @f4 0x1400b76a0  shared/extradata/ExtraDataObjects.cpp:271
 namespace ns_ExtraDismemberedLimbs_RemoveLimb {
+struct ExtraDismemberedLimbs
+{
+    char pad0[0x20];
+    uint8_t** DismemberedLimbs_pBuffer; // +0x20
+};
+
 extern "C" {
 
 }
@@ -332,7 +338,7 @@ void SetEntryFlagByType(void* owner, uint32_t aeLimb, uint8_t abRemoved)
 {
     uint8_t* object = static_cast<uint8_t*>(owner);
     for (uint32_t i = 0; i < *reinterpret_cast<uint32_t*>(object + 0x30); ++i) {
-        uint8_t* entry = (*reinterpret_cast<uint8_t***>(object + 0x20))[i];
+        uint8_t* entry = (reinterpret_cast<ExtraDismemberedLimbs*>(object)->DismemberedLimbs_pBuffer)[i];
         if (entry && entry[0x24] == aeLimb) {
             entry[0x27] = abRemoved;
         }
@@ -783,6 +789,13 @@ void ExtraCulledBone_LoadGame(void* owner, void* reader)
 }
 
 // @f4 0x1400b7b10  shared/extradata/ExtraDataObjects.cpp:408
+struct ExtraBiped
+{
+    char pad0[0x8];
+    uint64_t pNext; // +0x8
+    unsigned short usFlags; // +0x10
+};
+
 struct InterlockedWord4At0 {
     volatile long value;
 };
@@ -792,8 +805,8 @@ extern unsigned char ExtraBiped_vftable[];
 uint64_t ExtraBiped_ctor(uint64_t self, uint64_t aspBiped)
 {
     *reinterpret_cast<uint8_t*>(self + 0x12) = 0x11;
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(0);
+    reinterpret_cast<ExtraBiped*>(self)->pNext = static_cast<uint64_t>(0);
+    reinterpret_cast<ExtraBiped*>(self)->usFlags = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExtraBiped_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(aspBiped);
     const uint64_t biped = *reinterpret_cast<const uint64_t*>(aspBiped);
@@ -1632,6 +1645,13 @@ bool ExtraOriginalReference_CompareImpl(ExtraOriginalReference* apA, char* arCom
 
 // @f4 0x1400b84d0  shared/extradata/ExtraDataObjects.cpp:1042
 // src: PDB 1.10.155 name ExtraOwnership::Load.
+struct ExtraOwnership
+{
+    char pad0[0x18];
+    uint64_t Data_pOwner; // +0x18
+    unsigned int Data_uiRefOwnerID; // +0x20
+};
+
 extern "C" void TESFile_GetChunkData_uint(void* reader, void* buffer, uint32_t size);
 
 void ExtraOwnership_Load(void* record, void* apFile)
@@ -1644,8 +1664,8 @@ void ExtraOwnership_Load(void* record, void* apFile)
     TESFile_GetChunkData_uint(apFile, loadData, sizeof(loadData));
 
     uint8_t* destination = static_cast<uint8_t*>(record);
-    *reinterpret_cast<uint64_t*>(destination + 0x18) = loadData[0];
-    *reinterpret_cast<uint32_t*>(destination + 0x20) = loadData[1];
+    reinterpret_cast<ExtraOwnership*>(destination)->Data_pOwner = loadData[0];
+    reinterpret_cast<ExtraOwnership*>(destination)->Data_uiRefOwnerID = loadData[1];
     destination[0x24] = reinterpret_cast<const uint8_t*>(loadData)[8];
 }
 
@@ -3719,7 +3739,7 @@ public:
     virtual void Func50();
     virtual TESObjectREFR* IsReference();   // 0x198
 };
-class BGSKeyword : public TESForm {};
+class BGSKeyword;
 
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;
@@ -3875,15 +3895,6 @@ class BGSKeyword;
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveFormID(unsigned int auiFormID, unsigned int auiFlags);
-    void SaveVariableSizedValue(unsigned int auiValue);
-
-    uint8_t pad00[0x18];
-};
-
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     uint8_t Header[0x10];
@@ -3958,11 +3969,6 @@ void ExtraLinkedRef::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x1400ba2c0  shared/extradata/ExtraDataObjects.cpp:2015
 namespace ns_ExtraLinkedRef_LoadGame {
-class TESForm {
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 class BGSKeyword : public TESForm {};
 
@@ -5594,7 +5600,7 @@ struct ExtraPoison
 struct Type
 {
 	char pad00[0x360];
-	unsigned int u360;
+	unsigned int iGlobalFlags;
 };
 
 extern Type* pSaveLoadGame;
@@ -5613,7 +5619,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	unsigned char created = TESForm_IsCreated(u202);
 	if (created)
 	{
-	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
@@ -5625,7 +5631,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	unsigned char created2 = TESForm_IsCreated(apItem);
 	if (created2)
 	{
-	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
@@ -6473,6 +6479,12 @@ ExtraEditorRef3DData::ExtraEditorRef3DData() : BSExtraData(0x4a), m_spData3D(0),
 
 // @f4 0x1400bcfb0  shared/extradata/ExtraDataObjects.cpp:2999
 namespace ns_ExtraEditorRef3DData_dtor {
+struct BSLines
+{
+    char pad0[0x28];
+    int64_t* m_pkParent; // +0x28
+};
+
 extern uint8_t BSExtraData_vftable;
 extern uint8_t ExtraEditorRef3DData_vftable;
 
@@ -6506,7 +6518,7 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
     }
     v2 = *(int64_t *)&((fields::ExtraEditorRef3DData *)self)->m_spDataBound_m_pObject;
     if (v2 != 0) {
-        v3 = *(int64_t **)(v2 + 0x28);
+        v3 = reinterpret_cast<BSLines*>(v2)->m_pkParent;
         if (v3 != nullptr) {
             ((NiNode *)v3)->DetachChild((NiAVObject *)v2);
         }
@@ -6538,6 +6550,13 @@ void ExtraEditorRef3DData_dtor(uint8_t *self)
 }   // namespace ns_ExtraEditorRef3DData_dtor
 
 // @f4 0x1400bd080  shared/extradata/ExtraDataObjects.cpp:3030
+struct ExtraEditorRefMoveData
+{
+    char pad0[0x8];
+    uint64_t pNext; // +0x8
+    unsigned short usFlags; // +0x10
+};
+
 extern "C" const uint8_t ExtraEditorRefMoveData_vftable;
 
 // src: vtable identifies ExtraEditorRefMoveData.
@@ -6545,8 +6564,8 @@ void* InitializeExtraEditorRefMoveData(void* storage, const void* reference)
 {
     uint8_t* data = static_cast<uint8_t*>(storage);
     data[0x12] = 0x4B;
-    *reinterpret_cast<uint64_t*>(data + 0x08) = 0;
-    *reinterpret_cast<uint16_t*>(data + 0x10) = 0;
+    reinterpret_cast<ExtraEditorRefMoveData*>(data)->pNext = 0;
+    reinterpret_cast<ExtraEditorRefMoveData*>(data)->usFlags = 0;
     *reinterpret_cast<const void**>(data) = &ExtraEditorRefMoveData_vftable;
 
     if (reference) {
@@ -10079,8 +10098,7 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PD
     unsigned __int16 sMaxLen;
 };
 
-struct TESQuest {};  // src: PDB 1.10.155
-struct TESBoundObject {};  // src: PDB 1.10.155
+class TESBoundObject;
 
 struct __declspec(align(8)) ExtraTextDisplayData : BSExtraData {  // src: PDB 1.10.155
     BSFixedStringCS DisplayName;       // offset 0x18
@@ -11050,14 +11068,6 @@ void DataItem::FadeOut()
 // @f4 0x1400c1da0  shared/extradata/ExtraDataObjects.cpp:4295
 namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
-
-
-// src: PC_PDB_2019 (NiPoint4)
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
 
 // src: PC_PDB_2019
@@ -12438,7 +12448,7 @@ struct ExtraGroupConstraint
     int hEntityB; // +0x1c
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    unsigned char AttachNodeNameB; // +0x28
     uint8_t pad29[0x7];
     float ConstraintOffsetA_x; // +0x30
     float ConstraintOffsetA_y; // +0x34
@@ -12467,7 +12477,7 @@ ExtraGroupConstraint::ExtraGroupConstraint()
     this->iConstraintType = 0;
     this->hEntityB = BSUntypedPointerHandle_21_5_hNull;
     BSFixedString_ctor(&this->m20);
-    BSFixedString_ctor(&this->m28);
+    BSFixedString_ctor(&this->AttachNodeNameB);
     this->ConstraintOffsetA_x = NiPoint3_ZERO;
     this->ConstraintOffsetA_y = NiPoint3_ZERO_y;
     this->ConstraintOffsetA_z = NiPoint3_ZERO_z;
@@ -13510,11 +13520,6 @@ namespace ns_ExtraBendableSplineParams_LoadGame {
 extern NiPoint3 NiPoint3_ZERO;    // the default spline half extents (a global NiPoint3)
 
 
-class BGSLoadFormData {
-public:
-    void* pUnknown;
-};
-
 // src: PC_PDB_2019 (class key and bases)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
@@ -13828,12 +13833,6 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Compare& aComp
     }
 }
 
-
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-};
 
 class BGSKeyword : public TESForm
 {
@@ -16501,14 +16500,6 @@ public:
     bool SetSize(unsigned int auiSize);
 
     T& operator[](unsigned int auiIndex) { T* pData = (T*)this->data; return pData[auiIndex]; }
-};
-
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& auiFormID);
 };
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer

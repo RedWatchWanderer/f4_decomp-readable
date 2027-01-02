@@ -1370,7 +1370,7 @@ uint32_t VATS::GetFrontRequestId()
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char abForce1st) {
     void* inner = *&((fields::VATS *)self)->rCameraContext;
-    *(unsigned char*)((char*)inner + 0x6d) = abForce1st;
+    reinterpret_cast<unsigned char&>(reinterpret_cast<VATSCameraContext*>(inner)->bForce1stPerson) = abForce1st;
 }
 
 // @f4 0x140fe2070  game/ai/combat/VATS.cpp:1807
@@ -3361,7 +3361,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
                         if (ActionPoints_IsMeleeAttackAction((unsigned int)*(int*)(arCommand + 4)) != 0) {
                             if (Actor_IsSneaking(arActor) != 0) {
                                 ptr = *(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject;
-                                value = *(unsigned char*)(ptr + 0x1a) == 65 ? ptr : 0;
+                                value = reinterpret_cast<TESObjectREFR*>(ptr)->cFormType == 65 ? ptr : 0;
                                 if (value != 0) {
                                     if ((int)(unsigned int)Actor_RequestDetectionLevel(value, arActor, DETECTION_PRIORITY_NORMAL) <= 0) {
                                         *(unsigned char*)(arCommand + 0x122) |= (unsigned char)32;
@@ -4100,8 +4100,8 @@ void Actor_SettleActorAtLocation(Actor*);
 void VATSUtils_ApplyPathStraightLine(NiPointer_Actor* aspVATSAttacker, NiPointer_TESObjectREFR* aspTargetRef, float afRadius)
 {
 	Localm18 newPos;
-	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
-	if (!tESObjectREFR)
+	unsigned char foundPoint = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
+	if (!foundPoint)
 	{
 	TESObjectREFR* targetRef = aspTargetRef->m_pObject;
 	newPos.f0 = aspTargetRef->m_pObject->data_Location_x;
@@ -4919,10 +4919,7 @@ class BSPointerHandle {
 
 template <class T, class Allocator, unsigned PageSize>
 class BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageSize];
-        Page* next;
-    };
+    struct Page;
 
     Page* pHead;
     Page** ppTail;

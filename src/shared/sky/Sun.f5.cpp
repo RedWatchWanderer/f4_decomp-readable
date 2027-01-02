@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
@@ -90,8 +91,6 @@ class BSShaderProperty : public NiObject {
 public:
     virtual ~BSShaderProperty();
     virtual bool SetupGeometry(BSGeometry* pGeometry);   // slot 42
-
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     unsigned char pad010[0x98];
 };

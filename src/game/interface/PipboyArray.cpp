@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -950,7 +950,7 @@ void* ScalarDeletingDestructor(PipboyArray* object, unsigned int flags)
 {
     PipboyArray_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

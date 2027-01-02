@@ -22,6 +22,7 @@
 #include "shared/CombatTargetLocationAngle.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
@@ -565,10 +566,7 @@ CombatTargetReservation::ReserveTarget(ActorHandle ahActor,
     const CombatTargetArc &arc = *next;
     if (!arc.pTargetLocation && arc.contains(arAngle)) {
       BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(&tempArray, &ArcArray);
-      void *memory = MemoryManager::Instance().Allocate(sizeof(CombatTargetLocation), 0, false);
-      location = memory ? new (memory)
-                              CombatTargetLocation(ahActor, uiTargetID, arAngle, arLocationOffset)
-                        : 0;
+      location = new CombatTargetLocation(ahActor, uiTargetID, arAngle, arLocationOffset);
       CombatTargetReservation_ReserveArc(this, location, i);
       break;
     }
@@ -2429,6 +2427,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
 // @f4 0x14109ee10  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2768,6 +2767,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x14109f400  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

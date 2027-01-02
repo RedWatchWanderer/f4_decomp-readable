@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiOBBRoot in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -263,5 +264,5 @@ namespace ns_NiOBBRoot_scalar_deleting_dtor {
 // src: FNV NiOBBRoot ownership reference; target vtable and child offset.
 extern const unsigned char NiOBBRoot_vftable[];
 struct NiOBBNode{virtual ~NiOBBNode();};
-struct NiOBBRoot{const void* vptr;void* field8;NiOBBNode* m_pTree;NiOBBRoot* NiOBBRoot_scalar_deleting_dtor(unsigned);};NiOBBRoot* NiOBBRoot::NiOBBRoot_scalar_deleting_dtor(unsigned flags){vptr=NiOBBRoot_vftable;if(m_pTree)delete m_pTree;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+struct NiOBBRoot{const void* vptr;void* field8;NiOBBNode* m_pTree;NiOBBRoot* NiOBBRoot_scalar_deleting_dtor(unsigned);};NiOBBRoot* NiOBBRoot::NiOBBRoot_scalar_deleting_dtor(unsigned flags){vptr=NiOBBRoot_vftable;if(m_pTree)delete m_pTree;if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_NiOBBRoot_scalar_deleting_dtor

@@ -1204,11 +1204,7 @@ public:
   bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
   bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
 };
-class TESObjectCELL {
-public:
-  void AttachReference3D(TESObjectREFR *apRef, bool abOnTop,
-                         bool abQueueAttach) throw();
-};
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];

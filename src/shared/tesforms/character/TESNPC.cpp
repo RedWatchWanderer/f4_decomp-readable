@@ -1956,6 +1956,12 @@ TESNPC* TESNPC_GetRootFaceNPC_2(TESNPC* node)
 
 // @f4 0x1405b37d0  shared/tesforms/character/TESNPC.cpp:5766
 namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage {
+struct TESNPC
+{
+    char pad0[0x1C8];
+    void* pSpectatorOverRidePackList; // +0x1C8
+};
+
 class TESNPC;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(void* extraData, void* ref);
@@ -1970,7 +1976,7 @@ extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(TESNPC* self, Ac
             return poverride;
         }
     }
-    return TESNPC_ComputePackage(self, apActor, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x1c8));
+    return TESNPC_ComputePackage(self, apActor, self->pSpectatorOverRidePackList);
 }
 }   // namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage
 
@@ -2776,7 +2782,7 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     __int64 v1091;
     __int64 v1093;
     __int64 v1094;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1108;
     __int64 v1122;
     __int64 v1123;
@@ -2784,7 +2790,7 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     __int64 v1125;
     unsigned int v1126;
     __int64 v1127;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1141;
     __int64 v_lh3;
     afValue = afValue;
@@ -2832,8 +2838,8 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
             v1091 = (__int64)&auiPresetID;
             v1093 = (__int64)&afValue;
             v1094 = v1074;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1094, v1089, (int)(v1088), v1091, v1093, v1090);
-            if (noOpPreviousValueFunctor == (unsigned char)0) {
+            inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1094, v1089, (int)(v1088), v1091, v1093, v1090);
+            if (inserted == (unsigned char)0) {
                 do {
                     v1108 = v1074;
                     BSTScatterTableBase_Rehash_uint_float(v1108);
@@ -2843,8 +2849,8 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
                     v1125 = (__int64)&auiPresetID;
                     v1126 = v1088;
                     v1127 = v1074;
-                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1127, v1122, (int)(v1126), v1125, v1124, v1123);
-                } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                    inserted2 = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1127, v1122, (int)(v1126), v1125, v1124, v1123);
+                } while (inserted2 == (unsigned char)0);
             }
         }
         v1141 = (unsigned int)(v_lh0);
@@ -4182,6 +4188,12 @@ float TESNPC::GetSexFaceOffset()
 
 // @f4 0x1405b4fb0  shared/tesforms/character/TESNPC.cpp:2211
 namespace ns_TESNPC_GetHeadPart {
+struct PlayerCharacter
+{
+    char pad0[0xE0];
+    int64_t data_pObjectReference; // +0xE0
+};
+
 extern uint64_t pPlayer;
 uint32_t TESActorBase_GetSex(void);
 uint64_t TESRace_GetDefaultHeadPart(int64_t a1, int a2, int a3);
@@ -4202,7 +4214,7 @@ uint64_t TESNPC_GetHeadPart(int64_t self, int aeType)
         }
         ++i;
     } while (u4 == 0);
-    if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != *(int64_t*)(pPlayer + 0xe0))) {
+    if ((*(int64_t *)&((fields::TESNPC *)self)->pOriginalRace != 0) && (self != reinterpret_cast<PlayerCharacter*>(pPlayer)->data_pObjectReference)) {
         u2 = *(uint64_t *)&((fields::TESNPC *)self)->pFormRace;
         u3 = TESActorBase_GetSex();
         return TESRace_GetDefaultHeadPart(u2, u3, aeType);
@@ -6105,6 +6117,14 @@ void* TESNPC_QDefaultMorphWeight()
 
 // @f4 0x1405bad60  shared/tesforms/character/TESNPC.cpp:2663
 namespace ns_TESNPC_GetObjectVoiceType {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x78];
+    void* pObjectArray_11; // +0x78
+    char pad80[0x8];
+    void* pObjectArray_13; // +0x88
+};
+
 extern "C" int TESActorBase_GetSex(void* self);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
@@ -6126,14 +6146,14 @@ extern "C" void* TESNPC_GetObjectVoiceType(TESNPC* self)
         if (TESActorBase_GetSex(self) == SEX_FEMALE) {
             BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
             void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-            pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x88);
+            pretvoice = reinterpret_cast<BGSDefaultObjectManager*>(p)->pObjectArray_13;
             if (pretvoice != nullptr) {
                 return pretvoice;
             }
         }
         BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x78);
+        pretvoice = reinterpret_cast<BGSDefaultObjectManager*>(p)->pObjectArray_11;
         if (pretvoice != nullptr) {
             return pretvoice;
         }
@@ -6472,9 +6492,7 @@ float TESNPC::TESNPC_GetActorValue(Actor* arInfo)
 
 // @f4 0x1405bb160  shared/tesforms/character/TESNPC.cpp:3677
 namespace ns_TESNPC_SetActorValue {
-struct TESNPC {
-    void* vtable;
-};
+class TESNPC;
 
 extern "C" void TESNPC_SetActorValue(TESNPC* self, uint8_t* arInfo)
 {
@@ -7236,6 +7254,15 @@ TESPackage* TESNPC::ComputePackage(Actor* apActor, BGSListForm* apFormList)
 // @f4 0x1405bdb50  shared/tesforms/character/TESNPC.cpp:6100
 namespace ns_TESNPC_FreeTintingData {
 // src: PC_PDB_2019 0x1405bdb50 (declaration types; members are read and written at byte offsets)
+namespace BGSCharacterTint
+{
+struct Entries
+{
+    char pad0[0x10];
+    unsigned int EntriesA_iSize; // +0x10
+};
+}
+
 
 extern uint8_t BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7403,7 +7430,7 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
                 BGSCharacterTint_Entries_Clear((uint8_t*)t8);
                 if (*(uint64_t*)((uint8_t*)t8) != (uint64_t)0) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)t8);
-                    *(uint32_t*)((uint8_t*)t8 + 0x10) = 0;
+                    reinterpret_cast<BGSCharacterTint::Entries*>(t8)->EntriesA_iSize = 0;
                 }
                 BSTArrayBase_dtor((uint8_t*)(t8 + (uint64_t)0x10));
                 BSTArrayHeapAllocator_dtor((uint8_t*)t8);
@@ -9498,13 +9525,6 @@ class PlayerCharacter : public Actor {};
 
 extern PlayerCharacter* pPlayer;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t uiRefCount;
-};
-
 class TESNPC {
 public:
     class InstanceData : public TBO_InstanceData {
@@ -9990,18 +10010,6 @@ int Reader::TESNPC_lambda_6cba09bc_operator_call(void* arInfo)
 
 // @f4 0x1405c1740  shared/tesforms/character/TESNPC.cpp:1585
 namespace ns_PresetIndexSortFunction {
-class TESFullName {
-public:
-    virtual void Slot0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual const char* GetString();   // 0x30? placeholder
-    virtual const char* GetFullName();     // 0x40
-};
 
 class TESNPC {
 public:
@@ -10421,7 +10429,7 @@ struct NiObject
 struct Object2
 {
     uint8_t pad0[0x140];
-    void* m140; // +0x140
+    void* spSkinInstance; // +0x140
 };
 
 struct Object3
@@ -10486,7 +10494,7 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
     Object2* result = apArg2->IsTriShape();
     BSTriShape* ptriShape = (BSTriShape*)result;
     Object4* __restrict srcFaceNode;
-    if (result && result->m140 != 0)
+    if (result && result->spSkinInstance != 0)
     {
         srcFaceNode = this->apSrcFaceNode;
         Object6* pcustomTriShape = 0;
@@ -11208,10 +11216,7 @@ public:
     char formHead[0x58];
     BGSBodyPart* pPartArray[26];   // 0x58
 };
-class TESRace {
-public:
-    BGSBodyPartData* GetBodyPartData() const;
-};
+class TESRace;
 extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
 
 namespace BSVisit {
@@ -12913,7 +12918,7 @@ namespace ns_BSTHashMapBase_CopyTo_float {
 // The 16-byte element walked by the clear loop.
 struct Entry {
     uint32_t field00;
-    uint32_t field04;
+    uint32_t Value;
     void*    pNext;
 };
 
@@ -12947,7 +12952,7 @@ void BSTHashMapBase_CopyTo_float(Container* self, Container* arRhs)
         while (count != 0) {
             --count;
             if (entry->pNext != 0) {
-                BSTScatterTableKernel_NoOpFunctor_uint_float(entry, &entry->field04);
+                BSTScatterTableKernel_NoOpFunctor_uint_float(entry, &entry->Value);
                 entry->pNext = 0;
             }
             ++entry;

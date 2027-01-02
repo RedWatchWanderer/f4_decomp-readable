@@ -23,7 +23,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BSLeafAnimNode.h"
 #include "layout/NiPointer_NiAVObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140346230  shared/tesforms/objects/TESObjectSTAT.cpp:197
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -351,32 +351,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // src: symbol map (BGSLocalizedString)
 struct BGSLocalizedString
@@ -852,7 +826,7 @@ ConcreteFormFactory<TESObjectSTAT, 36>* ConcreteFormFactory_TESObjectSTAT_36_sca
 {
     object->ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -871,7 +845,7 @@ void* DeleteConcreteObjectFormFactoryOfTESObjectSTAT(void* object, uint32_t flag
     IFormFactory_UnregisterFormFactory(36);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -926,7 +900,7 @@ public:
 template <class T, int FORM_TYPE>
 T* ConcreteFormFactory<T, FORM_TYPE>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+    void* memory = operator new(sizeof(T));
     return memory ? TESObjectSTAT_ctor(memory) : 0;
 }
 

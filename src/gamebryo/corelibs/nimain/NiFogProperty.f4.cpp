@@ -4,7 +4,7 @@
 #include <new>
 #include <stddef.h>
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd1fa0  gamebryo/corelibs/nimain/NiFogProperty.cpp:64
 
@@ -34,7 +34,7 @@ public:
 NiObject* NiFogProperty::CreateObject()
 {
     MemoryContextScope context(59);
-    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);  // sizeof(NiFogProperty)
+    void* memory = operator new(0x48);  // sizeof(NiFogProperty)
     if (memory) {
         return static_cast<NiFogProperty*>(memory)->NiFogProperty_ctor();
     }

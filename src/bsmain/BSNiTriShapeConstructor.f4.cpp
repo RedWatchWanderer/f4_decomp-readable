@@ -1,6 +1,7 @@
 // Functions of bsmain/BSNiTriShapeConstructor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
@@ -19,7 +20,7 @@ public:
 
     static void Free(void* apMemory)
     {
-        ::MemoryManager::Instance().Deallocate(apMemory, false);
+        operator delete[](apMemory);
     }
 
 protected:

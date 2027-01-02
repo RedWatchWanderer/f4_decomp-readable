@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <atomic>
@@ -81,7 +81,7 @@ void NiObjectNET_LinkObject(NiObjectNET* self, NiStream* kStream)
     {
         if (!self->pExtra)
         {
-            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+            void* memory = operator new(0x20);
             self->pExtra = memory ? NiExtraDataContainer_ctor(memory, uiSize) : 0;
         }
         NiExtraDataContainer_LinkObject(self->pExtra, kStream, uiSize);
@@ -628,7 +628,7 @@ void NiObjectNET::RemoveAllExtraData() {
             AutoWriteLock guard(&s->lock18);
         }
         BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(s);
-        MemoryManager::Instance().Deallocate(s, false);
+        operator delete(s);
         pExtra = 0;
     }
 }
@@ -761,7 +761,7 @@ unsigned char NiObjectNET::InsertExtraData(unsigned __int64 pkExtra)
 	}
 	if (!pExtra)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x20);
 	unsigned __int64 v0 = r1;
 	if (r1)
 	{
@@ -1026,7 +1026,7 @@ struct NiRefObject {virtual void slot0();virtual void DeleteThis();long m_uiRefC
 struct BSFixedString {void* pData;~BSFixedString();};extern long NiRefObject_ms_uiObjects;extern const unsigned char NiObjectNET_vftable[],NiRefObject_vftable[];
 // src: original RTTI NiObjectNET and NiRefObject vtable transitions. Explicit ABI storage prefix.
 struct NiObjectNET {const void* vtable;long m_uiRefCount;unsigned fieldc;BSFixedString m_kName;NiRefObject* m_spControllers;void NiObjectNET_RemoveAllExtraData();NiObjectNET* NiObjectNET_scalar_deleting_dtor(unsigned);};
-NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtable=NiObjectNET_vftable;NiObjectNET_RemoveAllExtraData();Release(m_spControllers);m_kName.~BSFixedString();vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+NiObjectNET* NiObjectNET::NiObjectNET_scalar_deleting_dtor(unsigned flags){vtable=NiObjectNET_vftable;NiObjectNET_RemoveAllExtraData();Release(m_spControllers);m_kName.~BSFixedString();vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_NiObjectNET_scalar_deleting_dtor
 
 // @f4 0x141b98380  gamebryo/corelibs/nimain/NiObjectNET.h:63

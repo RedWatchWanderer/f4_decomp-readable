@@ -15,7 +15,7 @@
 #include "types/NiUpdateData.h"
 #include "types/bhkNPCollisionObject.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140487670  shared/tesforms/world/TESObjectREFR_Sync.cpp:180
 namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone {
@@ -65,7 +65,6 @@ struct NiTransform {
 namespace TESObjectREFRSync {
     class REFRSyncController : public NiTimeController {
     public:
-        void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
         void operator delete(void* apMemory);
 
         REFRSyncController() {}

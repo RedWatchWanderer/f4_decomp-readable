@@ -1,19 +1,13 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezPosKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include "shared/NiBinaryStream.h"
 
 // @f4 0x141c4b6d0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:244
 namespace ns_NiBezPosKey_CreateFromStream {
-class NiStream {
-public:
-    virtual ~NiStream();
-    char pad08[0x390];
-    NiBinaryStream* m_pkIstr;
-    NiBinaryStream* m_pkOstr;
-};
+class NiStream;
 
 template <class T>
 inline void NiStreamLoadBinary(NiStream& stream, T& value)
@@ -25,7 +19,6 @@ class NiAnimationKey {
 public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -71,11 +64,6 @@ NiAnimationKey* NiBezPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 // src: PDB 1.10.155 name NiBezPosKey::CreateArray.
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;

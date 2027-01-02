@@ -25,6 +25,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/SaveLoadMessageStringEvent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b05150  game/interface/menus/ButtonBarMenu.cpp:322
 namespace ns_ButtonHintData_SetButtonIcons {
@@ -435,7 +436,6 @@ private:
 class ButtonHintDataVector {
 public:
     ~ButtonHintDataVector();
-    static void operator delete(void* address) { MemoryManager::Instance().Deallocate(address, false); }
 };
 
 class SWFToCodeFunctionHandler {
@@ -751,12 +751,7 @@ namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject {
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -841,9 +836,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -871,10 +863,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
     BSGFxDisplayObject(const Scaleform::GFx::Value& value);
@@ -967,12 +956,7 @@ namespace ns_BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -1057,9 +1041,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -1085,10 +1066,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
     BSGFxDisplayObject(const Scaleform::GFx::Value& value);
@@ -1345,8 +1323,6 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 // The button hints of a menu.  src: PC_PDB_2019 (class name); size src: reasoned (the allocation)
 class ButtonHintDataVector {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // src: PC_PDB_2019 (bound names)
     ButtonHintDataVector(Scaleform::GFx::Movie& movie);
@@ -1654,7 +1630,7 @@ void* BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor(BSTValue
 {
     p->BSTValueEventSink<SaveLoadMessageStringEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_scalar_deleting_dtor

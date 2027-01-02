@@ -767,7 +767,7 @@ struct Object7;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -808,7 +808,7 @@ struct VertexStorage
 struct Object7
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -840,7 +840,7 @@ static inline void HkRemoveReference(void* p)
 void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometry_VertexStorage* memory = result->m58->blockAlloc(0x20);
+    hkcdPlanarGeometry_VertexStorage* memory = result->m_heap->blockAlloc(0x20);
     hkcdPlanarGeometry_VertexStorage* value4;
     if (memory != 0)
     {
@@ -865,7 +865,7 @@ void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
     {
         value5 = (Object7*)&other->m_vertices->m10;
     }
-    hkArrayBase_hkVector4d_append(&value4->m_data, hkContainerHeapAllocator_s_alloc, value5->m0, value5->m8);
+    hkArrayBase_hkVector4d_append(&value4->m_data, hkContainerHeapAllocator_s_alloc, value5->m0, value5->m_size);
 }
 }   // namespace ns_hkcdPlanarGeometry_copyVerticesCacheFrom
 
@@ -1208,9 +1208,9 @@ struct hkInt128Vector4;
 struct hkInt128Vector4
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_y; // +0x10
     uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
+    unsigned char m_z; // +0x20
 };
 
 
@@ -1220,8 +1220,8 @@ void hkSimdInt_128_setSub(void*, void*, void*);
 void hkInt128Vector4_setSub_3(hkInt128Vector4* apArg1, hkInt128Vector4* vA, hkInt128Vector4* vB)
 {
     hkSimdInt_128_setSub(apArg1, vA, vB);
-    hkSimdInt_128_setSub(&apArg1->m10, &vA->m10, &vB->m10);
-    hkSimdInt_128_setSub(&apArg1->m20, &vA->m20, &vB->m20);
+    hkSimdInt_128_setSub(&apArg1->m_y, &vA->m_y, &vB->m_y);
+    hkSimdInt_128_setSub(&apArg1->m_z, &vA->m_z, &vB->m_z);
 }
 }   // namespace ns_hkInt128Vector4_setSub_3
 
@@ -2003,7 +2003,7 @@ struct hkFindUniquePositionsUtil
     hkVector4f* m_positions_m_data; // +0x0
     int m_positions_m_size; // +0x8
     int m_positions_m_capacityAndFlags; // +0xc
-    unsigned char m10; // +0x10
+    unsigned char m_hashMap; // +0x10
     uint8_t pad11[0xf];
     void* m_entries_m_data; // +0x20
     int m_entries_m_size; // +0x28
@@ -2033,8 +2033,8 @@ void hkFindUniquePositionsUtil_dtor(hkFindUniquePositionsUtil* apArg1)
     }
     apArg1->m_entries_m_data = 0;
     apArg1->m_entries_m_capacityAndFlags = 0x80000000;
-    hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_uint64(&apArg1->m10);
+    hkMapBase_clearAndDeallocate_uint64(&apArg1->m_hashMap, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(&apArg1->m_hashMap);
     int oldPositionsCapacityAndFlags = apArg1->m_positions_m_capacityAndFlags;
     apArg1->m_positions_m_size = 0;
     if (oldPositionsCapacityAndFlags >= 0)
@@ -2067,13 +2067,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2351,11 +2344,7 @@ struct hkResult
     hkResultEnum m_enum;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2480,7 +2469,7 @@ template hkResult hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::_reser
 
 // @f4 0x141f17fb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_VertexIdDiscriminant {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -3136,10 +3125,7 @@ void hkcdPlanarGeometryPrimitives_Collection_Block_setFree(hkcdPlanarGeometryPri
 
 // @f4 0x141f1faa0  Havok/common/base/math/largeint/sse/hkssesimdint128.inl:40
 namespace ns_hkSimdInt_128_setFromUint64 {
-struct Object {
-    uint64_t first;
-    uint64_t second;
-};
+struct Object;
 
 void hkSimdInt_128_setFromUint64(Object* out, uint64_t value)
 {

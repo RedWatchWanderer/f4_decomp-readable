@@ -1,6 +1,7 @@
 // Functions of game/magic/TelekinesisEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <cstdint>
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140c89a80  game/magic/TelekinesisEffect.cpp:438
 extern float fMagicTelekinesisThrowMax_uValue_str;
@@ -70,7 +71,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, 
     }
     if (pcasterActor == TESObjectREFR_pPlayerRefr) {
         void* p = pPlayer;
-        if (*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p) + 0xb48) == 0) {
+        if (reinterpret_cast<fields::PlayerCharacter*>(p)->GrabSpringA_iSize == 0) {
             return true;
         }
     }

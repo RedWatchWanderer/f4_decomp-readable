@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "f4_common.h"
 #include <chrono>
 #include <functional>
@@ -284,9 +285,6 @@ class BSAsyncRequestBase {
 public:
   static __forceinline void *operator new(size_t bytes) {
     return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
   virtual ~BSAsyncRequestBase();
   Operation asyncProxy;

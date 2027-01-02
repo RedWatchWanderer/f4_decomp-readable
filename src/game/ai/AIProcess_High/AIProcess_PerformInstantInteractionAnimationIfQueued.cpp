@@ -11,7 +11,6 @@ class TESFurniture;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum IO_TASK_PRIORITY {};
 enum SIT_SLEEP_STATE { kSleeping = 7 };
 
 

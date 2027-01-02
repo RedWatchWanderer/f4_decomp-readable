@@ -39085,14 +39085,7 @@ public:
     float fLength;
 };
 
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-};
+class Cone;
 
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
@@ -39101,12 +39094,7 @@ public:
     NiPoint3 PointOnPlane;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -39714,12 +39702,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -39836,12 +39819,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -40080,12 +40058,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -40202,12 +40175,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -40324,12 +40292,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {
@@ -41018,12 +40981,7 @@ public:
     float fRadius;
 };
 
-class __declspec(align(16)) Box : public ShapeT<Box> {
-public:
-    NiMatrix3 Orientation;
-    NiPoint3 Center;
-    NiPoint3 HalfExtents;
-};
+class Box;
 
 template <class T>
 class SweptShape : public ShapeT<SweptShape<T> > {

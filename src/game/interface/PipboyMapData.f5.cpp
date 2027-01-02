@@ -1,5 +1,6 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "ActorValue.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
@@ -14,11 +15,6 @@
 // @f4 0x140c24a60  game/interface/PipboyMapData.cpp:1105
 // src: PC_PDB_2019 0x140c24a60
 
-enum BSEventNotifyControl
-{
-    Continue = 0,
-    Stop = 1
-};
 
 namespace ActorValueEvents
 {

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include "shared/ArrayCount.h"
@@ -1632,7 +1633,7 @@ void* BSTEventSink<PlayerActiveEffectIconsEvent>::BSTEventSink_PlayerActiveEffec
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1689,7 +1690,7 @@ BSTValueEventSink<PlayerActiveEffectIconsEvent>* BSTValueEventSink_PlayerActiveE
 {
     sink->BSTValueEventSink<PlayerActiveEffectIconsEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1707,7 +1708,7 @@ void* DeleteEventSourceOfPlayerActiveEffectIconsEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1740,7 +1741,7 @@ EventSource140a08920* EventSource140a08920::BSTGlobalEvent_EventSource_scalar_de
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerActiveEffectIconsEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1767,7 +1768,7 @@ std_unique_ptr_BSGFxShaderFXTarget* std_unique_ptr_scalar_deleting_dtor_BSGFxSha
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -1782,7 +1783,7 @@ void* HUDActiveEffectsDisplay_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDActiveEffectsDisplay_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1821,13 +1822,6 @@ struct StringNode
     long             RefCount; // +0x08
 };
 
-class MemberValue
-{
-public:
-    Scaleform::String* Key;       // +0x00
-    Scaleform::GFx::Value mValue; // +0x08
-};
-
 } // namespace GFx
 } // namespace Scaleform
 
@@ -1857,7 +1851,7 @@ void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int f
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(pthis, false);
+        operator delete(pthis);
     }
     return pthis;
 }

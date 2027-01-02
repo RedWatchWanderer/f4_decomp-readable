@@ -6,7 +6,7 @@
 #include "shared/NiQuaternion.h"
 #include "NiObjectNET.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c26520  gamebryo/corelibs/nianimation/NiTransformController.cpp:34
 namespace ns_NiTransformController_CreatePoseInterpolator {
@@ -59,8 +59,6 @@ class NiInterpolator {
 public:
     virtual ~NiInterpolator();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     uint8_t unk08[0x18 - 0x08];
 };
@@ -132,7 +130,6 @@ public:
     class AccumArrayItem {
     public:
         AccumArrayItem();
-        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
         unsigned char data[0x80];
     };
 

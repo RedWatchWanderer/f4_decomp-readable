@@ -45,12 +45,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* criti
 
 int hkString_strCmp(const char* a, const char* b);
 
-struct ProcessIdPair
-{
-    uint64_t m_name;
-    uint64_t m_processCreationFunction;
-    uint64_t field10;
-};
+struct ProcessIdPair;
 
 
 class hkCriticalSection;
@@ -152,6 +147,12 @@ uint64_t hkProcessFactory_createProcess_int(int64_t self,int tag,uint64_t contex
 
 // @f4 0x1419d1200  Havok/common/visualize/hkProcessFactory.cpp:105
 namespace ns_hkProcessFactorycreate {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkProcessFactory_ctor(uint64_t);
@@ -159,7 +160,7 @@ extern void hkProcessFactory_ctor(uint64_t);
 void hkProcessFactorycreate(void)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x30);
   if (value1 == 0) {
     return;
   }
@@ -169,10 +170,7 @@ void hkProcessFactorycreate(void)
 
 // @f4 0x1419d1240  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkProcessFactory_ProcessIdPair {
-struct ProcessIdPair
-{
-    uint8_t unk00[0x18];
-};
+struct ProcessIdPair;
 
 void hkStringPtr_ctor(ProcessIdPair* item);
 
@@ -291,13 +289,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

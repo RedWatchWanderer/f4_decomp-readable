@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/SWFToCodeFunctionHandler.h"
@@ -188,10 +188,6 @@ namespace BSStringPool { class Entry; }
 
 // The engine's global deallocation, through its memory manager
 // src: PC_PDB_2019 0x140003110 (the parameter apPtr)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class, members, the constructors, the destructor and the assignment)
 class BSFixedString
@@ -759,15 +755,6 @@ class IDEvent : public InputEvent
 class MouseMoveEvent : public IDEvent
 {
     unsigned char unknown038[0x8];
-};
-
-// src: PDB 1.10.155 (class, the input processing, member)
-class BSInputEventReceiver
-{
-protected:
-    virtual void PerformInputProcessing(const InputEvent*) = 0;
-
-    unsigned int uiCurrInputTimeCount;
 };
 
 class KinectEvent;

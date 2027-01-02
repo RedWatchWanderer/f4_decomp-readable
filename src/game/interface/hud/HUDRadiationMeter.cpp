@@ -16,7 +16,7 @@
 #include "shared/OptionalEventValue.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
@@ -1124,7 +1124,7 @@ void* BSTEventSink<CurrentRadsDisplayMagnitude>::BSTEventSink_CurrentRadsDisplay
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1168,7 +1168,7 @@ RadDisplaySink* BSTValueEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dt
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1186,7 +1186,7 @@ void* DeleteEventSourceOfCurrentRadsDisplayMagnitude(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1203,7 +1203,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsDisplayMagni
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1217,7 +1217,7 @@ void* HUDRadiationMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDRadiationMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

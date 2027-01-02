@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "SEX.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "layout/FaceEmotionalIdles_InstanceData.h"
 
@@ -483,7 +484,7 @@ namespace ns_StartBlendInState {
 struct TargetStruct
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiCurrentTactic;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -491,7 +492,7 @@ struct TargetStruct
 
 extern "C" void StartBlendInState(uint32_t auiState, uint32_t* apSourceTransitionData, TargetStruct* arData)
 {
-    arData->unk04 = 0;
+    arData->uiCurrentTactic = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     arData->unk08 = auiState;
     arData->unk0c = 0;
@@ -698,7 +699,7 @@ namespace ns_StartDialogueState {
 struct TargetStruct
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiCurrentTactic;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -706,12 +707,12 @@ struct TargetStruct
 
 extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransitionData, TargetStruct* arData)
 {
-    arData->unk04 = 0;
+    arData->uiCurrentTactic = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     arData->unk08 = auiState;
     arData->unk0c = 0;
     arData->unk10 = *apSourceTransitionData;
-    arData->unk04 = 3;
+    arData->uiCurrentTactic = 3;
 }
 }   // namespace ns_StartDialogueState
 
@@ -719,7 +720,7 @@ extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransiti
 
 struct StartMaintainThenBlendState_Struct {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiCurrentTactic;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -728,7 +729,7 @@ struct StartMaintainThenBlendState_Struct {
 
 extern "C" void StartMaintainThenBlendState(uint32_t auiState, uint32_t* apSourceTransitionData, StartMaintainThenBlendState_Struct* arData)
 {
-    arData->unk04 = 4;
+    arData->uiCurrentTactic = 4;
     arData->unk08 = auiState;
     arData->unk0c = 0;
     arData->unk10 = apSourceTransitionData[0];
@@ -1139,7 +1140,7 @@ extern "C" void FreeRawData()
     if (rbx == nullptr) {
         return;
     }
-    MemoryManager::Instance().Deallocate(rbx, false);
+    operator delete(rbx);
     void* rcx = state_pStateNamesA;
     pRawData = nullptr;
     if (rcx != nullptr) {
@@ -1154,7 +1155,7 @@ extern "C" void FreeRawData()
                 --rdi;
             } while (rdi >= 0);
         }
-        MemoryManager::Instance().Deallocate(rsi, false);
+        operator delete[](rsi);
     }
     state_uiNumStates = 0;
     state_pStateNamesA = nullptr;

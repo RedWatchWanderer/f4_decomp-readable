@@ -43,6 +43,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14283b5a0  bsshader/BSMeshCombiner.cpp:142
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -1632,7 +1633,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1642,7 +1643,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TriShape {
 struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* self, uint32_t flags) {
@@ -1663,7 +1664,7 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
     BSPackedCombinedGeomDataExtra_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1675,7 +1676,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned c
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1687,7 +1688,7 @@ void* MeshOffsetsEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1806,18 +1807,18 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spShape;
-	BSTriShape* v3 = aValue->spShape;
-	if (v3)
+	ploc->p0 = aValue->spShape;
+	BSTriShape* shape = aValue->spShape;
+	if (shape)
 	{
-	_InterlockedIncrement(&v3->m_uiRefCount);
+	_InterlockedIncrement(&shape->m_uiRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->uiOffset;
-	v2->uc = aValue->uiPrimCount;
+	ploc->p0 = shape;
+	ploc->u8 = aValue->uiOffset;
+	ploc->uc = aValue->uiPrimCount;
 	}
 	}
 	return iindex;

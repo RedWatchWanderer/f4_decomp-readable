@@ -6,7 +6,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ca15d0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_DialogueResponse {
@@ -65,8 +65,6 @@ public:
 
 // One line of a dialogue topic.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct DialogueResponse {
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-
     BSFixedStringCS text;
     uint8_t pad08[0x10];
     BSFixedString speakerIdle;  // src: reasoned (+0x18)

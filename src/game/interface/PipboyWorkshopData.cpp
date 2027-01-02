@@ -2,7 +2,7 @@
 #define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRINGCS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <intrin.h>
@@ -694,7 +694,7 @@ void* ScalarDeletingDestructor(PipboyWorkshopData* object, unsigned int flags)
 {
     PipboyWorkshopData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

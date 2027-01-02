@@ -819,7 +819,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* m_spBoolData;
 };
 
 
@@ -828,7 +828,7 @@ extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* pkBool
     RefObject* self = rcx;
     RefObject* other = pkBoolData;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->m_spBoolData;
 
     if (current_ptr == other)
     {
@@ -840,7 +840,7 @@ extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* pkBool
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->m_spBoolData = other;
 
     if (current_ptr != nullptr)
     {

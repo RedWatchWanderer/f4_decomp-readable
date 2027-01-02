@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
@@ -72,7 +72,7 @@ struct ContextSave_NiPSysGravityModifier_CreateClone
 NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGravityModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysGravityModifier));
 	NiPSysGravityModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysGravityModifier_ctor(memory);
@@ -580,7 +580,7 @@ void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

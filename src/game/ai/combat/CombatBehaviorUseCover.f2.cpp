@@ -86,6 +86,10 @@
 #include "types/CombatPath.h"
 #include "NiPointer.h"
 #include "shared/bscoremath.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatAIFormulas.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x1411b9eb0  game/ai/combat/CombatBehaviorUseCover.cpp:263
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -168,17 +172,6 @@ enum ACTOR_STANCE
     ACTOR_STANCE_COVER_LAST = 5
 };
 
-// src: PC_PDB_2019 IMovementState / ActorState  (gamebryo/game/ai/actorstate.h)
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
-
-class IMovementState : public IMovementInterface
-{
-};
-
 class ActorState : public IMovementState
 {
 public:
@@ -222,22 +215,6 @@ public:
 
 
 class Actor;
-class TESBoundObject;
-
-// src: PC_PDB_2019 NI_OBJECT  (the 16 byte aligned point reference data uses)
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
-
-// src: PC_PDB_2019 OBJ_REFR  (gamebryo/game/form/tesobjectrefr.h)
-class __declspec(align(16)) OBJ_REFR
-{
-public:
-    NiPoint3A Angle;                   // +0x00
-    NiPoint3A Location;                // +0x10
-    TESBoundObject* pObjectReference;  // +0x20
-};
-
 
 extern bool Actor_IsPathing(const Actor* apActor) throw();   // Actor::IsPathing
 
@@ -266,7 +243,6 @@ public:
     unsigned int iBits;
 };
 
-class HandleManager;
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -333,13 +309,6 @@ public:
     unsigned short usCoverEdgeIndexArray[2]; // +0x50
 };
 
-
-class CombatCoverEdgeSegment : public CombatCoverData
-{
-public:
-    float fOffsetArray[2];
-    float fLOSOffsetArray[2];
-};
 
 // src: PC_PDB_2019 CombatCoverLocation  (gamebryo/game/ai/combat/combatcoverutilities.h)
 class CombatCoverLocation : public CombatObject
@@ -537,7 +506,6 @@ public:
     T* pObject;
 };
 
-class CombatSuppressiveFireBehavior;
 
 // src: PC_PDB_2019 CombatBehaviorContext<TContext>
 template <class TContext>
@@ -758,36 +726,6 @@ extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 
 class CombatController;
-class CombatInventoryItem;
-
-// src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
-class CombatInventory
-{
-public:
-    CombatController* pCombatController;         // +0x000
-    uint64_t InventoryArray[21];                 // +0x008
-    uint64_t PrimaryItemArray[3];                // +0x0b0
-    uint64_t SecondaryItemArray[3];              // +0x0c8
-    uint64_t pEquipSlotArray;                    // +0x0e0
-    uint64_t ItemDataMap[6];                     // +0x0e8
-    uint64_t DefaultEquipmentArray[3];           // +0x118
-    uint64_t DesiredEquipment[6];                // +0x130
-    uint64_t CurrentEquipment[6];                // +0x160
-    uint64_t EquippedItemArray[3];               // +0x190
-    AITimer UpdateTimer;                         // +0x1a8
-    float fMaxRange;                             // +0x1b0
-    float fOptimalMinRange;                      // +0x1b4
-    float fOptimalMaxRange;                      // +0x1b8
-    float fActorExtents;                         // +0x1bc
-    float fActorCollisionExtents;                // +0x1c0
-    float fEffectiveDistanceMin;                 // +0x1c4
-    float fEffectiveDistanceMax;                 // +0x1c8
-    float fMaximumOffensiveRange;                // +0x1cc
-    float fMaximumOptimalOffensiveRange;         // +0x1d0
-    float fMinimumRange;                         // +0x1d4
-    float fOptimalRangeMult;                     // +0x1d8
-    float fDetectionRange;                       // +0x1dc
-};
 
 class CombatBehaviorController;
 
@@ -956,23 +894,6 @@ public:
     }
 };
 
-class CombatUtilities
-{
-public:
-    // src: PC_PDB_2019 0x1410b6b10
-    static float CalculateDistanceSquared(const TESObjectREFR* apRef, const NiPoint3& arLocation);
-};
-
-class CombatAIFormulas
-{
-public:
-    // src: PC_PDB_2019 0x14123ba50 (maps a value from one range onto another, clamped)
-    static float Interpolate(float afValue, float afFromMin, float afFromMax, float afToMin,
-                             float afToMax);
-    // src: PC_PDB_2019 0x14123bb50 (moves a value towards another by a fraction)
-    static float Approach(float afFrom, float afTo, float afFraction);
-};
-
 // CombatAIFormulas::CalcCoverAdvanceChance: the attacker's own base chance to advance on cover.
 // The shared symbol map has no name for this address, so it keeps its placeholder.
 float CombatAIFormulas_CalcCoverAdvanceChance(Actor* apActor);
@@ -986,8 +907,6 @@ extern SettingT<GameSettingCollection> fCombatCoverAdvanceOptimalRangeChanceMax;
 extern SettingT<GameSettingCollection> fCombatCoverAdvanceInvalidAttackFailedBonus;
 extern SettingT<GameSettingCollection> fCombatCoverAdvanceThreatenedBonus;
 
-class CombatCoverLocation;
-class CombatSuppressiveFireBehavior;
 
 // src: PC_PDB_2019 CombatBehaviorContextCover  (game/ai/combat/combatbehaviorusecover.h)
 class CombatBehaviorContextCover
@@ -1225,7 +1144,6 @@ public:
 };
 
 class Actor;
-class HandleManager;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -1285,13 +1203,6 @@ public:
 };
 
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
-
-
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -1307,7 +1218,6 @@ public:
     T Flags;
 };
 
-class BGSLoadGameBuffer;
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -1320,7 +1230,6 @@ public:
     virtual void Queue();
 };
 
-class CombatPathController;
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatPath : public CombatObject
@@ -1357,8 +1266,6 @@ enum COMBAT_PATH_STATE
     COMBAT_PATH_STATE_SUPPRESSED = 8
 };
 
-class CombatCoverEdge;
-class CombatCoverEdgeSegment;
 
 // src: PC_PDB_2019 CombatCoverLocation  (game/ai/combat/combatcoverutilities.h)
 class CombatCoverLocation : public CombatObject
@@ -1445,7 +1352,6 @@ public:
 // The delay the cover search is held off for after it has failed.
 extern const CombatBlackboardKey<AITimer> CoverSearchFailedTimerKey;
 
-class CombatInventory;
 class CombatBehaviorController;
 
 // src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
@@ -1461,15 +1367,6 @@ public:
     std::aligned_storage<0x108, 8>::type TargetData;         // +0x070
     NiPointer<Actor> spCachedAttacker;                       // +0x178
     NiPointer<Actor> spCachedTarget;                         // +0x180
-};
-
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
 };
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
@@ -1510,7 +1407,6 @@ public:
     unsigned int uiSize;
 };
 
-class CombatBehaviorTreeNode;
 
 // src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
 class CombatBehaviorThread
@@ -1666,7 +1562,6 @@ class CombatBehaviorAction : public CombatBehavior
 {
 };
 
-class CombatSuppressiveFireRequest;
 
 // src: PC_PDB_2019 CombatBehaviorContextCover  (game/ai/combat/combatbehaviorusecover.h)
 class CombatBehaviorContextCover
@@ -2953,17 +2848,6 @@ public:
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aActionData);
 };
 
-// src: PC_PDB_2019 CombatAIFormulas  (game/ai/combat/combataiformulas.h)
-class CombatAIFormulas
-{
-public:
-    // src: PC_PDB_2019 0x14123ba30
-    static float Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMax);
-
-    // src: PC_PDB_2019 0x14123cdf0
-    static float CalcCoverAttackStopChance(Actor* apAttacker);
-};
-
 // src: PC_PDB_2019 BSRandom  (bscore/bsrandom.h)
 namespace BSRandom
 {
@@ -2971,8 +2855,6 @@ namespace BSRandom
     float Float0To1();                          // 0x141b12ec0
 }
 
-class CombatCoverLocation;
-class CombatSuppressiveFireBehavior;
 
 // src: PC_PDB_2019 CombatBehaviorContextCover  (game/ai/combat/combatbehaviorusecover.h)
 class CombatBehaviorContextCover
@@ -3003,7 +2885,6 @@ class CombatBehaviorContextAction
 {
 };
 
-class CombatPath;
 
 
 // How far into its wait the actor must be before it reconsiders attacking, the chance band for one
@@ -3620,10 +3501,6 @@ struct PathTriangle {
   }
   PathTriangle(const PathTriangle &p) : mesh(p.mesh), triangle(p.triangle) {}
 };
-struct BSFastNavmeshEdgeHandle {
-  PathTriangle surface;
-  unsigned iEdgeIndex;
-};
 class CombatNavmeshSearchNode {
 public:
   PathTriangle surface;
@@ -3773,26 +3650,6 @@ public:
     }
 };
 
-class BSNavmesh {
-public:
-    virtual ~BSNavmesh();
-    virtual uint32_t QNavmeshID() const;
-};
-
-struct BSFastNavmeshEdgeHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-    uint16_t unk0a;
-    uint32_t unk0c;
-    uint32_t iEdgeIndex;
-    __forceinline BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& o) {
-        pNavMesh = o.pNavMesh;
-        usTriangle = o.usTriangle;
-        iEdgeIndex = o.iEdgeIndex;
-        return *this;
-    }
-};
-
 class CombatNavmeshSearchNode {
 public:
     BSNavmesh* pNavMesh;
@@ -3917,26 +3774,6 @@ public:
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
         return *this != o;
-    }
-};
-
-class BSNavmesh {
-public:
-    virtual ~BSNavmesh();
-    virtual uint32_t QNavmeshID() const;
-};
-
-struct BSFastNavmeshEdgeHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-    uint16_t unk0a;
-    uint32_t unk0c;
-    uint32_t iEdgeIndex;
-    __forceinline BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& o) {
-        pNavMesh = o.pNavMesh;
-        usTriangle = o.usTriangle;
-        iEdgeIndex = o.iEdgeIndex;
-        return *this;
     }
 };
 
@@ -4225,10 +4062,6 @@ struct PathTriangle {
     return *this;
   }
 };
-struct BSFastNavmeshEdgeHandle {
-  PathTriangle surface;
-  unsigned iEdgeIndex;
-};
 struct CombatNavmeshSearchNode {
   PathTriangle surface;
   PathPoint position;
@@ -4487,13 +4320,6 @@ struct ThreadCombatState
 };
 
 
-struct CombatBehaviorThread
-{
-    CombatBehaviorStack Stack;
-    char pad10[0x110];
-    unsigned uiStackPosition;
-};
-
 extern "C" __declspec(thread) ThreadCombatState* CombatBehaviorController_pCurrentThread;
 
 extern "C" void CombatBehaviorContextCover_SetAttackFromCoverResult(__int64 context, char result);     // CombatBehaviorContextCover::SetAttackFromCoverResult
@@ -4558,19 +4384,9 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatBehaviorTreeNode {
-public:
-    virtual void Exit(CombatBehaviorThread*) const = 0;
-    const char* Name;
-    CombatBehaviorTreeNode* pParent;
-    CombatBehaviorTreeNode** pChildArray;
-    unsigned uiChildCount;
-};
-
 class CombatBehaviorAttackFromCover;
 extern void CombatBehaviorContextCover_SetAttackFromCoverResult(CombatBehaviorContextCover*, bool);
 extern void CombatBehaviorAttackFromCover_dtor(CombatBehaviorAttackFromCover*);
-class CombatPath;
 class CombatBehaviorAttackFromCover {
 public:
     unsigned eventSinks;
@@ -4607,6 +4423,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>::Exit(Co
 
 // @f4 0x1411d22b0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4942,6 +4759,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1411d28a0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5451,8 +5269,6 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
 class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
 public:
     float fThreatHeading;
@@ -5466,67 +5282,12 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? fCombatSearchLocationLOSGoalHeuristic_uValue_str
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-
-
-
-
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
     uint32_t uiGoalIndex;
 };
 
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t Goal[4];
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
 
-    bool IsGoal(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatChargingSearchData : public CombatDirectionalSearchData {};
-class CombatFlankingSearchData : public CombatDirectionalSearchData {};
-
-
-class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatFlankingSearchData> spSearchData;
-    __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = RESULT_NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
-                return RESULT_NONE;
-            }
-            res = RESULT_GOAL;
-        } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? RESULT_GOAL : RESULT_NONE;
-        }
-        if (res == RESULT_GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
-        }
-        return res;
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {
@@ -5739,8 +5500,6 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
 class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
 public:
     float fThreatHeading;
@@ -5754,67 +5513,12 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? fCombatSearchLocationLOSGoalHeuristic_uValue_str
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
-
-
-
-
 struct CombatDirectionalSearchData {
     uint64_t aPrefix[11];
     uint32_t uiGoalIndex;
 };
 
-class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {
-public:
-    uint64_t Goal[4];
-    NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
 
-    bool IsGoal(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatChargingSearchData : public CombatDirectionalSearchData {};
-class CombatFlankingSearchData : public CombatDirectionalSearchData {};
-
-
-class CombatPathingGoalPolicyFlank : public CombatPathingGoalPolicyFindTargetLocation {
-public:
-    NiPointer<CombatFlankingSearchData> spSearchData;
-    __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
-        RESULT res = RESULT_NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
-                return RESULT_NONE;
-            }
-            res = RESULT_GOAL;
-        } else {
-            res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? RESULT_GOAL : RESULT_NONE;
-        }
-        if (res == RESULT_GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
-        }
-        return res;
-    }
-};
 
 template <class GoalPolicy, class SearchPolicy>
 class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy {

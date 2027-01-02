@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <type_traits>
 #include "BSScrapArray.h"
@@ -859,12 +860,7 @@ class BGSSaveFormBuffer;
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(void* self, uint32_t count);
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_e5e79c06(void* self, void* out);
 
-struct CombatInventoryItemDataMap {
-    uint8_t unk00[8];
-    uint32_t unk08;
-    uint32_t Map_uiSize;
-    uint32_t Map_uiFree;
-};
+class CombatInventoryItemDataMap;
 
 extern "C" void CombatInventoryItemDataMap_SaveGame(CombatInventoryItemDataMap* self, void* apSaveGameBuffer)
 {
@@ -1757,12 +1753,6 @@ class CombatInventory;
 extern "C" void* CombatInventory_FindCurrentMaximumRangeItem(void* arg1, int32_t arg2);
 
 // src: reasoned name
-struct Object
-{
-    void** m_pVtable;  // 0x00
-};
-
-// src: reasoned name
 
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
@@ -1825,6 +1815,21 @@ float CombatInventory_GetMaximumScore(CombatInventory* key)
 
 // @f4 0x14103f8d0  game/ai/combat/CombatInventory.cpp:1657
 namespace ns_CombatInventory_ForceEquipmentUpdate {
+struct CombatEquippedItem
+{
+    uint64_t spItem; // +0x0
+};
+
+struct CombatInventory
+{
+    char pad0[0x190];
+    uint64_t EquippedItemArray_pBuffer; // +0x190
+    char pad198[0x8];
+    unsigned int EquippedItemArray_iSize; // +0x1A0
+    char pad1A4[0x8];
+    uint32_t UpdateTimer_fTargetTime; // +0x1AC
+};
+
 uint64_t CombatEquipment_Clear(uint64_t, uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -1838,23 +1843,24 @@ public:
 
 void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
+    CombatInventory* pCombatInventory = reinterpret_cast<CombatInventory*>(self);
     CombatEquipment_Clear((self + 0x160), arg2, arg3, arg4);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x190);
-    if (value251 == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x1ac) = 0xbf800000u;
+    const uint64_t equippedItemArrayBuffer = pCombatInventory->EquippedItemArray_pBuffer;
+    if (equippedItemArrayBuffer == 0) {
+        pCombatInventory->UpdateTimer_fTargetTime = 0xbf800000u;
         return;
     } else {
-        const uint32_t value371 = *reinterpret_cast<const uint32_t*>(self + 0x1a0);
-        if (value371 == 0) {
-            *reinterpret_cast<uint32_t*>(self + 0x1a0) = 0;
+        const uint32_t equippedItemArraySize = pCombatInventory->EquippedItemArray_iSize;
+        if (equippedItemArraySize == 0) {
+            pCombatInventory->EquippedItemArray_iSize = 0;
             *reinterpret_cast<uint32_t*>(self + 0x1ac) = 0xbf800000u;
             return;
         } else {
-            uint64_t loopValue1 = static_cast<uint64_t>(value371);
-            uint64_t loopValue2 = value251;
-            uint64_t loopValue3 = static_cast<uint64_t>(value371);
+            uint64_t loopValue1 = static_cast<uint64_t>(equippedItemArraySize);
+            uint64_t loopValue2 = equippedItemArrayBuffer;
+            uint64_t loopValue3 = static_cast<uint64_t>(equippedItemArraySize);
             for (;;) {
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(loopValue2);
+                const uint64_t value541 = reinterpret_cast<CombatEquippedItem*>(loopValue2)->spItem;
                 if (value541 != 0) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
                     if (atomicValue621 == 0) {
@@ -2535,15 +2541,6 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
 // @f4 0x141041930  game/ai/combat/CombatInventory.cpp:702
 namespace ns_CombatInventory_AddInventoryItem {
 class TESFileArray;
-struct TESForm
-{
-    const void* const* vtable;  // 00
-    TESFileArray* SourceFiles;  // 08
-    uint32_t iFormFlags;  // 10
-    uint32_t iFormID;  // 14
-    uint16_t sInGameFormFlags;  // 18
-    uint8_t cFormType;  // 1A
-};
 
 struct BGSInventoryItem
 {
@@ -3243,9 +3240,6 @@ public:
 
 class CombatInventoryItem {
 public:
-    static void *operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 };
 
 class TESObjectARMO : public TESForm {
@@ -3299,7 +3293,7 @@ struct Result0;
 struct Result0
 {
 	char pad00[0xa8];
-	unsigned __int64 ua8;
+	unsigned __int64 pObjectArray_17;
 };
 
 Result0* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -3310,7 +3304,7 @@ unsigned char CombatInventory_AddItem_CombatInventoryItem(unsigned __int64, unsi
 unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int64 apPotion)
 {
 	Result0* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-	unsigned __int64 ua82 = instance->ua8;
+	unsigned __int64 ua82 = instance->pObjectArray_17;
 	unsigned char checkSlot = CombatInventory_CheckSlot(auiArg0, ua82);
 	if (checkSlot)
 	{
@@ -3708,9 +3702,7 @@ struct Vtbl {
     bool (*GetResource)(void* self, void* a, void* b);
 };
 
-struct CombatInventoryItem {
-    void* vtbl;
-};
+class CombatInventoryItem;
 
 struct CombatInventoryItemResource {
     void* pActorValue;
@@ -3782,12 +3774,12 @@ uint32_t CombatInventory_lambda_e5e79c06_operator_call(lambda_e5e79c06* self, ui
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer));
     const uint32_t value381 = *reinterpret_cast<const uint32_t*>(uicount);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer);
-    const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
+    const uint32_t value461 = reinterpret_cast<BGSSaveFormBuffer*>(value431)->iBufferPosition;
     const uint32_t value521 = *reinterpret_cast<const uint32_t*>(value431 + 0x10);
     if (!((value461 + 4) <= value521)) {
         BGSSaveGameBuffer_ExpandBuffer(value431, (value461 + 4));
     }
-    const uint32_t value671 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
+    const uint32_t value671 = reinterpret_cast<BGSSaveFormBuffer*>(value431)->iBufferPosition;
     const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value431 + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value671) + value701) = value381;
     *reinterpret_cast<uint32_t*>(value431 + 0x14) = (value461 + 4);
@@ -4412,6 +4404,12 @@ int CombatInventory_lambda_e7ac98fb_operator_call(void* apArg1)
 // @f4 0x141046730  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_CombatInventory_lambda_cd692fed_operator_call {
 // src: PC_PDB_2019 0x141046730 (declaration types; members are read and written at byte offsets)
+struct BGSInventoryItem
+{
+    char pad0[0x8];
+    uint64_t spStackData; // +0x8
+};
+
 
 void BGSInventoryItem_ForEachStack_lambda_26edd084(uint64_t, uint8_t*);
 
@@ -4428,7 +4426,7 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         t0 = *(uint64_t*)(self);
         t1 = *(uint32_t*)(apContObj);
         *(uint64_t*)((uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
-        t2 = *(uint64_t*)((uint8_t*)t0 + 0x8);
+        t2 = reinterpret_cast<BGSInventoryItem*>(t0)->spStackData;
         if (t2 != (uint64_t)0) {
             *(uint32_t*)((uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
             v0 = t2;
@@ -4450,6 +4448,12 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
 
 // @f4 0x141046800  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_CombatInventory_lambda_53770f84_operator_call {
+struct BGSInventoryItem
+{
+    __int64 pObject; // +0x0
+    __int64 spStackData; // +0x8
+};
+
 void BGSInventoryItem_ForEachStack_lambda_be1f6e86(__int64, __int64, __int64, int);
 
 struct Closure
@@ -4481,8 +4485,8 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(layout::ContainerObje
         item = *(__int64*)this;
         value = self->pObj;
         count = self->i_count;
-        *(__int64*)item = reinterpret_cast<__int64>(value);
-        target = *(__int64*)(item + 8);
+        reinterpret_cast<BGSInventoryItem*>(item)->pObject = reinterpret_cast<__int64>(value);
+        target = reinterpret_cast<BGSInventoryItem*>(item)->spStackData;
         one = (uint32_t)1;
         if (target != 0)
         {
@@ -4644,15 +4648,15 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
-	if (v1)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
+	if (ploc)
 	{
-	v1->p0 = aP0;
+	ploc->p0 = aP0;
 	if (aP0)
 	{
 	_InterlockedIncrement(&aP0->m_uiRefCount);
 	}
-	v1->f8 = AITimer_fTimer;
+	ploc->f8 = AITimer_fTimer;
 	}
 	}
 	return iindex;
@@ -5847,9 +5851,9 @@ uint32_t TESContainer::ForEachContainerObject(const Func& arFunc)
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         ContainerObject* obj = pContainerObjectsA[i];
         if (obj) {
-            uint32_t count = obj->uiCount;
+            uint32_t count = obj->i_count;
             BGSInventoryItem* item = arFunc.ritem;
-            item->pObject = obj->pObject;
+            item->pObject = obj->pObj;
             Stack* stack = item->spStackData;
             if (stack) {
                 stack->uiCount = count < 1 ? 1 : count;
@@ -6730,7 +6734,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSObjectInstance_BSTSet
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = this->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             this->uiSize = 0;
             this->pTable = 0;
         }
@@ -6760,7 +6764,7 @@ struct BSTScatterTableEntry_BGSObjectInstance_unsigned_int
     uint32_t unk00;
     uint32_t unk04;
     RefCounted* Key_spInstanceData;
-    uint64_t unk10;
+    uint64_t Value;
     uint64_t pNext;
 };
 
@@ -6784,7 +6788,7 @@ void BSTScatterTableBase_KillTable_BGSObjectInstance_uint(BSTScatterTableBase* m
     if (entry != 0) {
         for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
             if (entry->pNext != 0) {
-                aFunctor(entry, &entry->unk10);
+                aFunctor(entry, &entry->Value);
                 RefCounted* ref = entry->Key_spInstanceData;
                 entry->pNext = 0;
                 if (ref != 0) {
@@ -6796,7 +6800,7 @@ void BSTScatterTableBase_KillTable_BGSObjectInstance_uint(BSTScatterTableBase* m
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate(entry, false);
+            ourFree(entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -7563,7 +7567,7 @@ extern uint32_t BSTScatterTableKernel_deadbeef_BGSObjectInstance_uint;
 
 inline void* AllocateMemory(size_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return ourMalloc(auiSize);
 }
 
 template <class Entry>
@@ -8541,7 +8545,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2048(void** self, uint32_t flags) {
@@ -8578,7 +8582,7 @@ extern "C" BSTScatterTableEntry_BGSObjectInstance_unsigned_int* BSTScatterTableE
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -8610,7 +8614,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSOb
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -8623,7 +8627,7 @@ extern uint8_t Actor_ForEachSpellVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ForEachFunctorAdapter_scalar_deleting_dtor_lambda_74d47e06(void** self, uint32_t flags) {
@@ -8642,7 +8646,7 @@ extern uint8_t Actor_ForEachSpellVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* ForEachFunctorAdapter_scalar_deleting_dtor_lambda_7f2e9e90(void** self, uint32_t flags) {
@@ -8657,7 +8661,7 @@ void* ForEachFunctorAdapter_scalar_deleting_dtor_lambda_7f2e9e90(void** self, ui
 // @f4 0x14104acc0
 namespace ns_NiPointer_CombatInventoryItem_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_CombatInventoryItem_scalar_deleting_dtor(layout::NiPointer_CombatInventoryItem* self, uint32_t flags) {
@@ -8675,7 +8679,7 @@ void* NiPointer_CombatInventoryItem_scalar_deleting_dtor(layout::NiPointer_Comba
 // @f4 0x14104ad30
 namespace ns_CombatEquippedItem_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatEquippedItem_scalar_deleting_dtor(layout::CombatEquippedItem* self, uint32_t flags) {
@@ -9718,11 +9722,7 @@ extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, const BST
                               void* apData, unsigned int auiCapacity, unsigned int auiIndex,
                               unsigned int auiItemSize);
 
-class CombatInventoryItem
-{
-public:
-    uint8_t unk000[0x38];
-};
+class CombatInventoryItem;
 
 class CombatSortedInventoryItemArray
 {
@@ -10150,7 +10150,7 @@ void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(Table_BSTScatterTableBase
     BSTScatterTableEntry_BGSObjectInstance_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries = (BSTScatterTableEntry_BGSObjectInstance_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_BGSObjectInstance_unsigned_int), 0, false);
+    BSTScatterTableEntry_BGSObjectInstance_unsigned_int* entries = (BSTScatterTableEntry_BGSObjectInstance_unsigned_int*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_BGSObjectInstance_unsigned_int));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -10179,7 +10179,7 @@ void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(Table_BSTScatterTableBase
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSObjectInstance_uint
@@ -10217,7 +10217,7 @@ void BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(Table_BST
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -10246,7 +10246,7 @@ void BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy(Table_BST
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSObjectInstance_BSTSetKeyValuePolicy

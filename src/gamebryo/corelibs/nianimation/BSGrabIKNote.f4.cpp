@@ -8,7 +8,7 @@
 #include "types/NiTextKey.h"
 #include "types/BSAnimNote.h"
 #include "types/BSGrabIKNote.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c485a0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
 namespace ns_BSGrabIKNote_CreateObject {
@@ -42,8 +42,7 @@ public:
 NiObject* BSGrabIKNote::CreateObject()
 {
     AllocationCategory category(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSGrabIKNote), 0, false);
-    return memory ? new(memory) BSGrabIKNote : 0;
+    return new BSGrabIKNote;
 }
 }   // namespace ns_BSGrabIKNote_CreateObject
 

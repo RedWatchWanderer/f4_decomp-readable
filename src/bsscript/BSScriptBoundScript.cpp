@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BlockTree.h"
 #include "shared/FixedString.h"
 #include "shared/TreeBlock.h"
@@ -41,8 +42,8 @@ struct SimpleValue {
     uint16_t unk00;
     uint16_t unk02;
     uint32_t unk04;
-    void* unk08;
-    void* unk10;
+    void* data_0;
+    void* data_1;
 };
 
 extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleValue* self, uint32_t aeType)
@@ -50,14 +51,14 @@ extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleVal
     self->unk00 = static_cast<uint16_t>(aeType);
     self->unk02 = 1;
     if (aeType == 2) {
-        void** slot = &self->unk08;
+        void** slot = &self->data_0;
         if (slot != nullptr) {
             void* p = BSFixedString_QEmptyString();
             BSFixedString_ctor_2(slot, p);
         }
     } else {
-        self->unk10 = nullptr;
-        self->unk08 = nullptr;
+        self->data_1 = nullptr;
+        self->data_0 = nullptr;
     }
     return self;
 }
@@ -139,7 +140,7 @@ extern "C" {
 struct SimpleValue {
     uint16_t flags;
     uint8_t unk02[6];
-    void* volatile unk08;
+    void* volatile data_0;
     void FromObjectHandle(void* arg_rdx);
 };
 
@@ -150,7 +151,7 @@ void SimpleValue::FromObjectHandle(void* ahHandle) {
     BSScript_BoundScript_SimpleValue_DestructValue(rbx, rdi);
 
     rbx->flags = 1;
-    rbx->unk08 = rdi;
+    rbx->data_0 = rdi;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromObjectHandle
 
@@ -634,7 +635,7 @@ void BoundScript::Create(BoundScriptPtr &arOutResult, const BSFixedString &asTyp
                          DiffType aeDiffType, const ScrapMap &arMap) throw() {
   MemoryContext scope(0x16);
   unsigned count = arMap.capacity - arMap.freeSlots;
-  void *mem = MemoryManager::Instance().Allocate(((unsigned __int64)count << 5) + 0x18, 0, false);
+  void *mem = ourMalloc(((unsigned __int64)count << 5) + 0x18);
   BoundScript *script = mem ? new (mem) BoundScript(asType, aeDiffType, count) : 0;
   BoundScript *old = arOutResult.pPtr;
   if (script != old) {
@@ -2194,7 +2195,7 @@ namespace ns_BSScript_BoundScript_operator_new {
 // Allocates base + count 32-byte entries on the engine heap.
 void* BSScript_BoundScript_operator_new(size_t auiObjectSize, uint32_t auiPropCount)
 {
-    return MemoryManager::Instance().Allocate(auiObjectSize + (static_cast<size_t>(auiPropCount) << 5), 0, false);
+    return ourMalloc(auiObjectSize + (static_cast<size_t>(auiPropCount) << 5));
 }
 }   // namespace ns_BSScript_BoundScript_operator_new
 
@@ -2444,7 +2445,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString(void* apArg1, int apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2460,7 +2461,7 @@ void* BSScript_BoundScript_PropertySetting_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2477,7 +2478,7 @@ void* BSScript_StructElement_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

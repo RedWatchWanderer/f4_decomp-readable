@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c74b80  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr.cpp:74
 
@@ -23,7 +23,7 @@ struct AllocationTagScope {
 NiObject* NiPSysInitialRotSpeedVarCtlr_CreateObject()
 {
     AllocationTagScope scope(0x3e);
-    NiObject* object = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x60, 0, false));    NiObject* result = 0;
+    NiObject* object = static_cast<NiObject*>(operator new(0x60));    NiObject* result = 0;
     if (object) {
         NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysInitialRotSpeedVarCtlr_vftable;

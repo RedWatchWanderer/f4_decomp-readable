@@ -13,7 +13,7 @@
 #include "types/NiPSysBombModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c6a790  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:152
 namespace ns_NiPSysBombModifier_CopyMembers {
@@ -329,9 +329,10 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
     self->vtable = NiPSysBombModifier_vftable;
     self->m_pkBombObj = NULL;
     float* position = &self->positionX;
+    NiPoint3* pPoint3 = (NiPoint3*)position;
     position[0] = NiPoint3_UNIT_X[0];
-    position[1] = NiPoint3_UNIT_X[1];
-    position[2] = NiPoint3_UNIT_X[2];
+    pPoint3->y = NiPoint3_UNIT_X[1];
+    pPoint3->z = NiPoint3_UNIT_X[2];
     self->m_fDecay = 0.0f;
     self->m_fDeltaV = 0.0f;
     self->m_eDecayType = 0;
@@ -527,7 +528,7 @@ void* NiPSysBombModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

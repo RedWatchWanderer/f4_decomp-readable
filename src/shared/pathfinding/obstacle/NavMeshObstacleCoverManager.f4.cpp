@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSTSingletonImplicit.h"
@@ -109,7 +110,6 @@ public:
   BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator> CoverEdgeArray;
   unsigned uiFlags;
   BSNavmeshObstacleCoverData();
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 template <class T> class NiPointer {
 public:
@@ -164,8 +164,6 @@ public:
 class BSNavmeshObstacleCoverDataArray
     : public BSTArrayRefCounted<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator> {
 public:
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
-  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
   BSNavmeshObstacleCoverData *back() const {
     return static_cast<NiPointer<BSNavmeshObstacleCoverData> *>(data)[size - 1].m_pObject;
   }

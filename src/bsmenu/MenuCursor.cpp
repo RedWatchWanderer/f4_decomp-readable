@@ -17,7 +17,7 @@
 #include "types/MenuCursor.h"
 #include "types/BSUIScaleformData.h"
 #include "enums/bnet_EventLogType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142113b00  bsmenu/MenuCursor.cpp:34
 namespace ns_MenuCursor_ctor {
@@ -152,7 +152,7 @@ class Event {
 public:
     enum EventType { MouseMove = 1 };  // src: PDB 1.10.155
 };
-class MouseEvent : public Event {};
+class MouseEvent;
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -592,10 +592,6 @@ public:
 class MenuCursor : public CursorSingleton
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~MenuCursor() {}
 

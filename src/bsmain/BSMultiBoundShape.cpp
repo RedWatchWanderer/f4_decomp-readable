@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 
 // @f4 0x141cc2bb0  bsmain/BSMultiBoundShape.cpp:88
@@ -332,7 +332,7 @@ NiRefObject* BSMultiBoundShape_scalar_deleting_dtor(NiRefObject* object,
                                            uint32_t deletionFlags) {
     object->NiRefObject::~NiRefObject();
     if (deletionFlags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

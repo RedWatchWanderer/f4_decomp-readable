@@ -25,10 +25,7 @@ namespace ns_ActorSpeedChannel_Actor_float_operator_call {
 extern const float real_40a00000;
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:
-  struct Page {
-    T values[N];
-    Page *next;
-  };
+  struct Page;
   Page *pHead;
   Page **ppTail;
   Page *pCurr;
@@ -468,27 +465,6 @@ void PlayerControllerXSumChannel<Actor, float>::operator()(const BSFixedString&,
 
 // @f4 0x140f63ca0  game/ai/animation/ActorAnimationChannels.cpp:690
 namespace ns_PlayerControllerYSumChannel_Actor_float_operator_call {
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void NotifyAnimationGraphImpl();
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl();
-    virtual void SetAnimationGraphManagerImpl();
-    virtual void PopulateGraphNodesToTarget();
-    virtual void ConstructAnimationGraph();
-    virtual void InitializeAnimationGraphVariables();
-    virtual void SetupAnimEventSinks();
-    virtual void DoFailedToLoadGraph();
-    virtual void CreateAnimationChannels();
-    virtual void PostCreateAnimationGraphManager();
-    virtual void PostChangeAnimationManager();
-    virtual void ShouldUpdateAnimation();
-    virtual void GetGraphVariableCacheSize();
-    virtual void Unk10();
-    virtual bool GetGraphVariableImpl(uint32_t id, bool& value);
-};
 
 struct Actor {
     IAnimationGraphManagerHolder* GetGraphHolder()

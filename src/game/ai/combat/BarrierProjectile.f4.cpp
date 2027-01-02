@@ -5,7 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -402,7 +402,7 @@ Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_5aabf553(const void* key)
     if (index >= 0) {
         result = entries[(uint32_t)index];
     } else {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

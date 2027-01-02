@@ -567,12 +567,6 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
 // @f4 0x140bdb8b0  game/interface/menus/VATSMenu.cpp:3056
 namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget {
 class NiAVObject;
-class NiTransform {
-public:
-  float m_Rotate[12];
-  NiPoint3 m_Translate;
-  float m_fScale;
-};
 class NiAVObject {
 public:
   char pad[0x70];

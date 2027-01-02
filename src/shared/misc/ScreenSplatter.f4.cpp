@@ -14,6 +14,7 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiPoint2.h"
 #include "NiPoint3A.h"
@@ -178,9 +179,6 @@ public:
     BSSplatterData data;
     virtual ~BSSplatterExtraData();
     BSSplatterExtraData(const BSSplatterData& value) : NiExtraData(BSSplatterExtraData_sTag), data(value) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 class NiObjectNET {};
 class NiAVObject : public NiObjectNET {};
@@ -390,7 +388,6 @@ class BSBloodSplatterShaderProperty : public BSShaderProperty
 {
 public:
     BSBloodSplatterShaderProperty();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
     NiPointer<NiTexture> spBloodColorTexture;   // 0x70

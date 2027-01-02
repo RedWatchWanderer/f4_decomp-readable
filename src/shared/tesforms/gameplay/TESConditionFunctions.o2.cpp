@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdlib.h>
 #include "shared/ArrayCount.h"
@@ -1893,7 +1894,7 @@ void BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor(Resou
     Resource* resource = *holder;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
-        MemoryManager::Instance().Deallocate(resource, false);
+        ourFree(resource);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor
@@ -2035,7 +2036,7 @@ void BSScript_Object_operator_delete(void* apMem)
 {
     if (apMem == NULL)
         return;
-    MemoryManager::Instance().Deallocate(apMem, false);
+    ourFree(apMem);
 }
 }   // namespace ns_BSScript_Object_operator_delete
 
@@ -2135,6 +2136,12 @@ unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm*
 
 // @f4 0x1404dd760  shared/tesforms/gameplay/TESConditionFunctions.cpp:252
 namespace ns_FindAliasWithScript_operator_call {
+struct BGSRefAlias
+{
+    char pad0[0x10];
+    int64_t pOwningQuest; // +0x10
+};
+
 class MemoryManager;
 namespace BSScript {
 class Object;
@@ -2171,7 +2178,7 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
     char *v6;
     uint8_t *home_8;
 
-    if (*(int64_t *)(arRefAlias + 0x10) == *(int64_t *)(a1 + 8)) {
+    if (reinterpret_cast<BGSRefAlias*>(arRefAlias)->pOwningQuest == *(int64_t *)(a1 + 8)) {
         v4 = (int64_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)(a1 + 0x20) + 0x198))(*(int64_t **)(a1 + 0x20));
         hcurAlias = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,arRefAlias);
         v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x18)))->QLength();
@@ -2247,9 +2254,7 @@ int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObjec
 // @f4 0x1404dd900  shared/tesforms/gameplay/TESConditionFunctions.cpp:1443
 namespace ns_GetItemCountFunctor_operator_call_TESForm {
 
-struct Item {
-    void* vtbl;
-};
+struct Item;
 
 struct Container {
     void* DataA_pScrapHeap;
@@ -2314,7 +2319,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2332,7 +2337,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_f95be250(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2388,7 +2393,7 @@ void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2448,7 +2453,7 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
     apArg1->m0 = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2465,7 +2470,7 @@ void* IVisitProcedures_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2483,7 +2488,7 @@ void* BSScript_Object_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            MemoryManager::Instance().Deallocate(apArg1, false);
+            ourFree(apArg1);
         }
     }
     return apArg1;
@@ -2578,7 +2583,7 @@ struct Object2
 
 struct Object3
 {
-    TBO_InstanceData* m0; // +0x0
+    TBO_InstanceData* pPtr; // +0x0
     uint8_t pad8[0x10];
     NiRefObject* m18; // +0x18
 };
@@ -2621,10 +2626,10 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->pPtr != 0)
                 {
-                    TBO_InstanceData* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
+                    TBO_InstanceData* value6 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -4772,7 +4777,7 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* apPtr)
     if (apPtr != 0) {
         if (BSScript_Object_DecRef(apPtr) == 0) {
             BSScript_Object_dtor(apPtr);
-            MemoryManager::Instance().Deallocate(apPtr, false);
+            ourFree(apPtr);
         }
     }
 }

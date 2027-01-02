@@ -19,6 +19,7 @@
 #include "shared/TESDataHandler.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESFullName.h"
 #include "types/TESEffectShader.h"
 #include "types/BGSImpactDataSet.h"
@@ -1087,7 +1088,7 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
             node = counterEffects.m_pkNext;
             if (node != nullptr) {
                 BSSimpleList_EffectSetting_RemoveAll(node, nullptr, nullptr);
-                MemoryManager::Instance().Deallocate(node, false);
+                operator delete(node);
             }
             counterEffects.m_pkNext = next;
         } while (next != nullptr);
@@ -2925,7 +2926,7 @@ void BSSimpleList_EffectSetting_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_EffectSetting_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -3109,7 +3110,7 @@ Cls* Cls::BSSimpleList_EffectSetting_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_EffectSetting_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3133,7 +3134,7 @@ EffectSettingFormFactory* EffectSettingFormFactory_DeletingDestructor(EffectSett
     IFormFactory_UnregisterFormFactory(0x15);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -3163,7 +3164,7 @@ ConcreteFormFactory<EffectSetting, 21>* ConcreteObjectFormFactory_EffectSetting_
 {
     object->ConcreteFormFactory<EffectSetting, 21>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3183,7 +3184,7 @@ void* EffectSetting::EffectSetting_scalar_deleting_dtor(unsigned int flags)
 {
     EffectSetting_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3218,7 +3219,7 @@ struct EffectNode
 
 inline void* AllocateEffectNode()
 {
-    return MemoryManager::Instance().Allocate(sizeof(EffectNode), 0, false);
+    return operator new(sizeof(EffectNode));
 }
 
 typedef EffectNode* (*MakeEffectNode)(Effect* previous, void* context);
@@ -3283,7 +3284,7 @@ EffectSetting* ConcreteFormFactory<EffectSetting, static_cast<ENUM_FORM_ID>(21)>
     const int initialized = 2;
 
     const size_t formSize = 0x1b0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return EffectSetting_ctor(storage);
     }
@@ -3644,7 +3645,7 @@ class EffectSetting;
 struct BSSimpleList_EffectSetting_ptr { EffectSetting* m_item; BSSimpleList_EffectSetting_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_EffectSetting_RemoveAll(BSSimpleList_EffectSetting_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

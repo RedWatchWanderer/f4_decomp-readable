@@ -1,14 +1,8 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e605f0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the

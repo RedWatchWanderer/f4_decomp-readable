@@ -3,7 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
@@ -224,13 +224,10 @@ public:
 class DialogueItem {
 public:
     ~DialogueItem();
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 struct DetectionEvent {
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 struct AvoidAreaStruct {
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     char data[0x30];
     AvoidAreaStruct* pNext;
 };
@@ -252,7 +249,7 @@ inline void DeleteList(BSSimpleList<SpellItem*>* apList)
 {
     if (apList) {
         BSSimpleList_SpellItem_dtor(apList);
-        MemoryManager::Instance().Deallocate(apList, false);
+        operator delete(apList);
     }
 }
 __forceinline void RemoveAll(BSSimpleList<SpellItem*>* apList)

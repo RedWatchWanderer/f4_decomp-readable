@@ -15,6 +15,12 @@
 #include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x1418d1690  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:24
+struct hkbBehaviorGraph
+{
+    char pad0[0xC8];
+    int64_t m_data; // +0xC8
+};
+
 struct hkbBehaviorGraphData
 {
     char pad0[0x20];
@@ -32,7 +38,7 @@ void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
 {
   fields::hkbSyncVariableSetup* pThis = reinterpret_cast<fields::hkbSyncVariableSetup*>(self);
   *self = reinterpret_cast<uint64_t&>(reinterpret_cast<fields::hkbBehaviorGraph*>(rootBehavior)->m_variableValueSet);
-  int64_t value1 = *(int64_t *)(rootBehavior + 200);
+  int64_t value1 = reinterpret_cast<hkbBehaviorGraph*>(rootBehavior)->m_data;
   if (value1 == 0) {
     reinterpret_cast<uint64_t&>(pThis->m_variableBounds) = 0;
     pThis->m_numMinMaxVariableValues = 0;
@@ -48,7 +54,7 @@ void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavio
   fields::hkbBehaviorGraph* pHkbBehaviorGraph = reinterpret_cast<fields::hkbBehaviorGraph*>(currentBehavior);
   *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableIdMap = reinterpret_cast<uint64_t&>(pHkbBehaviorGraph->m_internalToRootVariableIdMap_m_data);
   *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyIdMap = reinterpret_cast<uint64_t&>(pHkbBehaviorGraph->m_internalToCharacterCharacterPropertyIdMap_m_data);
-  int64_t value1 = *(int64_t *)(currentBehavior + 200);
+  int64_t value1 = reinterpret_cast<hkbBehaviorGraph*>(currentBehavior)->m_data;
   hkbBehaviorGraphData* pHkbBehaviorGraphData = reinterpret_cast<hkbBehaviorGraphData*>(value1);
   if (value1 == 0) {
     *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableInfos = 0;

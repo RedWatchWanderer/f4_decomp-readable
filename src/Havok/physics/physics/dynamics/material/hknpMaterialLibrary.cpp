@@ -274,7 +274,7 @@ struct Element {
     uint64_t unk08;
     uint64_t unk10;
     uint32_t unk18;
-    float unk1c;
+    float m_pod_m_maxContactImpulse;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -306,7 +306,7 @@ void hkFreeListArray_dtor_hknpMaterial(hkFreeListArray* array)
     int index;
     for (index = 0; index < array->m_elements_m_size; ++index) {
         Element* element = &array->m_elements_m_data[index];
-        if (!(element->unk1c < 0.0f))
+        if (!(element->m_pod_m_maxContactImpulse < 0.0f))
             hkStringPtr_dtor(element);
     }
 

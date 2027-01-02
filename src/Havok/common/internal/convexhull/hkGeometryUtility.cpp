@@ -78,12 +78,7 @@ struct hkgpConvexHull_BuildConfig {
     unsigned char pad0f;
 };
 
-// Descriptor with two embedded vertex lists read by the second build step.
-struct hkGeometry {
-    unsigned char pad00[0x10];
-    HullPointList m_vertices;
-    HullPointList m_triangles;
-};
+struct hkGeometry;
 
 void hkgpConvexHull_ctor(hkgpConvexHull* hull);
 void hkgpConvexHull_BuildConfig_ctor(hkgpConvexHull_BuildConfig* settings);

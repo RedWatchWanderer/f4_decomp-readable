@@ -89,6 +89,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPathingRequestBuilder.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSPathingSolution.h"
 #include "types/CombatPathingSolution.h"
 #include "types/CombatPathUtilities.h"
@@ -1307,7 +1308,7 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
 {
     unsigned char tmp[48];
     NiPoint3 tmp2;
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSPathingSolution* ppath;
     if (memory != 0)
     {
@@ -1649,6 +1650,12 @@ int Actor::CombatPathUtilities_GetCurrentSpeed()
 
 // @f4 0x1411f8f90  game/ai/combat/CombatPathUtilities.cpp:503
 namespace ns_CombatPathUtilities_GetDesiredSpeed {
+struct BSPathingRequest
+{
+    char pad0[0x100];
+    void* spDefaultParameters; // +0x100
+};
+
 class Actor;
 extern "C" bool Actor_GetWantSprinting(void* self);
 extern "C" bool Actor_IsPathing(void* self);
@@ -1669,7 +1676,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
     void* sprequest = nullptr;
     if (Actor_IsPathing(apActor)) {
         if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
-            void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
+            void* inner = reinterpret_cast<BSPathingRequest*>(sprequest)->spDefaultParameters;
             void** vtbl = *reinterpret_cast<void***>(inner);
             espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<IMovementParameters*>(inner)->GetMaxSpeed());
         }
@@ -2130,7 +2137,7 @@ extern "C" void PathingStreamSaveGame_dtor(void* self);
 
 struct VTable {
     void* unk00;
-    void (*unk08)(void* self, float value);
+    void (*DoWrite)(void* self, float value);
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2158,7 +2165,7 @@ extern "C" void CombatPathingSolution_SaveGame(Obj* self)
     VTable* vt = *reinterpret_cast<VTable**>(local);
     vt->DoWritePathingSolution(local, self);
     vt = *reinterpret_cast<VTable**>(local);
-    vt->unk08(local, self->unk08);
+    vt->DoWrite(local, self->unk08);
     PathingStreamSaveGame_dtor(local);
 }
 
@@ -2522,12 +2529,12 @@ struct CombatPathingGoalPolicyFollow
 {
     CombatNavmeshSearch* pSearch;
     uint8_t pad8[0x20];
-    unsigned char m28;
+    unsigned char hTarget;
     uint8_t pad29[0x3];
     int fTargetAimHeading;
     float fTargetRadius;
     float fDistance;
-    unsigned char m38;
+    unsigned char GoalLocationArray;
     uint8_t pad39[0xf];
     unsigned char m48;
     uint8_t pad49[0x7];
@@ -2544,12 +2551,12 @@ void BSTArrayHeapAllocator_ctor(void*);
 CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_Actor(CombatPathingGoalPolicyFollow* apArg1, void* arTarget, float afDistance)
 {
     apArg1->pSearch = 0;
-    Actor_GetActorHandle(arTarget, &apArg1->m28);
+    Actor_GetActorHandle(arTarget, &apArg1->hTarget);
     apArg1->fTargetAimHeading = 0;
     float result2 = Actor_GetPathingRadius(arTarget);
     apArg1->fDistance = afDistance;
     apArg1->fTargetRadius = result2;
-    BSTArrayHeapAllocator_ctor(&apArg1->m38);
+    BSTArrayHeapAllocator_ctor(&apArg1->GoalLocationArray);
     BSTArrayBase_ctor(&apArg1->m48);
     (&apArg1->m50)[0] = -1;
     apArg1->TargetPath_spPath = 0;
@@ -2560,6 +2567,12 @@ CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_Actor(CombatPa
 
 // @f4 0x1411fadb0  game/ai/combat/CombatPathUtilities.cpp:1092
 namespace ns_CombatPathingGoalPolicyFollow_operator_assign {
+struct CombatPathingSolution
+{
+    char pad0[0x8];
+    uint32_t fPosition; // +0x8
+};
+
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* dst, void* src);
 
 struct CombatPathingGoalPolicyFollow {
@@ -2595,8 +2608,8 @@ extern "C" void CombatPathingGoalPolicyFollow_operator_assign(CombatPathingGoalP
     self->fTargetAimHeading = arPolicy->fTargetAimHeading;
     self->fDistance = arPolicy->fDistance;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(dst58, src58);
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(dst58) + 8) =
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(src58) + 8);
+    reinterpret_cast<CombatPathingSolution*>(dst58)->fPosition =
+        reinterpret_cast<CombatPathingSolution*>(src58)->fPosition;
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_operator_assign
 
@@ -2682,12 +2695,6 @@ public:
 struct BSNavmesh {
     virtual void unused0();
     virtual unsigned int QNavmeshID();
-};
-
-struct BSFastNavmeshTriLocation {
-    BSNavmesh* pNavmesh;
-    unsigned int uiPad08;
-    unsigned int uiPad0C;
 };
 
 class CombatPathingGoalPolicy {
@@ -4285,7 +4292,7 @@ CombatPath* CombatPathT_ctor_CombatPathUtilities_16(void* memory, Actor* source,
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFollow(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -4387,7 +4394,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestin
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 inline bool UseLargeKind(Actor* owner, CombatFlagsT_int64 flags)
@@ -4618,11 +4625,6 @@ static inline bool UsesSharedNode(Actor* owner, CombatFlagsT_int64 flags)
     return owner->pCombatController && owner->pCombatController->pCombatGroup->MemberArray_iSize > 1 && TESObjectREFR_IsCellAttached(owner);
 }
 
-static inline void* AllocateNode(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 // Creates the node type the owner and flags call for, and initialises it with the flags.
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
 {
@@ -4631,12 +4633,12 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
     {
         if (UsesSharedNode(apActor, aParameters))
         {
-            void* memory = AllocateNode(0xf8);
+            void* memory = operator new(0xf8);
             ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
-            void* memory = AllocateNode(0xa0);
+            void* memory = operator new(0xa0);
             ppath = memory ? CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
@@ -4644,12 +4646,12 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatP
     {
         if (UsesSharedNode(apActor, aParameters))
         {
-            void* memory = AllocateNode(0xc0);
+            void* memory = operator new(0xc0);
             ppath = memory ? CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
         else
         {
-            void* memory = AllocateNode(0x68);
+            void* memory = operator new(0x68);
             ppath = memory ? CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation_Actor(memory, apActor, arDestination, aParameters) : 0;
         }
     }
@@ -4705,7 +4707,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestin
 
 static void* AllocateObject(size_t size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestFlight_CombatPathDestinationRef(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -4815,7 +4817,7 @@ void CombatPath_ctor(void* memory, Actor* source, CombatFlagsT_int64 flags);
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 static CombatPath* ConstructPath(Path_CombatPathUtilities_CreateCombatPath_CombatPathRequestFlyingAttack* path, Actor* source, CombatPathRequestFlyingAttack* target, CombatFlagsT_int64 flags)
@@ -4913,7 +4915,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestina
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestHover(Actor* apActor, void* arRequest, CombatFlagsT_int64 aParameters)
@@ -5000,7 +5002,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestLanding_CombatPathDesti
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestLanding(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5110,7 +5112,7 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 template <unsigned int DestOffset>
@@ -5230,7 +5232,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDes
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5317,7 +5319,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestOrbit_CombatPathDestina
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestOrbit(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5405,7 +5407,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
               apActor->pCombatController->pCombatGroup->iSize > 1 &&
               TESObjectREFR_IsCellAttached(apActor) != 0)))
         {
-            void* mem = MemoryManager::Instance().Allocate(0xf8, 0, false);
+            void* mem = operator new(0xf8);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5414,7 +5416,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
         }
         else
         {
-            void* mem = MemoryManager::Instance().Allocate(0xa0, 0, false);
+            void* mem = operator new(0xa0);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5430,7 +5432,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
               apActor->pCombatController->pCombatGroup->iSize > 1 &&
               TESObjectREFR_IsCellAttached(apActor) != 0)))
         {
-            void* mem = MemoryManager::Instance().Allocate(0xc0, 0, false);
+            void* mem = operator new(0xc0);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5439,7 +5441,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestRotatePath(Act
         }
         else
         {
-            void* mem = MemoryManager::Instance().Allocate(0x68, 0, false);
+            void* mem = operator new(0x68);
             if (mem)
             {
                 ppath = (CombatPath*)CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(mem, apActor, arDestination, aParameters.Flags);
@@ -5506,7 +5508,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationActor(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5593,7 +5595,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5683,7 +5685,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDest
 
 inline void* HandlerAlloc(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 inline bool Actor::UseFullHandler(CombatFlagsT_int64 flags)
@@ -5772,7 +5774,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPath
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(Actor* apActor, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5859,7 +5861,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -5946,7 +5948,7 @@ CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_Comba
 
 static void* HeapAllocate(unsigned int size)
 {
-	return MemoryManager::Instance().Allocate(size, 0, false);
+	return operator new(size);
 }
 
 CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
@@ -17223,9 +17225,7 @@ namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatShared
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_36[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -18852,9 +18852,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathRequestOrbit_C
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -19172,9 +19170,7 @@ namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCovere
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_17[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -19773,9 +19769,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathRequestOrbit_CombatPa
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -20200,9 +20194,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingG
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyFollow[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -21679,6 +21671,11 @@ template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlig
 
 // @f4 0x141209a10  game/ai/combat/CombatPath.h:254
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor {
+struct CombatPathRequestFlyingAttack
+{
+    char* spRequest; // +0x0
+};
+
 void CombatSharedPathT_CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack[];
 
@@ -21687,7 +21684,7 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyi
 {
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
     *reinterpret_cast<char**>((self + 0xD0)) = *reinterpret_cast<char**>(arRequest);
-    char* value3 = *reinterpret_cast<char**>(arRequest);
+    char* value3 = reinterpret_cast<CombatPathRequestFlyingAttack*>(arRequest)->spRequest;
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
@@ -21858,34 +21855,16 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
     void* data[19];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFindAttackLocation)
-class CombatPathingGoalPolicyFindAttackLocation {
-public:
-    CombatPathAttackGoalData attack;
-};
-
 // Follow goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -21951,36 +21930,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -22215,34 +22164,16 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
     void* data[19];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFindAttackLocation)
-class CombatPathingGoalPolicyFindAttackLocation {
-public:
-    CombatPathAttackGoalData attack;
-};
-
 // Follow goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -22308,36 +22239,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)

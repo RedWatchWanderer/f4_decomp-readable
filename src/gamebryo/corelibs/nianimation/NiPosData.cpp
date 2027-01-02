@@ -434,20 +434,20 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiPo
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         (&apArg4->m_pObject)[0] = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }

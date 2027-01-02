@@ -23,7 +23,7 @@
 #include "shared/SinkLock.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "types/HUDSubtitleDisplayData.h"
 #include "enums/BSEventNotifyControl.h"
@@ -1471,7 +1471,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ShowingLongSubtitleEvent_vftabl
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ShowingLongSubtitleEvent(void** self, uint32_t flags) {
@@ -1489,7 +1489,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent_vftabl
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent(void** self, uint32_t flags) {
@@ -1519,7 +1519,7 @@ void* BSTEventSink<HUDSubtitleDisplayEvent>::BSTEventSink_HUDSubtitleDisplayEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1534,7 +1534,7 @@ void* BSTValueEventSource_ShowingLongSubtitleEvent_scalar_deleting_dtor(void* ap
     BSTValueEventSource_ShowingLongSubtitleEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1549,7 +1549,7 @@ void* BSTValueEventSource_ShowingWideSubtitleEvent_scalar_deleting_dtor(void* ap
     BSTValueEventSource_ShowingWideSubtitleEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1582,7 +1582,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1600,7 +1600,7 @@ void* DeleteEventSourceOfHUDSubtitleDisplayEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1622,7 +1622,7 @@ HUDSubtitleDisplayData* HUDSubtitleDisplayData_scalar_deleting_dtor(HUDSubtitleD
     BSFixedStringCS_dtor(&self->SubtitleText);
     BSFixedStringCS_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1637,7 +1637,7 @@ void* HUDSubtitleText_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDSubtitleText_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

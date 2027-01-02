@@ -5,7 +5,8 @@
 #include "Actor.h"
 #include "types/ActorMover.h"
 #include "types/MovementControllerNPC.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "types/TESRace.h"
 
 // @f4 0x140f1f0d0  game/ai/movement/ActorMover.cpp:175
 struct Object2;
@@ -59,7 +60,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
                       float afAngleToFace, float afTargetRadius, float afTargetAngleTolerance,
                       void* apAvoidNodes)
 {
-    BSPathingRequest* pRequest = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x140, 0, false);
+    BSPathingRequest* pRequest = (BSPathingRequest*)operator new(0x140);
     if (pRequest != 0)
     {
         pRequest = (BSPathingRequest*)PathingRequest_ctor(pRequest);
@@ -236,7 +237,7 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
         if (p)
         {
             void* q = ((::Actor *)pActor)->GetVisualsRace();
-            ft = DEG_TO_RAD_ActorMover * *(float*)((char*)q + 0x1d4);
+            ft = DEG_TO_RAD_ActorMover * reinterpret_cast<TESRace*>(q)->Data.fAngleTolerance;
         }
         else
             ft = fDefaultAngleTolerance_uValue_str;

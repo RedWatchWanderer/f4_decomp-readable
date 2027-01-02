@@ -517,8 +517,8 @@ struct PipboyStateView {
     uint8_t unk040[0x168];   // 40
     uint32_t unk1A8;         // 1A8
     uint8_t unk1AC[0x1a];
-    bool unk1C6;             // 1C6
-    bool unk1C7;             // 1C7
+    bool bPipboyOpening;             // 1C6
+    bool bPipboyClosing;             // 1C7
 };
 
 // src: RTTI (.?AVPipboyMenu@@); fields from this function
@@ -539,7 +539,7 @@ void PipboyMenu_PreDisplay(PipboyMenu* menu)
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     bool open = ui->GetMenuOpen(InterfaceStrings_QExamineMenu());
     PipboyStateView* state = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    if (!open || state->unk1C6 || state->unk1C7 || state->unk1A8) {
+    if (!open || state->bPipboyOpening || state->bPipboyClosing || state->unk1A8) {
         Inventory3DManager_Display(state->unk040);
         PipboyMapMenu_InitMapTextures(menu->unk1C0);
     }

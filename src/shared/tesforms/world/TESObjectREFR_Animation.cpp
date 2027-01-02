@@ -22,6 +22,7 @@
 #include <emmintrin.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
@@ -67,6 +68,7 @@
 #include "layout/BSTSmartPointer_WeaponAnimationGraphManagerHolder.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
+#include "TESObjectREFR.h"
 
 // @f4 0x140430510  shared/tesforms/world/TESObjectREFR_Animation.cpp:728
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -870,12 +872,6 @@ bool TESObjectREFR_UpdateWeaponAnimations(TESObjectREFR* unused, Container** pp,
 // @f4 0x140430fb0  shared/tesforms/world/TESObjectREFR_Animation.cpp:864
 namespace ns_TESObjectREFR_ReleaseAllAnimSounds {
 
-struct TESObjectREFR
-{
-    uint64_t unk00;
-    void ReleaseAllAnimSounds();
-};
-
 struct BSPointerHandle_TESObjectREFR
 {
     uint32_t iBits;
@@ -908,8 +904,11 @@ BSFixedString* BGSAnimSoundStateManager_QReleaseAllTag();
 void BSFixedString_ctor(BSFixedString* out);
 void BGSAnimSoundStateManager_ProcessEvent(BGSAnimSoundEvent* payload);
 
+}   // namespace ns_TESObjectREFR_ReleaseAllAnimSounds
+
 void TESObjectREFR::ReleaseAllAnimSounds()
 {
+    using namespace ns_TESObjectREFR_ReleaseAllAnimSounds;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -932,7 +931,7 @@ void TESObjectREFR::ReleaseAllAnimSounds()
     BSFixedString_dtor(&evt.PayloadC);
     BSFixedString_dtor(&evt.TagC);
 }
-}   // namespace ns_TESObjectREFR_ReleaseAllAnimSounds
+
 
 // @f4 0x140431070  shared/tesforms/world/TESObjectREFR_Animation.cpp:744
 namespace ns_TESObjectREFR_PopulateGraphNodesToTarget {
@@ -1424,7 +1423,6 @@ class NiNode : public NiAVObject {};
 class BSFadeNode : public NiNode {};
 
 
-class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -1438,11 +1436,6 @@ public:
     BSTSmartPointer<BSAnimationGraphManager> manager;
     float timeUntilInactiveCheck;
     bool removeFromAnimatedRefs;
-};
-
-class ExtraDataList {
-public:
-    BSExtraData* GetByType(unsigned char type);
 };
 
 class LOADED_REF_DATA {
@@ -1475,7 +1468,6 @@ private:
     uint8_t formType;
 };
 
-class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
     virtual void UpdateAnimation(float deltaTime);
@@ -1515,7 +1507,7 @@ void TESObjectREFR::UpdateAnimation(float afDelta) {
 
     const bool animated = pLoadedData ? pLoadedData->IsInAnimatedRefs() : false;
     if (animated && !pLoadedData->IsQueuedForRemoval()) {
-        ExtraAnimGraphManager* pextraAnim = static_cast<ExtraAnimGraphManager*>(spExtraList->GetByType(ExtraAnimGraphManager::kType));
+        ExtraAnimGraphManager* pextraAnim = static_cast<ExtraAnimGraphManager*>(spExtraList->GetExtraData(ExtraAnimGraphManager::kType));
         if (pextraAnim) {
             if (pextraAnim->removeFromAnimatedRefs) {
                 TESObjectCELL::QueueAnimatedRefOperation(this, false);
@@ -2726,7 +2718,7 @@ void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamLoadGame_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2742,7 +2734,7 @@ void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamSaveGame_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2760,7 +2752,7 @@ BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* v
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(visitor, false);
+        operator delete(visitor);
     }
     return visitor;
 }
@@ -2777,7 +2769,7 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2794,7 +2786,7 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2812,7 +2804,7 @@ BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visit
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(visitor, false);
+        operator delete(visitor);
     }
     return visitor;
 }

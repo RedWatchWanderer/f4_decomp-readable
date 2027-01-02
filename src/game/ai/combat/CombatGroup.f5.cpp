@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -281,7 +282,6 @@ class BSPathingAvoidNodeArray : public Private::BSTArray<BSPathingAvoidNode, BST
 public:
     BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     unsigned int m_uiRefCount;

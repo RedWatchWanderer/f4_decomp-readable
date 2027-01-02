@@ -17,6 +17,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x14039a040  shared/tesforms/world/TESImageSpaceModifier.cpp:231
 extern "C" {
@@ -112,9 +113,6 @@ struct TESImageSpaceModifier {
   InterpolatorRef<NiFloatInterpolator> MotionBlurStrengthInterpolator;
   void *cFormEditorID_pString;
 };
-static inline void freeMemory(void *memory) {
-  MemoryManager::Instance().Deallocate(memory, false);
-}
 
 extern void TESImageSpaceModifier_ClearData(TESImageSpaceModifier *);
 
@@ -122,7 +120,7 @@ extern void TESImageSpaceModifier_ClearData(TESImageSpaceModifier *);
 TESImageSpaceModifier::~TESImageSpaceModifier() {
   TESImageSpaceModifier_ClearData(this);
   if (cFormEditorID_pString) {
-    freeMemory(cFormEditorID_pString);
+    operator delete[](cFormEditorID_pString);
     cFormEditorID_pString = 0;
   }
   MotionBlurStrengthInterpolator.release();
@@ -649,7 +647,7 @@ ImageSpaceModifierFactory* ConcreteFormFactory_TESImageSpaceModifier_93_scalar_d
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -679,7 +677,7 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>* ConcreteObjectFormFactory_scalar
 {
     object->ConcreteFormFactory<TESImageSpaceModifier, 93>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -696,7 +694,7 @@ void* NiColorData_scalar_deleting_dtor(void* object, uint32_t flags)
     NiColorData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -709,7 +707,7 @@ void NiFloatData_dtor(NiFloatData* data);
 
 inline void FreeFloatDataMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 NiFloatData* NiFloatData_scalar_deleting_dtor(NiFloatData* data, uint32_t deleteFlags)
@@ -732,7 +730,7 @@ void* TESImageSpaceModifier_scalar_deleting_dtor(void* object, uint32_t flags)
     TESImageSpaceModifier_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -761,7 +759,7 @@ TESImageSpaceModifier* ConcreteFormFactory<TESImageSpaceModifier, static_cast<EN
     const int initialized = 2;
 
     const size_t formSize = 0x2f8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESImageSpaceModifier_ctor(storage);
     }

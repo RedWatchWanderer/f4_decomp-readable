@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HashMap.h"
 #include "shared/Member40_Object.h"
 #include "shared/PoolEntry.h"
@@ -135,10 +135,10 @@ extern "C" void* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanc
 
 struct BSPathingLOSGridMap {
     uint8_t unk00[0x40];
-    uint8_t unk40[0x30];
+    uint8_t Center[0x30];
     float fRadius;
     uint8_t unk74[4];
-    uint8_t unk78[8];
+    uint8_t Lock[8];
 };
 
 struct BSTObjectArena {
@@ -152,8 +152,8 @@ struct BSTObjectArena {
 
 extern "C" void BSPathingLOSGridMap_Initialize(BSPathingLOSGridMap* self, void* arCenter, float afRadius)
 {
-    BSReadWriteLock_LockForWrite(&self->unk78);
-    BSPathingLocation_operator_assign(&self->unk40, arCenter);
+    BSReadWriteLock_LockForWrite(&self->Lock);
+    BSPathingLocation_operator_assign(&self->Center, arCenter);
     self->fRadius = afRadius;
 
     BSTObjectArena navmeshes;
@@ -169,7 +169,7 @@ extern "C" void BSPathingLOSGridMap_Initialize(BSPathingLOSGridMap* self, void* 
     navmeshes.Size = 0;
 
     void** vtbl = *reinterpret_cast<void***>(table);
-    reinterpret_cast<void(*)(void*, void*, float, void*)>(vtbl[7])(table, &self->unk40, afRadius, &navmeshes);
+    reinterpret_cast<void(*)(void*, void*, float, void*)>(vtbl[7])(table, &self->Center, afRadius, &navmeshes);
 
     if (navmeshes.Size != 0) {
         BSPathingLOSGridMap_Setup(self, &navmeshes);
@@ -177,7 +177,7 @@ extern "C" void BSPathingLOSGridMap_Initialize(BSPathingLOSGridMap* self, void* 
         self->fRadius = 0.0f;
     }
 
-    BSReadWriteLock_UnlockWrite(&self->unk78);
+    BSReadWriteLock_UnlockWrite(&self->Lock);
     BSTObjectArena_dtor_BSNavmesh(&navmeshes);
 }
 }   // namespace ns_BSPathingLOSGridMap_Initialize
@@ -605,8 +605,8 @@ extern "C" void BSPathingLocation_Read(void* self, void* ptr);
 struct BSPathingLOSGridMap {
     uint8_t unk00[0x38];
     uint8_t unk38[0x38];
-    uint8_t unk70[4];
-    uint8_t unk74[4];
+    uint8_t fRadius[4];
+    uint8_t fSightRadius[4];
 };
 
 extern "C" void BSPathingLOSGridMap_Read(BSPathingLOSGridMap* self, void* aStream)
@@ -614,11 +614,11 @@ extern "C" void BSPathingLOSGridMap_Read(BSPathingLOSGridMap* self, void* aStrea
     BSPathingStream_Trait_Read_BSPathingLOSGrid(aStream, self->unk00 + 8);
     void** vt = *reinterpret_cast<void***>(aStream);
     reinterpret_cast<void(*)(void*, void*)>(vt[1])(aStream, self->unk38);
-    BSPathingLocation_Read(self->unk70 - 0x30, aStream);
+    BSPathingLocation_Read(self->fRadius - 0x30, aStream);
     vt = *reinterpret_cast<void***>(aStream);
-    reinterpret_cast<void(*)(void*, void*)>(vt[1])(aStream, self->unk70);
+    reinterpret_cast<void(*)(void*, void*)>(vt[1])(aStream, self->fRadius);
     vt = *reinterpret_cast<void***>(aStream);
-    reinterpret_cast<void(*)(void*, void*)>(vt[1])(aStream, self->unk74);
+    reinterpret_cast<void(*)(void*, void*)>(vt[1])(aStream, self->fSightRadius);
 }
 }   // namespace ns_BSPathingLOSGridMap_Read
 
@@ -1130,11 +1130,6 @@ public:
     BSPathingLOSGrid() throw() : pNavMeshInfo(0) {}
     virtual ~BSPathingLOSGrid();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     LocalBSTArray<uint32_t> LOSGridCells;     // 0x08
     BSNavmeshInfo* pNavMeshInfo;                            // 0x20
 };
@@ -1409,9 +1404,7 @@ namespace ns_BSPathingStreamRead_Read_BSPathingLOSGridCell {
 extern "C" void BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void BSPathingStream_Trait_BSPathingLOSGridCell_Read(void* self, void* item);
 
-struct BSPathingStreamRead {
-    void** vtable;
-};
+class BSPathingStreamRead;
 
 struct BSTArray_BSPathingLOSGridCell_ptr {
     void** pBuffer;
@@ -1831,7 +1824,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLOSGrid {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Holder that forgets its target pointer (0x10) when destroyed.
@@ -1864,7 +1857,7 @@ void* BSPathingLOSGrid_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLOSGrid_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1926,7 +1919,7 @@ void* BSPathingLOSGridCell::Destroy(unsigned int flags)
     SeenTriangleList.~BSPathingLOSGridCellPtrArray();
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -1961,7 +1954,7 @@ BSPathingLOSGridMap* BSPathingLOSGridMap_scalar_deleting_dtor(BSPathingLOSGridMa
 	BSTScatterTableBase_dtor_BSPathingLOSGrid(&apThis->k10);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

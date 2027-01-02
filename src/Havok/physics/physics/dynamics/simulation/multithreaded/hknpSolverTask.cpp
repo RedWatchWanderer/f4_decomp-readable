@@ -298,14 +298,6 @@ hkLocalArray::hkLocalArray(int32_t capacity)
 namespace ns_hkArray_hknpIdxRange_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418feb40)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {

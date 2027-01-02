@@ -888,7 +888,7 @@ template <class A, class B, class Aabb>
 class hknpHybridAabbTree
 {
 public:
-    struct Node { char data[0x20]; };
+    struct Node;
 };
 
 template <class T, int N>

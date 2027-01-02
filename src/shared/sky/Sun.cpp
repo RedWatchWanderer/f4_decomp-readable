@@ -8,7 +8,7 @@
 #include "shared/FixedString.h"
 #include "Setting.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
 
@@ -660,7 +660,7 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
     Sun_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

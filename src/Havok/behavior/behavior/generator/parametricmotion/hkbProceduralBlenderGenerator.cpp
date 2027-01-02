@@ -22,7 +22,7 @@ struct hkbProceduralBlenderGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_partitionInfo; // +0x50
     int8_t pad51[0x27];
     void* m_syncInfo; // +0x78
     uint8_t pad80[8];
@@ -38,7 +38,7 @@ void* hkbProceduralBlenderGenerator_ctor_hkbNodeType(hkbProceduralBlenderGenerat
 {
     hkbNode_ctor_hkbNodeType(apArg1);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m_syncInfo = 0;
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     (&apArg1->m_blender)[0] = 0;
@@ -101,7 +101,7 @@ struct hkbProceduralBlenderGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_partitionInfo; // +0x50
 };
 
 extern unsigned char hkbGenerator_vftable[];
@@ -113,7 +113,7 @@ void* hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag(hkbProceduralB
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(apArg1);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     return apArg1;
 }
@@ -127,7 +127,7 @@ struct hkbProceduralBlenderGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_partitionInfo; // +0x50
     uint8_t pad51[0x27];
     void* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
@@ -159,7 +159,7 @@ void* hkbProceduralBlenderGenerator_ctor(hkbProceduralBlenderGenerator* apArg1, 
 {
     hkbNode_ctor(apArg1, other);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m0 = hkbProceduralBlenderGenerator_vftable;
     apArg1->m_syncInfo = 0;
     if (other->m_blender != 0)
@@ -371,7 +371,7 @@ struct Inner {
 
 struct Inner78 {
     uint8_t unk00[0x20];
-    void* field20;
+    void* m_animationSkeleton;
 };
 
 struct Inner20 {
@@ -382,12 +382,12 @@ struct Inner20 {
 };
 
 struct Inner30 {
-    void* field00;
+    void* m_tracks;
 };
 
 struct Inner00 {
     uint8_t unk00[0x14];
-    int16_t field14;
+    int16_t m_trackHeaders_0_m_dataOffset;
 };
 
 extern void hkbGeneratorOutputUtils_copyGeneratorOutput(void* dst, void* src);
@@ -406,10 +406,10 @@ void hkbProceduralBlenderGenerator_generate(hkbProceduralBlenderGenerator* self,
 
     Inner* inner = (Inner*)*context;
     Inner78* i78 = (Inner78*)inner->field78;
-    Inner20* i20 = (Inner20*)i78->field20;
+    Inner20* i20 = (Inner20*)i78->m_animationSkeleton;
     Inner30* i30 = (Inner30*)inner->field30;
-    Inner00* i00 = (Inner00*)i30->field00;
-    void* p = (uint8_t*)i00 + i00->field14;
+    Inner00* i00 = (Inner00*)i30->m_tracks;
+    void* p = (uint8_t*)i00 + i00->m_trackHeaders_0_m_dataOffset;
     hkbReferencePoseGeneratorUtils_generateInternal(p, i20->m_referencePose_m_data, i20->m_bones_m_size);
 }
 }   // namespace ns_hkbProceduralBlenderGenerator_generate

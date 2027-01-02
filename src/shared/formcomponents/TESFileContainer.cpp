@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include "layout/BSStaticArray_TESFile.h"
@@ -70,9 +71,6 @@ class TESFileArray : public BSStaticArray<TESFile *> {
   TESFileArray(const BSStaticArray<TESFile *> &arArray, TESFile *apFile) throw();
 
 public:
-  static void *operator new(size_t aSize) throw() {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
   static void operator delete(void *) throw();
 
 protected:
@@ -452,7 +450,7 @@ void BSStaticArray_TESFile_dtor(layout::BSStaticArray_TESFile* apArg1)
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -470,7 +468,7 @@ void TESFileArray_dtor(TESFileArray* apArg1)
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -515,7 +513,7 @@ extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_ptr
     uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
-        self->pElements = MemoryManager::Instance().Allocate(uisize, 0, false);
+        self->pElements = ourMalloc(uisize);
     } else {
         self->pElements = nullptr;
     }
@@ -532,7 +530,7 @@ void BSStaticArray_TESFile_DeallocateElements(layout::BSStaticArray_TESFile* apA
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -566,7 +564,7 @@ void BSStaticArray_TESFile_ptr::BSStaticArray_TESFile_SetSize(int aiNumElements)
         void* old = pElements;
         if (old)
         {
-            MemoryManager::Instance().Deallocate(old, false);
+            ourFree(old);
             pElements = 0;
         }
         uiNumElements = aiNumElements;

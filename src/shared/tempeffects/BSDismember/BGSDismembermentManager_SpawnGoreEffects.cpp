@@ -30,6 +30,7 @@
 #include "types/BSUtilities.h"
 #include "types/NiObjectGarbage.h"
 #include "types/TESModel.h"
+#include "types/BGSBodyPart.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -128,14 +129,6 @@ public:
     virtual void InsertChildAt();
     virtual void unknown1E0();
     virtual void DetachChild(NiAVObject* apChild);
-};
-
-// src: PDB 1.10.155 (class BGSBodyPart: the target bone name at its offset)
-class BGSBodyPart
-{
-public:
-    uint8_t unknown000[0x48];
-    BSFixedString GoreObjectName;  // 48
 };
 
 // src: PDB 1.10.155 (class TESRace: the dismemberment members)

@@ -7,7 +7,7 @@
 #include "NiObjectNET.h"
 #include "types/NiBSplineFloatInterpolator.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c371c0  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:130
 namespace ns_NiBSplineCompFloatInterpolator_CopyMembers {
@@ -194,7 +194,7 @@ Object* NiBSplineCompFloatInterpolator_scalar_deleting_dtor(Object* object, uint
 {
     NiBSplineInterpolator_dtor(object);
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     return object;
 }
 

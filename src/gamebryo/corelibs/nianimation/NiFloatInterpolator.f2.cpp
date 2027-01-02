@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "types/NiFloatData.h"
 #include "types/NiInterpolator.h"
+#include "types/NiFloatKey.h"
 
 // @f4 0x141c1dd90  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:279
 namespace ns_NiFloatInterpolator_IsEqual {
@@ -258,7 +259,7 @@ void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
         self->m_fFloatValue = NiInterpolator_INVALID_FLOAT;
         return;
     }
-    float fValue = *(float*)(pkKeys + 4);
+    float fValue = reinterpret_cast<NiFloatKey*>(pkKeys)->m_fValue;
     if (uiNumKeys != 1)
     {
         if (((eType - 1) & ~4u) != 0)

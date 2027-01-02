@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include "types/ExtraLightDataStruct.h"
@@ -35,7 +36,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 };
 
 // src: PC_PDB_2019 (ExtraHealth)
@@ -124,11 +124,6 @@ ExtraCreatureAwakeSound* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t
 void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 
-inline void* AllocateExtra(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 // Remembers the thread's allocation context while another one is active.
 struct AllocationContextScope
 {
@@ -157,7 +152,7 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoun
         }
         else
         {
-            void* memory = AllocateExtra(sizeof(ExtraCreatureAwakeSound));
+            void* memory = operator new(sizeof(ExtraCreatureAwakeSound));
             ExtraDataList_AddExtra(list, memory ? new (memory) ExtraCreatureAwakeSound(*apNewData) : 0);
         }
     }
@@ -695,7 +690,7 @@ void ExtraDataList::SetLightSpotNearClip(float afSpotNearClip) {
             lockGuard.Leave();
         }
     } else if (afSpotNearClip != 0.0f) {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(ExtraLightData), 0, false);
+        void* pMem = operator new(sizeof(ExtraLightData));
         ExtraLightData* pNew;
         if (pMem) {
             pNew = new (pMem) ExtraLightData();
@@ -874,11 +869,6 @@ class Node_ExtraWaterCurrentZoneData_ctor
 public:
     Node_ExtraWaterCurrentZoneData_ctor() throw();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     char pad[0x64];
     float x, y, z;
 };
@@ -950,7 +940,7 @@ void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const
             NiPoint3_ZERO_z == arVelocity->z)
             return;
 
-        void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
+        void* memory = operator new(0x70);
         pextra = memory ? (VectorObject*)ExtraWaterCurrentZoneData_ctor(memory) : NULL;
         ExtraDataList_AddExtra(self, pextra);
         if (!pextra)
@@ -1023,7 +1013,7 @@ void ExtraDataList::SetProjectedDecalWidthScale(float afScale) throw()
     }
     if (afScale == 1.0f)
         return;
-    void* p = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* p = operator new(0x20);
     ExtraProjectedDecalData* nd;
     if (p) {
         nd = (ExtraProjectedDecalData*)p;
@@ -1102,7 +1092,7 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
     } else {
         if (afScale == 1.0f)
             return;
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         ExtraProjectedDecalData* decal = memory
             ? (static_cast<ExtraProjectedDecalData*>(memory)->pNext = nullptr,
                static_cast<ExtraProjectedDecalData*>(memory)->usFlags = 0,

@@ -6,24 +6,6 @@
 namespace Json {
 class Value;
 
-class Reader {
-public:
-    typedef const char* Location;
-    enum TokenType { tokenEndOfStream = 0 };
-    class Token {
-    public:
-        TokenType type_;
-        Location start_;
-        Location end_;
-    };
-    class ErrorInfo {
-    public:
-        Token token_;
-        std::string message_;
-        Location extra_;
-    };
-};
-
 class OurReader {
 public:
     typedef const char* Location;

@@ -455,13 +455,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -523,7 +516,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_Win32Impl_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int __stdcall FindClose(void*);extern void* Win32Impl_vftable[];struct Part{void* m_stringAndFlag;void hkStringPtr_dtor();};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct Win32Impl{void* vtable;unsigned short field08,size;unsigned field0c;void* m_fs;Part m_top;Part m_wildcard;void* m_handle;Win32Impl* Win32Impl_scalar_deleting_dtor(unsigned);};Win32Impl* Win32Impl::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)m_handle-1<=(size_t)-3)FindClose(m_handle);m_wildcard.hkStringPtr_dtor();m_top.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct Win32Impl{void* vtable;unsigned short field08,size;unsigned field0c;void* m_fs;Part m_top;Part m_wildcard;void* m_handle;Win32Impl* Win32Impl_scalar_deleting_dtor(unsigned);};Win32Impl* Win32Impl::Win32Impl_scalar_deleting_dtor(unsigned flags){vtable=Win32Impl_vftable;if((size_t)m_handle-1<=(size_t)-3)FindClose(m_handle);m_wildcard.hkStringPtr_dtor();m_top.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_Win32Impl_scalar_deleting_dtor
 
 // @f4 0x1416ddb90  Havok/common/base/container/array/hkarray.inl:169

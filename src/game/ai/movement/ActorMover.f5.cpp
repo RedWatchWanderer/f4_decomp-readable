@@ -15,7 +15,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "IMovementInterface.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -185,8 +185,6 @@ public:
 	unsigned char ucTraversalFlags;          // 0xdc
 	unsigned char pad_0dd[0x140 - 0xdd];
 
-	static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-	static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 };
 
 class PathingRequest : public BSPathingRequest

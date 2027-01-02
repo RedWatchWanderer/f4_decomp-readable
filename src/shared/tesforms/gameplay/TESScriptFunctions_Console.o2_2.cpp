@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -121,7 +122,7 @@ void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESQuestStageItem_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -405,7 +406,7 @@ void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
         }
 
         BSTScatterTableEntry* storage = table->entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        ourFree(storage);
         table->capacity = 0;
         table->available = 0;
         table->entries = 0;
@@ -572,11 +573,6 @@ void BSResource_Entry_dtor_NiTexture(TargetObject* self) {
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -601,11 +597,6 @@ void std_Callable_base_SetPapyrusVarFunctor_0_dtor(Object* object)
 // @f4 0x14054a7e0
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
-
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct IVirtualMachine
 {
@@ -1051,7 +1042,7 @@ extern "C" void BSFixedString_dtor(void* self);
 
 struct PropertyTypeInfo {
     uint8_t unk00[8];
-    uint8_t unk08[0x18];
+    uint8_t sPropertyName[0x18];
     void* kGetFunction;
     void* kSetFunction;
     uint8_t unk30[8];
@@ -1077,7 +1068,7 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc, 1);
         }
     }
-    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(&self->sPropertyName);
     BSFixedString_dtor(self);
 }
 }   // namespace ns_BSScript_PropertyTypeInfo_dtor
@@ -1085,11 +1076,6 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
 // @f4 0x14054b0e0
 namespace ns_SetPapyrusVarFunctor_dtor {
 extern "C" long _InterlockedDecrement(long* value);
-
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct IVirtualMachine
 {
@@ -2412,7 +2398,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2434,7 +2420,7 @@ Cls* Cls::BSSimpleList_TESQuestStageItem_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESQuestStageItem_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2449,7 +2435,7 @@ void* BSTHashMap_scalar_deleting_dtor_char(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_NiObjectNET((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2460,7 +2446,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET(BSTScatterTableEntry* self, uint32_t flags) {
@@ -2490,7 +2476,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BS
     const uint32_t releaseStorage = 1;
     if (flags & releaseStorage)
     {
-        MemoryManager::Instance().Deallocate(record, false);
+        operator delete(record);
     }
     return record;
 }
@@ -2541,7 +2527,7 @@ void BSResource_EntryBase_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSResource_Entry_scalar_deleting_dtor_NiTexture(Entry* self, uint32_t flags) {
@@ -2568,7 +2554,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2586,7 +2572,7 @@ void* std_Func_base_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2604,7 +2590,7 @@ void* std_Func_base_scalar_deleting_dtor_char(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2622,7 +2608,7 @@ void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2640,7 +2626,7 @@ void* std_Func_base_scalar_deleting_dtor_BSScrapArray(PolymorphicObject* object,
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2658,7 +2644,7 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2710,7 +2696,7 @@ FuncImpl *FuncImpl::std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0(unsigned 
 {
     this->FuncImpl::~FuncImpl();
     if (dealloc & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2745,7 +2731,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2763,7 +2749,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_48efb91e(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2781,7 +2767,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2799,7 +2785,7 @@ void* std_Func_impl_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2817,7 +2803,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_8011a55e(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2856,7 +2842,7 @@ CallableBase* std_Func_impl_scalar_deleting_dtor_lambda_8698aa50(CallableBase* c
     callable->vtable = std_Func_base_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(callable, false);
+        operator delete(callable);
     }
     return callable;
 }
@@ -2873,7 +2859,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2898,7 +2884,7 @@ struct ForEachFunctionImpl {
 ForEachFunctionImpl* ForEachFunctionImpl::std_Func_impl_scalar_deleting_dtor_lambda_a268fc89(uint32_t flags) {
     vtable = std_Func_base_vftable_BSContainer_uint;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2915,7 +2901,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2926,7 +2912,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* obje
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ba9be308 {
 inline void FreeAllocation(void* allocation)
 {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete(allocation);
 }
 
 extern const void* std_Func_base_vftable_BSContainer_ForEachResult[];
@@ -2975,7 +2961,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_beab7441(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3011,7 +2997,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3029,7 +3015,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3047,7 +3033,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_eea0087e(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3092,7 +3078,7 @@ void* std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor(Object* apArg1, in
     apArg1->m0 = std_Func_base_vftable_BSContainer_ForEachResult;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3118,7 +3104,7 @@ StringBufObject* std_basic_stringbuf_scalar_deleting_dtor(StringBufObject* objec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3166,7 +3152,7 @@ void* BSInputEnableManager_ActiveDisableLayerInfo_scalar_deleting_dtor(void* apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3204,7 +3190,7 @@ BSStream* BSStream_scalar_deleting_dtor(BSStream* apThis, unsigned int auiFlags)
 	NiStream_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3220,7 +3206,7 @@ void* ConsoleData_scalar_deleting_dtor(void* object, uint32_t flags)
     ConsoleData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3236,7 +3222,7 @@ void* ForceReloadLoadingTask_scalar_deleting_dtor(void* object, uint32_t flags)
     IAnimationGraphManagerLoadingTask_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3337,7 +3323,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(Han
     }
 
     if (auiFlags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3361,7 +3347,7 @@ void* IUIMessageData::IUIMessageData_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3396,7 +3382,7 @@ void* MobIterOperator_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3417,7 +3403,7 @@ void* OutputInfoStream_scalar_deleting_dtor(void* object, uint32_t flags)
     OutputInfoStream_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3432,7 +3418,7 @@ void* PrintPapyrusObjectsOnAliasToConsole_scalar_deleting_dtor(void* object, uin
     PrintPapyrusObjectsOnAliasToConsole_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3448,7 +3434,7 @@ void* BSScript_PropertyGroupInfo_scalar_deleting_dtor(void* object, uint32_t fla
     BSScript_PropertyGroupInfo_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3480,7 +3466,7 @@ void* BSScript_Variable_scalar_deleting_dtor(void* object, uint32_t flags)
     BSScript_Variable_Cleanup(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4182,8 +4168,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {
@@ -4269,8 +4255,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {
@@ -4334,7 +4320,7 @@ TaggedValue BSScript_TypeTraits_bool_CreateVarFromValue(bool akValue) {
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET {
 void BSTScatterTableHeapAllocator_Deallocate_NiObjectNET(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET
 
@@ -4502,8 +4488,6 @@ void BSScript_PropertyGroupInfo_dtor(BSScript_PropertyGroupInfo* data);
 // Shared, counted data kept on the engine's heap.
 struct BSScript_PropertyGroupInfo {
     ~BSScript_PropertyGroupInfo() { BSScript_PropertyGroupInfo_dtor(this); }
-
-    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void DecRef()
     {
@@ -5416,7 +5400,7 @@ void BSTScatterTableBase_dtor_NiObjectNET(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSStream_KillObjectRefMap(void** self) {
@@ -7196,7 +7180,7 @@ void BSSimpleList_TESQuestStageItem_ptr::BSSimpleList_TESQuestStageItem_RemoveAl
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_TESQuestStageItem_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_TESQuestStageItem_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(doomed, false);
+            operator delete(doomed);
         }
         m_pkNext = pkSave;
     }

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "TESForm.h"
@@ -532,8 +533,7 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
       case 'DEOC':
         if (plastload_TESLevItem) {
           MemoryContext context(0x62);
-          void *memory = MemoryManager::Instance().Allocate(sizeof(ContainerItemExtra), 0, false);
-          ContainerItemExtra *pextra = memory ? new (memory) ContainerItemExtra : 0;
+          ContainerItemExtra *pextra = new ContainerItemExtra;
           ContainerItemExtra_Load(pextra, apFile);
           plastload_TESLevItem->pItemExtra = pextra;
         }
@@ -765,7 +765,7 @@ void BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString(BSTScatterTable
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* block = a_map->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             a_map->uiSize = 0;
             a_map->pTable = 0;
         }
@@ -977,7 +977,7 @@ void BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(void* tablePtr)
             } while (remaining != 0);
         }
         PoolEntry2* released = table->entries;
-        MemoryManager::Instance().Deallocate(released, false);
+        ourFree(released);
         table->count = 0;
         table->unk08 = 0;
         table->entries = nullptr;
@@ -1054,7 +1054,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESLevItem_BGSLocalizedString(vo
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1084,7 +1084,7 @@ ConcreteFormFactory<TESLevItem, 56>* ConcreteFormFactory_TESLevItem_56_scalar_de
 {
     object->ConcreteFormFactory<TESLevItem, 56>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1115,7 +1115,7 @@ ConcreteFormFactory<TESLevItem, 56>* ConcreteObjectFormFactory_TESLevItem_56_18_
 {
     object->ConcreteFormFactory<TESLevItem, 56>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1132,7 +1132,7 @@ void* TESLevItem_scalar_deleting_dtor(void* object, uint32_t flags)
     TESLevItem_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

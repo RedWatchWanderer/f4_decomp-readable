@@ -940,6 +940,12 @@ template BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::BSTArray(unsigne
 template BSTObjectArena<TESObjectREFR const*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140755eb0  shared/pathfinding/navmeshinfo/PrecomputedNavmeshInfoPath.cpp:57
+struct BGSDefaultObjectManager
+{
+    char pad0[0x8A0];
+    void* pObjectArray_272; // +0x8A0
+};
+
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 struct Cls {
@@ -954,7 +960,7 @@ extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arg)
     BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     uint8_t* p = static_cast<uint8_t*>(rax);
-    void* rcx = *reinterpret_cast<void**>(p + 0x8a0);
+    void* rcx = reinterpret_cast<BGSDefaultObjectManager*>(p)->pObjectArray_272;
     if (rcx != nullptr && *(static_cast<uint8_t*>(rcx) + 0x1a) == 0x24) {
         self->pRoadMarker = rcx;
     } else {

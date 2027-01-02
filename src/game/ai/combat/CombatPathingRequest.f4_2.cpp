@@ -7,7 +7,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSPathingSolution.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSNavmeshInfo.h"
@@ -147,10 +147,6 @@ class CombatPathingDebugData : public CombatObject {
         PathArray<BSNavmeshEdgeHandle> InvalidEdgeArray;
         BSPathingSolution *spPath;
 
-        // Allocation can return null, in which case construction is skipped.
-        static void *operator new(size_t size) throw() {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
         __forceinline PathData() : spPath(0) {}
     };
 

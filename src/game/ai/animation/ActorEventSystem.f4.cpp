@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new.h>
 #include <string.h>
@@ -362,7 +362,6 @@ class BSResponse : public ResponseRefCount
 {
 public:
     explicit BSResponse(const HandlerMap& src) : mHandlerMap(src) {}
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     virtual ~BSResponse();
 
     void AddRef() { _InterlockedIncrement(&iRefCount); }
@@ -923,7 +922,6 @@ class BSResponse : public ResponseRefCount
 {
 public:
     BSResponse(unsigned int reserve, const HandlerMap& src) : mHandlerMap(reserve, src) {}
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     virtual ~BSResponse();
 
     void AddRef() { _InterlockedIncrement(&iRefCount); }

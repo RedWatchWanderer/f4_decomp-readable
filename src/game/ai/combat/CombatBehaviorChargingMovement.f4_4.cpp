@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -723,10 +724,6 @@ protected:
 class CombatAimControllerBase : public NiRefObject
 {
 public:
-    static void* operator new(size_t uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
 };
 
 class CombatAimController : public CombatAimControllerBase

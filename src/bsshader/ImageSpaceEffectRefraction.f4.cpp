@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d0420  bsshader/ImageSpaceEffectRefraction.cpp:51
 
@@ -17,7 +17,6 @@ namespace BSGraphics {
 class ImageSpaceShaderParam {
 public:
     ImageSpaceShaderParam();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void ResizeConstantGroup(int aiGroup, int aiCount);
 

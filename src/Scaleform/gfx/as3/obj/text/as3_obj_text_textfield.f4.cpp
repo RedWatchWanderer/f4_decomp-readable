@@ -23,7 +23,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 struct TypeInfo { uint64_t qUnused; };
 
 class CheckResult {
@@ -78,7 +78,7 @@ namespace Impl {
 
 namespace Instances {
 namespace fl_text {
-    class TextFormat { uint64_t qFields; };
+    class TextFormat;
     class BaseA { uint64_t qA; };
     class BaseB { uint64_t qB; };
     class TextField : public BaseA, public BaseB {};
@@ -275,14 +275,7 @@ inline ASString ASStringManager::CreateEmptyString() {
 
 namespace AS3 {
 
-struct ThunkInfo {
-    void* Method;
-    const void** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-    uint64_t Flags;
-    const void* DefArgValue;
-};
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -542,7 +535,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -1065,7 +1058,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -1617,7 +1610,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -1894,7 +1887,7 @@ namespace NumberUtil {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -2091,7 +2084,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+struct ThunkInfo;
 
 class CheckResult {
 public:
@@ -9598,16 +9591,6 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr {
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (class, members pData and Size, the constructors from a pointer and a length and from a text)
-    class StringDataPtr
-    {
-    public:
-        StringDataPtr(const char* pstr, size_t sz) : pStr(pstr), Size(sz) {}
-        StringDataPtr(const char* pstr) : pStr(pstr), Size((pstr != 0) ? strlen(pstr) : 0) {}
-
-        const char* pStr;
-        size_t Size;
-    };
 
     // src: PDB 1.10.155 (class and its virtual slots; the slots before Realloc are named by their offset)
     class MemoryHeap
@@ -9684,12 +9667,6 @@ namespace Scaleform
     // src: PDB 1.10.155 (class, the string with its own heap: same layout)
     class StringLH : public String
     {
-    };
-
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
     };
 
     // src: PDB 1.10.155 (struct template, the allocator argument)

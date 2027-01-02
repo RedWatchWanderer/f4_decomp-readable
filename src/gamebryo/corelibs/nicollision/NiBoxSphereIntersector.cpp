@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include "NiTransform.h"
@@ -115,15 +115,6 @@ public:
     float m_afExtent[3];
 };
 
-// src: PDB 1.10.155 (members)
-class NiSphere
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-
 // src: PDB 1.10.155 (base, member, GetBox)
 class NiBoxBV : public NiBoundingVolume
 {
@@ -196,7 +187,7 @@ void* ScalarDeletingDestructor(NiBoxSphereIntersector* object, unsigned int flag
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

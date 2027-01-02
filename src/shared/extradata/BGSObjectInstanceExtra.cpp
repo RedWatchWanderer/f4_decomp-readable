@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <stdint.h>
@@ -139,7 +140,7 @@ BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSObjectInstanceExtra& sou
     usItemIndex = source.usItemIndex;
 
     if (source.instanceData) {
-        void* storage = MemoryManager::Instance().Allocate(0x10, 0, false);
+        void* storage = operator new(0x10);
         if (storage) {
             instanceData = BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectInstanceExtra(storage, source.instanceData);
             return;
@@ -166,7 +167,7 @@ void BGSObjectInstanceExtra_dtor(BGSObjectInstanceExtra* self)
     self->vtbl = BGSObjectInstanceExtra_vftable;
     if (p) {
         BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer(p);
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
         self->vtbl = BSExtraData_vftable;
     } else {
         self->vtbl = BSExtraData_vftable;
@@ -471,7 +472,7 @@ void* BGSObjectInstanceExtra_MakeCopy(BSExtraData* arCopy)
 
     if (arCopy->cEtype == EXTRA_OBJECTINSTANCE)
     {
-        void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* memory = operator new(0x28);
         if (memory)
         {
             void* result = BGSObjectInstanceExtra_ctor(memory, arCopy);
@@ -1116,7 +1117,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (pOld)
     {
         const_cast<BSTDataBuffer<1, BSDataBufferHeapAllocator>*>(pOld)->FreeBuffer();
-        MemoryManager::Instance().Deallocate(const_cast<void*>(static_cast<const void*>(pOld)), false);
+        operator delete(const_cast<void*>(static_cast<const void*>(pOld)));
         pValues = 0;
     }
 
@@ -1124,7 +1125,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     {
         BSTDataBuffer<1, BSDataBufferHeapAllocator>* pNew =
             reinterpret_cast<BSTDataBuffer<1, BSDataBufferHeapAllocator>*>(
-                MemoryManager::Instance().Allocate(0x10, 0, false));
+                operator new(0x10));
         if (pNew)
         {
             pNew->Initialize(uimodcount * 8);
@@ -6772,7 +6773,7 @@ BSTArrayHeapAllocator* BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectI
     if (arCopy->data) {
         const uint32_t uitotalsize = self->capacity + 4;
 
-        self->data = MemoryManager::Instance().Allocate(uitotalsize, 0, false);
+        self->data = ourMalloc(uitotalsize);
         memcpy_s(self->data, uitotalsize, arCopy->data, uitotalsize);
         return self;
     }
@@ -7838,7 +7839,7 @@ void* BSTDataBuffer_1_BSDataBufferHeapAllocator_scalar_deleting_dtor(void* objec
 {
     BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7861,7 +7862,7 @@ BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* BSTScatterTableEnt
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7880,7 +7881,7 @@ void* BGSObjectInstanceExtra::BGSObjectInstanceExtra_scalar_deleting_dtor(unsign
 {
     BGSObjectInstanceExtra_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7901,7 +7902,7 @@ BSExtraData* BSExtraData_scalar_deleting_dtor(BSExtraData* object, unsigned int 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8001,7 +8002,7 @@ uint64_t DynamicMemoryManagementPol_char_1_Allocate(void* allocator, uint64_t ui
     if (uiSize > maxSize)
         clampedSize = maxSize;
 
-    void* block = MemoryManager::Instance().Allocate(clampedSize, 0, false);
+    void* block = operator new[](clampedSize);
     *destination = block;
 
     return block ? clampedSize : 0;
@@ -8012,7 +8013,7 @@ uint64_t DynamicMemoryManagementPol_char_1_Allocate(void* allocator, uint64_t ui
 namespace ns_BSDataBufferHeapAllocator_Allocate {
 void* BSDataBufferHeapAllocator_Allocate(uint32_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return ourMalloc(auiSize);
 }
 }   // namespace ns_BSDataBufferHeapAllocator_Allocate
 
@@ -8064,7 +8065,7 @@ namespace ns_DynamicMemoryManagementPol_char_1_Deallocate {
 void DynamicMemoryManagementPol_char_1_Deallocate(void* aUnused, void** arpArray)
 {
     void* block = *arpArray;
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
     *arpArray = NULL;
 }
 }   // namespace ns_DynamicMemoryManagementPol_char_1_Deallocate
@@ -8075,7 +8076,7 @@ namespace ns_BSDataBufferHeapAllocator_Free {
 void FreeOptionalHeapAllocation(void* apMemory)
 {
     if (apMemory) {
-        MemoryManager::Instance().Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 }
 }   // namespace ns_BSDataBufferHeapAllocator_Free
@@ -8084,7 +8085,7 @@ void FreeOptionalHeapAllocation(void* apMemory)
 namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer {
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 struct BSTDataBuffer_1_BSDataBufferHeapAllocator
@@ -9475,7 +9476,7 @@ namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_AllocateBuffer {
 class BSDataBufferHeapAllocator {
 public:
     // src: reasoned (heap allocation seen in disasm 0x140044640)
-    static void* Allocate(unsigned int auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void* Allocate(unsigned int auiSize) { return ourMalloc(auiSize); }
 };
 
 // src: PC_PDB_2019 BSTDataBuffer<1,BSDataBufferHeapAllocator> (16 bytes)

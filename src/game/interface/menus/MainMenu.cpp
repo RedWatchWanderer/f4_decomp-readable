@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <stdio.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <functional>
 #include <string.h>
@@ -228,12 +229,6 @@ public:
     bool UserEngaged;                 // +E4
 };
 
-// A form's name.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    const char* fullName;
-};
 // The game's audio.  src: PC_PDB_2019 (namespace name)
 namespace BGSAudio {
     // BGSAudio::QMasterSoundCategory  // src: PC_PDB_2019 0x14082fc20
@@ -1377,7 +1372,7 @@ void PopulateEmail(char const* apEmail)
 
     if (previous != nullptr)
     {
-        MemoryManager::Instance().Deallocate(previous, false);
+        operator delete[](previous);
     }
 
     Value tempVal;
@@ -2734,7 +2729,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_Callable_fun_BSExternalServerStatusInfo(size_t _Count)
@@ -2767,7 +2762,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_6d435926(size_t _Count)
@@ -2796,7 +2791,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_a83b60c3(size_t _Count)
@@ -2850,7 +2845,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_c917cf2a(size_t _Count)
@@ -2899,7 +2894,7 @@ struct FuncClass { char pad[0x18]; FuncImpl* impl; };
 
 void std_Func_class_Do_alloc_lambda_6d435926(FuncClass* self, BindObj* _Val) {
     ImplRef ir;
-    ir.p = (FuncImpl*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    ir.p = (FuncImpl*)operator new(0x30);
     if (!ir.p) std::_Xbad_alloc();
     Scaleform_GFx_Value* c = &ir.p->callable;
     ir.p->vtbl = &std_Func_impl_vftable_lambda_6d435926;
@@ -3278,7 +3273,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_MainMenu(uint32_t flags
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_10;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3291,7 +3286,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_10[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSExternalServerStatusInfo(void** self, uint32_t flags) {
@@ -3356,7 +3351,7 @@ void* SavedMenuValueCallback::Destroy(unsigned int flags)
     callableVtable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_3;
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }
@@ -3376,7 +3371,7 @@ PlatformResultCallback* std_Func_impl_scalar_deleting_dtor_lambda_a83b60c3(Platf
     callback->dispatch = std_Func_base_vftable_BSPlatform_BNetResult_uint64_3;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(callback, false);
+        operator delete(callback);
     }
     return callback;
 }
@@ -3408,7 +3403,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_6[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_c917cf2a(void** self, uint32_t flags) {
@@ -3435,7 +3430,7 @@ void* IMessageBoxCallback::nsMainMenu_DLCChanged_ConfirmResetCallback_scalar_del
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3456,7 +3451,7 @@ void* IMessageBoxCallback::nsMainMenu_DeviceSelectCallback_scalar_deleting_dtor(
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3500,7 +3495,7 @@ void* IMessageBoxCallback::nsMainMenu_NoDurangoUserSignedInCallback_scalar_delet
 {
 	this->IMessageBoxCallback::~IMessageBoxCallback();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3576,7 +3571,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_Callable_fun_BSExternalServerStatusInfo(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3689,7 +3684,7 @@ Object* std_Func_impl_Copy_lambda_a83b60c3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -3746,7 +3741,7 @@ Object* std_Func_impl_Copy_lambda_c917cf2a(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -3767,7 +3762,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -3803,7 +3798,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -3839,7 +3834,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -3911,7 +3906,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -4077,7 +4072,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_Callable_fun_BSExternalServerStatusInfo(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -4188,7 +4183,7 @@ Object* std_Func_impl_Move_lambda_a83b60c3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -4245,7 +4240,7 @@ Object* std_Func_impl_Move_lambda_c917cf2a(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -4385,7 +4380,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
     void* memory = nullptr;
     if (_Count != 0) {
         if (_Count <= SIZE_MAX / elementSize) {
-            memory = MemoryManager::Instance().Allocate(_Count * elementSize, 0, false);
+            memory = operator new(_Count * elementSize);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -4402,7 +4397,7 @@ void* std_allocator_allocate_lambda_6d435926(void* self, size_t _Count)
     void* result = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x555555555555555ULL) {
-            result = MemoryManager::Instance().Allocate(_Count * 48, 0, false);
+            result = operator new(_Count * 48);
         }
         if (result == nullptr) {
             std::_Xbad_alloc();
@@ -4419,7 +4414,7 @@ namespace ns_std_allocator_allocate_lambda_a83b60c3 {
 
 static inline void* HeapAllocate(size_t a_size)
 {
-	return MemoryManager::Instance().Allocate(a_size, 0, false);
+	return operator new(a_size);
 }
 
 struct Element16
@@ -4493,7 +4488,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -4517,7 +4512,7 @@ Item* Allocator::std_allocator_allocate_lambda_c917cf2a(size_t _Count)
 namespace ns_std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo {
 void std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo
 
@@ -4525,7 +4520,7 @@ void std_allocator_deallocate_Callable_fun_BSExternalServerStatusInfo(void*, voi
 namespace ns_std_allocator_deallocate_lambda_6d435926 {
 void std_allocator_deallocate_lambda_6d435926(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_6d435926
 
@@ -4533,7 +4528,7 @@ void std_allocator_deallocate_lambda_6d435926(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_a83b60c3 {
 void std_allocator_deallocate_lambda_a83b60c3(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a83b60c3
 
@@ -4549,7 +4544,7 @@ void std_allocator_deallocate_lambda_c4414c9f(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_c917cf2a {
 void std_allocator_deallocate_lambda_c917cf2a(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c917cf2a
 
@@ -5094,7 +5089,7 @@ void atexit_LoginFunctions_strDefaultEmail()
     void* rbx = LoginFunctions_strDefaultEmail;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         LoginFunctions_strDefaultEmail = 0;
     }
 }
@@ -5109,7 +5104,7 @@ void atexit_LoginFunctions_strEnteredText()
     void* rbx = LoginFunctions_strEnteredText;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         LoginFunctions_strEnteredText = 0;
     }
 }
@@ -5124,7 +5119,7 @@ void atexit_LoginFunctions_strLastPassword()
     void* rbx = LoginFunctions_strLastPassword;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         LoginFunctions_strLastPassword = 0;
     }
 }
@@ -5139,7 +5134,7 @@ void atexit_LoginFunctions_strLastUsername()
     void* rbx = LoginFunctions_strLastUsername;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         LoginFunctions_strLastUsername = 0;
     }
 }

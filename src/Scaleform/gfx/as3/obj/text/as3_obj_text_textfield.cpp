@@ -4027,14 +4027,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -4087,14 +4079,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -4308,14 +4293,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -4497,14 +4475,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -6951,7 +6922,7 @@ struct ParagraphFormat
     int32_t RefCount;  // 0x08
 };
 struct Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat { ParagraphFormat* pObject; };
-struct Manager { void** vtbl; };
+struct Manager;
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
@@ -7056,10 +7027,6 @@ namespace Scaleform
             UPInt Size;
             int RefCount;
             char Data[1];
-        };
-
-        struct NoCaseHashFunctor
-        {
         };
 
         ~String() { GetData()->Release(); }
@@ -8252,16 +8219,16 @@ extern unsigned char Scaleform_GFx_TextField_CSSHolderBase_vftable[];
 
 uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value1 != 0) {
-        if ((static_cast<uint8_t>(value1) & 1) != 0) {
-            *reinterpret_cast<uint64_t*>(self + 0x28) = value1 - 0x1;
+    const uint64_t asStyleSheet = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (asStyleSheet != 0) {
+        if ((static_cast<uint8_t>(asStyleSheet) & 1) != 0) {
+            *reinterpret_cast<uint64_t*>(self + 0x28) = asStyleSheet - 0x1;
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
-        const uint32_t refCount =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount;
-        if ((refCount & 0x3fffff) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(value1)->RefCount = (refCount - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        const uint32_t refCount =reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(asStyleSheet)->RefCount;
+        if ((refCount & 0x3fffff) != 0) {reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet*>(asStyleSheet)->RefCount = (refCount - 1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(asStyleSheet);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
             return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
@@ -8305,6 +8272,30 @@ void Scaleform_GFx_AS3_ClassTraits_fl_text_Font_dtor(Font* object) {
 
 // @f4 0x1423acd40
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_Font_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_text
+{
+struct Font
+{
+    char pad0[0x40];
+    void* pFont; // +0x40
+    void* fontName; // +0x48
+    void* fontStyle; // +0x50
+    void* fontType; // +0x58
+};
+}
+}
+}
+}
+}
+
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 extern void Scaleform_RefCountImpl_Release(void* object);
 extern void Scaleform_GFx_AS3_Instance_dtor(void* object);
@@ -8318,10 +8309,11 @@ inline void ReleaseOwnedResource(void* object)
 void DestroyThreeResourceOwner(void* object)
 {
     char* state = static_cast<char*>(object);
-    ReleaseOwnedResource(*reinterpret_cast<void**>(state + 0x58));
-    ReleaseOwnedResource(*reinterpret_cast<void**>(state + 0x50));
-    ReleaseOwnedResource(*reinterpret_cast<void**>(state + 0x48));
-    void* owned = *reinterpret_cast<void**>(state + 0x40);
+    Scaleform::GFx::AS3::Instances::fl_text::Font* pFont = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_text::Font*>(state);
+    ReleaseOwnedResource(pFont->fontType);
+    ReleaseOwnedResource(pFont->fontStyle);
+    ReleaseOwnedResource(pFont->fontName);
+    void* owned = pFont->pFont;
     if (owned)
         Scaleform_RefCountImpl_Release(owned);
     Scaleform_GFx_AS3_Instance_dtor(object);
@@ -12793,30 +12785,6 @@ private:
 
 namespace GFx
 {
-namespace Text
-{
-struct StyleManagerBase
-{
-    const void* const* baseState;
-};
-
-struct StyleKey
-{
-    int kind;
-    char keyState[4];
-    char name[8];
-    char keyTail[8];
-};
-
-struct StyleManager
-{
-    StyleManagerBase base;
-    void* styles;
-    StyleKey tempKey;
-    int state;
-    char managerTail[4];
-};
-}
 
 namespace AS3
 {
@@ -13856,11 +13824,6 @@ struct Style {
     uint8_t unk149;
 };
 
-struct Source {
-    uint8_t unk00[0xe0];
-    Style* unkE0;
-};
-
 struct Node {
     uint8_t unk00[0xe0];
     Style* unkE0;
@@ -13964,9 +13927,6 @@ public:
 }
 
 namespace GFx {
-struct ASStringNode {
-    const char* pData;
-};
 
 class ASString {
     ASStringNode* pNode;

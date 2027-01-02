@@ -50,9 +50,7 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -288,9 +286,7 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -549,9 +545,7 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -1087,9 +1081,7 @@ namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
-    struct RootStats
-    {
-    };
+    struct RootStats;
 protected:
 public:
 protected:
@@ -1187,11 +1179,7 @@ class SysAllocBase
 {
 protected:
 };
-class SysAllocPaged : public SysAllocBase
-{
-public:
-protected:
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -1244,9 +1232,7 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 enum StatHeap
@@ -1295,9 +1281,7 @@ public:
         MemoryHeap*     pParent;
         char*           pName;
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -2114,17 +2098,10 @@ class SysAlloc : public SysAllocBase
 public:
 protected:
 };
-class SysAllocPaged : public SysAllocBase
-{
-public:
-protected:
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-class StatBag
-{
-public:
-};
+class StatBag;
 }
 namespace Scaleform {
 template<class T>
@@ -2150,9 +2127,7 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -2185,12 +2160,8 @@ public:
         MemoryHeap*     pParent;
         char*           pName;
     };
-    struct LimitHandler
-    {
-    };
-    struct HeapTracer
-    {
-    };
+    struct LimitHandler;
+    struct HeapTracer;
     struct RootStats
     {
         UPInt SysMemFootprint;
@@ -2462,12 +2433,7 @@ private:
 };
 }
 namespace Scaleform { namespace HeapMH {
-struct NodeMH
-{
-};
-struct TreeNodeAccessor
-{
-};
+struct NodeMH;
 struct PageInfoMH
 {
     PageMH* Page;

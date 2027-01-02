@@ -964,10 +964,6 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
-struct TESFileContainer
-{
-    class TESFileArray* pFiles; // inferred from TESForm source-file access
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};

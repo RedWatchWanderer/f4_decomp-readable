@@ -11,7 +11,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "shared/RefCounted.h"
 #include "shared/NiColorA.h"
@@ -151,7 +151,7 @@ struct NiPSysSphericalColliderFactory
 NiObject* NiPSysSphericalColliderFactory::CreateObject()
 {
 	AllocContext context(62);
-	void* mem = MemoryManager::Instance().Allocate(0xE0, 0, false);
+	void* mem = operator new(0xE0);
 	NiObject* result = mem ? reinterpret_cast<NiObject*>(InitializeSphericalCollider(static_cast<NiPSysSphericalCollider*>(mem), 1.0f, false, false, 0, 0, 1.0f)) : 0;
 	context.Restore();
 	return result;
@@ -704,7 +704,7 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::NiPSysSphericalCollider_scalar
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

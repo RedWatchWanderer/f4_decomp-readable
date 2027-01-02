@@ -38,7 +38,8 @@ extern unsigned char Workshop_WorkshopPenetrationMaterialTypes[];
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 
-typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
+// A handle of a body; the global hknpBodyId is a struct derived from it, and the code of this file is the one of the handle itself.
+typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> BodyIdHandle;
 
 struct hknpMotionIdDiscriminant;
 struct hknpBroadPhaseIdDiscriminant;
@@ -53,8 +54,8 @@ public:
     unsigned int m_collisionFilterInfo;                                        // 0x44
     const hknpShape* m_shape;                                                  // 0x48
     hkAabb16 m_aabb;                                                           // 0x50
-    hknpBodyId m_id;                                                           // 0x60
-    hknpBodyId m_nextAttachedBodyId;                                           // 0x64
+    BodyIdHandle m_id;                                                           // 0x60
+    BodyIdHandle m_nextAttachedBodyId;                                           // 0x64
     hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> m_motionId;      // 0x68
     hkHandle<hkUint32, 0x7fffffff, hknpBroadPhaseIdDiscriminant> m_broadPhaseId;  // 0x6c
     hknpMaterialId m_materialId;                                               // 0x70
@@ -93,7 +94,7 @@ void hknpWorld_castShape(const hknpBSWorld* apWorld, const hknpShapeCastQuery& a
 class hknpBSWorld {
 public:
     // Q14: the world's unchecked body accessor (index into the body buffer); the read-access check is made by the caller
-    const hknpBody& getBodyUnchecked(hknpBodyId aId) const { return m_bodyManager_m_bodies_m_data[(int)aId.value()]; }
+    const hknpBody& getBodyUnchecked(BodyIdHandle aId) const { return m_bodyManager_m_bodies_m_data[(int)aId.value()]; }
 
     unsigned char pad_000[0x20];
     hknpBody* m_bodyManager_m_bodies_m_data;  // 0x20
@@ -136,7 +137,7 @@ public:
 };
 
 bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL* apCell);                              // TESObjectCELL::GetbhkWorld
-TESObjectREFR* TESHavokUtilities_FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);  // TESHavokUtilities::FindBodyIdRef
+TESObjectREFR* TESHavokUtilities_FindBodyIdRef(const hknpBSWorld& arWorld, BodyIdHandle aBodyId);  // TESHavokUtilities::FindBodyIdRef
 unsigned int bhkUtilFunctions_GetMaterialForShape(const hknpShape* apShape, unsigned int aShapeKey);   // bhkUtilFunctions::GetMaterialForShape
 bool Workshop_IsMatchingMaterial(unsigned int aMaterial, unsigned char* apMaterialList);       // Workshop::IsMatchingMaterial
 
@@ -156,7 +157,7 @@ public:
     {
         uiFilter = 0x60000;
     }
-    virtual bool isCollisionEnabled(int aQueryType, hknpBodyId aBodyIdA, hknpBodyId aBodyIdB) const;
+    virtual bool isCollisionEnabled(int aQueryType, BodyIdHandle aBodyIdA, BodyIdHandle aBodyIdB) const;
 
     unsigned int m_memSizeAndRefCount;
     unsigned int m_reserved;
@@ -350,7 +351,7 @@ struct hknpShapeCastQuery : hknpCollisionQuery {
 
 struct hknpCollisionResult {
     struct BodyInfo {
-        hknpBodyId m_bodyId;
+        BodyIdHandle m_bodyId;
         hknpMaterialId m_shapeMaterialId;
         unsigned int m_shapeKey;
         unsigned int m_shapeCollisionFilterInfo;
@@ -404,12 +405,12 @@ public:
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
         m_hit.m_position.setZero();
         m_hit.m_normal.setZero();
-        m_hit.m_queryBodyInfo.m_bodyId = hknpBodyId::invalid();
+        m_hit.m_queryBodyInfo.m_bodyId = BodyIdHandle::invalid();
         m_hit.m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hit.m_queryBodyInfo.m_shapeMaterialId = hknpMaterialId::invalid();
         m_hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hit.m_queryBodyInfo.m_shapeUserData = 0;
-        m_hit.m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
+        m_hit.m_hitBodyInfo.m_bodyId = BodyIdHandle::invalid();
         m_hit.m_hitBodyInfo.m_shapeKey = 0xffffffff;
         m_hit.m_hitBodyInfo.m_shapeMaterialId = hknpMaterialId::invalid();
         m_hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
@@ -420,7 +421,7 @@ public:
     const hknpBSWorld* pPhysicsWorld;
     const TESObjectREFR* pIgnoreRef;
     TESObjectREFR* pSettledRef;
-    hknpBodyId SettledCombinedObjectBody;
+    BodyIdHandle SettledCombinedObjectBody;
     bool bCheckHitReference;
     bool AllStaticsStackable;
     bool IgnoreFrustumCheck;
@@ -438,10 +439,10 @@ struct GroundInfo {
         pSettledRef = nullptr;
         BoundHeight = 0.0f;
         BoundMaxZ = 0.0f;
-        SettledBody = hknpBodyId::invalid();
+        SettledBody = BodyIdHandle::invalid();
         pCeilingRef = nullptr;
         CeilingHeight = -FLT_MAX;
-        CeilingBody = hknpBodyId::invalid();
+        CeilingBody = BodyIdHandle::invalid();
     }
     BSTArray<TESObjectREFR*, BSTArrayHeapAllocator> SupportingRefsA;
     NiPoint3 ForwardClampPosWS;
@@ -453,8 +454,8 @@ struct GroundInfo {
     float DepthSunk;
     float BoundHeight;
     float BoundMaxZ;
-    hknpBodyId SettledBody;
-    hknpBodyId CeilingBody;
+    BodyIdHandle SettledBody;
+    BodyIdHandle CeilingBody;
     bool SinkValid;
     bool IsGround;
     bool Unsupported;
@@ -795,7 +796,7 @@ void Workshop::GetGroundInfo(GroundInfo& arInfo, const PlacementItemData& arItem
     bool isGround;
     hknpBSWorld* pworld = const_cast<hknpBSWorld*>(pphysicsWorld);
     // Q14: the body look-up written out (id read first, then read access held around the index)
-    hknpBodyId hitBodyId = collector.m_hit.m_hitBodyInfo.m_bodyId;
+    BodyIdHandle hitBodyId = collector.m_hit.m_hitBodyInfo.m_bodyId;
     pworld->m_threadSafetyCheck.acquireReadAccess();
     const hknpBody& rhitBody = pworld->getBodyUnchecked(hitBodyId);
     pworld->m_threadSafetyCheck.releaseReadAccess();

@@ -2288,7 +2288,6 @@ public:
 
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 
 class TESObjectCELL;

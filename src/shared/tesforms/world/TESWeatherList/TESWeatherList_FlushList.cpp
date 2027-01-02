@@ -1,16 +1,10 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "types/WeatherEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14048f570 (Shared/TESForms/World/TESWeatherList.cpp)
 // TESWeatherList::FlushList: frees every weather entry, then removes all list nodes.
-
-// src: PC_PDB_2019 (global operator delete forwards to the memory manager)
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 
 // BSSimpleList<WeatherEntry*>::RemoveAll(void (*)(BSSimpleList<WeatherEntry*>*, void*), void*)

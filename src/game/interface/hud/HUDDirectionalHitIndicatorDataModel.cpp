@@ -18,7 +18,7 @@
 #include "shared/RegistryKey.h"
 #include "BSTEventSource.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/NiCamera.h"
 #include "enums/BSEventNotifyControl.h"
@@ -1761,7 +1761,7 @@ void* BSTEventSink<HUDModeEvent>::BSTEventSink_HUDModeEvent_scalar_deleting_dtor
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1783,7 +1783,7 @@ void* BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(Trigg
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1798,7 +1798,7 @@ void* BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEven
     BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1819,7 +1819,7 @@ void* BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor(EventSinkObje
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDModeEvent = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1831,7 +1831,7 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEven
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1904,7 +1904,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1931,7 +1931,7 @@ HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray::HUDDir
     BSTArrayBase_dtor(&lock);
     BSTArrayHeapAllocator_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1946,7 +1946,7 @@ void* HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor(void* apArg1, int
     HUDDirectionalHitIndicatorDataModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -118,7 +119,7 @@ void DDQueueCollection::Add(MuzzleFlash const* apFlash) {
     } else {
         AutoMemContext memCtx(0x56);
         pFlash->~MuzzleFlash();
-        MemoryManager::Instance().Deallocate(pFlash, false);
+        operator delete(pFlash);
     }
 }
 }
@@ -856,10 +857,6 @@ class MuzzleFlash
 public:
     ~MuzzleFlash();
 
-    void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 template <class T, int SIZE>
@@ -3836,9 +3833,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
 
 
-struct Object
-{
-};
+struct Object;
 
 struct ContextScope
 {

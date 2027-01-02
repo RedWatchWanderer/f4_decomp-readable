@@ -190,10 +190,6 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
-struct hkQsTransformf {
-    uint8_t unk00[48];
-};
-
 struct StoredPose {
     const void* const* vtable;
     uint64_t unk08;

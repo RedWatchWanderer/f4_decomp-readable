@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -712,9 +713,6 @@ public:
     unsigned hRef, uiFlags;
     float fHitFromExplosionSqrLen;
     BSTArray<ExplodedLimb> LimbArray;
-    static void operator delete(void *p) {
-      MemoryManager::Instance().Deallocate(p, false);
-    }
   };
   virtual ~Explosion() throw();
   hknpClosestUniqueBodyIdHitCollector Collector;
@@ -738,7 +736,7 @@ template <class T> inline void TargetListOwner<T>::PopFront() {
     this->m_item = next->m_item;
     next->m_pkNext = 0;
     BSSimpleList_Explosion_ExplosionTarget_dtor(next);
-    MemoryManager::Instance().Deallocate(next, false);
+    operator delete(next);
   } else {
     this->m_item = 0;
   }
@@ -3340,11 +3338,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -5667,7 +5660,7 @@ void BSSimpleList_Explosion_ExplosionTarget_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_Explosion_ExplosionTarget_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -6134,7 +6127,7 @@ void* BSSimpleList_Explosion_ExplosionTarget_scalar_deleting_dtor(void* apArg1, 
     BSSimpleList_Explosion_ExplosionTarget_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6187,7 +6180,7 @@ void* ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor(ConcreteExplosio
 {
     p->ConcreteExplosionFactory<Explosion, 0>::~ConcreteExplosionFactory();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor
@@ -6198,7 +6191,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId(void* apArg1, unsigned c
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6293,7 +6286,7 @@ ExplosionTarget* Explosion_ExplosionTarget_scalar_deleting_dtor(ExplosionTarget*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6318,7 +6311,7 @@ void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void**
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -6596,12 +6589,7 @@ BSPointerHandle __fastcall CreateHandle(Explosion* apPtr) {
 namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
+struct Node;
 
 struct BSTBTreePolicy {
     uint64_t pScrapHeap;
@@ -6869,7 +6857,7 @@ struct BSSimpleList_Explosion_ExplosionTarget_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(BSSimpleList_Explosion_ExplosionTarget_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -6950,7 +6938,7 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallb
         else
         {
             BSSimpleList_Explosion_ExplosionTarget_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -7020,7 +7008,7 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
 {
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
-    BSTBTreePolicy_EntryAccum tmp3;
+    BSTBTreePolicy_EntryAccum accum;
     if (apArg1->pRoot == 0)
     {
         Object3* value4;
@@ -7042,10 +7030,10 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
     }
     void* root = apArg1->pRoot;
     tmp2.rHandler = &tmp;
-    tmp3.pNode = 0;
+    accum.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, root, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, root, &tmp4, &accum, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)
     {
         BSTBTreePolicy_Node* value9;
@@ -7063,8 +7051,8 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
         }
         value9->uiUsedEntries = 1;
         value9->m20 = root;
-        value9->m0 = tmp3.Entry;
-        value9->m28 = tmp3.pNode;
+        value9->m0 = accum.Entry;
+        value9->m28 = accum.pNode;
         apArg1->pRoot = value9;
     }
     apArg1->uiActiveEntry += tmp2.uiUniqueKey;

@@ -6,7 +6,7 @@
 #include "BSTEventSink.h"
 #include "Scaleform_GFx_Value.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -605,7 +605,7 @@ void* HUDCompassDirectionMarker_scalar_deleting_dtor(HUDCompassDirectionMarker* 
     BSGFxDisplayObject_dtor(object->member);
     BSGFxShaderFXTarget_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -656,7 +656,7 @@ void* HUDCompassMarker_scalar_deleting_dtor(HUDCompassMarker* apArg1, int apArg2
     BSGFxShaderFXTarget_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -671,7 +671,7 @@ void* HUDCompassMarkerBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGFxShaderFXTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -509,7 +509,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Alg {
@@ -770,11 +770,6 @@ class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
 class ImageSource : public ImageBase
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class ImageFileHandler
 {
 };
 }}

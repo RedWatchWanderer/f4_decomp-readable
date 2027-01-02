@@ -695,9 +695,7 @@ struct hkSimdFloat32
     __m128 m_value;
 };
 
-class hkMassProperties
-{
-};
+struct hkMassProperties;
 
 
 extern "C" void hkInertiaTensorComputer_computeConvexHullMassProperties(hkResult* result, const float** vertices, float scale, hkMassProperties* mass);
@@ -861,7 +859,7 @@ struct hkMassProperties {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_inertiaTensor;
 };
 
 void hkMatrix3f_mul_hkSimdFloat32(void* target, hkSimdFloat32* source);
@@ -870,7 +868,7 @@ void scaleMassProperties(hkSimdFloat32* scale, hkMassProperties* massProperties)
 {
     __m128 factor = _mm_set1_ps(massProperties->m_mass);
     __m128 product = _mm_mul_ps(factor, scale->m_real);
-    hkMatrix3f_mul_hkSimdFloat32(&massProperties->unk20, scale);
+    hkMatrix3f_mul_hkSimdFloat32(&massProperties->m_inertiaTensor, scale);
     _mm_store_ss(&massProperties->m_mass, product);
 }
 }   // namespace ns_scaleMassProperties

@@ -15,7 +15,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
     struct AcquireSync {  };
-    struct ReleaseSync {  };
 };
 struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
@@ -136,17 +135,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -172,9 +161,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -283,9 +269,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -298,12 +282,7 @@ class WaitCondition
 };
 }
 namespace Scaleform { namespace Render {
-class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
-{
-};
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 struct ImageFillMode;
@@ -445,9 +424,7 @@ public:
     virtual void            ApplyTexture(unsigned stageIndex, const ImageFillMode& fm) = 0;
     virtual bool            Map(ImageData* pdata, unsigned mipLevel = 0, unsigned levelCount = 0);
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 public:

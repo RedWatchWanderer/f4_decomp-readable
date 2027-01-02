@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 
@@ -121,9 +121,6 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];
   ImageSpaceShaderParam();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam *, int, int);
 template <class T> struct EffectArray {

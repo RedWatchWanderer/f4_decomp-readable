@@ -9,6 +9,7 @@
 #include "AITimer.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "Setting.h"
 #include <math.h>
@@ -232,7 +233,6 @@ public:
   enum PRIORITY { VERY_LOW = 1 };
   CombatAimController(CombatController *apController, PRIORITY aePriority);
   void SetAim(const NiPoint3 &arAimLocation);
-  static void *operator new(size_t s) { return MemoryManager::Instance().Allocate(s, 0, false); }
   char data[0x40 - sizeof(CombatObject)];
 };
 
@@ -723,7 +723,7 @@ class CombatDisableAimController : public CombatAimController {
 struct CombatObject : NiRefObject {};
 struct CombatViewControllerGlance : CombatObject {
     static __forceinline void *Allocate() {
-        return MemoryManager::Instance().Allocate(sizeof(CombatViewControllerGlance), 0, false);
+        return operator new(sizeof(CombatViewControllerGlance));
     }
     char viewState[64 - sizeof(CombatObject)];
 };

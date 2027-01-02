@@ -10,6 +10,7 @@
 #include "types/BGSSaveLoadHistory.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140cdb990  game/savegame/BGSSaveLoadGame.cpp:59
 namespace ns_BGSSaveLoadGame_ctor {
@@ -92,8 +93,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSSaveLoadChangesMap();
     ~BGSSaveLoadChangesMap();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     void* data00;
     uint8_t pad08[0x30];
 };

@@ -14,6 +14,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include "shared/ArrayCount.h"
 #include "shared/EntryManager.h"
@@ -2429,6 +2430,23 @@ int InventoryUserUIInterface_lambda_b2c7cb96_operator_call(Target** slot)
 
 // @f4 0x140af1700  game/interface/InventoryUserUIInterface.cpp:98
 namespace ns_InitResistanceActorValuePointers {
+struct ActorValue
+{
+    char pad0[0xA8];
+    uint64_t pDAMAGE_RESISTANCE; // +0xA8
+    char padB0[0xD8];
+    uint64_t pPOISON_RESISTANCE; // +0x188
+    char pad190[0x150];
+    uint64_t pFIRE_RESISTANCE; // +0x2E0
+    uint64_t pELECTRICAL_RESISTANCE; // +0x2E8
+    uint64_t pFROST_RESISTANCE; // +0x2F0
+    uint64_t pMAGIC_RESISTANCE; // +0x2F8
+    uint64_t pRAD_INGESTION_RESISTANCE; // +0x300
+    uint64_t pRAD_EXPOSURE_RESISTANCE; // +0x308
+    char pad310[0x8];
+    uint64_t pENERGY_RESISTANCE; // +0x318
+};
+
 extern uint64_t Resistances;
 extern uint64_t Resistances_1_pResistance;
 extern uint64_t Resistances_2_pResistance;
@@ -2443,23 +2461,23 @@ uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 void InitResistanceActorValuePointers(void)
 {
   int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances = *(uint64_t *)(instance + 0xa8);
+  Resistances = reinterpret_cast<ActorValue*>(instance)->pDAMAGE_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_1_pResistance = *(uint64_t *)(instance + 0x2e8);
+  Resistances_1_pResistance = reinterpret_cast<ActorValue*>(instance)->pELECTRICAL_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_2_pResistance = *(uint64_t *)(instance + 0x2f8);
+  Resistances_2_pResistance = reinterpret_cast<ActorValue*>(instance)->pMAGIC_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_3_pResistance = *(uint64_t *)(instance + 0x318);
+  Resistances_3_pResistance = reinterpret_cast<ActorValue*>(instance)->pENERGY_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_4_pResistance = *(uint64_t *)(instance + 0x300);
+  Resistances_4_pResistance = reinterpret_cast<ActorValue*>(instance)->pRAD_INGESTION_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_5_pResistance = *(uint64_t *)(instance + 0x308);
+  Resistances_5_pResistance = reinterpret_cast<ActorValue*>(instance)->pRAD_EXPOSURE_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_6_pResistance = *(uint64_t *)(instance + 0x2e0);
+  Resistances_6_pResistance = reinterpret_cast<ActorValue*>(instance)->pFIRE_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_7_pResistance = *(uint64_t *)(instance + 0x2f0);
+  Resistances_7_pResistance = reinterpret_cast<ActorValue*>(instance)->pFROST_RESISTANCE;
   instance = BSTSingletonImplicit_ActorValue_QInstance();
-  Resistances_8_pResistance = *(uint64_t *)(instance + 0x188);
+  Resistances_8_pResistance = reinterpret_cast<ActorValue*>(instance)->pPOISON_RESISTANCE;
 }
 }   // namespace ns_InitResistanceActorValuePointers
 
@@ -3475,7 +3493,7 @@ static inline void ReleaseBString(BSStringT_char_1& str)
     char* data = str.pString;
     if (data != 0)
     {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete[](data);
         str.pString = 0;
     }
 }
@@ -3791,11 +3809,6 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Effe
 
 // @f4 0x140af2c00  game/interface/InventoryUserUIInterface.cpp:1176
 namespace ns_InventoryUserUIInterface_lambda_232f0e82_operator_call {
-struct TESBoundObject
-{
-    uint8_t unk00[0x1A];
-    uint8_t cFormType; // 0x1A
-};
 
 struct Item
 {
@@ -3826,11 +3839,6 @@ uint32_t Visitor::InventoryUserUIInterface_lambda_232f0e82_operator_call(Item* a
 
 // @f4 0x140af2c70  game/interface/InventoryUserUIInterface.cpp:1228
 namespace ns_InventoryUserUIInterface_lambda_18b00a79_operator_call {
-
-struct TESBoundObject {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct BGSInventoryItem {
     TESBoundObject* pObject;
@@ -3928,6 +3936,19 @@ int InventoryUserUIInterface_lambda_32713eb1_operator_call(Object3* apArg1, Effe
 // @f4 0x140af2f80  game/interface/InventoryUserUIInterface.cpp:1517
 namespace ns_InventoryUserUIInterface_lambda_6a92c181_operator_call {
 // src: PC_PDB_2019 0x140af2f80 (declaration types; members are read and written at byte offsets)
+namespace InventoryUserUIUtils
+{
+struct TheBestFunctor
+{
+    char pad0[0x98];
+    uint64_t pBestOneHanded; // +0x98
+    uint64_t pBestTwoHanded; // +0xA0
+    uint64_t pBestBow; // +0xA8
+    char padB0[0x100];
+    uint64_t pBestAmmo; // +0x1B0
+};
+}
+
 
 extern uint8_t str_bestInClass[];
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(uint8_t*, uint8_t*, uint32_t, uint8_t*);
@@ -3979,7 +4000,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     uint64_t t0 = *(uint64_t*)(self);
     *bestObj = (uint64_t)0;
     *(uint32_t*)((uint8_t*)bestObj + 0x8) = 0;
-    if (*(uint64_t*)((uint8_t*)t0 + 0x98) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t0)->pBestOneHanded == arEntry) {
         t1 = *(uint64_t*)(self + 0x8);
         t2 = *(uint64_t*)(self + 0x10);
         t3 = *(uint64_t*)((uint8_t*)t1 + 0x10);
@@ -3991,7 +4012,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
         v0 = t0;
     }
     uint64_t t7 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)t7 + 0xa0) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t7)->pBestTwoHanded == arEntry) {
         t8 = *(uint64_t*)(self + 0x8);
         t9 = *(uint64_t*)(self + 0x10);
         t10 = *(uint64_t*)((uint8_t*)t8 + 0x10);
@@ -4003,7 +4024,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
         v1 = t7;
     }
     uint64_t t14 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)t14 + 0xa8) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t14)->pBestBow == arEntry) {
         t15 = *(uint64_t*)(self + 0x8);
         t16 = *(uint64_t*)(self + 0x10);
         t17 = *(uint64_t*)((uint8_t*)t15 + 0x10);
@@ -4015,7 +4036,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
         v2 = t14;
     }
     uint64_t t21 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)t21 + 0x1b0) == arEntry) {
+    if (reinterpret_cast<InventoryUserUIUtils::TheBestFunctor*>(t21)->pBestAmmo == arEntry) {
         t22 = *(uint64_t*)(self + 0x8);
         t23 = *(uint64_t*)(self + 0x10);
         t24 = *(uint64_t*)((uint8_t*)t22 + 0x10);
@@ -4628,21 +4649,21 @@ uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, layout::BGSInventoryItem*,
 uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd* self, layout::ContainerObject* apContObj)
 {
     if (apContObj != 0) {
-        layout::BGSInventoryItem* value151 = self->ritem;
+        layout::BGSInventoryItem* ritem2 = self->ritem;
         const uint32_t value221 = apContObj->i_count;
-        value151->pObject = apContObj->pObj;
-        if (value151->spStackData.pPtr != 0) {
-            value151->spStackData.pPtr->uiCount = (value221 < 1) ? 1 : value221;
+        ritem2->pObject = apContObj->pObj;
+        if (ritem2->spStackData.pPtr != 0) {
+            ritem2->spStackData.pPtr->uiCount = (value221 < 1) ? 1 : value221;
         }
-        const lambda_0c8daead* value631 = self->arFunctor;
+        const lambda_0c8daead* functor = self->arFunctor;
         layout::BGSInventoryItem* value671 = self->ritem;
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value631->apObject);
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(functor->apObject);
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
         if (value671->pObject->cFormType == static_cast<uint8_t>(static_cast<uint32_t>(value791))) {
             const uint64_t callResult941 = BGSInventoryItem_IsEquipped(value671, 0);
             if (static_cast<uint8_t>(callResult941) != 0) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
-                BSScrapArray* comparisonItems = value631->aComparisonItems;
+                BSScrapArray* comparisonItems = functor->aComparisonItems;
                 BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(comparisonItems), value671, static_cast<uint32_t>(callResult1061));
             }
         }
@@ -5147,11 +5168,6 @@ struct TESBoundObject
 {
     uint8_t unk00[0x1a];
     uint8_t cFormType;
-};
-
-struct Object
-{
-    TESBoundObject* vtable;
 };
 
 int BGSInventoryItem_GetEquippedStackID(void* object);
@@ -6707,7 +6723,7 @@ public:
     unsigned int iSize;
 };
 
-namespace InventoryUserUIUtils { class ItemSorter { public: char data[0xa0]; }; }
+namespace InventoryUserUIUtils { class ItemSorter; }
 
 
 struct RemoveLambda { };
@@ -7478,7 +7494,7 @@ BGSObjectInstanceT_TESObjectWEAP* BGSObjectInstanceT_TESObjectWEAP_scalar_deleti
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -7656,7 +7672,7 @@ public:
     ~BSStringT() {
         Char* buffer = pString;
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             pString = 0;
         }
     }

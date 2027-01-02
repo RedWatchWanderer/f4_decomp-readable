@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <xmmintrin.h>
 #include "NiExtraData.h"
@@ -40,9 +41,9 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
     unsigned int v1037;
     __int64 v1038;
     __int64 v1043;
-    __int64 noOpPreviousValueFunctor;
+    __int64 inserted;
     __int64 v1071;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     __int64 settingEventHandlers2;
     __int64 v1126;
     unsigned int v1127;
@@ -68,13 +69,13 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
             BSCRC32_GenerateCRC_uint64(&v_lh3, (uint64_t)v1006, 0);
             v1037 = v_lh3;
             v1038 = *(__int64*)((char*)(v1043) + 32);
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1038, v1037, &pSetting, &apFn, (__int64)&v_lh2);
-            if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
+            inserted = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1038, v1037, &pSetting, &apFn, (__int64)&v_lh2);
+            if ((unsigned char)(inserted) == (unsigned char)0) {
                 do {
                     BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator(v1043);
                     v1071 = *(__int64*)((char*)(v1043) + 32);
-                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1071, v1037, &pSetting, &apFn, (__int64)&v_lh2);
-                } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                    inserted2 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1071, v1037, &pSetting, &apFn, (__int64)&v_lh2);
+                } while (inserted2 == (unsigned char)0);
             }
         }
         v1005(*v1006);
@@ -274,7 +275,7 @@ extern "C" void Setting_dtor(Setting* self)
     char* name = self->pKey;
     self->vtable = &Setting_vftable;
     if (name != nullptr && *name == 'S') {
-        MemoryManager::Instance().Deallocate(name, false);
+        operator delete[](name);
     }
 }
 }   // namespace ns_Setting_dtor
@@ -296,7 +297,7 @@ Setting& Setting_operator_assign_char(Setting* setting, const char* apString)
             const size_t ilen = strlen(apString) + 1;
             if (key[0] != 'S' || !existing || ilen > strlen(existing) + 1)
             {
-                char* pstr = static_cast<char*>(MemoryManager::Instance().Allocate(ilen + ikeyLen, 0, false));
+                char* pstr = static_cast<char*>(operator new[](ilen + ikeyLen));
                 if (pstr)
                 {
                     char* cp = pstr + ikeyLen;

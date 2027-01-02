@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142860790  bsshader/BSMTAManager.cpp:599
 namespace ns_BSMTAManager_KillSDM {
@@ -29,7 +29,6 @@ class JobList
 public:
     ~JobList();
 
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 }
 

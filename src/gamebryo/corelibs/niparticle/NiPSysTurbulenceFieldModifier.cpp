@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -55,7 +55,7 @@ struct NiPSysTurbulenceFieldModifier
 NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysTurbulenceFieldModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysTurbulenceFieldModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysTurbulenceFieldModifier));
 	NiPSysTurbulenceFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -201,7 +201,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x3e;
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+    void* memory = operator new(0x60);
     NiPSysTurbulenceFieldModifier* object = static_cast<NiPSysTurbulenceFieldModifier*>(memory);
     if (object)
     {
@@ -636,7 +636,7 @@ void* NiPSysTurbulenceFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -9,7 +9,7 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
@@ -542,7 +542,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
 
     }
 
-    BipedAnim* bipedStorage = static_cast<BipedAnim*>(MemoryManager::Instance().Allocate(0x1e58, 0, false));
+    BipedAnim* bipedStorage = static_cast<BipedAnim*>(operator new(0x1e58));
     BipedAnim* firstPersonBiped = bipedStorage ? BipedAnim_ctor(bipedStorage, this, true) : nullptr;
     BSTSmartPointer_operator_assign_BipedAnim_ExtraDataObjects(&sp1stPersonBipedAnim, firstPersonBiped);
 

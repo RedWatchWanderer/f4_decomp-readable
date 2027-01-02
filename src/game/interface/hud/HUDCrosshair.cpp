@@ -5,7 +5,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSTArray_inst.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1113,7 +1113,7 @@ namespace ns_BSTEventSink_HUDRolloverIsCrime_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1190,7 +1190,7 @@ BSTValueEventSink<HUDRolloverIsCrime>* BSTValueEventSink_HUDRolloverIsCrime_scal
 {
     sink->BSTValueEventSink<HUDRolloverIsCrime>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1211,7 +1211,7 @@ void* BSTGlobalEvent_EventSource_HUDRolloverIsCrime_scalar_deleting_dtor(EventSi
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverIsCrime = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1232,7 +1232,7 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDRolloverIsCrime(EventSi
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDRolloverIsCrime = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1247,7 +1247,7 @@ void* HUDCrosshair_FXCrosshairBase_scalar_deleting_dtor(void* apArg1, int apArg2
     HUDCrosshair_FXCrosshairBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1260,11 +1260,6 @@ struct Memberb0
 	char data[0xb0];
 };
 
-
-struct BSGFxShaderFXTarget
-{
-	char data[0xb0];
-};
 
 struct Member2c0
 {
@@ -1290,7 +1285,7 @@ FXCrosshairTicks* HUDCrosshair_FXCrosshairBase_FXCrosshairTicks_scalar_deleting_
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1305,7 +1300,7 @@ void* HUDCrosshair_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDCrosshair_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

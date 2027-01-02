@@ -4,7 +4,7 @@
 #include "ActorValueOwner.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer_NiTexture.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
@@ -225,7 +225,7 @@ void BGSPackageDataObjectList::GetDescription(BSString& arBuf, TESForm*) const
             first = false;
             if (text)
             {
-                MemoryManager::Instance().Deallocate(text, false);
+                operator delete[](text);
                 buf.pString = nullptr;
             }
         }

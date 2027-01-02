@@ -15,6 +15,7 @@
 #include "BSTEventSource.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -28,11 +29,6 @@
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryManagerTreeForm.h"
 #include "shared/bscoremath.h"
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 inline int BSstrcpy(char* apDest, size_t auiSize, const char* apSrc)
 {
@@ -60,15 +56,6 @@ class PeriodicUpdateTimer;
 class PlayerCharacter;
 class QueuedPromoteQuestTask;
 
-enum IO_TASK_PRIORITY : int
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5
-};
 
 namespace BSContainer
 {
@@ -1972,7 +1959,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                         if (!pActor->pCurrentProcess)
                         {
                             // Q14: Spell out allocation and the constructor call for the shared data-only class.
-                            void* pMem = MemoryManager::Instance().Allocate(sizeof(AIProcess), 0, false);
+                            void* pMem = operator new(sizeof(AIProcess));
                             static_cast<ActorHelper*>(pActor)->SetCurrentAIProcess(pMem ? AIProcess_ctor(static_cast<AIProcess*>(pMem)) : 0);
                         }
                         ProcessLists::QInstance()->AddActorToTempChangeList(pActor);

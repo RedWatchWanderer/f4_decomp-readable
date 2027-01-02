@@ -1708,8 +1708,7 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
 };
 
-class BSFadeNode : public NiNode {
-};
+class BSFadeNode;
 
 class BSCullingProcess {
 public:
@@ -2146,10 +2145,7 @@ class NiTexture;
 
 template <class T>
 class FadeNodeListT { // src: PC_PDB_2019, BSLight::lFadeNodeList
-    struct Node {
-        T item;
-        Node* next;
-    };
+    struct Node;
 
     Node* head; // src: reasoned names for the list state
     Node* tail;
@@ -2378,9 +2374,7 @@ inline XMMATRIX operator*(const XMMATRIX &a, const XMMATRIX &b) {
     return result;
 }
 
-struct __declspec(align(16)) XMFLOAT4X4A {
-    float m[4][4];
-};
+struct XMFLOAT4X4A;
 } // namespace DirectX
 
 using DirectX::XMMATRIX;

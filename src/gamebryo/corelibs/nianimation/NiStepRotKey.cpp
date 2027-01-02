@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class NiAnimationKey;
 
@@ -116,7 +117,7 @@ void NiStepRotKey_DeleteArray(NiAnimationKey* pkKeyArray)
     if (pkKeyArray != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 }   // namespace ns_NiStepRotKey_DeleteArray

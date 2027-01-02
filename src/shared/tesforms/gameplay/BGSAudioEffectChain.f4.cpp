@@ -8,6 +8,7 @@
 #include "shared/BSIAudioEffectParameters.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402c9b80  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:34
 namespace ns_BGSAudioEffectChain_dtor {
@@ -699,7 +700,7 @@ template<>
 // src: PC_PDB_2019 0x1402cad80
 TESForm* ConcreteFormFactory<BGSAudioEffectChain, 149>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSAudioEffectChain), 0, false);
+    void* storage = operator new(sizeof(BGSAudioEffectChain));
     return new (storage) BGSAudioEffectChain;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_Create

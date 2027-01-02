@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
@@ -369,8 +369,6 @@ public:
     NavMesh();
     virtual void DeleteThis(unsigned int auiFlags);
     void MakeCopyForObstacle(BSTSmartPointer<NavMesh>& arCopy) const;
-
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     char pad38[0x230 - 0x38];
 };

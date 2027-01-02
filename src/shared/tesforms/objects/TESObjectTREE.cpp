@@ -24,6 +24,7 @@
 #include "BSTArray.inl"
 #include "NiMatrix3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -898,7 +899,7 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteFormFactory_TESObjectTREE_40_sca
 {
     object->ConcreteFormFactory<TESObjectTREE, 40>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -929,7 +930,7 @@ ConcreteFormFactory<TESObjectTREE, 40>* ConcreteObjectFormFactory_TESObjectTREE_
 {
     object->ConcreteFormFactory<TESObjectTREE, 40>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -946,7 +947,7 @@ void* BaseTreeData_scalar_deleting_dtor(void* object, uint32_t flags)
     BaseTreeData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -961,7 +962,7 @@ void* TESObjectTREE_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectTREE_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1006,7 +1007,7 @@ TESObjectTREE* ConcreteFormFactory<TESObjectTREE, static_cast<ENUM_FORM_ID>(40)>
     const int initialized = 2;
 
     const size_t formSize = 0x118;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectTREE_ctor(storage);
     }

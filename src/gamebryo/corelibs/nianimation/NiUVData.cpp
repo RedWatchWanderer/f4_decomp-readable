@@ -12,7 +12,7 @@
 #include "types/NiFloatKey.h"
 #include "types/NiUVData.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c47000  gamebryo/corelibs/nianimation/NiUVData.cpp:263
 namespace ns_NiUVData_LoadBinary {
@@ -459,10 +459,7 @@ public:
     unsigned char pad00[4];
 };
 
-class NiFloatKey : public NiAnimationKey {
-public:
-    float m_fValue;
-};
+class NiFloatKey;
 
 class NiObject {
 public:
@@ -756,7 +753,7 @@ void* NiUVData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiUVData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

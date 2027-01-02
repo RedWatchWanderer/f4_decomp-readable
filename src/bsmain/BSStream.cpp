@@ -21,7 +21,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSCRC32.h"
 #include "types/NiFile.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNodeReferences.h"
 #include "types/BSReference.h"
 
@@ -484,7 +484,7 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
                     if (factory)
                     {
                         size_t uilen = strlen(ptPtr);
-                        char* pdude = (char*)MemoryManager::Instance().Allocate(uilen + 1, 0, false);
+                        char* pdude = (char*)operator new[](uilen + 1);
                         strcpy_s(pdude, uilen + 1, ptPtr);
                         NiStream_RegisterLoader(pdude, factory);
                     }
@@ -1478,7 +1478,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1498,7 +1498,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTPrimitiveArray_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1520,7 +1520,7 @@ void* BSNodeReferences_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNodeReferences_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1549,7 +1549,7 @@ BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1562,7 +1562,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_NiObjectNET(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET
 
@@ -1847,7 +1847,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1876,7 +1876,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObjectNET

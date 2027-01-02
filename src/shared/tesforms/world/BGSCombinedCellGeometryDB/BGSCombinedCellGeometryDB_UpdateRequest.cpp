@@ -10,7 +10,6 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 
-enum IO_TASK_PRIORITY {};
 class QueuedFile {
   public:
     virtual ~QueuedFile();

@@ -1,7 +1,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "types/BGSKeyword.h"
@@ -17,12 +17,6 @@ public:
   TBO_InstanceData *GetInstanceData() const throw();
   long uiRefCount;
   char extraListData[0x24];
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *memory) throw() {
-    MemoryManager::Instance().Deallocate(memory, false);
-  }
 };
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T,

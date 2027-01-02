@@ -5171,6 +5171,16 @@ void hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_0(h
 // @f4 0x14154b3d0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:169
 namespace ns_hkcdStaticTree_Tree_collectLeavesWithCollector {
 // Node in the tree's packed six-byte storage. // src: PDB 1.10.155
+namespace hkcdStaticTree
+{
+struct Codec3Axis6
+{
+    char pad0[0x3];
+    unsigned char m_hiData; // +0x3
+    unsigned short m_loData; // +0x4
+};
+}
+
 struct Codec3Axis6
 {
     unsigned char unused[3];
@@ -5211,10 +5221,10 @@ void collectLeavesWithCollector(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorag
     do
     {
         uintptr_t nodeAddr = (uintptr_t)(cursor * 6) + (uintptr_t)tree->m_nodes_m_data;
-        signed char hiData = *(signed char*)(nodeAddr + 3);
+        signed char hiData = reinterpret_cast<hkcdStaticTree::Codec3Axis6*>(nodeAddr)->m_hiData;
         if (hiData < 0)
         {
-            int childIndex = currentNode + 2 * (*(unsigned short*)(nodeAddr + 4) | (((unsigned char)hiData & 0x7F) << 16));
+            int childIndex = currentNode + 2 * (reinterpret_cast<hkcdStaticTree::Codec3Axis6*>(nodeAddr)->m_loData | (((unsigned char)hiData & 0x7F) << 16));
             if (end > childIndex)
                 childIndex = end;
             end = childIndex;
@@ -53837,6 +53847,12 @@ void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* payload, int flags
 }
 
 // @f4 0x1415731b0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
+struct hknpCollisionQueryCollector
+{
+    char pad0[0x8];
+    int m_hints; // +0x8
+};
+
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
     _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(scale)));
@@ -53844,7 +53860,7 @@ void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompou
     *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
     *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
     _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = reinterpret_cast<hknpCollisionQueryCollector*>(childCollector)->m_hints;
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
 }

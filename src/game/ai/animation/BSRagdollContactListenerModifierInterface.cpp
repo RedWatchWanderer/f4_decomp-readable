@@ -14,6 +14,7 @@
 #include "NiObject.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdlib>
 #include <cstring>
 #include "shared/BlockTree.h"
@@ -317,6 +318,12 @@ bool BSRagdollContactListenerModifierInterface_ShouldBodiesCollideImpl_Owner::BS
 
 // @f4 0x140f9c390  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:64
 namespace ns_ShouldBodiesCollide {
+struct TESObjectREFR
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 struct bhkNPCollisionObject { char pad[0x10]; void* m_pkSceneObject; };
 struct BSPointerHandle_TESObjectREFR { uint32_t m0; };
 
@@ -346,9 +353,9 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
         TESObjectREFR* pragdollRefr = TESObjectREFR_FindReferenceFor3D(pragdollFade);
         TESObjectREFR* potherRefr = TESObjectREFR_FindReferenceFor3D(potherFade);
         if (!pragdollRefr || !potherRefr || potherRefr == pragdollRefr) {
-        } else if (!ExtraDataList_HasExtra(*(ExtraDataList**)((uint8_t*)potherRefr + 0x100), EXTRA_ITEMDROPPER)) {
+        } else if (!ExtraDataList_HasExtra(reinterpret_cast<ExtraDataList*&>(potherRefr->spExtraList), EXTRA_ITEMDROPPER)) {
         } else {
-            ExtraDataList* extra2 = *(ExtraDataList**)((uint8_t*)potherRefr + 0x100);
+            ExtraDataList* extra2 = reinterpret_cast<ExtraDataList*&>(potherRefr->spExtraList);
             uint32_t h1[2]; uint32_t h2[2];
             uint32_t* p1 = (uint32_t*)TESObjectREFR_GetHandle(pragdollRefr, h1);
             uint32_t* p2 = (uint32_t*)ExtraDataList_GetItemDropper(extra2, h2);
@@ -470,16 +477,6 @@ public:
     uint8_t unknown0d8[0x690 - 0xd8];
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
     uint8_t unknown6c8[0x6d0 - 0x6c8];
-};
-
-// src: PDB 1.10.155
-class hkCommand
-{
-public:
-    unsigned short m_sizePaddedTo16;
-    unsigned char m_filterBits;
-    unsigned char m_primaryType;
-    unsigned short m_secondaryType;
 };
 
 // src: PDB 1.10.155
@@ -1553,7 +1550,7 @@ struct Object5
 
 struct StackObj20
 {
-    void* m0; // +0x0
+    void* releasedRagdoll; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
     void* __restrict m18; // +0x18
@@ -1573,7 +1570,7 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
     (&tmp.m8)[0] = arbRemove;
     void* value = apArg1->releasedRagdoll;
     void* value2 = (&apArg1->ap3d)[0];
-    (&tmp.m0)[0] = value;
+    (&tmp.releasedRagdoll)[0] = value;
     (&tmp.m10)[0] = arContactListenerData;
     tmp.m18 = value2;
     void* tmp2 = &tmp;
@@ -2375,10 +2372,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem(BSTBTreePolicy* pool, voi
 namespace ns_BSTBTreePolicy_IterateNode_bhkPhysicsSystem {
 int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(void* a, void* b);
 
-struct Node {
-    void* Entries[6];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(Node* apNode, void** arFunctor)
 {
@@ -2459,7 +2453,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             uiSize = 0;
             pTable = 0;
         }
@@ -3309,7 +3303,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhy
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3327,7 +3321,7 @@ void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t fla
     BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = nullptr;
     BSIRagdollContactListenerModifierSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3342,7 +3336,7 @@ void* ContactListenerData_scalar_deleting_dtor(void* apArg1, int apArg2)
     ContactListenerData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3354,7 +3348,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem(void* apArg1, unsi
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

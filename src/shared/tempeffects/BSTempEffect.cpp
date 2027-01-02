@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <string.h>
 #include "shared/Member28_Object.h"
@@ -651,7 +651,7 @@ Object* ConcreteTempEffectFactory_BSTempEffect_1_scalar_deleting_dtor(Object* __
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 0x1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -687,7 +687,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self,
     pTempEffectFactoriesA_4 = 0;
     *self = ITempEffectFactory_vftable;
     if (registerFactory & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -723,7 +723,7 @@ void* ConcreteTempEffectFactory_BSTempEffect_5_scalar_deleting_dtor(void** self,
     pTempEffectFactoriesA_5 = 0;
     *self = ITempEffectFactory_vftable;
     if (registerFactory & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -756,7 +756,7 @@ EffectFactory* ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor(Eff
     object->vtable = ITempEffectFactory_vftable;
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -792,7 +792,7 @@ void* BSTempEffect_scalar_deleting_dtor(BSTempEffect* apArg1, unsigned char apAr
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -821,7 +821,7 @@ void NiObject_ctor(BSTempEffect* effect);
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_1_Create()
 {
-    BSTempEffect* effect = (BSTempEffect*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    BSTempEffect* effect = (BSTempEffect*)operator new(0x30);
     if (effect)
     {
         NiObject_ctor(effect);
@@ -861,7 +861,7 @@ void NiObject_ctor(BSTempEffect*);
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_4_Create()
 {
-	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	BSTempEffect* r1 = static_cast<BSTempEffect*>(operator new(0x30));
 	if (r1)
 	{
 	NiObject_ctor(r1);
@@ -899,7 +899,7 @@ void NiObject_ctor(BSTempEffect*);
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_5_Create()
 {
-	BSTempEffect* r1 = static_cast<BSTempEffect*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	BSTempEffect* r1 = static_cast<BSTempEffect*>(operator new(0x30));
 	if (r1)
 	{
 	NiObject_ctor(r1);
@@ -938,7 +938,7 @@ struct BSTempEffect
 
 BSTempEffect* ConcreteTempEffectFactory_BSTempEffect_7_Create()
 {
-    BSTempEffect* effect = static_cast<BSTempEffect*>(MemoryManager::Instance().Allocate(sizeof(BSTempEffect), 0, false));
+    BSTempEffect* effect = static_cast<BSTempEffect*>(operator new(sizeof(BSTempEffect)));
     if (effect)
     {
         NiObject_ctor(effect);

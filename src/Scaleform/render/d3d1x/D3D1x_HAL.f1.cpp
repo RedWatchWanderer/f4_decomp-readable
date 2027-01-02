@@ -738,13 +738,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-public:
-protected:
-public:
-protected:
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 class Memory
@@ -940,9 +934,7 @@ void    Matrix2x4<T>::SetIdentity()
 typedef Matrix2x4<float> Matrix2F;
 }}
 namespace Scaleform { namespace Render {
-struct VertexFormat
-{
-};
+struct VertexFormat;
 }}
 namespace Scaleform {
 enum GStatRenderer
@@ -1070,17 +1062,8 @@ enum ImageFormat
 };
 typedef Size<UInt32> ImageSize;
 typedef Rect<UInt32> ImageRect;
-class Palette
-{
-protected:
-public:
-};
-class ImageData
-{
-public:
-private:
-public:
-};
+class Palette;
+class ImageData;
 class TextureManagerLocks : public RefCountBase<TextureManagerLocks, StatRender_TextureManager_Mem>
 {
 public:
@@ -1308,19 +1291,7 @@ enum FilterTargets
 };
 }}
 namespace Scaleform { namespace Render {
-class HAL : public RefCountBase<HAL, StatRender_Mem>
-{
-public:
-protected:
-public:
-protected:
-public:
-public:
-protected:
-public:
-protected:
-public:
-};
+class HAL;
 }}
 namespace Scaleform { namespace Render { namespace D3D1x {
 struct Uniform
@@ -1594,9 +1565,7 @@ public:
 };
 }}
 namespace Scaleform { namespace Render { namespace D3D1x {
-struct VertexShader
-{
-};
+struct VertexShader;
 struct FragShader
 {
 };
@@ -2370,9 +2339,7 @@ struct ID3D11DeviceContext {
     virtual void OMSetRenderTargets(uint32_t flags, void* data, void* extra) = 0;
 };
 
-struct RefCountImpl {
-    virtual void unk00() = 0;
-};
+struct RefCountImpl;
 
 struct MatrixState {
     uint8_t unk00[0x288];
@@ -3393,12 +3360,8 @@ template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 public:
 private:
-  struct PageType
-  {
-  };
-  struct NodeType
-  {
-  };
+  struct PageType;
+  struct NodeType;
 protected:
 public:
 private:
@@ -3539,9 +3502,7 @@ template<class C, int ItemsPerPage>
 class PagedItemBuffer
 {
 public:
-  struct Page
-  {
-  };
+  struct Page;
 private:
   Page*   pPages;
   Page*   pLast;
@@ -3678,10 +3639,7 @@ private:
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-class Cxform
-{
-public:
-};
+class Cxform;
 }}
 namespace Scaleform { namespace Render {
 namespace MatrixPoolImpl {
@@ -3692,10 +3650,7 @@ namespace MatrixPoolImpl {
 namespace Scaleform { namespace Render {
 class TextureManager;
 class HAL;
-class ThreadCommandQueue
-{
-public:
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 typedef Size<UInt32> ImageSize;

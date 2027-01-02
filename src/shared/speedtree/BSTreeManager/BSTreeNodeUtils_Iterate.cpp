@@ -214,13 +214,7 @@ struct OBJ_TREE
     float fLeafFrequency;
 };
 
-// src: PC_PDB_2019 BoneData
-struct BoneData
-{
-    NiMatrix3 kLocalBoneRotation;
-    NiPoint3 kWorldBoneDir;
-    unsigned int uiParentWorldBoneRotationIndex;
-};
+struct BoneData;
 
 
 // src: PC_PDB_2019 BaseTreeData

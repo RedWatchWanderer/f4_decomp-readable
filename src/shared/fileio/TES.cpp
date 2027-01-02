@@ -15,6 +15,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "NiRefObject.h"
 #include <new>
@@ -727,7 +728,7 @@ void TES::ResizeGrid(unsigned int aiNewGridSize) throw()
         uGridsToLoad_uValue_str = aiNewGridSize;
         SettingHandlerMap_SettingUpdated(&uGridsToLoad);
 
-        void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
+        void* memory = operator new(0x68);
         GridCellArray* pnewGrid = memory ? GridCellArray_ctor(static_cast<GridCellArray*>(memory)) : nullptr;
 
         GridArray_SetCenter(pnewGrid, tes->pGridCellA->iCenterX, tes->pGridCellA->iCenterY);
@@ -1317,7 +1318,7 @@ public:
     bool HasWater() const { return ((sCellFlags >> 1) & 1) != 0; }
 };
 struct GridCell { TESObjectCELL* pCell; };
-class GridCellArray {};
+class GridCellArray;
 
 extern GridCell* GridCellArray_Get(GridCellArray const* self, unsigned int aiX, unsigned int aiY);
 extern unsigned uGridsToLoad_uValue_str;
@@ -1509,20 +1510,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-
-class TESForm : public BaseFormComponent
-{
-    TESFile** sourceFiles;  // src: modding community
-    unsigned int formFlags;  // src: modding community
-    unsigned int formID;  // src: modding community
-    unsigned short inGameFormFlags;  // src: modding community
-    unsigned char formType;  // src: modding community
-};
-
-class TESFullName : public BaseFormComponent
-{
-    const char* fullName;  // src: modding community
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -2449,6 +2436,17 @@ uint16_t TES::TES_GetDeadCount(void* apObject)
 
 // @f4 0x1400f9840  shared/fileio/TES.cpp:6809
 namespace ns_TES_SaveWorld {
+struct ExteriorCellSingleton
+{
+    void* spExteriorWorld; // +0x0
+};
+
+struct TES
+{
+    char pad0[0x58];
+    void* pInteriorCell; // +0x58
+};
+
 class TES;
 extern "C" void memset_2(void* dst, int value, size_t count);
 extern "C" void* TESObjectCELL_GetbhkWorld(void* cell);
@@ -2467,11 +2465,11 @@ extern "C" void TES_SaveWorld(TES* self, const char* apFileName)
     pfileName[0] = 0;
     memset_2(pfileName + 1, 0, 0x103);
     void* world;
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes) + 0x58);
+    void* cell = reinterpret_cast<TES*>(tes)->pInteriorCell;
     if (cell != nullptr) {
         world = TESObjectCELL_GetbhkWorld(cell);
     } else {
-        world = *reinterpret_cast<void**>(BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS);
+        world = reinterpret_cast<ExteriorCellSingleton*>(BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS)->spExteriorWorld;
     }
     if (world != nullptr) {
         strcpy_s(pfileName, 0x104, apFileName);
@@ -2528,7 +2526,7 @@ public:
     bool testFlag() const { return ((sCellFlags >> 1) & 1) != 0; }
 };
 struct GridCell { TESObjectCELL* pCell; };
-class GridCellArray {};
+class GridCellArray;
 class TESWaterSystem;
 class TESWorldSpace;
 
@@ -2812,7 +2810,7 @@ namespace ns_TES_ShowLoadingMenu {
 extern __declspec(thread) unsigned int etMemContextS;
 
 struct BGSLocation;
-struct BSFixedString { char data[16]; };
+class BSFixedString;
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_UPDATE = 0, UI_MESSAGE_TYPE_SHOW = 1 };
 struct LoadingStatusChanged_Event { unsigned char bisLoading; };
 
@@ -2968,10 +2966,7 @@ public:
 class NiNode : public NiAVObject {
 };
 
-struct SetCullMarkersMultiBoundFunctor {
-    TESObjectCELL* pCell;  // 0x00
-    bool abDohide;         // 0x08
-};
+struct SetCullMarkersMultiBoundFunctor;
 
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -3247,10 +3242,7 @@ namespace ns_TES_SortExteriorBuffer {
 // src: PC_PDB_2019 0x1400fb9d0
 // TES::SortExteriorBuffer: compacts the exterior cell buffer around the queued grid centre.
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
+class TESObjectCELL;
 extern "C" void TESObjectCELL_GetDataXandY(TESObjectCELL* apCell, int& aiX, int& aiY);
 
 extern "C" int iExteriorBufferSize_uValue_str;
@@ -3610,6 +3602,17 @@ const void* TES::TES_GetMapNameForLocation(const NiPoint3& arWorldLoc, TESWorldS
 
 // @f4 0x1400fbf80  shared/fileio/TES.cpp:6826
 namespace ns_TES_ToggleCollision {
+struct ExteriorCellSingleton
+{
+    void* spExteriorWorld; // +0x0
+};
+
+struct TES
+{
+    char pad0[0x58];
+    void* pInteriorCell; // +0x58
+};
+
 extern "C" void* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern "C" uint8_t TES_bCollisionDisable;
@@ -3620,12 +3623,12 @@ extern "C" void TES_ToggleCollision()
     bool bcol = (TES_bCollisionDisable == 0) ? true : false;
     TES_bCollisionDisable = bcol;
     void* rax = tes;
-    void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x58);
+    void* rcx = reinterpret_cast<TES*>(rax)->pInteriorCell;
     if (rcx != nullptr) {
         rcx = TESObjectCELL_GetbhkWorld(rcx);
     } else {
         void* p = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-        rcx = *reinterpret_cast<void**>(p);
+        rcx = reinterpret_cast<ExteriorCellSingleton*>(p)->spExteriorWorld;
     }
     if (rcx != nullptr) {
         uint8_t al = (!bcol) ? 1 : 0;
@@ -3635,6 +3638,11 @@ extern "C" void TES_ToggleCollision()
 }   // namespace ns_TES_ToggleCollision
 
 // @f4 0x1400fbfe0  shared/fileio/TES.cpp:6897
+struct ExteriorCellSingleton
+{
+    void* spExteriorWorld; // +0x0
+};
+
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
@@ -3646,7 +3654,7 @@ extern "C" void TES_SetCollisionState(void* self, uint8_t flag)
     if (cell != nullptr) {
         world = TESObjectCELL_GetbhkWorld(cell);
     } else {
-        world = *reinterpret_cast<void**>(BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS);
+        world = reinterpret_cast<ExteriorCellSingleton*>(BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS)->spExteriorWorld;
     }
     if (world != nullptr) {
         *(reinterpret_cast<uint8_t*>(world) + 0x172) = (flag == 0);
@@ -4144,7 +4152,7 @@ void TES::TES_InitGridCellArray(bool abInitStatics) {
     if (pGridCellA) {
         delete pGridCellA;
     }
-    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
+    void* memory = operator new(0x68);
     GridCellArray* created = memory ? GridCellArray_ctor(memory) : 0;
     pGridCellA = created;
     GridCellArray_Init(created, abInitStatics);
@@ -4367,6 +4375,14 @@ reinterpret_cast<TES*>(self)->spPreloadedAddonNodes = 0;
 
 // @f4 0x1400fd740  shared/fileio/TES.cpp:8675
 namespace ns_TES_UnloadDefaultModels {
+struct TES
+{
+    char pad0[0x100];
+    uint64_t BloodDecalPreload1; // +0x100
+    char pad108[0x8];
+    uint64_t spPreloadedDefaultModels; // +0x110
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -4390,7 +4406,7 @@ void TES_UnloadDefaultModels(uint64_t self)
 {
     const uint64_t oldPreloadedDefaultModels = *reinterpret_cast<const uint64_t*>(self + 0x110);
     if (oldPreloadedDefaultModels != 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x110) = 0;
+        reinterpret_cast<TES*>(self)->spPreloadedDefaultModels = 0;
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(oldPreloadedDefaultModels)->value));
         if (atomicValue361 == 0) {
             delete reinterpret_cast<IOTask*>(oldPreloadedDefaultModels);
@@ -4398,7 +4414,7 @@ void TES_UnloadDefaultModels(uint64_t self)
     }
     const uint64_t oldBloodDecalPreload1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     if (oldBloodDecalPreload1 != 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x100) = 0;
+        reinterpret_cast<TES*>(self)->BloodDecalPreload1 = 0;
         const uint32_t atomicValue751 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBloodDecalPreload1)->value));
         if (atomicValue751 == 0) {
             reinterpret_cast<NiRefObject*>(oldBloodDecalPreload1)->DeleteThis();
@@ -5175,6 +5191,12 @@ void TES::UpdateMultiBoundVisibility(BSCullingProcess* apCullingProcess)
 
 // @f4 0x1400fe760  shared/fileio/TES.cpp:9158
 namespace ns_TES_ResetAllMultiBoundNodes {
+struct ShadowSceneNode
+{
+    char pad0[0x238];
+    int64_t pBSPortalGraph; // +0x238
+};
+
 class BSPortalGraphEntry;
 void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *a1,bool a2,bool a3);
 class BSPortalGraphEntry {
@@ -5202,8 +5224,8 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *apCullingProcess,bool ab
     uint32_t ui;
 
     ((BSPortalGraphEntry *)(*(uint8_t * *)&((fields::BSCullingProcess *)apCullingProcess)->pPortalGraphEntry))->ResetRoomAccumList();
-    if (*(int64_t *)(BSShaderManager_St + 0x238) != 0) {
-        v2 = *(uint64_t **)(*(int64_t *)(BSShaderManager_St + 0x238) + 0x10);
+    if (reinterpret_cast<ShadowSceneNode*>(BSShaderManager_St)->pBSPortalGraph != 0) {
+        v2 = *(uint64_t **)(reinterpret_cast<ShadowSceneNode*>(BSShaderManager_St)->pBSPortalGraph + 0x10);
         while (v2 != nullptr) {
             v4 = (int64_t *)(v2 + 2);
             v2 = (uint64_t *)*v2;
@@ -5447,10 +5469,7 @@ extern "C" void NiAVObject_Update(void* self, void* req);
 extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(void* self, int flag);
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(void* self);
 
-struct NiNode {
-    uint8_t unk00[0x28];
-    NiNode* m_pkParent;
-};
+class NiNode;
 
 struct NiUpdateData {
     float fTime;
@@ -5566,10 +5585,6 @@ struct TES {
 void** GridCellArray_Get(void* grid, uint32_t x, uint32_t y);
 void* TESObjectCELL_GetLand(void* obj);
 void TESObjectLAND_InitDistantTextureBlending(void* obj);
-
-struct Node {
-    uint8_t pad[1];
-};
 
 struct TESObjectLAND {
     uint8_t pad0[0x40];
@@ -6629,11 +6644,7 @@ struct TESObjectCELL
     uint8_t bAutoWaterLoaded;                     // 45
 };
 
-// The world space the cell lives in: only the field this function reads.
-struct TESWorldSpace
-{
-    void* vtable;                      // 00
-};
+class TESWorldSpace;
 
 // The object that loads cells into the loaded grid.
 struct TES
@@ -7636,6 +7647,12 @@ void TES_HideUnneededLandPasses(__int64 self)
 
 // @f4 0x140100cc0  shared/fileio/TES.cpp:9713
 namespace ns_TES_SetHideLandBlendPassForGridCell {
+struct BSGeometry
+{
+    char pad0[0x138];
+    void* spProperties_1; // +0x138
+};
+
 struct TES
 {
     char pad0[0x18];
@@ -7657,7 +7674,7 @@ void UpdateFlagAcrossFourEntries(unsigned char* self, void* aiGridX, void* aiGri
         for (int i = 0; i < 4; ++i) {
             unsigned char* pgeom = TESObjectLAND_GetGeometry_uint(TESObjectCELL_GetLand(*pgcell), i);
             if (pgeom) {
-                BSShaderProperty_SetFlag(*reinterpret_cast<void**>(pgeom + 0x138), 0x2e, abFlag == 0);
+                BSShaderProperty_SetFlag(reinterpret_cast<BSGeometry*>(pgeom)->spProperties_1, 0x2e, abFlag == 0);
             }
         }
     }
@@ -8192,11 +8209,20 @@ int TES_lambda_9f930c2e_helper_func_cdecl(void* apCell)
 
 // @f4 0x140101490  shared/fileio/TES.cpp:9139
 namespace ns_TES_lambda_48b4e6ef_operator_call {
+namespace BSDeferredDecal
+{
+struct BSDFDecal
+{
+    char pad0[0x68];
+    uint64_t pMultibound; // +0x68
+};
+}
+
 uint64_t ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint32_t TES_lambda_48b4e6ef_operator_call(uint64_t self, uint64_t apDecal)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apDecal + 0x68);
+    const uint64_t value1 = reinterpret_cast<BSDeferredDecal::BSDFDecal*>(apDecal)->pMultibound;
     if (value1 == 0) {
         return BSContainer::Continue;
     }
@@ -9575,18 +9601,6 @@ public:
 };
 
 class TESFileArray;
-struct TESForm {
-    virtual ~TESForm();
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-};
-
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -10727,7 +10741,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOf
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10752,7 +10766,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOf
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10777,7 +10791,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectO
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10802,7 +10816,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectO
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10827,7 +10841,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_Col
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10852,7 +10866,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_Fin
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10979,6 +10993,12 @@ template int FilterReferencesForAllKeywordsOfSet<CollectReferences>::operator()(
 
 // @f4 0x140107570  shared/fileio/TES.cpp:10618
 namespace ns_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call {
+struct TESObjectREFR
+{
+    char pad0[0xE0];
+    __int64 data_pObjectReference; // +0xE0
+};
+
 extern "C" int BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(__int64, __int64);
 
 static __forceinline void Help_1(unsigned int& v1008, __int64& v1005, __int64& v1009, __int64& v1003)
@@ -11007,7 +11027,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
     __int64 v1009;
 
 
-    __int64 v1012;
+    __int64 func;
     __int64 v1013;
     unsigned int v1027;
     __int64 v1003;
@@ -11025,7 +11045,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
             __int64& v1009_in1 = v1009;
             __int64& v1003_in1 = v1003;
             v1008_in1 = (unsigned int)(*(int*)((char*)(v1005_in1) + 24));
-            v1009_in1 = *(__int64*)((char*)(v1003_in1) + 224);
+            v1009_in1 = reinterpret_cast<TESObjectREFR*>(v1003_in1)->data_pObjectReference;
         }
         if (v1008 != (unsigned int)0) {
             v1010 = v1007;
@@ -11043,8 +11063,8 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
           }
                 }
             }
-            v1012 = *(__int64*)((char*)(self) + 8);
-            v1013 = *(__int64*)((char*)(v1012));
+            func = *(__int64*)((char*)(self) + 8);
+            v1013 = *(__int64*)((char*)(func));
             BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(v1013, aspRef);
         }
         ;
@@ -11168,6 +11188,12 @@ BSContainer::ForEachResult FilterReferencesOfAnyBaseObjectOfSet_FindClosestRefer
 
 // @f4 0x140107750  shared/fileio/TES.cpp:10561
 namespace ns_FilterReferencesOfBaseObject_FindClosestReference_operator_call {
+struct TESObjectREFR
+{
+    char pad0[0xE0];
+    uintptr_t data_pObjectReference; // +0xE0
+};
+
 extern "C" uint32_t FindClosestReference_operator_call(void* visitor, void** reference);
 
 // src: reasoned name from the owner check and reference-counted visit.
@@ -11180,7 +11206,7 @@ uint32_t VisitReferenceIfOwnerMatches(const uintptr_t* context, void* reference)
         unsigned char* object = static_cast<unsigned char*>(reference);
         _InterlockedIncrement(reinterpret_cast<long*>(object + 0x28));
 
-        if (*reinterpret_cast<const uintptr_t*>(object + 0xE0) == context[0]) {
+        if (reinterpret_cast<TESObjectREFR*>(object)->data_pObjectReference == context[0]) {
             result = FindClosestReference_operator_call(reinterpret_cast<void*>(context[1]), &heldReference);
         }
 

@@ -1,7 +1,7 @@
 // Functions of shared/los/BGSLOSData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <atomic>
@@ -21,7 +21,7 @@ extern long NiRefObject_ms_uiObjects;
 // Returns the block to the engine heap.  src: reasoned name
 static inline void FreeBlock(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 
 // The engine's base class for reference-counted objects: the vtable at 0 and
@@ -160,7 +160,7 @@ struct BGSLOSData
 void BGSLOSData::SetLOSData(unsigned __int64 apLOSData, unsigned int auiLOSDataSize, unsigned short ausIndexCount)
 {
 	unsigned __int64 u102 = pLOSData;
-	MemoryManager::Instance().Deallocate((void*)u102, false);
+	operator delete[]((void*)u102);
 	pLOSData = apLOSData;
 	uiLOSDataSize = auiLOSDataSize;
 	usIndexCount = ausIndexCount;
@@ -176,7 +176,7 @@ class BGSLOSData;
 void __fastcall BGSLOSData_SetQuadGridOffsetArray(BGSLOSData* a_this, unsigned short *apOffsetArray)
 {
     unsigned short *pQuadGridOffsetArray = *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray;
-    MemoryManager::Instance().Deallocate(pQuadGridOffsetArray, false);
+    operator delete[](pQuadGridOffsetArray);
     *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray = apOffsetArray;
 }
 }   // namespace ns_BGSLOSData_SetQuadGridOffsetArray
@@ -191,7 +191,7 @@ void* BGSLOSData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLOSData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

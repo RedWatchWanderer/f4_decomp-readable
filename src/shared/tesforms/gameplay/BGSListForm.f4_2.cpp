@@ -11,7 +11,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404b0270  shared/tesforms/gameplay/BGSListForm.cpp:51
 namespace ns_BGSListForm_dtor {
@@ -153,10 +153,6 @@ public:
         base.AddUninitialized(functor, allocator.capacity, sizeof(T));
     new (static_cast<T *>(allocator.data) + index) T(value);
   }
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
 };
 class BGSListForm : public TESForm {
   BSTArray<TESForm *> ArrayOfForms;
@@ -256,7 +252,7 @@ template<>
 // src: PC_PDB_2019 0x1404b15a0
 TESForm* ConcreteFormFactory<BGSListForm, 94>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSListForm), 0, false);
+    void* storage = operator new(sizeof(BGSListForm));
     return new (storage) BGSListForm;
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_Create

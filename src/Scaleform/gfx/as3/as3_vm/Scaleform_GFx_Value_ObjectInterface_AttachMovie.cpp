@@ -336,15 +336,7 @@ class Log : public RefCountImpl
 public:
   void LogError(const char* fmt, ...);
 };
-// src: PDB 1.10.155 (class)
-class StringBuffer
-{
-public:
-  explicit StringBuffer(MemoryHeap* heap = Scaleform_Memory_pGlobalHeap); ~StringBuffer();
-  const char* ToCStr() const { return pData ? pData : ""; } operator const char*() const { return ToCStr(); }
-private:
-  char* pData; size_t Size; size_t BufferSize; size_t GrowSize; bool LengthIsSize; MemoryHeap* pHeap;
-};
+class StringBuffer;
 // src: PDB 1.10.155 (class)
 class StringDataPtr
 {
@@ -403,10 +395,7 @@ private:
 class FmtResource
 {
 public:
-  struct TAttrs
-  {
-    unsigned int Num; unsigned __int64* Attrs;
-  };
+  struct TAttrs;
   virtual ~FmtResource(); virtual unsigned int Reflect(const TAttrs*& attrs) const;
 };
 class MsgFormat;
@@ -913,10 +902,7 @@ public:
 };
 namespace Instances
 {
-// src: PDB 1.10.155 (class)
-class Function : public Object
-{
-};
+class Function;
 namespace fl
 {
 // src: PDB 1.10.155 (class)
@@ -1227,9 +1213,6 @@ class DisplayObject : public Object
 public:
   void nameSet(const Value& value, const ASString& name);
   unsigned char unknown040[0x20]; Ptr<GFx::DisplayObject> pDispObj; unsigned char unknown068[8];
-};
-class DisplayObjectContainer : public DisplayObject
-{
 };
 }
 }

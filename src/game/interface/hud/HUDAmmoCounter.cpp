@@ -4,7 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -1607,17 +1607,17 @@ Result0* BSTCachedCalculation_lambda_2e96cedd_operator_call(unsigned __int64);
 
 unsigned char HUDAmmoCounter_lambda_75014462_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->nextCrosshairMode;
-	if (!v0->hasValue)
+	Type1_0* nextCrosshairMode2 = apThis->nextCrosshairMode;
+	if (!nextCrosshairMode2->hasValue)
 	{
-	Result0* r0 = BSTCachedCalculation_lambda_2e96cedd_operator_call(v0->Functor);
-	v0->AlignedBuffer = r0->u0;
-	if (!v0->hasValue)
+	Result0* r0 = BSTCachedCalculation_lambda_2e96cedd_operator_call(nextCrosshairMode2->Functor);
+	nextCrosshairMode2->AlignedBuffer = r0->u0;
+	if (!nextCrosshairMode2->hasValue)
 	{
-	v0->hasValue = 1;
+	nextCrosshairMode2->hasValue = 1;
 	}
 	}
-	return (v0->AlignedBuffer - 1) <= 5;
+	return (nextCrosshairMode2->AlignedBuffer - 1) <= 5;
 }
 }   // namespace ns_HUDAmmoCounter_lambda_75014462_operator_call
 
@@ -5307,7 +5307,7 @@ struct HUDAmmoCounter
     uint8_t pad0[0xf8];
     unsigned char mf8;
     uint8_t padf9[0x4f];
-    unsigned char m148;
+    unsigned char ReserveCount_tf;
     uint8_t pad149[0x53];
     unsigned char CurrentClipCount_hasValue;
     uint8_t pad19d[0x7];
@@ -5317,19 +5317,19 @@ struct HUDAmmoCounter
     uint8_t pad1ad[0x7];
     unsigned char CurrentWeaponState_hasValue;
     uint8_t pad1b5[0x3];
-    void* m1b8;
+    void* NextAmmoCount;
     uint8_t pad1c0[0x8];
     unsigned char NextAmmoCount_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1c9[0xf];
-    void* m1d8;
+    void* PlayerReloadedEvent;
     uint8_t pad1e0[0x1];
     unsigned char PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1e2[0xe];
-    void* m1f0;
+    void* CrosshairModeEvent;
     uint8_t pad1f8[0x4];
     unsigned char CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue;
     uint8_t pad1fd[0x13];
-    void* m210;
+    void* WeaponStateEvent;
     uint8_t pad218[0x4];
     unsigned char WeaponStateEvent_EventDataStruct_OptionalValue_hasValue;
 };
@@ -5379,51 +5379,51 @@ void* BSGFxDisplayObject_dtor(void*);
 
 void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
 {
-    apThis->m210 = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
+    apThis->WeaponStateEvent = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent != 0)
     {
-        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->m10, &apThis->m210);
+        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->m10, &apThis->WeaponStateEvent);
     }
     if (apThis->WeaponStateEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->WeaponStateEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m210 = BSTEventSink_PlayerSetWeaponStateEvent_vftable;
-    apThis->m1f0 = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
+    apThis->WeaponStateEvent = BSTEventSink_PlayerSetWeaponStateEvent_vftable;
+    apThis->CrosshairModeEvent = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent != 0)
     {
-        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->m10, &apThis->m1f0);
+        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->m10, &apThis->CrosshairModeEvent);
     }
     if (apThis->CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->CrosshairModeEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m1f0 = BSTEventSink_PlayerCrosshairModeEvent_vftable;
-    apThis->m1d8 = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
+    apThis->CrosshairModeEvent = BSTEventSink_PlayerCrosshairModeEvent_vftable;
+    apThis->PlayerReloadedEvent = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent != 0)
     {
-        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->m10, &apThis->m1d8);
+        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->m10, &apThis->PlayerReloadedEvent);
     }
     if (apThis->PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->PlayerReloadedEvent_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m1d8 = BSTEventSink_PlayerWeaponReloadEvent_vftable;
-    apThis->m1b8 = BSTValueEventSink_PlayerAmmoCountEvent_vftable;
+    apThis->PlayerReloadedEvent = BSTEventSink_PlayerWeaponReloadEvent_vftable;
+    apThis->NextAmmoCount = BSTValueEventSink_PlayerAmmoCountEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent != 0)
     {
-        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->m10, &apThis->m1b8);
+        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->m10, &apThis->NextAmmoCount);
     }
     if (apThis->NextAmmoCount_EventDataStruct_OptionalValue_hasValue != 0)
     {
         apThis->NextAmmoCount_EventDataStruct_OptionalValue_hasValue = 0;
     }
-    apThis->m1b8 = BSTEventSink_PlayerAmmoCountEvent_vftable;
+    apThis->NextAmmoCount = BSTEventSink_PlayerAmmoCountEvent_vftable;
     ClearOptional(&apThis->CurrentWeaponState_hasValue);
     ClearOptional(&apThis->CurrentCrosshairMode_hasValue);
     ClearOptional(&apThis->CurrentReserveCount_hasValue);
     ClearOptional(&apThis->CurrentClipCount_hasValue);
-    BSGFxDisplayObject_dtor(&apThis->m148);
+    BSGFxDisplayObject_dtor(&apThis->ReserveCount_tf);
     BSGFxDisplayObject_dtor(&apThis->mf8);
     HUDComponentBase_dtor(apThis);
 }
@@ -5501,7 +5501,7 @@ extern "C" void* BSTCachedCalculation_lambda_31be82fb_operator_call(void* self);
 
 struct BSTCachedCalculation_lambda_1450c01c_operator_call_Struct {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
     uint8_t unk09;
     uint8_t unk0a;
     uint8_t unk0b;
@@ -5509,17 +5509,17 @@ struct BSTCachedCalculation_lambda_1450c01c_operator_call_Struct {
     uint8_t unk0d;
     uint8_t unk0e;
     uint8_t unk0f;
-    void* unk10;
+    void* Functor;
 };
 
 extern "C" BSTCachedCalculation_lambda_1450c01c_operator_call_Struct* BSTCachedCalculation_lambda_1450c01c_operator_call(BSTCachedCalculation_lambda_1450c01c_operator_call_Struct* self)
 {
-    if (self->unk08 == 0) {
-        void* result = BSTCachedCalculation_lambda_31be82fb_operator_call(self->unk10);
+    if (self->hasValue == 0) {
+        void* result = BSTCachedCalculation_lambda_31be82fb_operator_call(self->Functor);
         std::atomic_signal_fence(std::memory_order_seq_cst);
         self->unk00 = *reinterpret_cast<void**>(result);
-        if (self->unk08 == 0) {
-            self->unk08 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;
@@ -6360,7 +6360,7 @@ void* BSTEventSink<HUDExplosiveAmmoCounterData>::BSTEventSink_HUDExplosiveAmmoCo
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6385,7 +6385,7 @@ void* BSTEventSink<PlayerAmmoCountEvent>::BSTEventSink_PlayerAmmoCountEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6412,7 +6412,7 @@ CrosshairModeEventSink* CrosshairModeEventSink::BSTEventSink_PlayerCrosshairMode
     BSTEventSink<PlayerCrosshairModeEvent>::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6437,7 +6437,7 @@ void* BSTEventSink<PlayerSetWeaponStateEvent>::BSTEventSink_PlayerSetWeaponState
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6462,7 +6462,7 @@ void* BSTEventSink<PlayerWeaponReloadEvent>::BSTEventSink_PlayerWeaponReloadEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6496,7 +6496,7 @@ extern "C" BSTValueEventSink* BSTValueEventSink_PlayerAmmoCountEvent_scalar_dele
     }
     self->vtable = &BSTEventSink_PlayerAmmoCountEvent_vftable;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6552,7 +6552,7 @@ BSTValueEventSink<PlayerCrosshairModeEvent>* BSTValueEventSink_PlayerCrosshairMo
 {
     sink->BSTValueEventSink<PlayerCrosshairModeEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -6596,7 +6596,7 @@ BSTValueEventSink_PlayerSetWeaponStateEvent* BSTValueEventSink_PlayerSetWeaponSt
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -6652,7 +6652,7 @@ BSTValueEventSink<PlayerWeaponReloadEvent>* BSTValueEventSink_PlayerWeaponReload
 {
     sink->BSTValueEventSink<PlayerWeaponReloadEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -6670,7 +6670,7 @@ void* DeleteEventSourceOfHUDExplosiveAmmoCounterData(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6688,7 +6688,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerAmmoCountEvent(vo
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6706,7 +6706,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerCrosshairModeEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6724,7 +6724,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerSetWeaponStateEve
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6763,7 +6763,7 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerWeaponReloadEvent(BS
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6781,7 +6781,7 @@ void* DeleteEventSourceOfPlayerAmmoCountEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6799,7 +6799,7 @@ void* DeleteEventSourceOfPlayerCrosshairModeEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6832,7 +6832,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6850,7 +6850,7 @@ void* DeleteEventSourceOfPlayerWeaponReloadEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6872,7 +6872,7 @@ BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData* BSTValueEventSink_BSTE
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -6890,7 +6890,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerCrosshairMo
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6908,7 +6908,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerSetWeaponSt
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6923,7 +6923,7 @@ void* HUDAmmoCounter_scalar_deleting_dtor(void* object, uint32_t flags)
 {
     HUDAmmoCounter_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6938,7 +6938,7 @@ void* HUDExplosiveAmmoCounter_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDExplosiveAmmoCounter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

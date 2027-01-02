@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
@@ -216,7 +217,7 @@ class CombatBehaviorTreeNode;
 
 static inline void* HeapAlloc(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -501,7 +502,7 @@ void CombatBehaviorController::Abort()
         newCurrentThread = *(uint8_t **)(self + 0x60);
         if (newCurrentThread != nullptr) {
             CombatBehaviorThread_dtor(newCurrentThread);
-            MemoryManager::Instance().Deallocate((void *)(newCurrentThread), false);
+            operator delete((void *)(newCurrentThread));
         }
         *(uint64_t *)(self + 0x60) = 0;
     }
@@ -520,10 +521,6 @@ public:
 
 struct ScrapPtrArray : BSScrapArrayAllocator {
     BSTArrayBase entries;
-};
-
-struct Item {
-    char pad[1];
 };
 
 struct CombatBehaviorController {
@@ -2380,7 +2377,7 @@ template NiPointer<ns_NiPointer_CombatBehaviorResource_operator_assign::CombatBe
 // @f4 0x1410c2250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self, uint32_t flags) {
@@ -2404,7 +2401,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

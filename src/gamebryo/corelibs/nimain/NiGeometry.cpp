@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -156,7 +157,7 @@ struct NiGeometry
 {
     Object6* m0; // +0x0
     uint8_t pad8[0x120];
-    NiRefObject* m128; // +0x128
+    NiRefObject* spProperties_1; // +0x128
     NiGeometryData* m_spModelData; // +0x130
     NiSkinInstance* m_spSkinInstance; // +0x138
 };
@@ -241,16 +242,16 @@ void NiGeometry_LinkObject(NiGeometry* apArg1, void* kStream)
         }
     }
     NiObject* result6 = NiStream_GetObjectFromLinkID(kStream);
-    if (apArg1->m128 != (void*)result6)
+    if (apArg1->spProperties_1 != (void*)result6)
     {
-        NiRefObject* value12 = apArg1->m128;
+        NiRefObject* value12 = apArg1->spProperties_1;
         if (result6 != 0)
         {
-            void* value11 = apArg1->m128;
+            void* value11 = apArg1->spProperties_1;
             _InterlockedIncrement((long*)&result6->m_uiRefCount);
             value12 = (NiRefObject*)value11;
         }
-        apArg1->m128 = (NiRefObject*)result6;
+        apArg1->spProperties_1 = (NiRefObject*)result6;
         if (value12 != 0)
         {
             if (_InterlockedDecrement((long*)&value12->m_uiRefCount) == 0)
@@ -833,7 +834,7 @@ public:
 	virtual void Type();
 	virtual void Update(unsigned __int64);
 	char pad08[0x10];
-	unsigned __int64 u18;
+	unsigned __int64 m_spControllers;
 };
 
 void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
@@ -851,7 +852,7 @@ void NiGeometry::UpdatePropertyControllers(unsigned __int64 UpdateData)
 	Type2_120* p1202 = p120;
 	if (p1202)
 	{
-	if (p1202->u18)
+	if (p1202->m_spControllers)
 	{
 	p1202->Update(UpdateData);
 	}
@@ -1430,10 +1431,6 @@ void NiGeometry::ProcessClone(NiCloningProcess &kCloning) {
 
 // @f4 0x141bc7a00  gamebryo/corelibs/nimain/NiGeometry.cpp:329
 namespace ns_NiGeometry_PostLinkObject {
-struct NiProperty {
-    char base[0x18];
-    void* m_spControllers;
-};
 
 struct NiGeometry {
     char base[0x108];
@@ -1502,15 +1499,19 @@ void NiGeometry::SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelective
 // @f4 0x141bc85e0  gamebryo/corelibs/nimain/NiGeometry.cpp:666
 namespace ns_NiGeometry_CreateWorldNormals {
 // src: PC_PDB_2019 0x141bc85e0 (declaration types; members are read and written at byte offsets)
+struct NiGeometryData
+{
+    char pad0[0x10];
+    unsigned short m_usVertices; // +0x10
+    char pad12[0x26];
+    uint8_t* NormalA; // +0x38
+};
+
 
 void NiMatrix3_TransformVectors(uint8_t*, uint16_t, uint8_t*, uint8_t*);
 
 struct Point3Slot {
     float x, y, z;
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
@@ -1520,7 +1521,7 @@ uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
         return 0;
     Point3Slot* preturn = new Point3Slot[n];
     uint8_t* d = *(uint8_t* *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject;
-    NiMatrix3_TransformVectors(self + 0x70, *(uint16_t*)(d + 0x10), *(uint8_t**)(d + 0x38), (uint8_t*)preturn);
+    NiMatrix3_TransformVectors(self + 0x70, reinterpret_cast<NiGeometryData*>(d)->m_usVertices, reinterpret_cast<NiGeometryData*>(d)->NormalA, (uint8_t*)preturn);
     return (uint8_t*)preturn;
 }
 }   // namespace ns_NiGeometry_CreateWorldNormals
@@ -1641,7 +1642,7 @@ bool FindEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_N
 // @f4 0x141bc89a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiGeometry {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_KillTable_NiGeometry(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
@@ -1812,7 +1813,7 @@ void BSTScatterTableBase_dtor_NiGeometry(BSTScatterTableBase* self)
             entries += 24;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1849,7 +1850,7 @@ BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* BSTScatterTableEntry_un
     pNext = 0;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1877,7 +1878,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry
 
@@ -1885,7 +1886,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t
 
 void BSTScatterTableHeapAllocator_Deallocate_NiGeometry(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 
 // @f4 0x141bc9370  bscore/BSTScatterTable.h:301
@@ -2321,7 +2322,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
     BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries = (BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist), 0, false);
+    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries = (BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2350,7 +2351,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiGeometry

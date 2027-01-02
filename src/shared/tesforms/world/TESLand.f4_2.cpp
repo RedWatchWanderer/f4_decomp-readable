@@ -12,6 +12,7 @@
 #include "types/BGSSoundTagComponent.h"
 #include "types/BGSTransform.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403a2be0  shared/tesforms/world/TESLand.cpp:4521
 namespace ns_TESObjectLAND_PreloadGrassData {
@@ -36,7 +37,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 // The model load level of this thread.

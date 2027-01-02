@@ -28,7 +28,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406fdc50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureSay_lambda_3917b636_operator_call {
@@ -773,7 +773,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSay(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -791,7 +791,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSay(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -815,7 +815,7 @@ CombatValueNode* CombatValueNode::BGSProcedureTyped_scalar_deleting_dtor_kProced
 {
     BGSProcedureBase_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -838,7 +838,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSay_ScalarDeletingDestruc
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -861,7 +861,7 @@ void* BGSProcedureSay::BGSProcedureSay_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSProcedureSay::~BGSProcedureSay();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

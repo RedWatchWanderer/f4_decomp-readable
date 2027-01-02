@@ -25,11 +25,6 @@ class BGSMaterialType;
 class hknpBSWorld : public hkReferencedObject {
 };
 
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-    LIMB_NONE = -1
-};
-}
 
 class CFilter {
 public:

@@ -153,6 +153,14 @@ void Float4History::BSDecomposeVectorModifier_update()
 }
 
 // @f4 0x141f650a0  Havok/behavior/custom/modifier/bsdecomposevector/BSDecomposeVectorModifier.cpp:48
+struct BSDecomposeVectorModifier
+{
+    char pad0[0x50];
+    uint8_t m_enable; // +0x50
+    char pad51[0x2B];
+    uint32_t m_w; // +0x7C
+};
+
 uint64_t hkbNode_ctor();
 
 extern unsigned char hkbModifier_vftable[];
@@ -162,14 +170,14 @@ uint64_t BSDecomposeVectorModifier_ctor_2(uint64_t self, uint64_t mod)
 {
     hkbNode_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkbModifier_vftable);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(mod + 0x50);
-    *reinterpret_cast<uint8_t*>(self + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
+    const uint8_t value3 = reinterpret_cast<BSDecomposeVectorModifier*>(mod)->m_enable;
+    reinterpret_cast<BSDecomposeVectorModifier*>(self)->m_enable = static_cast<uint8_t>(static_cast<uint32_t>(value3));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDecomposeVectorModifier_vftable);
     _mm_store_ps(reinterpret_cast<float*>(self + 0x60), _mm_load_ps(reinterpret_cast<const float*>(mod + 0x60)));
     *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(mod + 0x70);
     *reinterpret_cast<uint32_t*>(self + 0x74) = *reinterpret_cast<const uint32_t*>(mod + 0x74);
     *reinterpret_cast<uint32_t*>(self + 0x78) = *reinterpret_cast<const uint32_t*>(mod + 0x78);
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(mod + 0x7c);
+    const uint32_t value14 = reinterpret_cast<BSDecomposeVectorModifier*>(mod)->m_w;
     *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) | 2);
     *reinterpret_cast<uint32_t*>(self + 0x7c) = value14;
     return self;

@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSNamedPackageData.h"
@@ -190,18 +191,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -619,18 +609,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -1773,7 +1752,7 @@ public:
         }
         current = value;
         if (value && spTargetNotFollowingPathRequest.m_pointer && !spTargetNotFollowingPathNextPath.m_pointer) {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(BSActorPathingMessageQueue), 0, false);
+            void* memory = operator new(sizeof(BSActorPathingMessageQueue));
             BSActorPathingMessageQueue* queue = 0;
             if (memory)
                 queue = static_cast<BSActorPathingMessageQueue*>(memory)->BSActorPathingMessageQueue_ctor();
@@ -1993,6 +1972,12 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 
 // @f4 0x1406deb00  shared/ai/BGSProcedureFollow.cpp:1786
 namespace ns_BGSProcedureFollowExecState_SetTargetNotFollowingPath {
+struct BGSProcedureFollowExecState
+{
+    char pad0[0x64];
+    uint32_t fDelayUntilMove; // +0x64
+};
+
 class BGSProcedureFollowExecState;
 extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(void* self);
 
@@ -2002,7 +1987,7 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
     uint8_t old = p[0x6D];
     if (old != aTargetNotFollowingPath && old != 0) {
         BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(self);
-        *reinterpret_cast<uint32_t*>(p + 0x64) = 0x7F7FFFFF;
+        reinterpret_cast<BGSProcedureFollowExecState*>(p)->fDelayUntilMove = 0x7F7FFFFF;
         p[0x6D] = aTargetNotFollowingPath;
         return;
     }
@@ -2012,6 +1997,12 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
 
 // @f4 0x1406deb50  shared/ai/BGSProcedureFollow.cpp:1799
 namespace ns_BGSProcedureFollowExecState_ClearTargetNotFollowingPathData {
+struct PathingRequest
+{
+    char pad0[0x90];
+    uint32_t Goal_fNormalizedSpeedAtGoal; // +0x90
+};
+
 extern "C" void BSActorPathingMessageQueue_scalar_deleting_dtor(void* self, uint32_t flag);
 extern "C" void BSPathingSolution_dtor(void* self);
 
@@ -2069,7 +2060,7 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
     uint8_t* p28 = self->spRequest;
     self->SpliceParameter = 0xff7fffffU;
     if (p28 != nullptr) {
-        *reinterpret_cast<uint32_t*>(p28 + 0x90) = 0;
+        reinterpret_cast<PathingRequest*>(p28)->Goal_fNormalizedSpeedAtGoal = 0;
         uint8_t* p28b = self->spRequest;
         *(p28b + 0x13a) = 0;
     }
@@ -2955,7 +2946,7 @@ ProcedureCreator* ProcedureCreator::AutoRegisterCreator_scalar_deleting_dtor_BGS
     dispatch = IBSTCreator_IProcedure_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2979,7 +2970,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureFollowTo_BSTCreateFacto
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2996,7 +2987,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollow(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3014,7 +3005,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollowTo(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3032,7 +3023,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataRef(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3048,7 +3039,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFollowParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3063,7 +3054,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFollowToParamTypes(void* 
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3080,7 +3071,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFollowExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3105,7 +3096,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFollow_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3129,7 +3120,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFollowTo_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3153,7 +3144,7 @@ void* BGSProcedureFollow::BGSProcedureFollow_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedureFollow::~BGSProcedureFollow();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3168,7 +3159,7 @@ void* BGSProcedureFollowExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureFollowExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3192,7 +3183,7 @@ void* BGSProcedureFollowTo::BGSProcedureFollowTo_scalar_deleting_dtor(unsigned i
 {
 	this->BGSProcedureFollowTo::~BGSProcedureFollowTo();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

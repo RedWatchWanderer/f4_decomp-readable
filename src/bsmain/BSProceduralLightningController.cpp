@@ -52,6 +52,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -892,7 +893,7 @@ void* BSProceduralLightningController_CreateBlendInterpolator(const BSProcedural
                     return NiBlendFloatInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
             }
         } else {
-            void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+            void* memory = operator new(0x50);
             if (memory)
                 return NiBlendBoolInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
         }
@@ -1455,10 +1456,6 @@ public:
     BSProceduralLightningTasklet(void* first, void* second) throw();
     virtual ~BSProceduralLightningTasklet();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -1815,7 +1812,7 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
     BSProceduralLightningController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1830,7 +1827,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
     BSProceduralLightningTasklet_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1847,7 +1844,7 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTaskJobber_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

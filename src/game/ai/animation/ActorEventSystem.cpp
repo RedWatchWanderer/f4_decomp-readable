@@ -3,7 +3,7 @@
 #define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -463,7 +463,7 @@ void BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(BSTScatterTableBase* ta
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -788,7 +788,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_IHandlerFunctor(BSTScatterTableBas
     table->pTerminator = &BSTScatterTableKernel_deadbeef_IHandlerFunctor_Actor;
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(capacity * sizeof(BSTScatterTableEntry), 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(ourMalloc(capacity * sizeof(BSTScatterTableEntry)));
     } else {
         entries = 0;
     }
@@ -1139,7 +1139,7 @@ void* BSResponse_scalar_deleting_dtor(BSResponse* apArg1, int apArg2)
     apArg1->m0 = DoNothingUnhandledPolicy_BSFixedString_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1155,7 +1155,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_IHandlerFunctor_Acto
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1196,7 +1196,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IHandlerFunctor_Actor_BSTSmartPo
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1221,7 +1221,7 @@ void* ScalarDeletingDestructor(DoNothingUnhandledPolicy<BSFixedString>* object, 
 {
     object->DoNothingUnhandledPolicy<BSFixedString>::~DoNothingUnhandledPolicy();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1233,7 +1233,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_IHandlerFunctor(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 
 // @f4 0x140f66900  bscore/BSTScatterTable.h:209
@@ -1290,7 +1290,7 @@ void* CreateByName(const BSFixedString& arIdentifier)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor {
 void BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_IHandlerFunctor
 
@@ -1649,9 +1649,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_IHandlerFunctor_Actor() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -1677,7 +1675,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_IHandlerFunctor_Actor() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_IHandlerFunctor_Actor

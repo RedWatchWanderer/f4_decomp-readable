@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "types/NiObjectGroup.h"
@@ -520,14 +520,6 @@ class NiTriBasedGeomData : public NiGeometryData {
 protected:
     NiTriBasedGeomData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles);
 };
-class NiTriShapeData : public NiTriBasedGeomData {
-public:
-    NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned int auiTriangles, unsigned short* pusTriList);
-    NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::DataFlags eNBTMethod, unsigned int auiTriangles, unsigned short* pusTriList);
-    NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned int auiTriangles, unsigned short* pusTriList);
-    unsigned int m_uiTriListLength;
-    unsigned short* m_pusTriList;
-};
 class NiTriStripsData : public NiTriBasedGeomData {
 public:
     NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
@@ -830,7 +822,7 @@ public:
         if (--m_uiRefCount == 0)
         {
             this->~NiObjectGroup();
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
     }
 };
@@ -977,7 +969,7 @@ void* NiObjectGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiObjectGroup_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -994,7 +986,7 @@ void* ScalarDeletingDestructor(NiTriStripsData* object, unsigned int flags)
 {
     NiTriStripsData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1011,7 +1003,7 @@ extern "C" void NiObjectGroup_DecRefCount(NiObjectGroup* self)
         return;
     }
     NiObjectGroup_dtor(self);
-    MemoryManager::Instance().Deallocate(self, false);
+    operator delete(self);
 }
 }   // namespace ns_NiObjectGroup_DecRefCount
 

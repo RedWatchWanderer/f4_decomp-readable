@@ -875,9 +875,9 @@ struct RefCounted {
 };
 
 struct Item {
-    void* unk00;
+    void* CellKey_HighBits;
     void* unk08;
-    void* unk10;
+    void* spLoadTask;
 };
 
 struct PreloadRequest {
@@ -899,10 +899,10 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(BSTCommonStaticMe
     if (bresult) {
         Item* item = reinterpret_cast<Item*>(rbx);
         long dec = -1;
-        aMessage->CellKey_HighBits = item->unk00;
+        aMessage->CellKey_HighBits = item->CellKey_HighBits;
         aMessage->CellKey_LowBits = item->unk08;
         void* old = (&aMessage->spLoadTask)[0];
-        void* nw = item->unk10;
+        void* nw = item->spLoadTask;
         if (old != nw) {
             if (nw != nullptr) {
                 _InterlockedIncrement(&reinterpret_cast<RefCounted*>(nw)->refCount);
@@ -916,7 +916,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(BSTCommonStaticMe
                 }
             }
         }
-        void* rc = item->unk10;
+        void* rc = item->spLoadTask;
         if (rc != nullptr) {
             long val = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(rc)->refCount);
             if (val == 0) {

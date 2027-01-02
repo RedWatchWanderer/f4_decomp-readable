@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSLight.h"
 #include "types/BSRenderPass.h"
 #include "BSFixedString.h"
@@ -43,10 +43,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };

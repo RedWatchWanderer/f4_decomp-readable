@@ -110,9 +110,9 @@ struct hkDisplayCapsule
     uint8_t pad0[0x10];
     void* m_geometry;
     uint8_t pad18[0x58];
-    uint8_t m70;
+    uint8_t m_top;
     uint8_t pad71[0xf];
-    uint8_t m80;
+    uint8_t m_bottom;
     uint8_t pad81[0xf];
     float m_radius;
     int m_numSides;
@@ -145,7 +145,7 @@ void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
     int numSides = apArg1->m_numSides;
     float radius = apArg1->m_radius;
     apArg1->m_geometry = value3;
-    hkGeometryUtils_createCapsuleGeometry(&apArg1->m70, &apArg1->m80, radius, (apArg1->m_numHeightSegments), numSides, (g_vectorfConstants_29_m128_f32_0), value3);
+    hkGeometryUtils_createCapsuleGeometry(&apArg1->m_top, &apArg1->m_bottom, radius, (apArg1->m_numHeightSegments), numSides, (g_vectorfConstants_29_m128_f32_0), value3);
 }
 }   // namespace ns_hkDisplayCapsule_buildGeometry
 

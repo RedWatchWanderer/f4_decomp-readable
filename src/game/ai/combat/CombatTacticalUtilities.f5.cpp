@@ -359,23 +359,6 @@ namespace BSContainer
 
 
 
-// src: PDB 1.10.155 (class, GetResource with its parameters; the size, 0x78)
-class CombatBehaviorController
-{
-public:
-    bool GetResource(const BSFixedString& arResourceID, NiPointer<CombatBehaviorResource>& arspResource);
-
-    uint8_t unknown000[0x78];
-};
-
-// src: PDB 1.10.155 (base, member; the size, 0x58)
-class CombatBehaviorResource : public NiRefObject
-{
-public:
-    uint8_t unknown010[0x30];
-    BSTArray<BSTTuple<unsigned int, CombatBehaviorThread*>, BSTArrayHeapAllocator> ThreadArray;    // 0x40
-};
-
 // src: PDB 1.10.155 (base, member; the size, 0x190)
 class CombatController : public CombatEventSource
 {

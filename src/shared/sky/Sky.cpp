@@ -59,6 +59,7 @@
 #include "BSPointerHandle.h"
 #include "BSTScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -529,7 +530,7 @@ struct Sky
 struct TESClimate
 {
     uint8_t pad0[0x85];
-    unsigned char m85; // +0x85
+    unsigned char ucData_5; // +0x85
 };
 
 struct Moon
@@ -573,7 +574,7 @@ void Sky::InitMoons()
     void* value12;
     if (pCurrentClimate != 0)
     {
-        if ((pCurrentClimate->m85 & 0x80) != 0)
+        if ((pCurrentClimate->ucData_5 & 0x80) != 0)
         {
             if (pMasser == 0)
             {
@@ -605,13 +606,13 @@ void Sky::InitMoons()
             }
             pMasser = 0;
         }
-        if ((pCurrentClimate->m85 & 0x40) != 0)
+        if ((pCurrentClimate->ucData_5 & 0x40) != 0)
         {
             if (pSecunda != 0)
             {
                 return;
             }
-            result7 = MemoryManager::Instance().Allocate(0xd8, 0, false);
+            result7 = operator new(0xd8);
             value11 = 0;
             if (result7 != 0)
             {
@@ -638,7 +639,7 @@ namespace ns_Sky_SetWeatherExternal {
 // src: reasoned name
 struct GlobalObject {
     uint8_t pad000[0x48];
-    void*   field48;   // +0x48
+    void*   MyData_pLastKnownWeatherRegion;   // +0x48
 };
 
 // The object being attached / detached.  src: reasoned name
@@ -674,7 +675,7 @@ void Sky::SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAcce
         else
         {
             pDefaultWeather = apWeather;
-            BSTSingletonSDMBase_pinstanceS_PlayerRegionState->field48 = NULL;
+            BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = NULL;
             pCurrentRegion = NULL;
         }
 
@@ -729,7 +730,7 @@ struct Sky
 struct TESWeather
 {
 	char pad00[0xdb8];
-	unsigned __int64 udb8;
+	unsigned __int64 WeatherSpellData_1_pSpell;
 };
 
 struct Member110_Type
@@ -773,7 +774,7 @@ void Sky::ResetWeather()
 	TESWeather* p502 = pLastWeather;
 	if (p502)
 	{
-	unsigned __int64 udb82 = p502->udb8;
+	unsigned __int64 udb82 = p502->WeatherSpellData_1_pSpell;
 	if (udb82)
 	{
 	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer->k110, udb82);
@@ -838,7 +839,7 @@ struct Sky
 struct Type
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
+	unsigned __int64 MyData_pLastKnownWeatherRegion;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
@@ -862,7 +863,7 @@ unsigned int Sky::ForceWeather(unsigned __int64 apWeather, bool abOverride)
 	}
 	pLastWeather = 0;
 	fCurrentWeatherPct = 0x3f800000;
-	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48 = 0;
+	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = 0;
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
 	unsigned int u3942 = uiFlags;
 	fCurrentGameHour = hour;
@@ -2332,14 +2333,14 @@ void Sky::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     if (ucwhich & 1)
     {
-        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+        void* memory = operator new(0xd8);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spCurrentReferenceEffect, effect);
         spCurrentReferenceEffect->LoadGame(apLoadGameBuffer);
     }
     if (ucwhich & 2)
     {
-        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+        void* memory = operator new(0xd8);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spLastReferenceEffect, effect);
         spLastReferenceEffect->LoadGame(apLoadGameBuffer);
@@ -3464,7 +3465,7 @@ struct Unknown_Singleton {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
+    void* MyData_pLastKnownWeatherRegion;
 };
 
 Unknown_Globals* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -3639,7 +3640,7 @@ void Sky::Sky_PreloadWorldMapSkyTextures()
     fCurrentWeatherPct = 1.0f;
     pOverrideWeather = nullptr;
     pLastWeather = nullptr;
-    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->unk48 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = nullptr;
     float scale = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     fCurrentGameHour = scale;
     fLastWeatherUpdate = scale;
@@ -3771,12 +3772,6 @@ void Sky_ClearSounds(int64_t self,bool abDestruct)
 namespace ns_Sky_RemoveSkyStaticReference {
 // Removes the first entry whose id matches the given one from the owner's entry list, moving the last entry
 // into the gap.
-
-struct Entry
-{
-    uint32_t id;
-    uint32_t value;
-};
 
 struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -4327,7 +4322,7 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ReferenceEffect_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4346,7 +4341,7 @@ void BSSimpleList_SkySound_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SkySound_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4522,7 +4517,7 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ReferenceEffect_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4539,7 +4534,7 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
     BSSimpleList_SkySound_dtor(entry);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     return entry;
 }
@@ -4548,7 +4543,7 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 // @f4 0x140657310
 namespace ns_NiPointer_NiTexture_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self, uint32_t flags) {
@@ -4573,7 +4568,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
     Sky_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4589,7 +4584,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
     SkyEffectController_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4605,7 +4600,7 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLoadGameBuffer_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4629,7 +4624,7 @@ void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -5228,7 +5223,7 @@ struct BSSimpleList_ReferenceEffect_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_ReferenceEffect_RemoveAll(BSSimpleList_ReferenceEffect_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

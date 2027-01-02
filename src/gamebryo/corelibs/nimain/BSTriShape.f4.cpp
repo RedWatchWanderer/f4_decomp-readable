@@ -8,6 +8,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bb5fa0  gamebryo/corelibs/nimain/BSTriShape.cpp:58
 namespace ns_BSTriShape_CreateClone {
@@ -126,7 +127,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class AutoMemContext {

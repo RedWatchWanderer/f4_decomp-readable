@@ -14,6 +14,7 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -342,16 +343,6 @@ public:
 
 struct PathFollowerStateUpdateData;
 class BSPathingSolution;
-
-struct IMovementState {
-    virtual void Vfn00();
-    virtual void Vfn01();
-    virtual void Vfn02();
-    virtual void Vfn03();
-    virtual void Vfn04();
-    virtual float DoGetMovementSpeed() const;
-    bool CanMoveVertical() const;
-};
 
 class BSPathingSolution {
 public:
@@ -2774,11 +2765,6 @@ extern float real_40a00000;
 
 struct MovementHandlerUpdateDataSmallDelta;
 
-struct MovementHandlerOutputDataSmallDelta
-{
-    unsigned int MovementRotation_x;                             // +0x00
-};
-
 struct MovementHandlerAgentUpdateDataSmallDelta
 {
     MovementHandlerUpdateDataSmallDelta& rUpdateData;       // +0x00
@@ -3023,9 +3009,6 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartR
 
 // @f4 0x142507da0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1036
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint {
-struct Block {
-    uint8_t unk00[0x40];
-};
 
 class IPathFollowerState;
 struct MovementAgentPathFollowerStandard {
@@ -4740,7 +4723,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4762,7 +4745,7 @@ IBSTCreator<MovementAgent>* IBSTCreator<MovementAgent>::AutoRegisterFactory_scal
     this->IBSTCreator::~IBSTCreator();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4785,7 +4768,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4808,7 +4791,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerStandard_
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4848,7 +4831,7 @@ void* CheckEndReachedFunctorMapper_scalar_deleting_destructor(Obj* obj, unsigned
     BSTArrayBase_dtor(pSize);
     ICheckEndReachedFunctorMapper_dtor(obj);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }
@@ -4872,7 +4855,7 @@ void* CheckGoalReachedFunctor::CheckGoalReachedFunctor_scalar_deleting_dtor(unsi
 {
 	this->CheckGoalReachedFunctor::~CheckGoalReachedFunctor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4896,7 +4879,7 @@ void* CheckParameterReachedFunctor::CheckParameterReachedFunctor_scalar_deleting
 {
 	this->CheckParameterReachedFunctor::~CheckParameterReachedFunctor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4920,7 +4903,7 @@ void* CheckStoppedMovingFunctor::CheckStoppedMovingFunctor_scalar_deleting_dtor(
 {
 	this->CheckStoppedMovingFunctor::~CheckStoppedMovingFunctor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4935,7 +4918,7 @@ void* ICheckEndReachedFunctorMapper_scalar_deleting_dtor(void* apArg1, int apArg
     ICheckEndReachedFunctorMapper_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4950,7 +4933,7 @@ void* IMovementPlannerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPipelineStageInterface_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4974,7 +4957,7 @@ void* IMovementQueryPathFollowing::IMovementQueryPathFollowing_scalar_deleting_d
 {
 	this->IMovementQueryPathFollowing::~IMovementQueryPathFollowing();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4998,7 +4981,7 @@ void* IMovementSetPathFollowing::IMovementSetPathFollowing_scalar_deleting_dtor(
 {
 	this->IMovementSetPathFollowing::~IMovementSetPathFollowing();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -5011,7 +4994,7 @@ extern uint8_t IMovementQueryPathFollowing_INodeVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IMovementQueryPathFollowing_INodeVisitor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5029,7 +5012,7 @@ namespace ns_IPathFollowerAction_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Path-follower action interface.  src: RTTI
@@ -5056,7 +5039,7 @@ namespace ns_MovementAgentPathFollowerStandard_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class MovementAgentPathFollowerStandard
@@ -5093,7 +5076,7 @@ void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
     BSFixedString_dtor(self + 0x170);
     MovementCorrection_dtor(self + 4);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5122,7 +5105,7 @@ MovementAgent* MovementAgentPathFollowerStandard_ctor(void* memory);  // Movemen
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerStandard, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x200, 0, false);
+    void* memory = operator new(0x200);
     if (memory) {
         return MovementAgentPathFollowerStandard_ctor(memory);
     }

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSTEventSink.h"
 #include "shared/PipboyDataGroup.h"
@@ -280,7 +281,7 @@ struct BSStringT_char_1 {
     ~BSStringT_char_1() {
         char* buffer = pString;
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             pString = 0;
         }
     }

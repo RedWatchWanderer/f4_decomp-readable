@@ -1,8 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
-inline void* operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
-inline void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 #include <vector>
 // src: PC_PDB_2019 0x142933380
 struct ByteVector : std::vector<unsigned char> {

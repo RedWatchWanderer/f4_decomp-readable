@@ -680,9 +680,7 @@ public:
     };
     typedef Matrix2F                    Matrix;
     typedef Render::BlendMode           BlendType;
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
     struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
     {
     };

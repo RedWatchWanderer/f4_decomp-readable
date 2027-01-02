@@ -1078,9 +1078,7 @@ int hkbInternal_hks_netTransport_Create(void* apArg1, int apArg2, unsigned char 
 
 // @f4 0x141a14270  Havok/script/vm/debugger/netTransportTCPIP.cpp:43
 namespace ns_hkbInternal_hks_netTransport_Destroy {
-struct Debugger {
-    unsigned long long opaque;
-};
+struct Debugger;
 
 class netTransport {
 public:
@@ -2986,12 +2984,7 @@ namespace hkbInternal
     {
         class LuaObject;
 
-        class LuaState
-        {
-        public:
-            int Equal(const LuaObject& index1, const LuaObject& index2);
-            int LessThan(const LuaObject& index1, const LuaObject& index2);
-        };
+        class LuaState;
 
         class LuaObject
         {
@@ -4081,9 +4074,7 @@ namespace ns_hkbInternal_LuaPlus_LuaStateOutFile_Print {
 
 namespace hkbInternal
 {
-    struct HksFile
-    {
-    };
+    struct HksFile;
 
     // The printf-style helper of the Lua file interface.
     int hksf_fprintf(HksFile* pFile, char const* pfmt, ...);

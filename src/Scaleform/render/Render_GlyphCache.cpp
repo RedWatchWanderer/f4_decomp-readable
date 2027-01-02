@@ -3415,25 +3415,13 @@ namespace Scaleform
         ArrayData<T, AllocatorLH<T, SID>, SizePolicy> Data;
     };
 
-    class StringLH
-    {
-    public:
-        StringLH();
-
-        void* pData;
-    };
-
     namespace Render
     {
         class Texture;
         template <class T>
         class Matrix2x4;
 
-        class ImageUpdateSync
-        {
-        public:
-            virtual ~ImageUpdateSync();
-        };
+        class ImageUpdateSync;
 
         enum ImageFormat
         {
@@ -5237,12 +5225,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -5321,12 +5303,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5465,9 +5445,7 @@ protected:
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -5501,9 +5479,7 @@ public:
 namespace Scaleform { namespace Render {
 class LinearHeap
 {
-    struct PageType
-    {
-    };
+    struct PageType;
 private:
     MemoryHeap*     pHeap;
     UPInt           Granularity;
@@ -5839,20 +5815,14 @@ class Context
 };
 }}}
 namespace Scaleform { namespace Render {
-class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
-{
-};
+class ShapeDataInterface;
 }}
 namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -7601,9 +7571,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -7612,8 +7582,8 @@ Arg1* Scaleform_Render_StrokeScaler_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 
@@ -7840,12 +7810,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -7907,9 +7871,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 class Memory
@@ -7917,7 +7879,7 @@ class Memory
 public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -8199,9 +8161,6 @@ public:
     virtual bool            Update();
 };
 class ImageUpdate;
-class ImageUpdateSync
-{
-};
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 public:
@@ -8253,11 +8212,6 @@ class TextureImage : public Image
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
-}}}
 namespace Scaleform { namespace Render {
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
@@ -8270,17 +8224,7 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
-}}
-namespace Scaleform { namespace Render {
 class GlyphCacheConfig
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class StrokerTypes
 {
 };
 }}

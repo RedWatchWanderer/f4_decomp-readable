@@ -4,7 +4,7 @@
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -1805,7 +1805,7 @@ BSTScatterTableEntry_TESObjectREFR_ptr_bool* BSTScatterTableEntry_TESObjectREFR_
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1821,7 +1821,7 @@ void* BSAutoCloseController_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAutoCloseController_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

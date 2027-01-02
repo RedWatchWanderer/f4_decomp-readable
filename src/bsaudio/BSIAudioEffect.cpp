@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include "shared/BSIAudioEffectParameters.h"
@@ -1620,9 +1620,7 @@ namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -1832,7 +1830,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSDelayEffect
 {
     object->AutoRegisterCreator<BSAudioEffects::BSDelayEffectParams, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1890,7 +1888,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSOverdrivePa
 {
     object->AutoRegisterCreator<BSAudioEffects::BSOverdriveParams, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1948,7 +1946,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSStateVariab
 {
     object->AutoRegisterCreator<BSAudioEffects::BSStateVariableFilterParams, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1997,7 +1995,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2046,7 +2044,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2095,7 +2093,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2133,7 +2131,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSDelayEffectPa
 {
     object->BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2171,7 +2169,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSOverdrivePara
 {
     object->BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2209,7 +2207,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSStateVariable
 {
     object->BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2234,7 +2232,7 @@ void* ScalarDeletingDestructor(IBSTCreator<BSIAudioEffectParameters>* object, un
 {
     object->IBSTCreator<BSIAudioEffectParameters>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2262,7 +2260,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSDelayEffectParams* object, unsi
 {
     object->BSAudioEffects::BSDelayEffectParams::~BSDelayEffectParams();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2282,7 +2280,7 @@ void* ScalarDeletingDestructor(BSIAudioEffectParameters* object, unsigned int fl
 {
     object->BSIAudioEffectParameters::~BSIAudioEffectParameters();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2310,7 +2308,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSOverdriveParams* object, unsign
 {
     object->BSAudioEffects::BSOverdriveParams::~BSOverdriveParams();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2338,7 +2336,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSStateVariableFilterParams* obje
 {
     object->BSAudioEffects::BSStateVariableFilterParams::~BSStateVariableFilterParams();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2412,9 +2410,6 @@ namespace BSAudioEffects {
 class BSDelayEffectParams : public BSIAudioEffectParameters {
 public:
     BSDelayEffectParams() : feedback(0.0f), wetMix(0.0f), delayMS(0) {}
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     virtual ~BSDelayEffectParams();
 private:
     float feedback;
@@ -2461,7 +2456,7 @@ struct O {
 // src: reasoned name (audio effect params factory)
 void* BSTDerivedCreator_Create_BSOverdriveParams()
 {
-    void* mem = MemoryManager::Instance().Allocate(0x18, 0, false);
+    void* mem = operator new(0x18);
     if (mem)
     {
         O* p = (O*)mem;
@@ -2510,8 +2505,7 @@ public:
 template <>
 BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
-    return memory ? new (memory) BSAudioEffects::BSStateVariableFilterParams() : 0;
+    return new BSAudioEffects::BSStateVariableFilterParams();
 }
 }   // namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams
 

@@ -24,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413aef10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1008,7 +1009,7 @@ NativeFunction* BSScript_NativeFunction0_scalar_deleting_dtor_BGSBGSMessageBindi
     BSScript_NF_util_NativeFunctionBase_dtor(function);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(function, false);
+        operator delete(function);
     }
     return function;
 }
@@ -1023,7 +1024,7 @@ void* BSScript_NativeFunction0_BGSMessage_void_scalar_deleting_dtor(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1038,7 +1039,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSMessageBindings(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1052,7 +1053,7 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_BGSMessage(void* apArg1, int
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1066,7 +1067,7 @@ void* BSScript_NativeFunction9_scalar_deleting_dtor_BGSMessage(void* apArg1, int
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1081,7 +1082,7 @@ void* BSScript_NativeLatentFunction9_scalar_deleting_dtor(void* apArg1, int apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1133,7 +1134,7 @@ ScriptMessageBoxCallback* GameScript_ScriptMessageBoxCallback_scalar_deleting_dt
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

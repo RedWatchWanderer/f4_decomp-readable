@@ -4016,14 +4016,6 @@ extern "C" long _InterlockedIncrement(long* Addend);
 
 typedef volatile uint8_t VolatileByte;
 
-// A reference-counted payload: the counter lives at offset 8.
-struct IMultiActivateUser {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t uiRefCount;
-    uint32_t unk0c;
-};
-
 // The object initialized here.
 struct Record {
     const char* text;            // 0x00

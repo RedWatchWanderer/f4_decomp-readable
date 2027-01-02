@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "Actor.h"
@@ -593,13 +594,6 @@ bool TESObjectREFR::ActorUtils_HasRepairKits()
 namespace ns_ActorUtils_HasHealObject {
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class TESForm
 {
 public:
@@ -746,13 +740,6 @@ namespace ns_ActorUtils_IsIncorrectHealObject {
 
 class TESBoundObject;
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
 
 class TESObjectREFR
 {
@@ -1209,12 +1196,6 @@ namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
 
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
-};
 
 enum ArchetypePendingChangeType : unsigned char {};
 
@@ -1915,6 +1896,12 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
 
 // @f4 0x140ca7600  game/misc/ActorUtils.cpp:662
 namespace ns_ActorUtils_lambda_f91bca49_operator_call {
+struct EquippedItem
+{
+    char pad0[0x10];
+    void* pEquipSlot; // +0x10
+};
+
 extern "C" bool BGSEquipSlot_ConditionRequired(void* self, void* arg);
 extern "C" void ActorEquipManager_UnequipSlot(void* a, void* b, void* c, bool d, bool e);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -1926,7 +1913,7 @@ struct Cls {
 
 extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* arEquippedItem)
 {
-    void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arEquippedItem) + 0x10);
+    void* rdi = reinterpret_cast<EquippedItem*>(arEquippedItem)->pEquipSlot;
     void* rdx = self->arCondition;
     if (BGSEquipSlot_ConditionRequired(rdi, rdx)) {
         ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, self->arActor, rdi, true, false);
@@ -4155,7 +4142,7 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
 // @f4 0x140ca9cc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint32_t flags) {
@@ -4242,10 +4229,6 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
 
 // @f4 0x140ca9f90  shared/tesforms/character/BGSEquipSlot.h:67
 class ActorValueInfo;
-namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
-}
-
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
 class BGSEquipSlot {
 public:
@@ -4265,7 +4248,7 @@ struct CheckSlotFunctor {
 struct ConditionSlotFunctor {
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
-        return apSlot->pConditionActorValue != apCondition ? BSContainer::kContinue : BSContainer::kStop;
+        return apSlot->pConditionActorValue != apCondition ? BSContainer::Continue : BSContainer::Stop;
     }
     const ActorValueInfo* const& apCondition;
 };
@@ -4275,12 +4258,12 @@ extern BSContainer::ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_l
 
 inline BSContainer::ForEachResult ForEachParent(const BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>& arSlots, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BGSEquipSlot* const* ppSlot = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data);
     BGSEquipSlot* const* ppEnd = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data) + arSlots.size;
     for (; ppSlot != ppEnd; ++ppSlot) {
         eResult = BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(*ppSlot, arCheck, arVisit);
-        if (eResult != BSContainer::kContinue) {
+        if (eResult != BSContainer::Continue) {
             break;
         }
     }
@@ -4291,7 +4274,7 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 {
     if (apSlot->ParentSlotA.size != 0) {
         if (!arCheck(apSlot)) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         return ForEachParent(apSlot->ParentSlotA, arCheck, arVisit);
     }
@@ -4302,7 +4285,7 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
     const ConditionSlotFunctor kVisit = {apActorValue};
     const CheckSlotFunctor kCheck = {};
-    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::kStop;
+    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::Stop;
 }
 
 // @f4 0x140caa040  bscore/BSTArray.inl:1313

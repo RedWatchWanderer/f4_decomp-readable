@@ -14,6 +14,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/ITEM_REMOVE_REASON.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403eb590  shared/tesforms/world/TESObjectREFR.cpp:567
 namespace ns_TESObjectREFR_ctor {
@@ -552,7 +553,7 @@ inline void BSTSmartPointer_ExtraDataList::Release() {
     ExtraDataList* released = pPtr;
     if (released && !_InterlockedDecrement(&released->uiRefCount)) {
         ExtraDataList_dtor(released);
-        MemoryManager::Instance().Deallocate(released, false);
+        operator delete(released);
     }
 }
 

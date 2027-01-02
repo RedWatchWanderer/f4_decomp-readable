@@ -2542,21 +2542,6 @@ public:
     bool bCanFloat;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aCovFields[2];
-};
-
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
-
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
-
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
 public:
@@ -2598,48 +2583,10 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
-public:
-    float fThreatHeading;
-
-    bool CheckAngle(const NiPoint3& arLocation) const;
-};
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:
     uint64_t aRetreatFields[9];
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
-
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
 };
 
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {
@@ -2876,21 +2823,6 @@ public:
     bool bCanFloat;
 };
 
-class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aCovFields[2];
-};
-
-class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t aChgFields[2];
-};
-
-class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
-public:
-    uint64_t uiFlankField;
-};
-
 template <class BasePolicy>
 class CombatPathingSearchPolicyTunnel : public BasePolicy {
 public:
@@ -2932,48 +2864,10 @@ public:
     }
 };
 
-class CombatPathingGoalPolicyCovered : public CombatPathingGoalPolicyFindCover {};
-
-class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover {
-public:
-    float fThreatHeading;
-
-    bool CheckAngle(const NiPoint3& arLocation) const;
-};
-
-class CombatPathingGoalPolicyInvestigateLocation : public CombatPathingGoalPolicyFindCover {
-public:
-    uint64_t GoalLocation[5];
-    float fLOSDistance;
-
-    RESULT IsGoal(const CombatNavmeshSearchNode& arNode) const;
-    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
-
-    __forceinline bool RetryGoal(CombatNavmeshSearchNode& arNode, float& arHeuristic) const {
-        float h = (arNode.usUserData == 0xFFFF)
-                      ? 1536.0f
-                      : CombatPathingGoalPolicyFindCover::GetGoalHeuristic(arNode);
-        if (h < 3.402823466e+38f) {
-            arHeuristic = h;
-            ++arNode.ucGoalIndex;
-            return true;
-        }
-        return false;
-    }
-};
-
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:
     uint64_t aRetreatFields[9];
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
-};
-
-class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat {};
-
-class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
-public:
-    NiPoint3 Location;
-    bool bValid;
 };
 
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy {

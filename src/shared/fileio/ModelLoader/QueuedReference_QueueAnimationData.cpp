@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <new>
@@ -111,7 +112,6 @@ class QueuedFile {
     void QueueMe();
 };
 
-enum IO_TASK_PRIORITY : int {};
 
 namespace BShkbHkxDB {
 class QueuedHandles : public QueuedFile {
@@ -195,7 +195,6 @@ class BipedAnim {
     template <int N>
     bool CollectBipedAnimationProjects(
         BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, N> &arProjectA);
-    static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
 class QueuedModel : public QueuedFile {

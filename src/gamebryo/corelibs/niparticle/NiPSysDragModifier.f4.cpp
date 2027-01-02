@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c6f2f0  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:170
 
@@ -33,7 +33,7 @@ public:
 NiObject* NiPSysDragModifier::CreateObject()
 {
     MemoryContextScope context(62);
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);  // sizeof(NiPSysDragModifier)
+    void* memory = operator new(0x50);  // sizeof(NiPSysDragModifier)
     if (memory) {
         return static_cast<NiPSysDragModifier*>(memory)->NiPSysDragModifier_ctor();
     }

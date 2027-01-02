@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <intrin.h>
@@ -57,14 +57,9 @@ struct NiAlphaProperty : SceneProperty
 
 void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, NiCloningProcess* context);
 
-inline void* AllocateProperty(uint32_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 NiAlphaProperty* NiAlphaProperty::CreateClone(NiCloningProcess* kCloning) const
 {
-    NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
+    NiAlphaProperty* copy = new NiAlphaProperty;
     NiProperty_CopyMembers(this, copy, kCloning);
     copy->m_uFlags.Flags = m_uFlags.Flags;
     copy->m_ucAlphaTestRef = m_ucAlphaTestRef;
@@ -290,7 +285,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
     guard.m_saved = etMemContextS;
     etMemContextS = 0x3b;
 
-    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    NiAlphaProperty* property = (NiAlphaProperty*)operator new(0x30);
     if (property)
     {
         NiObjectNET_ctor(property);

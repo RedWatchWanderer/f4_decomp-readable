@@ -10,10 +10,7 @@
 
 // @f4 0x1425afd50
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void std_vector_Tidy_Job(Object* obj);
 void bnet_impl_Mutex_dtor(Object* obj);
@@ -27,10 +24,7 @@ void bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job(Object* obj)
 
 // @f4 0x1425f2650
 namespace ns_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_BaseCallback {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void std_vector_Tidy_BaseCallback(Object* obj);
 void bnet_impl_Mutex_dtor(Object* obj);

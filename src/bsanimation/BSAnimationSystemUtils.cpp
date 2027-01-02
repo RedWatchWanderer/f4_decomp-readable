@@ -20,7 +20,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTObjectArena.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTSingletonSDM.h"
 
 // @f4 0x1414aeae0  bsanimation/BSAnimationSystemUtils.cpp:105
@@ -417,7 +417,7 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
     BSTSingletonSDMBase_pinstanceS_AnimationFileListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

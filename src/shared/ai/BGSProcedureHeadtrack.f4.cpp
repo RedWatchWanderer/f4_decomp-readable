@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "types/BGSPackageFlagOverrides.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140010cf0  shared/ai/BGSProcedure.h:140
 
@@ -11,7 +11,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 inline void FreeMemory(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 

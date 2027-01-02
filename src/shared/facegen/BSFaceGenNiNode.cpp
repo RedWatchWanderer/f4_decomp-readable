@@ -43,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
 
@@ -1424,7 +1425,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject(void* a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

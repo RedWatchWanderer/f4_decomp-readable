@@ -13,7 +13,7 @@
 #include "shared/ManagedObject.h"
 #include "BaseFormComponent.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
 #include "types/TESValueForm.h"
@@ -485,7 +485,7 @@ BaseFormComponent* TESValueForm_scalar_deleting_dtor(BaseFormComponent* componen
     component->vtable = BaseFormComponent_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(component, false);
+        operator delete(component);
     }
     return component;
 }

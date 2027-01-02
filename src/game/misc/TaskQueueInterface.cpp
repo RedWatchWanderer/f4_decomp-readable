@@ -20,6 +20,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/Collector.h"
 #include "shared/EntryManager.h"
@@ -67,6 +68,9 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/TaskQueueInterface.h"
 #include "types/BSTextureSet.h"
+#include "SCRIPT_PARAMETER.h"
+#include "TESObjectREFR.h"
+#include "types/SCRIPT_FUNCTION.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -389,23 +393,6 @@ struct SafeSleep {
   }
 };
 
-struct SCRIPT_PARAMETER {
-  const char *paramName;
-  unsigned int paramType;
-  bool optional;
-};
-
-struct SCRIPT_FUNCTION {
-  const char *functionName;
-  const char *shortName;
-  unsigned int output;
-  const char *helpString;
-  bool referenceFunction;
-  unsigned short paramCount;
-  SCRIPT_PARAMETER *parameters;
-  char rest[0x50 - 0x30];
-};
-
 extern SCRIPT_FUNCTION scriptFunctions[];
 extern bool TaskQueueInterface_bActive;
 extern unsigned int TaskQueueInterface_ThreadID;
@@ -450,10 +437,10 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
   va_list argList;
   va_start(argList, apRefObject);
   int iSlot = 3;
-  int iCount = scriptFunctions[aeFunc - 0x1000].paramCount;
+  int iCount = scriptFunctions[aeFunc - 0x1000].sParamCount;
   for (int i = 0; i < iCount; ++i) {
     if (iSlot < 16) {
-      switch (scriptFunctions[aeFunc - 0x1000].parameters[i].paramType) {
+      switch (scriptFunctions[aeFunc - 0x1000].pParameters[i].eParamType) {
       case 1:
       case 8:
         task.pTaskDataA[iSlot++].iValue = va_arg(argList, int);
@@ -5466,12 +5453,6 @@ struct MessageTarget {
     void* receiver; // +0x10
 };
 
-// A reference-counted engine object carried by a message.  src: PDB 1.10.155 (name)
-struct TESObjectREFR {
-    uint8_t pad00[0x28];
-    volatile long m_uiRefCount; // +0x28
-};
-
 // A message handed to the engine's dispatcher: a type word, then the payload.
 // src: reasoned name
 struct EngineMessage {
@@ -7014,7 +6995,7 @@ void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, v
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* entries = aTable->pTable;
-			MemoryManager::Instance().Deallocate(entries, false);
+			ourFree(entries);
 			aTable->uiSize = 0;
 			aTable->pTable = nullptr;
 		}
@@ -7527,7 +7508,7 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
     table->pTerminator = reinterpret_cast<BSTScatterTableEntry*>(&BSTScatterTableKernel_deadbeef_NiNodeSetHashPolicy);
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(size_t(capacity) << 4, 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(ourMalloc(size_t(capacity) << 4));
     } else {
         entries = 0;
     }
@@ -7576,8 +7557,8 @@ struct NiRefObject
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct Object
@@ -7600,11 +7581,11 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     {
         for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            if (pTable->m8 != zero)
+            if (pTable->pNext != zero)
             {
                 BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                NiRefObject* value = pTable->m0;
-                pTable->m8 = zero;
+                NiRefObject* value = pTable->Item;
+                pTable->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
@@ -7617,7 +7598,7 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
             pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
         apArg1->pTable = zero;
         apArg1->uiLastFree = 0;
@@ -7723,7 +7704,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -7738,7 +7719,7 @@ void* HitData_scalar_deleting_dtor(void* apArg1, int apArg2)
     HitData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7753,7 +7734,7 @@ void* BSJobs_JobList_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSJobs_JobList_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7765,7 +7746,7 @@ void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8107,7 +8088,7 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
                 ++pentry;
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy

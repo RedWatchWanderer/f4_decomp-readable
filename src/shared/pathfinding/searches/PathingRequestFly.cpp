@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestFly in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/Factory.h"
 #include "shared/ManagedObject.h"
@@ -463,9 +463,7 @@ namespace ns_AutoRegisterFactory_ctor_PathingRequestFly {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_PathingRequestFly[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -545,7 +543,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFly(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -563,7 +561,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFly(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -581,7 +579,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -605,7 +603,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFly_ScalarDeletin
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -619,7 +617,7 @@ void* PathingRequestFly_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -648,7 +646,7 @@ void PathingRequest_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x160, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x160));
 	if (r1)
 	{
 	PathingRequest_ctor(r1);

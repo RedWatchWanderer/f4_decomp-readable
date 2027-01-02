@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
@@ -1232,7 +1233,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1250,7 +1251,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyActio
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1268,7 +1269,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1294,7 +1295,7 @@ FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFac
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1311,7 +1312,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1329,7 +1330,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1398,11 +1399,7 @@ struct BSTListNode_PathBuilderFlight_ActionPathData
     BSTListNode_PathBuilderFlight_ActionPathData* pPrev;       // 0x08
 };
 
-// An entry of the list.  src: reasoned name
-struct ActionPathData
-{
-    BSTListNode_PathBuilderFlight_ActionPathData m_kNode;        // 0x00
-};
+struct ActionPathData;
 
 // The list head holder.  src: reasoned name
 struct BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <memory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stdlib.h>
@@ -229,11 +230,7 @@ class NiTLargeArray {
 // src: modding community (Gamebryo pointer map layout)
 template <class Key, class Value>
 class NiTPointerMap {
-    struct Item {
-        Item* next;
-        Key key;
-        Value value;
-    };
+    struct Item;
 
     virtual ~NiTPointerMap();
 
@@ -658,9 +655,6 @@ typedef void (__cdecl *LoadFn)(NiStream&, NiObject*);
 
 class NiMemObject {
 public:
-    static void* operator new(size_t uiSize) throw() {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
 };
 
 template <class T>
@@ -1786,7 +1780,6 @@ public:
     BSFixedString();
     ~BSFixedString();
 
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete[](void* block);
 
     const char* pData;
@@ -1842,8 +1835,6 @@ public:
     BSFixedString& operator=(const BSFixedString& kString);
     BSFixedString& operator=(BSFixedString&& kString);
     bool operator!=(const BSFixedString& kString) const { return pString != kString.pString; }
-
-    static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     const char* pString;
 };

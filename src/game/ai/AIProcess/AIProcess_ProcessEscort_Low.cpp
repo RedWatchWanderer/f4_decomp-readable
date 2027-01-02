@@ -5,7 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -22,18 +22,6 @@
 #include "BSHandleRefObject.h"
 #include "ActorState.h"
 #include "types/ActorMover.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e30a70 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -60,11 +48,7 @@ struct LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 struct MiddleLowProcessData;
-struct MiddleHighProcessData
-{
-    unsigned char unknown000[0x68];
-    TESPackage* pRunOncePackage;
-};
+struct MiddleHighProcessData;
 struct HighProcessData;
 struct ObjectstoAcquire;
 class BGSListForm;

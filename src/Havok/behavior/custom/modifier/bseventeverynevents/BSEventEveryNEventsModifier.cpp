@@ -10,6 +10,7 @@
 #include "fields/BSEventEveryNEventsModifier.h"
 #include "types/hkbEventQueue.h"
 #include "hkbContext.h"
+#include "fields/hkPseudoRandomGenerator.h"
 
 // @f4 0x141f66970  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:32
 namespace ns_BSEventEveryNEventsModifier_ctor {
@@ -112,7 +113,7 @@ public:
 BSEventEveryNEventsModifier::BSEventEveryNEventsModifier(hkFinishLoadedObjectFlag flag)
     : hkbModifier(flag)
 {
-    *reinterpret_cast<unsigned __int64*>(reinterpret_cast<uint8_t*>(this) + 0x30) |= 3;
+    reinterpret_cast<fields::BSEventEveryNEventsModifier*>(this)->m_userData |= 3;
     bool finishing = flag.m_finishing != 0;
     *reinterpret_cast<const void**>(this) = BSEventEveryNEventsModifier_vftable;
     m_calculatedNumberOfEventsBeforeSend = m_numberOfEventsBeforeSend;
@@ -314,8 +315,8 @@ void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t *
     scratch = (uint64_t)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend);
     if (('\0' < (char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) && ((char)(*(uint8_t *)(0x79 + self)) <= count)) {
       span = ((int32_t)count - (int)(char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) + 1;
-      uint32_t seed = (uint32_t)(*(int *)((uint8_t*)data + 4) * 0x19660d + 0x3c6ef35f);
-      *(uint32_t *)((uint8_t*)data + 4) = seed;
+      uint32_t seed = (uint32_t)(reinterpret_cast<fields::hkPseudoRandomGenerator*>(data)->m_current * 0x19660d + 0x3c6ef35f);
+      reinterpret_cast<fields::hkPseudoRandomGenerator*>(data)->m_current = seed;
       seed >>= 0xd;
       *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = (char)(seed % span) + *&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend;
       return;

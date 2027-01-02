@@ -282,9 +282,7 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix4f {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hkaSkeletonMapperData {
-    struct SimpleMapping {
-        uint8_t unknown000[1];
-    };
+    struct SimpleMapping;
 };
 
 
@@ -363,9 +361,7 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkTransformf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hkaSkeletonMapperData {
-    struct SimpleMapping {
-        uint8_t unknown000[1];
-    };
+    struct SimpleMapping;
 };
 
 
@@ -1404,12 +1400,6 @@ struct Object;
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-
-struct hkDataObjectImpl
-{
-    virtual void vf0();
-    virtual hkDataObject_Handle getHandle();
-};
 
 struct hkDataObject
 {

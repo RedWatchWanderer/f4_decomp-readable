@@ -32,33 +32,6 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 
 
-class hkbVariableBindingSet : public hkReferencedObject {
-};
-// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
-class hkbBindable : public hkReferencedObject {
-public:
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
-    uint8_t m_cachedBindables[0x10];                       // +18
-    bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanged;                               // +29
-};
-// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
-class hkbNode : public hkbBindable {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    hkbNode(const hkbNode& other);
-public:
-    uint64_t m_userData;    // +30
-    const char* m_name;     // +38
-    uint8_t pad40[0x10];
-};
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
 // One expression and where its result goes.  src: PC_PDB_2019 (struct name)
 struct hkbExpressionData {
     enum ExpressionEventMode {
@@ -158,23 +131,8 @@ protected:
 public:
     bool m_enable;          // +50
 };
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
-class hkbGenerator : public hkbNode {
-protected:
-    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
-    uint64_t pad80;
-};
 // The expressions of an expression modifier.  src: PC_PDB_2019 (class name)
 class hkbExpressionDataArray : public hkReferencedObject {
 public:

@@ -20,6 +20,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectGeometryDecal.h"
 #include "types/SkinnedDecalCSData.h"
@@ -1283,7 +1284,7 @@ void* ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectGeometryDecal(O
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1297,7 +1298,7 @@ void* BSTempEffectGeometryDecal_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTempEffectGeometryDecal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1325,7 +1326,7 @@ BSTempEffectGeometryDecal* ConcreteTempEffectFactory<BSTempEffectGeometryDecal, 
     const int initialized = 2;
 
     const size_t objectSize = 0xd0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSTempEffectGeometryDecal_ctor(storage);
     }

@@ -9,7 +9,7 @@
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd0330  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:30
 namespace ns_NiBooleanExtraData_CopyMembers {
@@ -238,7 +238,7 @@ void* NiBooleanExtraData::NiBooleanExtraData_scalar_deleting_dtor(unsigned int f
 {
 	this->NiBooleanExtraData::~NiBooleanExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

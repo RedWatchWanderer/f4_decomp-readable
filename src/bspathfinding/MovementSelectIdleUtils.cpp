@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/IMovementPlayIdleResult.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3A.h"
 #include "types/MovementCorrection.h"
 #include "types/IdleResultMovementData.h"
@@ -542,8 +542,8 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
 struct Cls {
     void* rState;
     void* rPathFollowing;
-    uint8_t unk10[0x10];
-    uint8_t unk20[0x10];
+    uint8_t Location[0x10];
+    uint8_t Orientation[0x10];
     float fTargetSpeed;
     float fDistanceToGoal;
 };
@@ -555,11 +555,11 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
     void** vt = *reinterpret_cast<void***>(arState);
     typedef void (*Fn18)(void*, void*);
     Fn18 fn18 = reinterpret_cast<Fn18>(vt[3]);
-    fn18(arState, &self->unk10);
+    fn18(arState, &self->Location);
     void** vt2 = *reinterpret_cast<void***>(self->rState);
     typedef void (*Fn20)(void*, void*);
     Fn20 fn20 = reinterpret_cast<Fn20>(vt2[4]);
-    fn20(self->rState, &self->unk20);
+    fn20(self->rState, &self->Orientation);
     self->fTargetSpeed = afTargetSpeed;
     self->fDistanceToGoal = afDistanceToGoal;
     return self;
@@ -580,7 +580,7 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 {
 	this->IMovementPlayIdleResult::~IMovementPlayIdleResult();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -601,7 +601,7 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -622,7 +622,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -643,7 +643,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

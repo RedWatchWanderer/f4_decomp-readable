@@ -9,19 +9,13 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include "shared/BGSObjectInstance.h"
 #include "BSFixedString.h"
 #include "shared/BGSEquipIndex.h"
 #include "NiPointer.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140ec6e40 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)

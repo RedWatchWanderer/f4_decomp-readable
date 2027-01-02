@@ -297,11 +297,6 @@ class HandleManager;
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -563,11 +558,6 @@ class HandleManager;
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

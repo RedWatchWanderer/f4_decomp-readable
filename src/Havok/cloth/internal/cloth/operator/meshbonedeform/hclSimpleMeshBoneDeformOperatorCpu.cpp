@@ -70,13 +70,13 @@ struct TargetBone {
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t m_positions_m_numElements;
     uint32_t unk1c;
     uint32_t unk20;
     uint32_t unk24;
     uint32_t unk28;
     uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct BoneSource {
@@ -106,11 +106,11 @@ uint8_t* hclSimpleMeshBoneDeformOperator_spuSupported(SimpleMeshBoneDeformOperat
     int32_t index = self->m_inputBufferIdx;
     TargetBone** bones = source->m_buffers_m_data;
     TargetBone* bone = bones[index];
-    if (bone->unk18 > 0x400u) {
+    if (bone->m_positions_m_numElements > 0x400u) {
         *out = 0;
         return out;
     }
-    *out = (uint8_t)(bone->unk30 <= 0x400u);
+    *out = (uint8_t)(bone->m_triangles_m_numElements <= 0x400u);
     return out;
 }
 

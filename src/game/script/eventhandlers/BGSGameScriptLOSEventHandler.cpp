@@ -11,6 +11,7 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSStringT.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
@@ -386,7 +387,7 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 
         BSTArray_ConditionalRemove_lambda_2dc86873(pArray, &predicate, true);
         if (!bfound) {
-            LOSDirectEventData* pNew = (LOSDirectEventData*)MemoryManager::Instance().Allocate(0x40, 0, false);
+            LOSDirectEventData* pNew = (LOSDirectEventData*)operator new(0x40);
             LOSEventData* pEvent =
                 pNew != nullptr
                     ? GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(pNew, apObject, aViewer, aTarget, aeType, asSourceNode, asTargetNode)
@@ -844,12 +845,7 @@ bool LOSDirectEventData::Update(bool& arPerformedLOSCheck, const BSScript::IObje
 
 // @f4 0x141331d80  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:563
 namespace ns_GameScript_Internal_LOSDirectEventData_PreSave {
-// The save string table.  src: PC_PDB_2019
-class WritableStringTable
-{
-public:
-    void AddToStringTable(BSFixedString const& str);
-};
+class WritableStringTable;
 
 // The save/load interface.  src: PC_PDB_2019
 class IVMSaveLoadInterface
@@ -895,10 +891,7 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 // @f4 0x141331de0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:575
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
 
-struct WritableStringTable
-{
-    uint64_t spStringTable;
-};
+struct WritableStringTable;
 
 struct IVMSaveLoadInterface
 {
@@ -3234,7 +3227,7 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -3261,7 +3254,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3287,7 +3280,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3313,7 +3306,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3337,7 +3330,7 @@ NamedValue* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda
     BSScript_ICachedErrorMessage_dtor(object);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3363,7 +3356,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3389,7 +3382,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3413,7 +3406,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR(ui
     vftable = std_Func_base_vftable_Object_TESObjectREFR;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3476,7 +3469,7 @@ void* GameScript_Internal_LOSDetectionEventData_scalar_deleting_dtor(void* objec
 {
     GameScript_Internal_LOSEventData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3504,7 +3497,7 @@ void* GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor(LOSDirectEvent
     GameScript_Internal_LOSEventData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3522,7 +3515,7 @@ void* GameScript_Internal_LOSEventData_scalar_deleting_dtor(void* apArg1, int ap
     GameScript_Internal_LOSEventData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3567,7 +3560,7 @@ void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, i
     BSTSingletonSDMBase_pinstanceS_LOSEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -129,6 +129,7 @@
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
 #include "shared/bscoremath.h"
+#include "types/BGSSaveGameBuffer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace QuestStatus { struct Event; }
@@ -707,13 +708,13 @@ struct TESQuest
     virtual void GetChild();
     virtual void* QConditions();
     uint8_t pad8[0x30];
-    unsigned char m38; // +0x38
+    unsigned char InstanceDataA; // +0x38
     uint8_t pad39[0xaf];
-    unsigned char me8; // +0xe8
+    unsigned char cSWFFile; // +0xe8
     uint8_t pade9[0x17];
-    unsigned char m100; // +0x100
+    unsigned char m_listStages; // +0x100
     uint8_t pad101[0x17];
-    unsigned char m118; // +0x118
+    unsigned char m_listObjectives; // +0x118
     uint8_t pad119[0x1f];
     void* StageTable_pTableA; // +0x138
     int StageTable_uiSize; // +0x140
@@ -727,7 +728,7 @@ struct TESQuest
     int ObjectiveTable_uiAvail; // +0x168
     int ObjectiveTable_uiLastFree; // +0x16c
     uint8_t pad170[0x28];
-    unsigned char m198; // +0x198
+    unsigned char StoryManagerConditions; // +0x198
     uint8_t pad199[0x10f];
     Object2* pTextGlobalA; // +0x2a8
     uint8_t pad2b0[0x18];
@@ -766,15 +767,15 @@ void TESQuest_ClearData(TESQuest* apArg1)
 {
     void* result = apArg1->QConditions();
     TESCondition_ClearAllConditionItems(result);
-    TESCondition_ClearAllConditionItems(&apArg1->m198);
-    ClearArray_TESQuestStage_BSTArrayHeapAllocator(&apArg1->m100, 1);
+    TESCondition_ClearAllConditionItems(&apArg1->StoryManagerConditions);
+    ClearArray_TESQuestStage_BSTArrayHeapAllocator(&apArg1->m_listStages, 1);
     if (apArg1->StageTable_pTableA != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
     {
         BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(apArg1->StageTable_pTableA, apArg1->StageTable_uiSize);
         apArg1->StageTable_uiAvail = apArg1->StageTable_uiSize;
         apArg1->StageTable_uiLastFree = apArg1->StageTable_uiSize - 1;
     }
-    ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(&apArg1->m118, 1);
+    ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(&apArg1->m_listObjectives, 1);
     if (apArg1->ObjectiveTable_pTableA != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
     {
         BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(apArg1->ObjectiveTable_pTableA, apArg1->ObjectiveTable_uiSize);
@@ -805,7 +806,7 @@ void TESQuest_ClearData(TESQuest* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->me8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->cSWFFile, BSFixedString_QEmptyString_empty);
     void* value22 = apArg1->pStartEventData;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -815,7 +816,7 @@ void TESQuest_ClearData(TESQuest* apArg1)
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value22, 0);
     apArg1->pStartEventData = 0;
-    ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(&apArg1->m38, 1);
+    ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(&apArg1->InstanceDataA, 1);
 }
 }   // namespace ns_TESQuest_ClearData
 
@@ -1543,10 +1544,7 @@ struct BSTTuple {
 
 template <class Key, class Value>
 class BSTHashMap {
-    struct Entry {
-        BSTTuple<Key, Value> value;
-        Entry* next;
-    };
+    struct Entry;
 
     unsigned int size;
     unsigned int freeCount;
@@ -5872,10 +5870,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void TESQuest_ForEachAliasedRef_lambda_cd9b20f1(void* self, void* args);
 
-struct TESQuest {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
+class TESQuest;
 
 extern "C" uint32_t TESQuest_GetFormIDAliasID(TESQuest* self, uint32_t aiFormID)
 {
@@ -7102,14 +7097,6 @@ enum DIALOGUE_TYPE
 {
 };
 
-// src: PC_PDB_2019
-struct DIALOGUE_DATA
-{
-    uint8_t cFlags;             // 00
-    uint8_t type;              // 01
-    uint16_t iSubtype;          // 02
-};
-
 // One entry of the dialogue subtype table.  src: reasoned name
 struct DialogueSubtypeInfo
 {
@@ -7397,14 +7384,6 @@ struct BranchTopicsHashMap
 // src: PC_PDB_2019
 enum DIALOGUE_TYPE
 {
-};
-
-// src: PC_PDB_2019
-struct DIALOGUE_DATA
-{
-    uint8_t cFlags;             // 00
-    uint8_t type;              // 01
-    uint16_t iSubtype;          // 02
 };
 
 // src: PC_PDB_2019
@@ -9273,10 +9252,7 @@ struct BSTTuple {
 // src: reasoned names for the scatter table's allocation and bucket state
 template <class Key, class Value>
 struct BSTHashMap {
-    struct Entry {
-        BSTTuple<Key, Value> value;
-        Entry* next;
-    };
+    struct Entry;
 
     uintptr_t tableState;
     uint32_t allocatorState;
@@ -10135,12 +10111,12 @@ uint32_t TESQuest_lambda_cfce8604_operator_call(uint64_t self, uint64_t uiformID
     BGSSaveGameBuffer_SaveFormID(value231, *reinterpret_cast<const uint32_t*>(uiformID), 0);
     const uint32_t value371 = *reinterpret_cast<const uint32_t*>(uireservecount);
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(value421 + 0x14);
+    const uint32_t value451 = reinterpret_cast<BGSSaveGameBuffer*>(value421)->iBufferPosition;
     const uint32_t value511 = *reinterpret_cast<const uint32_t*>(value421 + 0x10);
     if (!((value451 + 4) <= value511)) {
         BGSSaveGameBuffer_ExpandBuffer(value421, (value451 + 4));
     }
-    const uint32_t value661 = *reinterpret_cast<const uint32_t*>(value421 + 0x14);
+    const uint32_t value661 = reinterpret_cast<BGSSaveGameBuffer*>(value421)->iBufferPosition;
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value421 + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value661) + value691) = value371;
     *reinterpret_cast<uint32_t*>(value421 + 0x14) = (value451 + 4);
@@ -10605,6 +10581,12 @@ uint32_t TESQuest_lambda_4b461259_helper_func_cdecl(void* apScene)
 
 // @f4 0x1405e46c0  shared/tesforms/character/TESQuest.cpp:6729
 namespace ns_TESQuest_lambda_d90fba81_operator_call {
+struct PlayerCharacter
+{
+    char pad0[0xD70];
+    void* pAllowDialogueCameraScene; // +0xD70
+};
+
 extern "C" void TESDataHandler_ReleaseForm(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class PlayerCharacter;
@@ -10623,8 +10605,8 @@ extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* apScene, 
         TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
         apScene->pParentQuest = nullptr;
         void* rax = pPlayer;
-        if (rax != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) == apScene) {
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) = nullptr;
+        if (rax != nullptr && reinterpret_cast<PlayerCharacter*>(rax)->pAllowDialogueCameraScene == apScene) {
+            reinterpret_cast<PlayerCharacter*>(rax)->pAllowDialogueCameraScene = nullptr;
         }
         delete reinterpret_cast<BGSScene*>(apScene);
         *abRemove = 1;
@@ -14677,11 +14659,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-struct DIALOGUE_DATA {
-    uint8_t cFlags;
-    uint8_t type;
-    uint16_t iSubtype;
-};
 class TESTopic {
 public:
     uint8_t storage[0x30];
@@ -16693,14 +16670,6 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
 // @f4 0x1405e9df0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor {
 struct BSTScatterTableDefaultKVStorage {};
-
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;  // src: reasoned name
-};
 
 // src: RTTI. Field names describe dialogue topic data.
 class TESTopic : public TESForm, public TESFullName {

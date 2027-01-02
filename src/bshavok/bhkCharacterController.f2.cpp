@@ -641,22 +641,22 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 struct bhkCharacterController_IntegrateStep_Struct {
     void* vtable;
     uint8_t unk08[0x150];
-    float unk158;
+    float StepInfo_m_deltaTime;
     uint8_t unk15c[0x24];
-    __m128 unk180;
+    __m128 VelocityMod;
     uint8_t unk190[0x178];
-    float unk308;
+    float fVelocityTime;
 };
 
 extern "C" void bhkCharacterController_IntegrateStep(bhkCharacterController_IntegrateStep_Struct* self)
 {
-    float value = self->unk308;
+    float value = self->fVelocityTime;
     if (value > 0.0f) {
-        value -= self->unk158;
-        self->unk308 = value;
+        value -= self->StepInfo_m_deltaTime;
+        self->fVelocityTime = value;
         if (value <= 0.0f) {
-            self->unk308 = 0.0f;
-            self->unk180 = _mm_setzero_ps();
+            self->fVelocityTime = 0.0f;
+            self->VelocityMod = _mm_setzero_ps();
         }
     }
     void** vtable = *reinterpret_cast<void***>(self);

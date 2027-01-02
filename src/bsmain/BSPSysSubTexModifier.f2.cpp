@@ -48,6 +48,14 @@ bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* pkObject)
 }
 
 // @f4 0x141cfdfa0  bsmain/BSPSysSubTexModifier.cpp:55
+struct NiPSysData
+{
+    char pad0[0x14];
+    unsigned short m_usActive; // +0x14
+    char pad16[0x5A];
+    __int64 m_pucTextureIndices; // +0x70
+};
+
 struct Elem141cf {
     char pad0[0xc];
     float m0c;
@@ -78,9 +86,9 @@ unsigned char BSPSysSubTexModifier_Update(__int64 self, __int64 a1, __int64 pkDa
     float v1067;
     float v1073;
     unsigned char v1074;
-    v1009 = *(__int64*)((char*)(pkData) + 112);
+    v1009 = reinterpret_cast<NiPSysData*>(pkData)->m_pucTextureIndices;
     if (v1009 != (__int64)0) {
-        v1004 = (unsigned int)(*(unsigned short*)((char*)(pkData) + 20));
+        v1004 = (unsigned int)(reinterpret_cast<NiPSysData*>(pkData)->m_usActive);
         if ((unsigned int)(v1004) != (unsigned int)0) {
             v1012 = (unsigned int)0;
             v1013 = (unsigned int)(v1004);

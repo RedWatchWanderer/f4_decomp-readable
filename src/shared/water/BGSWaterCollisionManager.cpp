@@ -49,6 +49,7 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407d66c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -705,7 +706,7 @@ struct BGSWaterCollisionManager {
 
 struct Entry {
     uint64_t unk00;
-    void* unk08;
+    void* pNext;
 };
 
 struct BGSWaterCollisionManager_BGSWaterUpdateI {
@@ -775,9 +776,9 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
     if (entries != 0) {
         uint32_t remaining = BGSWaterCollisionManager_FrameProcessedBodySet_uiSize;
         while (remaining--) {
-            if (entries->unk08 != 0) {
+            if (entries->pNext != 0) {
                 BSTScatterTableKernel_NoOpFunctor_hknpBodyId_BSTSetKeyValuePolicy(entries, entries);
-                entries->unk08 = 0;
+                entries->pNext = 0;
             }
             ++entries;
         }
@@ -2603,9 +2604,7 @@ void* BGSWaterCollisionManager_AutoWater_scalar_deleting_dtor(void* apArg1, int 
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor {
 // Forward declarations
 
-struct BGSWaterUpdateI { // src: PDB 1.10.155
-    // BSIntrusiveRefCounted base (vtable pointer at offset 0)
-};
+struct BGSWaterUpdateI;
 
 void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterUpdateI *this_ptr);
 
@@ -2614,7 +2613,7 @@ BGSWaterUpdateI *BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor(
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_dtor(this_ptr);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this_ptr, false);
+        operator delete(this_ptr);
     }
     return this_ptr;
 }
@@ -2652,7 +2651,7 @@ RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater*
     BSTArrayBase_dtor(&object->array);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+        operator delete((OwnedObject*)object);
     }
 
     return object;
@@ -2664,7 +2663,7 @@ namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class bhkPlaceableWater;
@@ -2698,7 +2697,7 @@ void* BGSWaterCollisionManager_bhkWaterfall_scalar_deleting_dtor(void* object, u
     BGSWaterCollisionManager_bhkWaterfall_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2949,13 +2948,7 @@ struct hknpBodyId
     uint32_t m_value;
 };
 
-struct ActionArray
-{
-    void* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiEffectiveSize;
-    uint32_t uiCount;
-};
+struct ActionArray;
 
 struct BSTSmallArray
 {

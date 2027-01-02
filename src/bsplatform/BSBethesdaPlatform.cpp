@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stdarg.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <chrono>
 #include "BSSpinLock.h"
@@ -1135,7 +1136,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_pair(size_t _Count)
@@ -2972,7 +2973,7 @@ void std_Tree_alloc_dtor_uint64(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_alloc_dtor_uint64
 
@@ -2982,7 +2983,7 @@ void std_Tree_buy_dtor_uint64(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_buy_dtor_uint64
 
@@ -2992,7 +2993,7 @@ void std_Tree_comp_dtor_uint64(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_comp_dtor_uint64
 
@@ -3209,7 +3210,7 @@ public:
     ~BSStringT() {
         T* pOld = pString;
         if (pOld) {
-            MemoryManager::Instance().Deallocate(pOld, false);
+            operator delete[](pOld);
             pString = 0;
         }
     }
@@ -3292,7 +3293,7 @@ struct BSStringT<CharT, N, DynamicMemoryManagementPol> : DynamicMemoryManagement
 		CharT* accountId = pString;
 		if (accountId != nullptr)
 		{
-			MemoryManager::Instance().Deallocate(accountId, false);
+			operator delete[](accountId);
 			pString = nullptr;
 		}
 	}
@@ -3674,7 +3675,7 @@ EventSink* EventSink::bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar
     vftable = bnet_BaseCallback_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3696,7 +3697,7 @@ Cls* Cls::bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_scalar_deleting_dto
 {
     vtbl = &bnet_BaseCallback_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3709,7 +3710,7 @@ extern uint8_t bnet_BaseCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult(void** self, uint32_t flags) {
@@ -3734,7 +3735,7 @@ BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deletin
     BSPlatform_BSBNetAccountManager_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3749,7 +3750,7 @@ void* BSPlatform_BSBethesdaPlatform_scalar_deleting_dtor(void* apArg1, int apArg
     BSPlatform_BSBethesdaPlatform_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3767,7 +3768,7 @@ BSCoreServicesManager* BSPlatform_BSCoreServicesManager_scalar_deleting_dtor(BSC
     object->BSPlatform_BSCoreServicesManager_dtor();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3782,7 +3783,7 @@ void* BSPlatform_BSCreationClubManager_scalar_deleting_dtor(void* apArg1, int ap
     BSPlatform_BSCreationClubManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3800,7 +3801,7 @@ void* BSPlatform_BSModsManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPlatform_BSModsManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3821,7 +3822,7 @@ BaseCallback* BaseCallback::BSPlatform_BSTerminatedCallback_scalar_deleting_dtor
     this->BaseCallback::~BaseCallback();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3835,7 +3836,7 @@ extern uint8_t bnet_BaseCallback_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4965,7 +4966,7 @@ struct NodeAllocator
 {
     static std__Tree_node* allocate(size_t count)
     {
-        void* memory = MemoryManager::Instance().Allocate(count * sizeof(std__Tree_node), 0, false);
+        void* memory = operator new(count * sizeof(std__Tree_node));
         if (memory == 0)
             std::_Xbad_alloc();
         return static_cast<std__Tree_node*>(memory);
@@ -5009,7 +5010,7 @@ std__Tree_node* std__Tree_buy::std_Tree_buy_Buynode0_uint64()
 namespace ns_std_Tree_Destroy_if_not_nil_uint64 {
 void std_Tree_Destroy_if_not_nil_uint64(void*, void* _Newnode)
 {
-    MemoryManager::Instance().Deallocate(_Newnode, false);
+    operator delete(_Newnode);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_uint64
 
@@ -5037,7 +5038,7 @@ void std_Tree_Erase_uint64(void* map, std__Tree_node* _Rootnode)
         do {
             std_Tree_Erase_uint64(map, node->_Right);
             node = node->_Left;
-            MemoryManager::Instance().Deallocate(last, false);
+            operator delete(last);
             last = node;
         } while (node->_Isnil == 0);
     }
@@ -5048,7 +5049,7 @@ void std_Tree_Erase_uint64(void* map, std__Tree_node* _Rootnode)
 namespace ns_std_Tree_alloc_Freeheadnode_uint64 {
 void std_Tree_alloc_Freeheadnode_uint64(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_uint64
 
@@ -5056,7 +5057,7 @@ void std_Tree_alloc_Freeheadnode_uint64(void*, void* _Pnode)
 namespace ns_std_Tree_buy_Freenode0_uint64 {
 void std_Tree_buy_Freenode0_uint64(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_uint64
 
@@ -6083,7 +6084,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -6121,7 +6122,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -6168,7 +6169,7 @@ extern "C" void std_Tree_clear_uint64(std__Tree* self)
 namespace ns_std_Wrap_alloc_deallocate_BSPlatform {
 void std_Wrap_alloc_deallocate_BSPlatform(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_BSPlatform
 
@@ -6176,7 +6177,7 @@ void std_Wrap_alloc_deallocate_BSPlatform(void*, void* _Ptr, unsigned __int64 _C
 namespace ns_std_allocator_deallocate_BSAsyncRequestBase {
 void std_allocator_deallocate_BSAsyncRequestBase(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_BSAsyncRequestBase
 
@@ -6271,7 +6272,6 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaP
 // @f4 0x14257c4b0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 struct std__Tree_node{std__Tree_node* _Left;std__Tree_node* _Parent;std__Tree_node* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{
@@ -6482,7 +6482,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBe
         _Color(_Fixnode) = _Black;  // ensure stopping node is black
     }
 
-    MemoryManager::Instance().Deallocate(_Erasednode,false);
+    operator delete(_Erasednode);
 
     if (0 < _Mysize)
         --_Mysize;

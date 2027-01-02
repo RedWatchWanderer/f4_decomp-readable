@@ -86,18 +86,6 @@ struct NiObjectBase {
     unsigned int nReserved;
 };
 
-struct BSTempEffect {
-    NiObjectBase base;
-    float fLifetime;          // 0x10
-    TESObjectCELL* pCell;              // 0x18
-    float fAge;               // 0x20
-    bool bInitialized;        // 0x24
-    unsigned char pad1[3];
-    unsigned int uiEffectID;  // 0x28
-    unsigned int pad2;        // 0x2c
-};
-
-
 // BSTempEffectWeaponBlood::Update  // src: PDB 1.10.155
 char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTimeDelta)
 {

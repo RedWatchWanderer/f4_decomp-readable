@@ -7,6 +7,7 @@
 #include "NiAVObject.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BaseExtraList.h"
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
@@ -257,8 +258,7 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
     }
     arFurniture.spExtraList->Remove(0x35);
     if (arFurniture.pInventoryList && arFurniture.pInventoryList->DataA.size) {
-        void* mem = MemoryManager::Instance().Allocate(sizeof(BGSObjectInstanceExtra), 0, false);
-        BGSObjectInstanceExtra* pfurnitureInstanceExtra = mem ? new(mem) BGSObjectInstanceExtra : 0;
+        BGSObjectInstanceExtra* pfurnitureInstanceExtra = new BGSObjectInstanceExtra;
         arFurniture.spExtraList->Add(pfurnitureInstanceExtra);
         BGSInventoryItem* ppreviewItem = 0;
         BGSInventoryItem::Stack* ppreviewStack = 0;

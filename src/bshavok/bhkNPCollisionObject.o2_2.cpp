@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AlwaysMatch.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/ScatterTable.h"
@@ -20,6 +20,12 @@
 
 // @f4 0x141d82040  bshavok/bhkNPCollisionObject.cpp:1185
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
+struct bhkPhysicsSystem
+{
+    char pad0[0x18];
+    void* spSystemInstance; // +0x18
+};
+
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" void* bhkNPCollisionObject_AccessBody(void* self);
 
@@ -41,7 +47,7 @@ struct Inner {
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_userData;
 };
 
 struct bhkNPCollisionObject {
@@ -55,10 +61,10 @@ struct bhkNPCollisionObject {
 extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(bhkNPCollisionObject* arColObj)
 {
     void* p = arColObj->spSystem;
-    if (p != nullptr && *(void**)((uint8_t*)p + 0x18) != nullptr) {
+    if (p != nullptr && reinterpret_cast<bhkPhysicsSystem*>(p)->spSystemInstance != nullptr) {
         if (bhkNPCollisionObject_GetBody(arColObj) != nullptr) {
             Inner* r = static_cast<Inner*>(bhkNPCollisionObject_AccessBody(arColObj));
-            r->unk88 = 0;
+            r->m_userData = 0;
         }
     }
     return BSContainer::Continue;
@@ -286,8 +292,8 @@ struct BSTScatterTableBase
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct NiRefObject
@@ -305,11 +311,11 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
     {
         for (uint32_t uisize = (uint32_t)apArg1->uiSize; uisize-- != 0;)
         {
-            if (pentry->m8 != zero)
+            if (pentry->pNext != zero)
             {
                 ((void (*)(void*, void*))aFunctor)(pentry, pentry);
-                NiRefObject* value = pentry->m0;
-                pentry->m8 = zero;
+                NiRefObject* value = pentry->Item;
+                pentry->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
@@ -324,7 +330,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(BSTScatterTableB
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -729,8 +735,8 @@ struct NiRefObject
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct BSTScatterTableBase
@@ -753,11 +759,11 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* 
     {
         for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            if (pTable->m8 != zero)
+            if (pTable->pNext != zero)
             {
                 BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(pTable, pTable);
-                NiRefObject* value = pTable->m0;
-                pTable->m8 = zero;
+                NiRefObject* value = pTable->Item;
+                pTable->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
@@ -770,7 +776,7 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(BSTScatterTableBase* 
             pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
         apArg1->pTable = zero;
         apArg1->uiLastFree = 0;
@@ -842,7 +848,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionOb
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -857,7 +863,7 @@ void* bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor(void* apAr
     bhkNPCollisionObjectUnlinked_LinkExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -872,7 +878,7 @@ void* bhkNPCollisionObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkNPCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -887,7 +893,7 @@ void* bhkNPCollisionObjectBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -902,7 +908,7 @@ void* bhkNPCollisionObjectUnlinked_scalar_deleting_dtor(void* apArg1, int apArg2
     bhkNPCollisionObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -915,7 +921,7 @@ void NiCollisionObject_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -937,5 +943,5 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 16;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }

@@ -47,22 +47,22 @@ struct Product
     uint8_t pad81[0x1f];
     unsigned char ma0; // +0xa0
     uint8_t pada1[0x10f];
-    unsigned char m1b0; // +0x1b0
+    unsigned char m_webPurifyKey; // +0x1b0
     uint8_t pad1b1[0x37];
-    unsigned char m1e8; // +0x1e8
+    unsigned char m_oauthClientId; // +0x1e8
     uint8_t pad1e9[0x10f];
-    unsigned char m2f8; // +0x2f8
+    unsigned char m_applicationId; // +0x2f8
     uint8_t pad2f9[0x37];
-    unsigned char m330; // +0x330
+    unsigned char m_notificationsProductId; // +0x330
     uint8_t pad331[0x10f];
-    unsigned char m440; // +0x440
+    unsigned char m_gspApiKey; // +0x440
     uint8_t pad441[0x37];
-    unsigned char m478; // +0x478
+    unsigned char m_bnetKey; // +0x478
     uint8_t pad479[0x10f];
     unsigned char m588; // +0x588
     uint8_t pad589[0x7];
     void* m590; // +0x590
-    unsigned char m598; // +0x598
+    unsigned char m_loggingSecretKey; // +0x598
     uint8_t pad599[0x97];
     int m630; // +0x630
     unsigned char m634; // +0x634
@@ -73,32 +73,32 @@ struct Object2
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
     uint8_t pad81[0x27];
-    void* ma8; // +0xa8
+    void* m_beamKey_m_length; // +0xa8
     unsigned char mb0; // +0xb0
     uint8_t padb1[0x107];
-    void* m1b8; // +0x1b8
+    void* m_webPurifyKey_m_length; // +0x1b8
     unsigned char m1c0; // +0x1c0
     uint8_t pad1c1[0x2f];
-    void* m1f0; // +0x1f0
+    void* m_oauthClientId_m_length; // +0x1f0
     unsigned char m1f8; // +0x1f8
     uint8_t pad1f9[0x107];
-    void* m300; // +0x300
+    void* m_applicationId_m_length; // +0x300
     unsigned char m308; // +0x308
     uint8_t pad309[0x2f];
-    void* m338; // +0x338
+    void* m_notificationsProductId_m_length; // +0x338
     unsigned char m340; // +0x340
     uint8_t pad341[0x107];
-    void* m448; // +0x448
+    void* m_gspApiKey_m_length; // +0x448
     unsigned char m450; // +0x450
     uint8_t pad451[0x2f];
-    void* m480; // +0x480
+    void* m_bnetKey_m_length; // +0x480
     unsigned char m488; // +0x488
     uint8_t pad489[0xff];
     unsigned char m588; // +0x588
     uint8_t pad589[0x7];
     void* m590; // +0x590
     uint8_t pad598[0x8];
-    void* m5a0; // +0x5a0
+    void* m_loggingSecretKey_m_length; // +0x5a0
     unsigned char m5a8; // +0x5a8
     uint8_t pad5a9[0x87];
     int m630; // +0x630
@@ -173,37 +173,37 @@ Product::Product(Object2* other)
     Object3* sub = (Object3*)&this->ma0;
     sub->m8 = 0;
     sub->m10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub, &other->mb0, other->ma8);
-    Object4* sub2 = (Object4*)&this->m1b0;
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub, &other->mb0, other->m_beamKey_m_length);
+    Object4* sub2 = (Object4*)&this->m_webPurifyKey;
     sub2->m8 = 0;
     sub2->m10 = 0;
-    bnet_impl_detail_FixedString_Append_33_0_uint64(sub2, &other->m1c0, other->m1b8);
-    Object5* sub3 = (Object5*)&this->m1e8;
+    bnet_impl_detail_FixedString_Append_33_0_uint64(sub2, &other->m1c0, other->m_webPurifyKey_m_length);
+    Object5* sub3 = (Object5*)&this->m_oauthClientId;
     sub3->m8 = 0;
     sub3->m10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub3, &other->m1f8, other->m1f0);
-    Object6* sub4 = (Object6*)&this->m2f8;
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub3, &other->m1f8, other->m_oauthClientId_m_length);
+    Object6* sub4 = (Object6*)&this->m_applicationId;
     sub4->m8 = 0;
     sub4->m10 = 0;
-    bnet_impl_detail_FixedString_Append_37_0(sub4, &other->m308, other->m300);
-    Object7* sub5 = (Object7*)&this->m330;
+    bnet_impl_detail_FixedString_Append_37_0(sub4, &other->m308, other->m_applicationId_m_length);
+    Object7* sub5 = (Object7*)&this->m_notificationsProductId;
     sub5->m8 = 0;
     sub5->m10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub5, &other->m340, other->m338);
-    Object8* sub6 = (Object8*)&this->m440;
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub5, &other->m340, other->m_notificationsProductId_m_length);
+    Object8* sub6 = (Object8*)&this->m_gspApiKey;
     sub6->m8 = 0;
     sub6->m10 = 0;
-    bnet_impl_detail_FixedString_Append_33_0_uint64(sub6, &other->m450, other->m448);
-    Object9* sub7 = (Object9*)&this->m478;
+    bnet_impl_detail_FixedString_Append_33_0_uint64(sub6, &other->m450, other->m_gspApiKey_m_length);
+    Object9* sub7 = (Object9*)&this->m_bnetKey;
     sub7->m8 = 0;
     sub7->m10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub7, &other->m488, other->m480);
+    bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(sub7, &other->m488, other->m_bnetKey_m_length);
     this->m588 = other->m588;
     this->m590 = other->m590;
-    Object10* sub8 = (Object10*)&this->m598;
+    Object10* sub8 = (Object10*)&this->m_loggingSecretKey;
     sub8->m8 = 0;
     sub8->m10 = 0;
-    bnet_impl_detail_FixedString_Append_129_0_uint64(sub8, &other->m5a8, other->m5a0);
+    bnet_impl_detail_FixedString_Append_129_0_uint64(sub8, &other->m5a8, other->m_loggingSecretKey_m_length);
     this->m630 = other->m630;
     this->m634 = other->m634;
     bnet_impl_StringUtil_SafeCopy_char(other, this, 0x80);

@@ -13,7 +13,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include "NiObject.h"
@@ -130,12 +130,6 @@ void TESObjectCELL_QueueAttachChild(TESObjectREFR* apRef, NiNode* apParent, bool
 namespace ns_TESObjectCELL_UnqueueAttachChild {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
-
-class Object
-{
-public:
-    virtual void Slot0();
-};
 
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object);
 
@@ -826,9 +820,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSSimpleList<RefHandle> RefList;
 struct RefNode : RefList {
-    static void *operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static RefList MakeNode(const RefHandle &handle) {
         RefList value = { handle, 0 };
         return value;
@@ -1146,8 +1137,6 @@ class BSSimpleListT {
 public:
     BSSimpleListT() : m_item(), m_pkNext(0) {}
     BSSimpleListT(const T& aItem) : m_item(aItem), m_pkNext(0) {}
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     bool IsEmpty() const { return !m_item; }
     __forceinline void AddHeadIfValid(const T& aItem)
@@ -1862,11 +1851,6 @@ enum ENUM_FORM_ID {
 };
 
 
-class BSFixedStringCS {
-    BSStringPool::Entry* pData;
-};
-
-
 class TESFullName : public BaseFormComponent {
     BGSLocalizedString strFullName;
 };
@@ -2479,8 +2463,6 @@ class NiObject
 {
 public:
     virtual ~NiObject();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

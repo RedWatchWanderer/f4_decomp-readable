@@ -1,6 +1,7 @@
 // Functions of bsshader/BSLightingShaderPropertyUShortController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <xmmintrin.h>
 #include <new>
@@ -463,7 +464,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSLightingShaderPropertyUShortController_scalar_deleting_dtor(void** self, uint32_t flags) {

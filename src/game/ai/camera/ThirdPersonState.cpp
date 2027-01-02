@@ -1271,17 +1271,25 @@ void ThirdPersonState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_ThirdPersonState_SaveGame
 
 // @f4 0x1412529a0  game/ai/camera/ThirdPersonState.cpp:1257
+struct ThirdPersonState
+{
+    char pad0[0x60];
+    uint32_t TargetShoulderOffset_x; // +0x60
+    char pad64[0x84];
+    uint32_t fTargetZoomOffset; // +0xE8
+};
+
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
 void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    *reinterpret_cast<uint32_t*>(self + 0x6c) = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    *reinterpret_cast<uint32_t*>(self + 0x6c) = reinterpret_cast<ThirdPersonState*>(self)->TargetShoulderOffset_x;
     *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(self + 0x64);
     *reinterpret_cast<uint32_t*>(self + 0x74) = *reinterpret_cast<const uint32_t*>(self + 0x68);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xe8, 4, 4);
-    *reinterpret_cast<uint32_t*>(self + 0xec) = *reinterpret_cast<const uint32_t*>(self + 0xe8);
+    *reinterpret_cast<uint32_t*>(self + 0xec) = reinterpret_cast<ThirdPersonState*>(self)->fTargetZoomOffset;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);
@@ -1291,6 +1299,22 @@ void ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 
 // @f4 0x141252a90  game/ai/camera/ThirdPersonState.cpp:1273
 namespace ns_ThirdPersonState_Revert {
+struct ThirdPersonState
+{
+    char pad0[0x38];
+    uint32_t AnimationRotation_m_fW; // +0x38
+    char pad3C[0x84];
+    uint64_t FreeRotation; // +0xC0
+    char padC8[0x18];
+    uint64_t spAnimatedBone; // +0xE0
+    char padE8[0x20];
+    uint64_t _StartTogglePOVFreeRot; // +0x108
+    char pad110[0xC];
+    uint32_t fAnimationBlendDirection; // +0x11C
+    char pad120[0xF];
+    uint8_t bWasUsingScreenSpaceLastFrame; // +0x12F
+};
+
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -1322,6 +1346,7 @@ void ThirdPersonState_Revert(__int64 a0)
     ((fields::ThirdPersonState *)a0)->Translation_x = NiPoint3_ZERO;
     startRot[1] = 0x7f7fffff;
     __int64 self = a0;
+    ThirdPersonState* pThirdPersonState = reinterpret_cast<ThirdPersonState*>(self);
     ((fields::ThirdPersonState *)a0)->Translation_y = NiPoint3_ZERO_y;
     ((fields::ThirdPersonState *)a0)->Translation_z = NiPoint3_ZERO_z;
 
@@ -1342,18 +1367,18 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->fPitchZoomOffset = (uint32_t)zero;
     *(uint64_t*)(a0 + 0xe8) = zero;
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->fZoomChange = 0x7f7fffff;
-    *(uint64_t*)(a0 + 0x108) = rotPair;
+    reinterpret_cast<ThirdPersonState*>(a0)->_StartTogglePOVFreeRot = rotPair;
 
     uint64_t freeRot = *(uint64_t*)NiPoint2_ZERO;
     *(uint32_t*)(a0 + 0x128) = 1;
     *(uint32_t *)&((fields::ThirdPersonState *)a0)->fSavedZoomOffset = (uint32_t)zero;
-    *(uint64_t*)(a0 + 0xc0) = freeRot;
+    reinterpret_cast<ThirdPersonState*>(a0)->FreeRotation = freeRot;
     *(uint8_t *)&((fields::ThirdPersonState *)a0)->bAnimatorMode = (uint8_t)zero;
 
     void* bone = *&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
     if (bone)
     {
-        *(uint64_t*)(self + 0xe0) = zero;
+        pThirdPersonState->spAnimatedBone = zero;
         ((NiRefObject *)bone)->DecRefCount();
     }
 
@@ -1366,7 +1391,7 @@ void ThirdPersonState_Revert(__int64 a0)
 
     BSFixedString_operator_assign((uint8_t*)self + 0xc8, BSFixedString_QEmptyString_empty);
 
-    *(uint32_t*)(self + 0x38) = (uint32_t)NiQuaternion_IDENTITY;
+    pThirdPersonState->AnimationRotation_m_fW = (uint32_t)NiQuaternion_IDENTITY;
     *(uint32_t*)(self + 0x3c) = (uint32_t)NiQuaternion_IDENTITY_m_fX;
     *(uint32_t*)(self + 0x40) = (uint32_t)NiQuaternion_IDENTITY_m_fY;
     *(uint32_t*)(self + 0x44) = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
@@ -1375,8 +1400,8 @@ void ThirdPersonState_Revert(__int64 a0)
     ((float*)(self + 0x80))[0] = NiPoint3_ZERO_z;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *(uint32_t*)(self + 0x118) = (uint32_t)zero;
-    *(uint32_t*)(self + 0x11c) = 0x3f800000;
-    *(uint8_t*)(self + 0x12f) = (uint8_t)zero;
+    pThirdPersonState->fAnimationBlendDirection = 0x3f800000;
+    pThirdPersonState->bWasUsingScreenSpaceLastFrame = (uint8_t)zero;
     *(uint64_t*)(self + 0x110) = 0x7f7fffff;
     ((float*)(self + 0x54))[0] = NiPoint3_ZERO;
     ((float*)(self + 0x58))[0] = NiPoint3_ZERO_y;

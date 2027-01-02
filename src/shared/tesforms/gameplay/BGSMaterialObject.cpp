@@ -10,6 +10,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/RefBase.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
@@ -625,7 +626,7 @@ void BGSMaterialObject_FILE_DATA_dtor(const FILE_DATA* storage)
 {
     void* block = storage->pBuffer;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 }   // namespace ns_BGSMaterialObject_FILE_DATA_dtor
 
@@ -736,7 +737,7 @@ BGSMaterialObjectFormFactory* BGSMaterialObjectFormFactory_DeletingDestructor(BG
     IFormFactory_UnregisterFormFactory(0x82);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -754,7 +755,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialObject(void* object, uint32_t 
     IFormFactory_UnregisterFormFactory(130);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -769,7 +770,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiProperty_scalar_deleting_dtor(layout::NiPointer_NiProperty* self, uint32_t flags) {
@@ -793,7 +794,7 @@ void* BGSMaterialObject_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMaterialObject_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -814,7 +815,7 @@ BSMaterialObject* BSMaterialObject_scalar_deleting_dtor(BSMaterialObject* self, 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -913,7 +914,7 @@ BGSMaterialObject* BGSMaterialObject_ctor(void* memory);
 BGSMaterialObject* ConcreteFormFactory_BGSMaterialObject_130_Create()
 {
     const size_t materialObjectSize = 0xb8;
-    void* memory = MemoryManager::Instance().Allocate(materialObjectSize, 0, false);
+    void* memory = operator new(materialObjectSize);
     return memory ? BGSMaterialObject_ctor(memory) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_Create
@@ -938,7 +939,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(BS
     {
         void* block = ploc->pBuffer;
 
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         ++ploc;
     }
 }

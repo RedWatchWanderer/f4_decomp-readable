@@ -9,7 +9,7 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -1244,10 +1244,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

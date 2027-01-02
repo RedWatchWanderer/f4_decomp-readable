@@ -51,7 +51,6 @@ struct GraphHolderMethods {
   bool (*GetAnimationGraphManager)(IAnimationGraphManagerHolder *, GraphPointer<BSAnimationGraphManager> &);
 };
 
-enum BIPED_OBJECT { kFirst, kLast = 43 };
 struct BIPOBJECT {
   char equipment[0x40];
   IAnimationGraphManagerHolder *spObjectGraphManager;

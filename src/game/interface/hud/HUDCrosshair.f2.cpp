@@ -221,7 +221,7 @@ extern "C" float fCrosshairAlphaPercent_uValue_str;
 
 struct HUDCrosshair {
     uint8_t unk00[0xf8];
-    uint8_t unk_f8[0x530];
+    uint8_t CrosshairBase_mc[0x530];
     float CrosshairAlphaPercent;
 };
 
@@ -240,7 +240,7 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair* self)
     }
     self->CrosshairAlphaPercent = xmm0;
     uint8_t displayInfo[0x1d0];
-    BSGFxDisplayObjectScopedUpdate_ctor(displayInfo, &self->unk_f8);
+    BSGFxDisplayObjectScopedUpdate_ctor(displayInfo, &self->CrosshairBase_mc);
     BSGFxDisplayObjectScopedUpdate_SetAlpha(displayInfo, self->CrosshairAlphaPercent);
     BSGFxDisplayObjectScopedUpdate_dtor(displayInfo);
 }

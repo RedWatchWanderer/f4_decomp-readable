@@ -24,6 +24,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "Setting.h"
@@ -121,13 +122,6 @@ class TESBoundObject : public TESObject {
 
 class TESFullName : public BaseFormComponent { BGSLocalizedString uiUnknown08; /* meaning unknown */ };
 namespace BSResource { struct ID; }
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 
 class TESBoundAnimObject : public TESBoundObject {};
 class TESMagicCasterForm {};
@@ -607,15 +601,6 @@ public:
     unsigned char cFlags;              // 0x24
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void unknown28(); virtual void unknown30();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName() const;   // slot 8
-    void* pName;
-};
 class TESKey : public TESBoundObject, public TESFullName {};
 struct REFR_LOCK
 {
@@ -1220,11 +1205,7 @@ public:
     TESForm* pObjectReference;
 };
 
-class TaskQueueInterface
-{
-public:
-    void QueueAlertActorsToDoorOpen(TESObjectREFR* apDoor);
-};
+class TaskQueueInterface;
 
 class IFadeDoneCallback;
 
@@ -3006,7 +2987,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

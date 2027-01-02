@@ -348,7 +348,6 @@ struct BIPOBJECT {
   TESModel *pPart;
   char tail[0x58 - 0x28];
 };
-enum BIPED_OBJECT { BO_NONE = -1 };
 struct ExtraDataFinder {
   NiExtraData **pparentextra;
 };
@@ -365,7 +364,6 @@ public:
   unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 
-enum WEAPON_TYPE {};
 extern const BSFixedString &WeaponUtils_GetWeaponBoneName(WEAPON_TYPE aeType);
 extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *apScene, const BSFixedString &aName, bool bTestScenegraph, bool abDefer);
 extern BIPED_OBJECT TESObjectREFR_GetShieldObject(TESObjectREFR *self);

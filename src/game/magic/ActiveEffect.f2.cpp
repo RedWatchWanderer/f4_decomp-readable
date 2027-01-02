@@ -608,7 +608,7 @@ class EffectItem
 public:
     uint64_t unk00;
     uint64_t unk08;
-    EffectSetting* unk10;
+    EffectSetting* pEffectSetting;
 };
 
 // src: RTTI - ActiveEffect.
@@ -668,7 +668,7 @@ void ActiveEffect::OnAdd()
     unsigned int kind = unk48->GetSpellType();
     bool bpermanent = (kind == 1 || kind == 4 || kind == 10)
         || (bcasterMaintained && (unk48->GetDelivery() != 0 || 0.0f == unk7C))
-        || (((unsigned char)(unk50->unk10->unk70 >> 0x19) & 1) != 0);
+        || (((unsigned char)(unk50->pEffectSetting->unk70 >> 0x19) & 1) != 0);
 
     if (bcasterMaintained)
         unk84 |= 0x2000;

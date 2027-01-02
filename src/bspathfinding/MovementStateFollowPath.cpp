@@ -19,7 +19,7 @@
 #include "shared/MovementAgent.h"
 #include "NiPoint3A.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryTweener.h"
 
@@ -875,7 +875,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementStateFollowPath_ScalarDe
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -898,7 +898,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -921,7 +921,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -944,7 +944,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementStateFollowPath_ScalarDele
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -958,7 +958,7 @@ void* MovementStateFollowPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementStateFollowPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -985,7 +985,7 @@ void MovementAgent_ctor(MovementStateFollowPath* object);
 // src: RTTI (allocates and constructs a MovementStateFollowPath)
 MovementStateFollowPath* CreateMovementStateFollowPath()
 {
-    MovementStateFollowPath* object = static_cast<MovementStateFollowPath*>(MemoryManager::Instance().Allocate(sizeof(MovementStateFollowPath), 0, false));
+    MovementStateFollowPath* object = static_cast<MovementStateFollowPath*>(operator new(sizeof(MovementStateFollowPath)));
     if (object) {
         MovementAgent_ctor(object);
         object->pRegisterInterface = 0;

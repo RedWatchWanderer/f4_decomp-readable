@@ -2292,12 +2292,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2351,9 +2346,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2467,9 +2459,6 @@ protected:
 public:
     UInt16      Flags;
 };
-class RenderNotify
-{
-};
 class EntryRef
 {
     EntryPage* pPage;
@@ -2550,9 +2539,6 @@ typedef Matrix2x4<float> Matrix2F;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
@@ -2569,9 +2555,6 @@ public:
 }}
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
 class MeshProvider
 {
 };

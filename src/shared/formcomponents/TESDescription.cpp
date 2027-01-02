@@ -17,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
@@ -87,6 +88,12 @@ void TESDescription::Get(BSString* arOutString, TESForm* apForm)
 
 // @f4 0x14014fb50  shared/formcomponents/TESDescription.cpp:186
 namespace ns_TESDescription_GetDescriptionFormatted {
+struct TESDataHandler
+{
+    char pad0[0x1010];
+    unsigned char bLoadingFiles; // +0x1010
+};
+
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESDescription_RTTI_Type_Descriptor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -113,7 +120,7 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
     *(__int64*)((char*)((__int64)&func)) = v1005;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *(int*)((char*)((__int64)&func) + 8) = (int)((unsigned int)(v1005));
-    if (*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
+    if (reinterpret_cast<TESDataHandler*>(v1003)->bLoadingFiles == (unsigned char)(v1005)) {
         v1007 = apForm;
         if (v1007 == (__int64)0) {
             v1009 = (__int64)TESDescription_RTTI_Type_Descriptor;
@@ -283,7 +290,7 @@ void DescriptionReplaceTagsFunc_dtor(DescriptionReplaceTagsFunc* apArg1)
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete[](obj);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -330,7 +337,7 @@ BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

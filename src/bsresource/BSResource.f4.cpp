@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -746,12 +746,6 @@ void RegisterResourcePrefixes(const char* str, RegisterPrefixCtx* ctx) {
 
 // @f4 0x141b7fb70  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_lambda_b53adc36 {
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PDB 1.10.155 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
@@ -915,12 +909,6 @@ void BSResource_TraverseNameTextList_lambda_b53adc36(const char* apNameTextList,
 
 // @f4 0x141b7fcc0  bsresource/bsresourceutil.h:156
 namespace ns_BSResource_TraverseNameTextList_lambda_b84b2d7c {
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PDB 1.10.155 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no

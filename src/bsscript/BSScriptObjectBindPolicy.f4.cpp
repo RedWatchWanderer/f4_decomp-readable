@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -3200,10 +3201,7 @@ template <class T, class RefManager>
 class BSTSmartPointer;
 
 namespace BSScript {
-// src: PC_PDB_2019 (class name)
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 // src: PC_PDB_2019 (class name)
 class BoundScript {
@@ -3648,9 +3646,7 @@ namespace BSScript {
         };
     };
 
-    struct IHandleReaderWriter {
-        virtual ~IHandleReaderWriter();
-    };
+    struct IHandleReaderWriter;
 
     class BoundScript {
     public:
@@ -4438,6 +4434,18 @@ template void BoundScriptTable::ForEachImpl<BSScript::ObjBindPolicyInternal::Cop
 
 // @f4 0x1426e7a30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor {
+namespace BSScript
+{
+namespace ObjBindPolicyInternal
+{
+struct ClearBoundInfoFunctor
+{
+    char pad0[0x8];
+    unsigned __int64 kEmptyHandle; // +0x8
+};
+}
+}
+
 namespace BSScript {
 class BoundScript;
 }
@@ -4475,7 +4483,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                 --uisize;
                 if (v6[3] != 0) {
                     v3 = *v6;
-                    if (v3 != *(int64_t *)(aFunctor + 8)) {
+                    if (v3 != reinterpret_cast<BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor*>(aFunctor)->kEmptyHandle) {
                         MemoryContextScope ctx0(0x16);
                         (*(::BSScript::IVMObjectBindInterface **)aFunctor)->RemoveAllBoundObjects(v3);
                     }
@@ -4498,7 +4506,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
         }
         if (abFreeMemory) {
             oldTable = *(uint8_t **)(self + 0x20);
-            MemoryManager::Instance().Deallocate((void *)(oldTable), false);
+            ourFree((void *)(oldTable));
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

@@ -28,6 +28,7 @@
 #include <string.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ActorHandle.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -2066,11 +2067,7 @@ struct CombatCoverSearch
 };
 
 
-struct CombatPathingSearchArea
-{
-    int8_t pad0[16];
-    unsigned char m10;
-};
+class CombatPathingSearchArea;
 
 struct CombatPathingRequest
 {
@@ -2140,11 +2137,11 @@ class CombatCoverSearchResult;
 class CombatPathingSearchArea;
 struct CombatCoverSearch {
     uint8_t unk00[0x10];
-    uint8_t unk10[0x120];
+    uint8_t SearchData[0x120];
     CombatCoverSearchResult* pCoverSearchResult;
     uint8_t unk138[8];
     CombatPathingSearchArea* spSearchArea;
-    uint8_t unk148[4];
+    uint8_t eResult[4];
     float CoverLocation_x;
     float CoverLocation_y;
     float CoverLocation_z;
@@ -2160,10 +2157,10 @@ struct BGSSaveGameBuffer {
 extern "C" void CombatCoverSearch_SaveGame(CombatCoverSearch* self, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject(self);
-    CombatCoverSearchData_SaveGame(&self->unk10, apSaveGameBuffer);
+    CombatCoverSearchData_SaveGame(&self->SearchData, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->pCoverSearchResult);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, self->spSearchArea);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &self->unk148, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &self->eResult, 4, 4, 0);
 
     float f0 = self->CoverLocation_x;
     float f1 = self->CoverLocation_y;
@@ -2195,14 +2192,14 @@ class CombatPathingRequest;
 struct CombatCoverSearch
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char SearchData; // +0x10
     uint8_t pad11[0x11f];
     void* pCoverSearchResult; // +0x130
     CombatPathingRequest* pRequest; // +0x138
     CombatPathingSearchArea* spSearchArea; // +0x140
-    unsigned char m148; // +0x148
+    unsigned char eResult; // +0x148
     uint8_t pad149[0x3];
-    unsigned char m14c; // +0x14c
+    unsigned char CoverLocation; // +0x14c
     uint8_t pad14d[0xb];
     float CurrentLocation_x; // +0x158
     float CurrentLocation_y; // +0x15c
@@ -2237,7 +2234,7 @@ void* CombatObjectT_LoadGame_CombatObject(void*, void*);
 void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(apArg1, apLoadGameBuffer);
-    CombatCoverSearchData_LoadGame(&apArg1->m10, apLoadGameBuffer);
+    CombatCoverSearchData_LoadGame(&apArg1->SearchData, apLoadGameBuffer);
     NiRefObject* combatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     apArg1->pCoverSearchResult = combatObject;
     NiRefObject* result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -2260,8 +2257,8 @@ void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, BGSLoadGameBuffer* ap
             }
         }
     }
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m148, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m14c, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->eResult, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->CoverLocation, 4 + 8, 4);
     apArg1->CurrentLocation_x = NiPoint3_ZERO;
     apArg1->CurrentLocation_y = NiPoint3_ZERO_y;
     (&apArg1->CurrentLocation_z)[0] = NiPoint3_ZERO_z;
@@ -2591,6 +2588,12 @@ bool CombatCoverLocation::CombatCoverLocation_ReserveCoverLocation()
 
 // @f4 0x14100be50  game/ai/combat/CombatCoverUtilities.cpp:1240
 namespace ns_CombatCoverLocation_UnreserveCoverLocation {
+struct CombatCoverLocation
+{
+    char pad0[0xAC];
+    uint32_t Flags; // +0xAC
+};
+
 class CombatCoverLocation;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 extern "C" void CombatCoverMap_UnreserveCover(void* self, void* obj);
@@ -2601,7 +2604,7 @@ extern "C" void CombatCoverLocation_UnreserveCoverLocation(CombatCoverLocation* 
     uint32_t bit = (flags >> 0xC) & 1;
     if (static_cast<uint8_t>(bit) != 0) {
         CombatCoverMap_UnreserveCover(BSTSingletonSDMBase_pinstanceS_CombatCoverMap, self);
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0xAC) &= 0xFFFFEFFF;
+        self->Flags &= 0xFFFFEFFF;
     }
 }
 }   // namespace ns_CombatCoverLocation_UnreserveCoverLocation
@@ -4701,7 +4704,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spDisableAimController;
 };
 
 
@@ -4710,7 +4713,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
     RefObject* self = rcx;
     RefObject* other = apDisableAimController;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spDisableAimController;
 
     if (current_ptr == other)
     {
@@ -4722,7 +4725,7 @@ extern "C" void CombatEnterCoverPathController_SetDisableAimController(RefObject
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spDisableAimController = other;
 
     if (current_ptr != nullptr)
     {
@@ -5204,7 +5207,7 @@ struct CombatCoverSearchDebugData
     CombatPathingSearchArea* spSearchArea; // +0x20
     void* ResultArray_pBuffer; // +0x28
     uint8_t pad30[0x10u];
-    unsigned char m40; // +0x40
+    unsigned char ThreatLocation; // +0x40
     uint8_t pad41[0xb];
     unsigned char ThreatAimLocation[0xc]; // +0x4c
 };
@@ -5331,7 +5334,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
             cur += 0x24;
         } while ((cur2) != 0);
     }
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->m40, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apArg1->ThreatLocation, 4 + 8, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, apArg1->ThreatAimLocation, 8 + 4, 4);
 }
 }   // namespace ns_CombatCoverSearchDebugData_LoadGame
@@ -10931,9 +10934,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatEnterCoverPathController {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatEnterCoverPathController[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -13763,7 +13764,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13840,7 +13841,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13915,7 +13916,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatCovere
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13990,7 +13991,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatPath, 
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14055,7 +14056,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverLocation>* ob
 {
     object->AutoRegisterCombatObject<CombatCoverLocation>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14120,7 +14121,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearch>* obje
 {
     object->AutoRegisterCombatObject<CombatCoverSearch>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14185,7 +14186,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearchDebugDa
 {
     object->AutoRegisterCombatObject<CombatCoverSearchDebugData>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14250,7 +14251,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearchResult>
 {
     object->AutoRegisterCombatObject<CombatCoverSearchResult>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14315,7 +14316,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatEnterCoverPathCont
 {
     object->AutoRegisterCombatObject<CombatEnterCoverPathController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14380,7 +14381,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMantlePathControll
 {
     object->AutoRegisterCombatObject<CombatMantlePathController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14414,7 +14415,7 @@ void* Creators::ScalarDtor(uint32_t flags) {
     v1 = IPathBuilderFactoryBase_vftable;
     v0 = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -14445,7 +14446,7 @@ CombatCreatorGroup* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_
     group->creators[0].CombatCreator::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(group, false);
+        operator delete(group);
     }
     return group;
 }
@@ -14513,7 +14514,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 {
     object->AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14581,7 +14582,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 {
     object->AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14647,7 +14648,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatCoveredPath
 {
     object->AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14713,7 +14714,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatPath, Comba
 {
     object->AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14773,7 +14774,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathingRequestGeneric<C
 {
     object->AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14829,7 +14830,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverLocation, BSTCreat
 {
     object->AutoRegisterCreator<CombatCoverLocation, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14885,7 +14886,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearch, BSTCreateF
 {
     object->AutoRegisterCreator<CombatCoverSearch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14941,7 +14942,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearchDebugData, B
 {
     object->AutoRegisterCreator<CombatCoverSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14997,7 +14998,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearchResult, BSTC
 {
     object->AutoRegisterCreator<CombatCoverSearchResult, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15053,7 +15054,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatEnterCoverPathControlle
 {
     object->AutoRegisterCreator<CombatEnterCoverPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15109,7 +15110,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMantlePathController, B
 {
     object->AutoRegisterCreator<CombatMantlePathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15168,7 +15169,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15227,7 +15228,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15284,7 +15285,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15341,7 +15342,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15392,7 +15393,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15439,7 +15440,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverLocation, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15486,7 +15487,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15533,7 +15534,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15580,7 +15581,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15627,7 +15628,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatEnter
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15674,7 +15675,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMantl
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15703,7 +15704,7 @@ void* ScalarDeletingDestructor(AutoRegisterPathBuilderFactory<CombatPathingReque
 {
     object->AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::~AutoRegisterPathBuilderFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15772,7 +15773,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<CombatPath
 {
     object->AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15820,7 +15821,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 {
     object->BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15868,7 +15869,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 {
     object->BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15890,7 +15891,7 @@ IBSTCreatorBase* IBSTCreator_CombatObjectBase_dtor(IBSTCreatorBase* creator, uns
 {
     creator->vtable = IBSTCreator_CombatObjectBase_vftable;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -15936,7 +15937,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatPath, CombatP
 {
     object->BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15976,7 +15977,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathingRequestGeneric<Com
 {
     object->BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16012,7 +16013,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverLocation, CombatObje
 {
     object->BSTDerivedCreator<CombatCoverLocation, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16048,7 +16049,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearch, CombatObject
 {
     object->BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16084,7 +16085,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearchDebugData, Com
 {
     object->BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16120,7 +16121,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearchResult, Combat
 {
     object->BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16156,7 +16157,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatEnterCoverPathController,
 {
     object->BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16192,7 +16193,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMantlePathController, Com
 {
     object->BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16214,7 +16215,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<NiPointer<CombatCoverLocation
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16238,7 +16239,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16271,7 +16272,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoa
 	CombatNavmeshSearch_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -16304,7 +16305,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoa
 	CombatNavmeshSearch_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -16337,7 +16338,7 @@ CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_scalar_deleting_dtor_Combat
 	CombatNavmeshSearch_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -16359,7 +16360,7 @@ CombatPathBuilderT* CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPol
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -16389,7 +16390,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 {
     CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16419,7 +16420,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatSharedPathT<CombatPath>, Combat
 {
     CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16447,7 +16448,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatCoveredPath, CombatPathRequestG
 {
     CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16475,7 +16476,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatPath, CombatPathRequestGeneric<
 {
     CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16508,7 +16509,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric_scalar_deleting_dtor_Co
 	CombatPathingRequest_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -16536,7 +16537,7 @@ NiPointer_CombatCoverLocation* NiPointer_CombatCoverLocation_scalar_deleting_dto
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -16555,7 +16556,7 @@ void* ScalarDeletingDestructor(CombatCoverSearch* object, unsigned int flags)
 {
     CombatCoverSearch_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16573,7 +16574,7 @@ void* ScalarDeletingDestructor(CombatCoverSearchDebugData* object, unsigned int 
 {
     CombatCoverSearchDebugData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16591,7 +16592,7 @@ void* ScalarDeletingDestructor(CombatCoverSearchResult* object, unsigned int fla
 {
     CombatCoverSearchResult_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16609,7 +16610,7 @@ void* ScalarDeletingDestructor(CombatEnterCoverPathController* object, unsigned 
 {
     CombatEnterCoverPathController_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16627,7 +16628,7 @@ void* ScalarDeletingDestructor(CombatMantlePathController* object, unsigned int 
 {
     CombatMantlePathController_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17523,10 +17524,6 @@ class CombatPathingRequestGeneric : public CombatPathingRequest {
 public:
     CombatPathingRequestGeneric() throw() {}
 
-    static void* operator new(size_t bytes) throw()
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
     static void operator delete(void* memory);
 
     unsigned GetType() const;
@@ -17761,10 +17758,6 @@ class CombatPathT : public SharedPath, public Request
 public:
     CombatPathT() throw() {}
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     virtual void Dummy();
 
 };
@@ -17904,11 +17897,6 @@ class CombatPathT : public CombatPathData
 public:
     CombatPathT() throw() { flags = 0x10000; }
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual void Dummy();
 };
 
@@ -17966,7 +17954,7 @@ inline CoverPathingRequest* InitializeCoverRequest(CoverPathingRequest* request)
 CoverPathingRequest* BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover()
 {
     CoverPathingRequest* request = static_cast<CoverPathingRequest*>(
-        MemoryManager::Instance().Allocate(sizeof(CoverPathingRequest), 0, false));
+        operator new(sizeof(CoverPathingRequest)));
     return request ? InitializeCoverRequest(request) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover
@@ -18010,11 +17998,6 @@ public:
     {
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual void DeleteThis();
 
     char unknown10[0x5e];
@@ -18045,7 +18028,7 @@ CombatObjectBase* CombatCoverSearch_ctor(void* memory);  // CombatCoverSearch's 
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x178, 0, false);
+    void* memory = operator new(0x178);
     if (memory) {
         return CombatCoverSearch_ctor(memory);
     }
@@ -18125,8 +18108,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);  // sizeof(CombatCoverSearchResult)
-    return memory ? new (memory) CombatCoverSearchResult : 0;
+    return new CombatCoverSearchResult;
 }
 }   // namespace ns_BSTDerivedCreator_CombatCoverSearchResult_CombatObjectBase_Create
 
@@ -18183,8 +18165,7 @@ private:
 
 CombatEnterCoverPathController* BSTDerivedCreator_CombatEnterCoverPathController_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(CombatEnterCoverPathController), 0, false);
-    return memory ? new (memory) CombatEnterCoverPathController() : 0;
+    return new CombatEnterCoverPathController();
 }
 }   // namespace ns_BSTDerivedCreator_CombatEnterCoverPathController_CombatObjectBase_Create
 
@@ -18268,7 +18249,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            void* memory = MemoryManager::Instance().Allocate(0x1f8, 0, false);
+            void* memory = operator new(0x1f8);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(memory, self, &self->spRequest);
             return 0;
@@ -18277,7 +18258,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x200, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)operator new(0x200);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
@@ -18369,7 +18350,7 @@ struct CombatPathRequestGeneric {
 };
 
 CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
-    void* mem = MemoryManager::Instance().Allocate(0x190, 0, false);
+    void* mem = operator new(0x190);
     CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatCoverUtilities(mem, pad8, SearchData_pSearch) : 0;
     spRequest = res;
     return spRequest.pPtr;
@@ -18761,7 +18742,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x170];
-	unsigned __int64 u170;
+	unsigned __int64 GoalData_spCoverSearch;
 };
 
 void CombatPathingRequest_FinishedBuilding();
@@ -18770,7 +18751,7 @@ void CombatCoverSearch_FinishedPath(unsigned __int64);
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindCover(Object* apThis)
 {
 	CombatPathingRequest_FinishedBuilding();
-	CombatCoverSearch_FinishedPath(apThis->u170);
+	CombatCoverSearch_FinishedPath(apThis->GoalData_spCoverSearch);
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindCover
 

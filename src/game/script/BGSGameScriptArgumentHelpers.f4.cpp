@@ -4,7 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "shared/VarType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412c5df0  bsscript/bsscripttypetraitsobject.inl:44
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers {
@@ -75,7 +75,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

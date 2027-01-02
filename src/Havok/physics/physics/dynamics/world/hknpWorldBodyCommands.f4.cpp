@@ -1328,15 +1328,6 @@ struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
@@ -1379,24 +1370,7 @@ struct hknpThreadSafetyCheck
 
 class hkpConstraintData;
 class hkpConstraintAtom;
-struct hknpConstraint
-{
-    unsigned int m_bodyIdA;
-    unsigned int m_bodyIdB;
-    hkpConstraintData* m_data;
-    hknpConstraintId m_id;
-    unsigned short m_immediateId;
-    unsigned char m_flags;
-    unsigned char m_type;
-    const hkpConstraintAtom* m_atoms;
-    unsigned short m_sizeOfAtoms;
-    unsigned short m_sizeOfSchemas;
-    unsigned char m_numSolverResults;
-    unsigned char m_numSolverElemTemps;
-    unsigned short m_runtimeSize;
-    void* m_runtime;
-    unsigned long long m_userData;
-};
+class hknpConstraint;
 
 class hkBlockStreamAllocator;
 class hkCommand;
@@ -4720,15 +4694,6 @@ struct hknpConstraintIdDiscriminant;
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
@@ -4773,24 +4738,7 @@ struct hknpThreadSafetyCheck
 
 class hkpConstraintData;
 class hkpConstraintAtom;
-struct hknpConstraint
-{
-    unsigned int m_bodyIdA;
-    unsigned int m_bodyIdB;
-    hkpConstraintData* m_data;
-    hknpConstraintId m_id;
-    unsigned short m_immediateId;
-    unsigned char m_flags;
-    unsigned char m_type;
-    const hkpConstraintAtom* m_atoms;
-    unsigned short m_sizeOfAtoms;
-    unsigned short m_sizeOfSchemas;
-    unsigned char m_numSolverResults;
-    unsigned char m_numSolverElemTemps;
-    unsigned short m_runtimeSize;
-    void* m_runtime;
-    unsigned long long m_userData;
-};
+class hknpConstraint;
 
 class hkBlockStreamAllocator;
 class hkCommand;

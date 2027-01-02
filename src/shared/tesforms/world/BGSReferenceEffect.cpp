@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
@@ -547,7 +547,7 @@ ConcreteFormFactory<BGSReferenceEffect, 60>* ConcreteFormFactory_BGSReferenceEff
 {
     object->ConcreteFormFactory<BGSReferenceEffect, 60>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -578,7 +578,7 @@ ConcreteFormFactory<BGSReferenceEffect, 60>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSReferenceEffect, 60>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -603,7 +603,7 @@ void* BGSReferenceEffect::BGSReferenceEffect_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSReferenceEffect::~BGSReferenceEffect();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -693,7 +693,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x14038df70
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 

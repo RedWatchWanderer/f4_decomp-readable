@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
@@ -473,8 +474,8 @@ struct BGSAttackDataMap
 struct Object2
 {
     uint8_t pad0[0x8];
-    NiRefObject* m8;
-    void* m10;
+    NiRefObject* Value;
+    void* pNext;
 };
 
 struct NiRefObject
@@ -501,11 +502,11 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
             do
             {
                 --cur2;
-                if (cur->m10)
+                if (cur->pNext)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BGSAttackData(cur, 8u + ((uint8_t*)cur));
-                    value6 = (&cur->m8)[0];
-                    cur->m10 = 0;
+                    value6 = (&cur->Value)[0];
+                    cur->pNext = 0;
                     if (value6)
                     {
                         int count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
@@ -639,7 +640,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
 {
     switch (apFile->GetTESChunk()) {
     case CHUNK_ATKD: {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSAttackData), 0, false);
+        void* pMemory = operator new(sizeof(BGSAttackData));
         BGSAttackData* pData = pMemory ? ((BGSAttackData*)pMemory)->BGSAttackData_ctor() : 0;
         NiPointer<BGSAttackData> spattackData(pData);
         plastAttackData = pData;
@@ -1131,7 +1132,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEnt
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1160,7 +1161,7 @@ void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1193,7 +1194,7 @@ void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

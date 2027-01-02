@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "Actor.h"
 #include "MagicTarget.h"
@@ -237,8 +237,7 @@ void SummonCreatureEffect::Start()
                 }
             }
             AppearRotation = pownerActor->data.Angle;
-            void* pMemory = MemoryManager::Instance().Allocate(sizeof(SummonPlacementEffect), 0, false);
-            spSummonVisual = pMemory ? new (pMemory) SummonPlacementEffect(AppearLocation, kController) : 0;
+            spSummonVisual = new SummonPlacementEffect(AppearLocation, kController);
             if (spSummonVisual)
             {
                 BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(spSummonVisual);

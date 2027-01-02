@@ -172,7 +172,7 @@ void hclConvexGeometryShape::getClosestPoint4(const __m128* input, const __m128*
 
 // @f4 0x141dfaf40  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.h:79
 namespace ns_hclConvexGeometryShape_getClosestPoint4Virtual {
-struct hclConvexGeometryShape {};
+class hclConvexGeometryShape;
 
 void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* context, const __m128* input, const __m128* lane, uint16_t index,
                    const __m128* first, const __m128* second, __m128* output);

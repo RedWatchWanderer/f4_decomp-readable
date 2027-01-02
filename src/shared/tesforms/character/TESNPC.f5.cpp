@@ -18,6 +18,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiAVObject.h"
 #include "NiExtraData.h"
@@ -1154,10 +1155,6 @@ class BSTransformExtra : public NiExtraData {
   public:
     NiTransform kTransform;
     BSTransformExtra();
-    // Allocation tests for a null result before constructing the extra data.
-    static void *operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 class NiUpdateData {
   public:

@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiTriStripsData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x141bd6910  gamebryo/corelibs/nimain/NiTriStripsData.cpp:250
@@ -46,11 +46,7 @@ public:
 NiObject* NiTriStripsData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiTriStripsData), 0, false);
-    if (memory) {
-        return new (memory) NiTriStripsData;
-    }
-    return 0;
+    return new NiTriStripsData;
 }
 }   // namespace ns_NiTriStripsData_CreateObject
 
@@ -90,7 +86,7 @@ static inline void ReleaseBlock(NiObjectGroup* block)
     if (--block->m_uiRefCount == 0)
     {
         NiObjectGroup_dtor(block);
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 }
 

@@ -1263,10 +1263,10 @@ void Scaleform_Mutex_DoLock(Mutex* self)
 {
   int *value1;
 
-  MutexImpl* value2 = self->pImpl;
-  int value3 = WaitForSingleObject(value2->hMutexOrSemaphore, 0xffffffff);
+  MutexImpl* impl = self->pImpl;
+  int value3 = WaitForSingleObject(impl->hMutexOrSemaphore, 0xffffffff);
   if (value3 == 0) {
-    value1 = (int *)((int64_t)value2 + 0xc);
+    value1 = (int *)((int64_t)impl + 0xc);
     ++*value1;
   }
 }
@@ -1688,14 +1688,7 @@ struct MutexImpl
 	volatile unsigned int LockCount;    // 0c
 };
 
-struct Mutex
-{
-	void* m_base00;              // 00
-	void* m_base08;              // 08
-	void* pHandlers;              // 10
-	void* m_base18;              // 18
-	MutexImpl* pImpl;      // 20
-};
+struct Mutex;
 
 void Scaleform_MutexImpl_Unlock(MutexImpl* a_this, Mutex* a_mutex);
 
@@ -2150,14 +2143,6 @@ namespace Scaleform
     class Mutex
     {
     public:
-        class Locker
-        {
-        public:
-            Locker(Mutex* pmutex) : pMutex(pmutex) { pMutex->DoLock(); }
-            ~Locker() { pMutex->Unlock(); }
-
-            Mutex* pMutex;
-        };
 
         void DoLock() { pImpl->DoLock(); }
         void Unlock() { pImpl->Unlock(this); }
@@ -2228,22 +2213,6 @@ namespace Scaleform
         void Notify() { pImpl->Notify(); }
 
         WaitConditionImpl* pImpl;
-    };
-
-    class ThreadList
-    {
-    public:
-        struct ThreadHashOp
-        {
-            UPInt operator()(const Thread* ptr) const { return (UPInt)ptr; }
-        };
-
-    private:
-        void removeThread(Thread* pthread);
-
-        HashSetBase<Thread*, ThreadHashOp, ThreadHashOp, AllocatorGH<Thread*, 2>, HashsetCachedEntry<Thread*, ThreadHashOp> > ThreadSet;
-        Mutex ThreadMutex;
-        WaitCondition ThreadsEmpty;
     };
 
     // src: PC_PDB_2019 0x14203fc40
@@ -3461,12 +3430,6 @@ public:
     static uint64_t __cdecl BernsteinHashFunction(const void* pdataIn, uint64_t size, uint64_t seed);
     static uint64_t __cdecl BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
 
-    struct NoCaseHashFunctor {
-        __forceinline uint64_t operator()(const String& s) const {
-            StringDataDesc* d = s.GetData();
-            return String::BernsteinHashFunctionCIS(d->Data, d->Size & 0x7fffffffffffffffULL, 5381);
-        }
-    };
 };
 
 class StringLH : public String {};
@@ -3586,7 +3549,7 @@ private:
     void setRawCapacity(void* pheapAddr, uint64_t newSize);
 };
 
-class Thread {};
+class Thread;
 class ThreadList {
 public:
     struct ThreadHashOp {

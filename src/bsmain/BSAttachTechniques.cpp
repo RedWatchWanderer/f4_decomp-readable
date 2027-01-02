@@ -72,6 +72,17 @@ void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
 
 // @f4 0x141cc0a90  bsmain/BSAttachTechniques.cpp:30
 namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear {
+namespace BSAttachTechniques
+{
+struct AttachTechniqueInput
+{
+    char pad0[0x8];
+    uint64_t spRoot; // +0x8
+    uint64_t spAttaching; // +0x10
+    unsigned int uiAttachPoint; // +0x18
+};
+}
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -89,9 +100,10 @@ public:
 
 void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
 {
+    BSAttachTechniques::AttachTechniqueInput* pAttachTechniqueInput = reinterpret_cast<BSAttachTechniques::AttachTechniqueInput*>(self);
     const uint64_t oldRoot = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (oldRoot != 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+        pAttachTechniqueInput->spRoot = static_cast<uint64_t>(0);
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldRoot)->value));
         if (atomicValue331 == 0) {
             reinterpret_cast<NiRefObject*>(oldRoot)->DeleteThis();
@@ -99,13 +111,13 @@ void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
     }
     const uint64_t oldAttaching = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (oldAttaching != 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+        pAttachTechniqueInput->spAttaching = static_cast<uint64_t>(0);
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAttaching)->value));
         if (atomicValue581 == 0) {
             reinterpret_cast<DispatchInterface_43*>(oldAttaching)->DeleteThis();
         }
     }
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    pAttachTechniqueInput->uiAttachPoint = 0;
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear
 

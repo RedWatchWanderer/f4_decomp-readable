@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b4ed30  bssystem/FileFinder.cpp:85
 namespace ns_FileFinder_dtor {
@@ -231,7 +232,7 @@ void FileFinder::_AddPath(const char* apPath)
     size_t uiLength = strlen(apPath);
     bool bslash = apPath[uiLength - 1] != '\\';
     size_t ilen = strlen(apPath) + (bslash ? 2 : 1);
-    char* pPath = static_cast<char*>(MemoryManager::Instance().Allocate(ilen, 0, false));
+    char* pPath = static_cast<char*>(operator new[](ilen));
     strcpy_s(pPath, ilen, apPath);
     if (bslash)
     {

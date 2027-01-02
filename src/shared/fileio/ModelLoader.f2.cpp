@@ -3,7 +3,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
@@ -143,7 +143,6 @@ class AttachDistant3DTask : public IOTask {
 public:
     char attachData[0x50 - sizeof(IOTask)];
     AttachDistant3DTask(TESObjectREFR*, NiNode*) throw();
-    void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 class IOManager {
 public:

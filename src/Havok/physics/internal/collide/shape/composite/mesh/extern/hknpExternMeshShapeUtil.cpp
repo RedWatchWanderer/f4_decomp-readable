@@ -89,12 +89,6 @@ public:
     hknpBodyId m_id;
 };
 
-struct hknpCollisionQuery {
-    hkPadSpu<void*> m_filter;
-    hknpQueryFilterData m_filterData;
-    uint8_t m_levelOfDetail;
-};
-
 struct hknpClosestPointsQuery : public hknpCollisionQuery {
     hkPadSpu<const hknpShape*> m_shape;
     hkPadSpu<float> m_maxDistance;
@@ -789,11 +783,6 @@ namespace ns_hkcdTreeQueries_IfProcessChildren_call_hknpExternMeshShapeInternals
 class hkVector4f {
 public:
     __m128 m_quad;
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
 };
 
 class hkAabb {
@@ -1650,9 +1639,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -1867,9 +1854,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -1915,18 +1899,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>

@@ -332,12 +332,6 @@ public:
     virtual void step(float frameTimeMs) {} // +0x38
 };
 
-class hkServerProcessHandler {
-public:
-    hkUint8 m_pad[0x18];
-    hkProcessHandler* m_handler; // wait: secondary base at +0x18
-};
-
 struct hkVdbProcessHandler : public hkReferencedObject {
     hkUint8 m_pad[8];
     hkProcessHandler m_iface; // +0x18

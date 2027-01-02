@@ -18,6 +18,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include <windows.h>
 #include "BSScrapArray.h"
@@ -364,16 +365,6 @@ struct MemoryContextScope {
 
     uint32_t uiSaved;
 };
-
-// src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    void* unk00;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
-
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1263,10 +1254,6 @@ public:
     class BuildTask {
     public:
         BuildTask() throw() : uiRefCount(0) {} // Q14: The task constructor only initializes its arrays.
-        static void* operator new(size_t size) throw()
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
 
         static void operator delete(void* memory)
         {
@@ -1547,9 +1534,6 @@ class NavMeshArray {
 public:
     BSTArray<BSTSmartPointer<NavMesh> > NavmeshesA;
 
-    void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 };
 
 class TESObjectCELL {
@@ -2232,9 +2216,6 @@ public:
   NavMesh();
   void SetParentCell(TESObjectCELL *apParentCell);
   TESObjectCELL *GetSaveParentCell() const;
-  void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
   void operator delete(void *);
 };
 class NavMeshArray : public NavmeshArrayOps<BSTSmartPointer<NavMesh>> {
@@ -2242,9 +2223,6 @@ public:
   BSTSmartPointer<NavMesh> GetNavMesh(unsigned index) const {
     BSAutoReadLock lock;
     return BSTSmartPointer<NavMesh>(index >= size ? 0 : (*this)[index].pPtr);
-  }
-  void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
   }
   void operator delete(void *);
 };

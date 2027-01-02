@@ -13,7 +13,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -1498,7 +1498,7 @@ void* VATSCamera_ActorLookCameraState_scalar_deleting_dtor(void* apArg1, int apA
     VATSCamera_ActorLookCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1533,7 +1533,7 @@ void* VATSCamera_BaseState_scalar_deleting_dtor(BaseState* apArg1, int apArg2)
     BSTArrayHeapAllocator_dtor(&apArg1->Mods_pBuffer);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1549,7 +1549,7 @@ void* VATSCamera_LookAtCameraState_scalar_deleting_dtor(void* object, uint32_t f
     VATSCamera_LookAtCameraState_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1589,7 +1589,7 @@ StationaryCameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(Sta
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

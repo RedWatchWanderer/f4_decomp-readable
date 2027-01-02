@@ -8,7 +8,7 @@
 #include "types/TESObject.h"
 #include "types/Script.h"
 #include "types/TESObjectCELL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140556a50  shared/tesforms/gameplay/TESScriptRunManager.cpp:394
 namespace ns_ScriptRunner_EvaluateLine {
@@ -17,7 +17,7 @@ struct HeapManager;
 // Returns a block to the engine's heap.
 inline void HeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 // The engine's small heap string: the text pointer and its 16-bit length and capacity.

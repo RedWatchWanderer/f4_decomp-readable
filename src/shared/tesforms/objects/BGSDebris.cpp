@@ -21,6 +21,7 @@
 #include "shared/ValueChainNode.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSDebrisData.h"
 #include "shared/QueuedFile.h"
 #include "types/TBO_InstanceData.h"
@@ -79,13 +80,13 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* apFileName )
 	char* prev = pFileName;
 	if ( prev )
 	{
-		MemoryManager::Instance().Deallocate(prev, false );
+		operator delete[](prev);
 	}
 	pFileName = nullptr;
 	if ( apFileName )
 	{
 		size_t iFilenameLen = strlen( apFileName ) + 1;
-		char* copy = static_cast<char*>( MemoryManager::Instance().Allocate(iFilenameLen, 0, false ) );
+		char* copy = static_cast<char*>( operator new[](iFilenameLen) );
 		pFileName = copy;
 		strcpy_s( copy, iFilenameLen, apFileName );
 	}
@@ -280,9 +281,9 @@ void BGSDebris_ClearData(BGSDebris* owner)
         if (entry != nullptr)
         {
             void* block = entry->unk48;
-            MemoryManager::Instance().Deallocate(block, false);
+            operator delete[](block);
             BGSDebrisData_dtor(entry);
-            MemoryManager::Instance().Deallocate(entry, false);
+            operator delete(entry);
         }
 
         ListEntry* tail = owner->DataList_m_pkNext;
@@ -292,7 +293,7 @@ void BGSDebris_ClearData(BGSDebris* owner)
             owner->DataList_m_item = tail->next;
             tail->m_pkNext = nullptr;
             BSSimpleList_BGSDebrisData_RemoveAll(tail, 0, 0);
-            MemoryManager::Instance().Deallocate(tail, false);
+            operator delete(tail);
         }
         else
         {
@@ -457,32 +458,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: symbol map (BGSDebrisData)
 struct BGSDebrisData
 {
@@ -582,10 +557,6 @@ bool BGSDebris::Load(TESFile* apFile)
 // @f4 0x1402eb690  shared/tesforms/objects/BGSDebris.cpp:299
 namespace ns_BGSDebris_QueueModelsImpl {
 namespace BSResource {
-struct ID {
-    uint32_t file;
-    uint32_t ext;
-};
 
 enum ErrorCode {
     kNone = 0
@@ -1105,7 +1076,7 @@ void BSSimpleList_BGSDebrisData_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_BGSDebrisData_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -1202,7 +1173,7 @@ Cls* Cls::BSSimpleList_BGSDebrisData_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_BGSDebrisData_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1232,7 +1203,7 @@ ConcreteFormFactory<BGSDebris, 91>* ConcreteFormFactory_BGSDebris_91_scalar_dele
 {
     object->ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1263,7 +1234,7 @@ ConcreteFormFactory<BGSDebris, 91>* ConcreteObjectFormFactory_BGSDebris_91_36_6_
 {
     object->ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1300,7 +1271,7 @@ BGSDebris* BGSDebris_ScalarDeletingDestructor(BGSDebris* object, uint32_t flags)
     object->vtableBGSPreloadable = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1316,7 +1287,7 @@ void* BGSDebrisData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSDebrisData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1333,7 +1304,7 @@ void* BGSPreloadable_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1358,7 +1329,7 @@ void BSSimpleList_BGSDebrisData_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -1505,9 +1476,6 @@ struct ListNode : BSSimpleList<void*> {
         m_item = item;
         m_pkNext = 0;
     }
-    __forceinline static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 } // namespace LocalSl
@@ -1620,7 +1588,7 @@ namespace ns_BSSimpleList_BGSDebrisData_RemoveAll {
 struct BSSimpleList_BGSDebrisData_ptr { BGSDebrisData* m_item; BSSimpleList_BGSDebrisData_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_BGSDebrisData_RemoveAll(BSSimpleList_BGSDebrisData_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -1683,7 +1651,7 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallo
         else
         {
             BSSimpleList_BGSDebrisData_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

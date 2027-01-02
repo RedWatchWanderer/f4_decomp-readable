@@ -451,7 +451,7 @@ struct Scaleform_Render_Text_LineBuffer_GlyphIterator {
     uint8_t* pGlyphs;
     uint8_t* pEndGlyphs;
     uint8_t unk10[8];
-    uint8_t unk18[0x7c];
+    uint8_t HighlighterIter[0x7c];
     uint32_t Delta;
 };
 
@@ -465,8 +465,8 @@ extern "C" void Scaleform_Render_Text_LineBuffer_GlyphIterator_operator_inc(Scal
         uint8_t* rax = rcx + 8;
         self->pGlyphs = rax;
         if ((*reinterpret_cast<uint16_t*>(rax + 4) & 0xf000U) > 0 && self->Delta > 0) {
-            if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->unk18)) {
-                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->unk18, self->Delta);
+            if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->HighlighterIter)) {
+                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->HighlighterIter, self->Delta);
                 self->Delta = 0;
             }
         }
@@ -625,7 +625,7 @@ namespace Scaleform {
 namespace Render {
 namespace Text {
 
-class Highlighter {};
+class Highlighter;
 
 class LineBuffer {
 public:
@@ -2282,12 +2282,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2420,32 +2415,10 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 {
 };
 }
-namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
-}}
-namespace Scaleform {
-namespace Render {
-namespace Text {
-class FontHandle : public RefCountBase<FontHandle, StatRender_Text_Mem>
-{
-};
-}}}
 namespace Scaleform {
 namespace Render {
 namespace Text {
 template <typename T> T PixelsToFixp(T x) { return T((x) * T(20.)); }
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
-}}}
-namespace Scaleform {
-namespace Render {
-namespace Text {
-struct HighlightInfo : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
 }}}
 namespace Scaleform { namespace Render {
     template <typename T>
@@ -2877,19 +2850,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore

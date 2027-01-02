@@ -17,7 +17,7 @@ extern "C" uint32_t BSTranslateFileError_ulong(uint32_t code);
 struct BSSystemDir {
     uint8_t unk00[0x108];
     void* Handle_;
-    uint8_t unk110[0x140];
+    uint8_t FindData_[0x140];
     uint8_t bFirstFile;
     uint32_t eLastError;
 };
@@ -31,7 +31,7 @@ extern "C" uint32_t BSSystemDir_NextEntry(BSSystemDir* self, uint8_t* abIsComple
     }
     void* handle = self->Handle_;
     if (handle != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
-        int r = FindNextFileA(handle, &self->unk110);
+        int r = FindNextFileA(handle, &self->FindData_);
         *abIsComplete = (r == 0);
         uint32_t dwlastError = GetLastError();
         if (*abIsComplete != 0 && dwlastError != 0x12) {

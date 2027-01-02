@@ -13,6 +13,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <utility>
 #include <stddef.h>
@@ -175,12 +176,6 @@ private:
         };
     };
 
-    struct VariableInfo {
-        BSFixedString name;
-        TypeInfo type;
-        bool isConst;
-    };
-
     template <class T>
     const T* LinearSearch(const T* entries, unsigned count, const char* name) const;
     template <class T>
@@ -267,9 +262,7 @@ namespace ns_BSScript_ObjectTypeInfo_HasVariable {
 namespace BSScript {
     class ObjectTypeInfo {
     public:
-        struct VariableInfo {
-            char pad[24];
-        };
+        struct VariableInfo;
 
         char pad00[64];
 
@@ -753,7 +746,7 @@ namespace BSScript {
 class IComplexType { public: virtual ~IComplexType(); int pad; };
 class ObjectTypeInfo : public IComplexType {
 public:
-    struct PropertyInfo { char pad[0x18]; };
+    struct PropertyInfo;
     bool HasProperty(const BSFixedString& asName, bool abCheckValid) const;
     BSFixedString sName; void* pParentTypeInfo; BSFixedString sDocString; void* kPropertyGroups[3];
     unsigned int eLinkedValid : 2;
@@ -782,9 +775,7 @@ bool ObjectTypeInfo::HasProperty(const BSFixedString& asName, bool abCheckValid)
 // @f4 0x1426f3970  bsscript/BSScriptObjectTypeInfo.cpp:1072
 namespace ns_BSScript_ObjectTypeInfo_GetProperty {
 namespace BSScript {
-struct PropertyTypeInfo {
-	void* sParentObjName;
-};
+class PropertyTypeInfo;
 }
 
 struct BSScript_ObjectTypeInfo_PropertyInfo {
@@ -3698,7 +3689,7 @@ struct PropertyGroupInfo {
     uint64_t sDocString;
     uint32_t uiUserFlags;
     uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t kPropertyNames;
     uint32_t unk24;
     uint32_t kPropertyNames_iAllocSize;
     uint32_t unk2c;
@@ -3712,7 +3703,7 @@ extern "C" PropertyGroupInfo* BSScript_PropertyGroupInfo_ctor(PropertyGroupInfo*
     BSFixedString_ctor_2(&self->sGroupName, asGroupName);
     BSFixedString_ctor_2(&self->sDocString, asDocString);
     self->uiUserFlags = auiUserFlags;
-    BSTArrayHeapAllocator_ctor(&self->unk20);
+    BSTArrayHeapAllocator_ctor(&self->kPropertyNames);
     BSTArrayBase_ctor(&self->unk30);
     return self;
 }
@@ -4079,7 +4070,7 @@ unsigned int IdAssigner::BSScript_MemberHashBuilderFunctor_operator_call(void** 
 // @f4 0x1426fa780
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_IFunction {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_IFunction(void** self, uint32_t flags) {
@@ -4103,7 +4094,7 @@ void* BSScript_ObjectTypeInfo_InitialValueInfo_scalar_deleting_dtor(void* apArg1
     BSScript_Variable_Cleanup((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4118,7 +4109,7 @@ void* BSScript_ObjectTypeInfo_NamedStateInfo_scalar_deleting_dtor(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4133,7 +4124,7 @@ void* BSScript_ObjectTypeInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_ObjectTypeInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4148,7 +4139,7 @@ void* BSScript_ObjectTypeInfo_PropertyInfo_scalar_deleting_dtor(void* apArg1, in
     BSScript_ObjectTypeInfo_PropertyInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4176,7 +4167,7 @@ UnlinkedNativeFunction* BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_de
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -4203,7 +4194,7 @@ void* BSScript_ObjectTypeInfo_UserFlagInfo_scalar_deleting_dtor(UserFlagInfo* ob
     object->name.data &= ~(uintptr_t)1;
     object->name.~BSFixedString();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4218,7 +4209,7 @@ void* BSScript_ObjectTypeInfo_VariableInfo_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4389,12 +4380,7 @@ namespace BSScript
         struct PropertyInfo { BSFixedString sName; BSFixedString sGroup; BSFixedString sDoc; uint64_t uiInfo[6]; };
         struct StaticFunctionInfo { void* pFunction; };
         struct EmptyStateMemberFunctionInfo { void* pFunction; };
-        struct NamedStateInfo
-        {
-            BSFixedString name;
-            uint32_t uiMemberFunctionCount : 9;
-            uint32_t uiMemberFunctionOffset : 23;
-        };
+        struct NamedStateInfo;
 
         const UserFlagInfo* GetUserFlagIter() const { return static_cast<const UserFlagInfo*>(pData); }
         const VariableInfo* GetVariableIter() const { return reinterpret_cast<const VariableInfo*>(GetUserFlagIter() + uiUserFlagCount); }

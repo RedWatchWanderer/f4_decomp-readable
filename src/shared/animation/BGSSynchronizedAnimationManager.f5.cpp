@@ -108,19 +108,6 @@ public:
 };
 }
 
-struct TESFileContainer { const TESFileArray* pSourceFiles; };
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
 class bhkCharacterController {
 public:
     virtual void UnknownVirtual00();

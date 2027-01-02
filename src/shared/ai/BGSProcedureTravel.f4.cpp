@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -191,7 +191,6 @@ class PathingRequest : public BSPathingRequest {};
 class PathingRequestFlyLand : public PathingRequest {
 public:
   PathingRequestFlyLand();
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
   unsigned hRef;
   char flightData[0x10];
   float fLandRadius, fLandHeight;
@@ -383,11 +382,6 @@ public:
     unsigned char flags83;
     char pad84[0x140 - 0x84];
 };
-
-class PathingRequestFly : public PathingRequest {
-public:
-};
-
 
 template <class T, class Policy>
 class BSTSmartPointer {
@@ -1014,10 +1008,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

@@ -307,16 +307,7 @@ struct ThreadMemory {
 };
 
 
-struct OverridableSimulationInfo {
-    __m128 m_gravity;           // +0x00
-    float m_globalDampingPerSecond;            // +0x10
-    float m_collisionTolerance;          // +0x14
-    int32_t m_subSteps;       // +0x18
-    hkBool m_pinchDetectionEnabled;           // +0x1c
-    hkBool m_landscapeCollisionEnabled;       // +0x1d
-    hkBool m_transferMotionEnabled;         // +0x1e
-    uint8_t unk1f;
-};
+struct OverridableSimulationInfo;
 
 struct hclSimClothData {
     uint8_t unk00[0x20];

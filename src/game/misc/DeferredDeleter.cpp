@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <Windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Bucket.h"
 #include "shared/ConstructedObject.h"
 #include "shared/ManagedObject.h"
@@ -5008,7 +5009,7 @@ void CleanupQueue_dtor_BipedAnimQueuePolicy(BipedAnimQueueBlock* a_queue)
         {
             BipedAnim* biped = item.pPtr;
             BipedAnim_dtor(biped);
-            MemoryManager::Instance().Deallocate(biped, false);
+            operator delete(biped);
         }
     } while (popped);
 
@@ -6375,7 +6376,7 @@ void* CleanupQueue_scalar_deleting_dtor_Actor3DQueuePolicy(void* apArg1, int apA
     CleanupQueue_dtor_Actor3DQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6390,7 +6391,7 @@ void* CleanupQueue_scalar_deleting_dtor_AnimationQueuePolicy(void* apArg1, int a
     CleanupQueue_dtor_AnimationQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6405,7 +6406,7 @@ void* CleanupQueue_scalar_deleting_dtor_BaseObjectQueuePolicy(void* apArg1, int 
     CleanupQueue_dtor_BaseObjectQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6420,7 +6421,7 @@ void* CleanupQueue_scalar_deleting_dtor_BipedAnimQueuePolicy(void* apArg1, int a
     CleanupQueue_dtor_BipedAnimQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6435,7 +6436,7 @@ void* CleanupQueue_scalar_deleting_dtor_CloneReserverQueuePolicy(void* apArg1, i
     CleanupQueue_dtor_CloneReserverQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6450,7 +6451,7 @@ void* CleanupQueue_scalar_deleting_dtor_MovieResourceQueuePolicy(void* apArg1, i
     CleanupQueue_dtor_MovieResourceQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6465,7 +6466,7 @@ void* CleanupQueue_scalar_deleting_dtor_MuzzleFlashQueuePolicy(void* apArg1, int
     CleanupQueue_dtor_MuzzleFlashQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6480,7 +6481,7 @@ void* CleanupQueue_scalar_deleting_dtor_QueuedFileQueuePolicy(void* apArg1, int 
     CleanupQueue_dtor_QueuedFileQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6495,7 +6496,7 @@ void* CleanupQueue_scalar_deleting_dtor_ReferenceQueuePolicy(void* apArg1, int a
     CleanupQueue_dtor_ReferenceQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6510,7 +6511,7 @@ void* CleanupQueue_scalar_deleting_dtor_TempEffectQueuePolicy(void* apArg1, int 
     CleanupQueue_dtor_TempEffectQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6519,7 +6520,7 @@ void* CleanupQueue_scalar_deleting_dtor_TempEffectQueuePolicy(void* apArg1, int 
 // @f4 0x140d2b490
 namespace ns_NiPointer_BSCloneReserver_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSCloneReserver_scalar_deleting_dtor(layout::NiPointer_BSCloneReserver* self, uint32_t flags) {
@@ -6537,7 +6538,7 @@ void* NiPointer_BSCloneReserver_scalar_deleting_dtor(layout::NiPointer_BSCloneRe
 // @f4 0x140d2b500
 namespace ns_NiPointer_QueuedFile_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_QueuedFile_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -6561,7 +6562,7 @@ void* DDQueueCollection_scalar_deleting_dtor(void* apArg1, int apArg2)
     DDQueueCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6582,7 +6583,7 @@ void* IGCQueue::IGCQueue_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IGCQueue::~IGCQueue();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6597,7 +6598,7 @@ void* MuzzleFlash_scalar_deleting_dtor(void* apArg1, int apArg2)
     MuzzleFlash_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6631,9 +6632,9 @@ uint32_t BSTObjectArena_Add_BSAnimationGraphManager(BSTObjectArena* self, layout
     char* result1 = BSTObjectArena_Reserve_BSAnimationGraphManager();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->pPtr);
-        BSAnimationGraphManager* value3 = arElem->pPtr;
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
+        BSAnimationGraphManager* animationGraphManager = arElem->pPtr;
+        if (animationGraphManager != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&animationGraphManager->uiRefCount));
         }
     }
     return self->Size - 1;
@@ -6681,11 +6682,11 @@ uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(BST
     char* result1 = BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->m_pObject);
-        layout::QueuedFile* value3 = reinterpret_cast<layout::QueuedFile*>(arElem->m_pObject);
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->iRefCount));
+        layout::QueuedFile* queuedFile = reinterpret_cast<layout::QueuedFile*>(arElem->m_pObject);
+        if (queuedFile != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&queuedFile->iRefCount));
         }
-        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(queuedFile);
     }
     return self->Size - 1;
 }
@@ -8880,8 +8881,6 @@ class MuzzleFlash
 {
 public:
     ~MuzzleFlash();
-
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool bEnabled;            // 0x00
     bool bMPSEnabled;         // 0x01

@@ -17,7 +17,7 @@
 #include "types/BGSCraftingUseSound.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402cd340  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
@@ -250,15 +250,6 @@ public:
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESFullName
 {
@@ -774,7 +765,7 @@ void IFormFactory_dtor(ComponentFactory* factory);
 
 inline void FreeFactory(ComponentFactory* factory)
 {
-    MemoryManager::Instance().Deallocate(factory, false);
+    operator delete(factory);
 }
 
 ComponentFactory* ConcreteFormFactory_BGSComponent_8_scalar_deleting_dtor(ComponentFactory* factory, uint32_t deletionFlags)
@@ -813,7 +804,7 @@ ConcreteFormFactory<BGSComponent, 8>* ConcreteObjectFormFactory_BGSComponent_8_1
 {
     object->ConcreteFormFactory<BGSComponent, 8>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -835,7 +826,7 @@ void* BGSComponent_scalar_deleting_dtor(void* p, int flags) {
     ((BaseFormComponent*)((char*)p + 0x68))->BaseFormComponent::BaseFormComponent();
     TESBoundObject_dtor(p);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -863,7 +854,7 @@ BGSComponent* ConcreteFormFactory<BGSComponent, static_cast<ENUM_FORM_ID>(8)>::C
     const int initialized = 2;
 
     const size_t formSize = 0xa8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSComponent_ctor(storage);
     }

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -745,15 +745,15 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         return;
     }
     ActorCause_DecRefCount(oldCause);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 == 0) {
+    const uint64_t body = *reinterpret_cast<const uint64_t*>(self);
+    if (body == 0) {
         return;
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(body + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(body)->DeleteThis();
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
@@ -886,9 +886,9 @@ struct BSTArray_FOCollisionListener_ObjectDamageImpactData
 
 struct Object2
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* spBody; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* spCause; // +0x10
 };
 
 struct NiRefObject
@@ -917,14 +917,14 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
             unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
-                if (cur->m10 != 0)
+                if (cur->spCause != 0)
                 {
-                    ActorCause_DecRefCount(cur->m10);
+                    ActorCause_DecRefCount(cur->spCause);
                 }
-                if (cur->m0 != 0)
+                if (cur->spBody != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->spBody;
+                    long count0 = _InterlockedDecrement((long*)&cur->spBody->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -972,7 +972,7 @@ void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int 
     BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1011,7 +1011,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
     }
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -5,7 +5,7 @@
 #include <cfloat>
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c36310  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:142
 namespace ns_NiBSplineColorInterpolator_CreateClone {
@@ -13,7 +13,7 @@ namespace ns_NiBSplineColorInterpolator_CreateClone {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct NiCloningProcess;struct Ctor_NiBSplineInterpolator_ctor{virtual ~Ctor_NiBSplineInterpolator_ctor();void* field8;void* field10;void* field18;void* field20;void* field28;Ctor_NiBSplineInterpolator_ctor(void*,void*);void NiBSplineInterpolator_CopyMembers(Ctor_NiBSplineInterpolator_ctor*,NiCloningProcess*);};struct NiColorA{float r,g,b,a;NiColorA(float v):r(v),g(v),b(v),a(v){}NiColorA& operator=(const NiColorA& c){r=c.r;g=c.g;b=c.b;a=c.a;return *this;}};
 struct NiBSplineColorInterpolator:Ctor_NiBSplineInterpolator_ctor{NiColorA m_kColorAValue;unsigned m_kColorACPHandle;NiBSplineColorInterpolator():Ctor_NiBSplineInterpolator_ctor(0,0),m_kColorAValue(0.f),m_kColorACPHandle(0xffff){}virtual ~NiBSplineColorInterpolator();NiBSplineColorInterpolator* CreateClone(NiCloningProcess&);};
-NiBSplineColorInterpolator* NiBSplineColorInterpolator::CreateClone(NiCloningProcess& kCloning){Tag tag(0x74);void* memory=MemoryManager::Instance().Allocate(sizeof(NiBSplineColorInterpolator),0,false);NiBSplineColorInterpolator* result=memory?new(memory)NiBSplineColorInterpolator:0;NiBSplineInterpolator_CopyMembers(result,&kCloning);result->m_kColorAValue=m_kColorAValue;result->m_kColorACPHandle=m_kColorACPHandle;return result;}
+NiBSplineColorInterpolator* NiBSplineColorInterpolator::CreateClone(NiCloningProcess& kCloning){Tag tag(0x74);void* memory=operator new(sizeof(NiBSplineColorInterpolator));NiBSplineColorInterpolator* result=memory?new(memory)NiBSplineColorInterpolator:0;NiBSplineInterpolator_CopyMembers(result,&kCloning);result->m_kColorAValue=m_kColorAValue;result->m_kColorACPHandle=m_kColorACPHandle;return result;}
 }   // namespace ns_NiBSplineColorInterpolator_CreateClone
 
 // @f4 0x141c365a0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:158
@@ -61,7 +61,6 @@ public:
 // src: PC_PDB_2019 0x141c365a0
 NiObject* NiBSplineColorInterpolator::CreateObject() {
     ScopedMemoryContext kContext(0x74);
-    void* pMem = MemoryManager::Instance().Allocate(sizeof(NiBSplineColorInterpolator), 0, false);
-    return pMem ? new (pMem) NiBSplineColorInterpolator : 0;
+    return new NiBSplineColorInterpolator;
 }
 }   // namespace ns_NiBSplineColorInterpolator_CreateObject

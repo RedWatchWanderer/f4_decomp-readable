@@ -839,19 +839,6 @@ template void hkArrayUtil::constructWithArray<hkaSkeletonMapperData::ChainMappin
 
 // @f4 0x1419a9c30  Havok/common/base/container/array/hkArrayUtil.inl:43
 namespace ns_hkArrayUtil_constructWithArray_hkaSkeletonMapperData_SimpleMapping {
-struct hkQsTransformf {
-    __m128 m_translation;  // 00
-    __m128 m_rotation;     // 10
-    __m128 m_scale;        // 20
-
-    hkQsTransformf& operator=(const hkQsTransformf& other)
-    {
-        m_translation = other.m_translation;
-        m_rotation = other.m_rotation;
-        m_scale = other.m_scale;
-        return *this;
-    }
-};
 
 struct SimpleMapping {
     short m_boneA;                               // 00
@@ -1009,10 +996,6 @@ struct UserMapping {
     uint8_t m_data[16];
 };
 
-// src: PC_PDB_2019 (hkaSkeletonMapperUtils::UserChain), 16 bytes
-struct UserChain {
-    uint8_t m_data[16];
-};
 }
 
 namespace hkTrait {
@@ -1394,9 +1377,7 @@ namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_insertAt_hkaSkeleto
 // hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
+class hkMemoryAllocator;
 
 class hkaSkeletonMapperData
 {

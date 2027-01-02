@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdio.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "Actor.h"
 #include <math.h>
@@ -28,7 +28,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
 static __forceinline void *HeapAllocate(unsigned __int64 aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
+    return operator new(aSize);
 }
 
 class BSThread {
@@ -118,7 +118,6 @@ extern "C" void flexShutdown();
 
 class FlexSimulation {
 public:
-    static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     ~FlexSimulation();
 };
 

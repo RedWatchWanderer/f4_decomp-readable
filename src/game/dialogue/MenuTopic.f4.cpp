@@ -23,6 +23,7 @@
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140ca2d00  game/dialogue/MenuTopic.cpp:670
 namespace ns_MenuTopicManager_SetCanSkip {
@@ -1289,7 +1290,6 @@ namespace ns_MenuTopicManager_FinishLoadGame {
 // src: PC_PDB_2019 0x140ca46e0 (function name, local name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts)
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
@@ -1373,32 +1373,6 @@ public:
     }
 };
 
-
-// src: PDB 1.10.155 (bases, slots 74 to 91, GetCurrentScene and SetCurrentScene in slots 92 and 93)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual void unknown250();
-    virtual void unknown258();
-    virtual void unknown260();
-    virtual void unknown268();
-    virtual void unknown270();
-    virtual void unknown278();
-    virtual void unknown280();
-    virtual void unknown288();
-    virtual void unknown290();
-    virtual void unknown298();
-    virtual void unknown2a0();
-    virtual void unknown2a8();
-    virtual void unknown2b0();
-    virtual void unknown2b8();
-    virtual void unknown2c0();
-    virtual void unknown2c8();
-    virtual void unknown2d0();
-    virtual void unknown2d8();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-};
 
 // src: PDB 1.10.155 (base)
 class Actor : public TESObjectREFR

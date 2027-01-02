@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/EntryManager.h"
@@ -1844,7 +1845,7 @@ void* BSTEventSink<EndLoadGameEvent>::BSTEventSink_EndLoadGameEvent_scalar_delet
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1857,7 +1858,7 @@ extern uint8_t BSTEventSink_PlayerActiveEffectChanged_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1876,7 +1877,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_vf
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent(void** self, uint32_t flags) {
@@ -1897,7 +1898,7 @@ void* BSTValueEventSource_PlayerActiveEffectIconsEvent_scalar_deleting_dtor(void
     BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1915,7 +1916,7 @@ void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1930,7 +1931,7 @@ void* HUDActiveEffectsModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDActiveEffectsModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1962,7 +1963,7 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }

@@ -58,7 +58,7 @@ struct hkBlockStreamCommandWriter
 struct Object3
 {
     uint8_t pad0[0x8];
-    Object4* m8;
+    Object4* m_currentBlock;
     int m10;
     int m14;
 };
@@ -78,7 +78,7 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
     int value6;
     if ((sub->m10 + (&command->m_sizePaddedTo16)[0]) <= 0xfe0)
     {
-        value5 = &sub->m8->m20 + (__int64)sub->m10;
+        value5 = &sub->m_currentBlock->m20 + (__int64)sub->m10;
         value6 = command->m_sizePaddedTo16;
     }
     else
@@ -122,7 +122,7 @@ struct hkBlockStreamCommandWriter
 struct Object3
 {
     uint8_t pad0[0x8];
-    Object4* m8;
+    Object4* m_currentBlock;
     int m10;
     int m14;
 };
@@ -142,7 +142,7 @@ void hkBlockStreamCommandWriter::append(hkCommand* command)
     int value6;
     if ((sub->m10 + (&command->m_sizePaddedTo16)[0]) <= 0xfe0)
     {
-        value5 = &sub->m8->m20 + (__int64)sub->m10;
+        value5 = &sub->m_currentBlock->m20 + (__int64)sub->m10;
         value6 = command->m_sizePaddedTo16;
     }
     else

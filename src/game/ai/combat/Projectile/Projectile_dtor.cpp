@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -18,12 +19,6 @@
 #include "ActorState.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140fc9df0 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -451,14 +446,7 @@ struct __declspec(align(16)) OBJ_REFR
     TESBoundObject* pObjectReference;
 };
 
-// src: PDB 1.10.155 (class, base, members, the size)
-class TESObjectCELL : public TESForm
-{
-public:
-    uint8_t unknown020[0x20];
-    unsigned short sCellFlags;
-    uint8_t unknown042[0xae];
-};
+class TESObjectCELL;
 
 // src: PDB 1.10.155 (class, base, virtual slots 74 to 142 in the PDB's order, overload groups in descending slot
 // order, the bases up to 0xb8, the members; the size, 0x110)
@@ -666,15 +654,6 @@ struct BGSProjectileData
     uint8_t unknown089[0x7];
 };
 
-// src: PDB 1.10.155 (class, base, member at its offset; the size, 0x188)
-class BGSProjectile : public TESBoundObject
-{
-public:
-    uint8_t unknown068[0x58];
-    BGSProjectileData Data;
-    uint8_t unknown150[0x38];
-};
-
 // src: PDB 1.10.155 (class, members, the constructor)
 class BGSObjectInstance
 {
@@ -692,21 +671,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 public:
     BGSObjectInstanceT(const BGSObjectInstance& arObjectInstance);
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData);
-};
-
-// src: PDB 1.10.155 (class, nested enumeration ENTRY_POINT with its enumerators, HandleEntryPoint)
-class BGSEntryPoint
-{
-public:
-    enum ENTRY_POINT
-    {
-        MOD_BREATH_TIMER = 0,
-        CALCULATE_CRITICAL_HIT_CHANCE = 1,
-        CALCULATE_CRITICAL_HIT_DAMAGE_MULT = 2,
-        CALCULATE_MINE_EXPLODE_CHANCE = 3
-    };
-
-    static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
 
 namespace BSRandom

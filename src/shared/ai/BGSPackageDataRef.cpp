@@ -30,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406b1110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
@@ -925,7 +926,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataRef_ScalarDeletingD
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -949,7 +950,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataR
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -965,7 +966,7 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget(void* object,
     BGSPackageDataPointerTemplate_dtor_IAITarget(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -993,7 +994,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataRef_ScalarDeletingDes
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1008,7 +1009,7 @@ void* BGSPackageDataRef_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSPackageDataPointerTemplate_dtor_IAITarget(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1128,7 +1129,7 @@ void BGSPackageDataPointerTemplate_ctor_IAITarget(BGSPackageDataRef* object);
 // src: RTTI (allocates and constructs a BGSPackageDataRef)
 void* CreateBGSPackageDataRef()
 {
-    BGSPackageDataRef* object = static_cast<BGSPackageDataRef*>(MemoryManager::Instance().Allocate(sizeof(BGSPackageDataRef), 0, false));
+    BGSPackageDataRef* object = static_cast<BGSPackageDataRef*>(operator new(sizeof(BGSPackageDataRef)));
     if (object) {
         BGSPackageDataPointerTemplate_ctor_IAITarget(object);
         object->vtable = BGSPackageDataRef_vftable_IAIWorldLocationHandle;

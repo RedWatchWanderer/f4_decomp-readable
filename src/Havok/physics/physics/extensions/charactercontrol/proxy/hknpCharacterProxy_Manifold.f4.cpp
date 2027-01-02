@@ -124,20 +124,7 @@ struct hknpCollisionResult
 	hkPadSpu<hkUint32> m_hitResult;
 };
 
-// src: PDB 1.10.155
-class hknpCollisionFilter
-{
-public:
-	struct FilterInput
-	{
-		hknpQueryFilterData m_filterData;
-		const hknpBody* m_body;
-		const hknpShape* m_rootShape;
-		const hknpShape* m_parentShape;
-		unsigned int m_shapeKey;
-		const hknpShape* m_shape;
-	};
-};
+class hknpCollisionFilter;
 
 // src: Havok 2014.1.0 SDK, Physics/Physics/Collide/Query/Collector/hknpCollisionQueryCollector.h
 class hknpCollisionQueryCollector : public hkBaseObject

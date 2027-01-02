@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BlockPool.h"
 #include "shared/BucketNode.h"
@@ -1028,9 +1029,9 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x108];
-    unsigned __int64 m108; // +0x108
+    unsigned __int64 m_uFlags; // +0x108
     uint8_t pad110[0x8];
-    int m118; // +0x118
+    int fFadeAmount; // +0x118
 };
 
 struct RobotModMenu
@@ -1073,13 +1074,13 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         if (result3 != 0)
         {
             Object3* result4 = value3->Get3D();
-            if (((uint8_t)(result4->m108 >> 37) & 1) != 0)
+            if (((uint8_t)(result4->m_uFlags >> 37) & 1) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
                 {
                     Object3* result6 = value3->Get3D();
-                    result6->m118 = 0x3f800000;
+                    result6->fFadeAmount = 0x3f800000;
                 }
             }
         }
@@ -2417,7 +2418,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     __int64 v1009;
     __int64 v1010;
     __int64 v1011;
-    __int64 v1027;
+    __int64 newItemObj;
     unsigned int v1028;
     __int64 v1030;
     __int64 v1033;
@@ -2426,7 +2427,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     __int64 v1050;
     __int64 v1051;
     __int64 displayName;
-    __int64 v1080;
+    __int64 newItemObj2;
     unsigned int v1081;
     __int64 v1083;
     __int64 v1086;
@@ -2447,7 +2448,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     unsigned int v1159;
     __int64 v1161;
     __int64 v1162;
-    __int64 v1177;
+    __int64 itemListArray;
     __int64 v1179;
     __int64 v1180;
     unsigned char t12;
@@ -2458,15 +2459,15 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     v1010 = *(__int64*)((char*)(self) + 8);
     v1011 = (unsigned int)0;
     Scaleform_GFx_Movie_CreateObject(v1009, v1010, (int)(0), (int)(0), (int)(v1011));
-    v1027 = *(__int64*)((char*)(self) + 8);
+    newItemObj = *(__int64*)((char*)(self) + 8);
     *(__int64*)((char*)((__int64)&lframe)) = v1011;
     *(int*)((char*)((__int64)&lframe) + 8) = 2;
     *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)1;
-    v1028 = (unsigned int)(*(int*)((char*)(v1027) + 8));
-    v1030 = *(__int64*)((char*)(v1027));
+    v1028 = (unsigned int)(*(int*)((char*)(newItemObj) + 8));
+    v1030 = *(__int64*)((char*)(newItemObj));
     v1033 = (__int64)(const char*)"enabled";
     v1034 = (unsigned char)((v1028 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, *(__int64*)((char*)(v1027) + 16), v1033, (__int64)&lframe, v1034);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, *(__int64*)((char*)(newItemObj) + 16), v1033, (__int64)&lframe, v1034);
     v1048 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
     t12 = (unsigned char)((unsigned char)(v1048 >> (unsigned char)6) & (unsigned char)1);
     if (t12 != (unsigned char)0) {
@@ -2475,15 +2476,15 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1051, (__int64)&lframe, v1050);
     }
     displayName = BGSKeyword_GetDisplayName(apForm);
-    v1080 = *(__int64*)((char*)(self) + 8);
+    newItemObj2 = *(__int64*)((char*)(self) + 8);
     *(__int64*)((char*)((__int64)&lframe)) = v1011;
     *(__int64*)((char*)((__int64)&lframe) + 16) = displayName;
     *(int*)((char*)((__int64)&lframe) + 8) = 6;
-    v1081 = (unsigned int)(*(int*)((char*)(v1080) + 8));
-    v1083 = *(__int64*)((char*)(v1080));
+    v1081 = (unsigned int)(*(int*)((char*)(newItemObj2) + 8));
+    v1083 = *(__int64*)((char*)(newItemObj2));
     v1086 = (__int64)(const char*)"text";
     v1087 = (unsigned char)((v1081 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, *(__int64*)((char*)(v1080) + 16), v1086, (__int64)&lframe, v1087);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, *(__int64*)((char*)(newItemObj2) + 16), v1086, (__int64)&lframe, v1087);
     v1101 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
     t24 = (unsigned char)((unsigned char)(v1101 >> (unsigned char)6) & (unsigned char)1);
     if (t24 != (unsigned char)0) {
@@ -2512,9 +2513,9 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
         v1162 = *(__int64*)((char*)((__int64)&lframe));
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1162, (__int64)&lframe, v1161);
     }
-    v1177 = *(__int64*)((char*)(self) + 16);
-    v1179 = *(__int64*)((char*)(v1177) + 16);
-    v1180 = *(__int64*)((char*)(v1177));
+    itemListArray = *(__int64*)((char*)(self) + 16);
+    v1179 = *(__int64*)((char*)(itemListArray) + 16);
+    v1180 = *(__int64*)((char*)(itemListArray));
     Scaleform_GFx_Value_ObjectInterface_PushBack(v1180, v1179, *(__int64*)((char*)(self) + 8));
     return (int)(1);
 }
@@ -4131,9 +4132,7 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8dff298f(
 
 // @f4 0x140bb26c0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_8eacac76 {
-struct Node {
-    uint8_t x;
-};
+struct Node;
 
 int BuildABot_ForEachModSlot_lambda_dc889d73(Node* node, void* arg);
 
@@ -4317,9 +4316,7 @@ uint32_t ObjectArray::BSTArray_ForEach_lambda_9291efe4(ObjectArray* functor)
 
 // @f4 0x140bb2900  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_95a4d168 {
-struct Node {
-    uint8_t data;
-};
+struct Node;
 
 int BuildABot_ForEachModSlot_lambda_7eea1bc8(Node* node, void* arg);
 
@@ -4443,10 +4440,7 @@ struct SegmentedArray;
 struct Arena;
 struct Node;
 
-struct Mod
-{
-    void* keyword;
-};
+struct Mod;
 
 struct Keyword
 {
@@ -5241,7 +5235,7 @@ extern "C" {
 
 struct BGSInventoryList {
     uint8_t pad58[0x58];
-    uint8_t field58;
+    uint8_t DataA;
     uint8_t pad78[0x1f];
     uint8_t field78;
 };
@@ -5263,7 +5257,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
     if (sub) {
         void* array = &sub->field78;
         BSReadWriteLock_LockForRead(array);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786(&sub->field58, arFunctor);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1b9e4786(&sub->DataA, arFunctor);
         if (array) {
             BSReadWriteLock_UnlockRead(array);
         }
@@ -5332,10 +5326,7 @@ public:
     unsigned int iFormFlags; // +0x10
 };
 
-// BGSConstructibleObject
-class BGSConstructibleObject : public TESForm {
-public:
-};
+class BGSConstructibleObject;
 
 // WorkbenchMenuBase::ModChoiceData
 struct LocalModChoiceData {
@@ -6320,7 +6311,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ActorCPMEvent>* object, unsigned int
 {
     object->BSTEventSink<ActorCPMEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6334,7 +6325,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BuildABot(OwnedObject* object, u
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6345,7 +6336,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -6380,7 +6371,7 @@ void* ScalarDeletingDestructor(BaseBotConfirmCallback* object, unsigned int flag
 {
     object->BaseBotConfirmCallback::~BaseBotConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6414,7 +6405,7 @@ FavoriteMissingComponentsConfirmCallback* FavoriteMissingComponentsConfirmCallba
     BSTArrayHeapAllocator_dtor(&self->queue);
     self->vptr = ExamineConfirmMenu_ICallback_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

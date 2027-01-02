@@ -8,6 +8,7 @@
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 
@@ -203,7 +204,6 @@ public:
         SetNoSorter(false);
         SetTestRef(0);
     }
-    static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 struct BSTriShapeOps : NiObjectOps {
     void *objectMethods[40];
@@ -326,7 +326,7 @@ void Moon::RecreateGeometry() {
     spMoonMesh = BSGraphics::Utility::CreateTriShape(2, sVertOrderMoon, 4, vertexAllocMoon.Ptr, textureAllocMoon.Ptr, 0, 0,
                                                      0, 0, colorAllocMoon.Ptr, 0, 0, 0, 0, 0, false);
     spMoonMesh->flags |= 2;
-    void *mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void *mem = operator new(0xb0);
     BSSkyShaderProperty *prop = mem ? BSSkyShaderProperty_ctor(mem) : 0;
     prop->skyObjectType = 6;
     BSTriShape *mesh = spMoonMesh;
@@ -337,7 +337,7 @@ void Moon::RecreateGeometry() {
         BSGraphics::Utility::CreateTriShape(2, sVertOrderShadow, 4, vertexAllocShadow.Ptr, textureAllocShadow.Ptr, 0, 0, 0,
                                             0, colorAllocShadow.Ptr, 0, 0, 0, 0, 0, false);
     spShadowMesh->flags |= 2;
-    mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    mem = operator new(0xb0);
     prop = mem ? BSSkyShaderProperty_ctor(mem) : 0;
     prop->skyObjectType = 7;
     mesh = spShadowMesh;

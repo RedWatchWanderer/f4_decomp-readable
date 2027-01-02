@@ -1,8 +1,5 @@
 // Functions of shared/ai/BGSProcedureEscort in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTSMARTPOINTER_SPECIAL_MEMBERS
-#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
-#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -50,7 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
 
@@ -2240,7 +2237,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscort(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2258,7 +2255,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEscort(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2274,7 +2271,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEscortParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2290,7 +2287,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureEscortExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2314,7 +2311,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureEscort_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2335,7 +2332,7 @@ BGSProcedureEscort* BGSProcedureEscort_scalar_deleting_dtor(BGSProcedureEscort* 
     object->__vftable = BGSProcedureEscort_vftable;
     BGSProcedureBase_dtor(object);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2350,7 +2347,7 @@ void* BGSProcedureEscortExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureEscortExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

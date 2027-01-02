@@ -1,6 +1,7 @@
 // Functions of game/magic/StimpakEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
@@ -422,7 +423,7 @@ void* ScalarDeletingDestructor(StimpakEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

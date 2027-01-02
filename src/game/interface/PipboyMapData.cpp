@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "Setting.h"
 #include <vector>
@@ -2708,22 +2709,22 @@ extern "C" void* std_Func_impl_vftable_lambda_d254e71f;
 struct Cls {
     void* vtable;
     uint8_t unk08[0x10];
-    void* unk18;
+    void* _Impl;
 };
 
 extern "C" Cls* std_function_bool_cdecl_float_float_operator_assign_lambda_d254e71f(Cls* self)
 {
-    void* p = self->unk18;
+    void* p = self->_Impl;
     if (p != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(p);
         bool flag = (p != self);
         reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
-        self->unk18 = nullptr;
+        self->_Impl = nullptr;
     }
     void* vtable = &std_Func_impl_vftable_lambda_d254e71f;
     self->vtable = vtable;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unk18 = self;
+    self->_Impl = self;
     return self;
 }
 }   // namespace ns_std_function_bool_cdecl_float_float_operator_assign_lambda_d254e71f
@@ -2802,7 +2803,7 @@ void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_unsigned_char_PipboyMapData(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* v1;
 	if (r1)
 	{
@@ -2917,7 +2918,7 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
 {
     __int64 aRhs[1];
 
-    void* pmember = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* pmember = operator new(0x20);
 
     if (pmember != nullptr)
     {
@@ -4331,7 +4332,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_203712f3(size_t _Count)
@@ -4360,7 +4361,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_b1f3e94a(size_t _Count)
@@ -4389,7 +4390,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_c0f98d04(size_t _Count)
@@ -4418,7 +4419,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_d254e71f(size_t _Count)
@@ -4447,7 +4448,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the _Ptr from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_ed11d247(size_t _Count)
@@ -5108,7 +5109,7 @@ public:
         CharT* p = pString;
         if (p)
         {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete[](p);
             pString = 0;
         }
     }
@@ -5333,7 +5334,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESObject
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -5357,7 +5358,7 @@ void* DeleteEventSourceOfPlayerUpdateEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5375,7 +5376,7 @@ void* ScalarDeletingDestructor(PipboyPrimitiveThrottledValue<unsigned char>* obj
 {
     PipboyPrimitiveThrottledValue_unsigned_char_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5393,7 +5394,7 @@ void* ScalarDeletingDestructor(PipboyPrimitiveThrottledValue<float>* object, uns
 {
     PipboyPrimitiveThrottledValue_float_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5411,7 +5412,7 @@ void* ScalarDeletingDestructor(PipboyPrimitiveThrottledValue<bool>* object, unsi
 {
     PipboyPrimitiveThrottledValue_bool_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5427,7 +5428,7 @@ void* DeletePipboyPrimitiveValueUnsignedChar(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_unsigned_char_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5449,7 +5450,7 @@ void* ScalarDeletingDestructor(PipboyPrimitiveValue<BSStringT<char, -1, DynamicM
 {
     PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5464,7 +5465,7 @@ void PipboyValue_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* PipboyPrimitiveValue_BGSLocalizedString_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5485,7 +5486,7 @@ extern uint8_t std_Func_base_vftable_bool_float[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_bool_float(void** self, uint32_t flags) {
@@ -5504,7 +5505,7 @@ extern uint8_t std_Func_base_vftable_bool[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_bool(void** self, uint32_t flags) {
@@ -5523,7 +5524,7 @@ extern uint8_t std_Func_base_vftable_bool[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_203712f3(void** self, uint32_t flags) {
@@ -5542,7 +5543,7 @@ extern uint8_t std_Func_base_vftable_bool_float[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_b1f3e94a(void** self, uint32_t flags) {
@@ -5564,7 +5565,7 @@ void* __fastcall std_Func_impl_scalar_deleting_dtor_lambda_c0f98d04(void* arg_1,
     *thisPtr = (void*)std_Func_base_vftable_bool_float;
     if (a2 & 1)
     {
-        MemoryManager::Instance().Deallocate(arg_1, false);
+        operator delete(arg_1);
     }
     return arg_1;
 }
@@ -5577,7 +5578,7 @@ extern uint8_t std_Func_base_vftable_bool_float[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_d254e71f(void** self, uint32_t flags) {
@@ -5596,7 +5597,7 @@ extern uint8_t std_Func_base_vftable_bool_float[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_ed11d247(void** self, uint32_t flags) {
@@ -5620,7 +5621,7 @@ void* ScalarDeletingDestructor(PipboyMapData* object, unsigned int flags)
 {
     PipboyMapData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6365,7 +6366,7 @@ Object* std_Func_impl_Copy_lambda_203712f3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6393,7 +6394,7 @@ Object* std_Func_impl_Copy_lambda_b1f3e94a(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6422,7 +6423,7 @@ Object* std_Func_impl_Copy_lambda_c0f98d04(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6451,7 +6452,7 @@ Object* std_Func_impl_Copy_lambda_d254e71f(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6479,7 +6480,7 @@ Object* std_Func_impl_Copy_lambda_ed11d247(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6500,7 +6501,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6536,7 +6537,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6572,7 +6573,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6608,7 +6609,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6644,7 +6645,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6928,7 +6929,7 @@ Object* std_Func_impl_Move_lambda_203712f3(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6956,7 +6957,7 @@ Object* std_Func_impl_Move_lambda_b1f3e94a(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6985,7 +6986,7 @@ Object* std_Func_impl_Move_lambda_c0f98d04(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7014,7 +7015,7 @@ Object* std_Func_impl_Move_lambda_d254e71f(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7042,7 +7043,7 @@ Object* std_Func_impl_Move_lambda_ed11d247(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7283,7 +7284,7 @@ struct ArrayEntry
 
 inline ArrayEntry* AllocateEntries(size_t count)
 {
-    return static_cast<ArrayEntry*>(MemoryManager::Instance().Allocate(count * sizeof(ArrayEntry), 0, false));
+    return static_cast<ArrayEntry*>(operator new(count * sizeof(ArrayEntry)));
 }
 
 ArrayEntry* std_allocator_allocate_lambda_203712f3(void* allocator, size_t _Count)
@@ -7311,7 +7312,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -7345,7 +7346,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -7379,7 +7380,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -7413,7 +7414,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -7437,7 +7438,7 @@ Item* Allocator::std_allocator_allocate_lambda_ed11d247(size_t _Count)
 namespace ns_std_allocator_deallocate_lambda_203712f3 {
 void std_allocator_deallocate_lambda_203712f3(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_203712f3
 
@@ -7445,7 +7446,7 @@ void std_allocator_deallocate_lambda_203712f3(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_b1f3e94a {
 void std_allocator_deallocate_lambda_b1f3e94a(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_b1f3e94a
 
@@ -7453,7 +7454,7 @@ void std_allocator_deallocate_lambda_b1f3e94a(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_c0f98d04 {
 void std_allocator_deallocate_lambda_c0f98d04(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c0f98d04
 
@@ -7461,7 +7462,7 @@ void std_allocator_deallocate_lambda_c0f98d04(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_d254e71f {
 void std_allocator_deallocate_lambda_d254e71f(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_d254e71f
 
@@ -7469,7 +7470,7 @@ void std_allocator_deallocate_lambda_d254e71f(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_ed11d247 {
 void std_allocator_deallocate_lambda_ed11d247(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_ed11d247
 

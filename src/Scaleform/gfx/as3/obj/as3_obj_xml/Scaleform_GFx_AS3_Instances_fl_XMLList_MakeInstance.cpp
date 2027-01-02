@@ -53,16 +53,6 @@ namespace Scaleform
             ASStringNode* pNode;
         };
 
-        class ASStringManager
-        {
-        public:
-            ASString CreateEmptyString() { return ASString(&EmptyStringNode); }
-            ASString GetNullString() { return ASString(&NullStringNode); }
-
-            void* unk00[8];
-            ASStringNode EmptyStringNode;
-            ASStringNode NullStringNode;
-        };
     }
 
     template <class T, int SID>

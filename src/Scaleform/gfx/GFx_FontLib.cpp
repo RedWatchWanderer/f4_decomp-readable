@@ -999,7 +999,7 @@ struct MemoryHeap
 
 struct Object4
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 
@@ -1017,9 +1017,9 @@ void Scaleform_GFx_FontLibImpl_dtor(FontLibImpl* apArg1)
     Object4* cur = (Object4*)value4;
     for (unsigned __int64 cur2 = apArg1->FontMovies_Data_Size; (cur2) != 0; --cur2)
     {
-        if (cur->m0 != 0)
+        if (cur->pObject != 0)
         {
-            Scaleform_GFx_Resource_Release(cur->m0);
+            Scaleform_GFx_Resource_Release(cur->pObject);
         }
         cur = (Object4*)((uint8_t*)cur - 0x8);
     }
@@ -1214,10 +1214,6 @@ namespace Scaleform
         struct NoCaseHashFunctor
         {
         };
-    };
-
-    class StringLH : public String
-    {
     };
 
     template <class C, class U, class HashF>

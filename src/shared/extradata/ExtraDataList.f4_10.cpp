@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14008ea30  shared/extradata/ExtraDataList.cpp:9670
 namespace ns_ExtraDataList_AddActivateParent {
@@ -27,7 +27,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -65,7 +64,6 @@ public:
 struct REF_ACTIVATE_DATA {
     REF_ACTIVATE_DATA() : fActivateDelay(0.0f) {}
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     ObjectRefHandle hActivateRef;  // 00
@@ -77,7 +75,7 @@ template <class T>
 __forceinline void PushFront(BSSimpleList<T>& arList, const T& arItem)
 {
     if (arList.m_item) {
-        BSSimpleList<T>* pNode = static_cast<BSSimpleList<T>*>(MemoryManager::Instance().Allocate(sizeof(BSSimpleList<T>), 0, false));
+        BSSimpleList<T>* pNode = static_cast<BSSimpleList<T>*>(operator new(sizeof(BSSimpleList<T>)));
         if (pNode) {
             pNode->m_item = arList.m_item;
             pNode->m_pkNext = nullptr;
@@ -156,7 +154,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -194,7 +191,6 @@ public:
 struct REF_ACTIVATE_DATA {
     REF_ACTIVATE_DATA() : fActivateDelay(0.0f) {}
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     ObjectRefHandle hActivateRef;  // 00
@@ -206,7 +202,7 @@ template <class T>
 __forceinline void PushFront(BSSimpleList<T>& arList, const T& arItem)
 {
     if (arList.m_item) {
-        BSSimpleList<T>* pNode = static_cast<BSSimpleList<T>*>(MemoryManager::Instance().Allocate(sizeof(BSSimpleList<T>), 0, false));
+        BSSimpleList<T>* pNode = static_cast<BSSimpleList<T>*>(operator new(sizeof(BSSimpleList<T>)));
         if (pNode) {
             pNode->m_item = arList.m_item;
             pNode->m_pkNext = nullptr;

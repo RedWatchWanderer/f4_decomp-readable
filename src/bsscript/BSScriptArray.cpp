@@ -13,6 +13,7 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/StringHandle.h"
 #include "shared/FixedString.h"
 #include "BSScript_IVirtualMachine.h"
@@ -963,7 +964,7 @@ CachedErrorMessageImpl_abf18b61* CachedErrorMessageImpl_abf18b61::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -991,7 +992,7 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1003,7 +1004,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb(void** self, uint32_t flags) {

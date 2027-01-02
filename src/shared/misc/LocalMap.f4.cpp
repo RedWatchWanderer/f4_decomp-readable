@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/NiFrustum.h"
 #include "shared/TESCameraState.h"
@@ -32,9 +33,6 @@
 namespace ns_LocalMapCamera_ctor {
 class NiMemObject {
 public:
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 class NiRefObject : public NiMemObject {
@@ -344,7 +342,7 @@ static_assert(sizeof(LocalMapRenderer)==688,"renderer layout");
 LocalMapRenderer::LocalMapRenderer(bool abIsCompanionMap):Culler(0)
 {
  spFogOfWarOverlay.pObject=0;
- void* memory=MemoryManager::Instance().Allocate(1424,0,false);
+ void* memory=operator new(1424);
  spAccumulator=memory ? new(memory) BSShaderAccumulator(BRCM_NORMAL) : 0;
  spAccumulator->ZPrePass()=true;
  spAccumulator->ActiveShadowScene()=BSShaderManager_St;

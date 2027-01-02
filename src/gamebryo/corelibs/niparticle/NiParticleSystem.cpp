@@ -1779,12 +1779,12 @@ void NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint6
 {
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(element);
-    if (value381 != value421) {
-        if (value421 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value);
+    const uint64_t niPSysModifier = *reinterpret_cast<const uint64_t*>(element);
+    if (value381 != niPSysModifier) {
+        if (niPSysModifier != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(niPSysModifier)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value421;
+        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = niPSysModifier;
         if (value381 != 0) {
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
             if (atomicValue681 == 0) {
@@ -2015,12 +2015,12 @@ uint64_t NiTPointerListBase_InsertBefore(NiTPointerListBase* typed1, uint64_t kP
 {
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(element);
-    if (value361 != value431) {
-        if (value431 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value);
+    const uint64_t niPSysModifier = *reinterpret_cast<const uint64_t*>(element);
+    if (value361 != niPSysModifier) {
+        if (niPSysModifier != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(niPSysModifier)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value431;
+        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = niPSysModifier;
         if (value361 != 0) {
             const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
             if (atomicValue691 == 0) {

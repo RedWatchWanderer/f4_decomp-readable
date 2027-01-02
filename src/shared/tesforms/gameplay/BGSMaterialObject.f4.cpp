@@ -25,6 +25,7 @@
 #include "types/TESModel.h"
 #include "types/NiShadeProperty.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404b18c0  shared/tesforms/gameplay/BGSMaterialObject.cpp:68
 namespace ns_BGSMaterialObject_Load {
@@ -178,12 +179,12 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new[](auiSize);
 }
 
 inline void MemoryManager::GlobalFree(void* apMemory)
 {
-    ::MemoryManager::Instance().Deallocate(apMemory, false);
+    operator delete[](apMemory);
 }
 
 namespace BGSMod {

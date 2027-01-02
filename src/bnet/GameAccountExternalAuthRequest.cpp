@@ -77,8 +77,6 @@ SessionExternalAuthRequest::SessionExternalAuthRequest(const void* session,const
 namespace ns_bnet_GameAccountExternalAuthRequest_dtor {
 void FreeDefaultAlignedAllocation(void* a_ptr);
 
-namespace bnet_std { struct void_t {}; }
-
 namespace bnet
 {
 	class HttpResponseInfo;

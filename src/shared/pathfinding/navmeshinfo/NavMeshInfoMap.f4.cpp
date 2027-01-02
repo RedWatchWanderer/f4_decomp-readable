@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "shared/TESChildCell.h"
@@ -757,9 +758,6 @@ public:
 class NavMeshInfo : public BSNavmeshInfo {
 public:
   ~NavMeshInfo();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 struct BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr {
   unsigned Key;
@@ -880,7 +878,6 @@ class BSNavmeshInfo;
 class NavMeshInfo {
 public:
     ~NavMeshInfo();
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 template<class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
@@ -890,7 +887,6 @@ public:
             size = 0;
         }
     }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 typedef BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> InfoArray;
 extern void ClearArray_BSNavmeshInfo_BSTArrayHeapAllocator(InfoArray&, bool);
@@ -1015,7 +1011,6 @@ public:
 
     static void* operator new(size_t, void* memory) { return memory; }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint32_t Add(const T& item)
     {

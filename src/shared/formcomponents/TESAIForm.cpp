@@ -11,7 +11,7 @@
 #include "shared/Member18_Object.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/PackageList.h"
 #include "types/TESPackage.h"
 #include "shared/bscoremath.h"
@@ -1176,7 +1176,7 @@ TESAIForm* TESAIForm::TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags)
     dispatch = BaseFormComponent_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

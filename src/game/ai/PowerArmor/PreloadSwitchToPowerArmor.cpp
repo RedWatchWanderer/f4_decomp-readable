@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -25,33 +25,13 @@ class TESBoundObject;
 class TESRace;
 
 
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0
-};
 
 enum ENUM_LOD_MULT
 {
     LOD_MULT_NONE = 0
 };
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
-}
 
-namespace BGSBodyPartDefs
-{
-    enum LIMB_ENUM
-    {
-        LIMB_TORSO = 0,
-        LIMB_HEAD_1 = 1
-    };
-}
 
 // BSReadWriteLock members (bound by address)
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // BSReadWriteLock::LockForRead
@@ -89,7 +69,7 @@ template <class T, class Allocator, class F>
 void ForEachElement(const BSTArray<T, Allocator>& array, F& functor)   // src: reasoned
 {
     for (const T& element : array) {
-        if (functor(element) != BSContainer::FER_CONTINUE)
+        if (functor(element) != BSContainer::Continue)
             break;
     }
 }
@@ -97,7 +77,6 @@ void ForEachElement(const BSTArray<T, Allocator>& array, F& functor)   // src: r
 class QueuedFile
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abInitial);
     virtual ~QueuedFile();
     void QueueMe();
@@ -127,22 +106,11 @@ class BSTSmartPointerGamebryoRefCount
 {
 public:
     static void Acquire(T* apObject) { apObject->IncRefCount(); }
-    static void Release(T* apObject) { apObject->DecRefCount(); }
-};
-
-template <class T, template <class> class RefManager>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    ~BSTSmartPointer()
+    static void Release(T* apObject)
     {
-        T* pObject = pPtr;
-        if (pObject)
-            RefManager<T>::Release(pObject);
+        if (apObject)
+            apObject->DecRefCount();
     }
-
-    T* pPtr;
 };
 
 template <class T>
@@ -152,8 +120,8 @@ public:
     BSAutoQueuedResourceCollection(QueuedFile* apParent, IO_TASK_PRIORITY aePriority) : pParent(apParent), ePriority(aePriority) {}
     virtual ~BSAutoQueuedResourceCollection()
     {
-        if (spCollection.pPtr)
-            spCollection.pPtr->QueueMe();
+        if (spCollection.GetPtr())
+            spCollection->QueueMe();
     }
 
     BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount> spCollection;
@@ -164,7 +132,6 @@ public:
 class BSExtraData
 {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     virtual ~BSExtraData();
 
     BSExtraData* pNext;

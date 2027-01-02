@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSDestructibleObjectForm.h"
@@ -455,7 +455,7 @@ ConcreteFormFactory<ScrollItem, 26>* ConcreteFormFactory_ScrollItem_26_scalar_de
 {
     object->ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -486,7 +486,7 @@ ConcreteFormFactory<ScrollItem, 26>* ConcreteObjectFormFactory_ScrollItem_26_100
 {
     object->ConcreteFormFactory<ScrollItem, 26>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -502,7 +502,7 @@ extern "C" void BGSDestructibleObjectForm_dtor(void*);
 extern "C" void BGSModelMaterialSwap_dtor(void*);
 extern "C" void SpellItem_dtor(void*);
 
-struct ScrollItem { char pad[0x200]; };
+class ScrollItem;
 
 void* ScrollItem_scalar_deleting_dtor(ScrollItem* self, uint32_t flags)
 {
@@ -513,7 +513,7 @@ void* ScrollItem_scalar_deleting_dtor(ScrollItem* self, uint32_t flags)
     BGSModelMaterialSwap_dtor((char*)self + 0x130);
     SpellItem_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -540,7 +540,7 @@ ScrollItem* ConcreteFormFactory<ScrollItem, static_cast<ENUM_FORM_ID>(26)>::Crea
     const int initialized = 2;
 
     const size_t formSize = 0x1b8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return ScrollItem_ctor(storage);
     }

@@ -120,11 +120,7 @@ namespace Scaleform
         template <class T>
         class Matrix2x4;
 
-        class ImageUpdateSync
-        {
-        public:
-            virtual ~ImageUpdateSync();
-        };
+        class ImageUpdateSync;
 
         enum ImageFormat
         {
@@ -286,11 +282,7 @@ namespace Scaleform
         template <class T>
         class Matrix2x4;
 
-        class ImageUpdateSync
-        {
-        public:
-            virtual ~ImageUpdateSync();
-        };
+        class ImageUpdateSync;
 
         enum ImageFormat
         {

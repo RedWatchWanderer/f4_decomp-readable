@@ -71,32 +71,6 @@ namespace BSResource
 }
 
 
-// src: PDB 1.10.155 (the size, 0x10, and virtual slots 0 to 10)
-class NiObject : public NiRefObject
-{
-protected:
-    NiObject(const NiObject&);
-    NiObject();
-
-public:
-    NiObject& operator=(const NiObject&);
-
-    virtual ~NiObject();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual class BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-
-    static const NiRTTI ms_RTTI;
-};
-
-
-
 // src: PDB 1.10.155 (members, the size, 0x120, the flag masks and their values, GetAppCulled and GetSelectiveUpdate)
 class NiAVObject : public NiObjectNET
 {

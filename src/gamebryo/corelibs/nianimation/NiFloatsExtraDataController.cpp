@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatsExtraDataController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <xmmintrin.h>
 #include <type_traits>
@@ -166,7 +166,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject()
     AllocationTagScope scope(0x74);
 
     NiFloatsExtraDataController* pkObject =
-        (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70u, 0u, false);
+        (NiFloatsExtraDataController*)operator new(0x70u);
     if (pkObject != nullptr)
     {
         NiExtraDataController_ctor(pkObject);
@@ -241,7 +241,7 @@ struct NiFloatsExtraDataController {
 // interpolator on the engine heap holding the controlled float's current value.
 NiFloatInterpolator* CreatePoseInterpolator(NiFloatsExtraDataController* controller)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* memory = operator new(0x30);
     if (memory) {
         return NiFloatInterpolator_ctor_float(memory, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
     }
@@ -330,7 +330,7 @@ void* NiBlendFloatInterpolator_ctor_bool(void* object, bool enabled, float value
 // NiFloatsExtraDataController_CreateBlendInterpolator: 99 bytes, NiFloatsExtraDataController virtual slot 60.
 // Creates a controller-owned float record from the supplied value and index.
 void* NiFloatsExtraDataController_CreateBlendInterpolator(int slot, int flags, bool enabled, int reserved, float value, unsigned char index) {
-    void* record = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* record = operator new(0x50);
     if (record) {
         return NiBlendFloatInterpolator_ctor_bool(record, enabled, value, index);
     }
@@ -508,7 +508,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::NiFloatsExtraDataContr
     BSFixedString_dtor(&m_kCtlrID);
     NiExtraDataController_dtor(this);
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

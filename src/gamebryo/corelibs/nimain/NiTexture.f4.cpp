@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x141ba4b90  gamebryo/corelibs/nimain/NiTexture.cpp:74
@@ -62,7 +62,6 @@ public:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* pMemory);
 
 protected:
@@ -220,11 +219,6 @@ class NiTexture : public NiObject {
 public:
     static NiTexture* Create(ResourceStreamPtr const& arspStream, char const* apFileName,
                              bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual ~NiTexture();
 

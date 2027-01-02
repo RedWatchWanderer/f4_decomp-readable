@@ -446,20 +446,11 @@ namespace BGSMod { namespace Template {
 struct Item;
 class Items : public BaseFormComponent { BSTArray<Item*, BSTArrayHeapAllocator> ItemA; };
 }}
-class BGSSoundTagComponent : public BaseFormComponent {};
 class TESBoundObject : public TESForm {
     struct { short BoundMin[3], BoundMax[3]; } BoundData;
     BGSMod::Template::Items ObjectTemplate;
     BGSPreviewTransform PreviewTransform;
     BGSSoundTagComponent SoundTagComponent;
-};
-class TESFullName : public BaseFormComponent { BSFixedString strFullName; };
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
 };
 class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};

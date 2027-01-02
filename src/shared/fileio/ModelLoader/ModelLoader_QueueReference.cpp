@@ -4,7 +4,6 @@
 #include "NiPointer.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-enum IO_TASK_PRIORITY { IO_PRIORITY_DEFAULT };
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"

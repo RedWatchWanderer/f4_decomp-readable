@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <windows.h>
 #include <new>
@@ -140,13 +141,6 @@ public:
 
 class BSGeometry;
 extern "C" void BSGeometry_SetVertexDesc(BSGeometry*, uint64_t);
-
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 
 class BSGeometry : public NiAVObject {
 public:
@@ -352,7 +346,7 @@ BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape() {
         IRendererResourceManager_pInstance->DecRefVertexBuffer(group->attachNode);
         typedef ns_BSMultiStreamInstanceTriShape_dtor::NiRefObject Base;
         group->Base::~Base();
-        MemoryManager::Instance().Deallocate(group, false);
+        operator delete(group);
     }
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_dtor
@@ -461,7 +455,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, unsigned short*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     };
     unsigned int AddGroup(const GroupHeader& arGroupHeader, unsigned short* apfInstanceData);
     virtual ~BSMultiStreamInstanceTriShape();
@@ -604,7 +597,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, BSIStream*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     };
     unsigned int AddGroup(BSIStream* apIStream);
     virtual ~BSMultiStreamInstanceTriShape();
@@ -732,7 +724,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, unsigned short*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     };
     struct GroupAttachTask {
         BSMultiStreamInstanceTriShape* shape;
@@ -897,8 +888,6 @@ public:
     // One group of instances and its bound.  src: PC_PDB_2019 (type and constructor)
     struct InstanceGroup
     {
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-
         // @f4-second-body 0x141cc5110
         InstanceGroup(const NiPoint3& arCenter, const NiPoint3& arHalfExtents, bool abVisible, unsigned int auiNumTriangles,
             unsigned int auiNumInstances, unsigned short* apfInstanceData, unsigned int auiFloatsPerInstance)
@@ -1093,7 +1082,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, BSIStream*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     };
     struct GroupAttachTask {
         BSMultiStreamInstanceTriShape* shape;
@@ -1202,7 +1190,6 @@ public:
         bool bVisible, bHidden;
 
         ~InstanceGroup() { IRendererResourceManager_pInstance->vtable->releaseVertexStream(IRendererResourceManager_pInstance, pVertexStream); }
-        static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     };
     struct GroupAttachTask {
         BSMultiStreamInstanceTriShape* shape;

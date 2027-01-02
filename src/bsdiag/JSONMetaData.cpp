@@ -18,6 +18,7 @@
 #include "enums/BGSJSONUtil_DataType.h"
 #include "layout/BSTBTreePolicy_Value_Value.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -30,9 +31,7 @@ extern "C" void Json_Value_dtor(void* self);
 extern "C" void* TYPE_FLOAT_JSON_VALUE;
 extern "C" void* BGSJSONUtil_TYPE_JSON_NAME;
 
-struct Value {
-    uint8_t unk00[0x20];
-};
+struct Value;
 
 extern "C" Value* BGSJSONUtil_CreateRangedType_JSONMetaData(Value* arParent, float afMin, unsigned int auiFlags)
 {
@@ -215,9 +214,7 @@ struct StringToken {
     uint64_t unk28;
 };
 
-struct Value {
-    uint8_t unk00[0x100];
-};
+struct Value;
 
 extern uint64_t FRIENDLY_NAME_JSON_NAME;
 extern uint64_t DESCRIPTION_JSON_NAME;
@@ -1863,12 +1860,7 @@ struct Node {
     Node* next;
 };
 
-struct Block {
-    char pad[0x30];
-    Node* slots[8];
-    char pad2[0x68 - 0x70 + 0x40];
-    unsigned int count;
-};
+struct Block;
 
 struct BSTBTreePolicy {
     void* pScrapHeap;
@@ -1928,7 +1920,7 @@ struct TrivialPooled
 TrivialPooled* TrivialPooled::BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsigned int a_flags)
 {
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

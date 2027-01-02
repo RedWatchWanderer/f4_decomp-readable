@@ -6,7 +6,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/EntryManager.h"
@@ -121,11 +121,6 @@ struct ObjectArray {
 struct PipboyDataManager {
     uint8_t pad000[0x4a8];
     ObjectArray inventoryObjects;
-};
-
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
 };
 
 struct BGSInventoryItem {
@@ -2373,7 +2368,7 @@ void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
 {
     object->PipboyInventoryMenu::~PipboyInventoryMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

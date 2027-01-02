@@ -12,6 +12,7 @@
 #include "shared/BSAudio.h"
 #include "types/BSGameSound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141af0f20  bsaudio/BSNullImplAudio.cpp:44
 namespace ns_BSNullImplAudio_Init {
@@ -25,9 +26,6 @@ struct MemoryContextScope {
 class BSNullImplAudioListener {
 public:
     BSNullImplAudioListener() throw();
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     char pad[0x48];
 };
 
@@ -118,16 +116,8 @@ protected:
 
 namespace BSResource
 {
-    struct FileID
-    {
-        unsigned int uiFile;
-        unsigned int uiExt;
-    };
 
-    struct ID : FileID
-    {
-        unsigned int uiDir;
-    };
+    struct ID;
 }
 
 

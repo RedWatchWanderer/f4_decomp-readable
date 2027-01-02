@@ -16,7 +16,7 @@
 #include "OBJ_REFR.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "AITimeStamp.h"
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -420,18 +420,6 @@ public:
     uint8_t unknown000[0x60];
 };
 
-// src: PDB 1.10.155 (member Context at 0x2a0, member iFlags at 0x300, GetRadius, the size, 0x450)
-class bhkCharacterController
-{
-public:
-    float GetRadius() const;
-
-    uint8_t unknown000[0x2a0];
-    hknpCharacterContext Context;
-    unsigned int iFlags;  // 300
-    uint8_t unknown304[0x14c];
-};
-
 // src: PDB 1.10.155 (struct PACKAGE_DATA, members; the size, 0xc)
 struct PACKAGE_DATA
 {
@@ -596,18 +584,6 @@ public:
     BSReadWriteLock ExtraRWLock; // 20
 };
 
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(unsigned __int64 auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, the destructor, Clear with its
 // parameter, operator[] and QSize)

@@ -16,7 +16,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSRenderPass.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428ba060  bsshader/shaders/BSUtilityShader.cpp:71
 namespace ns_BSUtilityShader_ctor {
@@ -1041,7 +1041,7 @@ BSUtilityShader* BSUtilityShader_ScalarDeletingDestructor(BSUtilityShader* objec
     BSUtilityShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

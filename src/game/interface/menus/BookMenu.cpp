@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1657,7 +1658,7 @@ struct State {
     float unk38;
     float unk3c;
     float unk40;
-    float unk44;
+    float fScale_1;
     uint32_t eType;
     float fDuration;
     float fStartTime;
@@ -1704,7 +1705,7 @@ void LocationRotationInterpolator_StartInterpolation(State* state,
     state->eType = aeEaseType;
     state->bFinished = false;
     state->fDuration = afDuration;
-    state->unk44 = afScaleEnd;
+    state->fScale_1 = afScaleEnd;
     state->fStartTime = (float)appTimer_uiLastTime;
 }
 
@@ -2190,7 +2191,7 @@ void atexit_BookMenu_strBookText()
     void* rbx = BookMenu_strBookText;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         BookMenu_strBookText = 0;
     }
 }

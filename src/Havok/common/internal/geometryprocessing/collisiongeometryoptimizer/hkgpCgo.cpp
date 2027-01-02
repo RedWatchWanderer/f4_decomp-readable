@@ -563,13 +563,6 @@ hkSortedTree::~hkSortedTree()
 
 // @f4 0x14197e800
 namespace ns_hkgpCgoInternal_VertexInfo_dtor {
-struct Allocator {
-    virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void f3() {}
-    virtual void Free(void* ptr, int size) {}
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

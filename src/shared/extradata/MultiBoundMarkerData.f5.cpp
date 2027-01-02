@@ -7,6 +7,7 @@
 #include <math.h>
 #include "shared/HandleManager.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400df190  shared/extradata/MultiBoundMarkerData.cpp:203
 struct __declspec(align(16)) NiPoint4 {
@@ -117,9 +118,6 @@ struct BSMultiBound : NiRefObject {
   unsigned visitState;
   ShapePointer<BSMultiBoundAABB> shape;
   BSMultiBound();
-  static void *operator new(size_t s) {
-    return MemoryManager::Instance().Allocate(s, 0, false);
-  }
 };
 class BSMultiBoundRoom : public NiRefObject {
 public:

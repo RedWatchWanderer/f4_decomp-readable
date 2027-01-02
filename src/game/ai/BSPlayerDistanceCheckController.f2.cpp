@@ -9,15 +9,7 @@
 // @f4 0x140e91510  game/ai/BSPlayerDistanceCheckController.cpp:83
 namespace ns_BSPlayerDistanceCheckController_Update {
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
+class NiUpdateData;
 
 class NiObject
 {

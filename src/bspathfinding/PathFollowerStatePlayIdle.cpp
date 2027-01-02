@@ -15,6 +15,7 @@
 #include "MemoryManager.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x142567a40  bspathfinding/PathFollowerStatePlayIdle.cpp:31
 uint64_t MovementCorrection_Write(uint64_t);
@@ -384,7 +385,7 @@ void* PathFollowerStatePlayIdle_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathFollowerStatePlayIdle_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

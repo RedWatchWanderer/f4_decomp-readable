@@ -8,6 +8,7 @@
 #include "NiMatrix3.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include <stddef.h>
@@ -102,8 +103,6 @@ class NiVisibleArray;
 class BSPortalGraphEntry {
 public:
     BSPortalGraphEntry() throw();  // Q14: Construction has no exception cleanup.
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     uint64_t : 64;
     uint64_t : 64;
     uint64_t : 64;
@@ -151,8 +150,6 @@ public:
 class BSCullingProcess {
 public:
     BSCullingProcess(NiVisibleArray* apVisibleSet) throw();  // Q14: Construction has no exception cleanup.
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     uint64_t : 64;
     uint64_t : 64;
     uint64_t : 64;
@@ -410,9 +407,6 @@ struct MemoryContext {
 
 class NiMemObject {
 public:
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 class NiRefObject : public NiMemObject {

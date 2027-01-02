@@ -1125,10 +1125,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 namespace hkgpCgoInternal {
 
-struct HTriangle {
-    int m_data[4];
-};
-
 struct SortedArray {
     void* m_data;
     int m_size;
@@ -1392,10 +1388,7 @@ void hkAlgorithm_quickSort_hkgpCgo(HTriangle* pArr, int iSize, Less cmpLess)
 namespace ns_hkAlgorithm_quickSort_HTriangle {
 // src: PC_PDB_2019 0x1419f4ea0
 
-class HTriangle {
-public:
-    void* m_triangle;
-};
+class HTriangle;
 
 
 extern void hkAlgorithm_quickSortRecursive_hkgpCgoInternal(HTriangle* pArr, int iFirst, int iLast, Less cmpLess);
@@ -2491,13 +2484,6 @@ struct  hkSortedTreeBase
 	};
 
 
-	struct ComparePointers
-	{
-		template <typename T>
-		static __forceinline int	compare(const T& a, const T& b) { return (*a) < (*b) ? -1 : ((*b) < (*a) ? 1 : 0); }
-	};
-
-
 	struct Prng
 	{
 
@@ -2978,7 +2964,7 @@ __forceinline bool			hkSortedTree<T,COMP,INDEX,GROWTH>::checkIntegrity() const
 	return false;
 }
 
-namespace hkgpCgoInternal { struct EdgeInfo { unsigned long long x; }; }
+namespace hkgpCgoInternal { struct EdgeInfo; }
 void (hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::* g_rm)(int) = &hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::removeNode;
 }   // namespace ns_hkSortedTree_removeNode_hkgpCgoInternal
 

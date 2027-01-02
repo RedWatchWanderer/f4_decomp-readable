@@ -163,13 +163,7 @@ public:
     bool Result;
 };
 
-// src: PDB 1.10.155 (class, base ASStringBuiltinManagerT, member pStringManager)
-class StringManager {
-public:
-    ASStringNode* Builtins[65];
-    ASStringManager* pStringManager;
-    void* unknown210;
-};
+class StringManager;
 
 // src: PDB 1.10.155 (class template, members, AddRef, Release, ReleaseInternal); count: the low 22 bits, state: the bits 28 to 30
 template <int Id> class RefCountBaseGC : public NewOverrideBase<Id> {

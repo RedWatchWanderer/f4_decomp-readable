@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/OwnedRef.h"
 #include "BSFixedString.h"
@@ -57,6 +58,12 @@ void TES_PurgeBufferedCells(TES* apThis)
 
 // @f4 0x1400f7180  shared/fileio/TES.cpp:3565
 // src: PDB 1.10.155 name TES::ClearCellsForWorld.
+struct TESObjectCELL
+{
+    char pad0[0xC8];
+    void* const pWorldSpace; // +0xC8
+};
+
 extern "C" {
 extern uint32_t iExteriorBufferSize_uValue_str;
 void TES_RemoveCellFromExteriorBuffer(void* owner, void* entry, bool remove);
@@ -71,7 +78,7 @@ void TES_ClearCellsForWorld(layout::TES* owner, const void* source)
         if (entry) {
             const void* entrySource = (entry[0x40] & 1)
                 ? 0
-                : *reinterpret_cast<void* const*>(entry + 0xc8);
+                : reinterpret_cast<TESObjectCELL*>(entry)->pWorldSpace;
             if (entrySource == source) {
                 TES_RemoveCellFromExteriorBuffer(owner, entry, true);
                 count = iExteriorBufferSize_uValue_str;
@@ -149,7 +156,7 @@ struct TESObjectCELL
 	uint8_t pad00[0x40];
 	uint8_t flags;				// 0x40
 	uint8_t pad41[0xC8 - 0x41];
-	uintptr_t unkC8;			// 0xC8
+	uintptr_t pWorldSpace;			// 0xC8
 	void GetDataXandY(int& outX, int& outY) const;
 };
 
@@ -176,7 +183,7 @@ bool TES::IsCellInLoadedArea(TESObjectCELL* apCell, bool abIncludeQueued)
 	if (apCell->flags & 1)
 		cellLand = 0;
 	else
-		cellLand = (TESObjectCELL*)apCell->unkC8;
+		cellLand = (TESObjectCELL*)apCell->pWorldSpace;
 	if (this->pWorldSpace != (uintptr_t)cellLand)
 		return false;
 	int icellx;
@@ -668,7 +675,7 @@ struct BSSimpleList_NiPointer_ImageSpaceModifierInstance {
 // Frees one node block through the memory manager.  src: reasoned name
 static __forceinline void FreeNode(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // Destroys the node list and releases the reference-counted object.  src: reasoned name
@@ -1153,7 +1160,7 @@ TES::ParticleObjectCache::~ParticleObjectCache() throw()
         while (--remaining >= 0) {
             (--end)->~NiPointer();
         }
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
     }
 }
 }   // namespace ns_TES_ParticleObjectCache_dtor
@@ -1323,7 +1330,7 @@ struct LazyObjectOwner106db0
 NiPointer<IOTask>& LazyObjectOwner106db0::BSAutoQueuedResourceCollection_operator_arrow_TESModelDB()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+		void* memory = operator new(0xd0);
 		IOTask* object = memory ? TESModelDB_TESQueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {

@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 typedef uint64_t vfunc_t(...);
 
 void BSSimpleList_RemoveAll(uint8_t *self, vfunc_t *a1,uint8_t *a2);
@@ -20,7 +20,7 @@ void BSSimpleList_RemoveAll(uint8_t *self, vfunc_t *apDeallocateFn,uint8_t *apAr
                 this_00 = *(uint8_t **)(self + 8);
                 if (this_00 != (uint8_t *)0x0) {
                     BSSimpleList_RemoveAll(this_00,(vfunc_t *)0x0,(uint8_t *)0x0);
-                    MemoryManager::Instance().Deallocate((void *)(this_00), false);
+                    operator delete((void *)(this_00));
                 }
             }
             *(int64_t *)(self + 8) = v1;

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
@@ -570,8 +571,6 @@ protected:
 
 class NiAlphaProperty : public NiObjectNET {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     NiAlphaProperty() : m_uFlags(0xEC) {
         m_ucAlphaTestRef = 0;
@@ -590,8 +589,6 @@ public:
 
 class BSFixedString {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     BSFixedString(const char* apString);
     ~BSFixedString();

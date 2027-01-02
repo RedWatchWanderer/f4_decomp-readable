@@ -151,14 +151,14 @@ struct TargetObject
     uint64_t unk00;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint8_t bInitialized;
     uint8_t unk0b;
 };
 
 extern "C" bool BSPlatform_BSModsManager_IsPlatformInitialized(TargetObject* self)
 {
     TargetObject* target = (TargetObject*)self->unk00;
-    if (target != nullptr && target->unk0a != 0)
+    if (target != nullptr && target->bInitialized != 0)
     {
         return true;
     }
@@ -2139,10 +2139,7 @@ enum BNetError : uint64_t {
     BNET_ERROR_NONE = 0
 };
 
-class HttpResponseInfo {
-public:
-    uint64_t pad;
-};
+class HttpResponseInfo;
 
 class UgcCategory {
 public:
@@ -5160,20 +5157,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 

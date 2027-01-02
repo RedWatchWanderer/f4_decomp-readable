@@ -13,6 +13,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1408223f0  shared/animation/WeaponAnimationGraphManagerHolder.cpp:26
 namespace ns_WeaponAnimationGraphManagerHolder_ctor {
@@ -464,7 +465,7 @@ struct BSAnimationGraphManager {virtual ~BSAnimationGraphManager();long uiRefCou
 extern const unsigned char WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder[],WeaponAnimationGraphManagerHolder_vftable_BSTEventSink[],BSTEventSink_BSAnimationGraphEvent_vftable[];
 // src: original RTTI WeaponAnimationGraphManagerHolder and BSTEventSink<BSAnimationGraphEvent>.
 struct WeaponAnimationGraphManagerHolder {const void* vtable0;const void* vtable8;void* field10;BSAnimationGraphManager* spAnimationGraphManager;void IAnimationGraphManagerHolder_dtor();WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned);};
-WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(spAnimationGraphManager);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+WeaponAnimationGraphManagerHolder* WeaponAnimationGraphManagerHolder::WeaponAnimationGraphManagerHolder_scalar_deleting_dtor(unsigned flags){vtable0=WeaponAnimationGraphManagerHolder_vftable_IAnimationGraphManagerHolder;vtable8=WeaponAnimationGraphManagerHolder_vftable_BSTEventSink;Release(spAnimationGraphManager);vtable8=BSTEventSink_BSAnimationGraphEvent_vftable;IAnimationGraphManagerHolder_dtor();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_WeaponAnimationGraphManagerHolder_scalar_deleting_dtor
 
 // @f4 0x142a6cac0  bsmain/bspointerhandlemanager.h:615

@@ -48,7 +48,7 @@ public:
     T* get() const { return pPtr; }
 };
 
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 
 
 class BGSInventoryItem {
@@ -137,9 +137,9 @@ struct ContainerReferenceVisitor {
     BSContainer::ForEachResult operator()(const ContainerObject* apEntry) const {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (apEntry) {
-            uint32_t uiCount = apEntry->uiCount;
+            uint32_t uiCount = apEntry->i_count;
             BGSInventoryItem& rCurrent = rItem;
-            rCurrent.pObject = apEntry->pObject;
+            rCurrent.pObject = apEntry->pObj;
             if (rCurrent.spStackData.pPtr) {
                 rCurrent.spStackData.pPtr->uiCount = uiCount < 1 ? 1 : uiCount;
             }

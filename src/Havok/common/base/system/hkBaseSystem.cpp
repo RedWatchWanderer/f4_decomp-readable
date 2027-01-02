@@ -23,7 +23,7 @@ struct hkDummySingleton;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -78,7 +78,7 @@ hkResult init(hkMemoryRouter* memoryRouter, void (*errorReportFunction)(const ch
         hkBaseSystem_initThread(&tmp, memoryRouter, errorReportFunction, errorReportObject);
         hkReferencedObject_initializeLock();
         Object* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Object3* result4 = result3->m58->blockAlloc(0x10);
+        Object3* result4 = result3->m_heap->blockAlloc(0x10);
         if (result4 != 0)
         {
             result4->m8 = 0xffff0001;
@@ -86,7 +86,7 @@ hkResult init(hkMemoryRouter* memoryRouter, void (*errorReportFunction)(const ch
         }
         hkSingleton_hkFileSystem_replaceInstance(result4);
         Object* result6 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Object3* result7 = result6->m58->blockAlloc(0x48);
+        Object3* result7 = result6->m_heap->blockAlloc(0x48);
         void* value9 = result7;
         if (result7 != 0)
         {
@@ -269,12 +269,6 @@ namespace ns_hkDummySingletoncreate {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void* blockAlloc(uint32_t size);
-};
-
 struct ThreadData
 {
     uint8_t unknown000[0x58];
@@ -404,13 +398,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

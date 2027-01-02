@@ -7,6 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
 #include "NiPointer.h"
 #include <string.h>
@@ -125,7 +126,6 @@ public:
   ActorLockData LockData;
   bool bRespectMinUse;
   PathingLockData(const unsigned *, bool);
-  static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 
 class BSActorPathingMessageQueue;
@@ -145,7 +145,6 @@ public:
   BSTArray<BSActorPathingMessage, MessageAllocator> MessagesA;
   BSSpinLock MessagesALock;
   BSActorPathingMessageQueue() {}
-  static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
   void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
   void DecRef() {
     if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)))
@@ -193,7 +192,6 @@ class QuestPathingRequest : public BSPathingRequest {
 public:
   unsigned char TelPath[0x50];
   QuestPathingRequest();
-  static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
   void SetStraightLinePath(bool);
   void SetFallbackStartAndEnd(BSPathingLocation &, BSPathingLocation &);
 };
@@ -627,8 +625,6 @@ public:
                 }
             }
         }
-
-        static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         BSActorPathingMessageQueue* pMessageQueue;
     };

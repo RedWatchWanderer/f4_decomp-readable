@@ -150,12 +150,7 @@ public:
 		int m_lockFlags;
 	};
 
-	struct PartialLockInput
-	{
-		int m_numLockFlags;
-		int m_elementIndices[32];
-		hkUint8 m_lockFlags[32];
-	};
+	struct PartialLockInput;
 
 	virtual hkMeshVertexBuffer* clone() = 0;
 	virtual bool isSharable() = 0;

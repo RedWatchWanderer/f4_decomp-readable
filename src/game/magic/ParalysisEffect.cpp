@@ -1,7 +1,7 @@
 // Functions of game/magic/ParalysisEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <typeinfo>
 #include "shared/Collector.h"
@@ -483,7 +483,7 @@ void* ScalarDeletingDestructor(ParalysisEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BaseFormComponent.h"
 #include <new>
@@ -62,8 +63,6 @@ public:
         InitialReserve(BSTArrayAllocatorFunctor<TAllocator>(this), auiReserve, sizeof(T));
     }
     ~BSTArray() { Free(); }
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     T* Buffer() const { return static_cast<T*>(this->data); }
     iterator begin() const { return iterator(size == 0 ? 0 : Buffer()); }
@@ -264,8 +263,6 @@ struct BSTHashMapBase { uint64_t uiUnused; };
 template <class K, class V, template <class, class> class TTable> class BSTHashMap : public BSTHashMapBase, public TTable<K, V>
 {
 public:
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 namespace BGSCharacterMorph
@@ -293,8 +290,6 @@ public:
     {
     public:
         Entries() { EntriesA.Clear(); EntriesA.size = 0; }
-        static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
         void LoadGame(const Template::Groups* apGroups, BGSLoadFormBuffer* apBuffer, uint32_t auiCount);
         BSTArray<Entry*, BSTArrayHeapAllocator> EntriesA;
     };
@@ -363,8 +358,6 @@ public:
     struct HeadRelatedData
     {
         HeadRelatedData() : pHairColor(0), pFacialHairColor(0), pFaceDetails(0) {}
-        static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
         BGSColorForm* pHairColor;
         BGSColorForm* pFacialHairColor;
         BGSTextureSet* pFaceDetails;
@@ -430,7 +423,7 @@ inline void FreeHeadParts(BGSHeadPart**& arpHeadPartsA, uint32_t& aruiCount)
     BGSHeadPart** pheadPartsA = arpHeadPartsA;
     if (pheadPartsA)
     {
-        MemoryManager::Instance().Deallocate(pheadPartsA, false);
+        operator delete[](pheadPartsA);
         arpHeadPartsA = 0;
         aruiCount = 0;
     }

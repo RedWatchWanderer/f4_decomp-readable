@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include <xlocale>
@@ -816,7 +816,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSMusicEvent>* object, unsigned int 
 {
     object->BSTEventSink<BSMusicEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -847,7 +847,7 @@ void* ScalarDeletingDestructor(MusicEventSink* object, unsigned int flags)
 {
     object->MusicEventSink::~MusicEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -862,7 +862,7 @@ void* NoMusic_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSIMusicType_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

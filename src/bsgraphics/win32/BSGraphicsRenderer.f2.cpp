@@ -16,6 +16,7 @@
 #include "types/ID3D11DeviceContext.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/D3D_FEATURE_LEVEL.h"
 #include "enums/DXGI_FORMAT.h"
 #include "enums/DXGI_SWAP_EFFECT.h"
@@ -324,11 +325,6 @@ struct DXGI_ADAPTER_DESC {
   _LUID AdapterLuid;
 };
 
-struct IUnknown {
-  virtual HRESULT_ __stdcall QueryInterface(const GUID_ &riid, void **ppvObject) = 0;
-  virtual unsigned long __stdcall AddRef() = 0;
-  virtual unsigned long __stdcall Release() = 0;
-};
 struct IDXGIObject : IUnknown {
   virtual HRESULT_ __stdcall SetPrivateData(const GUID_ &Name, unsigned DataSize, const void *pData) = 0;
   virtual HRESULT_ __stdcall SetPrivateDataInterface(const GUID_ &Name, const IUnknown *pUnknown) = 0;
@@ -428,7 +424,6 @@ extern void NVGodrays_Initialize();
 
 struct RendererResourceList {
   RendererResourceList() : pHead(0), pTail(this), p10(0), p18(0), p20(0), p28(0), uiCount(0) {}
-  static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   void *pHead;
   void *pTail;
   void *p10;

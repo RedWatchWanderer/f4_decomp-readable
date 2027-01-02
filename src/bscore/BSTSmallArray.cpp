@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <string.h>
 #include <new>
@@ -38,7 +38,7 @@ bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned int auiMinNewSize, unsign
         if (auiMinNewSize > uiNewSize)
             uiNewSize = auiMinNewSize;
         const unsigned int uiBytes = uiNewSize * auiElemSize;
-        void* pBuffer = MemoryManager::Instance().Allocate(uiBytes, 0, false);
+        void* pBuffer = ourMalloc(uiBytes);
         Buffer.pHeapBuffer = pBuffer;
         if (pBuffer)
         {
@@ -96,7 +96,7 @@ bool BSTSmallArrayHeapAllocatorCore::Reallocate(unsigned int auiMinNewSizeInItem
         unsigned int uiNewSize = (auiElemSize + 15) / auiElemSize;
         unsigned int uiMinSize = auiMinNewSizeInItems > uiNewSize ? auiMinNewSizeInItems : uiNewSize;
         uiNewSize = uiMinSize > uiAllocSize * 2 ? uiMinSize : uiAllocSize * 2;
-        pnewBuffer = static_cast<char*>(MemoryManager::Instance().Allocate(uiNewSize * auiElemSize, 0, false));
+        pnewBuffer = static_cast<char*>(ourMalloc(uiNewSize * auiElemSize));
         if (!pnewBuffer)
             return false;
         uiAllocSize = uiNewSize;
@@ -153,7 +153,7 @@ void BSTSmallArrayHeapAllocatorCore::Deallocate()
 	if (!(u0 & 0x80000000))
 	{
 	unsigned __int64 v0 = Buffer;
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	ourFree((void*)v0);
 	u0 = 0x80000000;
 	return;
 	}
@@ -307,7 +307,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_12(void** self, uint32_t flags) {

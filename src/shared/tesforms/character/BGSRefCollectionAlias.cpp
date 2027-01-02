@@ -14,6 +14,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> class BSPointerHandle;
@@ -797,7 +798,7 @@ void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_dtor(unsigned
 {
 	this->BGSRefCollectionAlias::~BGSRefCollectionAlias();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

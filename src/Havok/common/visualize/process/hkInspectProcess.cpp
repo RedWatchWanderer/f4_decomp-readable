@@ -12,9 +12,16 @@
 #include "fields/hkInspectProcess.h"
 #include "types/hkClass.h"
 #include "types/hkVtableClassRegistry.h"
+#include "fields/hkVisualDebugger.h"
 
 // @f4 0x141a8dab0  Havok/common/visualize/process/hkInspectProcess.cpp:40
 namespace ns_hkInspectProcess_create {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkInspectProcess_ctor(uint64_t, uint64_t);
@@ -22,7 +29,7 @@ extern uint64_t hkInspectProcess_ctor(uint64_t, uint64_t);
 int64_t hkInspectProcess_create(uint64_t contexts)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x60);
   if (value1 != 0) {
     value1 = hkInspectProcess_ctor((uint64_t)(value1), contexts);
     if (value1 != 0) {
@@ -95,11 +102,7 @@ struct Source {
     uint32_t unk3c;
 };
 
-struct hkInspectProcess {
-    uint64_t unk00;
-    uint64_t unk08;
-    Source source;
-};
+class hkInspectProcess;
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
@@ -317,9 +320,9 @@ uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t kl
 
   hkOArchive_write32u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, (uint64_t)(0x19));
   int64_t value3 = klass;
-  if ((*(int64_t *)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70) != 0) &&
+  if (((int64_t)((fields::hkVisualDebugger*)((fields::hkInspectProcess *)self)->m_vdb)->m_classReg != 0) &&
      (value2 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer8)), *value2 != '\0')) {
-    classReg = *(int64_t **)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70);
+    classReg = (int64_t*)((fields::hkVisualDebugger*)((fields::hkInspectProcess *)self)->m_vdb)->m_classReg;
     value3 = (uint64_t)((hkVtableClassRegistry *)classReg)->getClassFromVirtualInstance((const void *)ptr);
     if (value3 == 0) {
       value3 = klass;
@@ -601,13 +604,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

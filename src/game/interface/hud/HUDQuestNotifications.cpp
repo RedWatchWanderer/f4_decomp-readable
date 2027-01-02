@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include "shared/BSGFxShaderFXTarget.h"
 #include "shared/BSTArrayIterator.h"
@@ -124,8 +124,8 @@ struct HUDObjectiveUpdates
     BSGFxObject ObjectiveDataV;
     BSGFxObject ShownObjectivesV;
     BSGFxObject ObjectiveItemPoolV;
-    uint8_t unk1a0[0x18];
-    uint8_t unk1b8[0x18];
+    uint8_t CanShowNextObjective[0x18];
+    uint8_t BlockingXPArea[0x18];
     DisplaySink CurrentObjective;
     uint8_t unk1f0[0x10];
     BSTValueEventSink_ShowingExperienceEvent ShowingExperience;
@@ -170,8 +170,8 @@ void HUDObjectiveUpdates_dtor(HUDObjectiveUpdates* hud)
     }
 
     display->vptr = &BSTEventSink_HUDObjectiveDisplayEvent_vftable;
-    BSTValueEventSource_ObjectivesInWayOfXP_dtor(&hud->unk1b8);
-    BSTValueEventSource_CanDisplayNextHUDObjective_dtor(&hud->unk1a0);
+    BSTValueEventSource_ObjectivesInWayOfXP_dtor(&hud->BlockingXPArea);
+    BSTValueEventSource_CanDisplayNextHUDObjective_dtor(&hud->CanShowNextObjective);
 
     ResetBlock(&hud->ObjectiveItemPoolV);
     ResetBlock(&hud->ShownObjectivesV);
@@ -1900,7 +1900,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective_vfta
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDObjective(void** self, uint32_t flags) {
@@ -1918,7 +1918,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ObjectivesInWayOfXP_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ObjectivesInWayOfXP(void** self, uint32_t flags) {
@@ -1948,7 +1948,7 @@ void* BSTEventSink<HUDNotificationDisplayEvent>::BSTEventSink_HUDNotificationDis
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1973,7 +1973,7 @@ void* BSTEventSink<HUDObjectiveDisplayEvent>::BSTEventSink_HUDObjectiveDisplayEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1996,7 +1996,7 @@ void* BSTEventSink<ShowingExperienceEvent>::BSTEventSink_ShowingExperienceEvent_
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2046,7 +2046,7 @@ BSTValueEventSink<ShowingExperienceEvent>* BSTValueEventSink_ShowingExperienceEv
 {
     sink->BSTValueEventSink<ShowingExperienceEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2061,7 +2061,7 @@ void* BSTValueEventSource_CanDisplayNextHUDObjective_scalar_deleting_dtor(void* 
     BSTValueEventSource_CanDisplayNextHUDObjective_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2076,7 +2076,7 @@ void* BSTValueEventSource_ObjectivesInWayOfXP_scalar_deleting_dtor(void* apArg1,
     BSTValueEventSource_ObjectivesInWayOfXP_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2094,7 +2094,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventObjectivesInWayOfXP(voi
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ObjectivesInWayOfXP = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2112,7 +2112,7 @@ void* DeleteEventSourceOfObjectivesInWayOfXP(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2127,7 +2127,7 @@ void* HUDObjectiveUpdates_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDObjectiveUpdates_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2142,7 +2142,7 @@ void* HUDQuestUpdates_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDQuestUpdates_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2157,7 +2157,7 @@ void* HUDQuestVaultBoy_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDQuestVaultBoy_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
