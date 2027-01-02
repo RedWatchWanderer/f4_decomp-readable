@@ -1190,8 +1190,16 @@ public:
 template<int Stat>
 class NewOverrideBase { };
 
-class Waitable { };
-class AcquireInterface { };
+class Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
+{
+    struct HandlerArray;
+    HandlerArray* pHandlers;
+};
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+};
 class MutexImpl;
 class WaitConditionImpl;
 class Mutex : public Waitable, public AcquireInterface
@@ -2436,8 +2444,16 @@ public:
 template<int Stat>
 class NewOverrideBase { };
 
-class Waitable { };
-class AcquireInterface { };
+class Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
+{
+    struct HandlerArray;
+    HandlerArray* pHandlers;
+};
+class AcquireInterface
+{
+public:
+    virtual ~AcquireInterface();
+};
 class MutexImpl;
 class WaitConditionImpl;
 class Mutex : public Waitable, public AcquireInterface

@@ -882,7 +882,17 @@ namespace BSTLocklessQueue
     public:
         void Add(T* apItem);
         T* Pop();
-        uint64_t aStorage[SIZE * 2];
+
+        T* QueueA[SIZE];
+        // each index has a cache line of its own
+        uint32_t uiQueueStart;
+        uint32_t aPad1[31];
+        uint32_t uiQueueFetched;
+        uint32_t aPad2[31];
+        uint32_t uiQueueEnd;
+        uint32_t aPad3[31];
+        uint32_t uiQueueAlloced;
+        uint32_t aPad4[31];
     };
 }
 

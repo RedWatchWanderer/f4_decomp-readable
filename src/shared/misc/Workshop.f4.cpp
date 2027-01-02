@@ -3461,7 +3461,21 @@ struct PowerLink
 class ExtraPowerLinks : public BSExtraData
 {
 public:
-    char cPad00[0x18];
+    PowerLink* begin() const
+    {
+        PowerLink* pBegin = 0;
+        if (uiCount)
+            pBegin = pLinks;
+        return pBegin;
+    }
+    PowerLink* end() const
+    {
+        PowerLink* pEnd = 0;
+        if (uiCount)
+            pEnd = pLinks + uiCount;
+        return pEnd;
+    }
+
     PowerLink* pLinks;        // 0x18
     unsigned int uiCapacity;  // 0x20
     unsigned int uiPad24;
@@ -3484,8 +3498,9 @@ public:
         }
         if (pPowerLinks)
         {
-            const PowerLink* pEnd = pPowerLinks->uiCount ? pPowerLinks->pLinks + pPowerLinks->uiCount : 0;
-            for (const PowerLink* pLink = pPowerLinks->uiCount ? pPowerLinks->pLinks : 0; pLink != pEnd; ++pLink)
+            PowerLink* pLink = pPowerLinks->begin();
+            PowerLink* pEnd = pPowerLinks->end();
+            for (; pLink != pEnd; ++pLink)
             {
                 TESForm* pForm = TESForm::GetFormByNumericID(pLink->uiFormID);
                 if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::Stop)
@@ -3496,7 +3511,6 @@ public:
 
     char cPad00[0x08];
     BaseExtraList ExtraData;            // 0x08
-    char cPad09[0x20 - 0x09];
     BSReadWriteLock kExtraLock;     // 0x20
 };
 
@@ -3709,7 +3723,21 @@ struct PowerLink
 class ExtraPowerLinks : public BSExtraData
 {
 public:
-    char cPad00[0x18];
+    PowerLink* begin() const
+    {
+        PowerLink* pBegin = 0;
+        if (uiCount)
+            pBegin = pLinks;
+        return pBegin;
+    }
+    PowerLink* end() const
+    {
+        PowerLink* pEnd = 0;
+        if (uiCount)
+            pEnd = pLinks + uiCount;
+        return pEnd;
+    }
+
     PowerLink* pLinks;        // 0x18
     unsigned int uiCapacity;  // 0x20
     unsigned int uiPad24;
@@ -3732,8 +3760,9 @@ public:
         }
         if (pPowerLinks)
         {
-            const PowerLink* pEnd = pPowerLinks->uiCount ? pPowerLinks->pLinks + pPowerLinks->uiCount : 0;
-            for (const PowerLink* pLink = pPowerLinks->uiCount ? pPowerLinks->pLinks : 0; pLink != pEnd; ++pLink)
+            PowerLink* pLink = pPowerLinks->begin();
+            PowerLink* pEnd = pPowerLinks->end();
+            for (; pLink != pEnd; ++pLink)
             {
                 TESForm* pForm = TESForm::GetFormByNumericID(pLink->uiFormID);
                 if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::Stop)
@@ -3744,7 +3773,6 @@ public:
 
     char cPad00[0x08];
     BaseExtraList ExtraData;            // 0x08
-    char cPad09[0x20 - 0x09];
     BSReadWriteLock kExtraLock;     // 0x20
 };
 

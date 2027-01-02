@@ -442,6 +442,10 @@ struct ListNode
         T*    pPrev;
         void* pVoidPrev;
     };
+    union {
+        T*    pNext;
+        void* pVoidNext;
+    };
 };
 }
 namespace Scaleform {
@@ -787,6 +791,12 @@ protected:
     EntryData*      pNative;
     TreeCacheNode*  pRenderer;
     Entry*          pParent;
+    struct PropagateNode
+    {
+        Entry*      pPrev;
+        Entry*      pNext;
+    };
+    PropagateNode   PNode;
 public:
     inline const EntryData* GetReadOnlyDataBase() const;
     inline Entry*       GetParent() const { return pParent; }
@@ -794,6 +804,8 @@ public:
 class EntryData
 {
 public:
+    virtual ~EntryData();
+    UInt16      Type;
     UInt16      Flags;
 };
 class EntryRef
@@ -806,7 +818,11 @@ public:
 };
 struct EntryPageBase : public ListNode<EntryPageBase>
 {
+    unsigned        UseCount;
+    class Snapshot* pSnapshot;
     SnapshotPage*   pSnapshotPage;
+    SnapshotPage*   pDisplaySnapshotPage;
+    SnapshotPage*   pTempPage;
 };
 enum {
     EntryPageAllocAlign = 0x1000,
@@ -819,6 +835,9 @@ struct EntryPage : public EntryPageBase
 };
 struct SnapshotPage : public ListNode<SnapshotPage>
 {
+    EntryPage*      pEntryPage;
+    SnapshotPage*   pOlderSnapshotPage;
+    SnapshotPage*   pNewerSnapshotPage;
     EntryData*      pData[PageEntryCount];
 };
 class Context
@@ -851,6 +870,12 @@ class TreeNode : public Context::Entry
 public:
     class NodeData : public Context::EntryData
     {
+        // the types are left out here, only their sizes matter
+        float       M34[3][4];              // Matrix3x4<float>
+        UPInt       States[2];              // StateBag
+        float       Cx[2][4];               // Cxform
+        float       AproxLocalBounds[4];    // Rect<float>
+        float       AproxParentBounds[4];   // Rect<float>
     };
     inline TreeNode*  GetParent() const;
 };
