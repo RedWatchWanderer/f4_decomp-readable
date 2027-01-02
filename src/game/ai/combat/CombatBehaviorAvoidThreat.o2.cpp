@@ -142,15 +142,15 @@ void CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehav
 
 // @f4 0x1410f1420  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorImmediateFallbackSelector<NextChildSelector>) in the given frame.
 void CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorImmediateFallbackSelector<NextChildSelector>>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorImmediateFallbackSelector(BehaviorThread* apThread)
 {
@@ -170,15 +170,15 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* apTh
 
 // @f4 0x1410f1440  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorAvoidThreat) in the given frame.
 void CombatBehaviorAvoidThreat_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAvoidThreat>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update(BehaviorThread* apThread)
 {
@@ -205,15 +205,15 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint
 
 // @f4 0x1410f14a0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorDodgeThreat) in the given frame.
 void CombatBehaviorDodgeThreat_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Update(BehaviorThread* apThread)
 {
@@ -223,15 +223,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThrea
 
 // @f4 0x1410f14b0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorEvadeThreat) in the given frame.
 void CombatBehaviorEvadeThreat_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorEvadeThreat>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_Update(BehaviorThread* apThread)
 {
@@ -241,15 +241,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThrea
 
 // @f4 0x1410f14c0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorResetResource) in the given frame.
 void CombatBehaviorResetResource_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorResetResource>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Update(BehaviorThread* apThread)
 {

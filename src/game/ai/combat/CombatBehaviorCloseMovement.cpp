@@ -4508,15 +4508,15 @@ void* CombatBehaviorFallbackToRanged_scalar_deleting_dtor(CombatBehaviorFallback
 
 // @f4 0x141100520  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextCloseMovement {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextCloseMovement) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextCloseMovement_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextCloseMovement(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCloseMovement>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextCloseMovement(BehaviorThread* apThread)
 {
@@ -6084,15 +6084,15 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Update(void *,
 
 // @f4 0x141105ca0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorFallbackToRanged) in the given frame.
 void CombatBehaviorFallbackToRanged_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Update(BehaviorThread* apThread)
 {
@@ -6102,15 +6102,15 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackTo
 
 // @f4 0x141105cb0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Update {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorMovementIdle) in the given frame.
 void CombatBehaviorIdle_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Update(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Update(BehaviorThread* apThread)
 {

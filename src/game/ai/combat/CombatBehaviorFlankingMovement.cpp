@@ -12685,15 +12685,15 @@ void CombatBehaviorContext<CombatBehaviorContextFlankingMovement>::Abort() {
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort
 
 // @f4 0x141128df0  game/ai/combat/CombatBehaviorTreeNode.inl:287
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextFlankingMovement) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* apThread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* apThread)
 {

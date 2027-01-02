@@ -1287,15 +1287,15 @@ void* CombatBehaviorContextUsePotion_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_CombatBehaviorContextUsePotion_scalar_deleting_dtor
 
 // @f4 0x1411d86e0  game/ai/combat/CombatBehaviorTreeNode.inl:287
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextUsePotion) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextMagic_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort(BehaviorThread* apThread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Abort(BehaviorThread* apThread)
 {

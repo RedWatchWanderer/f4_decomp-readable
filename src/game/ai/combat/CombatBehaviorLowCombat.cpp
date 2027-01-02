@@ -1898,15 +1898,15 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPursueTarget_SaveGame(void* 
 }
 
 // @f4 0x14115e630  game/ai/combat/CombatBehaviorTreeNode.inl:38
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorAttackLow) in the given frame.
 void CombatBehaviorAttackLow_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Update(BehaviorThread* apThread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackLow>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_Update(BehaviorThread* apThread)
 {

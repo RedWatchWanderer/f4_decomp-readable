@@ -5083,15 +5083,15 @@ void CombatBehaviorContext<CombatBehaviorContextRangedMovement>::Abort()
 
 // @f4 0x141193c50  game/ai/combat/CombatBehaviorTreeNode.inl:287
 namespace ns_CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextRangedMovement {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextRangedMovement) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextRangedMovement_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextRangedMovement(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextRangedMovement(BehaviorThread* apThread)
 {
@@ -7815,15 +7815,15 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMovementIdle_CombatBe
 
 // @f4 0x141195d50  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcquireOptimalRange {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorAcquireOptimalRange) in the given frame.
 void CombatBehaviorAcquireOptimalRange_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcquireOptimalRange(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorAcquireOptimalRange(BehaviorThread* apThread)
 {
@@ -7961,15 +7961,15 @@ void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorChangeResourcePriorit
 
 // @f4 0x141195df0  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMaintainOptimalRange {
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's behavior object (CombatBehaviorMaintainOptimalRange) in the given frame.
 void CombatBehaviorMaintainOptimalRange_Update(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMaintainOptimalRange(BehaviorThread* thread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorMaintainOptimalRange(BehaviorThread* apThread)
 {

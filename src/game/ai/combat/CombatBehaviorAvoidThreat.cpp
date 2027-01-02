@@ -7920,15 +7920,15 @@ template<> void CombatBehaviorContext<CombatBehaviorContextAvoidThreat>::Abort()
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Abort
 
 // @f4 0x1410eaa50  game/ai/combat/CombatBehaviorTreeNode.inl:287
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextAvoidThreat) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAvoidThreat(BehaviorThread* apThread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextAvoidThreat(BehaviorThread* apThread)
 {

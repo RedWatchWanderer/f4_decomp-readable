@@ -13356,15 +13356,15 @@ void ClearPendingMode(void* self)
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_Abort
 
 // @f4 0x1411ce1b0  game/ai/combat/CombatBehaviorTreeNode.inl:287
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+// Run the node's context (CombatBehaviorContextCover) in the given frame.
 void CombatBehaviorContext_CombatBehaviorContextCover_Abort(void* object);
 
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+// Stand-in for CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>.
 struct BehaviorTreeNode {
     void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* apThread);
 };
 
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>, virtual function slot 5:
 // forward to the behavior object in the thread's current frame.
 void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* apThread)
 {
