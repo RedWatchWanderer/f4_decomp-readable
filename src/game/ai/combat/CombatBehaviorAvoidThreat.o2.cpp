@@ -22,10 +22,6 @@
 #include "types/CombatPath.h"
 #include "BSTArray.inl"
 
-void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat(void*, void*);
-
 // @f4 0x1410f1300  game/ai/combat/CombatBehaviorFlowControl.inl:134
 namespace ns_CombatBehaviorImmediateFallbackSelector_NextChildSelector_Update {
 // src: PC_PDB_2019 0x1410f1300 (declaration types; members are read and written at byte offsets)

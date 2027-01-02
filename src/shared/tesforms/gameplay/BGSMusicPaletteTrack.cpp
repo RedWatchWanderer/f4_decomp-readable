@@ -837,11 +837,6 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_ui
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack
 
-extern const void* const AutoRegisterFactory_vftable_BGSMusicPaletteTrack;
-extern const void* const AutoRegisterCreator_vftable_BGSMusicPaletteTrack;
-void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
 // @f4 0x1404b7720  bscore/BSTArray.inl:43
 template BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::BSTArray();
 
@@ -1266,22 +1261,6 @@ template unsigned int BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::AddUninit
 
 // @f4 0x1404b7f20  bscore/BSTArray.inl:1188
 template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::Clear(bool);
-
-class MemoryManager;
-class BGSMusicPaletteTrack;
-class BSIMusicTrack;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(void* storage);
-template <class Derived, class Base>
-class BSTDerivedCreator;
-template <>
-class BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual BGSMusicPaletteTrack* Create();
-};
 
 // @f4 0x1404b7ff0  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* apEntry)

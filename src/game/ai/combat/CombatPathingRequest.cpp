@@ -5589,21 +5589,6 @@ void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSe
 }
 }   // namespace ns_CombatPathingRequestStandard_CreateBuilder
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x1411f5430  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_DestructItems_CombatPathingDebugData()

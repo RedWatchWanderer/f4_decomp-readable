@@ -8353,9 +8353,6 @@ CombatObjectBase* BSTDerivedCreator<DiveBombPathController, CombatObjectBase>::C
 }
 }   // namespace ns_BSTDerivedCreator_DiveBombPathController_CombatObjectBase_Create
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x141159830  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_DestructItems {
 class ScrapHeap;

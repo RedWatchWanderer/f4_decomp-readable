@@ -8307,9 +8307,6 @@ void BSTScatterTableHeapAllocator_Deallocate_CombatPath(void*, void* apBlock)
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPath
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x1411e1960  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_CombatPath {
 struct BSTScatterTableEntry;

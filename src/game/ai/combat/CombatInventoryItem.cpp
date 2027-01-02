@@ -8228,27 +8228,6 @@ void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsig
     return object;
 }
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x1410537d0  game/ai/combat/CombatInventoryItem.h:255
 namespace ns_CombatInventoryItemGrenade_GetClassType {
 extern uint32_t CombatInventoryItemGrenade_GetClassType_local_static_guard, CombatInventoryItemGrenade_GetClassType_uiclassType;

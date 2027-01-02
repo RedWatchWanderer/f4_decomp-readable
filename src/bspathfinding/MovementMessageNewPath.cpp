@@ -1370,15 +1370,6 @@ MovementMessagePathFailed* BSTDerivedCreator_MovementMessagePathFailed_MovementM
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessagePathFailed_MovementMessage_Create
 
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
-
 // @f4 0x142555230  bspathfinding/MovementMessageNewPath.h:177
 namespace ns_MovementMessagePathCleared_GetType {
 extern int MovementMessagePathFailed_GetClassType_icrc;

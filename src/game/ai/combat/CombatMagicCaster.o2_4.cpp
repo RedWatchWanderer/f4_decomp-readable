@@ -1544,54 +1544,6 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
 struct CombatMagicEffectData;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>*) const;
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x14107e6d0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")

@@ -384,16 +384,6 @@ void CombatPathingGoalPolicyInvestigateLocation_Setup(layout::CombatPathingGoalP
     CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(&self->GoalLocation), value7);
 }
 
-void* CombatPathDestinationNone_SetupRequest(void*, void*);
-
-void* CombatPathDestinationNone_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocation_SetupRequest(void*, void*);
-
-void* CombatPathDestinationNone_SetupRequest(void*, void*);
-
-void* CombatPathDestinationNone_SetupRequest(void*, void*);
-
 // @f4 0x1411b90c0  game/ai/combat/combatpathingrequestgeneric.inl:30
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander {
 
@@ -423,18 +413,6 @@ bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander
     return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicySearchWander
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicySearch(void*, void*);
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyInvestigateLocation(void*, void*);
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicySearchWander(void*, void*);
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicySearch(void*, void*);
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyInvestigateLocation(void*, void*);
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicySearchWander(void*, void*);
 
 // @f4 0x1411b96b0  game/ai/combat/CombatBehaviorTreeNode.inl:199
 namespace ns_CombatBehaviorTreeNodeExecuteFunction_Update_CombatBehaviorContextSearch {

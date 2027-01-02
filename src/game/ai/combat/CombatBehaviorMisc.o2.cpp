@@ -331,29 +331,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorReturnToCombat
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorReturnToCombatArea
 
-extern uint32_t CombatPathT_local_static_guard_12;
-extern uint32_t CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
-extern uint32_t CombatPathDestinationLocation_GetClassType_local_static_guard;
-extern uint32_t CombatPathDestinationLocation_GetClassType_uiclassType;
-uint32_t CombatObjectBase_GenerateClassType(const char* name);
-uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea();
-uint32_t CombatSharedPathT_CombatPath_GetClassType();
-uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea()
-{
-    if ((CombatPathT_local_static_guard_12 & 1) == 0) {
-        CombatPathT_local_static_guard_12 |= 1;
-        if ((CombatPathDestinationLocation_GetClassType_local_static_guard & 1) == 0) {
-            CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
-            CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
-        }
-        uint32_t base = CombatPathDestinationLocation_GetClassType_uiclassType;
-        uint32_t id = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea() ^ CombatSharedPathT_CombatPath_GetClassType() ^ base;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea = id;
-        return id;
-    }
-    return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
-}
-
 // @f4 0x14117d240  game/ai/combat/CombatBehaviorMisc.h:266
 namespace ns_CombatDisableActionController_GetClassType {
 extern uint32_t CombatDisableActionController_GetClassType_local_static_guard, CombatDisableActionController_GetClassType_uiclassType;
@@ -442,8 +419,6 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_Actor_AITimeStamp(HashTable* table,
     return presult;
 }
 
-void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation();
-
 // @f4 0x14117edd0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_AITimeStamp {
 // BSTScatterTableKernel_GetOccupied_AITimeStamp: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
@@ -467,9 +442,6 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_AITimeStamp(BSTScatterTa
     return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_AITimeStamp
-
-extern uint32_t CombatCoveredPath_GetClassType_local_static_guard, CombatCoveredPath_GetClassType_uiclassType;
-uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // @f4 0x14117f870  game/ai/combat/CombatBehaviorTreeNode.h:230
 namespace ns_CombatBehaviorTreeConditionalNode_GetType_CombatState {

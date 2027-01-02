@@ -8688,21 +8688,6 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextAv
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextAvoidThreat
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
 // @f4 0x1410ec6d0  game/ai/combat/CombatBehaviorContext.h:54
 // Does nothing (an empty override or callback).
 void CombatBehaviorContext_CombatBehaviorContextAvoidThreat_Enter()

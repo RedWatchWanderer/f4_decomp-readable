@@ -1306,9 +1306,6 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 }
 }   // namespace ns_BGSMotorAction_Action_Attach
 
-#pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
-#pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
-
 // @f4 0x14005ab50  shared/havok/BGSMotorAction.cpp:138
 namespace ns_BGSMotorAction_Action_Detach {
 // src: PC_PDB_2019 0x14005ab50

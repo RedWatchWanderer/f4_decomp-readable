@@ -2983,18 +2983,6 @@ CombatTargetSelectorStandard* BSTDerivedCreator_CombatTargetSelectorStandard_Com
 }
 }   // namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Create
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x1410a5fe0  game/ai/combat/CombatTargetSelector.h:61
 // Object whose flag word lives at offset 0x20; earlier fields are not known yet.
 struct Unk {

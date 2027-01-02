@@ -86,24 +86,6 @@ void CombatBehaviorStaticBlackboardBase_DeallocateBuffer_CombatBehaviorContextCo
 {
 }
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x1411d01e0  game/ai/AITimer.h:36
 namespace ns_AITimer_ElapsedTimePercent {
 extern "C" float AITimer_fTimer;
@@ -2266,39 +2248,6 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitBehindCove
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitBehindCover
 
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
-extern uint32_t CombatObjectBase_GenerateClassType(const char* name);
-extern uint32_t CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindFlankCover;
-extern uint32_t CombatPathRequestGeneric_uiclassType_CombatPathingGoalPolicyFindFlankCover;
-extern uint32_t CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard;
-extern uint32_t CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType;
-extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_local_static_guard;
-extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-uint32_t CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType()
-{
-    if (!(CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindFlankCover & 1)) {
-        CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindFlankCover |= 1;
-        uint32_t goalHash;
-        uint32_t searchHash;
-        if (!(CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard & 1)) {
-            CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard |= 1;
-            goalHash = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&goalHash, "CombatPathingGoalPolicyFindFlankCover", BSCRC32::FORCE_CASE_NONE, 0);
-            CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = goalHash;
-        }
-        uint32_t goalPolicy = CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType;
-        if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
-            CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
-            searchHash = 0;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&searchHash, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
-            CombatPathingSearchPolicyStandard_GetClassType_uiclassType = searchHash;
-        }
-        uint32_t searchPolicy = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-        CombatPathRequestGeneric_uiclassType_CombatPathingGoalPolicyFindFlankCover = CombatObjectBase_GenerateClassType("CombatPathRequestGeneric") ^ searchPolicy ^ goalPolicy;
-    }
-    return CombatPathRequestGeneric_uiclassType_CombatPathingGoalPolicyFindFlankCover;
-}
-
 // @f4 0x1411d2010  game/ai/combat/CombatBehaviorUseCover.cpp:1607
 namespace ns_CombatChangePositionPathController_GetClassType {
 extern uint32_t CombatChangePositionPathController_GetClassType_local_static_guard, CombatChangePositionPathController_GetClassType_uiclassType;
@@ -4209,8 +4158,6 @@ bool CombatPathingRequestGeneric::SetupSearch(CombatNavmeshSearch* apSearch) {
     return bresult;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindFlankCover
-
-void* CombatPathRequest_Start_CombatPathingGoalPolicyFindFlankCover(void*, void*);
 
 // @f4 0x1411d6900  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_Swap_CombatConnectedCoverLocation {

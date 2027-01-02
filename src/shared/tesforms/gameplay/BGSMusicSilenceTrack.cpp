@@ -220,15 +220,6 @@ void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
     value = 4;
 }
 
-extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
-extern const void* const AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
-void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
-extern const void* const AutoRegisterFactory_vftable_BGSMusicSilenceTrack;
-void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
 // @f4 0x1404b8b50  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:37
 struct Object
 {

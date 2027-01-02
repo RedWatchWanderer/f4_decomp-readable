@@ -894,21 +894,6 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_dele
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor
 
-class MemoryManager;
-class MovementHandlerAgentDirectControl;
-class MovementAgent;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-template <class Derived, class Base>
-class BSTDerivedCreator;
-template <>
-class BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual MovementHandlerAgentDirectControl* Create();
-};
-
 // @f4 0x142aaeaa0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementHandlerAgentDirectControl {
 extern float DEG_1_MovementHandlerAgentDirectControl;

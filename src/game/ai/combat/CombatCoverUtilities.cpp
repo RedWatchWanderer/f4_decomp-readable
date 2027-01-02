@@ -7415,10 +7415,6 @@ bool CombatBlackboard::Get<NiPointer<CombatCoverLocation> >(const CombatBlackboa
 }
 }   // namespace ns_CombatBlackboard_Get_NiPointer_CombatCoverLocation
 
-extern int CombatPathBuilderStandard_GetClassType_local_static_guard;
-extern int CombatPathBuilderStandard_GetClassType_uiclassType;
-void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
-
 // @f4 0x1410161a0  game/ai/combat/CombatPathBuilder.h:325
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindCover {
 class CombatNavmeshSearch
@@ -16561,8 +16557,6 @@ uint32_t Anonymous_namespace_CoverSegmentArraySmall384::AddUninitialized()
 }
 }   // namespace ns_BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_AddUninitialized
 
-void* CombatPathRequest_Build_CombatPathingGoalPolicyFindCover(void*, void*);
-
 // @f4 0x14101c830  game/ai/combat/CombatCoverUtilities.h:393
 namespace ns_CombatCoverSearch_CheckCoverKey {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -17352,39 +17346,6 @@ void CombatBlackboardMember_CreateObject_CombatCoverUtilities_2(void *, void **a
         *apObject = 0;
 }
 }   // namespace ns_CombatBlackboardMember_CreateObject_CombatCoverUtilities_2
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14101ddb0  game/ai/combat/CombatBlackboard.h:59
 namespace ns_CombatBlackboardMember_DestroyObject_NiPointer {

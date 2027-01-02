@@ -958,9 +958,6 @@ MovementStateFollowPath* CreateMovementStateFollowPath()
 }
 }   // namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Create
 
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
-
 // @f4 0x142b3f080  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateFollowPath {
 extern float DEG_1_MovementStateFollowPath;

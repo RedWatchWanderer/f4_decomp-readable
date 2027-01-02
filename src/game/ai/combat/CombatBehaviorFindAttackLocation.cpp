@@ -7687,21 +7687,6 @@ BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPat
 // @f4 0x141111cf0  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, BSTScatterTableDefaultKVStorage>*) const;
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
 // @f4 0x141111de0  bscore/BSTScatterTable.h:211
 template void BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>::TableEntry*);
 

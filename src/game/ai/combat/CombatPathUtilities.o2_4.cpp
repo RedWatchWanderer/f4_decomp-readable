@@ -28,11 +28,6 @@
 #include "shared/BSTTuple.h"
 #include "BSScrapArray.h"
 
-void CombatSharedPathT_CombatPath_GetClassType();
-
-extern uint32_t CombatPath_GetClassType_local_static_guard, CombatPath_GetClassType_uiclassType;
-uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
-
 // @f4 0x14122ae50  game/ai/combat/CombatMathUtilities.h:44
 namespace ns_CombatMathUtilities_LineSegment_GetPosition {
 struct CombatMathUtilities_LineSegment {
@@ -85,11 +80,6 @@ __int64 GetPtr_PathingRequestFlyOrbit(const __int64* aPtr)
     return *aPtr;
 }
 }   // namespace ns_GetPtr_PathingRequestFlyOrbit
-
-void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-
-extern uint32_t CombatPathRequestWeightedMultiGoal_GetClassType_local_static_guard, CombatPathRequestWeightedMultiGoal_GetClassType_uiclassType;
-uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // @f4 0x14122c490  bscore/BSTArray.inl:1486
 template bool BSTArray<BSTTuple3<unsigned int,float,NiPoint3>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);

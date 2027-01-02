@@ -2028,9 +2028,6 @@ bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t arpOutVoice, ui
     return target->unknown048(arpOutVoice, aMonitorChannels, aSampleRate, 0, 0xffffffff, 0, apMonitorEffect) >= 0;
 }
 
-#pragma push_macro("BSAudio_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSAudio_DESTRUCTOR_DECLARED")
-
 // @f4 0x141af35d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_DestructItems()

@@ -1016,9 +1016,6 @@ void ElementArray::ClearElements(bool abFreeMemory) {
 }
 }   // namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Clear
 
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
 // @f4 0x140794bc0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems {
 struct BSPathingLocation;

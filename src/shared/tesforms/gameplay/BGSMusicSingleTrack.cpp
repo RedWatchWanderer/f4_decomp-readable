@@ -862,10 +862,6 @@ void BSTArray_float::QuickSort_float_BSTArrayHeapAllocator()
 }
 }   // namespace ns_QuickSort_float_BSTArrayHeapAllocator
 
-extern const void* const AutoRegisterFactory_vftable_BGSMusicSingleTrack;
-void* BSTSingletonImplicit_QInstance_BSIMusicTrack();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSMusicPaletteTrack_2(void* creators, const unsigned int& key, const void* const* creator);
-
 // @f4 0x1404b9c40  bscore/BSTArray.inl:72
 template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
@@ -1003,12 +999,6 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_dt
     return this;
 }
 }   // namespace ns_BGSMusicSingleTrack_scalar_deleting_dtor
-
-struct MemoryManager;
-struct BGSMusicSingleTrack;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 // @f4 0x1404b9f40  shared/tesforms/gameplay/BGSMusicSingleTrack.h:124
 extern int uiSingleClassKey;

@@ -1551,9 +1551,6 @@ void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
 }
 }   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems
 
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
-
 // @f4 0x142546970  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);

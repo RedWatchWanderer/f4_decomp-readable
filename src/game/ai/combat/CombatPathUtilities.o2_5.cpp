@@ -35,25 +35,6 @@
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
 
-void* CombatPathRequestAdapter_PathingRequestFlyAction_Queue(void*, void*);
-
-void* CombatPathRequestStraightPath_Build(void*, void*);
-
-void* CombatPathRequestAdapter_PathingRequestFly_Queue(void*, void*);
-
-void* CombatPathRequestAdapter_PathingRequestFlyOrbit_Queue(void*, void*);
-
-void* CombatPathRequestAdapter_PathingRequestFly_Queue(void*, void*);
-
-void* CombatPathRequestAdapter_PathingRequestFlyLand_Queue(void*, void*);
-
-void* CombatPathRequestAdapter_PathingRequestFly_Queue(void*, void*);
-
-void* CombatPathRequestAdapter_PathingRequestFlyLand_Queue(void*, void*);
-
-void CombatPathingSearchPolicyStandard_SaveGame(char*, void*);
-void CombatPathingGoalPolicyFollow_SaveGame(char*, void*);
-
 // @f4 0x1412388b0  game/ai/combat/CombatPathBuilder.inl:305
 namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
@@ -303,78 +284,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicySta
 }
 }   // namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
 
-void* CombatPathDestinationRef_SetupRequest(void*, void*);
-
-void* CombatPathDestinationRefs_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocation_SetupRequest(void*, void*);
-
-void* CombatPathDestinationRefs_SetupRequest(void*, void*);
-
-void* CombatPathDestinationRef_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocations_SetupRequest(void*, void*);
-
-void* CombatPathDestinationActor_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocations_SetupRequest(void*, void*);
-
-void* CombatPathDestinationRef_SetupRequest(void*, void*);
-
-void* CombatPathDestinationRefs_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocations_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocation_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocations_SetupRequest(void*, void*);
-
-void* CombatPathDestinationActor_SetupRequest(void*, void*);
-
-void* CombatPathDestinationLocations_SetupRequest(void*, void*);
-
-void* CombatPathRequestFlight_SetupRequest(void*, void*);
-
-class CombatCoveredPath;
-class CombatPathDestinationLocations;
-class CombatPathRequestMultiGoal;
-template <class T0, class T1, class T2> class CombatPathT;
-template <class T> class CombatSharedPathT;
-
-class CombatCoveredPath;
-class CombatPathDestinationActor;
-class CombatPathRequestStandard;
-template <class T0, class T1, class T2> class CombatPathT;
-template <class T> class CombatSharedPathT;
-
-void* CombatPathRequestWeightedMultiGoal_SetupRequest(void*, void*);
-
-void* CombatPathRequestFlight_SetupRequest(void*, void*);
-
-void* CombatPathRequestLanding_SetupRequest(void*, void*);
-
-class CombatPath;
-class CombatPathDestinationLocation;
-class CombatPathRequestRotatePath;
-template <class T0, class T1, class T2> class CombatPathT;
-template <class T> class CombatSharedPathT;
-
-class CombatPath;
-class CombatPathDestinationLocation;
-class CombatPathRequestStraightPath;
-template <class T0, class T1, class T2> class CombatPathT;
-template <class T> class CombatSharedPathT;
-
-void* CombatPathRequestFlight_SetupRequest(void*, void*);
-
-void* CombatPathRequestHover_SetupRequest(void*, void*);
-
-void* CombatPathRequestOrbit_SetupRequest(void*, void*);
-
-void* CombatPathRequestHover_SetupRequest(void*, void*);
-
-void* CombatPathRequestOrbit_SetupRequest(void*, void*);
-
 // @f4 0x14123a410  game/ai/combat/CombatPathBuilder.inl:361
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
 struct CombatPathingRequest {
@@ -397,8 +306,3 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathin
     return bresult;
 }
 }   // namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard
-
-class StateMachineOwner;
-int CombatPathDestinationRef_Update(void* stateMachine, StateMachineOwner* owner);
-void CombatPath_Restart(StateMachineOwner* owner);
-void CombatPath_SetState(StateMachineOwner* owner, int state);

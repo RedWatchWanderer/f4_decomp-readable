@@ -5519,9 +5519,6 @@ void BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy(const BSF
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IAIWorldLocation_16_Destroy
 
-#pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
-
 // @f4 0x1406ad910  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -5562,9 +5559,6 @@ void BSTDerivedCreator_BGSPackageDataLocation_IPackageData_Destroy(void*, IPacka
 {
     delete apCreatedObject;
 }
-#pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
 #pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406ad990  bssystem/bstcreatefactory.h:111

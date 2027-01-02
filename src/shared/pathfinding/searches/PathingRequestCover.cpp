@@ -845,21 +845,6 @@ void* PathingRequestCover_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestCover_scalar_deleting_dtor
 
-class MemoryManager;
-class PathingRequestCover;
-class BSPathingRequest;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-template <class Derived, class Base>
-class BSTDerivedCreator;
-template <>
-class BSTDerivedCreator<PathingRequestCover, BSPathingRequest> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual PathingRequestCover* Create();
-};
-
 // @f4 0x140791dd0  bspathfinding/bspathingstream.h:272
 namespace ns_BSPathingStream_Trait_unsigned_char_Read {
 struct BSPathingStreamRead {

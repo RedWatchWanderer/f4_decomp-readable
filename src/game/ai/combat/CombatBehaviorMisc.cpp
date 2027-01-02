@@ -4760,10 +4760,6 @@ Request* AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolic
 }
 }   // namespace ns_AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicyReturnToCombatArea
 
-extern void* BSTSingletonImplicit_QInstance_CombatObjectBase();
-extern void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, unsigned int* arIdentifier, void** creatorSlot);
-extern const unsigned char AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_23[];
-
 // @f4 0x1411737d0  bspathfinding/BSPathfind.h:553
 template <class T0, class T1>
 class CombatPathingRequestGeneric;
@@ -10743,8 +10739,6 @@ CombatPathingRequestGeneric* BSTSmartPointerIntrusiveRefCount_Acquire_CombatPath
 // @f4 0x141179c70  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
-void* CombatPathRequest_Build_CombatPathingGoalPolicyFindValidLocation(void*, void*);
-
 // @f4 0x14117a260  game/ai/combat/CombatUtilities.h:219
 float CombatUtilities_CalculatePathingDistanceSquared(uint64_t, uint64_t, float, float);
 
@@ -10829,39 +10823,6 @@ template class BSTDerivedCreator<CombatDisableActionController, CombatObjectBase
 
 // @f4 0x14117bca0  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp, BSTScatterTableDefaultKVStorage>*) const;
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x14117be40  bscore/BSTScatterTable.h:211
 template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp>::TableKernel::DestructEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, AITimeStamp>::TableEntry*);

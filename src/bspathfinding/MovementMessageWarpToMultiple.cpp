@@ -288,11 +288,6 @@ char BSPathingStreamWrite_Write_MovementMessageWarpToLocation(BSPathingStreamWri
 }
 }   // namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation
 
-extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
-class BSFixedString;
-void* BSTSingletonImplicit_QInstance_MovementMessage();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* creators, const BSFixedString* name, const void* const* creator);
-
 // @f4 0x142536120  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;

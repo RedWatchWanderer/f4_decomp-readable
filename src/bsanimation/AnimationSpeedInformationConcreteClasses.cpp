@@ -2393,15 +2393,6 @@ AnimationSpeedContour* BSTDerivedCreator<SpeedSampledAnimationSpeedContour, Anim
 }
 }   // namespace ns_BSTDerivedCreator_Create_SpeedSampledAnimationSpeedContour
 
-#pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-#pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-#pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-#pragma pop_macro("AnimationSpeedContour_DESTRUCTOR_DECLARED")
-
 // @f4 0x1416f2a30  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<BSTTuple<float,float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

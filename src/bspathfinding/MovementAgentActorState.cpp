@@ -754,24 +754,6 @@ void* MovementAgentActorState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_MovementAgentActorState_scalar_deleting_dtor
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-class MovementAgentActorState;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-MovementAgent* MovementAgentActorState_ctor(void* memory);
-MovementAgent* Create(BSTDerivedCreator<MovementAgentActorState, MovementAgent>* creator)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, false);
-    if (memory) {
-        return MovementAgentActorState_ctor(memory);
-    }
-    return 0;
-}
-
 // @f4 0x142b3aa70  bspathfinding/MovementAgentActorState.cpp:40
 namespace ns_init_IMovementQueryState_TypeString {
 class BSFixedString;

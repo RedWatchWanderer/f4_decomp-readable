@@ -3967,9 +3967,6 @@ Pair* CombatBehaviorTree_CreateExpression_CombatGroup(Pair* result, void* first)
     return result;
 }
 
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-
 // @f4 0x14119e8f0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFunc2 {
 extern "C" {

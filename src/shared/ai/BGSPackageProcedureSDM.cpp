@@ -9817,9 +9817,6 @@ void BSTDerivedCreator_BGSAIWorldLocationRefRadius_IAIWorldLocation_Destroy(void
 }
 #pragma pop_macro("IAIWorldLocation_DESTRUCTOR_DECLARED")
 
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
 // @f4 0x1406be3b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -9834,36 +9831,6 @@ void BSTDerivedCreator_Destroy_BGSProcedureActivateExecState(void*, IProcedureTr
 }
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
 // @f4 0x1406be510  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
@@ -9876,40 +9843,4 @@ void BSTDerivedCreator_Destroy_BGSProcedureHeadtrackExecState(void*, IProcedureT
 {
     delete apCreatedObject;
 }
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")

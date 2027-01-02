@@ -993,16 +993,6 @@ float CombatPathingSearchPolicyWithdraw::CalculateCost(CombatNavmeshSearchNode c
     return fcost;
 }
 
-#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-
-#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-
 // @f4 0x14086bb70  bspathfinding/astarsearch.h:521
 namespace ns_AStarSearch_BuildPathStep_CombatNavmeshSearchNode {
 struct AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {

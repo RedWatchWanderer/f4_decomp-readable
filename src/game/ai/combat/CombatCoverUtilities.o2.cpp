@@ -2156,8 +2156,6 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyF
 }
 }   // namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFindCover
 
-void* CombatPathRequest_Start_CombatPathingGoalPolicyFindCover(void*, void*);
-
 // @f4 0x1410220a0  game/ai/combat/CombatPathBuilder.inl:361
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }

@@ -84,58 +84,6 @@
 #include "layout/CombatPathRequestHover.h"
 #include "layout/CombatPathingRequest.h"
 
-extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-extern float NiPoint3_ZERO;
-extern float NiPoint3_ZERO_y;
-extern float NiPoint3_ZERO_z;
-extern float CombatPath_DEFAULT_RADIUS;
-void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
-
-extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
-extern float NiPoint3_ZERO;
-extern float NiPoint3_ZERO_y;
-extern float NiPoint3_ZERO_z;
-extern float CombatPath_DEFAULT_RADIUS;
-void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
-
-void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void* object);
-void CombatPathRequestFlyingAttack_ctor(void* member);
-extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack[];
-
-void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void* object);
-void CombatPathRequestHover_ctor(void* member);
-extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
-
-void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
-void CombatPathDestinationRefs_ctor_CombatPathUtilities(char*, void*);
-extern char CombatPathT_vftable_57[];
-extern char CombatPathT_vftable_58[];
-
-extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
-extern float NiPoint3_ZERO;
-extern float NiPoint3_ZERO_y;
-extern float NiPoint3_ZERO_z;
-extern float CombatPath_DEFAULT_RADIUS;
-void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void*);
-
-void CombatCoveredPath_ctor(void* object);
-void CombatPathRequestFlyingAttack_ctor(void* member);
-extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
-
-void CombatCoveredPath_ctor_Actor(char*, void*, void*);
-void CombatPathDestinationRefs_ctor_CombatPathUtilities(char*, void*);
-extern char CombatPathT_vftable_55[];
-extern char CombatPathT_vftable_56[];
-
-void CombatPath_ctor(char*, void*, void*);
-void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(char*, char*);
-extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
-
-void CombatPath_ctor(char*, void*, void*);
-void CombatPathDestinationRefs_ctor_CombatPathUtilities(char*, void*);
-extern char CombatPathT_vftable_53[];
-extern char CombatPathT_vftable_54[];
-
 // @f4 0x14120dca0  bspathfinding/BSPathingStart.h:50
 extern "C" void BSPathingLocation_ctor_2(void* self);
 

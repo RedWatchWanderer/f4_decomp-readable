@@ -7568,30 +7568,6 @@ CombatObjectBase* BSTDerivedCreator<CombatTargetLocationSearchResult, CombatObje
 class CombatTargetReservation;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>*) const;
 
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
 // @f4 0x14109e480  bscore/BSTScatterTable.h:211
 class CombatTargetReservation;
 template void BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*);
@@ -7629,52 +7605,6 @@ template const BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::T
 // @f4 0x14109e5c0  bscore/BSTScatterTable.h:1133
 class CombatTargetReservation;
 template bool BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableBase::GetAtImpl(const unsigned int&, CombatTargetReservation*&) const;
-
-extern uint32_t CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard;
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
-extern uint32_t CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType;
-extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_local_static_guard;
-extern uint32_t CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t val, uint32_t seed);
-extern "C" uint32_t CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation;
-extern "C" uint32_t CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation;
-static __forceinline uint32_t GetPolicy1() {
-    if (!(CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard & 1)) {
-        CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard |= 1;
-        uint32_t v = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&v, "CombatPathingGoalPolicyFindTargetLocation", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType = v;
-    }
-    return CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType;
-}
-static __forceinline uint32_t GetPolicy2() {
-    if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
-        CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
-        uint32_t v = 0;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&v, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathingSearchPolicyStandard_GetClassType_uiclassType = v;
-    }
-    return CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-}
-static __forceinline uint32_t CalcStrCrc(const char* s) {
-    uint32_t h = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&h, s, BSCRC32::FORCE_CASE_NONE, 0);
-    return h;
-}
-static __forceinline uint32_t CalcPairHash(uint64_t x) {
-    uint32_t h;
-    BSCRC32_GenerateCRC_uint64(&h, x, 0);
-    return h;
-}
-uint32_t CombatPathingRequestGeneric_GetClassType() {
-    if (!(CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation & 1)) {
-        CombatPathingRequestGeneric_local_static_guard_CombatPathingGoalPolicyFindTargetLocation |= 1;
-        uint64_t comb = ((uint64_t)GetPolicy1() << 32) | GetPolicy2();
-        CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation = CalcStrCrc("CombatPathingRequestGeneric") ^ CalcPairHash(comb);
-    }
-    return CombatPathingRequestGeneric_uiclassType_CombatPathingGoalPolicyFindTargetLocation;
-}
 
 // @f4 0x14109eba0  game/ai/combat/CombatTargetMap.h:270
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_GetClassType {
@@ -7744,10 +7674,6 @@ uint32_t CombatTargetLocationSearchResult_GetClassType() {
 // @f4 0x14109edb0  bscore/BSTScatterTable.h:236
 class CombatTargetReservation;
 template BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*);
-
-extern int CombatPathDestinationActor_GetClassType_local_static_guard;
-extern int CombatPathDestinationActor_GetClassType_uiclassType;
-int CombatObjectBase_GenerateClassType(const char*);
 
 // @f4 0x14109ff80  bscore/BSTScatterTable.h:217
 class CombatTargetReservation;

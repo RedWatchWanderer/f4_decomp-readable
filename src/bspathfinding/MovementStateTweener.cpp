@@ -1014,9 +1014,6 @@ MovementStateTweener* CreateMovementStateTweener()
 }
 }   // namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Create
 
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
-
 // @f4 0x142b3eec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateTweener {
 extern float DEG_1_MovementStateTweener;

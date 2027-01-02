@@ -255,11 +255,6 @@ B* BSTDerivedCreator<T, B>::Create() const {
 template BShkNonTransformController* BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>::Create() const;
 }   // namespace ns_BSTDerivedCreator_Create_BGShkMatFadeController
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-class BGShkMatFadeController;
-
 // @f4 0x140f9a9b0  game/ai/animation/BGShkMatFadeController.cpp:92
 struct BGShkMatFadeController {
     uint64_t unk00;

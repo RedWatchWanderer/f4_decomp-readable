@@ -1731,15 +1731,6 @@ void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_672
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-void* MovementPlannerAgentNavmeshBounds_ctor(void* self);
-
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
-
 // @f4 0x14254ad60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<NiPoint3A, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);

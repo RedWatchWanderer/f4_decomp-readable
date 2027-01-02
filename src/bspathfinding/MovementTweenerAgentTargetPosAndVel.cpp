@@ -976,24 +976,6 @@ void* MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor(void* apArg1, int
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_scalar_deleting_dtor
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-class MovementTweenerAgentTargetPosAndVel;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-MovementAgent* MovementTweenerAgentTargetPosAndVel_ctor(void* memory);
-MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentTargetPosAndVel, MovementAgent>* creator)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
-    if (memory) {
-        return MovementTweenerAgentTargetPosAndVel_ctor(memory);
-    }
-    return 0;
-}
-
 // @f4 0x142550950  bspathfinding/MovementTweenerAgentTargetPosAndVel.h:121
 namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init {
 struct StateData;

@@ -1784,9 +1784,6 @@ template unsigned int BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::A
 // @f4 0x1424f7c80  bscore/BSTArray.inl:1188
 template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::Clear(bool);
 
-#pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-#pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
-
 // @f4 0x1424f7d20  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);

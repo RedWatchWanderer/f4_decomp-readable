@@ -700,21 +700,6 @@ void* PathingRequestFlyAction_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 }   // namespace ns_PathingRequestFlyAction_scalar_deleting_dtor
 
-class MemoryManager;
-class PathingRequestFlyAction;
-class BSPathingRequest;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-template <class Derived, class Base>
-class BSTDerivedCreator;
-template <>
-class BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual PathingRequestFlyAction* Create();
-};
-
 // @f4 0x140793c60  shared/pathfinding/searches/PathingRequestFlyAction.h:186
 namespace ns_PathingRequestFlyAction_QActionFailedIdle {
 class TESIdleForm;

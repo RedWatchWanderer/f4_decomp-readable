@@ -5777,10 +5777,6 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyRetreat_CombatPa
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard
 
-extern int CombatPathDestinationNone_GetClassType_local_static_guard;
-extern int CombatPathDestinationNone_GetClassType_uiclassType;
-int CombatObjectBase_GenerateClassType(const char*);
-
 // @f4 0x141103d60  game/ai/combat/CombatBehaviorTreeNode.h:230
 extern int CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextCloseMovement;
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextCloseMovement[];

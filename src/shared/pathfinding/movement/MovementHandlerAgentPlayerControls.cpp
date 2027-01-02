@@ -861,11 +861,6 @@ void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls(Source* source, ui
     return status;
 }
 
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentPlayerControls;
-class BSFixedString;
-void* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
-
 // @f4 0x140285050  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor {
 // Vtables stored into the object during construction.
