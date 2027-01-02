@@ -11,12 +11,7 @@
 #include "types/NiFogProperty.h"
 #include "types/TESRegion.h"
 #include "types/BSParticleSystemManager.h"
-#include "MemoryManager.h"
-
-inline void operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
+#include "NewOverloads.h"
 
 
 

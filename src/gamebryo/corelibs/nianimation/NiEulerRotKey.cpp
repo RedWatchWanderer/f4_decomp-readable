@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiEulerRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <intrin.h>
 #include <cstdint>
@@ -317,7 +317,7 @@ inline void NiFree(void* apMemory)
     {
         void* pHeader = (char*)apMemory - 8;
 
-        MemoryManager::Instance().Deallocate(pHeader, false);
+        operator delete[](pHeader);
     }
 }
 
@@ -357,7 +357,7 @@ bool __fastcall NiEulerRotKey_Insert(float fTime, NiFloatKey** pkKeys, unsigned 
 {
     if (*uiNumKeys == 0)
     {
-        void* block = MemoryManager::Instance().Allocate(0x60, 0, false);
+        void* block = operator new[](0x60);
         NiEulerRotKey* key;
         if (block != nullptr)
         {

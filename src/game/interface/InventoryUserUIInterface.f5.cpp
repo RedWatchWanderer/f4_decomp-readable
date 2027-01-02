@@ -4,7 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
@@ -213,7 +213,7 @@ public:
     ~BSStringT() {
         Char* text = pString; // Q14: buffer read once for its release
         if (text)
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete[](text);
     }
     Char* pString;
     uint16_t sLen;

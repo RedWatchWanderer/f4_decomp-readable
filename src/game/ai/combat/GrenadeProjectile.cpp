@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -118,7 +119,7 @@ void GrenadeProjectile_dtor(GrenadeProjectile* apThis)
 	if (u2703)
 	{
 	BGSDecalGroup_dtor(u2703);
-	MemoryManager::Instance().Deallocate((void*)u2703, false);
+	operator delete((void*)u2703);
 	}
 	Projectile_dtor(apThis);
 }

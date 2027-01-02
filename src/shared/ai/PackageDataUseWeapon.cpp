@@ -1,6 +1,6 @@
 // Functions of shared/ai/PackageDataUseWeapon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -232,7 +232,7 @@ uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, u
 
 // @f4 0x140724250  shared/ai/PackageDataUseWeapon.cpp:126
 namespace ns_TESUseWeaponPackageData_Copy {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct PackageLocation{virtual ~PackageLocation();void* field8;void* field10;void* field18;PackageLocation* PackageLocation_ctor();void PackageLocation_Copy(const PackageLocation*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;PackageLocation* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* apCopy){TESUseWeaponPackageData* pcopy=dynamic_cast<TESUseWeaponPackageData*>(apCopy);if(!pcopy)return;{Target* old=target;if(old){old->PackageTarget_dtor();Free(old);}}target=0;if(pcopy->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(pcopy->target);}p30=pcopy->p30;delete location;location=0;if(pcopy->location){PackageLocation* p=(PackageLocation*)Allocate(sizeof(PackageLocation));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(pcopy->location,false);}b18=pcopy->b18;b19=pcopy->b19;b1a=pcopy->b1a;b1b=pcopy->b1b;b1c=pcopy->b1c;b1d=pcopy->b1d;s1e=pcopy->s1e;s20=pcopy->s20;s22=pcopy->s22;f24=pcopy->f24;f28=pcopy->f28;}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};void* Allocate(size_t n){return operator new(n);}struct Target{void* field0;void* field8;void* field10;void PackageTarget_dtor();Target* PackageTarget_ctor();void PackageTarget_Copy(const Target*);};struct PackageLocation{virtual ~PackageLocation();void* field8;void* field10;void* field18;PackageLocation* PackageLocation_ctor();void PackageLocation_Copy(const PackageLocation*,bool);};class TESUseWeaponPackageData:public TESPackageData{public:Target* target;PackageLocation* location;unsigned char b18,b19,b1a,b1b,b1c,b1d;unsigned short s1e,s20,s22;float f24,f28;void* p30;void Copy(TESPackageData*);};void TESUseWeaponPackageData::Copy(TESPackageData* apCopy){TESUseWeaponPackageData* pcopy=dynamic_cast<TESUseWeaponPackageData*>(apCopy);if(!pcopy)return;{Target* old=target;if(old){old->PackageTarget_dtor();operator delete(old);}}target=0;if(pcopy->target){Target* p=(Target*)Allocate(sizeof(Target));target=p?p->PackageTarget_ctor():0;target->PackageTarget_Copy(pcopy->target);}p30=pcopy->p30;delete location;location=0;if(pcopy->location){PackageLocation* p=(PackageLocation*)Allocate(sizeof(PackageLocation));location=p?p->PackageLocation_ctor():0;location->PackageLocation_Copy(pcopy->location,false);}b18=pcopy->b18;b19=pcopy->b19;b1a=pcopy->b1a;b1b=pcopy->b1b;b1c=pcopy->b1c;b1d=pcopy->b1d;s1e=pcopy->s1e;s20=pcopy->s20;s22=pcopy->s22;f24=pcopy->f24;f28=pcopy->f28;}
 }   // namespace ns_TESUseWeaponPackageData_Copy
 
 // @f4 0x140724570  shared/ai/PackageDataUseWeapon.cpp:233
@@ -285,7 +285,7 @@ void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
     {
         if (pAttackTarget == nullptr)
         {
-            PackageTarget* target = (PackageTarget*)MemoryManager::Instance().Allocate(0x18, 0, false);
+            PackageTarget* target = (PackageTarget*)operator new(0x18);
             if (target != nullptr)
                 target = PackageTarget_ctor(target);
             pAttackTarget = target;
@@ -299,7 +299,7 @@ void TESUseWeaponPackageData::SetAttackTarget(PackageTarget* apTarg)
         if (target != nullptr)
         {
             PackageTarget_dtor(target);
-            MemoryManager::Instance().Deallocate(target, false);
+            operator delete(target);
         }
         memset(&pAttackTarget, 0, sizeof(pAttackTarget));
     }
@@ -379,7 +379,7 @@ namespace ns_TESUseWeaponPackageData_LoadGame {
 // Allocates a block from the game heap.
 inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -776,7 +776,7 @@ void* ActorPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
     ActorPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -791,7 +791,7 @@ void* TESUseWeaponPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
     TESUseWeaponPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -815,7 +815,7 @@ void* UseWeaponActorPackageData::UseWeaponActorPackageData_scalar_deleting_dtor(
 {
 	this->UseWeaponActorPackageData::~UseWeaponActorPackageData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

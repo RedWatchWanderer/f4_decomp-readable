@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/ManagedObject.h"
@@ -144,7 +145,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 // Takes memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Command that re-sorts an inventory menu.
@@ -283,7 +284,7 @@ void* SortInventoryCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

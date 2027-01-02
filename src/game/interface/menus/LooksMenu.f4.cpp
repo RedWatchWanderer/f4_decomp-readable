@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <new>
 #include <string.h>
@@ -524,7 +525,7 @@ namespace ns_LooksMenu_dtor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 static inline void MemoryFree(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete(apMem);
 }
 
 class SWFToCodeFunctionHandler {

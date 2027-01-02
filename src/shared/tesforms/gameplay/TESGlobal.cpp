@@ -8,6 +8,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/DynamicMemoryManagementPol.h"
@@ -285,7 +286,7 @@ bool TESGlobal::Load(TESFile* apFile)
 namespace ns_TESGlobal_GetTextForParsedSubTag {
 class DynamicMemoryManagementPol {
 public:
-  static void Deallocate(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+  static void Deallocate(void *apMem) { operator delete[](apMem); }
 };
 template <class CharT, int N, class Pol> class BSStringT {
 public:
@@ -424,7 +425,7 @@ TESGlobalFormFactory* TESGlobalFormFactory_DeletingDestructor(TESGlobalFormFacto
     IFormFactory_UnregisterFormFactory(0xb);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -441,7 +442,7 @@ void* DeleteConcreteObjectFormFactoryOfTESGlobal(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(11);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -456,7 +457,7 @@ void* TESGlobal_scalar_deleting_dtor(void* object, uint32_t flags)
     TESGlobal_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -513,7 +514,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1404df5c0
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 

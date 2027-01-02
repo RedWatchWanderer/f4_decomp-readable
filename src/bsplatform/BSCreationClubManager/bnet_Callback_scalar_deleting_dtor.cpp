@@ -1,9 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/bnet_callback.h"
-
-// The game's operator delete.
-inline void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 namespace bnet
 {

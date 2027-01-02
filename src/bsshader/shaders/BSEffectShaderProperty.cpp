@@ -19,6 +19,7 @@
 #include "layout/BSShaderAccumulator.h"
 #include "MemoryManager.h"
 #include "types/BSFadeNode.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427ca350  bsshader/shaders/BSEffectShaderProperty.cpp:323
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -1332,7 +1333,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_scalar_deleting_dtor(unsign
 {
 	this->BSEffectShaderProperty::~BSEffectShaderProperty();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

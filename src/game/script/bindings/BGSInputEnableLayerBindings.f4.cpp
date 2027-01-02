@@ -4,7 +4,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "types/BSInputEnableLayer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413cfe20  game/script/bindings/BGSInputEnableLayerBindings.cpp:26
 namespace BSScript { class IVirtualMachine; }
@@ -20,7 +20,7 @@ public:
     ~IntrusivePointer() {
         T* current = pPtr;
         if (current && current->DecRef() == 0) {
-            MemoryManager::Instance().Deallocate(current, false);
+            operator delete(current);
         }
     }
 

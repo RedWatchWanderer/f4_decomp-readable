@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatInterpController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -138,7 +138,7 @@ NiInterpolator* NiFloatInterpController_CreatePoseInterpolator(NiFloatInterpCont
     float fValue;
     controller->GetTargetFloatValue(&fValue);
 
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiInterpolator), 0, false);
+    void* memory = operator new(sizeof(NiInterpolator));
     if (memory)
         return new (memory) NiInterpolator(fValue);
 
@@ -154,7 +154,7 @@ void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, u
 
 void NiFloatInterpController_CreateBlendInterpolator(const NiFloatInterpController* object, uint32_t usIndex, bool bManagerControlled, void* bAccumulateAnimations, float fWeightThreshold, uint8_t ucArraySize)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* slot = operator new(0x50);
     if (slot != NULL)
         NiBlendFloatInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -285,7 +285,7 @@ void* ScalarDeletingDestructor(NiFloatInterpController* object, unsigned int fla
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

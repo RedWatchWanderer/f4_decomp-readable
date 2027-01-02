@@ -105,13 +105,10 @@ struct BSPathingRequest : PathingRefCounted {
   BSTSmartPointer<IMovementParameters> spDefaultParameters;
   char meanderAndIdle[0x140 - 0x108];
 };
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 class PathingRequest : public BSPathingRequest {};
 class PathingRequestFlee : public PathingRequest {
 public:
-  static void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
   PathingRequestFlee() throw();
   float fFleeDistance;
 };

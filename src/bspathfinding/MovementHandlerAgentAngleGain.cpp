@@ -13,7 +13,7 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142546f70  bspathfinding/MovementHandlerAgentAngleGain.cpp:74
 namespace ns_MovementHandlerAgentAngleGain_ctor {
@@ -261,7 +261,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -284,7 +284,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -307,7 +307,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -330,7 +330,7 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -345,7 +345,7 @@ void* MovementHandlerAgentAngleGain_scalar_deleting_dtor(void* apArg1, int apArg
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -371,7 +371,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentAngleGain* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentAngleGain)
 MovementHandlerAgentAngleGain* CreateMovementHandlerAgentAngleGain()
 {
-    MovementHandlerAgentAngleGain* object = static_cast<MovementHandlerAgentAngleGain*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentAngleGain), 0, false));
+    MovementHandlerAgentAngleGain* object = static_cast<MovementHandlerAgentAngleGain*>(operator new(sizeof(MovementHandlerAgentAngleGain)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentAngleGain_vftable_MovementAgent;

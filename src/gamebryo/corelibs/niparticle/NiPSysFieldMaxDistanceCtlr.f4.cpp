@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c724d0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:73
 struct Object {
@@ -23,7 +23,7 @@ struct AllocationTagScope {
 Object* NiPSysFieldMaxDistanceCtlr_CreateObject()
 {
     AllocationTagScope scope(0x3e);
-    Object* object = static_cast<Object*>(MemoryManager::Instance().Allocate(0x60, 0, false));    Object* result = 0;
+    Object* object = static_cast<Object*>(operator new(0x60));    Object* result = 0;
     if (object) {
         NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysFieldMaxDistanceCtlr_vftable;

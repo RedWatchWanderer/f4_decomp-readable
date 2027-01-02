@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Actor.h"
 #include "ActorValue.h"
@@ -321,7 +322,7 @@ void* ScalarDeletingDestructor(ImmunityEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -19,6 +19,7 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include "shared/HashNode.h"
@@ -2734,7 +2735,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter(OwnedObject* object
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2766,7 +2767,7 @@ void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(BGSFootIkRaycastInterface
     apArg1->m0 = BSIFootIkRaycastInterfaceDB_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3183,9 +3184,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

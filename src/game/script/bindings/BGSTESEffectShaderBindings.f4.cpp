@@ -19,6 +19,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413e9230  game/script/bindings/BGSTESEffectShaderBindings.cpp:76
 namespace ns_GameScript_BindTESEffectShaderToScript {
@@ -59,7 +60,7 @@ void GameScript_BindTESEffectShaderToScript(uint8_t *apVM)
     uint64_t v3 = 0;
 
     (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(self != nullptr ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),apVM) : v3));
-    uint8_t *this_00 = ((uint8_t *)(::MemoryManager::Instance().Allocate(0x58, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(operator new(0x58)));
     (*(BSScript::IVirtualMachine **)apVM)->BindNativeMethod((BSScript::IFunction *)(this_00 != nullptr ? BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor (this_00,"Stop","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Stop),apVM) : v3));
 }
 }   // namespace ns_GameScript_BindTESEffectShaderToScript

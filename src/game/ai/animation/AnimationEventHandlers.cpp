@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
@@ -2896,7 +2896,7 @@ struct BSTSmartPointer_BSInputEnableLayer {
   ~BSTSmartPointer_BSInputEnableLayer() throw() {
     BSInputEnableLayer *layer = pPtr;
     if (layer && !BSInputEnableLayer_DecRef(layer))
-      MemoryManager::Instance().Deallocate(layer, false);
+      operator delete(layer);
   }
 };
 class SitWaitMenu {

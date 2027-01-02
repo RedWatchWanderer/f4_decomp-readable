@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include <type_traits>
 #include "TESForm.h"
@@ -1349,7 +1349,7 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
     this->BSTEventSink::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1371,7 +1371,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

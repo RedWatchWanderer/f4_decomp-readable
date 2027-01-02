@@ -23,6 +23,7 @@
 #include "shared/BGSObjectInstance.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
 #include "fields/BGSInventoryItem.h"
@@ -596,11 +597,6 @@ class ExtraDataList
 public:
     __declspec(nothrow) ExtraDataList();
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
-
     virtual void Unk_00();
 
     BaseExtraList ExtraData;      // +0x08
@@ -685,7 +681,7 @@ namespace ns_BGSInventoryItem_Stack_operator_assign {
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Extra data shared between stacks; the reference count is its first member.
@@ -1729,9 +1725,9 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &istackCount, 4, 4);
     loadBuffer->pForm = pObject;
 
-    Stack* firstStack = (Stack*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    Stack* firstStack = (Stack*)operator new(0x28);
     if (firstStack != nullptr) {
-        ExtraDataList* extraMem = (ExtraDataList*)MemoryManager::Instance().Allocate(0x28, 0, false);
+        ExtraDataList* extraMem = (ExtraDataList*)operator new(0x28);
         ExtraDataList* extra = extraMem != nullptr ? ExtraDataList_ctor(extraMem) : nullptr;
         firstStack->uiRefCount = 0;
         firstStack->vtable = (void**)BGSInventoryItem_Stack_vftable;
@@ -1757,9 +1753,9 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     for (Stack* pcurStack = spStackData; pcurStack != nullptr; pcurStack = pcurStack->spNextStack) {
         BGSInventoryItem_Stack_LoadGame(pcurStack, loadBuffer);
         if (--istackCount != 0) {
-            Stack* newStack = (Stack*)MemoryManager::Instance().Allocate(0x28, 0, false);
+            Stack* newStack = (Stack*)operator new(0x28);
             if (newStack != nullptr) {
-                ExtraDataList* extraMem = (ExtraDataList*)MemoryManager::Instance().Allocate(0x28, 0, false);
+                ExtraDataList* extraMem = (ExtraDataList*)operator new(0x28);
                 ExtraDataList* extra = extraMem != nullptr ? ExtraDataList_ctor(extraMem) : nullptr;
                 newStack->uiRefCount = 0;
                 newStack->vtable = (void**)BGSInventoryItem_Stack_vftable;
@@ -1925,7 +1921,7 @@ void BGSInventoryItem::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (oldExtra) {
                     if (_InterlockedDecrement(&oldExtra->refCount) == 0) {
                         ClearEmbeddedList((Record*)oldExtra);
-                        MemoryManager::Instance().Deallocate(oldExtra, false);
+                        operator delete(oldExtra);
                     }
                 }
             }
@@ -5692,7 +5688,7 @@ void* BGSInventoryItem_Stack_scalar_deleting_dtor(void* thisPtr, unsigned int fl
     BGSInventoryItem_Stack_dtor(thisPtr);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }

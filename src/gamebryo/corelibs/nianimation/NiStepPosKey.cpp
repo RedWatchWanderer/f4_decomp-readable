@@ -11,6 +11,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiStepPosKey.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c512f0  gamebryo/corelibs/nianimation/NiStepPosKey.cpp:20
 
@@ -147,7 +148,7 @@ void NiStepPosKey::DeleteArray(NiAnimationKey* apArg1)
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 

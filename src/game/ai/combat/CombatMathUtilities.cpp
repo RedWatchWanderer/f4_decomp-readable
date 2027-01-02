@@ -34,7 +34,7 @@
 #include "Actor.h"
 #include "shared/Shape.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1408c4480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMathUtilities_lambda_3917b636_operator_call {
@@ -1627,16 +1627,16 @@ void CombatMathUtilities_Shutdown()
     for (uint32_t i = 0; i < uiShapeTypeCounter; ++i)
     {
         void* value = ((void**)CombatMathUtilities_pCheckIntersectionFunctionArray)[i];
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete[](value);
         void* value2 = ((void**)CombatMathUtilities_pCalculateDistanceFunctionArray)[i];
-        MemoryManager::Instance().Deallocate(value2, false);
+        operator delete[](value2);
     }
     void* oldCheckIntersectionFunctionArray = CombatMathUtilities_pCheckIntersectionFunctionArray;
-    MemoryManager::Instance().Deallocate(oldCheckIntersectionFunctionArray, false);
+    operator delete[](oldCheckIntersectionFunctionArray);
     void* oldCalculateDistanceFunctionArray = CombatMathUtilities_pCalculateDistanceFunctionArray;
-    MemoryManager::Instance().Deallocate(oldCalculateDistanceFunctionArray, false);
+    operator delete[](oldCalculateDistanceFunctionArray);
     void* oldShapeDataArray = CombatMathUtilities_pShapeDataArray;
-    MemoryManager::Instance().Deallocate(oldShapeDataArray, false);
+    operator delete[](oldShapeDataArray);
 }
 }   // namespace ns_CombatMathUtilities_Shutdown
 

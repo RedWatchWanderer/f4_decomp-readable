@@ -9,7 +9,7 @@
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd1350  gamebryo/corelibs/nimain/NiFloatExtraData.cpp:29
 extern "C" {
@@ -220,7 +220,7 @@ void* NiFloatExtraData::NiFloatExtraData_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiFloatExtraData::~NiFloatExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

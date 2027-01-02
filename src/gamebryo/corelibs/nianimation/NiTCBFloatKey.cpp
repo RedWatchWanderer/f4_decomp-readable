@@ -7,6 +7,7 @@
 #include "shared/NiBinaryStream.h"
 #include "fields/NiStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c52200  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:23
 namespace ns_NiTCBFloatKey_RegisterLoader {
@@ -258,7 +259,7 @@ void NiTCBFloatKey_DeleteArray(NiAnimationKey* pkKeyArray)
     if (pkKeyArray != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 }   // namespace ns_NiTCBFloatKey_DeleteArray

@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiAVObject.h"
@@ -597,7 +598,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
     }
     NiPSysModifier_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

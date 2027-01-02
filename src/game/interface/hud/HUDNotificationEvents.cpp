@@ -18,7 +18,7 @@
 #include "types/BGSBaseAlias.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a64330  game/interface/hud/HUDNotificationEvents.cpp:34
 
@@ -194,7 +194,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     Object4* pTemp = tempTitleString.pString;
     if (pTemp != 0)
     {
-        MemoryManager::Instance().Deallocate(pTemp, false);
+        operator delete[](pTemp);
     }
     return apThis;
 }
@@ -333,14 +333,14 @@ HUDNotificationEvent::HUDNotificationEvent(const BSFixedString& arMessageType, B
                       finalString.pString ? messageText : "");
         if (messageText != nullptr)
         {
-            MemoryManager::Instance().Deallocate(messageText, false);
+            operator delete[](messageText);
         }
     }
 
     char* leftovers = tempTitleString.pString;
     if (leftovers != nullptr)
     {
-        MemoryManager::Instance().Deallocate(leftovers, false);
+        operator delete[](leftovers);
     }
 }
 }   // namespace ns_HUDNotificationEvent_ctor_BGSQuestObjective

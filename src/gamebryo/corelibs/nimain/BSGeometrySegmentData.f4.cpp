@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -582,10 +583,7 @@ public:
 
 struct HeapObject
 {
-    static void* operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
-    static void* operator new[](size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
     static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
-    static void operator delete[](void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class BSGeometrySegmentSharedData : public HeapObject
 {
@@ -760,7 +758,7 @@ public:
 BSGeometrySegmentData* BSGeometrySegmentData_CreateObject()
 {
 	ContextSlot context(0x3b);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(BSGeometrySegmentData), 0, false);
+	void* memory = operator new(sizeof(BSGeometrySegmentData));
 	if (memory) {
 		BSGeometrySegmentData* data = new (memory) BSGeometrySegmentData;
 		data->Reset();

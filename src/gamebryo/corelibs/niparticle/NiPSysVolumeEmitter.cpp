@@ -5,7 +5,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "shared/NiColorA.h"
@@ -456,7 +456,7 @@ void NiPSysVolumeEmitter::ComputeInitialPositionAndVelocity(
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Particle-system volume emitter (NiPSysVolumeEmitter).

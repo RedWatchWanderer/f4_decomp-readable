@@ -18,6 +18,7 @@
 #include <string.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <utility>
 #include "BSScrapArray.h"
@@ -1943,7 +1944,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSWaterCollisionManager
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             uiSize = 0;
             pTable = 0;
         }
@@ -5940,7 +5941,7 @@ void* BSTEventSink_TESCellReadyToApplyDecalsEvent_scalar_deleting_dtor(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5964,7 +5965,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5987,7 +5988,7 @@ BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* BSTScatterTableEntry_NiNode_p
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6010,7 +6011,7 @@ BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* BSTScatterTableE
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6033,7 +6034,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6056,7 +6057,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6065,7 +6066,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 // @f4 0x1403d7160
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode(void** self, uint32_t flags) {
@@ -6101,7 +6102,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     if (current && _InterlockedDecrement(&current->refCount) == 0)
         delete current;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6127,7 +6128,7 @@ NiRefObject** BSTTuple_scalar_deleting_dtor_bhkNPCollisionObjectBase(NiRefObject
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6158,7 +6159,7 @@ ConcreteFormFactory<TESObjectCELL, 63>* ConcreteFormFactory_TESObjectCELL_63_sca
 {
     object->ConcreteFormFactory<TESObjectCELL, 63>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6213,7 +6214,7 @@ extern "C" NiPointer_Actor* NiPointer_Actor_scalar_deleting_dtor(NiPointer_Actor
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6239,7 +6240,7 @@ NiRefObject** NiPointer_BSLeafAnimNode_scalar_deleting_dtor(NiRefObject** object
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6266,7 +6267,7 @@ NiRefObject** CELLJobs_AnimatedRefJobData_scalar_deleting_dtor(NiRefObject** obj
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6283,7 +6284,7 @@ void* BGSTerrainVisibilityData_scalar_deleting_dtor(void* object, uint32_t flags
     BGSTerrainVisibilityData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6294,7 +6295,7 @@ namespace ns_CollectedObjectData_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Object made of three parts: a base block, a member at 0x40 and a member at 0x80.
@@ -6327,7 +6328,7 @@ void* CollectedObjectEntry_scalar_deleting_dtor(void* apArg1, unsigned char apAr
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6355,7 +6356,7 @@ DecalApplier_scalar_deleting_dtor::DecalApplier_scalar_deleting_dtor(int flag)
     TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(this);
     vptr = BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_DecalApplier_scalar_deleting_dtor
@@ -6370,7 +6371,7 @@ void* EXTERIOR_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
     EXTERIOR_DATA_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6409,7 +6410,7 @@ void* ExteriorCellSingleton_scalar_deleting_dtor(ExteriorCellSingleton* apArg1, 
     BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6426,7 +6427,7 @@ void* TESObjectCELL_IDecalRefFunctor_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6443,7 +6444,7 @@ void* LOADED_CELL_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
     LOADED_CELL_DATA_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6460,7 +6461,7 @@ void* NavMeshArray_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTArray_dtor_BSTSmartPointer_NavMesh(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6519,7 +6520,7 @@ void* TESObjectCELL_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectCELL_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6810,7 +6811,7 @@ void BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr::BSSimpleList_TESObjectC
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr(item) : NULL;
         return;
     }
@@ -6837,7 +6838,7 @@ struct NiTPointerListBase
 
 void NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail(NiTPointerListBase* list, void** element)
 {
-    NiTListItem_TESObjectCELL_ptr* pkNode = (NiTListItem_TESObjectCELL_ptr*)MemoryManager::Instance().Allocate(0x18, 0, false);
+    NiTListItem_TESObjectCELL_ptr* pkNode = (NiTListItem_TESObjectCELL_ptr*)operator new(0x18);
 
     pkNode->m_element = *element;
     pkNode->m_pkNext = 0;
@@ -6964,7 +6965,7 @@ template BSTScatterTableEntry<BSTSmartPointer<BGSWaterCollisionManager::BGSWater
 namespace ns_DFALL_NiTListItem_TESObjectCELL_Allocate {
 void* DFALL_NiTListItem_TESObjectCELL_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTListItem_TESObjectCELL_Allocate
 
@@ -7437,7 +7438,7 @@ TESObjectCELL* ConcreteFormFactory<TESObjectCELL, static_cast<ENUM_FORM_ID>(63)>
     const int initialized = 2;
 
     const size_t formSize = 0xf0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectCELL_ctor(storage);
     }
@@ -7543,7 +7544,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<
 namespace ns_DFALL_NiTListItem_TESObjectCELL_Deallocate {
 void DFALL_NiTListItem_TESObjectCELL_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTListItem_TESObjectCELL_Deallocate
 
@@ -7563,7 +7564,7 @@ struct NodeAllocator {
 void NodeAllocator::Free(NiTListItem_TESObjectCELL_ptr* pkItem)
 {
     pkItem->m_element = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_TESObjectCELL
 
@@ -8341,7 +8342,7 @@ void BSTBTreePolicy_MoveToNode_CollectedObjectData(int64_t apDestNode,uint32_t a
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem {
 void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem
 
@@ -8661,7 +8662,7 @@ extern "C" void NiTPointerListBase_RemoveAll_TESObjectCELL(NiTPointerListBase* s
             NiTListItem_TESObjectCELL_ptr* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             pkDel->m_element = 0;
-            MemoryManager::Instance().Deallocate(pkDel, false);
+            operator delete(pkDel);
         } while (pkCurr != nullptr);
     }
     self->m_kAllocator = 0;

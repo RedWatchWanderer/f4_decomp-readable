@@ -30,6 +30,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/ScatterEntry.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "shared/FixedString.h"
@@ -2575,7 +2576,7 @@ uint8_t * BGSPackageDataPointerTemplate_ctor_IPackageData(uint8_t *self)
     }
     *(uint64_t *)(self + 0x10) = 0;
     *(uint8_t ***)self = (uint8_t **)(&BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName);
-    uint8_t *v1 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x18, 0, false)));
+    uint8_t *v1 = ((uint8_t *)(operator new(0x18)));
     if (v1 != nullptr) {
         v1 = InitializeFields0And8And10(v1);
         *(uint8_t **)(self + 0x10) = v1;
@@ -3089,7 +3090,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataBool_ScalarDeleting
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3113,7 +3114,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataFloat_ScalarDeletin
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3137,7 +3138,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataInt_BSTCreateFactor
 {
     object->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3156,7 +3157,7 @@ void *AutoRegisterCreator_scalar_deleting_dtor_BGSPackageDataLocation(void *this
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -3181,7 +3182,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataLocationWrapper_Sca
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3205,7 +3206,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataRefOLD_BSTCreateFac
 {
     object->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3229,7 +3230,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataTargetSelector_Scal
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3253,7 +3254,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataB
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3265,7 +3266,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataFloat {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -3312,7 +3313,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataI
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3336,7 +3337,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataL
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3360,7 +3361,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataL
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3371,7 +3372,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSPackageDataRefOLD {
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator interface for a record type.
@@ -3412,7 +3413,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataT
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3462,7 +3463,7 @@ ReferencePackageData* ReferencePackageData::BGSNamedPackageData_IAITarget_scalar
 
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3508,7 +3509,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSNamedPackageData_IPackageData_scalar_de
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3535,7 +3536,7 @@ void* BGSNamedPackageData_scalar_deleting_dtor(void* p, unsigned int flags)
     *(void**)((char*)p + 8) = IPackageData_vftable;
     *(void**)p = IAIWorldLocationHandle_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -3585,7 +3586,7 @@ ReferencePackageData* ReferencePackageData::BGSPackageDataBasicTemplate_scalar_d
 
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3631,7 +3632,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deletin
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3677,7 +3678,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBasicTemplate_scalar_deletin
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3693,7 +3694,7 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageData(void* obje
     BGSPackageDataPointerTemplate_dtor_IPackageData(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3709,7 +3710,7 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IPackageDataAIWorldLoca
     BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3755,7 +3756,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_dele
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3801,7 +3802,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataSaveableTemplate_scalar_dele
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3824,7 +3825,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataBool_ScalarDeletingDe
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3834,7 +3835,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataBool_ScalarDeletingDe
 namespace ns_BSTDerivedCreator_BGSPackageDataFloat_IPackageData_scalar_deleting_dtor {
 inline void FreeCreator(void* creator)
 {
-    MemoryManager::Instance().Deallocate(creator, false);
+    operator delete(creator);
 }
 
 
@@ -3862,7 +3863,7 @@ IBSTCreator<IPackageData>* IBSTCreator<IPackageData>::BSTDerivedCreator_BGSPacka
 namespace ns_BSTDerivedCreator_BGSPackageDataInt_IPackageData_scalar_deleting_dtor {
 inline void FreeCreator(void* creator)
 {
-    MemoryManager::Instance().Deallocate(creator, false);
+    operator delete(creator);
 }
 
 
@@ -3903,7 +3904,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataLocation_ScalarDeleti
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3926,7 +3927,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataLocationWrapper_Scala
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3949,7 +3950,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataRefOLD_ScalarDeleting
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3972,7 +3973,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataTargetSelector_Scalar
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3994,7 +3995,7 @@ IBSTCreator<IPackageData>* IBSTCreator_IPackageData_ScalarDeletingDestructor(IBS
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4040,7 +4041,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBool_scalar_deleting_dtor(ui
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4086,7 +4087,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataFloat_scalar_deleting_dtor(u
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4132,7 +4133,7 @@ BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataInt_scalar_deleting_dtor(uin
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4148,7 +4149,7 @@ void* BGSPackageDataLocation_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4164,7 +4165,7 @@ void* BGSPackageDataLocationWrapper_scalar_deleting_dtor(void* object, uint32_t 
     BGSPackageDataLocationWrapper_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4214,7 +4215,7 @@ BGSPackageDataRefOLD* BGSPackageDataRefOLD::BGSPackageDataRefOLD_scalar_deleting
 
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4230,7 +4231,7 @@ void* BGSPackageDataTargetSelector_scalar_deleting_dtor(void* object, uint32_t f
     BGSPackageDataPointerTemplate_dtor_IPackageData(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4244,7 +4245,7 @@ extern uint8_t IPackageData_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IAITarget_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4268,7 +4269,7 @@ void* IAIWorldLocationHandle_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4291,7 +4292,7 @@ void *IPackageData::IPackageData_scalar_deleting_dtor(unsigned char flag)
     *(void **)this = &IPackageData_vftable;
 
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -4306,7 +4307,7 @@ extern uint8_t IPackageData_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IPackageDataAIWorldLocationHandle_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4329,7 +4330,7 @@ void* PackageTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     PackageTarget_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4806,7 +4807,7 @@ void BGSPackageDataPointerTemplate_Copy_IPackageDataAIWorldLocationHandle(Object
                 apArg1->NameAndFlags->vf0(0 + 1);
                 value4 = psourcePtr;
             }
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+            void* memory = operator new(0 + 0x20);
             void* value8 = 0;
             if (memory != 0)
             {
@@ -4854,7 +4855,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1406ad540
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -4896,7 +4897,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1406ad5c0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -4938,7 +4939,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1406ad640
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -4965,7 +4966,7 @@ void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(BGSPac
 // src: RTTI (allocates and constructs a BGSPackageDataLocation)
 void* CreateBGSPackageDataLocation()
 {
-    BGSPackageDataLocation* object = static_cast<BGSPackageDataLocation*>(MemoryManager::Instance().Allocate(sizeof(BGSPackageDataLocation), 0, false));
+    BGSPackageDataLocation* object = static_cast<BGSPackageDataLocation*>(operator new(sizeof(BGSPackageDataLocation)));
     if (object) {
         BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(object);
         object->vtable = BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
@@ -4980,10 +4981,6 @@ void* CreateBGSPackageDataLocation()
 namespace ns_BSTDerivedCreator_BGSPackageDataLocationWrapper_IPackageData_Create {
 class BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     BGSPackageDataLocationWrapper() : location(0) {}
     virtual ~BGSPackageDataLocationWrapper();
     PackageLocation* location;
@@ -5040,7 +5037,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1406ad7a0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -5064,7 +5061,7 @@ void BGSPackageDataPointerTemplate_ctor_IPackageData(PackageTargetSelector* sele
 PackageTargetSelector* BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Create()
 {
     PackageTargetSelector* selector = static_cast<PackageTargetSelector*>(
-        MemoryManager::Instance().Allocate(sizeof(PackageTargetSelector), 0, false));
+        operator new(sizeof(PackageTargetSelector)));
     if (selector)
     {
         BGSPackageDataPointerTemplate_ctor_IPackageData(selector);

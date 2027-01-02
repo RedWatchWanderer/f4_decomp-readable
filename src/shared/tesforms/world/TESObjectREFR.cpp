@@ -25,6 +25,7 @@
 #include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <xmmintrin.h>
 #include "NiTransform.h"
@@ -9193,7 +9194,7 @@ public:
     ~BSTSmartPointer_BSInputEnableLayer() throw() {
         BSInputEnableLayer* p = pPtr;
         if (p && BSInputEnableLayer_DecRef(p) == 0) {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete(p);
         }
     }
     operator bool() const throw() { return pPtr != 0; }
@@ -14181,7 +14182,6 @@ public:
     ~ExtraDataList();
     long uiRefCount;
     char extraListData[0x24];
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size,0,false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory,false); }
 };
 template<class T> struct BSTSmartPointerIntrusiveRefCount {};
@@ -21562,7 +21562,7 @@ struct TESObjectREFR
 
 void TESObjectREFR_CreateInventoryList(TESObjectREFR* apArg1, void* apContainer)
 {
-    void* result = MemoryManager::Instance().Allocate(0x80, 0, false);
+    void* result = operator new(0x80);
     void* value7;
     if (result != 0)
     {
@@ -21649,7 +21649,7 @@ inline void DestroyInventoryEventSource(InventoryEventSource* inventoryEventSour
     if (inventoryEventSource)
     {
         BGSInventoryList_dtor(inventoryEventSource);
-        MemoryManager::Instance().Deallocate(inventoryEventSource, false);
+        operator delete(inventoryEventSource);
     }
 }
 
@@ -26331,7 +26331,7 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
             ((NiRefObject *)t1)->DecRefCount();
         }
         BSModelDB_HandleListHead_Clear((uint8_t*)t0);
-        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
+        operator delete((uint8_t*)t0);
         *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData = (uint64_t)0;
         v0 = t0;
     } else {
@@ -26700,7 +26700,6 @@ namespace RefrAudioUtils
         {
         }
 
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     };
 }
 

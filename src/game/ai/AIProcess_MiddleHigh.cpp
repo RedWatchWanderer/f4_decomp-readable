@@ -20,6 +20,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include <type_traits>
 #include "BSFaceGenAnimationData.h"
@@ -414,14 +415,14 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     if (value != 0)
     {
         AimModel_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     void* value9 = apArg1->pMuzzleFlash;
     if (apArg1->pMuzzleFlash != 0)
     {
         void* oldMuzzleFlash = apArg1->pMuzzleFlash;
         MuzzleFlash_dtor(apArg1->pMuzzleFlash);
-        MemoryManager::Instance().Deallocate(oldMuzzleFlash, false);
+        operator delete(oldMuzzleFlash);
         value9 = oldMuzzleFlash;
     }
     if (apArg1->spWeaponPreload != 0)
@@ -2157,7 +2158,7 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                         queuedFiles->vf0(1);
                     }
                 }
-                MemoryManager::Instance().Deallocate(pitem, false);
+                operator delete(pitem);
             }
             pitem = (Object3*)value->pListItemstoEquipUnequip;
         }
@@ -2235,8 +2236,7 @@ void AIProcess::AIProcess_AddQueuedItem(Actor* apActor, bool abEquip, TESForm* a
             pitem = *link;
         }
         if (!bfound) {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(QueuedItem), 0, false);
-            QueuedItem* created = memory ? new (memory) QueuedItem() : 0;
+            QueuedItem* created = new QueuedItem();
             created->pObject = apObject;
             created->bEquip = abEquip;
             created->EquipParams = arParams;
@@ -2326,7 +2326,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
                         task2->vf0(1);
                     }
                 }
-                MemoryManager::Instance().Deallocate(pitem, false);
+                operator delete(pitem);
             }
             else
             {
@@ -2396,7 +2396,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 		IOTask* ref = (IOTask*)pitem->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
 			delete ref;
-		MemoryManager::Instance().Deallocate(pitem, false);
+		operator delete(pitem);
 		pitem = o->pListItemstoEquipUnequip;
 	}
 }
@@ -8513,7 +8513,7 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 
 static inline void HeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct Owner;
@@ -9931,7 +9931,7 @@ void AIProcess_ClearMuzzleFlash(void* source, void* aEquipIndex, void* extra)
         if (allocation)
         {
             MuzzleFlash_dtor(allocation);
-            MemoryManager::Instance().Deallocate(allocation, false);
+            operator delete(allocation);
         }
         result->allocation = 0;
     }
@@ -13991,7 +13991,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
         FurnitureList* node = process->RefListChairBed.m_pkNext;
         if (node) {
             BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         process->RefListChairBed.m_pkNext = next;
     }
@@ -14005,7 +14005,7 @@ void AIProcess::FindBedChairs(Actor* apActor, bool abSit, TESObjectREFR* apRefLo
             continue;
 
         if (list->m_item) {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(FurnitureList), 0, false);
+            void* storage = operator new(sizeof(FurnitureList));
             FurnitureList* node = storage ? new (storage) FurnitureListEntry(list->m_item) : 0;
             node->m_pkNext = list->m_pkNext;
             list->m_pkNext = node;
@@ -14839,7 +14839,7 @@ struct MiddleLowProcessData {
 template <class T> void ReleaseNode(BSSimpleList<T> *node) {
   node->m_pkNext = 0;
   BSSimpleList_ObjectstoAcquire_dtor(node);
-  MemoryManager::Instance().Deallocate(node, false);
+  operator delete(node);
 }
 template <class T> void RemoveHead(BSSimpleList<T> *head) {
   BSSimpleList<T> *next = head->m_pkNext;
@@ -15206,7 +15206,7 @@ inline void DeleteFurnitureNode(FurnitureList* node)
     if (node)
     {
         BSSimpleList_TESObjectREFR_RemoveAll(node, nullptr, nullptr);
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
     }
 }
 
@@ -16424,7 +16424,7 @@ void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData& apArg1)
                     ptr2->DeleteThis();
                 }
             }
-            MemoryManager::Instance().Deallocate(ptemp, false);
+            operator delete(ptemp);
         } while (pcurr != 0);
         apArg1.pHeadDeferredHideLimb = pcurr;
         return;
@@ -16475,7 +16475,7 @@ void MiddleHighUtil_ClearPerks(MiddleHighProcessData& arData)
             BSTArrayHeapAllocator_dtor(elem);
         }
 
-        MemoryManager::Instance().Deallocate(base, false);
+        operator delete(base);
     }
     arData.pPerkData = 0;
 }
@@ -16619,7 +16619,7 @@ void MiddleHighUtil::LoadQueuedItems(QueuedItem*& arpItem, unsigned int auiCount
         {
             --remaining;
 
-            QueuedItem* p = static_cast<QueuedItem*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+            QueuedItem* p = static_cast<QueuedItem*>(operator new(0x40));
             if (p)
             {
                 p->pNext = 0;
@@ -16695,7 +16695,7 @@ void MiddleHighUtil_InitLoadGame_QueuedItems(QueuedItem** arpHead, BGSLoadFormBu
             QueuedFile* payload = pitem->spQueuedFiles;
             if (payload && AtomicDecrement(&payload->iRefCount) == 0)
                 payload->Destroy(1);
-            MemoryManager::Instance().Deallocate(pitem, false);
+            operator delete(pitem);
         }
         else
         {

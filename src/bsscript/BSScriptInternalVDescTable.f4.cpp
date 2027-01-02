@@ -1,6 +1,6 @@
 // Functions of bsscript/BSScriptInternalVDescTable in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142793fb0  bsscript/BSScriptInternalVDescTable.cpp:46
 // Sets up a table: remembers two counts and allocates the combined number of entries,
@@ -8,7 +8,7 @@
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new[](size);
 }
 
 struct CachedString {

@@ -10,7 +10,7 @@
 #include "types/NiPSysModifierBoolCtlr.h"
 #include "types/NiStream.h"
 #include "types/NiUpdateData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c80810  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:109
 void NiPSysModifierCtlr_CopyMembers();
@@ -117,7 +117,7 @@ extern "C" void* NiPSysModifierBoolCtlr_CreatePoseInterpolator(NiPSysModifierBoo
 {
     uint8_t bValue;
     reinterpret_cast<void(*)(NiPSysModifierBoolCtlr*, uint8_t*)>(self->vtable[0x41])(self, &bValue);
-    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* mem = operator new(0x30);
     if (mem != nullptr) {
         return NiBoolInterpolator_ctor_bool(mem, bValue);
     }
@@ -169,7 +169,7 @@ void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, ui
 
 void NiPSysModifierBoolCtlr_CreateBlendInterpolator(const NiPSysModifierBoolCtlr* object, uint32_t usIndex, bool bManagerControlled, void* context, float fWeightThreshold, uint8_t ucArraySize)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* slot = operator new(0x50);
     if (slot != NULL)
         NiBlendBoolInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -247,7 +247,7 @@ void* NiPSysModifierBoolCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

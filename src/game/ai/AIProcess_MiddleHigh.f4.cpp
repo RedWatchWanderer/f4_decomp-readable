@@ -20,6 +20,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
@@ -115,7 +116,7 @@
 // @f4 0x140e6e8c0  game/ai/AIProcess_MiddleHigh.cpp:677
 namespace ns_EquippedItem_LoadGame {
 struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
-inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
+inline void* Allocate(size_t n){return operator new(n);}
 TESForm* TESForm_GetFormByNumericID(unsigned);
 class BGSLoadFormBuffer{public:void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};class EquippedItem;
 struct Instance{void* pObject;void* spInstanceData;void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadFormBuffer*);};struct Index{unsigned uiIndex;void BGSEquipIndex_LoadGame(BGSLoadFormBuffer*);};
@@ -739,9 +740,6 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -1690,8 +1688,6 @@ struct QueuedItem {
             delete loadingFile;
         }
     }
-
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     QueuedItem* pNext;
     TESForm* pObject;
@@ -2861,9 +2857,6 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -5911,10 +5904,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>&, const Ke
 class AIPerkData {
 public:
     AIPerkData();
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     enum { kEntryPointCount = 158 };
     BSTArray<BGSPerkEntry*> PerkEntryArrays[kEntryPointCount];
 };
@@ -8463,8 +8452,6 @@ public:
 class bhkPhysicsSystem {
 public:
     explicit bhkPhysicsSystem(hknpPhysicsSystemData&);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     unsigned char systemData[0x28];
 };
 
@@ -8472,8 +8459,6 @@ class bhkNPCollisionObject : public NiRefObject {};
 class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {
 public:
     bhkNPCollisionObjectUnlinked(unsigned int, bhkPhysicsSystem&);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     unsigned char collisionData[0x20];
 };
 

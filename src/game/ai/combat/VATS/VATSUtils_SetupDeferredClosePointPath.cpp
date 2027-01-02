@@ -4,7 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "f4_common.h"
@@ -88,9 +88,6 @@ public:
     base.uiRefCount = 0;
   }
   virtual ~IValidateGoalFunctor();
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void IncRef() {
     _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
   }
@@ -145,9 +142,6 @@ public:
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
   virtual ~BSPathingRequest();
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void IncRef() {
     _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
   }

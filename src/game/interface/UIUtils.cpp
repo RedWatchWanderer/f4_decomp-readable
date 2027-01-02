@@ -14,6 +14,7 @@
 #include <type_traits>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -479,7 +480,7 @@ struct std_basic_string_char {
     {
         if (_Myres >= sizeof(_Bx.local)) {
             char* storage = _Bx.heap;
-            MemoryManager::Instance().Deallocate(storage, false);
+            operator delete(storage);
         }
     }
 };
@@ -3350,7 +3351,7 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* con
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3682,7 +3683,7 @@ void BSFixedStringCS_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -3807,7 +3808,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char(void* apArg
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3862,7 +3863,7 @@ RobotSelectionCallback* RobotSelectionCallback_scalar_deleting_dtor(RobotSelecti
 	apThis->pVtable = IMessageBoxCallback_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

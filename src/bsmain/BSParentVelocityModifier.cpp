@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -43,7 +43,7 @@ void NiPSysModifier_CopyMembers(BSParentVelocityModifier*, Result2*, unsigned __
 
 Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 arCloneData)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x58, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x58);
 	Result2* result;
 	if (r1)
 	{
@@ -164,7 +164,7 @@ void BSParentVelocityModifier_ctor(void*);
 
 void BSParentVelocityModifier_CreateObject()
 {
-    void* result = MemoryManager::Instance().Allocate(88, 0, false);
+    void* result = operator new(88);
     if (result != 0) {
         BSParentVelocityModifier_ctor(result);
     }
@@ -339,7 +339,7 @@ void BSParentVelocityModifier_ctor(void*);
 
 void CreateNS_BSParentVelocityModifier_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(88, 0, false);
+    void* result = operator new(88);
     if (result != 0) {
         BSParentVelocityModifier_ctor(result);
     }
@@ -354,7 +354,7 @@ void* BSParentVelocityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

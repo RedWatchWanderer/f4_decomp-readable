@@ -13,6 +13,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSDynPosData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bb6090  gamebryo/corelibs/nimain/BSTriShape.cpp:61
 namespace ns_BSTriShape_CopyMembers {
@@ -346,7 +347,7 @@ namespace ns_BSDynPosData_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 // Engine object base; its teardown runs out of line.

@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "CHUNK_ID.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "shared/BGSLocalizedString.h"
@@ -523,8 +524,6 @@ public:
         RefHandle m_item;
         LinkedRoom* m_pkNext;
         explicit LinkedRoom(const RefHandle& handle) : m_item(handle), m_pkNext(nullptr) {}
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     };
     __forceinline void AddLinkedRoom(const RefHandle& handle)
     {
@@ -642,7 +641,7 @@ public:
     __forceinline void Insert(REF_ACTIVATE_DATA* data)
     {
         if (m_current) {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            void* memory = operator new(sizeof(Entry));
             Entry* entry = memory ? new (memory) Entry(m_current) : nullptr;
             entry->m_next = m_others;
             m_others = entry;
@@ -785,7 +784,6 @@ class BSCurrent::ActionArray
 public:
     ActionArray(__m128* apDefault, unsigned aCount) throw() ;
     ~ActionArray();
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 private:
     uint64_t m_actionData[3];
 };

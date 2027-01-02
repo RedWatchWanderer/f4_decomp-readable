@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -129,7 +130,7 @@ public:
 // src: PC_PDB_2019 0x1409b5a70
 NiPointer<CombatSuppressiveFireBehavior> const& CombatSuppressiveFireRequest::CreateSuppressiveFireBehavior(Actor* apSuppressor)
 {
-	void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+	void* memory = operator new(0x38);
 	CombatSuppressiveFireBehavior* behavior = new (memory) CombatSuppressiveFireBehavior(apSuppressor, pActor, ThreatLocation, eType, Flags);
 	spBehavior = behavior;
 	return spBehavior;
@@ -3261,7 +3262,7 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavio
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3279,7 +3280,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3297,7 +3298,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3321,7 +3322,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatSuppressiveFireBehavior_S
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3334,7 +3335,7 @@ void* CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor(voi
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3348,7 +3349,7 @@ void* CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior(
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3378,7 +3379,7 @@ CombatSuppressiveFireBehavior* CombatSuppressiveFireBehavior::CombatSuppressiveF
     this->CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3483,8 +3484,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);  // sizeof(CombatSuppressiveFireBehavior)
-    return memory ? new (memory) CombatSuppressiveFireBehavior : 0;
+    return new CombatSuppressiveFireBehavior;
 }
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create
 

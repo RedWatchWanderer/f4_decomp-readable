@@ -18,6 +18,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14144d420  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -971,7 +972,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESOb
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -985,7 +986,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_bool(
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1005,7 +1006,7 @@ NativeFunction* NativeFunction::BSScript_NativeFunction2_scalar_deleting_dtor_BG
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1020,7 +1021,7 @@ void* BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

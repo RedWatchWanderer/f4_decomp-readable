@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "CHUNK_ID.h"
 
 // @f4 0x1404c1c10  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:160
@@ -21,10 +21,6 @@ class TESConditionItem;
 class TESCondition
 {
 public:
-    void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     TESCondition();
     void Load(TESFile* apFile);

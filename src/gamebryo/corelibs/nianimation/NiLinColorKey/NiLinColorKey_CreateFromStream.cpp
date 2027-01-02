@@ -1,10 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-
-inline void* operator new[](size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 struct Owner;
 

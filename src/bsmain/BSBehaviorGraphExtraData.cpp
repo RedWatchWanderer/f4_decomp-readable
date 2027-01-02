@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include "NiObject.h"
 #include "NiExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
 #include "shared/NiBinaryStream.h"
@@ -186,7 +186,7 @@ inline BehaviorGraphExtraData* InitializeGraphData(BehaviorGraphExtraData* data)
 BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
 {
     BehaviorGraphExtraData* memory = static_cast<BehaviorGraphExtraData*>(
-        MemoryManager::Instance().Allocate(sizeof(BehaviorGraphExtraData), 0, false));
+        operator new(sizeof(BehaviorGraphExtraData)));
     BehaviorGraphExtraData* data = memory ? InitializeGraphData(memory) : 0;
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
@@ -265,7 +265,7 @@ void NiExtraData_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSBehaviorGraphExtraData_scalar_deleting_dtor(void** self, uint32_t flags) {

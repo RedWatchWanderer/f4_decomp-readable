@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -2957,7 +2958,7 @@ void* ScalarDeletingDestructor(SaveDataRestoreFunctor* object, unsigned int flag
 {
     object->SaveDataRestoreFunctor::~SaveDataRestoreFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

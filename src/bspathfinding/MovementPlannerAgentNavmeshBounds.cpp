@@ -22,6 +22,7 @@
 #include "BSPathingLocation.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "types/BSNavmeshMath.h"
 #include "types/BSPathingSolution.h"
@@ -1645,7 +1646,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1668,7 +1669,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1691,7 +1692,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1715,7 +1716,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1730,7 +1731,7 @@ void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int a
     MovementPlannerAgentNavmeshBounds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1816,7 +1817,7 @@ void* MovementPlannerAgentNavmeshBounds_ctor(void* self);
 
 void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
 {
-    void* mem = MemoryManager::Instance().Allocate(0x318, 0, false);
+    void* mem = operator new(0x318);
     if (mem)
         return MovementPlannerAgentNavmeshBounds_ctor(mem);
     return nullptr;

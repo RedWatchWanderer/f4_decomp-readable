@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -5730,7 +5731,7 @@ void* BSTTuple_BSFixedString_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5818,7 +5819,7 @@ void* ScalarDeletingDestructor(ClipAddingFunctor* object, unsigned int flags)
 {
     object->ClipAddingFunctor::~ClipAddingFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5846,7 +5847,7 @@ void* ScalarDeletingDestructor(CompileExpressionFunctor* object, unsigned int fl
 {
     object->CompileExpressionFunctor::~CompileExpressionFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

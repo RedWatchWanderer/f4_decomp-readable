@@ -7,7 +7,7 @@
 #include "shared/IDebugText.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/NiColorA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/DebugText.h"
 
 // @f4 0x14211afc0  bsmenu/DebugText.cpp:539
@@ -186,8 +186,7 @@ extern void ResizeDrawText(DrawText &, float, float, int);
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 extern DrawText *CreateDrawText(const char *, float, float, int);
 static inline void *allocate(size_t size) {
-  return MemoryManager::Instance().Allocate(size,
-                       0, false);
+  return operator new(size);
 }
 struct MemoryContext {
   unsigned previous;

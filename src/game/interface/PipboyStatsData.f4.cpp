@@ -7,14 +7,14 @@
 #include "BSTEventSource.h"
 #include "shared/PipboyDataGroup.h"
 #include "types/PipboyThrottleManager.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c40690  game/interface/PipboyStatsData.cpp:161
 namespace ns_PipboyStatsData_Populate {
 // Allocates from the engine's memory manager.
 inline void* HeapAllocate(size_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 
@@ -269,7 +269,6 @@ extern PlayerCharacter* pPlayer;
 
 class PipboyValue {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     virtual ~PipboyValue();

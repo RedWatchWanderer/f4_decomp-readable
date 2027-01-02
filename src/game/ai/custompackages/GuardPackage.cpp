@@ -1,7 +1,7 @@
 // Functions of game/ai/custompackages/GuardPackage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -232,7 +232,7 @@ void GuardActorPackageData_dtor(GuardActorPackageData* apThis)
 	if (u302)
 	{
 	PackageTarget_dtor(u302);
-	MemoryManager::Instance().Deallocate((void*)u302, false);
+	operator delete((void*)u302);
 	}
 	IAIWorldLocation* p202 = apThis->pWarnAndAttackArea;
 	apThis->pSuspiciousOf = 0;
@@ -713,7 +713,7 @@ void* ScalarDeletingDestructor(GuardActorPackageData* object, unsigned int flags
 {
     GuardActorPackageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -741,7 +741,7 @@ void* GuardPackageData::ScalarDeletingDestructor(unsigned int flags)
 {
     this->GuardPackageData::~GuardPackageData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

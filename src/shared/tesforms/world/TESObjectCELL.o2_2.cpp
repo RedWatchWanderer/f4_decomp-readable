@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Page.h"
@@ -1374,7 +1374,7 @@ void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
         Node* node = next;
         next = next->next;
         node->unk10 = 0;
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
     }
     checkedcells_at_10 = 0;
     checkedcells = 0;

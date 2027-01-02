@@ -1,4 +1,4 @@
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
 
@@ -74,7 +74,7 @@ bool CreateVirtualMachine(BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrus
                           IProfilePolicy *apProfilePolicy, ISavePatcherInterface &arkSavePatcherInterface) {
   AutoMemContext context(MEM_CONTEXT_SCRIPT, false, 0, 0);
   bool success = true;
-  void *storage = MemoryManager::Instance().Allocate(0xc080, 0, false);
+  void *storage = operator new(0xc080);
   Internal::VirtualMachine *vm =
       storage ? BSScript_Internal_VirtualMachine_ctor(storage, arkErrorLogger, arkMemoryPagePolicy, arkObjectHandlePolicy,
                               arkObjectBindPolicy, arkClientVM, arkStackCallbackSaveInterface,

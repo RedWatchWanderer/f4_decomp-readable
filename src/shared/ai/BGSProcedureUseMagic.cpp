@@ -47,7 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14070b820  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2423,7 +2423,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2441,7 +2441,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2457,7 +2457,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseMagicParamTypes(void* 
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2474,7 +2474,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2499,7 +2499,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureUseMagic_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2516,7 +2516,7 @@ void* BSTEventSink_TESSpellCastEvent_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2539,7 +2539,7 @@ BGSProcedureUseMagic* BGSProcedureUseMagic_ScalarDeletingDestructor(BGSProcedure
 {
     procedure->BGSProcedureUseMagic::~BGSProcedureUseMagic();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(procedure, false);
+        operator delete(procedure);
     }
     return procedure;
 }
@@ -2572,7 +2572,7 @@ void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(BGSProcedureUseMagicExe
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementAgentSaveLoadCompatibility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <cstdint>
@@ -500,7 +500,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -523,7 +523,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -546,7 +546,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -563,7 +563,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentAngleControll
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -586,7 +586,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -609,7 +609,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -632,7 +632,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -655,7 +655,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -678,7 +678,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -702,7 +702,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAngleControlle
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -725,7 +725,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentLargeDeltaLoad
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -747,7 +747,7 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -762,7 +762,7 @@ void* DeleteMovementHandlerAgentAngleControllerLoadScrapper(void* object, uint32
     *static_cast<const void* const**>(object) = MovementHandlerAgentAngleControllerLoadScrapper_vftable;
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -777,7 +777,7 @@ void* DeleteMovementHandlerAgentLargeDeltaLoadScrapper(void* object, uint32_t fl
     *static_cast<const void* const**>(object) = MovementHandlerAgentLargeDeltaLoadScrapper_vftable;
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -793,7 +793,7 @@ void* DeleteMovementHandlerAgentTranslationControllerLoadScrapper(void* object, 
     *static_cast<const void* const**>(object) = MovementHandlerAgentTranslationControllerLoadScrapper_vftable;
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -813,7 +813,7 @@ void MovementAgent_ctor(MovementAgent*);
 
 MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentAngleControllerLoadScrapper()
 {
-	MovementAgent* r1 = static_cast<MovementAgent*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+	MovementAgent* r1 = static_cast<MovementAgent*>(operator new(0x18));
 	if (r1)
 	{
 	MovementAgent_ctor(r1);
@@ -838,7 +838,7 @@ void MovementAgent_ctor(MovementAgent*);
 
 MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentLargeDeltaLoadScrapper()
 {
-	MovementAgent* r1 = static_cast<MovementAgent*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+	MovementAgent* r1 = static_cast<MovementAgent*>(operator new(0x18));
 	if (r1)
 	{
 	MovementAgent_ctor(r1);
@@ -863,7 +863,7 @@ void MovementAgent_ctor(MovementAgent*);
 
 MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentTranslationControllerLoadScrapper()
 {
-	MovementAgent* r1 = static_cast<MovementAgent*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+	MovementAgent* r1 = static_cast<MovementAgent*>(operator new(0x18));
 	if (r1)
 	{
 	MovementAgent_ctor(r1);

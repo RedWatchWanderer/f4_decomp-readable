@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b7a70  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:115
 namespace ns_GameScript_BindBGSSoundCategoryToScript {
@@ -25,7 +25,7 @@ void GameScript_mem_SoundCategory_SetFrequency(BGSSoundCategory*, float);
 // Allocates from the default heap, initializing the memory manager first if needed.
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Switches the thread's memory context and remembers the previous one.

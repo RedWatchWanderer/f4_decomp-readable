@@ -54,7 +54,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSMessageIcon.h"
 #include "types/BGSPickupPutdownSounds.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14034a9d0  shared/tesforms/objects/TESObjectWEAP.cpp:2510
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1808,7 +1808,7 @@ extern __declspec(thread) int32_t etMemContextS; // current allocation context o
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Remembers the thread's allocation context while another one is active.

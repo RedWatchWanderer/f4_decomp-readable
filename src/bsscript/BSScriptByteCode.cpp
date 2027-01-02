@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include <algorithm>
 #include <intrin.h>
@@ -1233,7 +1233,7 @@ extern uint8_t BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_vfta
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_scalar_deleting_dtor(void** self, uint32_t flags) {

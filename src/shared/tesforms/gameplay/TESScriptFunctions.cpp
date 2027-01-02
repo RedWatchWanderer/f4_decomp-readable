@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <limits.h>
 #include "BSFixedString.h"
@@ -307,7 +308,7 @@ struct BSStringT_char_1 {
     char *oldData = pString;
     if (required > sMaxLen) {
       size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*pString));
-      pString = static_cast<char *>(MemoryManager::Instance().Allocate(bytes, 0, false));
+      pString = static_cast<char *>(operator new[](bytes));
       size_t allocated = pString ? bytes : 0;
       sMaxLen = static_cast<unsigned short>(
           allocated <= USHRT_MAX ? allocated : USHRT_MAX);
@@ -329,7 +330,7 @@ struct BSStringT_char_1 {
         sLen = 0;
       }
       if (oldData != pString && oldData)
-        MemoryManager::Instance().Deallocate(oldData, false);
+        operator delete[](oldData);
     }
   }
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *text, size_t length);

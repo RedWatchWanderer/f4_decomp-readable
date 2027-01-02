@@ -16,6 +16,7 @@
 #include "fields/PathFollowerStateFollowPathToParameter.h"
 #include "types/ICheckEndReachedFunctor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425680a0  bspathfinding/PathFollowerStateFollowToParameter.cpp:56
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -701,7 +702,7 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
     PathFollowerStateFollowPathToParameter_dtor();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

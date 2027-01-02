@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/CriticalSection.h"
 #include "types/BSCriticalSection.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b15970  bscore/win32/BSThread_Win32.cpp:56
 // Does nothing (an empty override or callback).
@@ -249,7 +249,7 @@ BSThread* BSThread_scalar_deleting_dtor(BSThread* apArg1, int apArg2)
     DeleteCriticalSection(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

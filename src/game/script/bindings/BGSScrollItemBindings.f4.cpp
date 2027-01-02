@@ -7,7 +7,7 @@
 #include "shared/ScriptParameter.h"
 #include "shared/ScriptTypeInfo.h"
 #include "shared/ScriptVirtualMachine.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413e5ea0  game/script/bindings/BGSScrollItemBindings.cpp:182
 extern "C" {
@@ -68,7 +68,7 @@ struct VMHolder {
 // src: PC_PDB_2019 0x1413e5ea0
 void BindScrollItemToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         BSScript_NativeFunction2_ctor_ScrollItem(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, holder);
         obj0->vtbl = BSScript_NativeLatentFunction2_vftable_ScrollItem;

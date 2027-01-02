@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -424,10 +425,6 @@ public:
 
     BGSLocation* pLocation;   // 78 (guessed name)
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 
@@ -1464,7 +1461,6 @@ public:
 
     static void* operator new(size_t, void* memory) { return memory; }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint32_t Find(const T& item) const
     {

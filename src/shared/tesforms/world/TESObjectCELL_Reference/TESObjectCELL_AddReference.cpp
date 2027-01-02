@@ -19,12 +19,11 @@ public:
     bool operator!() const { return this->iBits == 0; }
     bool operator==(const BSPointerHandle& o) const { return this->iBits == o.iBits; }
 };
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include <intrin.h>
 #include "ENUM_FORM_ID.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 class NiNode;
 class TESObjectREFR;

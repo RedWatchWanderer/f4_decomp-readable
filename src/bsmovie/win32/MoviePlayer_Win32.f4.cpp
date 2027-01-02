@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSTriShape.h"
 #include "types/MoviePlayer.h"
 #include "enums/BSGraphics.h"
@@ -150,8 +151,7 @@ BINKTEXTURESET *Open_RAD_3D_image_pow2(unsigned int width, unsigned int height, 
   unsigned int total_textures = ((width + (maximum_texture_size - 1)) / maximum_texture_size) *
                                 ((height + (maximum_texture_size - 1)) / maximum_texture_size);
 
-  BINKTEXTURESET *rad_image = static_cast<BINKTEXTURESET *>(MemoryManager::Instance().Allocate(
-      sizeof(BINKTEXTURESET) + total_textures * sizeof(BSGraphics::Texture *), 0, false));
+  BINKTEXTURESET *rad_image = static_cast<BINKTEXTURESET *>(ourMalloc(sizeof(BINKTEXTURESET) + total_textures * sizeof(BSGraphics::Texture *)));
   if (!rad_image)
     return 0;
   memset(rad_image, 0, sizeof(BINKTEXTURESET));
@@ -218,7 +218,7 @@ BINKTEXTURESET *Open_RAD_3D_image_pow2(unsigned int width, unsigned int height, 
           rad_image->d3d_textures[i] = 0;
         }
       }
-      MemoryManager::Instance().Deallocate(rad_image, false);
+      ourFree(rad_image);
       return 0;
     }
   }

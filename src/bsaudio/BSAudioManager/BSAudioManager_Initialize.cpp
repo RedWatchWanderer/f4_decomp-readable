@@ -1,5 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -98,9 +98,6 @@ public:
   unsigned uiID;
   unsigned uiMessage : 31;
   unsigned bitForwarded : 1;
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   BSSoundMessage(SOUND_MSG message, unsigned id, int64_t data, void *ptr,
                  NiAVObject *object, const NiPoint3 &pos)
       : iData(data), pData(ptr), spData(object), pNext(0), pPrev(0),
@@ -168,9 +165,6 @@ struct BSAudioManagerThread : BSThread {
   bool bExit;
   bool bSuspended;
   unsigned iSleepTime;
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   BSAudioManagerThread() : bExit(false), bSuspended(true), iSleepTime(1) {}
   virtual ~BSAudioManagerThread();
 };

@@ -21,6 +21,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
@@ -668,16 +669,6 @@ namespace BSModelDB
             HandleList(const ModelRHandle& arhHandle)
                 : hHandle(arhHandle), pNext(0)
             {
-            }
-
-            void* operator new(size_t aSize)
-            {
-                return MemoryManager::Instance().Allocate(aSize, 0, false);
-            }
-
-            void operator delete(void* apMem)
-            {
-                MemoryManager::Instance().Deallocate(apMem, false);
             }
 
             static HandleList* AddTo(HandleList* apHead, const ModelRHandle& arhHandle)

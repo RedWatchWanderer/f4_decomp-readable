@@ -1,15 +1,9 @@
 // src: PC_PDB_2019 0x140087410 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)
 enum MEM_CONTEXT

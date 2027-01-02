@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
@@ -678,7 +678,7 @@ void* BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -694,7 +694,7 @@ void* BGSVisitProceduresInitActorLocation_scalar_deleting_dtor(void* apArg1, int
     BGSVisitProceduresInitActorLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

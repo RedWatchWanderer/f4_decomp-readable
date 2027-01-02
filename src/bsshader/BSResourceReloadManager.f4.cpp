@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSTListHeapAllocator.h"
 #include "BSTSingletonSDM.h"
@@ -381,7 +382,7 @@ public:
   Node *head;
   BSTList() : head(0) {}
   static void freeNode(Node *n) {
-    MemoryManager::Instance().Deallocate(n, false);
+    ourFree(n);
   }
   bool PopFront(T &value) {
     if (!head || head->next == head)

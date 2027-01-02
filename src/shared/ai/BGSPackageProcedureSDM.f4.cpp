@@ -10,7 +10,7 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSPackageFlagOverrides.h"
 #include "types/BGSTopicSubtypeUnion.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406b8720  shared/ai/BGSProcedureTree.h:526
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
@@ -209,8 +209,7 @@ public:
 template <>
 IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureDialogueExecState, IProcedureTreeExecState>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);  // sizeof(BGSProcedureDialogueExecState)
-    return memory ? new (memory) BGSProcedureDialogueExecState : 0;
+    return new BGSProcedureDialogueExecState;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState
 
@@ -252,7 +251,6 @@ public:
 template <>
 IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState, IProcedureTreeExecState>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);  // sizeof(BGSProcedureTreeSimultaneousExecState)
-    return memory ? new (memory) BGSProcedureTreeSimultaneousExecState : 0;
+    return new BGSProcedureTreeSimultaneousExecState;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSimultaneousExecState

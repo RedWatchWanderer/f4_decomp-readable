@@ -20,7 +20,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdexcept>
 #include "shared/CountedList.h"
 #include "shared/DispatchSink.h"
@@ -5050,7 +5050,7 @@ public:
 
     __forceinline static Entry* AllocEntry(const ID& arID)
     {
-        Entry* p = static_cast<Entry*>(MemoryManager::Instance().Allocate(sizeof(Entry), 0, false));
+        Entry* p = static_cast<Entry*>(operator new(sizeof(Entry)));
         if (p) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(p, arID);
             p->pNext = 0;
@@ -7452,7 +7452,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_float(size_t _Count)
@@ -8515,17 +8515,6 @@ struct __declspec(dllimport) _Container_base0 {
 __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc();
 }
 
-// The engine's operator new and operator delete: every allocation goes through MemoryManager.
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete(void* ptr)
-{
-    MemoryManager::Instance().Deallocate(ptr, false);
-}
-
 class FloatVector : public std::_Container_base0
 {
 public:
@@ -8622,7 +8611,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8654,7 +8643,7 @@ void* std_allocator_float_allocate(void* unused, size_t _Count)
     void* result = 0;
     if (_Count) {
         if (_Count <= 0x3fffffffffffffff) {
-            result = MemoryManager::Instance().Allocate(_Count * 4, 0, false);
+            result = operator new(_Count * 4);
         }
         if (!result) {
             std::_Xbad_alloc();

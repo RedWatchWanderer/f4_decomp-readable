@@ -8,7 +8,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078c1b0  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:104
 namespace ns_NavMeshSearchMaxCost_ctor {
@@ -134,7 +134,7 @@ void* BSNavmeshSearchMaxCostFilters_scalar_deleting_dtor(void* apArg1, int apArg
     BSNavmeshSearchFilters_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -156,7 +156,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost_scalar_deleting_dtor(NavMeshSearchMax
     BSNavmeshSearch_dtor(search);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(search, false);
+        operator delete(search);
     }
     return search;
 }

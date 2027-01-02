@@ -3,7 +3,7 @@
 #include <math.h>
 #include <string.h>
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -1428,7 +1428,7 @@ void Sky::UpdateSound()
 
     if (bCleanList) {
         SkySoundList* memKept = static_cast<SkySoundList*>(
-            MemoryManager::Instance().Allocate(sizeof(SkySoundList), 0, false));
+            operator new(sizeof(SkySoundList)));
         SkySoundList* kept;
         if (memKept) {
             memKept->m_item = 0;
@@ -1448,11 +1448,11 @@ void Sky::UpdateSound()
                 if (sound->kind == 3)
                     --SkySound_ucThunderCount;
                 sound->Release(true);
-                MemoryManager::Instance().Deallocate(sound, false);
+                operator delete(sound);
             } else {
                 if (kept->m_item) {
                     SkySoundList* memDisp = static_cast<SkySoundList*>(
-                        MemoryManager::Instance().Allocate(sizeof(SkySoundList), 0, false));
+                        operator new(sizeof(SkySoundList)));
                     SkySoundList* displaced;
                     if (memDisp) {
                         SkySound* prevItem = kept->m_item;
@@ -1486,7 +1486,7 @@ void Sky::UpdateSound()
                     continue;
                 oldHandle->Release(true);
             }
-            MemoryManager::Instance().Deallocate(oldHandle, false);
+            operator delete(oldHandle);
         }
 
         SkySoundList* head;
@@ -1499,7 +1499,7 @@ void Sky::UpdateSound()
                 SkySoundList* removed = head->m_pkNext;
                 if (removed) {
                     BSSimpleList_SkySound_dtor(removed);
-                    MemoryManager::Instance().Deallocate(removed, false);
+                    operator delete(removed);
                 }
                 head->m_pkNext = next;
             }
@@ -1509,7 +1509,7 @@ void Sky::UpdateSound()
         SkySoundList* previousList = pSkySoundList;
         if (previousList) {
             BSSimpleList_SkySound_dtor(previousList);
-            MemoryManager::Instance().Deallocate(previousList, false);
+            operator delete(previousList);
         }
 
         pSkySoundList = kept;

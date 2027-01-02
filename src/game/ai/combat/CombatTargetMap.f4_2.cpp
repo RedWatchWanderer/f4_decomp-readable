@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <string.h>
 #include "shared/BSAutoLockWriteLockPolicy.h"
@@ -247,8 +248,6 @@ class CombatTargetReservation
 {
 public:
 	CombatTargetReservation(unsigned int auiTargetID) : uiTargetID(auiTargetID) {}
-
-	void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 	bool FindTargetReservations(BSPointerHandle<Actor> ahActor, unsigned int auiCount, BSScrapArray<CombatTargetLocationAngle>& arAngleArray) const;
 	CombatTargetLocation* ReserveTarget(BSPointerHandle<Actor> ahActor, const CombatTargetLocationAngle& arAngle, const NiPoint3& arLocationOffset);
@@ -741,8 +740,6 @@ class CombatTargetReservation
 {
 public:
 	CombatTargetReservation(unsigned int auiTargetID) : uiTargetID(auiTargetID) {}
-
-	void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 	bool FindTargetReservations(BSPointerHandle<Actor> ahActor, unsigned int auiCount, BSScrapArray<CombatTargetLocationAngle>& arAngleArray) const;
 	bool ReserveTarget(CombatTargetLocation* apTargetLocation);

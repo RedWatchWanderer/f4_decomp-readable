@@ -14,6 +14,7 @@
 #include <wchar.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/MessageObject.h"
@@ -5683,7 +5684,7 @@ extern "C" void GameScript_Internal_ScriptTimer_dtor(ScriptTimer* self)
         return;
     }
     BSScript_Object_dtor(p);
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
 }
 }   // namespace ns_GameScript_Internal_ScriptTimer_dtor
 
@@ -5827,7 +5828,7 @@ extern "C" BSTSmartPointer_GameScript_Internal_ScriptTimer* BSTSmartPointer_scal
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5853,7 +5854,7 @@ CachedErrorMessageImpl_2a1f1212* CachedErrorMessageImpl_2a1f1212::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5879,7 +5880,7 @@ CachedErrorMessageImpl_2f99d02b* CachedErrorMessageImpl_2f99d02b::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5905,7 +5906,7 @@ CachedErrorMessageImpl_5ae28fa0* CachedErrorMessageImpl_5ae28fa0::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5931,7 +5932,7 @@ CachedErrorMessageImpl_7b9ecf76* CachedErrorMessageImpl_7b9ecf76::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5957,7 +5958,7 @@ CachedErrorMessageImpl_7e5af306* CachedErrorMessageImpl_7e5af306::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5983,7 +5984,7 @@ CachedErrorMessageImpl_914ba33a* CachedErrorMessageImpl_914ba33a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6009,7 +6010,7 @@ CachedErrorMessageImpl_92d8ddaf* CachedErrorMessageImpl_92d8ddaf::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6081,7 +6082,7 @@ CachedErrorMessageImpl_a066242f* CachedErrorMessageImpl_a066242f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6107,7 +6108,7 @@ CachedErrorMessageImpl_ad594db7* CachedErrorMessageImpl_ad594db7::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6133,7 +6134,7 @@ CachedErrorMessageImpl_be00e65b* CachedErrorMessageImpl_be00e65b::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6209,7 +6210,7 @@ void* GameScript_TimerEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2
     GameScript_TimerEventHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6237,7 +6238,7 @@ WaitingTimer* GameScript_TimerEventHandler_WaitingTimer_scalar_deleting_dtor(Wai
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }

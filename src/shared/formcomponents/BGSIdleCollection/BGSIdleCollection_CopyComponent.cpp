@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "BaseFormComponent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14013ff70
 // Shared/FormComponents/BGSIdleCollection.cpp
@@ -19,16 +19,6 @@ public:
     TESIdleForm** pIdleArray;        // 0x10
     float fTimerCheckForIdle;        // 0x18
 };
-
-inline void* operator new[](size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-inline void operator delete[](void* apData)
-{
-    MemoryManager::Instance().Deallocate(apData, false);
-}
 
 class MemoryContext
 {

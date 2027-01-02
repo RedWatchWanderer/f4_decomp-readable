@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSIntrusiveRefCounted.h"
@@ -136,7 +137,7 @@ void BSHavok_SetHavokStackSize(const BSThread* apThread, uint32_t auiSize, uint3
         const BSThread* thread = apThread;
         BSCRC32_GenerateCRC_uint64(&crcs[0], (uint64_t)thread, 0);
         if (!FindThreadValue(thread, crcs[0], entry.First)) {
-            void* router = MemoryManager::Instance().Allocate(0x260, 0, false);
+            void* router = operator new(0x260);
             if (router != 0) {
                 router = bhkThreadMemoryRouter_ctor(router, HavokStackThreadNameSC, auiSize, true, hkMemorySystem::FLAG_ALL);
                 if (router != 0) {
@@ -268,9 +269,6 @@ public:
   __forceinline void destroy() {
     this->~bhkThreadMemoryRouter();
     bhkThreadMemoryRouter::operator delete(this);
-  }
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };

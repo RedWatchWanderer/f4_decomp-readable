@@ -4,7 +4,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/ConstructedObject.h"
 #include "types/NiPSysModifierFloatCtlr.h"
@@ -400,7 +400,7 @@ void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, u
 
 void NiPSysModifierFloatCtlr_CreateBlendInterpolator(const NiPSysModifierFloatCtlr* object, uint32_t usIndex, bool bManagerControlled, void* context, float fWeightThreshold, uint8_t ucArraySize)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* slot = operator new(0x50);
     if (slot != NULL)
         NiBlendFloatInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -460,7 +460,7 @@ namespace ns_NiPSysModifierFloatCtlr_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Particle-system modifier float controller (NiPSysModifierFloatCtlr).

@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <atomic>
@@ -1702,7 +1703,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 
     BGSLoadGameSubBuffer* sub = (BGSLoadGameSubBuffer*)((uint8_t*)apThis + 0x88);
     void* buffer = sub->Buffer;
-    MemoryManager::Instance().Deallocate(buffer, false);
+    operator delete[](buffer);
     sub->Buffer = 0;
 }
 }   // namespace ns_SummonPlacementEffect_FinishLoadGame
@@ -2270,7 +2271,7 @@ void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2293,7 +2294,7 @@ void* ScalarDeletingDestructor(BSPathing::CheckLineOfSightFilter* object, unsign
 {
     object->BSPathing::CheckLineOfSightFilter::~CheckLineOfSightFilter();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2322,7 +2323,7 @@ void* ScalarDeletingDestructor(CheckLineOfSightFilterMisc* object, unsigned int 
 {
     object->CheckLineOfSightFilterMisc::~CheckLineOfSightFilterMisc();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2363,10 +2364,6 @@ public:
 class SummonCreatureEffect : public Base_ActiveEffect_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~SummonCreatureEffect() throw();
     void ActiveEffect_ClearTarget() throw();
@@ -2401,7 +2398,7 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 {
     SummonPlacementEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2462,7 +2459,7 @@ SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_c
     const int initialized = 2;
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return SummonPlacementEffect_ctor_SummonCreatureEffect(storage);
     }

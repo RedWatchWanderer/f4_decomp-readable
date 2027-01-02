@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -840,11 +841,6 @@ class bhkRagdollSystem : public RagdollSystemBase_NiObject_ctor, public RagdollL
 public:
     bhkRagdollSystem() throw() : flag(false) {}
     virtual ~bhkRagdollSystem();
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     bool flag;      // 0x20
 };
@@ -1763,7 +1759,7 @@ void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkPhysicsSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1778,7 +1774,7 @@ void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkPhysicsSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

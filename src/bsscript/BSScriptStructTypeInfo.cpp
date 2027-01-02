@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedStr.h"
 #include "shared/HashMap.h"
 #include "shared/MapEntry.h"
@@ -2140,7 +2141,7 @@ extern const unsigned char BSScript_StructTypeInfo_vftable[];
 namespace BSScript {
 // src: original RTTI StructTypeInfo under BSScript. ABI storage prefix; member40 extent not asserted.
 struct StructTypeInfo {const void* vtable;void* field8;BSFixedString sName;ObjectTypeInfo* pContainingObjTypeInfo;Member20 member20;Member40 member40;void BSScript_IComplexType_dtor();StructTypeInfo* BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned);};
-StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSFixedString_uint();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(pContainingObjTypeInfo);sName.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSFixedString_uint();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(pContainingObjTypeInfo);sName.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){operator delete(this);}return this;}
 }
 }   // namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor
 
@@ -2151,7 +2152,7 @@ void BSScript_Variable_Cleanup(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_StructTypeInfo_StructVar_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

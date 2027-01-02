@@ -1,7 +1,7 @@
 // Functions of shared/magic/EffectSettingCollection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/TESDataHandler.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140072d40  shared/magic/EffectSettingCollection.cpp:249
 class ActorValueInfo;
@@ -34,9 +34,6 @@ public:
     ActorValueInfo *data_pSecondaryAV;
     char remaining[0xb0];
     EffectSetting();
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern void EffectSetting_SetEffectName(EffectSetting *, const char *);

@@ -31,6 +31,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ActorHandle.h"
 #include "shared/ArrayCount.h"
 #include "shared/Collector.h"
@@ -1353,7 +1354,7 @@ uint32_t CombatCluster_GetObjectType()
 namespace ns_CombatGroup_ctor {
 struct Heap;
 static inline void *allocate(size_t size) {
-  return MemoryManager::Instance().Allocate(size,0,false);
+  return operator new(size);
 }
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
@@ -15420,7 +15421,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCluster>* object, 
 {
     object->AutoRegisterCombatObject<CombatCluster>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15476,7 +15477,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCluster, BSTCreateFacto
 {
     object->AutoRegisterCreator<CombatCluster, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15523,7 +15524,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatClust
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCluster, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15559,7 +15560,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCluster, CombatObjectBase
 {
     object->BSTDerivedCreator<CombatCluster, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15570,7 +15571,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_Actor_BSU
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -15591,7 +15592,7 @@ void* BSTSet_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -15619,7 +15620,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<Actor,
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15649,7 +15650,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15658,7 +15659,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 // @f4 0x14103a110
 namespace ns_NiPointer_CombatCluster_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_CombatCluster_scalar_deleting_dtor(layout::NiPointer_CombatCluster* self, uint32_t flags) {
@@ -15704,7 +15705,7 @@ CombatCluster* CombatCluster_scalar_deleting_dtor(CombatCluster* cluster, unsign
     CombatObjectBase_dtor(cluster);
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(cluster, false);
+        operator delete(cluster);
     }
     return cluster;
 }
@@ -15720,7 +15721,7 @@ void* DeleteCombatGroupDetectionListener(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15755,7 +15756,7 @@ CombatMember* __fastcall CombatMember_scalar_deleting_dtor(CombatMember* a_this,
         }
     }
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -16546,7 +16547,7 @@ CombatObjectBase* CombatCluster_ctor(void* memory);  // CombatCluster's construc
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatCluster, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
+    void* memory = operator new(0xa0);
     if (memory) {
         return CombatCluster_ctor(memory);
     }

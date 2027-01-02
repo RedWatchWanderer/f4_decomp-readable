@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/objects/TESEffectShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -46,7 +46,6 @@ public:
   BSEffectShaderData()
       : uiRefCount(0), pNodeFilterFunction(0), spBaseTexture(0), spPaletteTexture(0), p30(0), p38(0), p40(0), RimColor_a(0),
         fUOffset(0.0f), fVOffset(0.0f), fBoundDiameter(0.0f), eSrcBlend(6), eDestBlend(7), eZTestFunc(1), u7c(0), u80(0) {}
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
 };
 

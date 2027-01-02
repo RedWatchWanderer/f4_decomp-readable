@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepColorKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 
@@ -32,10 +32,6 @@ class NiStepColorKey : public NiColorKey
 {
 public:
     // no user-provided ctor: implicit default ctor calls base
-    static void* operator new[](size_t uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
 
 protected:
     // src: PC_PDB_2019 0x141c50840

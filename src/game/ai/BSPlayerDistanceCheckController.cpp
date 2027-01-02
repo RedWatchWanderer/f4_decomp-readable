@@ -1,6 +1,6 @@
 // Functions of game/ai/BSPlayerDistanceCheckController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
@@ -105,7 +105,6 @@ class NiTimeController : public NiObject
 public:
     NiTimeController() throw();
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void CopyMembers(NiTimeController* apDest, NiCloningProcess& kCloning);
 
     struct Flags
@@ -399,7 +398,7 @@ void* BSPlayerDistanceCheckController::BSPlayerDistanceCheckController_scalar_de
 {
 	this->BSPlayerDistanceCheckController::~BSPlayerDistanceCheckController();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

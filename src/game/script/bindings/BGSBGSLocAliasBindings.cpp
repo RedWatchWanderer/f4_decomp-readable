@@ -13,6 +13,7 @@
 #include "shared/Sink.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413a9630  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -415,7 +416,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -638,7 +639,7 @@ void* BSScript_NativeFunction0_BGSLocAlias_BGSLocation_scalar_deleting_dtor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -653,7 +654,7 @@ void* BSScript_NativeFunction0_BGSLocAlias_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -668,7 +669,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocAlias(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

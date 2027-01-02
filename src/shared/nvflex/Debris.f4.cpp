@@ -4,7 +4,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <stdio.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14025e360  shared/nvflex/Debris.cpp:502
 namespace ns_NVFlex_InitDebris {
@@ -118,7 +118,7 @@ public:
 struct FlexExtAsset;
 static inline char *AllocatePath(size_t bytes) {
   return static_cast<char *>(
-      MemoryManager::Instance().Allocate(bytes, 0, false));
+      operator new[](bytes));
 }
 struct ModelEntry {
   char entryState[0x20];
@@ -196,7 +196,7 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
     mesh->m_kLocal_m_Translate.y = 0;
     mesh->m_kLocal_m_Translate.z = 0;
     mesh->m_kLocal_m_Rotate = NiMatrix3_IDENTITY;
-    DebrisTemplate *debris = new (MemoryManager::Instance().Allocate(sizeof(DebrisTemplate), 0, false)) DebrisTemplate;
+    DebrisTemplate *debris = new DebrisTemplate;
     debris->asset = asset;
     debris->scale = scale;
     debris->path = AllocatePath(strlen(path) + 1);

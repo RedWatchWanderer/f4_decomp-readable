@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "types/ThumbstickDirectionHandler.h"
 #include "types/BSFixedStringCS.h"
@@ -187,7 +187,7 @@ void BSInputDevice_dtor(void** apThis)
 // @f4 0x141b2ec70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice(void** self, uint32_t flags) {
@@ -209,7 +209,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, in
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -251,7 +251,7 @@ BSGamepadDevice* BSGamepadDevice_scalar_deleting_dtor(BSGamepadDevice* self, int
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -280,7 +280,7 @@ BSInputDevice* BSInputDevice_scalar_deleting_dtor(BSInputDevice* self, uint32_t 
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

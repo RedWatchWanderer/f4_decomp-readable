@@ -16,6 +16,7 @@
 #include "shared/BSPathingSolution.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/MovementPathManagerAgentReturnData.h"
@@ -1091,7 +1092,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentAvoidBox
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1114,7 +1115,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1137,7 +1138,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1160,7 +1161,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentAvoidBox_S
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1174,7 +1175,7 @@ void* IsClosedDoorOnPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMovementQueryPathFollowing_INodeVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1193,7 +1194,7 @@ IsTeleportDoorOnPath* IsTeleportDoorOnPath::IsTeleportDoorOnPath_scalar_deleting
     IMovementQueryPathFollowing_INodeVisitor_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1207,7 +1208,7 @@ void* MovementPathManagerAgentAvoidBox_scalar_deleting_dtor(void* apArg1, int ap
     MovementPathManagerAgentAvoidBox_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1221,7 +1222,7 @@ void* SkipJumpNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMovementQueryPathFollowing_INodeVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1256,7 +1257,7 @@ MovementAgent* MovementPathManagerAgentAvoidBox_ctor(void* memory);  // Movement
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     if (memory) {
         return MovementPathManagerAgentAvoidBox_ctor(memory);
     }

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
@@ -232,7 +233,7 @@ BGSLocalizedStrings::ScrapStringBuffer BGSLocalizedStringDL::ResolveID(const TES
         StringFileInfo* info;
         bool bFound = DLInfoMap_at_8.GetAt(filename, info);
         if (!bFound || !info) {
-            void* pMemory = MemoryManager::Instance().Allocate(0x38, 0, false);
+            void* pMemory = operator new(0x38);
             StringFileInfo* pNew;
             DLInfoMap_at_8.SetAt(filename, pMemory ? (pNew = CreateAt(pMemory, filename)) + 0 : (pNew = 0) + 0);
             info = pNew;
@@ -509,7 +510,7 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
         unsigned int uiCRC;
         if (!ILInfoMap_at_8.GetAt(filename, pmgr, uiCRC) || !pmgr)
         {
-            void* pmemory = MemoryManager::Instance().Allocate(0x38, 0, false);
+            void* pmemory = operator new(0x38);
             BGSLocalizedStringFileMgr* info;
             if (pmemory)
             {

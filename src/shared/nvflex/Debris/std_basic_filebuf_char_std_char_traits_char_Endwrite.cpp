@@ -1,9 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
-
-inline void operator delete(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
-}
+#include "NewOverloads.h"
 
 #include <fstream>
 

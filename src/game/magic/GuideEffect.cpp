@@ -5,7 +5,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <type_traits>
@@ -697,7 +697,7 @@ GuideEffect* GuideEffect::GuideEffect_scalar_deleting_dtor(uint32_t flags)
     ActiveEffect_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

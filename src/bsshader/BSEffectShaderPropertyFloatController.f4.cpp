@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c5d40  bsshader/BSEffectShaderPropertyFloatController.cpp:24
 
@@ -41,9 +41,5 @@ public:
 NiObject* BSEffectShaderPropertyFloatController::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSEffectShaderPropertyFloatController), 0, false);
-    if (memory) {
-        return new (memory) BSEffectShaderPropertyFloatController;
-    }
-    return 0;
+    return new BSEffectShaderPropertyFloatController;
 }

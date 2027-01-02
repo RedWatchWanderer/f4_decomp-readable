@@ -7,7 +7,7 @@
 #include "shared/IFormFactory.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14038d330  shared/tesforms/world/BGSLocationRefType.cpp:21
 namespace ns_BGSLocationRefType_ctor {
@@ -113,7 +113,7 @@ FormFactory* ConcreteFormFactory_BGSLocationRefType_5_scalar_deleting_dtor(FormF
     IFormFactory_dtor(factory);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -143,7 +143,7 @@ ConcreteFormFactory<BGSLocationRefType, 5>* ConcreteObjectFormFactory_BGSLocatio
 {
     object->ConcreteFormFactory<BGSLocationRefType, 5>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -161,7 +161,7 @@ void* DeleteBGSLocationRefType(void* object, uint32_t flags) {
     BGSKeyword_ClearData(object);
     BGSKeyword_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -175,10 +175,6 @@ public:
     TESForm() throw();
     virtual ~TESForm();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];

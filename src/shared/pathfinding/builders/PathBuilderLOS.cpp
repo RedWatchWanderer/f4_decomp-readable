@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestLOS.h"
@@ -80,7 +81,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

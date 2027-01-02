@@ -1,21 +1,13 @@
 // std::_Func_impl<_Callable_obj<lambda,0>, allocator<...>, void, BSPlatform::BNetResult, unsigned __int64, const BSTArray<unsigned int>&>::_Copy
 // written after the VC11 <functional> _Func_impl::_Copy and _Func_class::_Reset(const _Myt&); the lambda captures a pointer and a std::function
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-inline void operator delete(void* p)
-{
-    MemoryManager::Instance().Deallocate(p, false);
-}
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
 

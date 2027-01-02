@@ -1,7 +1,7 @@
 // Functions of shared/formcomponents/BGSMenuDisplayObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -294,7 +294,7 @@ BaseFormComponent* BGSMenuDisplayObject_scalar_deleting_dtor(BaseFormComponent* 
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

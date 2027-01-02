@@ -9,6 +9,7 @@
 #include "types/TESRegionPoint.h"
 #include "types/TESRegionPointList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402972e0  shared/regions/TESRegionPointList.cpp:203
 namespace ns_TESRegionPointList_Add {
@@ -51,7 +52,7 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
   if (m_item && m_item->GetDistanceSquared(apPoint) < afMaxDelta * afMaxDelta)
     return false;
   if (m_item) {
-    PointNode *node = (PointNode *)MemoryManager::Instance().Allocate(0x10, 0, false);
+    PointNode *node = (PointNode *)operator new(0x10);
     PointNode *n;
     if (node) {
       TESRegionPoint *item = m_item;

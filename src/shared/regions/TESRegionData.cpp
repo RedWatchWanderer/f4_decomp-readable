@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028c480  shared/regions/TESRegionData.cpp:24
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
@@ -103,7 +103,7 @@ void* TESRegionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

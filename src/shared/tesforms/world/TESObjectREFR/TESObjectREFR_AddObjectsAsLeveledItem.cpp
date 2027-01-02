@@ -5,6 +5,7 @@
 // running game that is not being loaded (or is being saved) is flagged as changed afterwards.
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSReadWriteLock.h"
@@ -49,7 +50,6 @@ public:
     ExtraDataList();
     ~ExtraDataList();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
     bool HasType(unsigned char aeType) const

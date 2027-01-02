@@ -17,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
@@ -289,7 +290,7 @@ void DescriptionReplaceTagsFunc_dtor(DescriptionReplaceTagsFunc* apArg1)
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete[](obj);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -336,7 +337,7 @@ BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

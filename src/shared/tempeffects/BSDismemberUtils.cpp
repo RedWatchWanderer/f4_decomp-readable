@@ -23,6 +23,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "shared/ArrayCount.h"
 #include "shared/DispatchObject.h"
@@ -4789,7 +4790,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4807,7 +4808,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4893,7 +4894,7 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
     BSDismember_DismembermentData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

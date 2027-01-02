@@ -1,7 +1,7 @@
 // Functions of shared/formcomponents/BGSMessageIcon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -297,7 +297,7 @@ void* BGSMessageIcon_scalar_deleting_dtor(BGSMessageIcon* self, unsigned int fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

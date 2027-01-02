@@ -2,14 +2,13 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObject.h"
 
 // @f4 0x1405567e0  shared/tesforms/gameplay/TESScriptRunManager.cpp:831
 class ScriptLocals {
 public:
     ~ScriptLocals();
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class TESGlobal;
 struct SCRIPT_REFERENCED_OBJECT {

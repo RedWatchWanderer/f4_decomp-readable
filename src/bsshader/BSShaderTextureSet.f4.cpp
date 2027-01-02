@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427bd1d0  bsshader/BSShaderTextureSet.cpp:147
 // src: PC_PDB_2019 0x1427bd1d0
@@ -11,5 +11,5 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 extern void* BSShaderTextureSet_vftable[];struct String_BSFixedString_ctor{void* value;String_BSFixedString_ctor();};struct Base_NiObject_ctor{virtual void Slot0();unsigned count;Base_NiObject_ctor();};
-class BSShaderTextureSet:Base_NiObject_ctor{public:virtual void Slot0();String_BSFixedString_ctor strings[10];BSShaderTextureSet(){}static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}};
+class BSShaderTextureSet:Base_NiObject_ctor{public:virtual void Slot0();String_BSFixedString_ctor strings[10];BSShaderTextureSet(){}};
 BSShaderTextureSet* BSShaderTextureSet_CreateObject(){Context context(0x3b);return new BSShaderTextureSet;}

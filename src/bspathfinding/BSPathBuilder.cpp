@@ -11,6 +11,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "shared/ArrayCount.h"
 #include "shared/IPathBuilder.h"
@@ -2539,7 +2540,7 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 {
 	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2571,7 +2572,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSNav
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2586,7 +2587,7 @@ void* BSPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2608,7 +2609,7 @@ void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineO
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2623,7 +2624,7 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(v
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

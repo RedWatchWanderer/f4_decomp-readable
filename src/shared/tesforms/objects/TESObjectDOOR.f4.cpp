@@ -24,6 +24,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "Setting.h"
@@ -3006,7 +3007,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_8cce1953(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

@@ -37,7 +37,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "NiPointer.h"
 #include "BSTObjectArena.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14073e2b0  shared/pathfinding/navmesh/NavMesh.cpp:513
 namespace ns_NavMesh_DeleteDoorPortalFromArray {
@@ -301,8 +301,7 @@ public:
 bool NavMesh::UpdateNavMeshInfo()
 {
     if (!pNavmeshInfo) {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(NavMeshInfo), 0, false);
-        NavMeshInfo* pnavInfo = storage ? new (storage) NavMeshInfo : nullptr;
+        NavMeshInfo* pnavInfo = new NavMeshInfo;
         pnavInfo->CreateFromNavMesh(*this);
         pnavInfo->SetNavMesh(this);
         tes->GetNavMeshInfoMap()->AddNavMeshInfo(pnavInfo);

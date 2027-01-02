@@ -3,7 +3,7 @@
 #include <limits.h>
 #include <stddef.h>
 #include "enums/BSContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140e290b0  game/ai/AIProcess.cpp:2700
 // Elapsed time since the stored start hour (+0x48), wrapping past midnight (real_41c00000 hours), scaled by
@@ -44,7 +44,7 @@ float Timer::GetElapsed() const
 struct Heap;
 
 static inline void *allocate(size_t size) {
-  return MemoryManager::Instance().Allocate(size, 0, false);
+  return operator new(size);
 }
 
 class TESFileArray;

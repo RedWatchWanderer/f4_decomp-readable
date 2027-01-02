@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
@@ -55,12 +56,7 @@ public:
 __forceinline void* AllocateInContext(uint32_t auiSize, uint32_t auiContext)
 {
     MemoryContextScope context(auiContext);
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-inline void FreeMemory(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
+    return operator new[](auiSize);
 }
 
 // A heap block that holds save data. It has no destructor of its own: its owner frees it.
@@ -70,7 +66,7 @@ struct BGSSaveLoadBuffer
 
     __forceinline void Free()
     {
-        FreeMemory(pBuffer);
+        operator delete[](pBuffer);
         pBuffer = 0;
     }
 
@@ -404,12 +400,10 @@ public:
         SetNoSorter(false);
         SetTestRef(0);
     }
-    static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 class SkyObject {
 public:
     virtual ~SkyObject();
-    static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 class BSFogProperty;
 class Atmosphere : public SkyObject {
@@ -781,7 +775,7 @@ public:
     ~BSStringT()
     {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
 
     bool Set(const T* apString, unsigned __int64 auiMaxLen = 0);
@@ -1178,7 +1172,7 @@ public:
     ~BSStringT()
     {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
 
     bool Set(const T* apString, unsigned __int64 auiMaxLen = 0);

@@ -9,7 +9,7 @@
 #include "types/NiTextKey.h"
 #include "types/NiCloningProcess.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c46890  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:29
 namespace ns_NiTextKeyExtraData_CopyMembers {
@@ -18,10 +18,6 @@ namespace ns_NiTextKeyExtraData_CopyMembers {
 class NiTextKey
 {
 public:
-    static void* operator new[](size_t bytes)
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
 
     void SetText(const BSFixedString& value); // NiTextKey::SetText
     float m_fTime;
@@ -203,8 +199,6 @@ public:
     // src: PC_PDB_2019 0x141c56ba0
     void LoadBinary(NiStream& stream);
 
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-
     float m_fTime;
     BSFixedString m_kText;
 };
@@ -284,9 +278,5 @@ public:
 NiObject* NiTextKeyExtraData::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiTextKeyExtraData), 0, false);
-    if (memory) {
-        return new (memory) NiTextKeyExtraData;
-    }
-    return 0;
+    return new NiTextKeyExtraData;
 }

@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stddef.h>
 #include "Setting.h"
@@ -1314,7 +1314,7 @@ void* ScalarDeletingDestructor(BanishEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1332,7 +1332,7 @@ void* ScalarDeletingDestructor(CalmEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1350,7 +1350,7 @@ void* ScalarDeletingDestructor(DemoralizeEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1368,7 +1368,7 @@ void* ScalarDeletingDestructor(FrenzyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1386,7 +1386,7 @@ void* ScalarDeletingDestructor(RallyEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1404,7 +1404,7 @@ void* ScalarDeletingDestructor(TargetValueModifierEffect* object, unsigned int f
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1422,7 +1422,7 @@ void* ScalarDeletingDestructor(TurnUndeadEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

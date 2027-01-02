@@ -30,7 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406cbb70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
@@ -1227,7 +1227,7 @@ ProcedureCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEat(Proce
     creator->dispatchTable = IBSTCreator_IProcedure_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1244,7 +1244,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1260,7 +1260,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes(void* apArg
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1283,7 +1283,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureEat_ScalarDeletingDestruc
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1306,7 +1306,7 @@ void* BGSProcedureEat::BGSProcedureEat_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSProcedureEat::~BGSProcedureEat();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

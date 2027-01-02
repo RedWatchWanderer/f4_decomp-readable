@@ -3,7 +3,7 @@
 #include <new>
 #include <stddef.h>
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bcfd80  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:25
 namespace ns_NiBinaryExtraData_CreateClone {
@@ -14,7 +14,7 @@ struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocat
 extern void* NiBinaryExtraData_vftable[];
 struct Base_NiExtraData_ctor {void** vtable;char fields[0x10];Base_NiExtraData_ctor();};
 extern void* NiMalloc_uint64(size_t);extern int (*imp_memcpy_s)(void*,size_t,const void*,size_t);
-struct NiBinaryExtraData:Base_NiExtraData_ctor {void* m_pcBinaryData;unsigned m_uiSize;NiBinaryExtraData(){m_uiSize=0;vtable=NiBinaryExtraData_vftable;m_pcBinaryData=0;}static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}void NiExtraData_CopyMembers(NiBinaryExtraData*,void*);NiBinaryExtraData* NiBinaryExtraData_CreateClone(void*);};
+struct NiBinaryExtraData:Base_NiExtraData_ctor {void* m_pcBinaryData;unsigned m_uiSize;NiBinaryExtraData(){m_uiSize=0;vtable=NiBinaryExtraData_vftable;m_pcBinaryData=0;}void NiExtraData_CopyMembers(NiBinaryExtraData*,void*);NiBinaryExtraData* NiBinaryExtraData_CreateClone(void*);};
 NiBinaryExtraData* NiBinaryExtraData::NiBinaryExtraData_CreateClone(void* kCloning){Context context(0x3c);NiBinaryExtraData* pkObject=new NiBinaryExtraData;NiExtraData_CopyMembers(pkObject,kCloning);if(m_uiSize){pkObject->m_pcBinaryData=NiMalloc_uint64(m_uiSize);imp_memcpy_s(pkObject->m_pcBinaryData,m_uiSize,m_pcBinaryData,m_uiSize);pkObject->m_uiSize=m_uiSize;}else{pkObject->m_uiSize=0;pkObject->m_pcBinaryData=0;}return pkObject;}
 }   // namespace ns_NiBinaryExtraData_CreateClone
 
@@ -56,10 +56,6 @@ public:
 NiObject* NiBinaryExtraData::CreateObject()
 {
     MemoryContextScope context(0x3C);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiBinaryExtraData), 0, false);
-    if (memory) {
-        return new (memory) NiBinaryExtraData;
-    }
-    return 0;
+    return new NiBinaryExtraData;
 }
 }   // namespace ns_NiBinaryExtraData_CreateObject

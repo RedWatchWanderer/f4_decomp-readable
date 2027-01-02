@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include "shared/PipboyValue.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1409fbb40  game/interface/companionapp/commands/ToggleRadioStationCommand.cpp:56
 struct BSFixedString {
@@ -104,9 +104,6 @@ void EnablePlayerRadio(bool abEnable, bool abPlayOnOffSound);
 class PipboyCommandResult {
 public:
     PipboyCommandResult(unsigned int auiCommandId, bool abSuccess, bool abRefresh);
-    static void *operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     char data[0x10];
 };
 

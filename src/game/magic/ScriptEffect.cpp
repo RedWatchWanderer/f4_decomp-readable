@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/HandleManager.h"
@@ -102,7 +103,7 @@ void ScriptEffect_ClearTargetImpl(char* self)
     char* oldEffectLocals =reinterpret_cast<char*&>(reinterpret_cast<ScriptEffect*>(self)->pEffectLocals);
     if (oldEffectLocals != 0) {
         ScriptLocals_dtor(oldEffectLocals);
-        MemoryManager::Instance().Deallocate(oldEffectLocals, false);
+        operator delete(oldEffectLocals);
     }
     ActiveEffect_ClearTargetImpl(self);
 }
@@ -772,7 +773,7 @@ void* DeleteScriptEffect(void* object, uint32_t flags) {
     ActiveEffect_ClearTarget(object);
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -792,7 +793,7 @@ void* DeleteScriptedRefEffect(void* object, uint32_t flags) {
     ActiveEffect_ClearTarget(object);
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

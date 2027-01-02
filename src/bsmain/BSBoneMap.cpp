@@ -8,7 +8,7 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "Setting.h"
@@ -257,11 +257,6 @@ class BSBoneMap : public NiExtraData_ctor_BSFixedString_
 public:
     BSBoneMap() throw() : NiExtraData_ctor_BSFixedString_(BSBoneMap_TagS), traits(BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject), count(0), count2(0), pad2c(0), tail(0) {}
     virtual ~BSBoneMap() throw();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static NiObject* CreateObject();
 
@@ -540,7 +535,7 @@ void BSBoneMap_Create(NiAVObject* ap3D)
         return;
     }
 
-    void* created = MemoryManager::Instance().Allocate(0x48, 0, false);
+    void* created = operator new(0x48);
     if (created)
         created = BSBoneMap_ctor_NiAVObject(created, ap3D);
 
@@ -831,7 +826,7 @@ void* BSBoneMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSBoneMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
@@ -423,7 +423,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
                 if(plastload_TESLevCharacter) {
                     AllocationContext allocation;
                     allocation.Enter(98);
-                    void* memory=MemoryManager::Instance().Allocate(24,0,false);
+                    void* memory=operator new(24);
                     void* ownership=memory ? ContainerItemExtra_ctor(memory) : 0;
                     ContainerItemExtra_Load(ownership,apFile);
                     plastload_TESLevCharacter->pItemExtra=ownership;
@@ -691,7 +691,7 @@ ConcreteFormFactory<TESLevCharacter, 46>* ConcreteFormFactory_TESLevCharacter_46
 {
     object->ConcreteFormFactory<TESLevCharacter, 46>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -722,7 +722,7 @@ ConcreteFormFactory<TESLevCharacter, 46>* ConcreteObjectFormFactory_TESLevCharac
 {
     object->ConcreteFormFactory<TESLevCharacter, 46>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -766,7 +766,7 @@ void* TESLevCharacter_scalar_deleting_dtor(TESLevCharacter* apArg1, int apArg2)
     TESBoundAnimObject_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -795,7 +795,7 @@ TESLevCharacter* ConcreteFormFactory<TESLevCharacter, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t formSize = 0xd8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESLevCharacter_ctor(storage);
     }

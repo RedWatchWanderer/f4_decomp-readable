@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/RefCounted.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/RefStub.h"
@@ -1559,7 +1560,7 @@ extern uint8_t std_Func_base_vftable_bool_Object[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_bool_Object(void** self, uint32_t flags) {
@@ -1589,7 +1590,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_
     vftable = std_Func_base_vftable_bool_Object;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1602,7 +1603,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8(void** self, uint32_t flags) {
@@ -1623,7 +1624,7 @@ void* BSScript_Stack_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_Stack_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1695,7 +1696,7 @@ void ReleaseReferencedResourceStorage(Stack* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Stack_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release

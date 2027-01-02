@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
@@ -33,11 +34,6 @@ public:
     NiStepFloatKey() {}
     ~NiStepFloatKey() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     static void operator delete[](void* p) throw();
 
 protected:
@@ -64,11 +60,6 @@ struct Entry {
 
     Entry() : value(-1.0f) {}
     ~Entry() {}
-
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete[](void* block) throw();
 };

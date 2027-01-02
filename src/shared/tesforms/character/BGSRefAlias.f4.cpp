@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/character/BGSRefAlias in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -138,7 +138,7 @@ BGSRefAlias::~BGSRefAlias()
     void* fill = fillData;
     if (fill) {
         TESCondition_dtor(fill);
-        MemoryManager::Instance().Deallocate(fill, false);
+        operator delete(fill);
     }
 
     uint32_t hash;
@@ -212,7 +212,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                MemoryManager::Instance().Deallocate(value, false);
+                operator delete(value);
             }
         if (BGSRefAlias_AllSpellArraysMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllSpellArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllSpellArraysMap_at_8.capacity - 1)];
@@ -283,7 +283,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                MemoryManager::Instance().Deallocate(value, false);
+                operator delete(value);
             }
         if (BGSRefAlias_AllLinkedAliasAMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllLinkedAliasAMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllLinkedAliasAMap_at_8.capacity - 1)];
@@ -322,7 +322,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                MemoryManager::Instance().Deallocate(value, false);
+                operator delete(value);
             }
         if (BGSRefAlias_AllFactionArraysMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllFactionArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllFactionArraysMap_at_8.capacity - 1)];
@@ -361,7 +361,7 @@ BGSRefAlias::~BGSRefAlias()
                 }
                 BSTArrayBase_dtor(value);
                 BSTArrayHeapAllocator_dtor(value);
-                MemoryManager::Instance().Deallocate(value, false);
+                operator delete(value);
             }
         if (BGSRefAlias_AllPackageArraysMap_at_8.entries) {
             BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* e = &BGSRefAlias_AllPackageArraysMap_at_8.entries[size_t((uint32_t)((uint64_t)this >> 3)) & (BGSRefAlias_AllPackageArraysMap_at_8.capacity - 1)];

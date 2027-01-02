@@ -24,7 +24,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct IdleInputEvent;
@@ -417,7 +417,7 @@ BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatch
     object->vtable10 = BSTEventSink_MenuOpenCloseEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

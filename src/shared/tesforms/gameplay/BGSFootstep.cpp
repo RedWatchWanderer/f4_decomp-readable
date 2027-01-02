@@ -10,7 +10,7 @@
 #include "shared/IFormFactory.h"
 #include "types/BGSImpactDataSet.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404a9f80  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -277,7 +277,7 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteFormFactory_BGSFootstep_114_scala
 {
     object->ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -308,7 +308,7 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteObjectFormFactory_BGSFootstep_114
 {
     object->ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -322,7 +322,7 @@ void TESForm_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSFootstep_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -375,8 +375,7 @@ public:
 // The form factory's create function: allocates and constructs a BGSFootstep.
 BGSFootstep* ConcreteFormFactory_BGSFootstep_114_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BGSFootstep), 0, false);
-    return new (memory) BGSFootstep();
+    return new BGSFootstep();
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_Create
 

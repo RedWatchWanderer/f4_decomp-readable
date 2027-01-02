@@ -2,18 +2,12 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSStorage.h"
 #include "BSTEventSink.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x142740040 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "types/NiCamera.h"
@@ -33,9 +34,6 @@ struct MemoryContext {
 
 class NiMemObject {
 public:
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 class NiRefObject : public NiMemObject {

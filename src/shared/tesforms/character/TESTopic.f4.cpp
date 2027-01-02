@@ -26,6 +26,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/BGSKeyword.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "types/BSFixedStringCS.h"
 #include "types/TESFullName.h"
@@ -296,7 +297,7 @@ TESTopic::~TESTopic()
         }
     }
     TESTopicInfo** ppInfos = pTopicInfosA;
-    MemoryManager::Instance().Deallocate(ppInfos, false);
+    operator delete[](ppInfos);
     pTopicInfosA = 0;
     uiNumTopicInfos = 0;
     uiTopicInfoAllocSize = 0;
@@ -437,10 +438,6 @@ struct AllocationContextScope {
     }
 };
 
-static inline void* AllocateDialogueMemory(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 static inline void SetResponseText(DialogueResponse* apResponse, const BSFixedStringCS& arText) {
     BSFixedStringCS tempText;
     BSFixedStringCS_operator_assign(&apResponse->cText, *BSFixedStringCS_ctor_2(&tempText, arText));
@@ -522,7 +519,7 @@ bool TESTopic::InitDialogueItem(
             BSFixedStringCS_operator_shl(&outdisplayname, ptemp);
         }
 
-        void* mem = AllocateDialogueMemory(sizeof(DialogueResponse));
+        void* mem = operator new(sizeof(DialogueResponse));
         DialogueResponse* response = mem ? DialogueResponse_ctor(mem) : 0;
         SetResponseText(response, outdisplayname);
         BSFixedString_operator_assign(&response->strVoice, outvoicefilename);
@@ -793,10 +790,10 @@ void TESTopic::InitSDM()
         csettingName.f0 = 0;
         csettingName.f1 = 0;
         FormatBSString((BSString *)((uint8_t *)&csettingName.f0), "sTopicSubtypeText%s%s", table[idx * 2], prefix);
-        uint8_t *self = ((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
+        uint8_t *self = ((uint8_t *)(operator new(8)));
         char *str = csettingName.f0;
         e->fs = self ? BSFixedString_ctor_char(self,str ? str : (char *)"") : 0;
-        obj = ((uint8_t *)(MemoryManager::Instance().Allocate(0x18, 0, false)));
+        obj = ((uint8_t *)(operator new(0x18)));
         if (obj != 0) {
             char *q = ((char *)(((BSFixedString *)(e->fs))->QString()));
             uint64_t pf = e->prefix;
@@ -806,7 +803,7 @@ void TESTopic::InitSDM()
             MemoryContextScope ctx1(99);
             uint8_t *coll = SettingT_GameSettingCollection_pCollection;
             if (coll == 0) {
-                uint8_t *mem = ((uint8_t *)(MemoryManager::Instance().Allocate(0x138, 0, false)));
+                uint8_t *mem = ((uint8_t *)(operator new(0x138)));
                 SettingT_GameSettingCollection_pCollection = mem ? (uint8_t *)GameSettingCollection_ctor(mem) : 0;
                 coll = SettingT_GameSettingCollection_pCollection;
             }
@@ -816,7 +813,7 @@ void TESTopic::InitSDM()
         }
         e->obj = obj;
         if (str != 0) {
-            MemoryManager::Instance().Deallocate((void *)(str), false);
+            operator delete[]((void *)(str));
             csettingName.f0 = 0;
         }
         ++e;

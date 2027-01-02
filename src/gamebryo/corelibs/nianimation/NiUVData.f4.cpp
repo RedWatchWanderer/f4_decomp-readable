@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "types/NiFloatKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c475f0  gamebryo/corelibs/nianimation/NiUVData.cpp:260
 namespace ns_NiUVData_CreateObject {
@@ -23,10 +23,6 @@ class NiRefObject
 {
 public:
     virtual ~NiRefObject();
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 private:
     unsigned int m_uiRefCount;
 };

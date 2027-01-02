@@ -5,6 +5,7 @@
 #include <new>
 #include "types/NiRTTI.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c629b0  gamebryo/corelibs/niparticle/BSStripParticleSystem.cpp:77
 void NiParticleSystem_LoadBinary();
@@ -61,7 +62,7 @@ void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short a
                     unsigned short aMaxSegments, float aStartCapSize, float aEndCapSize,
                     bool aDoZPrePass, bool aWorldSpace)
 {
-    void* data = MemoryManager::Instance().Allocate(0xd0, 0, false);
+    void* data = operator new(0xd0);
     if (data != nullptr)
         data = BSStripPSysData_ctor_ushort(data, aMaxParticles, aHasColors, aMaxSegments,
                              aStartCapSize, aEndCapSize, aDoZPrePass);

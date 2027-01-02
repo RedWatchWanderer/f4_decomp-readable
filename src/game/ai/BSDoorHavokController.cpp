@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -412,7 +412,7 @@ void BSDoorHavokController::ReenableDoors()
             DoorsToReenable.m_item = node->m_item;
             node->m_pkNext = 0;
             BSSimpleList_TESObjectREFR_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         else
         {
@@ -558,7 +558,7 @@ void* BSDoorHavokController::BSDoorHavokController_scalar_deleting_dtor(unsigned
 {
 	this->BSDoorHavokController::~BSDoorHavokController();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

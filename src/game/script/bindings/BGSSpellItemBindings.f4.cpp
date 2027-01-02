@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <new>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "shared/VMRefHandle.h"
@@ -471,8 +471,6 @@ namespace GameScript
         DelayFunctor(unsigned int auiStackID) : uiStackID(auiStackID) {}
         virtual ~DelayFunctor();
 
-        void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-        void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
         unsigned int uiStackID;     // 0c
     };

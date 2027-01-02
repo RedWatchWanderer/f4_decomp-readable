@@ -6,7 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/FactoryCreator.h"
 #include "shared/IFormFactory.h"
@@ -992,7 +992,7 @@ BGSSoundDescriptorFormFormFactory* BGSSoundDescriptorFormFormFactory_DeletingDes
     IFormFactory_UnregisterFormFactory(0x84);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1010,7 +1010,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSSoundDescriptorForm(void* object, uint
     IFormFactory_UnregisterFormFactory(132);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1032,7 +1032,7 @@ void* AlternatesInitializer_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1065,7 +1065,7 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm_ScalarDeletingDestructor(BGSSound
     object->vtableBSISoundDescriptor = BSISoundDescriptor_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1128,7 +1128,7 @@ public:
 template <>
 BGSSoundDescriptorForm* ConcreteFormFactory<BGSSoundDescriptorForm, 132>::DoCreate()
 {
-    BGSSoundDescriptorForm* form = static_cast<BGSSoundDescriptorForm*>(MemoryManager::Instance().Allocate(sizeof(BGSSoundDescriptorForm), 0, false));
+    BGSSoundDescriptorForm* form = static_cast<BGSSoundDescriptorForm*>(operator new(sizeof(BGSSoundDescriptorForm)));
     if (form) {
         TESForm_ctor(form);
         form->impl = 0;

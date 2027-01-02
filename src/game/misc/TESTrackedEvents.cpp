@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
@@ -723,7 +723,7 @@ void* ScalarDeletingDestructor(BSTEventSink<InventoryInterface::CountChangedEven
 {
     object->BSTEventSink<InventoryInterface::CountChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -740,7 +740,7 @@ void *BSTEventSink_ActorKill_Event_scalar_deleting_dtor(void *thisPtr, int shoul
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -768,7 +768,7 @@ void* ScalarDeletingDestructor(BSTEventSink<AssaultCrime::Event>* object, unsign
 {
     object->BSTEventSink<AssaultCrime::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -795,7 +795,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BobbleheadCollected::Event>* object,
 {
     object->BSTEventSink<BobbleheadCollected::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -822,7 +822,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BooksRead::Event>* object, unsigned 
 {
     object->BSTEventSink<BooksRead::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -849,7 +849,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ChestLooted::Event>* object, unsigne
 {
     object->BSTEventSink<ChestLooted::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -876,7 +876,7 @@ void* ScalarDeletingDestructor(BSTEventSink<CorpseEaten::Event>* object, unsigne
 {
     object->BSTEventSink<CorpseEaten::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -903,7 +903,7 @@ void* ScalarDeletingDestructor(BSTEventSink<CriticalHitEvent::Event>* object, un
 {
     object->BSTEventSink<CriticalHitEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -930,7 +930,7 @@ void* ScalarDeletingDestructor(BSTEventSink<DaysPassed::Event>* object, unsigned
 {
     object->BSTEventSink<DaysPassed::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -957,7 +957,7 @@ void* ScalarDeletingDestructor(BSTEventSink<DisarmedEvent::Event>* object, unsig
 {
     object->BSTEventSink<DisarmedEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -984,7 +984,7 @@ void* ScalarDeletingDestructor(BSTEventSink<FatmanDeaths::Event>* object, unsign
 {
     object->BSTEventSink<FatmanDeaths::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1011,7 +1011,7 @@ void* ScalarDeletingDestructor(BSTEventSink<FusionCoreConsumed::Event>* object, 
 {
     object->BSTEventSink<FusionCoreConsumed::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1038,7 +1038,7 @@ void* ScalarDeletingDestructor(BSTEventSink<FusionCoreEjected::Event>* object, u
 {
     object->BSTEventSink<FusionCoreEjected::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1065,7 +1065,7 @@ void* ScalarDeletingDestructor(BSTEventSink<HoursPassed::Event>* object, unsigne
 {
     object->BSTEventSink<HoursPassed::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1092,7 +1092,7 @@ void* ScalarDeletingDestructor(BSTEventSink<InventoryKill::Event>* object, unsig
 {
     object->BSTEventSink<InventoryKill::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1119,7 +1119,7 @@ void* ScalarDeletingDestructor(BSTEventSink<InvestmentMade::Event>* object, unsi
 {
     object->BSTEventSink<InvestmentMade::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1146,7 +1146,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ItemCrafted::Event>* object, unsigne
 {
     object->BSTEventSink<ItemCrafted::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1173,7 +1173,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ItemPickpocketed::Event>* object, un
 {
     object->BSTEventSink<ItemPickpocketed::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1200,7 +1200,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ItemSteal::Event>* object, unsigned 
 {
     object->BSTEventSink<ItemSteal::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1227,7 +1227,7 @@ void* ScalarDeletingDestructor(BSTEventSink<JunkItemFound::Event>* object, unsig
 {
     object->BSTEventSink<JunkItemFound::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1254,7 +1254,7 @@ void* ScalarDeletingDestructor(BSTEventSink<LocationCleared::Event>* object, uns
 {
     object->BSTEventSink<LocationCleared::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1281,7 +1281,7 @@ void* ScalarDeletingDestructor(BSTEventSink<LocksPicked::Event>* object, unsigne
 {
     object->BSTEventSink<LocksPicked::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1308,7 +1308,7 @@ void* ScalarDeletingDestructor(BSTEventSink<MineDisarmed::Event>* object, unsign
 {
     object->BSTEventSink<MineDisarmed::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1335,7 +1335,7 @@ void* ScalarDeletingDestructor(BSTEventSink<MurderCrime::Event>* object, unsigne
 {
     object->BSTEventSink<MurderCrime::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1362,7 +1362,7 @@ void* ScalarDeletingDestructor(BSTEventSink<MysteriousStrangerVisits::Event>* ob
 {
     object->BSTEventSink<MysteriousStrangerVisits::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1389,7 +1389,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ObjectiveState::Event>* object, unsi
 {
     object->BSTEventSink<ObjectiveState::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1416,7 +1416,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerAddicted::Event>* object, unsi
 {
     object->BSTEventSink<PlayerAddicted::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1443,7 +1443,7 @@ void* ScalarDeletingDestructor(BSTEventSink<QuestStatus::Event>* object, unsigne
 {
     object->BSTEventSink<QuestStatus::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1470,7 +1470,7 @@ void* ScalarDeletingDestructor(BSTEventSink<RicochetHit::Event>* object, unsigne
 {
     object->BSTEventSink<RicochetHit::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1497,7 +1497,7 @@ void* ScalarDeletingDestructor(BSTEventSink<SandmanKill::Event>* object, unsigne
 {
     object->BSTEventSink<SandmanKill::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1524,7 +1524,7 @@ void* ScalarDeletingDestructor(BSTEventSink<SpeechChallengeSucceeded::Event>* ob
 {
     object->BSTEventSink<SpeechChallengeSucceeded::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1551,7 +1551,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TerminalHacked::Event>* object, unsi
 {
     object->BSTEventSink<TerminalHacked::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1578,7 +1578,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Trespass::Event>* object, unsigned i
 {
     object->BSTEventSink<Trespass::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1605,7 +1605,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::ItemPlacedEvent>* object, 
 {
     object->BSTEventSink<Workshop::ItemPlacedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1632,7 +1632,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::ItemScrappedEvent>* object
 {
     object->BSTEventSink<Workshop::ItemScrappedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1645,7 +1645,7 @@ extern uint8_t BSTEventSink_AssaultCrime_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_AssaultCrime_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1664,7 +1664,7 @@ extern uint8_t BSTEventSink_BobbleheadCollected_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_BobbleheadCollected_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1694,7 +1694,7 @@ EventSink* EventSink::MiscStatIncrementer_CorpseEaten_Event_scalar_deleting_dtor
     vftable = BSTEventSink_CorpseEaten_Event_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1706,7 +1706,7 @@ extern uint8_t BSTEventSink_InvestmentMade_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_InvestmentMade_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1724,7 +1724,7 @@ extern uint8_t BSTEventSink_LocationCleared_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_LocationCleared_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1743,7 +1743,7 @@ extern uint8_t BSTEventSink_LocksPicked_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_LocksPicked_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1762,7 +1762,7 @@ extern uint8_t BSTEventSink_MurderCrime_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_MurderCrime_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1781,7 +1781,7 @@ extern uint8_t BSTEventSink_RicochetHit_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_RicochetHit_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1800,7 +1800,7 @@ extern uint8_t BSTEventSink_SandmanKill_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MiscStatIncrementer_SandmanKill_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1839,7 +1839,7 @@ void* ScalarDeletingDestructor(ActorItemEquippedToMiscStatHandler* object, unsig
 {
     object->ActorItemEquippedToMiscStatHandler::~ActorItemEquippedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1872,7 +1872,7 @@ void* ScalarDeletingDestructor(ActorKillToMiscStatHandler* object, unsigned int 
 {
     object->ActorKillToMiscStatHandler::~ActorKillToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1905,7 +1905,7 @@ void* ScalarDeletingDestructor(BookReadToMiscStatHandler* object, unsigned int f
 {
     object->BookReadToMiscStatHandler::~BookReadToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1938,7 +1938,7 @@ void* ScalarDeletingDestructor(ChestLootedToMiscStatHandler* object, unsigned in
 {
     object->ChestLootedToMiscStatHandler::~ChestLootedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1971,7 +1971,7 @@ void* ScalarDeletingDestructor(CriticalHitToMiscStatHandler* object, unsigned in
 {
     object->CriticalHitToMiscStatHandler::~CriticalHitToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2004,7 +2004,7 @@ void* ScalarDeletingDestructor(DaysPassedToMiscStatHandler* object, unsigned int
 {
     object->DaysPassedToMiscStatHandler::~DaysPassedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2037,7 +2037,7 @@ void* ScalarDeletingDestructor(DisarmedToMiscStatHandler* object, unsigned int f
 {
     object->DisarmedToMiscStatHandler::~DisarmedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2052,7 +2052,7 @@ namespace FatmanDeaths
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 template <class T>
@@ -2102,7 +2102,7 @@ void* ScalarDeletingDestructor(FusionCoreConsumedToMiscStatHandler* object, unsi
 {
     object->FusionCoreConsumedToMiscStatHandler::~FusionCoreConsumedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2135,7 +2135,7 @@ void* ScalarDeletingDestructor(FusionCoreEjectedToMiscStatHandler* object, unsig
 {
     object->FusionCoreEjectedToMiscStatHandler::~FusionCoreEjectedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2168,7 +2168,7 @@ void* ScalarDeletingDestructor(HarvestToMiscStatHandler* object, unsigned int fl
 {
     object->HarvestToMiscStatHandler::~HarvestToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2201,7 +2201,7 @@ void* ScalarDeletingDestructor(HoursPassedToMiscStatHandler* object, unsigned in
 {
     object->HoursPassedToMiscStatHandler::~HoursPassedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2234,7 +2234,7 @@ void* ScalarDeletingDestructor(InventoryKillStatHandler* object, unsigned int fl
 {
     object->InventoryKillStatHandler::~InventoryKillStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2267,7 +2267,7 @@ void* ScalarDeletingDestructor(InventoryToMiscStatHandler* object, unsigned int 
 {
     object->InventoryToMiscStatHandler::~InventoryToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2300,7 +2300,7 @@ void* ScalarDeletingDestructor(ItemCraftedToMiscStatHandler* object, unsigned in
 {
     object->ItemCraftedToMiscStatHandler::~ItemCraftedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2333,7 +2333,7 @@ void* ScalarDeletingDestructor(ItemPlacedToMiscStatHandler* object, unsigned int
 {
     object->ItemPlacedToMiscStatHandler::~ItemPlacedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2366,7 +2366,7 @@ void* ScalarDeletingDestructor(ItemScrappedToMiscStatHandler* object, unsigned i
 {
     object->ItemScrappedToMiscStatHandler::~ItemScrappedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2399,7 +2399,7 @@ void* ScalarDeletingDestructor(ItemsPickpocketedToMiscStatHandler* object, unsig
 {
     object->ItemsPickpocketedToMiscStatHandler::~ItemsPickpocketedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2432,7 +2432,7 @@ void* ScalarDeletingDestructor(ItemsStolenToMiscStatHandler* object, unsigned in
 {
     object->ItemsStolenToMiscStatHandler::~ItemsStolenToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2465,7 +2465,7 @@ void* ScalarDeletingDestructor(JunkItemFoundStatHandler* object, unsigned int fl
 {
     object->JunkItemFoundStatHandler::~JunkItemFoundStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2498,7 +2498,7 @@ void* ScalarDeletingDestructor(LevelIncreaseToMiscStatHandler* object, unsigned 
 {
     object->LevelIncreaseToMiscStatHandler::~LevelIncreaseToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2531,7 +2531,7 @@ void* ScalarDeletingDestructor(LocationDiscoveryMiscStatHandler* object, unsigne
 {
     object->LocationDiscoveryMiscStatHandler::~LocationDiscoveryMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2564,7 +2564,7 @@ void* ScalarDeletingDestructor(MineDisarmedToMiscStatHandler* object, unsigned i
 {
     object->MineDisarmedToMiscStatHandler::~MineDisarmedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2597,7 +2597,7 @@ void* ScalarDeletingDestructor(MysteriousStrangerToMiscStatHandler* object, unsi
 {
     object->MysteriousStrangerToMiscStatHandler::~MysteriousStrangerToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2630,7 +2630,7 @@ void* ScalarDeletingDestructor(ObjectiveStateToMiscStatHandler* object, unsigned
 {
     object->ObjectiveStateToMiscStatHandler::~ObjectiveStateToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2663,7 +2663,7 @@ void* ScalarDeletingDestructor(PlayerAddictedToMiscStatHandler* object, unsigned
 {
     object->PlayerAddictedToMiscStatHandler::~PlayerAddictedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2696,7 +2696,7 @@ void* ScalarDeletingDestructor(QuestStatusToMiscStatHandler* object, unsigned in
 {
     object->QuestStatusToMiscStatHandler::~QuestStatusToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2729,7 +2729,7 @@ void* ScalarDeletingDestructor(SpeechChallengeSucceededStatHandler* object, unsi
 {
     object->SpeechChallengeSucceededStatHandler::~SpeechChallengeSucceededStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2762,7 +2762,7 @@ void* ScalarDeletingDestructor(TerminalsHackedToMiscStatHandler* object, unsigne
 {
     object->TerminalsHackedToMiscStatHandler::~TerminalsHackedToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2795,7 +2795,7 @@ void* ScalarDeletingDestructor(TrespassToMiscStatHandler* object, unsigned int f
 {
     object->TrespassToMiscStatHandler::~TrespassToMiscStatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

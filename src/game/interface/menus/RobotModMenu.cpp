@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BlockPool.h"
 #include "shared/BucketNode.h"
@@ -6320,7 +6321,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ActorCPMEvent>* object, unsigned int
 {
     object->BSTEventSink<ActorCPMEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6334,7 +6335,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BuildABot(OwnedObject* object, u
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6345,7 +6346,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_RobotModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -6380,7 +6381,7 @@ void* ScalarDeletingDestructor(BaseBotConfirmCallback* object, unsigned int flag
 {
     object->BaseBotConfirmCallback::~BaseBotConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6414,7 +6415,7 @@ FavoriteMissingComponentsConfirmCallback* FavoriteMissingComponentsConfirmCallba
     BSTArrayHeapAllocator_dtor(&self->queue);
     self->vptr = ExamineConfirmMenu_ICallback_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

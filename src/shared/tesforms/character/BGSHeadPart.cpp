@@ -30,7 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140566000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
@@ -1007,7 +1007,7 @@ BGSHeadPartFormFactory* ConcreteObjectFormFactory_BGSHeadPart_ScalarDeletingDest
     IFormFactory_UnregisterFormFactory(0xf);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1023,7 +1023,7 @@ void* BGSHeadPart_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSHeadPart_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1038,7 +1038,7 @@ void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
     TESModel_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1072,7 +1072,7 @@ public:
 // Allocates and constructs a new BGSHeadPart.
 TESForm* BGSHeadPartFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x178, 0, false);  // sizeof(BGSHeadPart)
+    void* memory = operator new(0x178);  // sizeof(BGSHeadPart)
     if (memory) {
         return static_cast<BGSHeadPart*>(memory)->BGSHeadPart_ctor();
     }

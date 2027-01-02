@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace Umbra {
 class GateStateVector;
@@ -49,7 +50,7 @@ void BSPrecomputedVisibility_DoorStateData_Update_Umbra_Tome(uint8_t *apUmbraObj
         if (BSPrecomputedVisibility_DoorStateData_pDoors == (uint8_t *)0x0) {
             uidoorsize = Umbra_Tome_getGateStateSize(apUmbraObject);
             v5 = ((uint8_t *)(MemoryManager::Instance().Allocate(uidoorsize, 0x20, true)));
-            v6 = ((uint8_t *)(MemoryManager::Instance().Allocate(8, 0, false)));
+            v6 = ((uint8_t *)(operator new(8)));
             if (v6 != (uint8_t *)0x0) {
                 BSPrecomputedVisibility_DoorStateData_pDoors = (uint8_t *)Umbra_GateStateVector_ctor(v6,v5,uidoorsize,0);
             }

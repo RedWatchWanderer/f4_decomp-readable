@@ -1,7 +1,7 @@
 // Functions of game/magic/SlowTimeEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -630,7 +630,7 @@ void* ScalarDeletingDestructor(SlowTimeEffect* object, unsigned int flags)
 {
     SlowTimeEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

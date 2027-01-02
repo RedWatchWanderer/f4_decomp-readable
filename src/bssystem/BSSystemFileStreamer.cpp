@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <Windows.h>
 #include <emmintrin.h>
 #include "BSFixedString.h"
@@ -1016,7 +1017,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_uint(BSTScatterTableBase* conta
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2403,7 +2404,7 @@ void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
             ++entry;
         }
         entry = table->buckets;
-        MemoryManager::Instance().Deallocate(entry, false);
+        ourFree(entry);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -2454,7 +2455,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2481,7 +2482,7 @@ namespace BSSystemFileStreamer
 		{
 			this->StreamerThread::~StreamerThread();
 			if (flags & 1) {
-				MemoryManager::Instance().Deallocate(this, false);
+				operator delete(this);
 			}
 			return this;
 		}
@@ -2494,7 +2495,7 @@ namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dt
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSSystemFileStreamer
@@ -2554,7 +2555,7 @@ void* ScalarDeletingDestructor(BSSystemFileStreamer::Streamer* object, unsigned 
 {
     BSSystemFileStreamer_Streamer_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2582,7 +2583,7 @@ namespace BSSystemFileStreamer
 		{
 			this->StreamerThread::~StreamerThread();
 			if (flags & 1) {
-				MemoryManager::Instance().Deallocate(this, false);
+				operator delete(this);
 			}
 			return this;
 		}

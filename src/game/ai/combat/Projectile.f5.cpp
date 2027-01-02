@@ -15,7 +15,7 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -498,12 +498,6 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
 
 // @f4 0x140fcb850  game/ai/combat/Projectile.cpp:1599
 namespace ns_Projectile_Init3D {
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140fcb850 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,

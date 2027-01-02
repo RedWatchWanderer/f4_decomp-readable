@@ -7,7 +7,7 @@
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiCamera.h"
 
 // @f4 0x140678580  shared/facegen/BSFaceGenManager.cpp:277
@@ -124,5 +124,5 @@ BSFaceGenManager::BSFaceGenManager()
     _InterlockedIncrement(&OwnCustomizationData.uiRefCount);
     MemoryContext context(77);
     size_t size = BSFaceGenUtils_QCustomizationBufferSize();
-    pCustomizationBuffer = MemoryManager::Instance().Allocate(size, 16, true);
+    pCustomizationBuffer = ourMemalign(16, size);
 }

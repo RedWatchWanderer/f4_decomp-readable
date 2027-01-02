@@ -41,7 +41,7 @@
 #include "types/NiPathInterpolator.h"
 #include "layout/NiPointer_NiFloatData.h"
 #include "layout/NiPointer_NiPosData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c21070  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:761
 namespace ns_NiPathInterpolator_CreateClone {
@@ -118,7 +118,7 @@ NiPathInterpolator* NiPathInterpolator_CreateClone(NiPathInterpolator* self, voi
     AllocationContextScope_141c21070 scope;
     scope.Enter(0x74);
 
-    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);
+    NiPathInterpolator* clone = (NiPathInterpolator*)operator new(0x78);
     if (clone != 0)
     {
         NiKeyBasedInterpolator_ctor(clone);
@@ -1778,7 +1778,7 @@ void* NiPathInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPathInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1794,7 +1794,7 @@ void* NiPosData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPosData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

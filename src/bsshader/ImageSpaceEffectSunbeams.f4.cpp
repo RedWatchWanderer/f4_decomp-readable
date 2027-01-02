@@ -4,7 +4,7 @@
 #include <new>
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 
 // @f4 0x142870f10  bsshader/ImageSpaceEffectSunbeams.cpp:35
@@ -18,9 +18,6 @@ public:
     unsigned iFilterMode, iClampMode;
     bool AcquiredTarget;
     ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
@@ -28,9 +25,6 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     ImageSpaceShaderParam();
     void ResizeConstantGroup(int aiVSize, int aiPSize);
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 template<class T> struct NiTPrimitiveArray {

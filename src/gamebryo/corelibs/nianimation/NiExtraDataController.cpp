@@ -7,7 +7,7 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
@@ -742,7 +742,7 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,10 +1,7 @@
 #include "f4_common.h"
 #include <map>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
-// The engine routes global new/delete to its MemoryManager in this unit.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 namespace BSPlatform {
     class BSAsyncRequestBase;

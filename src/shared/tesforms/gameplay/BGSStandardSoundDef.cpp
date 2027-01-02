@@ -14,7 +14,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/BGSStandardSoundDef.h"
 #include "enums/BSCRC32.h"
 
@@ -561,7 +561,7 @@ class BGSSoundDescriptor;
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator interface for a record type.
@@ -600,7 +600,7 @@ IBSTCreator<BGSSoundDescriptor>* StandardSoundDefCreator_ScalarDeletingDestructo
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -624,7 +624,7 @@ IBSTCreator<BGSSoundDescriptor>* BSTDerivedCreator_BGSStandardSoundDef_ScalarDel
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -635,7 +635,7 @@ namespace ns_BGSStandardSoundDef_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class BGSStandardSoundDef
@@ -667,7 +667,7 @@ void* BSISoundDescriptor_BSIPlaybackCharacteristics_scalar_deleting_dtor(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -690,7 +690,7 @@ void* BGSStandardSoundDef_SoundPlaybackCharacteristics_scalar_deleting_dtor(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -800,7 +800,7 @@ BGSStandardSoundDef* BSTDerivedCreator<BGSStandardSoundDef, BGSSoundDescriptor>:
     const int initialized = 2;
 
     const size_t objectSize = 0x58;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSStandardSoundDef_ctor(storage);
     }

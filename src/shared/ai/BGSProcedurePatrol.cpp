@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -860,7 +861,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
     unsigned flyState = (ractor->nFlyState >> 14) & 7;
     if (flyState != 0 && flyState != 5)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x160, 0, false);
+        void* mem = operator new(0x160);
         PathingRequestFly* fly;
         if (mem != nullptr)
         {
@@ -888,7 +889,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
     }
     else
     {
-        void* mem = MemoryManager::Instance().Allocate(0x140, 0, false);
+        void* mem = operator new(0x140);
         PathingRequest* request;
         if (mem != nullptr)
             request = (PathingRequest*)PathingRequest_ctor(mem);
@@ -2471,7 +2472,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedurePatrol_BSTCreateFactory
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2488,7 +2489,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePatrol(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2504,7 +2505,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedurePatrolParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2520,7 +2521,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePatrolExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2544,7 +2545,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedurePatrol_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2568,7 +2569,7 @@ void* BGSProcedurePatrol::BGSProcedurePatrol_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedurePatrol::~BGSProcedurePatrol();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2583,7 +2584,7 @@ void* BGSProcedurePatrolExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedurePatrolExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2598,7 +2599,7 @@ void* BSPathingLocation_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

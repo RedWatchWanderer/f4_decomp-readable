@@ -22,6 +22,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14147f7e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -570,7 +571,7 @@ CachedErrorMessageImpl_231741e1* CachedErrorMessageImpl_231741e1::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -594,7 +595,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_4c3a9600(uint32_
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -616,7 +617,7 @@ Cls* Cls::std_Func_impl_scalar_deleting_dtor_lambda_4d6e63e2(int flags)
 {
     vtbl = &std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -631,7 +632,7 @@ void* GameScript_WaitEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_WaitEventHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

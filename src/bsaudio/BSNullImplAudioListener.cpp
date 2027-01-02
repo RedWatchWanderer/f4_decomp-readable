@@ -1,7 +1,7 @@
 // Functions of bsaudio/BSNullImplAudioListener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -168,7 +168,7 @@ void* ScalarDeletingDestructor(BSAudioListener* object, unsigned int flags)
 {
     object->BSAudioListener::~BSAudioListener();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -194,7 +194,7 @@ void* ScalarDeletingDestructor(BSNullImplAudioListener* object, unsigned int fla
 {
     object->BSNullImplAudioListener::~BSNullImplAudioListener();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

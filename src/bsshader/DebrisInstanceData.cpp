@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "shared/RefBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
@@ -392,7 +393,7 @@ NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateIns
         instance = m_instanceDataPool.Back();
         m_instanceDataPool.PopBack();
     } else {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(DebrisInstanceData), 0, false);
+        void* storage = operator new(sizeof(DebrisInstanceData));
         instance = storage ? NVFlex_DebrisInstanceData_ctor(storage) : 0;
     }
 
@@ -731,7 +732,7 @@ NiPointer_NVFlex_DebrisInstanceData* NiPointer_NVFlex_DebrisInstanceData_scalar_
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -746,7 +747,7 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NVFlex_DebrisInstanceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -7,12 +7,10 @@
 #include "BSScrapArray.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
-inline void* operator new(unsigned __int64 aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-inline void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 #include <new.h>
 #include "NiPointer.h"
 #include "SEX.h"

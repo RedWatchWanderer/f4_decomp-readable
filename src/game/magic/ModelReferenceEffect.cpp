@@ -14,7 +14,7 @@
 #include <stddef.h>
 #include "BSHandleRefObject.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "BSPointerHandle.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -1148,7 +1148,7 @@ void ModelReferenceEffect::DetachImpl()
     }
 
     char* pBuffer = LoadedDataSubBuffer.pBuffer;
-    MemoryManager::Instance().Deallocate(pBuffer, false);
+    operator delete[](pBuffer);
     LoadedDataSubBuffer.pBuffer = 0;
 }
 }   // namespace ns_ModelReferenceEffect_DetachImpl
@@ -1680,7 +1680,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
     }
 
     void* oldBuffer = *bufferSlot;
-    MemoryManager::Instance().Deallocate(oldBuffer, false);
+    operator delete[](oldBuffer);
     *bufferSlot = 0;
 }
 }   // namespace ns_ModelReferenceEffect_RestoreLoadedAnimationData
@@ -2030,7 +2030,7 @@ void* ConcreteTempEffectFactory_ModelReferenceEffect_9_scalar_deleting_dtor(Obje
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2048,7 +2048,7 @@ void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
 {
     ModelReferenceEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2060,7 +2060,7 @@ void ModelReferenceEffect_ctor(void*);
 
 void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(216, 0, false);
+    void* result = operator new(216);
     if (result != 0) {
         ModelReferenceEffect_ctor(result);
     }

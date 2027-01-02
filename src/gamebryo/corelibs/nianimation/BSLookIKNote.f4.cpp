@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "types/NiTextKey.h"
@@ -63,11 +63,7 @@ public:
 NiObject* BSLookIKNote::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSLookIKNote), 0, false);
-    if (memory) {
-        return new (memory) BSLookIKNote;
-    }
-    return 0;
+    return new BSLookIKNote;
 }
 }   // namespace ns_BSLookIKNote_CreateObject
 

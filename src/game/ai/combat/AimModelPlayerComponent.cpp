@@ -29,7 +29,7 @@
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
 #include "NiPoint3A.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140843ce0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModelPlayerComponent_lambda_3917b636_operator_call {
@@ -879,7 +879,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_9
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -913,7 +913,7 @@ extern "C" ActorTarget* AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -965,7 +965,7 @@ void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apAr
     AimModel_Component_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

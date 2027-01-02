@@ -23,6 +23,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <utility>
 #include "shared/ArenaPage.h"
@@ -5830,7 +5831,7 @@ uint32_t BSTArray_ForEach_BuildABot_ModTreeNode(ItemArray* items)
         if (item)
         {
             BuildABot_ModTreeNode_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         }
     }
     return BSContainer::Continue;
@@ -9040,7 +9041,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_BSGeometry(Fun
         if (abFreeMemory)
         {
             BSTScatterTableEntry* memory = pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             uiSize = 0;
             pTable = 0;
         }
@@ -10064,7 +10065,7 @@ int BSContainer_ArrayElementDeleter_BuildABot_ModTreeNode_operator_call(void* ap
     if (apThing != 0)
     {
         BuildABot_ModTreeNode_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -10219,7 +10220,7 @@ int32_t BuildABot_ChangeRegistrationForTransformDelta::BuildABot_ChangeRegistrat
 // @f4 0x1409f3750
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSTScatterTableDefaultKVStorage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
@@ -10236,7 +10237,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_BuildABot(BSTScatterTableEntry* self, uint32_t flags) {
@@ -10263,7 +10264,7 @@ Cls* Cls::BSTScatterTableEntry_scalar_deleting_dtor_BGSMod_Attachment_Mod_BSTSet
 {
     pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10296,7 +10297,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSGeom
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -10328,7 +10329,7 @@ NiPointer* NiPointer_BSFadeNode_scalar_deleting_dtor(NiPointer* holder, uint32_t
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -10347,7 +10348,7 @@ extern "C" BSInputEventUser* BSInputEventSingleUser_scalar_deleting_dtor(BSInput
 {
     self->vtable = &BSInputEventUser_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -10369,7 +10370,7 @@ extern "C" InputHandler* BuildABot_InputHandler_scalar_deleting_dtor(InputHandle
     self->vtable = &BuildABot_InputHandler_vftable_BSInputEventReceiver;
     self->vtable10 = &BSInputEventUser_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -10384,7 +10385,7 @@ void* BuildABot_ModTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BuildABot_ModTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11931,7 +11932,7 @@ void atexit_BuildABot_spInputLayer()
     void* value = BuildABot_spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            MemoryManager::Instance().Deallocate(value, false);
+            operator delete(value);
         }
     }
 }

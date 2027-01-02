@@ -9,6 +9,7 @@
 #include <atomic>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include "shared/EffectItemData.h"
@@ -886,7 +887,7 @@ void MagicItem_Copy(MagicItem* owner, Source* apCopy)
     MagicItem_RemoveAllEffects(owner);
 
     for (uint32_t i = 0; i < apCopy->count; ++i) {
-        void* item = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* item = operator new(0x28);
         if (item) {
             void* element = apCopy->elements[i];
             item = EffectItem_ctor(item, element);
@@ -1283,7 +1284,7 @@ void MagicItem::Preload()
 
             void* pavEffectSetting = MagicItem_GetAVEffect(this);
 
-            void* memory = MemoryManager::Instance().Allocate(0xf0, 0, false);
+            void* memory = operator new(0xf0);
             QueuedFile* queuedFile;
             if (memory != nullptr)
                 queuedFile = (QueuedFile*)QueuedMagicItem_ctor(memory, this, pavEffectSetting);
@@ -1995,7 +1996,7 @@ void MagicItem::RemoveAllEffects()
         if (effect)
         {
             EffectItem_dtor(effect);
-            MemoryManager::Instance().Deallocate(effect, false);
+            operator delete(effect);
         }
     }
     listOfEffects.Clear();
@@ -3488,7 +3489,7 @@ struct LazyObjectOwnereb500
 NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
+		void* memory = operator new(0xe0);
 		IOTask* object = memory ? AnimationSystemUtils_TESModelAndAnimationHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -3591,7 +3592,7 @@ void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(T
         delete reinterpret_cast<IOTask*>(p);
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3678,7 +3679,7 @@ void* EffectItem_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     EffectItem_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3695,7 +3696,7 @@ MagicItemTraversalFunctor* FindEqualsFunctor_scalar_deleting_dtor(MagicItemTrave
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3713,7 +3714,7 @@ MagicItemTraversalFunctor* FindNonExcludedDeliveryFunctor_scalar_deleting_dtor(M
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3731,7 +3732,7 @@ MagicItemTraversalFunctor* GetCostliestEffectFunctor_scalar_deleting_dtor(MagicI
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3746,7 +3747,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2(vo
 {
     BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3763,7 +3764,7 @@ MagicItemTraversalFunctor* LargestAreaFunctor_scalar_deleting_dtor(MagicItemTrav
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3781,7 +3782,7 @@ MagicItemTraversalFunctor* LongestDurationFunctor_scalar_deleting_dtor(MagicItem
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3801,7 +3802,7 @@ void* MagicItem::MagicItem_scalar_deleting_dtor(unsigned int flags)
 {
     MagicItem_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3818,7 +3819,7 @@ MagicItemTraversalFunctor* MagicItemFindFunctor_scalar_deleting_dtor(MagicItemTr
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3836,7 +3837,7 @@ MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_dtor(Magi
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3850,7 +3851,7 @@ MagicItemTraversalFunctor* MagicItemTraversalFunctor_scalar_deleting_dtor(MagicI
     functor->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(functor, false);
+        operator delete(functor);
     }
     return functor;
 }
@@ -3864,7 +3865,7 @@ void* BSModelDB_QueuedHandles_scalar_deleting_dtor(void* object, unsigned int fl
 {
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3879,7 +3880,7 @@ void BSModelDB_QueuedHandles_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* QueuedMagicItem_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3911,7 +3912,7 @@ extern "C" TESModelAndAnimationHandles* AnimationSystemUtils_TESModelAndAnimatio
     self->vtable60 = &TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3939,7 +3940,7 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
     object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

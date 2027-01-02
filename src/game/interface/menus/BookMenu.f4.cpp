@@ -41,7 +41,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/BSResource.h"
 #include "enums/PipboyManager_LOWER_REASON.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141257720  game/interface/menus/BookMenu.cpp:201
 namespace ns_BookMenu_ctor {
@@ -806,11 +806,11 @@ void BookMenu::SetBookText()
     if (BookMenu_pTextExtra) {
         BookMenu_pTextExtra->ReplaceTagsInString(BookMenu_strBookText);
         length = BookMenu_strBookText.GetLength();
-        pcBookTextA = static_cast<char*>(MemoryManager::Instance().Allocate(length + 1, 0, false));
+        pcBookTextA = static_cast<char*>(operator new[](length + 1));
         strcpy_s(pcBookTextA, length + 1, BookMenu_strBookText.c_str());
     } else {
         length = BookMenu_strBookText.GetLength();
-        pcBookTextA = static_cast<char*>(MemoryManager::Instance().Allocate(length + 1, 0, false));
+        pcBookTextA = static_cast<char*>(operator new[](length + 1));
         strcpy_s(pcBookTextA, length + 1, BookMenu_strBookText.c_str());
     }
     pcBookTextA[length] = 0;
@@ -820,7 +820,7 @@ void BookMenu::SetBookText()
         menuObj.Invoke("SetBookText", 0, params, 2);
         bBookInitialized = true;
     }
-    MemoryManager::Instance().Deallocate(pcBookTextA, false);
+    operator delete[](pcBookTextA);
 }
 }   // namespace ns_BookMenu_SetBookText
 #pragma pop_macro("SF_INLINE")

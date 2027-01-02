@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray_inst.h"
@@ -118,7 +118,7 @@ void BGSStoryManager_dtor(BGSStoryManager* apThis)
 	if (u582)
 	{
 	BSLog_dtor(u582);
-	MemoryManager::Instance().Deallocate((void*)u582, false);
+	operator delete((void*)u582);
 	}
 	BGSStoryManagerQuestFinder* p482 = apThis->pVisitor;
 	if (p482)
@@ -249,9 +249,6 @@ public:
   char *pWritePos, *pReadPos;
   bool bFolderExists, bFileOpen;
   unsigned char kLog[16];
-  static __forceinline void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 class BGSStoryManager {
 public:
@@ -1381,7 +1378,7 @@ BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* BSTScatterTableE
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1392,7 +1389,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTSetKeyValuePo
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTSetKeyValuePolicy(BSTScatterTableEntry* self, uint32_t flags) {
@@ -1412,7 +1409,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRegisteredStoryEvent(OwnedObj
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1428,7 +1425,7 @@ void* BGSStoryManager_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSStoryManager_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1472,7 +1469,7 @@ void* BGSStoryManagerQuestFinder_scalar_deleting_dtor(BGSStoryManagerQuestFinder
     BSTArrayHeapAllocator_dtor(&apArg1->CursorAncestry_pBuffer);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1513,7 +1510,7 @@ BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(BGSS
     visitor->CursorAncestry.Destroy();
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(visitor, false);
+        operator delete(visitor);
     }
 
     return visitor;
@@ -1530,7 +1527,7 @@ void* BSLog_scalar_deleting_dtor(void* object, uint32_t flags)
     BSLog_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

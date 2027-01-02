@@ -6,6 +6,7 @@
 #include "types/NiNode.h"
 #include "layout/NiPointer_NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140658b80  shared/sky/SkyObject.cpp:27
 namespace ns_SkyObject_ctor {
@@ -287,7 +288,7 @@ void* SkyObject::SkyObject_scalar_deleting_dtor(uint32_t flags)
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -1,16 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete[](void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 class SpellItem;
 class TESLevSpell;
@@ -24,14 +14,6 @@ public:
     {
         SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
 
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-        static void operator delete(void* memory)
-        {
-            MemoryManager::Instance().Deallocate(memory, false);
-        }
 
         SpellItem** pSpellsA;
         TESLevSpell** pLevSpellsA;

@@ -2,7 +2,7 @@
 #include "BSFixedString.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
@@ -65,9 +65,6 @@ public:
 
 
 
-// The game's global array operators, inlined.  src: symbol map (??_U, ??_V)
-inline void* operator new[](size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-inline void operator delete[](void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 // src: PC_PDB_2019
 class IPackageData {

@@ -3,6 +3,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/QUEST_TYPE.h"
 #include "types/BGSInstancedQuestObjective.h"
 #include "types/BGSQuestObjective.h"
@@ -49,9 +50,6 @@ public:
 static inline void *AllocateValue(unsigned __int64 size) {
   return MemoryManager::Instance().Allocate(size, 0, false);
 }
-static inline void FreeBlock(void *mem) {
-  MemoryManager::Instance().Deallocate(mem, false);
-}
 
 struct BSString {
   char *pString;
@@ -61,7 +59,7 @@ struct BSString {
   BSString(const char *text);
   ~BSString() {
     if (pString) {
-      FreeBlock(pString);
+      operator delete[](pString);
       pString = 0;
     }
   }

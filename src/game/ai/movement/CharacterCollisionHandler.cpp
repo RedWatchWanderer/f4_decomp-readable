@@ -1,6 +1,6 @@
 // Functions of game/ai/movement/CharacterCollisionHandler in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
@@ -208,7 +208,7 @@ void* CharacterCollisionHandler_scalar_deleting_dtor(CharacterCollisionHandler* 
     BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -225,7 +225,7 @@ char* bhkCharacterCollisionHandler_scalar_deleting_dtor(char* arg0, uint8_t arg1
     *reinterpret_cast<char**>(arg0) = bhkCharacterCollisionHandler_vftable;
     BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
     if ((arg1 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(arg0, false);
+        operator delete(arg0);
     }
     return arg0;
 }

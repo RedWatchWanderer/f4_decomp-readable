@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include <new>
 
@@ -126,7 +127,6 @@ public:
         Filters.set.Init();
     }
     bool Load(const BSStorage &aStorage, unsigned short ausLoadVersion);
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 }

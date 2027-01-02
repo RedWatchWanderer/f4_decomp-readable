@@ -6,7 +6,7 @@
 #include <typeinfo>
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSInstanceNamingRulesForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140049fc0  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:27
 namespace ns_BGSInstanceNamingRulesForm_ctor {
@@ -104,7 +104,7 @@ BaseFormComponent* BGSInstanceNamingRulesForm_scalar_deleting_dtor(BaseFormCompo
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

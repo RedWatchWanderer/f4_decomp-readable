@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSDialogueBranch.h"
@@ -37,9 +37,6 @@ template <class T> struct SArray : ArrayData {
 };
 
 struct TupleArray : SArray<unsigned> {
-    static void operator delete(void *mem) {
-        MemoryManager::Instance().Deallocate(mem, false);
-    }
 };
 
 struct WaitEntry { unsigned key; unsigned pad; TupleArray *value; WaitEntry *next; };

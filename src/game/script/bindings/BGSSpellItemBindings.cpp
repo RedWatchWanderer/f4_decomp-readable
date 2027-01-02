@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <utility>
@@ -495,9 +496,6 @@ struct SpellNative {
     bool isStatic, isTasklet, isLatent;
     unsigned userFlags;
     const char* documentation;
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*);
 };
 struct CastNative : SpellNative {
@@ -949,7 +947,7 @@ CastFunctorFactory* CastFunctorFactory_ScalarDeletingDestructor(CastFunctorFacto
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -964,7 +962,7 @@ void* BSScript_NativeFunction0_SpellItem_bool_scalar_deleting_dtor(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -979,7 +977,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_SpellItem_bool(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -997,7 +995,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_SpellItem(void* object, uint
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1012,7 +1010,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_SpellItem(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1027,7 +1025,7 @@ void* BSScript_NativeLatentFunction3_scalar_deleting_dtor_SpellItem(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1058,7 +1056,7 @@ CastFunctor* CastFunctor::GameScript_CastFunctor_scalar_deleting_dtor(uint32_t f
     GameScript_DelayFunctor_dtor();
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1313,8 +1311,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 

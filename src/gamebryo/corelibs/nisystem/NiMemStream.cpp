@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nisystem/NiMemStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -308,7 +308,7 @@ void* DeleteNiMemStream(NiMemStream* stream, uint32_t flags) {
     }
     NiBinaryStream_dtor(stream);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(stream, false);
+        operator delete(stream);
     }
     return stream;
 }

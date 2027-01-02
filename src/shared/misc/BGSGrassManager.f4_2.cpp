@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
@@ -148,8 +148,7 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL &arCell) {
     if (shape) {
       CellGrassData *record = arCell.GetGrassData(shape);
       if (!record) {
-        record = new (MemoryManager::Instance().Allocate(
-            sizeof(CellGrassData), 0, false)) CellGrassData;
+        record = new (operator new(sizeof(CellGrassData))) CellGrassData;
         record->pTriShape = shape;
         record->uiGrassTypeKey = uitypekey;
         BSFixedString_operator_assign(&record->GrassModelKey, grassName);

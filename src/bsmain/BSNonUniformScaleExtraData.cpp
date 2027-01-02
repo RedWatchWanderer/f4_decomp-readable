@@ -1,6 +1,6 @@
 // Functions of bsmain/BSNonUniformScaleExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
 #include <intrin.h>
@@ -153,7 +153,7 @@ struct ScaleExtraData
 ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
 {
     ScaleExtraData* storage = static_cast<ScaleExtraData*>(
-        MemoryManager::Instance().Allocate(sizeof(ScaleExtraData), 0, false));
+        operator new(sizeof(ScaleExtraData)));
     ScaleExtraData* extra = storage ? storage->Initialize() : 0;
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
@@ -229,7 +229,7 @@ void* BSNonUniformScaleExtraData::BSNonUniformScaleExtraData_scalar_deleting_dto
 {
 	this->BSNonUniformScaleExtraData::~BSNonUniformScaleExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

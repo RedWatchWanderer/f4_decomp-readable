@@ -24,7 +24,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CELL_LOAD_DATA.h"
 #include "BSTObjectArena.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140391390  shared/tesforms/world/ExteriorCellLoader.cpp:81
 namespace ns_CellLoaderTask_ctor_int {
@@ -604,8 +604,6 @@ public:
     CellLoaderTask(ExteriorCellLoader *, int, int, TESWorldSpace *, bool, IO_TASK_PRIORITY, bool);
     CellLoaderTask(ExteriorCellLoader *, TESObjectCELL *, bool, IO_TASK_PRIORITY);
     virtual ~CellLoaderTask();
-    static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
-    static void operator delete(void *memory) { MemoryManager::Instance().Deallocate(memory, false); }
     CELL_LOAD_DATA CellData;
     ExteriorCellLoader *pLoader;
     NiPointer<QueuedFile> spAuxLoadTask;

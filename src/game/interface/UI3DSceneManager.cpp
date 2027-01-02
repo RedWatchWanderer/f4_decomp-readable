@@ -7,7 +7,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -79,9 +79,6 @@ public:
       pNext->DeleteChildren();
     delete pNext;
     pNext = 0;
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 class BSCullingProcess {
@@ -1259,7 +1256,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
-        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
+        operator delete((uint8_t*)t0);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -1382,7 +1379,7 @@ namespace ns_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {
 struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageSpaceModifierInstance* self, uint32_t flags) {
@@ -1423,7 +1420,7 @@ MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFla
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

@@ -10,7 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshTriangle.h"
@@ -148,10 +148,6 @@ public:
 class PathingRequest : public BSPathingRequest {
 public:
   PathingRequest(const PathingRequest &);
-  // Allocation failure skips construction.
-  static void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
 };
 static_assert(sizeof(PathingRequest) == 0x140, "request size");
 class PathingRequestLOS : public PathingRequest {};

@@ -37,6 +37,7 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiObject.h"
@@ -2664,7 +2665,7 @@ template <class T>
 inline void DestroyActorAllocation(T* allocation)
 {
     allocation->~T();
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete(allocation);
 }
 
 // src: reasoned name based on the saved thread allocation context.

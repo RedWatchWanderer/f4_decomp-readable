@@ -33,6 +33,7 @@
 #include "shared/PolymorphicObject.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "shared/TESCondition.h"
 #include "fields/BGSPerk.h"
@@ -902,7 +903,7 @@ void BGSEntryPointPerkEntry::ClearData()
         while (--count >= 0)
             (--item)->~TESCondition();
 
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
     }
 
     if (pFunctionData)
@@ -4368,7 +4369,7 @@ void* DeleteConcreteFormFactoryOfBGSPerk(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(95);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4396,7 +4397,7 @@ ConcreteFormFactoryBase* ConcreteObjectFormFactory_BGSPerk_95_39_0_scalar_deleti
     IFormFactory_UnregisterFormFactory(0x5f);
     IFormFactory_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4413,7 +4414,7 @@ void* BGSAbilityPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4442,7 +4443,7 @@ BGSEntryPointPerkEntry_scalar_deleting_dtor::BGSEntryPointPerkEntry_scalar_delet
     BGSEntryPointPerkEntry_ClearData(this);
     vptr = BGSPerkEntry_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_BGSEntryPointPerkEntry_scalar_deleting_dtor
@@ -4457,7 +4458,7 @@ void* BGSPerk_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSPerk_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4474,7 +4475,7 @@ void* BGSPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4492,7 +4493,7 @@ void* BGSQuestPerkEntry_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4645,7 +4646,7 @@ public:
 // Allocates and constructs a new BGSPerk.
 TESForm* BGSPerkFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x98, 0, false);  // sizeof(BGSPerk)
+    void* memory = operator new(0x98);  // sizeof(BGSPerk)
     if (memory) {
         return static_cast<BGSPerk*>(memory)->BGSPerk_ctor();
     }

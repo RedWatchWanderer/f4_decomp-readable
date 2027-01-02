@@ -16,7 +16,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
@@ -1184,7 +1184,6 @@ class CombatBehaviorThread
 {
 public:
     ~CombatBehaviorThread();
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     void Ascend();
     void SetFailed(bool);
     bool CheckParent(const CombatBehaviorThread*) const;
@@ -1978,7 +1977,7 @@ void* ScalarDeletingDestructor(CombatBehaviorResource* object, unsigned int flag
 {
     CombatBehaviorResource_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

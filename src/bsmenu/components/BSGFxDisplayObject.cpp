@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSGFxFunctionBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14210cf40  bsmenu/components/BSGFxDisplayObject.cpp:34
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor {
@@ -1021,7 +1021,7 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
     value.Reset();
 
     if ((flags & 1) != 0)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
 
     return this;
 }

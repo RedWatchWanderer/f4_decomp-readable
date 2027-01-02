@@ -14,7 +14,7 @@
 #include <atomic>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTAtomicValue.h"
 #include "shared/Bucket.h"
 #include "shared/Ctrl.h"
@@ -1977,9 +1977,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -3335,15 +3332,11 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued collection and, when asked, returns its memory to the heap.
 QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_2(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_2
@@ -3357,7 +3350,7 @@ void* BSResource_EntryDB_BSTextureDB_DBTraits_scalar_deleting_dtor(void* apArg1,
     BSResource_EntryDB_BSTextureDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3378,7 +3371,7 @@ void* ITextureDB::ITextureDB_scalar_deleting_dtor(unsigned int flags)
 {
 	this->ITextureDB::~ITextureDB();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3399,7 +3392,7 @@ void* ITextureDB::BSTextureDB_NiTextureDBForwarded_scalar_deleting_dtor(unsigned
 {
 	this->ITextureDB::~ITextureDB();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3443,7 +3436,7 @@ QueuedHandles* BSTextureDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* pQu
     QueuedFile_dtor(pQueuedHandles);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(pQueuedHandles, false);
+        operator delete(pQueuedHandles);
     }
     return pQueuedHandles;
 }
@@ -4040,7 +4033,7 @@ void BSResource_EntryBase_ctor_uint(Result1*, unsigned __int64, unsigned int);
 
 Result1* BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint(void*, unsigned __int64 arID, unsigned int aInitialCtrl)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);

@@ -1,6 +1,6 @@
 // Functions of game/interface/menus/PipboyStatsMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -333,7 +333,7 @@ inline char* TakeText(BSStringT_char_1& text) {
 }
 inline void FreeText(char* data) {
     if (data) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete[](data);
     }
 }
 struct AllocationContext {
@@ -783,7 +783,7 @@ void* ScalarDeletingDestructor(PipboyStatsMenu* object, unsigned int flags)
 {
     object->PipboyStatsMenu::~PipboyStatsMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 
 extern const NiPoint3 NiPoint3_ZERO;
@@ -27,9 +27,6 @@ public:
     BSSimpleList* m_pkNext;
 
     BSSimpleList(const T& item) : m_item(item), m_pkNext(0) {}
-    static void* operator new(size_t n) {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
 
     void AddHead(const T& item, BSSimpleList* (*apAllocateFn)(T, void*), void* apArg);
 };

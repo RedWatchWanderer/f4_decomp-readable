@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nisystem/win32/NiSystemDesc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -18,7 +18,7 @@ struct TimingInfo
 
 void NiSystemDesc_InitSystemDesc()
 {
-    TimingInfo* info = (TimingInfo*)MemoryManager::Instance().Allocate(8, 0, false);
+    TimingInfo* info = (TimingInfo*)operator new(8);
     if (info)
     {
         SYSTEM_INFO sysInfo;
@@ -45,7 +45,7 @@ extern NiSystemDesc* NiSystemDesc_ms_pkSystemDesc;
 void NiSystemDesc_ShutdownSystemDesc()
 {
     void* value = NiSystemDesc_ms_pkSystemDesc;
-    MemoryManager::Instance().Deallocate(value, false);
+    operator delete(value);
 }
 
 // @f4 0x141b40200  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:35

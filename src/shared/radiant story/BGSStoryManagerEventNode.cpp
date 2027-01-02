@@ -4,7 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "BSTSingletonImplicit.h"
 
@@ -305,7 +305,7 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerEventNode(void* object, uint32_t
     IFormFactory_UnregisterFormFactory(118);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -330,7 +330,7 @@ void *FactoryStub::ConstructStoryManagerEventNodeFactory(unsigned int mode)
     IFormFactory_dtor(this);
 
     if (mode & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -348,7 +348,7 @@ void* DeleteBGSStoryManagerEventNode(void* object, uint32_t flags) {
     BGSStoryManagerNodeBase_ClearData(object);
     BGSStoryManagerBranchNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -359,7 +359,7 @@ void BGSStoryManagerEventNode_ctor(void* object);
 
 void ConcreteFormFactory_BGSStoryManagerEventNode_118_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
+    void* memory = operator new(0x68);
     if (memory != NULL)
         BGSStoryManagerEventNode_ctor(memory);
 }

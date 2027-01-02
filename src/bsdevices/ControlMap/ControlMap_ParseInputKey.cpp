@@ -1,15 +1,11 @@
 #include "BSTArray.h"
 #include <stdio.h>
 #include <string>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern void std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(std::string *, size_t, size_t);
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-inline void operator delete(void *block) throw() {
-  MemoryManager::Instance().Deallocate(block, false);
-}
 
 namespace std {
 template <> inline void string::_Copy(size_t capacity, size_t oldLength) {

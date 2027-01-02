@@ -8,7 +8,7 @@
 #include "NiPoint2.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
@@ -204,7 +204,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
         colors[7] = *apLeftColor;
     }
 
-    uint16_t* indices = static_cast<uint16_t*>(MemoryManager::Instance().Allocate(sizeof(Box_BSTestObjects_BSTestObjects_CreateBox), 0, false));
+    uint16_t* indices = static_cast<uint16_t*>(operator new[](sizeof(Box_BSTestObjects_BSTestObjects_CreateBox)));
     memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateBox));
 
     BSTriShape* ptrishape = IRendererResourceManager_pInstance->CreateTriShape(
@@ -373,7 +373,7 @@ BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const 
   }
 
   unsigned short *indices = static_cast<unsigned short *>(
-      MemoryManager::Instance().Allocate(sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox), 0, false));
+      operator new[](sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox)));
   memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateTexturedBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox));
   BSTriShape *ptrishape = IRendererResourceManager_pInstance->methods->createShape(
       IRendererResourceManager_pInstance, 12, 8, vertices, texcoords, apLeftColor || apRightColor ? colors : 0,

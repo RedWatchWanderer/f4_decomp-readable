@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "NiRefObject.h"
@@ -1494,8 +1494,6 @@ class TESObjectLIGH : public TESForm {
 
 class CombatInventoryItem {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pVtable;                   // 0x0
     unsigned int uiRefCount;         // 0x8

@@ -1,7 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiExtraData.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "f4_common.h"
 #include <new>
@@ -121,7 +121,6 @@ struct ElementArray
         if (index != 0xffffffff)
             new (&static_cast<CombinedElement*>(data)[index]) CombinedElement(value);
     }
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 struct ShapeData

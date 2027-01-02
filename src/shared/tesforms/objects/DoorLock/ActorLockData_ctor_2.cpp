@@ -7,12 +7,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
-
-// The game's array allocation goes to its heap.  src: reasoned
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
+#include "NewOverloads.h"
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {

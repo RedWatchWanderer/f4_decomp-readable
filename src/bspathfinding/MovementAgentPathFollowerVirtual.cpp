@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
@@ -1163,7 +1164,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementAgentPathFollowerVirtual
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1186,7 +1187,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1209,7 +1210,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1232,7 +1233,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerVirtual_M
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1245,7 +1246,7 @@ void* MovementAgentPathFollowerVirtual_scalar_deleting_dtor(void* apArg1, int ap
     MovementAgentPathFollowerVirtual_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1264,7 +1265,7 @@ MovementAgent* MovementAgentPathFollowerVirtual_ctor(void* memory);  // Movement
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+    void* memory = operator new(0x60);
     if (memory) {
         return MovementAgentPathFollowerVirtual_ctor(memory);
     }

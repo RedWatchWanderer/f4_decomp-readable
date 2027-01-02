@@ -35,6 +35,7 @@
 #include "BaseFormComponent.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <utility>
 #include "shared/BGSSaveLoadBuffer.h"
@@ -1800,7 +1801,7 @@ SceneNode* BSXFlags_ctor_int(void* storage, uint32_t type);
 
 SceneNode* TESObjectREFR_lambda_4a6cf03d_operator_call()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* storage = operator new(0x20);
     if (storage)
         return BSXFlags_ctor_int(storage, 2);
     return 0;
@@ -1815,7 +1816,7 @@ void* BSXFlags_ctor_int(void* object, uint32_t kind);
 // Allocates a 0x20-byte object from the memory manager and constructs it with kind 2.
 void* TESObjectREFR_lambda_4a6cf03d_helper_func_cdecl()
 {
-	void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+	void* memory = operator new(0x20);
 	if (memory)
 		return BSXFlags_ctor_int(memory, 2);
 	return NULL;
@@ -5722,7 +5723,7 @@ BSXFlags* BSXFlags_ctor(void* storage);
 
 BSXFlags* TESObjectREFR_lambda_be24b7a4_operator_call()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* storage = operator new(0x20);
     return storage ? BSXFlags_ctor(storage) : 0;
 }
 }   // namespace ns_TESObjectREFR_lambda_be24b7a4_operator_call
@@ -5739,7 +5740,7 @@ BSXFlags* TESObjectREFR_lambda_be24b7a4_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -17933,7 +17934,7 @@ void BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatt
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }

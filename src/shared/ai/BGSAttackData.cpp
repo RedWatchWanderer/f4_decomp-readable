@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
@@ -639,7 +640,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
 {
     switch (apFile->GetTESChunk()) {
     case CHUNK_ATKD: {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSAttackData), 0, false);
+        void* pMemory = operator new(sizeof(BGSAttackData));
         BGSAttackData* pData = pMemory ? ((BGSAttackData*)pMemory)->BGSAttackData_ctor() : 0;
         NiPointer<BGSAttackData> spattackData(pData);
         plastAttackData = pData;
@@ -1175,7 +1176,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEnt
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1204,7 +1205,7 @@ void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1237,7 +1238,7 @@ void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSReadWriteLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include <stdint.h>
@@ -345,11 +346,6 @@ class PathManagerImpl
 {
 public:
     ~PathManagerImpl() throw();
-
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     char pad00[0x60];
     void* Server_HaveWork;    // 0x60
@@ -1092,7 +1088,6 @@ class PathingTaskData
 {
 public:
     ~PathingTaskData();
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
     void Process();
     unsigned int uiRefCount;
@@ -2318,7 +2313,7 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             map->count = 0;
             map->buckets = 0;
         }
@@ -2370,7 +2365,7 @@ void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunc
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* released = map->buckets;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             map->count = 0;
             map->buckets = 0;
         }

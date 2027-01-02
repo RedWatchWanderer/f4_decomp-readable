@@ -186,7 +186,7 @@ public:
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 
 
@@ -761,7 +761,6 @@ struct QuestLogNode : public BSSimpleList<TESQuestStageItem*>
         m_item = apItem;
         m_pkNext = nullptr;
     }
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }   // Q14: throw(), so new tests the block for null before constructing, as the game does
     static void operator delete(void*) {}
 };
 

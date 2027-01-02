@@ -4,7 +4,7 @@
 #include <new>
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ConstructedObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -373,7 +373,7 @@ void* ScalarDeletingDestructor(AbsorbEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

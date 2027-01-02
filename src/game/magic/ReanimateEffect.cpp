@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
@@ -393,7 +394,7 @@ void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
 {
     CommandEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

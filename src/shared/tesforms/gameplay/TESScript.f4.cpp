@@ -8,7 +8,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "types/SCRIPT_HEADER.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404e29b0  shared/tesforms/gameplay/TESScript.cpp:1812
 namespace ns_Script_CompileAndRun {
@@ -97,7 +97,7 @@ template <class T>
 __forceinline void DeleteListNode(BSSimpleList<T>* apNode)
 {
     BSSimpleList_TESObjectREFR_RemoveAll(apNode, 0, 0);
-    MemoryManager::Instance().Deallocate(apNode, false);
+    operator delete(apNode);
 }
 
 template <class T>
@@ -136,7 +136,7 @@ template <class T>
 __forceinline void ListAddHead(BSSimpleList<T>& arList, const T& arItem)
 {
     if (arList.m_item) {
-        BSSimpleList<T>* pnode = (BSSimpleList<T>*)MemoryManager::Instance().Allocate(sizeof(BSSimpleList<T>), 0, false);
+        BSSimpleList<T>* pnode = (BSSimpleList<T>*)operator new(sizeof(BSSimpleList<T>));
         if (pnode) {
             pnode->m_item = arList.m_item;
             pnode->m_pkNext = 0;

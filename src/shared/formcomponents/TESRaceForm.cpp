@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140164c40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESRaceForm_lambda_3917b636_operator_call {
@@ -260,7 +260,7 @@ void* TESRaceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

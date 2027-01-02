@@ -1,7 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "havok_base.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSNonReentrantSpinLock.h"
 #include <new>
@@ -12,11 +12,6 @@
 #include "BSFixedString.h"
 
 namespace BSStringPool { class Entry; }
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 namespace BSJobs {
 class JobListLocal;

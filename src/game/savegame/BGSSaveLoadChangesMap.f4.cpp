@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
@@ -52,7 +53,7 @@ void BGSSaveLoadChangesMap::RemoveAllChanges() {
             --n;
             if (it->pNext) {
                 void* p = it->Value_UnloadedFormBuffer;
-                MemoryManager::Instance().Deallocate(p, false);
+                operator delete[](p);
                 it->Value_UnloadedFormBuffer = 0;
                 it->pNext = 0;
             }
@@ -668,7 +669,7 @@ class BGSFormChanges
 {
 public:
 	BGSFormChanges() : iChangeFlags(0), pBuffer(0) {}
-	static void Free(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+	static void Free(void* apMemory) { operator delete[](apMemory); }
 	void ReleaseBuffer()
 	{
 		Free(pBuffer);

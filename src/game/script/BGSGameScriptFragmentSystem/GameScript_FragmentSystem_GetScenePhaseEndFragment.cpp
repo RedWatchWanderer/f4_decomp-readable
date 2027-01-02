@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1412d6d40 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method and parameter names, layouts; the hash map's and scatter table's
@@ -12,12 +12,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global delete over the memory manager, its parameter)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (member, QString)
 struct BSStringPool

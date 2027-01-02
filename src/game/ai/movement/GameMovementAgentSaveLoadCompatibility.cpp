@@ -1,6 +1,6 @@
 // Functions of game/ai/movement/GameMovementAgentSaveLoadCompatibility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -240,7 +240,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -264,7 +264,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentKeepOffsetLo
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -287,7 +287,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -310,7 +310,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -333,7 +333,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -357,7 +357,7 @@ MovementAgentCreator* MovementAgentCreator::AutoRegisterMovementAgentCreator_sca
 {
     vtable = IBSTCreator_MovementAgent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -380,7 +380,7 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -403,7 +403,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentKeepOffsetLoad
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -418,7 +418,7 @@ void* DeleteMovementPlannerAgentHorseControlsLoadScrapper(void* object, uint32_t
     *static_cast<const void* const**>(object) = MovementPlannerAgentHorseControlsLoadScrapper_vftable;
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -434,7 +434,7 @@ void* DeleteMovementPlannerAgentKeepOffsetLoadScrapper(void* object, uint32_t fl
     *static_cast<const void* const**>(object) = MovementPlannerAgentKeepOffsetLoadScrapper_vftable;
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -458,7 +458,7 @@ extern const void* MovementPlannerAgentHorseControlsLoadScrapper_vftable[];
 MovementAgent* BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper()
 {
     MovementAgent* scrapper = static_cast<MovementAgent*>(
-        MemoryManager::Instance().Allocate(sizeof(MovementAgent), 0, false));
+        operator new(sizeof(MovementAgent)));
     if (scrapper)
     {
         MovementAgent_ctor(scrapper);
@@ -482,7 +482,7 @@ extern "C" MovementAgent* BSTDerivedCreator_Create_MovementPlannerAgentKeepOffse
 {
     MovementAgent* obj =
         static_cast<MovementAgent*>(
-            MemoryManager::Instance().Allocate(0x18, 0, false));
+            operator new(0x18));
     if (obj != nullptr) {
         MovementAgent_ctor(obj);
         obj->vtable = &MovementPlannerAgentKeepOffsetLoadScrapper_vftable;

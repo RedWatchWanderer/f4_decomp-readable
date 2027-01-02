@@ -22,6 +22,7 @@
 #include <emmintrin.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
@@ -2726,7 +2727,7 @@ void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamLoadGame_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2742,7 +2743,7 @@ void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamSaveGame_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2760,7 +2761,7 @@ BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* v
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(visitor, false);
+        operator delete(visitor);
     }
     return visitor;
 }
@@ -2777,7 +2778,7 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2794,7 +2795,7 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2812,7 +2813,7 @@ BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visit
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(visitor, false);
+        operator delete(visitor);
     }
     return visitor;
 }

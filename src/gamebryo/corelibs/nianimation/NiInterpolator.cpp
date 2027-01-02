@@ -29,7 +29,7 @@
 #include "types/NiObjectGroup.h"
 #include "types/NiControllerManager.h"
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c2bcc0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:234
 void NiObject_CopyMembers();
@@ -308,7 +308,7 @@ NiRefObject* NiRefObject::NiInterpolator_scalar_deleting_dtor(unsigned int a_fla
     this->NiRefObject::~NiRefObject();
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

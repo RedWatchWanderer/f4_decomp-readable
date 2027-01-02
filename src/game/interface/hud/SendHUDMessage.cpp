@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include "NiPoint3.h"
@@ -1189,7 +1189,7 @@ unsigned __int64 HUDData_ctor(unsigned __int64);
 
 Object* UIMessageDataFactory_CreateT_HUDData(Object* apThis)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	if (r1)
 	{
 	unsigned __int64 r2 = HUDData_ctor(r1);
@@ -1559,7 +1559,7 @@ void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1577,7 +1577,7 @@ extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }

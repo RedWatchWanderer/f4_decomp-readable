@@ -11,6 +11,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSKeyword.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402f3360  shared/tesforms/objects/BGSMod_Object.cpp:600
 class NiObject;
@@ -322,9 +323,6 @@ public:
 struct BGSTypedKeywordValue_4 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_4() : KeywordIndex(0xFFFF) {}
-    void* operator new[](size_t auiSize) {
-        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apForm) {
@@ -404,9 +402,6 @@ public:
 struct BGSTypedKeywordValue_5 {
     uint16_t KeywordIndex;
     __forceinline BGSTypedKeywordValue_5() : KeywordIndex(0xFFFF) {}
-    void* operator new[](size_t auiSize) {
-        return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apForm) {

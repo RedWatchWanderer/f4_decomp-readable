@@ -1,7 +1,7 @@
 // Functions of game/script/bindings/BGSMathBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -46,7 +46,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -481,7 +481,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_int_float(void* apArg1, int 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -503,7 +503,7 @@ CombatValueNode* CombatValueNode::BSScript_NativeFunction1_scalar_deleting_dtor_
 {
     BSScript_NF_util_NativeFunctionBase_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -518,7 +518,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSMathBindings(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -20,6 +20,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <cstdint>
 #include <BSTArray.h>
@@ -1629,7 +1630,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSProceduralGeomEvent>* object, unsi
 {
     object->BSTEventSink<BSProceduralGeomEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

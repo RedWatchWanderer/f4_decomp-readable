@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IBSTCreator.h"
 #include "types/AnimationBoneTransform.h"
 
@@ -44,6 +44,6 @@ template<>
 // src: PC_PDB_2019 0x1416b0b30
 IAnimationStanceData* BSTDerivedCreator<BoneStanceData, IAnimationStanceData>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BoneStanceData), 0, false);
+    void* storage = operator new(sizeof(BoneStanceData));
     return new (storage) BoneStanceData;
 }

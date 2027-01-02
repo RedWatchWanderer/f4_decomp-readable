@@ -13,7 +13,7 @@
 #include "Actor.h"
 #include <stdint.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/Collector.h"
@@ -1769,7 +1769,7 @@ void* ScalarDeletingDestructor(ActorMovementDeltaSmoothedChannel<Actor, float>* 
 {
     object->ActorMovementDeltaSmoothedChannel<Actor, float>::~ActorMovementDeltaSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1803,7 +1803,7 @@ void* ScalarDeletingDestructor(ActorSpeedSmoothedChannel<Actor, float>* object, 
 {
     object->ActorSpeedSmoothedChannel<Actor, float>::~ActorSpeedSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1837,7 +1837,7 @@ void* ScalarDeletingDestructor(ActorTurnDeltaSmoothedChannel<Actor, float>* obje
 {
     object->ActorTurnDeltaSmoothedChannel<Actor, float>::~ActorTurnDeltaSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1871,7 +1871,7 @@ void* ScalarDeletingDestructor(PlayerControllerXSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerXSmoothedChannel<Actor, float>::~PlayerControllerXSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1905,7 +1905,7 @@ void* ScalarDeletingDestructor(PlayerControllerYSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerYSmoothedChannel<Actor, float>::~PlayerControllerYSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1939,7 +1939,7 @@ void* ScalarDeletingDestructor(PlayerFirstSpeedSmoothedChannel<Actor, float>* ob
 {
     object->PlayerFirstSpeedSmoothedChannel<Actor, float>::~PlayerFirstSpeedSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1973,7 +1973,7 @@ void* ScalarDeletingDestructor(PlayerPitchDeltaSmoothedChannel<Actor, float>* ob
 {
     object->PlayerPitchDeltaSmoothedChannel<Actor, float>::~PlayerPitchDeltaSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

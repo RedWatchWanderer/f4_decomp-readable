@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1494,7 +1494,7 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
 {
     FleePackage_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

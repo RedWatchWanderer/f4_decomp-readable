@@ -41,6 +41,7 @@
 #include "layout/CombatState.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3331,7 +3332,7 @@ NiPointer_CombatThreat* NiPointer_CombatThreat_scalar_deleting_dtor(NiPointer_Co
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;

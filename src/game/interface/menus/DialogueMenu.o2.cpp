@@ -10,7 +10,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Setting.h"
 #include "shared/AllocatorStub.h"
@@ -794,7 +794,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingDialogue
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -809,7 +809,7 @@ void* BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAni
     BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

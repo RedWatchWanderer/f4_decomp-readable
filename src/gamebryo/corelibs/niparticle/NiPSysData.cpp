@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <atomic>
 #include <intrin.h>
@@ -51,7 +51,7 @@ struct ContextSave_NiPSysData_CreateClone
 NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysData_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysData), 0, false);
+	void* memory = operator new(sizeof(NiPSysData));
 	NiPSysData* clone;
 	if (memory) {
 		NiParticlesData_ctor(memory);
@@ -102,7 +102,7 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 // @f4 0x141c640b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_NiPSysData_CreateObject {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -201,7 +201,7 @@ struct NiPSysData
 void NiPSysData::Replace(unsigned __int64 pkParticleInfo)
 {
 	unsigned __int64 u902 = m_pkParticleInfo;
-	MemoryManager::Instance().Deallocate((void*)u902, false);
+	operator delete[]((void*)u902);
 	m_pkParticleInfo = pkParticleInfo;
 }
 }   // namespace ns_NiPSysData_Replace
@@ -452,7 +452,7 @@ NiPSysData* NiPSysData_scalar_deleting_dtor(NiPSysData* self, int flags)
     NiPSysData_dtor(self);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

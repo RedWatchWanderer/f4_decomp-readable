@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -1525,10 +1526,6 @@ void NiMatrix3_TransformVectors(uint8_t*, uint16_t, uint8_t*, uint8_t*);
 
 struct Point3Slot {
     float x, y, z;
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
@@ -1659,7 +1656,7 @@ bool FindEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_N
 // @f4 0x141bc89a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiGeometry {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_KillTable_NiGeometry(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
@@ -1830,7 +1827,7 @@ void BSTScatterTableBase_dtor_NiGeometry(BSTScatterTableBase* self)
             entries += 24;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1933,7 +1930,7 @@ BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* BSTScatterTableEntry_un
     pNext = 0;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1961,7 +1958,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry
 
@@ -1969,7 +1966,7 @@ void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t
 
 void BSTScatterTableHeapAllocator_Deallocate_NiGeometry(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 
 // @f4 0x141bc9370  bscore/BSTScatterTable.h:301
@@ -2405,7 +2402,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
     BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries = (BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist), 0, false);
+    BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist* entries = (BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_NiGeometry_VertexDist));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -2434,7 +2431,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiGeometry

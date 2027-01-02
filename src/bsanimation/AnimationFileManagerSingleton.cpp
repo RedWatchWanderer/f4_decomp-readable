@@ -12,7 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
@@ -2312,11 +2312,6 @@ public:
         BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = 0;
     }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     void* AnimationFileManagerSingleton_scalar_deleting_dtor(uint32_t flags);
 };
 
@@ -2345,7 +2340,7 @@ void* IAnimationClipLoaderSingleton::IAnimationClipLoaderSingleton_scalar_deleti
 {
 	this->IAnimationClipLoaderSingleton::~IAnimationClipLoaderSingleton();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2360,7 +2355,7 @@ void* LoadedIdleAnimData_scalar_deleting_dtor(void* apArg1, int apArg2)
     LoadedIdleAnimData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2374,7 +2369,7 @@ void* LoadingIdleAnimData_scalar_deleting_dtor(void* apArg1, int apArg2)
     LoadingIdleAnimData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

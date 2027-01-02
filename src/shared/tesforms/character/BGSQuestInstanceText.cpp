@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <string.h>
 #include <ctype.h>
@@ -630,7 +631,7 @@ struct InstanceDataParserFunc
         void* memory = ValueString_pString;
         if (memory)
         {
-            MemoryManager::Instance().Deallocate(memory, false);
+            operator delete[](memory);
         }
     }
 
@@ -1181,7 +1182,7 @@ void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 {
     void* buffer = object->ValueString_pString;
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete[](buffer);
         object->ValueString_pString = 0;
     }
 }

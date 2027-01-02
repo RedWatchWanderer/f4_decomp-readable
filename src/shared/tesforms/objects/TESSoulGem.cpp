@@ -10,7 +10,7 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/SOUL_LEVEL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14035b650  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -704,7 +704,7 @@ ConcreteFormFactory<TESSoulGem, 54>* ConcreteFormFactory_TESSoulGem_54_scalar_de
 {
     object->ConcreteFormFactory<TESSoulGem, 54>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -723,7 +723,7 @@ void* DeleteConcreteObjectFormFactoryOfTESSoulGem(void* object, uint32_t flags) 
     IFormFactory_UnregisterFormFactory(54);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -739,7 +739,7 @@ void* TESSoulGem_scalar_deleting_dtor(void* object, uint32_t flags)
     TESSoulGem_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -767,7 +767,7 @@ TESSoulGem* ConcreteFormFactory<TESSoulGem, static_cast<ENUM_FORM_ID>(54)>::DoCr
     const int initialized = 2;
 
     const size_t formSize = 0x178;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESSoulGem_ctor(storage);
     }

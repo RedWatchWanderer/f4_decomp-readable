@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "types/QueuedPromoteLargeReferencesTask.h"
@@ -41,7 +42,6 @@ public:
 
     static void* operator new(size_t, void* memory) { return memory; }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint32_t Add(const T& item)
     {

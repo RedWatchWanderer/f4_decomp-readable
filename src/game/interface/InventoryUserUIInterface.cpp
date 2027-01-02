@@ -14,6 +14,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include "shared/ArrayCount.h"
 #include "shared/EntryManager.h"
@@ -3492,7 +3493,7 @@ static inline void ReleaseBString(BSStringT_char_1& str)
     char* data = str.pString;
     if (data != 0)
     {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete[](data);
         str.pString = 0;
     }
 }
@@ -7508,7 +7509,7 @@ BGSObjectInstanceT_TESObjectWEAP* BGSObjectInstanceT_TESObjectWEAP_scalar_deleti
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -7686,7 +7687,7 @@ public:
     ~BSStringT() {
         Char* buffer = pString;
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             pString = 0;
         }
     }

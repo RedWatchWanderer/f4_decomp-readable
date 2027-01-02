@@ -1,15 +1,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/BSGFxShaderFXTarget.h"
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, its parameter)
-inline void* operator new(size_t a_size)
-{
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}
 
 namespace BSStringPool
 {

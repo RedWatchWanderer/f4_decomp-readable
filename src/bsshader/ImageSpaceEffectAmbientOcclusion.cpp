@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/HandleOwner.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
@@ -141,7 +141,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffectAmbientOcclusion*, unsigned inde
 
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -153,9 +153,6 @@ struct ImageSpaceTexture {
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
     bool AcquiredTarget;
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size,0,false);
-    }
     ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
                      iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
 };
@@ -391,7 +388,7 @@ void* ImageSpaceEffectAmbientOcclusion_scalar_deleting_dtor(void* apArg1, int ap
     ImageSpaceEffectAmbientOcclusion_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

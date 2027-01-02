@@ -1,15 +1,9 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "types/BGSTerrainNode.h"
-
-// src: PDB 1.10.155 (operator new and its parameter)
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (enumeration, the enumerator the code sets)
 enum MEM_CONTEXT

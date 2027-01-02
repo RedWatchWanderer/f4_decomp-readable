@@ -6,6 +6,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiFrustum.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
@@ -116,9 +117,6 @@ public:
       DeleteThis();
   }
   void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 class BSMultiBoundShape : public NiRefObject {
   int kCullResult;

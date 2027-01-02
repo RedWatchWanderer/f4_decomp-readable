@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1997,7 +1998,7 @@ int IndexMapUpdater::NavMesh_lambda_5553ead6_operator_call(uint32_t aFormID, Ind
 {
     if (source && source->base.size > 0) {
         uint32_t id = aFormID;
-        IndexArray* copy = static_cast<IndexArray*>(MemoryManager::Instance().Allocate(sizeof(IndexArray), 0, false));
+        IndexArray* copy = static_cast<IndexArray*>(operator new(sizeof(IndexArray)));
         if (copy) {
             BSTArrayHeapAllocator_ctor(&copy->allocator);
             BSTArrayBase_ctor(&copy->base);
@@ -4394,7 +4395,7 @@ int Ref::Transformer_operator_call(NiPoint3* aVert)
 // @f4 0x140745d40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMesh {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NavMesh(void** self, uint32_t flags) {
@@ -4433,7 +4434,7 @@ NavMeshFormFactory* NavMeshFormFactory::ConcreteFormFactory_NavMesh_76_scalar_de
     IFormFactory_UnregisterFormFactory(76);
     IFormFactory_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4444,7 +4445,7 @@ namespace ns_NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor {
 struct NiPointer_BSNavmeshObstacleUndoData { BSNavmeshObstacleUndoData* m_pObject; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavmeshObstacleUndoData* self, uint32_t flags) {
@@ -4462,7 +4463,7 @@ void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavme
 // @f4 0x140745e70
 namespace ns_BSNavmeshClosedDoorInfo_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSNavmeshClosedDoorInfo_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4480,7 +4481,7 @@ void* BSNavmeshClosedDoorInfo_scalar_deleting_dtor(void** self, uint32_t flags) 
 // @f4 0x140745ee0
 namespace ns_BSNavmeshTriangleDoorPortal_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSNavmeshTriangleDoorPortal_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4504,7 +4505,7 @@ void* NavMesh_scalar_deleting_dtor(void* apArg1, int apArg2)
     NavMesh_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

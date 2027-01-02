@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include <algorithm>
@@ -74,7 +74,7 @@ void TESWeather::WeatherSoundList::FlushList()
     for (BSSimpleList<WeatherSound*>* pCurrentNode = this; pCurrentNode && pCurrentNode->m_item; pCurrentNode = pCurrentNode->m_pkNext)
     {
         WeatherSound* sound = pCurrentNode->m_item;
-        MemoryManager::Instance().Deallocate(sound, false);
+        operator delete(sound);
     }
     while (m_pkNext)
     {
@@ -84,7 +84,7 @@ void TESWeather::WeatherSoundList::FlushList()
         if (node)
         {
             BSSimpleList_TESWeather_WeatherSound_RemoveAll(node, 0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         m_pkNext = next;
     }
@@ -1400,7 +1400,7 @@ void BSSimpleList_TESWeather_WeatherSound_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESWeather_WeatherSound_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -1525,7 +1525,7 @@ Cls* Cls::BSSimpleList_TESWeather_WeatherSound_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESWeather_WeatherSound_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1555,7 +1555,7 @@ ConcreteFormFactory<TESWeather, 57>* ConcreteFormFactory_TESWeather_57_scalar_de
 {
     object->ConcreteFormFactory<TESWeather, 57>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1586,7 +1586,7 @@ ConcreteFormFactory<TESWeather, 57>* ConcreteObjectFormFactory_TESWeather_57_55_
 {
     object->ConcreteFormFactory<TESWeather, 57>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1603,7 +1603,7 @@ void* TESTexture1024_scalar_deleting_dtor(void* object, uint32_t flags)
     TESTexture_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1619,7 +1619,7 @@ void* TESWeather_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWeather_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1665,7 +1665,7 @@ void BSSimpleList_TESWeather_WeatherSound_ptr::BSSimpleList_TESWeather_WeatherSo
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESWeather_WeatherSound_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESWeather_WeatherSound_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESWeather_WeatherSound_ptr(item) : NULL;
         return;
     }
@@ -1704,7 +1704,7 @@ TESWeather* ConcreteFormFactory<TESWeather, static_cast<ENUM_FORM_ID>(57)>::DoCr
     const int initialized = 2;
 
     const size_t formSize = 0xfc8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESWeather_ctor(storage);
     }
@@ -1839,7 +1839,7 @@ void BSSimpleList_TESWeather_WeatherSound_ptr::BSSimpleList_TESWeather_WeatherSo
             if (detached)
             {
                 detached->BSSimpleList_TESWeather_WeatherSound_RemoveAll(0, 0);
-                MemoryManager::Instance().Deallocate(detached, false);
+                operator delete(detached);
             }
         }
         m_pkNext = pkSave;

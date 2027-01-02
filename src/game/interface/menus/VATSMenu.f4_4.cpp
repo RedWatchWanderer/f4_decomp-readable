@@ -12,7 +12,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "BSIntrusiveRefCounted.h"
@@ -263,8 +263,6 @@ public:
 class VATSCommand : public BSIntrusiveRefCounted {
 public:
   VATSCommand();
-  static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-  static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
   char pad004[0x108 - 4];
   float GetActionPointCost() const { return fActionPointCost; }
   void SetActionPointCost(float cost) { fActionPointCost = cost; }

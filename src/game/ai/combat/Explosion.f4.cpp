@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
@@ -828,10 +829,7 @@ static inline ObjectRefHandle GetRefHandle(TESObjectREFR* apRef) {
 }
 
 static inline ActorCause* CreateActorCause(Actor* apActor) {
-    void* pMem = MemoryManager::Instance().Allocate(sizeof(ActorCause), 0, false);
-    if (pMem)
-        return new (pMem) ActorCause(apActor);
-    return NULL;
+    return new ActorCause(apActor);
 }
 
 // src: PC_PDB_2019 0x140fab970
@@ -1278,8 +1276,6 @@ class NonActorMagicCaster : public ExtraMagicCaster
 public:
     NonActorMagicCaster(TESObjectREFR* ref) : pCasterObject(ref) {}
 
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* object) { MemoryManager::Instance().Deallocate(object, false); }
     virtual ~NonActorMagicCaster();
 
     TESObjectREFR* pCasterObject;  // 60
@@ -1856,7 +1852,6 @@ public:
     public:
         ExplosionTarget() : uiFlags(0), fHitFromExplosionSqrLen(FLT_MAX) {}
 
-        void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
         void operator delete(void* apMemory);
 
         bool GetFlag1() const { return (uiFlags & 1) != 0; }
@@ -1895,7 +1890,6 @@ struct ExplosionTargetNode : public BSSimpleList<Explosion::ExplosionTarget*> {
         m_pkNext = nullptr;
     }
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
 };
 

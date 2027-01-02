@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 #include <float.h>
@@ -2749,7 +2749,7 @@ void* ScalarDeletingDestructor(WeaponEnchantmentController* object, unsigned int
 {
     object->WeaponEnchantmentController::~WeaponEnchantmentController();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

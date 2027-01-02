@@ -12,7 +12,7 @@
 #include "shared/RefCountedObject.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14146c010  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:33
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -497,7 +497,7 @@ CachedErrorMessageImpl_4a19ab8e* CachedErrorMessageImpl_4a19ab8e::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -549,7 +549,7 @@ void* GameScript_TeleportEventHandler_scalar_deleting_dtor(TeleportEventHandler*
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

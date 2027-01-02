@@ -1,6 +1,7 @@
 // Functions of shared/distantterrain/BGSTerrainVisibilityData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -34,7 +35,7 @@ BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor(BGSTerrainVisibilityData
         return apThis;
     }
 
-    BSBitField* allocated = (BSBitField*)MemoryManager::Instance().Allocate(0x18, 0, false);
+    BSBitField* allocated = (BSBitField*)operator new(0x18);
     apThis->pVisData = allocated
         ? BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(allocated, apVisibilityData->pVisData)
         : allocated;
@@ -386,7 +387,7 @@ class BSBitFieldHeapAllocator;
 void BSBitFieldHeapAllocator_Deallocate(BSBitFieldHeapAllocator* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    operator delete[](lValue);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BSBitFieldHeapAllocator_Deallocate
@@ -407,7 +408,7 @@ void BSBitField_BSBitFieldHeapAllocator_DestroyArray(BSBitField_BSBitFieldHeapAl
 	if (apThis->uiArraySize > 1)
 	{
 	unsigned __int64 oldBuffer = apThis->pBuffer;
-	MemoryManager::Instance().Deallocate((void*)oldBuffer, false);
+	operator delete[]((void*)oldBuffer);
 	apThis->pBuffer = 0;
 	apThis->Data = 0;
 	}

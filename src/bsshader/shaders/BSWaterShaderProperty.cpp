@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -70,7 +71,7 @@ extern void BSShaderProperty_CopyMembers(BSWaterShaderProperty* source,
 // src: PDB 1.10.155 (name), allocates and copies a water shader property.
 BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* arCloneData)
 {
-    void* storage = MemoryManager::Instance().Allocate(0xc0, 0, false);
+    void* storage = operator new(0xc0);
     BSWaterShaderProperty* pprop = storage ? BSWaterShaderProperty_ctor(storage) : 0;
     BSShaderProperty_CopyMembers(this, pprop, arCloneData);
     pprop->waterFlags = waterFlags;
@@ -969,7 +970,7 @@ void* BSWaterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSWaterShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

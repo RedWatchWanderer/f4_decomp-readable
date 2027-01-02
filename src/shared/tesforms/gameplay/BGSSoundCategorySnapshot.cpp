@@ -19,6 +19,7 @@
 #include "TESFileContainer.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSSoundCategory.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
@@ -391,7 +392,7 @@ void BGSSoundCategorySnapshot_ClearData(BGSSoundCategorySnapshot* owner)
             ++entry;
         }
         entry = owner->table.buckets;
-        MemoryManager::Instance().Deallocate(entry, false);
+        ourFree(entry);
         owner->table.count = 0;
         owner->table.unk08 = 0;
         owner->table.buckets = 0;
@@ -829,7 +830,7 @@ BSTScatterTableEntry_BGSSoundCategory_ptr_float* BSTScatterTableEntry_scalar_del
 {
     self->pNext = 0;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -859,7 +860,7 @@ ConcreteFormFactory<BGSSoundCategorySnapshot, 152>* ConcreteFormFactory_BGSSound
 {
     object->ConcreteFormFactory<BGSSoundCategorySnapshot, 152>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -890,7 +891,7 @@ ConcreteFormFactory<BGSSoundCategorySnapshot, 152>* ConcreteObjectFormFactory_sc
 {
     object->ConcreteFormFactory<BGSSoundCategorySnapshot, 152>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -906,7 +907,7 @@ void TESForm_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSSoundCategorySnapshot_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -985,7 +986,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1402da510
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 

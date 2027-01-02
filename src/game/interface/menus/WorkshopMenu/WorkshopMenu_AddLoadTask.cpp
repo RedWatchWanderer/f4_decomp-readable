@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "shared/QueuedFile.h"
 
@@ -93,7 +94,7 @@ void WorkshopMenu::AddLoadTask(WorkshopLoadTaskArray& arLoadTaskA, TESForm* apFo
     TESForm_SetTemporary(ptempRef);
     ptempRef->SetOwner(reinterpret_cast<WorkshopOwnerSource*>(pPlayer)->owner);
 
-    void* taskMemory = MemoryManager::Instance().Allocate(0xf8, 0, false);
+    void* taskMemory = operator new(0xf8);
     nsInventory3DManager::NewInventoryMenuItemLoadTask* task;
     if (taskMemory) {
         float scale = auiAvailableCount > 0 ? 0.0f : fWorkshopFadeOut3DAlpha_uValue_str;

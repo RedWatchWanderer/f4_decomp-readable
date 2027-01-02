@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BaseFormComponent.h"
@@ -19,10 +19,6 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "BSFixedString.h"
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 class BGSKeyword;
 class BGSOutfit;
 class BGSInventoryItem;

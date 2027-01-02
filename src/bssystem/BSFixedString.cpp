@@ -14,7 +14,7 @@
 #include "layout/BSFixedString.h"
 #include "layout/BSFixedStringCS.h"
 #include "layout/BSFixedStringWCS.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b41a60  bssystem/BSFixedString.cpp:888
 // Does nothing (an empty override or callback).
@@ -2027,7 +2027,7 @@ void BSStringPool_Entry_Free(Entry* apEntry)
             BSStringPool_Entry_GetLength((Entry*)apEntry->uiLengthOrPtr);
         (void)apEntry->uiFlags;
     }
-    MemoryManager::Instance().Deallocate(apEntry, false);
+    ourFree(apEntry);
 }
 }   // namespace ns_BSStringPool_Entry_Free
 
@@ -2977,7 +2977,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSStringPool_IterationCallback_scalar_deleting_dtor(void** self, uint32_t flags) {

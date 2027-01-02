@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
@@ -717,7 +718,7 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
                 }
 
                 Item* pSelectedItem = (*pItems)[uiSelectedItem];
-                void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSObjectInstanceExtra), 0, false);
+                void* pMemory = operator new(sizeof(BGSObjectInstanceExtra));
                 if (pMemory)
                 {
                     BGSObjectInstanceExtra* pExtra = new (pMemory) BGSObjectInstanceExtra(pSelectedItem, &arObject, apInstanceFilter);

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <type_traits>
@@ -381,7 +382,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
     if (*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10) {
         t11 = *l88;
-        MemoryManager::Instance().Deallocate((uint8_t*)t11, false);
+        operator delete((uint8_t*)t11);
         v0 = (uint8_t*)t11;
     } else {
         v0 = jsoncpp3;
@@ -393,7 +394,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     *l60 = (uint64_t)Json_FastWriter_vftable;
     if (t12 >= (uint64_t)0x10) {
         t13 = *(uint64_t*)((uint8_t*)l60 + 0x8);
-        MemoryManager::Instance().Deallocate((uint8_t*)t13, false);
+        operator delete((uint8_t*)t13);
         v1 = (uint8_t*)t13;
     } else {
         v1 = v0;
@@ -765,7 +766,7 @@ struct std_basic_string_char
         if (_Myres >= 16)
         {
             char* memory = _Bx.pointer;
-            MemoryManager::Instance().Deallocate(memory, false);
+            operator delete(memory);
         }
         _Myres = 15;
         _Mysize = 0;
@@ -814,7 +815,7 @@ std_basic_string_char* std_basic_string_operator_assign_PipboyCompanionService(s
         if (object->_Myres >= 0x10)
         {
             void* buffer = object->data;
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete(buffer);
         }
 
         object->_Myres = 0xf;
@@ -900,7 +901,7 @@ void* BSCompanionService_PipboyCompanionService_scalar_deleting_dtor(void* apArg
     BSCompanionService_PipboyCompanionService_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -913,7 +914,7 @@ extern uint8_t BSTEventSink_LocalMapPostRendered_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_LocalMapPostRendered_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -932,7 +933,7 @@ extern uint8_t BSTEventSink_LocalMapRendered_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_LocalMapRendered_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -951,7 +952,7 @@ extern uint8_t BSTEventSink_OnCompanionDisconnected_Event_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_OnCompanionDisconnected_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -972,7 +973,7 @@ void* Json_FastWriter_scalar_deleting_dtor(void* apArg1, int apArg2)
     Json_FastWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -987,7 +988,7 @@ void* PipboyCompanionService_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyCompanionService_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -156,7 +156,7 @@ BSTempEffectWeaponBlood *BSTempEffectWeaponBlood::GetEffectForWeapon(NiAVObject 
   MemoryContext context(0x5c);
   NiPointer<BSTempEffectWeaponBlood> peffect;
   if (!BSTempEffectWeaponBlood_EffectMap_at_8.GetAt(apWeapon3D, peffect)) {
-    void *mem = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void *mem = operator new(0x40);
     if (mem)
       peffect = BSTempEffectWeaponBlood_ctor(mem, fWeaponBloodLifetime_uValue_str, apWeapon3D);
     BSTempEffectWeaponBlood_EffectMap_at_8.SetAt(apWeapon3D, peffect);

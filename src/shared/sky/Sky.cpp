@@ -59,6 +59,7 @@
 #include "BSPointerHandle.h"
 #include "BSTScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -611,7 +612,7 @@ void Sky::InitMoons()
             {
                 return;
             }
-            result7 = MemoryManager::Instance().Allocate(0xd8, 0, false);
+            result7 = operator new(0xd8);
             value11 = 0;
             if (result7 != 0)
             {
@@ -2332,14 +2333,14 @@ void Sky::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     if (ucwhich & 1)
     {
-        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+        void* memory = operator new(0xd8);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spCurrentReferenceEffect, effect);
         spCurrentReferenceEffect->LoadGame(apLoadGameBuffer);
     }
     if (ucwhich & 2)
     {
-        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+        void* memory = operator new(0xd8);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spLastReferenceEffect, effect);
         spLastReferenceEffect->LoadGame(apLoadGameBuffer);
@@ -4327,7 +4328,7 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ReferenceEffect_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4346,7 +4347,7 @@ void BSSimpleList_SkySound_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SkySound_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4566,7 +4567,7 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ReferenceEffect_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4583,7 +4584,7 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
     BSSimpleList_SkySound_dtor(entry);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     return entry;
 }
@@ -4592,7 +4593,7 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 // @f4 0x140657310
 namespace ns_NiPointer_NiTexture_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self, uint32_t flags) {
@@ -4617,7 +4618,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
     Sky_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4633,7 +4634,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
     SkyEffectController_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4649,7 +4650,7 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLoadGameBuffer_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4673,7 +4674,7 @@ void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -5272,7 +5273,7 @@ struct BSSimpleList_ReferenceEffect_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_ReferenceEffect_RemoveAll(BSSimpleList_ReferenceEffect_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

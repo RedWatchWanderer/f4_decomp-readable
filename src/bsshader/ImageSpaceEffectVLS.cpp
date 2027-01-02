@@ -7,7 +7,7 @@
 #include <math.h>
 #include "shared/Member40_Object.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d79f0  bsshader/ImageSpaceEffectVLS.cpp:38
 namespace ns_ImageSpaceEffectVLSLight_ctor {
@@ -104,7 +104,7 @@ struct EngineHeap;
 struct LightPass;
 extern LightPass* ImageSpaceShaderParam_ctor(void*);
 inline LightPass* createLightPass() {
-    void* memory=MemoryManager::Instance().Allocate(0x90,0,false);
+    void* memory=operator new(0x90);
     return memory ? ImageSpaceShaderParam_ctor(memory) : 0;
 }
 struct EffectBase { char effectState[0x118]; };
@@ -499,7 +499,7 @@ void* ImageSpaceEffectVLS_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectVLS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -512,7 +512,7 @@ void* ImageSpaceEffectVLSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectVLSLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

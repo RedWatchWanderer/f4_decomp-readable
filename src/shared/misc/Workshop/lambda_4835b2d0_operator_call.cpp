@@ -1,7 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "types/BGSKeyword.h"
 #include "types/TESFullName.h"
@@ -25,9 +25,6 @@ public:
     unsigned short Data_WorkshopPriority;
 };
 
-
-// src: PDB 1.10.155 (the game's global new over the memory manager; kept copy 0x1400030d0)
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>

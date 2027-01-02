@@ -5,7 +5,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
 #include "types/ExtraRefrPath.h"
@@ -196,7 +196,7 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
         if (!path)
         {
             const size_t extraRefrPathSize = 0x70; // src: reasoned from the path allocation.
-            void* storage = MemoryManager::Instance().Allocate(extraRefrPathSize, 0, false);
+            void* storage = operator new(extraRefrPathSize);
             path = storage ? ExtraRefrPath_ctor(storage) : nullptr;
             apSelf->spExtraList.pPtr->AddExtra(path);
             const int refrPathChange = INT32_MIN; // src: reasoned from the change flag.

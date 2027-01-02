@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
@@ -1304,10 +1305,6 @@ namespace BSStringPool {
 class BSFixedString {
 public:
     explicit BSFixedString(const char* apString);
-
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BSStringPool::Entry* pData;
 };

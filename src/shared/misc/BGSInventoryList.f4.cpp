@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "enums/BSContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -1619,7 +1620,6 @@ class ExtraDataList : public BSIntrusiveRefCounted
 {
 public:
     ExtraDataList();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
 
     BaseExtraList ExtraData;
@@ -1964,9 +1964,6 @@ public:
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     ExtraDataList();
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
     BaseExtraList ExtraData;
     BSReadWriteLock ExtraRWLock;

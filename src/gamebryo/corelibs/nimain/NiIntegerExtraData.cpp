@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "NiExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 #include "types/NiStream.h"
@@ -406,7 +407,7 @@ void* NiIntegerExtraData::NiIntegerExtraData_scalar_deleting_dtor(unsigned int f
 {
 	this->NiIntegerExtraData::~NiIntegerExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

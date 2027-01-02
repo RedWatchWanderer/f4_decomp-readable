@@ -9,6 +9,7 @@
 #include "NiPoint4.h"
 #include "enums/BSGraphics.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d7df0  bsshader/ImageSpaceEffectVLS.cpp:275
 namespace ns_ImageSpaceEffectVLSLight_Render {
@@ -196,7 +197,6 @@ namespace BSGraphics {
 class ImageSpaceShaderParam {
 public:
     ImageSpaceShaderParam();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void ResizeConstantGroup(int aiGroup, int aiCount);
 

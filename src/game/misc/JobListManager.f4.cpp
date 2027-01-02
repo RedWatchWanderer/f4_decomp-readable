@@ -1,7 +1,7 @@
 // Functions of game/misc/JobListManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSEventFlag.h"
 #include "shared/BSTIteratorBase.h"
@@ -22,12 +22,7 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE handle);
 
 static inline void* HeapAllocate(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-static inline void HeapFree(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -83,7 +78,7 @@ struct JobListOwner
             {
                 CloseHandle(old->event);
                 BSJobs_JobList_dtor(old);
-                HeapFree(old);
+                operator delete(old);
             }
             current = list;
         }

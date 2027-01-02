@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -1464,7 +1465,7 @@ void* ScalarDeletingDestructor(NiGeometryData* object, unsigned int flags)
 {
     NiGeometryData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -2805,15 +2805,10 @@ namespace std
     };
 }
 
-inline void FreeContainerProxy(void* proxy)
-{
-    MemoryManager::Instance().Deallocate(proxy, false);
-}
-
 void std_Deque_alloc_dtor_Value(std::_Container_base12* container)
 {
     container->_Orphan_all();
-    FreeContainerProxy(container->_Myproxy);
+    operator delete(container->_Myproxy);
     container->_Myproxy = 0;
     container->~_Container_base12();
 }
@@ -2838,7 +2833,7 @@ void std_Deque_alloc_dtor_Reader(std__Deque_alloc* collection)
 {
     collection->_Orphan_all();
     void* buffer = collection->_Myproxy;
-    MemoryManager::Instance().Deallocate(buffer, false);
+    operator delete(buffer);
     collection->_Myproxy = 0;
     collection->_Container_base12::~_Container_base12();
 }
@@ -2861,7 +2856,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 {
     if (_Myres >= 16) {
         char* p = ptr;
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     _Myres = 15;
     _Mysize = 0;
@@ -2886,7 +2881,7 @@ void std_deque_Json_Value_std_allocator_Json_Value_dtor(std::_Container_base12* 
     std_deque_Json_Value_std_allocator_Json_Value_Tidy(container);
     container->_Orphan_all();
     void* proxy = container->_Myproxy;
-    MemoryManager::Instance().Deallocate(proxy, false);
+    operator delete(proxy);
     container->_Myproxy = 0;
     container->~_Container_base12();
 }
@@ -2997,7 +2992,7 @@ void Json_Reader_ErrorInfo_dtor(ErrorInfo* holder)
     {
         void* buffer = holder->message___Bx__Ptr;
 
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete(buffer);
     }
 
     holder->message___Myres = 0xf;
@@ -3036,14 +3031,14 @@ void Json_Reader_dtor(Reader* self)
 {
     if (self->commentsBefore_._Myres >= 0x10) {
         void* block = self->commentsBefore_._Bx.block;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
     self->commentsBefore_._Myres = 0xf;
     self->commentsBefore_._Mysize = 0;
     self->commentsBefore_._Bx.buf[0] = 0;
     if (self->document_._Myres >= 0x10) {
         void* block = self->document_._Bx.block;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
     self->document_._Myres = 0xf;
     self->document_._Mysize = 0;
@@ -3421,7 +3416,7 @@ void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int ap
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3437,7 +3432,7 @@ void* Json_Reader_ErrorInfo_scalar_deleting_dtor(void* object, uint32_t flags)
     Json_Reader_ErrorInfo_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3453,7 +3448,7 @@ void* NiAlphaProperty_scalar_deleting_dtor(void* object, uint32_t flags)
     NiObjectNET_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3469,7 +3464,7 @@ void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
     NiObjectNET_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3888,7 +3883,7 @@ void MemoryManagerContainerProxyBase::_Free_proxy()
 {
     _Orphan_all();
     void* proxy = _Myproxy;
-    MemoryManager::Instance().Deallocate(proxy, false);
+    operator delete(proxy);
     _Myproxy = 0;
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Value
@@ -3926,7 +3921,7 @@ void _Deque_alloc::_Free_proxy()
 	_Orphan_all();
 
 	void* pMap = _Myproxy;
-	MemoryManager::Instance().Deallocate(pMap, false);
+	operator delete(pMap);
 	_Myproxy = 0;
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Reader
@@ -3951,7 +3946,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
         uint8_t* _Ptr = data;
         if (1 <= _Newsize)
             memcpy_2(this, _Ptr, _Newsize);
-        MemoryManager::Instance().Deallocate(_Ptr, false);
+        operator delete(_Ptr);
     }
     _Myres = 0xf;
     _Mysize = _Newsize;
@@ -3963,7 +3958,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy {
 static inline void Free_1401d2200(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct String_1401d2200
@@ -4057,7 +4052,7 @@ uint64_t std_char_traits_char_copy(uint64_t _First1, uint64_t _First2, uint64_t 
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc {
 void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc
 
@@ -4065,7 +4060,7 @@ void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, 
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc {
 void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc
 
@@ -4073,7 +4068,7 @@ void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* 
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
 void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
@@ -4081,7 +4076,7 @@ void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(vo
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
 void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
@@ -4089,7 +4084,7 @@ void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void
 namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate {
 void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate
 
@@ -4097,7 +4092,7 @@ void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _P
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
 void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
@@ -4105,7 +4100,7 @@ void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(
 namespace ns_std_allocator_char_deallocate_GlobalFunc {
 void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_char_deallocate_GlobalFunc
 
@@ -4113,14 +4108,14 @@ void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int6
 
 void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x1401d2580  VC/xmemory0:585
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
 void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
@@ -4128,7 +4123,7 @@ void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr
 namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
 void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
@@ -4136,7 +4131,7 @@ void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigne
 namespace ns_std_allocator_std_Container_proxy_deallocate {
 void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_std_Container_proxy_deallocate
 
@@ -4144,7 +4139,7 @@ void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
 void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 

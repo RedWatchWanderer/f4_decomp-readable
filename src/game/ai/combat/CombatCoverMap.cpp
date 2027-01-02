@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -338,9 +339,6 @@ class CombatCoverLocation {
 public:
     CombatCoverLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment,
                         const CombatCoverSearchData& arSearchData, float afCoverOffset) throw();
-    static void* operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     static void operator delete(void*) throw();
     char data[0xc0];
 };
@@ -1453,8 +1451,6 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Record {
-    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
-
     uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
@@ -1492,7 +1488,7 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 {
     self->pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1538,7 +1534,7 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

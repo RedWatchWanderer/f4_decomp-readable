@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <algorithm>
 #include "BSTArray.h"
@@ -273,7 +274,6 @@ public:
 struct DebugTextData
 {
 	~DebugTextData();
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	void* pUnk00;
 	void* pUnk08;
@@ -286,7 +286,6 @@ template <class T>
 class NiTListItem
 {
 public:
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	NiTListItem* m_pkNext;
 	NiTListItem* m_pkPrev;
@@ -467,8 +466,7 @@ struct DebugTextData {
 extern __declspec(thread) unsigned etMemContextS;
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 static inline void *allocate(size_t size) {
-  return MemoryManager::Instance().Allocate(size,
-                       0, false);
+  return operator new(size);
 }
 struct MemoryContext {
   unsigned previous;

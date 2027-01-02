@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
 class BSStorage : public BSIntrusiveRefCounted {
@@ -77,11 +78,6 @@ struct StatsEventReference : BSIntrusiveRefCounted {
 };
 class StatsEventList : public StatsEventReference {
 public:
-    // Allocation may return null, in which case construction is skipped.
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
               const BSScript::IHandleReaderWriter& aHandleReaderWriter,
               const BSStorage& aStorage, bool& arDataValid);

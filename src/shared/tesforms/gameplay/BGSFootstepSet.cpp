@@ -19,7 +19,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSFootstepSet.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -505,7 +505,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteFormFactory_BGSFootstepSet_115
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -536,7 +536,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteObjectFormFactory_BGSFootstepS
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -553,7 +553,7 @@ void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSFootstepSet_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -591,7 +591,7 @@ BGSFootstepSet* ConcreteFormFactory<BGSFootstepSet, static_cast<ENUM_FORM_ID>(11
     const int initialized = 2;
 
     const size_t formSize = 0x98;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSFootstepSet_ctor(storage);
     }

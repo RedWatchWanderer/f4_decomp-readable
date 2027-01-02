@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142536580  bssystem/bstcreatefactory.h:110
 
@@ -52,6 +52,5 @@ public:
 template <>
 MovementMessage* BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);  // sizeof(MovementMessageWarpToMultiple)
-    return memory ? new (memory) MovementMessageWarpToMultiple : 0;
+    return new MovementMessageWarpToMultiple;
 }

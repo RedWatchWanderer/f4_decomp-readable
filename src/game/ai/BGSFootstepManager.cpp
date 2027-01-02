@@ -3,7 +3,7 @@
 #include <float.h>
 #include <stdint.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
@@ -334,7 +334,7 @@ void* ScalarDeletingDestructor(BGSFootstepManager* object, unsigned int flags)
 {
     BGSFootstepManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

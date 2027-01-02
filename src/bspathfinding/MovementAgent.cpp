@@ -15,7 +15,7 @@
 #include "IMovementState.h"
 #include "shared/BSIntToType.h"
 #include "shared/FixedStr.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ScatterEntry.h"
 #include "types/MovementAgent.h"
 #include "BSTScatterTable.h"
@@ -633,7 +633,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_uchar_BSFixedString(void* apArg1
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -654,7 +654,7 @@ void* MovementAgent::MovementAgent_scalar_deleting_dtor(unsigned int flags)
 {
 	this->MovementAgent::~MovementAgent();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -678,7 +678,7 @@ void* IMovementState::NullMovementState_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IMovementState::~IMovementState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

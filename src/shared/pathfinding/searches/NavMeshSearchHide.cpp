@@ -5,7 +5,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/RefCounted.h"
 #include "shared/BSPathingLockData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078a020  shared/pathfinding/searches/NavMeshSearchHide.cpp:139
 namespace ns_NavMeshSearchHide_ctor {
@@ -133,7 +133,7 @@ void* BSNavmeshSearchHideFilter_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNavmeshSearchFilters_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -166,7 +166,7 @@ NavMeshSearchHide* NavMeshSearchHide::NavMeshSearchHide_scalar_deleting_dtor(uin
 {
 	this->NavMeshSearchHide::~NavMeshSearchHide();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

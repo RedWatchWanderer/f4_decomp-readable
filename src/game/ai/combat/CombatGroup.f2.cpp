@@ -20,6 +20,7 @@
 #include "shared/CombatMember.h"
 #include "shared/CombatState.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -1073,7 +1074,7 @@ BSPathingAvoidNodeArray *CombatGroup::CreateFlankingAvoidNodeArray(
     fRadius = sqrtf(fboundingSphereRadiusSquared);
   BSPathingAvoidNodeArray *result = apExistingAvoidNodeArray;
   if (!result) {
-    void *storage = MemoryManager::Instance().Allocate(32, 0, false);
+    void *storage = operator new(32);
     result = new (storage) BSPathingAvoidNodeArray;
   }
   result->push_back(BSPathingAvoidNode(center, fRadius, fMovementTargetAvoidCost_uValue_str * 4.0f));

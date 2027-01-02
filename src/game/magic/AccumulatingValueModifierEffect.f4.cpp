@@ -1,6 +1,6 @@
 // Functions of game/magic/AccumulatingValueModifierEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "types/EffectItem.h"
@@ -115,7 +115,7 @@ void* AccumulatingValueModifierEffect_Instantiate(void* owner, void* value, void
 {
     AllocationTagScope scope(0x5c);
 
-    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     if (memory) {
         memory = AccumulatingValueModifierEffect_ctor(memory, owner, value, extra);
     }

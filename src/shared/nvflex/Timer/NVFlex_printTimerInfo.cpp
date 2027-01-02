@@ -2,12 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <string.h>
-#include "MemoryManager.h"
-
-inline void operator delete(void *memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
+#include "NewOverloads.h"
 
 // Vector growth calls the out-of-line specialization at both capacity checks.
 template<> void std::vector<const char *>::_Reallocate(size_t);

@@ -1,18 +1,12 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include <new>
 #include "shared/BSIntToType.h"
 #include "types/BSFixedStringCS.h"
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (the lambda's call operator and its name)
 // src: PDB 1.10.155 (class, member, method, enumerator and template argument names, bases and layouts of the

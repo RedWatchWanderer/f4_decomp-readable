@@ -12,6 +12,7 @@
 #include <utility>
 #include "shared/HandleManager.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -178,18 +179,10 @@ public:
 };
 struct ModelReferenceEffect : ReferenceEffect {
   char modelData[0xd8 - sizeof(ReferenceEffect)];
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
   ModelReferenceEffect(ReferenceEffectController &);
 };
 struct ShaderReferenceEffect : ReferenceEffect {
   char shaderData[0x120 - sizeof(ReferenceEffect)];
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
   ShaderReferenceEffect(ReferenceEffectController &);
 };
 struct EffectNode : ReferenceEffect::EffectList {
@@ -1020,10 +1013,6 @@ public:
     }
     virtual ~LocalOwnedController();
 
-    static void* operator new(size_t size) // from the game heap
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*) // never reached here
     {
     }

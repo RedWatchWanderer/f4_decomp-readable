@@ -13,6 +13,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
@@ -3504,7 +3505,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(BSTDataBuffer_2_BSData
     void* allocation = object->pBuffer;
     if (allocation != NULL)
     {
-        MemoryManager::Instance().Deallocate(allocation, false);
+        ourFree(allocation);
     }
     object->pBuffer = NULL;
     object->uiSize = 0;
@@ -3829,7 +3830,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(BSTDataBuffer_2_BS
 
     uint32_t size = auiSize + 8;
 
-    uint32_t* data = (uint32_t*)MemoryManager::Instance().Allocate(size, 0, false);
+    uint32_t* data = (uint32_t*)ourMalloc(size);
     buffer->pBuffer = data;
 
     uint32_t* end;

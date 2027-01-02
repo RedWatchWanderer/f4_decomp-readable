@@ -8,7 +8,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078d3c0  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:36
 namespace ns_NavMeshSearchSLPoint_ctor {
@@ -162,7 +162,7 @@ void* NavMeshSearchSLPoint::NavMeshSearchSLPoint_scalar_deleting_dtor(unsigned i
 {
 	this->NavMeshSearchSLPoint::~NavMeshSearchSLPoint();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

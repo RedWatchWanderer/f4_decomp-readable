@@ -17,6 +17,7 @@
 #include "BSScrapArray.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/OwnedRef.h"
@@ -2901,7 +2902,7 @@ void BSTScatterTableBase_KillTable_uint_BSFixedString(StringTable* table, EntryC
         if (abFreeMemory)
         {
             BSTScatterTableEntry_unsigned_int_BSFixedString* entries = table->entries;
-            MemoryManager::Instance().Deallocate(entries, false);
+            ourFree(entries);
             table->capacity = 0;
             table->entries = 0;
         }
@@ -3901,7 +3902,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3918,7 +3919,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectControl(void* apArg1, 
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3980,7 +3981,7 @@ NiRefObject** NiPointer_BSGeometrySegmentData_scalar_deleting_dtor(NiRefObject**
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4026,7 +4027,7 @@ void* VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor(GeometrySegment
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4042,7 +4043,7 @@ void* VatsEffectTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     VatsEffectTarget_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4361,7 +4362,7 @@ void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool abFreeMemory)
                 if (item && _InterlockedDecrement(&item->uiRefCount) == 0)
                 {
                     item->VatsEffectTarget_dtor();
-                    MemoryManager::Instance().Deallocate(item, false);
+                    operator delete(item);
                 }
                 ++items;
             } while (--remaining);
@@ -4592,7 +4593,7 @@ void BSTArray_DestructItems_VatsEffectTarget(BSTArray* buffer, uint32_t aiStartI
         VatsEffectTarget* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             VatsEffectTarget_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            operator delete(object);
         }
     }
 }
@@ -4870,7 +4871,7 @@ void ReleaseReferencedResourceStorage(VatsEffectTarget* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         VatsEffectTarget_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_VatsEffectTarget_Release

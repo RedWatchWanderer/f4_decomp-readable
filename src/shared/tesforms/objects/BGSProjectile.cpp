@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include <new>
@@ -1946,7 +1946,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteFormFactory_BGSProjectile_51_sca
 {
     object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1977,7 +1977,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteObjectFormFactory_BGSProjectile_
 {
     object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1994,7 +1994,7 @@ void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSProjectile_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2022,7 +2022,7 @@ BGSProjectile* ConcreteFormFactory<BGSProjectile, static_cast<ENUM_FORM_ID>(51)>
     const int initialized = 2;
 
     const size_t formSize = 0x188;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSProjectile_ctor(storage);
     }

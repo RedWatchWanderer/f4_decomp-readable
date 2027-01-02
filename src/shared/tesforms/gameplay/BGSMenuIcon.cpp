@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 
@@ -353,7 +353,7 @@ public:
     }
 
     static void FreeMemory(void* ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete(ptr);
     }
 };
 
@@ -379,7 +379,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMenuIcon(void* object, uint32_t flags)
     IFormFactory_UnregisterFormFactory(10);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -410,7 +410,7 @@ void* BGSMenuIcon_scalar_deleting_dtor(BGSMenuIcon* apArg1, int apArg2)
     TESForm_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -431,7 +431,7 @@ struct TESForm {
 
 extern "C" TESForm* ConcreteFormFactory_BGSMenuIcon_10_Create()
 {
-    TESForm* obj = static_cast<TESForm*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    TESForm* obj = static_cast<TESForm*>(operator new(0x30));
     if (obj != nullptr) {
         TESForm_ctor(obj);
         TESIcon_ctor(reinterpret_cast<uint8_t*>(obj) + 0x20);

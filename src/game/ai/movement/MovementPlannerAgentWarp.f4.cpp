@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/IMovementPlannerAgent.h"
@@ -26,6 +26,9 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingRestrictions.h"
 #include "types/BSPathingStart.h"
+#include "OBJ_REFR.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x140f3d7e0  game/ai/movement/MovementPlannerAgentWarp.cpp:507
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -36,10 +39,6 @@ extern SettingT<INISettingCollection> fMinFailureDistanceSC; // fMinFailureDista
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -48,12 +47,12 @@ public:
     BSTSmartPointer(const BSTSmartPointer& aOther) : pPtr(aOther.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->uiRefCount);
+            _InterlockedIncrement((long*)&pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement((long*)&pObject->uiRefCount) == 0)
             delete pObject;
     }
     T* operator->() const { return pPtr; }
@@ -79,22 +78,6 @@ public:
 
 
 class BSPathingLockData;
-
-class BSPathingRequest : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingRequest();
-
-    BSPathingStart Start;
-    BSPathingGoal Goal;
-    BSPathingRestrictions Restrictions;
-    BSPathingSearchParameters SearchParameters;
-    BSPathingActorAttributes ActorAttributes;
-};
-
-class BSPathingSolution : public BSIntrusiveRefCounted {
-public:
-    ~BSPathingSolution();
-};
 
 class BSActorPathingMessageQueue;
 
@@ -140,10 +123,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 
-struct OBJ_REFR {
-    unsigned long long uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28; // meaning unknown
-};
-
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -182,19 +161,6 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 
 // The movement planner classes.
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    unsigned int uiRefCount;       // meaning unknown
-    IMovementState* pMovementState; // inferred from the default movement state
-};
-
-class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent {};
-
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetWarp : public IMovementInterface {
 public:
@@ -388,8 +354,6 @@ public:
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > kMessages;   // +0x08
     InitializedSpinLock kLock;                                                    // +0x30

@@ -1,7 +1,7 @@
 // Functions of bsaudio/BSSoundMessageContainers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "NiAVObject.h"
@@ -303,7 +303,7 @@ BSSoundMessage* SoundMessageStack::Pop() {
         message->pNext = nullptr;
         --uiCount;
     } else if (bBottomless) {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(BSSoundMessage), 0, false);
+        void* storage = operator new(sizeof(BSSoundMessage));
         message = storage ? ::new (storage) BSSoundMessage : nullptr;
         message->pNext = nullptr;
         uiTimeLastAllocated = GetTickCount64();
@@ -364,10 +364,6 @@ struct BSSoundMessage
     Ptr spData;   // 0x20
 
     ~BSSoundMessage() throw() {}
-    static void operator delete(void* p) throw()
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 };
 
 struct SoundMessageStack
@@ -416,7 +412,7 @@ void* BSSoundMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSoundMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

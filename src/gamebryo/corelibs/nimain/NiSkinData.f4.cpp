@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <string.h>
 
@@ -35,9 +35,6 @@ struct NiStream {
 };
 
 struct NiAllocator {
-    static void* operator new[](size_t bytes) {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
 };
 
 

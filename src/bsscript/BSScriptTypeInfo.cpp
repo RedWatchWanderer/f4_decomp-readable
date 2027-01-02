@@ -7,7 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
 #include "types/BSScript_IComplexType.h"
 
@@ -355,7 +355,7 @@ extern uint8_t BSScript_IComplexType_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IComplexType_scalar_deleting_dtor(void** self, uint32_t flags) {

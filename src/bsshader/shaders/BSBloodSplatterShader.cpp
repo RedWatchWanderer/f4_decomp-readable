@@ -14,7 +14,7 @@
 #include "types/BSRenderPass.h"
 #include "types/BSReloadShaderI.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142832b20  bsshader/shaders/BSBloodSplatterShader.cpp:50
 namespace ns_BSBloodSplatterShader_ctor {
@@ -343,7 +343,7 @@ struct NiRefObject {virtual void slot0();virtual void DeleteThis();long count;};
 extern const unsigned char BSBloodSplatterShader_vftable_NiRefObject[],BSBloodSplatterShader_vftable_BSReloadShaderI[];
 // src: RTTI BSBloodSplatterShader primary and BSReloadShaderI groups. Explicit ABI prefix view.
 struct BSBloodSplatterShader {const void* vtable0;void* field8;const void* vtable10;void BSShader_dtor();BSBloodSplatterShader* BSBloodSplatterShader_scalar_deleting_dtor(unsigned);};
-BSBloodSplatterShader* BSBloodSplatterShader::BSBloodSplatterShader_scalar_deleting_dtor(unsigned flags){vtable0=BSBloodSplatterShader_vftable_NiRefObject;vtable10=BSBloodSplatterShader_vftable_BSReloadShaderI;NiRefObject* p=BSBloodSplatterShader_spDefaultFlareTexture;BSBloodSplatterShader_pInstance=0;if(p){BSBloodSplatterShader_spDefaultFlareTexture=0;if(!_InterlockedDecrement(&p->count))p->DeleteThis();}BSShader_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+BSBloodSplatterShader* BSBloodSplatterShader::BSBloodSplatterShader_scalar_deleting_dtor(unsigned flags){vtable0=BSBloodSplatterShader_vftable_NiRefObject;vtable10=BSBloodSplatterShader_vftable_BSReloadShaderI;NiRefObject* p=BSBloodSplatterShader_spDefaultFlareTexture;BSBloodSplatterShader_pInstance=0;if(p){BSBloodSplatterShader_spDefaultFlareTexture=0;if(!_InterlockedDecrement(&p->count))p->DeleteThis();}BSShader_dtor();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_BSBloodSplatterShader_scalar_deleting_dtor
 
 // @f4 0x142833970  bsshader/BSShaderUtil.h:247

@@ -32,6 +32,7 @@
 #include "fields/TrapEntry.h"
 #include "types/hknpEvent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
 #include "types/hknpEventType.h"
@@ -2542,7 +2543,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(listener, false);
+        operator delete(listener);
     }
     return listener;
 }
@@ -2558,7 +2559,7 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
     ZoneEntry_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2569,7 +2570,7 @@ namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
@@ -2927,10 +2928,6 @@ class TrapEntry : public TrapBase_ZoneEntry_ctor {
 public:
     TrapEntry(BSPointerHandle_TESObjectREFR handle, hknpBodyId flags) throw() : TrapBase_ZoneEntry_ctor(handle, flags) {}
     virtual ~TrapEntry();
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 // src: RTTI (TESTrapListener, virtual slot 1)

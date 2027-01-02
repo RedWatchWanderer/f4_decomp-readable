@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "types/BSTriShape.h"
@@ -141,7 +141,7 @@ BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
     }
     unsigned short *indices = pOldIndex;
     if (indices) {
-        MemoryManager::Instance().Deallocate(indices, false);
+        operator delete[](indices);
     }
     spGeometry.reset();
     spParent.reset();

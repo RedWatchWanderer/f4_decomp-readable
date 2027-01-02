@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <windows.h>
 #include <string.h>
@@ -59,7 +60,7 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 	unsigned __int64 oldElements = apThis->pElements;
 	if (oldElements)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldElements, false);
+	ourFree((void*)oldElements);
 	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;
@@ -83,7 +84,7 @@ struct BSThreadStagesManager {
 void BSThreadStagesManager::InitStages(uint32_t auiThread, uint32_t auiEventCount) {
     void** slot = &pElements[auiThread];
     uint32_t savedArg = auiEventCount;
-    void* object = MemoryManager::Instance().Allocate(16, 0, false);
+    void* object = operator new(16);
     if (object) {
         *slot = BSThreadStages_ctor(object, savedArg);
     } else {
@@ -375,7 +376,7 @@ void BSThreadStages_lambda_89f1a5d9_operator_call(void*, Arg1* rValue)
 	if (v0)
 	{
 	BSThreadStages_dtor(v0);
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	operator delete((void*)v0);
 	rValue->u0 = 0;
 	return;
 	}
@@ -397,7 +398,7 @@ void BSThreadStages_lambda_89f1a5d9_helper_func_cdecl(BSThreadStages** rValue)
     if (object)
     {
         BSThreadStages_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
         *rValue = 0;
     }
     else
@@ -649,7 +650,7 @@ void BSStaticArray_BSThreadStages_dtor(void* apArg1)
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         *(void**)apArg1 = nullptr;
     }
 }
@@ -668,7 +669,7 @@ void BSStaticArray_void_ptr::BSStaticArray_void_dtor()
     void* buffer = pElements;
     if (buffer)
     {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        ourFree(buffer);
         pElements = 0;
     }
 }
@@ -691,7 +692,7 @@ extern "C" void BSThreadStages_dtor(BSThreadStages* self)
     }
     void** block = self->pElements;
     if (block != nullptr) {
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         self->pElements = nullptr;
     }
 }
@@ -705,7 +706,7 @@ void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSThreadStages_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -714,7 +715,7 @@ void* BSThreadStages_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSStaticArray_BSThreadStages_AllocateElements {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 struct BSStaticArray_BSThreadStages_ptr
@@ -746,7 +747,7 @@ extern "C" void BSStaticArray_void_AllocateElements(BSStaticArray_void_ptr* self
     uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
-        self->pElements = MemoryManager::Instance().Allocate(uisize, 0, false);
+        self->pElements = ourMalloc(uisize);
     } else {
         self->pElements = nullptr;
     }
@@ -760,7 +761,7 @@ void BSStaticArray_BSThreadStages_DeallocateElements(void* apArg1)
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         *(void**)apArg1 = nullptr;
     }
 }
@@ -772,7 +773,7 @@ void BSStaticArray_void_DeallocateElements(void* apArg1)
     void* obj = *(void**)apArg1;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         *(void**)apArg1 = nullptr;
     }
 }

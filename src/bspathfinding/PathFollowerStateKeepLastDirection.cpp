@@ -11,7 +11,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/IPathFollowerState.h"
 #include "types/ICheckEndReachedFunctor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142568fe0  bspathfinding/PathFollowerStateKeepLastDirection.cpp:32
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
@@ -205,7 +205,7 @@ void* PathFollowerStateKeepLastDirection::PathFollowerStateKeepLastDirection_sca
 {
 	this->PathFollowerStateKeepLastDirection::~PathFollowerStateKeepLastDirection();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

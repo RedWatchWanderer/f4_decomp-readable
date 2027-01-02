@@ -13,7 +13,7 @@
 #include "types/Stars.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140658e20  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -366,7 +366,7 @@ void* Stars_scalar_deleting_dtor(void* object, uint32_t flags)
     Stars_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

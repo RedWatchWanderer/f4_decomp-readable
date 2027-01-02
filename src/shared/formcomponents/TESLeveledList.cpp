@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/ArrayCount.h"
 #include "shared/ArrayEqualFunctor.h"
@@ -1002,8 +1003,6 @@ struct LEVELED_OBJECT;
 
 struct ListItem
 {
-	static void* operator new[](size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-	static void operator delete[](void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
 
 	void* item;
 };
@@ -2012,7 +2011,7 @@ void BSTScatterTableBase_KillTable_TESLeveledList(unsigned char* table, void (*a
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -2507,7 +2506,7 @@ void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -2537,7 +2536,7 @@ BSTScatterTableEntry_TESLeveledList_ptr_TESGlobal_ptr* BSTScatterTableEntry_TESL
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2564,7 +2563,7 @@ TESLeveledList_scalar_deleting_dtor::TESLeveledList_scalar_deleting_dtor(int fla
     TESLeveledList_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -2643,7 +2642,7 @@ struct TESLeveledListTESGlobalEntryAllocator {
 // Allocates the entry block for count entries.
 void* TESLeveledListTESGlobalEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESLeveledList(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(TESLeveledListTESGlobalEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(TESLeveledListTESGlobalEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESLeveledList
 
@@ -2654,7 +2653,7 @@ template void BSTArray<unsigned char, BSScrapArrayAllocator>::Clear(bool);
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList {
 void BSTScatterTableHeapAllocator_Deallocate_TESLeveledList(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESLeveledList
 
@@ -2991,9 +2990,7 @@ void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(Entry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -3019,7 +3016,7 @@ void BSTScatterTable<uint64_t, uint64_t, RecordChunkMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESLeveledList

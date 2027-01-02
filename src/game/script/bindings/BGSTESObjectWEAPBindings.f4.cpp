@@ -4,7 +4,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <utility>
@@ -337,10 +337,6 @@ namespace BSScript {
     public:
         typedef TRet (*FuncPtr)(IVirtualMachine*, uint32_t, TClass*);
 
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
-
         NativeFunction0(const char* apFuncName, const char* apClassName, FuncPtr apFunc,
                         const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM);
 
@@ -351,10 +347,6 @@ namespace BSScript {
     class NativeFunction2 : public NF_util::NativeFunctionBase {
     public:
         typedef TRet (*FuncPtr)(IVirtualMachine*, uint32_t, TClass*, TArg1, TArg2);
-
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
 
         NativeFunction2(const char* apFuncName, const char* apClassName, FuncPtr apFunc,
                         const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM);

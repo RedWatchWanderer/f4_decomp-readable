@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -301,7 +302,7 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
         if (text)
         {
             BSFixedStringCS_dtor(text);
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete(text);
         }
         unSelectionResult.text = 0;
         return;
@@ -1780,7 +1781,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteFormFactory_BGSTerminal_55_scalar_
 {
     object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1811,7 +1812,7 @@ ConcreteFormFactory<BGSTerminal, 55>* ConcreteObjectFormFactory_BGSTerminal_55_1
 {
     object->ConcreteFormFactory<BGSTerminal, 55>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1828,7 +1829,7 @@ void* BGSLocalizedString_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFixedStringCS_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1850,7 +1851,7 @@ BGSTerminal* BGSTerminal::BGSTerminal_scalar_deleting_dtor(uint32_t flags)
     BGSTerminal_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1867,7 +1868,7 @@ void* BGSTerminal_BodyTextItem_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1899,7 +1900,7 @@ MenuItem* BGSTerminal_MenuItem_scalar_deleting_dtor(MenuItem* apThis, unsigned i
 	BSFixedStringCS_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2207,7 +2208,7 @@ BGSTerminal* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::Do
     const int initialized = 2;
 
     const size_t objectSize = 0x1e0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSTerminal_ctor(storage);
     }

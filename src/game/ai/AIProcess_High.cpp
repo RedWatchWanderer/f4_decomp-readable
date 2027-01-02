@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include <new>
@@ -188,7 +189,7 @@ void CachedValues_dtor(void*);
 
 static inline void free_memory(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void AIProcess_dtor(AIProcess* apArg1)
@@ -282,19 +283,19 @@ void AIProcess::MoveToHigh()
 {
     ucProcessLevel = 0;
     if (pMiddleLow == 0) {
-        void* memory = MemoryManager::Instance().Allocate(4, 0, false);
+        void* memory = operator new(4);
         pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
     }
     if (pMiddleHigh == 0) {
-        void* memory = MemoryManager::Instance().Allocate(0x4c0, 0, false);
+        void* memory = operator new(0x4c0);
         pMiddleHigh = memory ? MiddleHighProcessData_ctor(memory) : 0;
     }
     if (pHigh == 0) {
-        void* memory = MemoryManager::Instance().Allocate(0x5a0, 0, false);
+        void* memory = operator new(0x5a0);
         pHigh = memory ? HighProcessData_ctor(memory) : 0;
     }
     if (pCachedValues == 0) {
-        void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+        void* memory = operator new(0x60);
         pCachedValues = memory ? CachedValues_ctor(memory) : 0;
     }
 }
@@ -342,24 +343,23 @@ void AIProcess::MoveToMiddleLow()
     ucProcessLevel = 2;
     if (part2) {
         HighProcessData_dtor(part2);
-        MemoryManager::Instance().Deallocate(part2, false);
+        operator delete(part2);
         pHigh = 0;
     }
     MiddleHighProcessData* part1 = pMiddleHigh;
     if (part1) {
         MiddleHighProcessData_dtor(part1);
-        MemoryManager::Instance().Deallocate(part1, false);
+        operator delete(part1);
         CachedValues* part3 = pCachedValues;
         pMiddleHigh = 0;
         if (part3) {
             CachedValues_dtor(part3);
-            MemoryManager::Instance().Deallocate(part3, false);
+            operator delete(part3);
         }
         pCachedValues = 0;
     }
     if (pMiddleLow == 0) {
-        void* memory = MemoryManager::Instance().Allocate(4, 0, false);
-        pMiddleLow = memory ? new (memory) MiddleLowProcessData : 0;
+        pMiddleLow = new MiddleLowProcessData;
     }
 }
 }   // namespace ns_AIProcess_MoveToMiddleLow
@@ -405,27 +405,27 @@ void AIProcess::MoveToLow()
     if (pHigh != nullptr)
     {
         HighProcessData_dtor(pHigh);
-        MemoryManager::Instance().Deallocate(pHigh, false);
+        operator delete(pHigh);
         this->pHigh = nullptr;
     }
     MiddleHighProcessData *pMiddleHigh = this->pMiddleHigh;
     if (pMiddleHigh != nullptr)
     {
         MiddleHighProcessData_dtor(pMiddleHigh);
-        MemoryManager::Instance().Deallocate(pMiddleHigh, false);
+        operator delete(pMiddleHigh);
         CachedValues *pCachedValues = this->pCachedValues;
         this->pMiddleHigh = nullptr;
         if (pCachedValues != nullptr)
         {
             CachedValues_dtor(pCachedValues);
-            MemoryManager::Instance().Deallocate(pCachedValues, false);
+            operator delete(pCachedValues);
         }
         this->pCachedValues = nullptr;
     }
     MiddleLowProcessData *pMiddleLow = this->pMiddleLow;
     if (this->pMiddleLow != nullptr)
     {
-        MemoryManager::Instance().Deallocate(pMiddleLow, false);
+        operator delete(pMiddleLow);
         this->pMiddleLow = nullptr;
     }
 }
@@ -1863,8 +1863,8 @@ extern "C" void AIProcess_RemoveDetectionEvent(AIProcess* self)
     if (pevent == nullptr) {
         return;
     }
-    reinterpret_cast<HighProcessData*>(rax)->pActorsGeneratedDetectionEvent = nullptr;
-    MemoryManager::Instance().Deallocate(pevent, false);
+reinterpret_cast<HighProcessData*>(rax)->pActorsGeneratedDetectionEvent = nullptr;
+    operator delete(pevent);
 }
 }   // namespace ns_AIProcess_RemoveDetectionEvent
 

@@ -1,7 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Scaleform_GFx_Value.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
@@ -64,7 +64,6 @@ class HideMenuCallback : public IMessageBoxCallback {
 public:
     explicit HideMenuCallback(BarterMenu* menu) : pThisMenu(menu) {}
     virtual void operator()(unsigned);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 class VendorCapsTooLowCallback : public IMessageBoxCallback {
     BarterMenu* pThisMenu;

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "NiPointer.h"
 #include "types/ImageSpaceShaderParam.h"
@@ -133,14 +134,14 @@ void ImageSpaceShaderParam::ClearConstantGroup()
 	unsigned __int64 u302 = pfVertexConstantGroup;
 	if (u302)
 	{
-	MemoryManager::Instance().Deallocate((void*)u302, false);
+	operator delete[]((void*)u302);
 	pfVertexConstantGroup = 0;
 	iVSize = 0;
 	}
 	unsigned __int64 u402 = pfPixelConstantGroup;
 	if (u402)
 	{
-	MemoryManager::Instance().Deallocate((void*)u402, false);
+	operator delete[]((void*)u402);
 	pfPixelConstantGroup = 0;
 	iPSize = 0;
 	}
@@ -414,7 +415,7 @@ void* NiTArray_scalar_deleting_dtor_NiTexture(NiTArray_NiPointer_NiTexture_NiTNe
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -443,7 +444,7 @@ NiTArray* NiTArray::NiTArray_scalar_deleting_dtor_BSGraphics(uint32_t flags)
     NiFree_NiMemoryDefines(m_pBase);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -468,7 +469,7 @@ void* NiTObjectArray_NiPointer_NiTexture_scalar_deleting_dtor(NiTObjectArray_NiP
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -494,7 +495,7 @@ void* NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor(NiTPri
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -516,7 +517,7 @@ void* ImageSpaceEffectParam::ImageSpaceEffectParam_scalar_deleting_dtor(unsigned
 {
 	this->ImageSpaceEffectParam::~ImageSpaceEffectParam();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -574,9 +575,6 @@ private:
 // src: RTTI
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
-    static void operator delete(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~ImageSpaceShaderParam() throw() {
         ImageSpaceShaderParam_ClearConstantGroup();
@@ -628,7 +626,7 @@ void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTexture_Deallocate

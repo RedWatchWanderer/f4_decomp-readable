@@ -32,7 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -1820,7 +1820,7 @@ void* AStarNode_ParentSpaceNode_TeleportLink_scalar_deleting_dtor(void* apArg1, 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1835,7 +1835,7 @@ void* AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor(void* apAr
     AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1851,7 +1851,7 @@ extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_del
     _InterlockedDecrement(&self->refCount);
     PathingDoor_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1865,7 +1865,7 @@ void AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* TeleportDoorSearch_scalar_deleting_dtor(void** self, uint32_t flags) {

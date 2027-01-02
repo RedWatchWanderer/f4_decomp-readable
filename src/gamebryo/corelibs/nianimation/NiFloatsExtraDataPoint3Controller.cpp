@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <xmmintrin.h>
 #include <type_traits>
@@ -175,7 +175,7 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller_CreateObjec
     AllocationContext context;
     context.Enter(0x74);
     NiFloatsExtraDataPoint3Controller* pkObject = static_cast<NiFloatsExtraDataPoint3Controller*>(
-        MemoryManager::Instance().Allocate(sizeof(NiFloatsExtraDataPoint3Controller), 0, false));
+        operator new(sizeof(NiFloatsExtraDataPoint3Controller)));
 
     if (pkObject)
     {
@@ -342,7 +342,7 @@ NiPoint3Interpolator* CreatePoseInterpolator(NiFloatsExtraDataPoint3Controller* 
     float z = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 2);
     float y = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 1);
     float x = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex);
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* memory = operator new(0x38);
     if (memory) {
         return NiPoint3Interpolator_ctor_NiPoint3(memory, NiPoint3(x, y, z));
     }
@@ -433,10 +433,6 @@ class NiFloatsExtraDataPoint3Controller;
 
 struct NiBlendInterpolator
 {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     char data[0x58];
 };
 
@@ -555,7 +551,7 @@ void NiExtraDataController_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiFloatsExtraDataPoint3Controller_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "BSTSingletonSDM.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
@@ -30,10 +30,6 @@ namespace BSCRC32
     {
         return CRC(arData, auiSeed, BSIntToType<sizeof(T)>());
     }
-}
-inline void* operator new(unsigned __int64 auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 class BSSoundHandle
 {
