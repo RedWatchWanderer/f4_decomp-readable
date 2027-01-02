@@ -1141,13 +1141,6 @@ struct AngleSinCos
 };
 
 // src: PC_PDB_2019 (layout)
-enum ANGLE_DIRECTION
-{
-    AD_CCW = 0,
-    AD_CW = 1
-};
-
-// src: PC_PDB_2019 (layout)
 struct AngleSinCosArc
 {
     AngleSinCos Start;          // 00

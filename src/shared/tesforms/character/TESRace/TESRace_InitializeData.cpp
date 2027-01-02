@@ -10,10 +10,11 @@
 #include "types/TESModel.h"
 #include "shared/TESObjectWEAP.h"
 #include "enums/ActorValue_AVType.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/RACE_SIZE.h"
+#include "SEX.h"
 
 class BGSExplosion;
-enum RACE_SIZE : int { kMediumRace = 1 };
-enum BIPED_OBJECT : int { kNoBipedObject = -1 };
 struct RACE_DATA {
   float fHeight[2];
   NiPoint3 kWeight[2];
@@ -88,7 +89,6 @@ class TESNPC {
 public:
   static const NiPoint3 &QDefaultMorphWeight();
 };
-enum SEX : int { kMale, kFemale };
 class BGSVoiceType {
 public:
   static BGSVoiceType *QDefaultVoiceType(SEX aeSex);
@@ -158,13 +158,13 @@ void TESRace::InitializeData() {
   }
   Data.fAccelerate = 1.0f;
   Data.fDecelerate = 1.0f;
-  Data.eRaceSize = kMediumRace;
-  Data.eHeadObject = kNoBipedObject;
-  Data.eHairObject = kNoBipedObject;
-  Data.eBeardObject = kNoBipedObject;
-  Data.eShieldObject = kNoBipedObject;
-  Data.eBodyObject = kNoBipedObject;
-  Data.ePipboyObject = kNoBipedObject;
+  Data.eRaceSize = RACE_SIZE_MEDIUM;
+  Data.eHeadObject = BO_NONE;
+  Data.eHairObject = BO_NONE;
+  Data.eBeardObject = BO_NONE;
+  Data.eShieldObject = BO_NONE;
+  Data.eBodyObject = BO_NONE;
+  Data.ePipboyObject = BO_NONE;
   Data.fAimAngleTolerance = 0;
   Data.fFlightRadius = 0;
   Data.fAngleAccelerate = 0.25f;
@@ -177,8 +177,8 @@ void TESRace::InitializeData() {
   Data.MountCameraOffset.y = -300;
   Data.MountCameraOffset.z = 0;
   Data.sXPValue = 0;
-  pDefaultVoiceType[0] = BGSVoiceType::QDefaultVoiceType(kMale);
-  pDefaultVoiceType[1] = BGSVoiceType::QDefaultVoiceType(kFemale);
+  pDefaultVoiceType[0] = BGSVoiceType::QDefaultVoiceType(SEX_MALE);
+  pDefaultVoiceType[1] = BGSVoiceType::QDefaultVoiceType(SEX_FEMALE);
   fClampFaceGeoValue = 0;
   fClampFaceGeoValue2 = 0;
   uiValidEquipTypes = ~0U;

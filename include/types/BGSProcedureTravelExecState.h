@@ -15,6 +15,7 @@ class IPackageDataAIWorldLocationHandle;
 class BGSProcedureTravelExecState : public BGSTypedItem<BGSProcedureTravelExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureTravelExecState();
     virtual ~BGSProcedureTravelExecState();
     void Init(const IAIWorldLocation *);
     void Process(BGSProcessContext &, bool);

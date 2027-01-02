@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "types/NiUpdateData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141dce550  bshavok/BSPistonController.cpp:54
 namespace ns_BSPistonController_ctor_NiAVObject {
@@ -397,10 +398,7 @@ void BSPistonController::UpdateWorldData(NiUpdateData &arUpdateData) {
         float distance = fabsf(x);
         float length = distance - fPistonLength * 0.5f;
         float maxTravel = fShaftLength + fPistonLength;
-        if (length > maxTravel)
-            length = maxTravel;
-        else if (length < fShaftLength)
-            length = fShaftLength;
+        BSClamp(length, fShaftLength, maxTravel);
         NiNode *pshaft = m_pkSceneObject->m_kChildren.m_pBase[0];
         if (pshaft) {
             const NiPoint3& start = pshaft->GetTranslate();

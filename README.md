@@ -24,14 +24,19 @@ history under their own names.
 - Original names in about 9,600 comments that said the name was unknown, or gave a wrong one.
 - The original class name for more than 2,500 stand-in structs that had a made-up name, where the size and the members agree with the original class.
 - All original parameters for about 3,400 more functions, with their original types, and the original result type for about 4,900 (most of them return nothing).
-- Shared classes: about 18,000 member functions of template classes (`BSTArray`, `BSTHashMap`, `BSTObjectArena`, `hkArray`, `BSTEventSource`, the script thunks of
+- Shared classes: about 25,000 member functions of template classes (`BSTArray`, `BSTHashMap`, `BSTObjectArena`, `hkArray`, `BSTEventSource`, the script thunks of
   Scaleform) now come from one definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about
   650,000 lines less. About 11,700 more copies, of classes that a file only points at, are gone too or are just declared (another 70,000 lines less).
+  The classes and templates of the combat code are among them: 6,833 of its functions are now one line each (about 236,000 lines less).
+- Twelve important classes complete, with all their original members and functions, among them `TESObjectREFR`, `BGSInventoryList`, `ExtraDataList` and `BSNavmesh`.
+- Microsoft's own C++ headers in 54 files, in place of copied or imitated text.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
   One function is left that still differs.
 - Original small functions called again, in place of their written-out code: `MemoryManager::Instance()` in more than 15,000 places (over 250,000 lines less), and about 850
-  other calls such as `NiPoint3::Dot`.
+  other calls such as `NiPoint3::Dot`. Nearly 1,200 more small helpers are calls again.
+- Original names for about 2,300 constants (`PTYPE_SLEEP`, where a guessed name had said "wander"), and for 269 members and constants of Havok, taken from
+  the class tables that the game itself contains.
 - `operator new`, `operator delete` and the game's own two allocation functions called as in the original, in place of calls to the memory manager: about 16,700 places.
   In 184 more it is simply `new T` or `delete p` again.
 - Plainer lines: more than 35,000 places without needless casts, `x = x + 1`, `== false` or a `return;` at the end.
@@ -47,11 +52,11 @@ About 2,300 of them are corrected now; about 1,750 are left.
 made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. For 300 names of local variables
 (45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. For 94 of the newest member names (26 exchanged on purpose, 14 of them for a neighboring member)
 they found all 26 and called none of ours wrong. For 120 member names placed with the help of IDA (30 exchanged on purpose) they found 27 of the 30 and called none of the
-other 90 wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
+other 90 wrong. For 120 renamed constants (36 exchanged on purpose) they found all 36, and one real mistake of ours, which is corrected. Much of this work was done with AI tools (Claude, with reviews by other models).
 
-**What is still rough.** Most files still have their own copies of many types they use (about 327,000 copies in all), and many functions still use raw offsets.
+**What is still rough.** Most files still have their own copies of many types they use (more than 300,000 copies in all), and many functions still use raw offsets.
 Some files also have their own copy of a small helper function that is not in the list in `build/units/`, and the comparison does not look at such copies. Of the 17,580
-copies we could check, 3,441 differ from the game's function. They are being replaced by the checked ones.
+copies we could check, 3,441 differed from the game's function, most of them in small ways and 37 in what they do. About 1,550 are corrected or gone now; about 1,890 are left.
 In two functions of the Umbra library, some branches never run on PC and leave no code; what stands inside them is an assumption, and the comments there say so.
 
 The rest of this page comes from the main project.
@@ -76,7 +81,7 @@ The project was run on [f4decomp.com](https://f4decomp.com), after the same work
 
 - Functions matched: 273,058 of 273,101.
 - Bytes matched: 39,782,651 of 39,784,765.
-- Listed in this repository: 269,826 functions in 15,039 files. The others in the count are small pieces the compiler makes from their parent
+- Listed in this repository: 269,826 functions in 15,421 files. The others in the count are small pieces the compiler makes from their parent
   function (cleanup code and thunks) and have no source of their own.
 
 The 43 functions still missing are pieces nobody has been able to write as normal source, mostly linker stubs and code from Microsoft's runtime library.

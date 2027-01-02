@@ -228,14 +228,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -2684,8 +2684,7 @@ public:
 class BSHandleRefObject : public NiRefObject {
 public:
     void Release() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff)) DeleteThis();
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) DeleteThis();
     }
 };
 class Actor : public TESForm, public BSHandleRefObject {
@@ -2710,11 +2709,13 @@ template<class T> class NiPointer {
 public:
     T* m_pObject;
     void Set(T* value) {
-        T* old = m_pObject;
-        if (old != value) {
-            if (value) value->IncRefCount();
+        if (m_pObject != value) {
+            T* old = m_pObject;
+            if (value)
+                value->IncRefCount();
             m_pObject = value;
-            if (old) old->Release();
+            if (old)
+                old->Release();
         }
     }
     NiPointer() : m_pObject(0) {}
@@ -2725,16 +2726,24 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle,
-                                NiPointer<T>& out) {
-        if (handle.value) {
-            const unsigned index = handle.value & 0x1fffff;
+                                    NiPointer<T>& out)
+    {
+        const unsigned int bits = handle.value;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
             const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             out.Set(static_cast<T*>(entry.object));
-            if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != (handle.value & 0x3e00000)
-                || (out.m_pObject->m_uiRefCount >> 11) != index)
+            if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+            {
                 out.Set(0);
-        } else
+            }
+        }
+        else
+        {
             out.Set(0);
+        }
         return out.m_pObject != 0;
     }
 };
@@ -3055,8 +3064,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3130,8 +3139,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);
@@ -3180,7 +3189,7 @@ struct lambda_149f5a7c4a9afa31f2bc9403329a990f
             pInventory->usAvailableSlots &= ~arspItem->usSlots;
             abShouldDelete = true;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const uint16_t& rusSlots;
@@ -3201,8 +3210,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3276,8 +3285,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);

@@ -20,6 +20,7 @@ class TESWorldSpace;
 class BGSAIWorldLocationPrimitive : public BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>
 {
 public:
+    BGSAIWorldLocationPrimitive();
     virtual ~BGSAIWorldLocationPrimitive();
     virtual IAIWorldLocation *Clone() const;
     virtual float GetRefDistanceSqFrom(TESObjectREFR *) const;

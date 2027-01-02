@@ -1,11 +1,6 @@
 #include "f4_common.h"
 #include "Actor.h"
 
-// Parts of the actor's 3D that are waiting to be reset (AIProcess::Get3DUpdateFlag); 0x20 is the skeleton.
-enum RESET_3D_FLAGS
-{
-    RESET_3D_SKELETON = 0x20
-};
 
 class AIProcess
 {
@@ -38,7 +33,7 @@ bool TES::CanAttach3D(TESObjectREFR* apRef)
         Actor* pactor = (apRef->cFormType == FORM_TYPE_ACHR) ? static_cast<Actor*>(apRef) : 0;
         if (pactor && pactor->pLoadedData && pactor->pCurrentProcess)
         {
-            if (pactor->pCurrentProcess->Get3DUpdateFlag(RESET_3D_SKELETON))
+            if (pactor->pCurrentProcess->Get3DUpdateFlag(RESET_SKELETON))
                 bcanAttach = false;
         }
     }

@@ -445,7 +445,7 @@ BarterMenu::~BarterMenu() {
 // @f4 0x140af9e70  game/interface/menus/BarterMenu.cpp:932
 namespace ns_BarterMenu_OpenBarterMenu {
 enum UI_MESSAGE_TYPE {
-    kShow = 1
+    UIMT_SHOW = 1
 };
 
 
@@ -537,7 +537,7 @@ public:
 void BarterMenu::OpenBarterMenu(Actor& arBarterRef)
 {
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    if (queue->HasMessage(InterfaceStrings::QBarterMenu(), kShow))
+    if (queue->HasMessage(InterfaceStrings::QBarterMenu(), UIMT_SHOW))
         return;
 
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -549,7 +549,7 @@ void BarterMenu::OpenBarterMenu(Actor& arBarterRef)
     arBarterRef.StopCurrentDialogue(false);
     std::unique_ptr<OpenBarterMenuMessage> pdata(new OpenBarterMenuMessage(arBarterRef));
     queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->AddMessage(InterfaceStrings::QBarterMenu(), kShow, pdata);
+    queue->AddMessage(InterfaceStrings::QBarterMenu(), UIMT_SHOW, pdata);
 }
 }   // namespace ns_BarterMenu_OpenBarterMenu
 
@@ -727,9 +727,9 @@ public:
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-    kMessage_InventoryUpdate = 7,
+    UIMT_SHOW = 1,
+    UIMT_HIDE = 3,
+    UIMT_INVENTORY_UPDATE = 7,
 };
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -1025,7 +1025,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
             result = IMenu::ProcessMessage(arMessage);
         }
         break;
-    case kMessage_InventoryUpdate:
+    case UIMT_INVENTORY_UPDATE:
         if (arMessage.QData()) {
             InventoryUpdateData* data = static_cast<InventoryUpdateData*>(arMessage.QData());
             unsigned int handle = data->inventoryRef.iHandle;
@@ -1050,7 +1050,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
             }
         }
         break;
-    case kMessage_Hide: {
+    case UIMT_HIDE: {
         GamePlayFormulas::SetBarterRef(BSUntypedPointerHandle_21_5_hNull);
         GamePlayFormulas::SetBarterSelling(false);
         NiPointer<TESObjectREFR> spcontainerRef;
@@ -1067,7 +1067,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
         }
         break;
     }
-    case kMessage_Show: {
+    case UIMT_SHOW: {
         hVendorActor = static_cast<RefHandleUIData*>(arMessage.QData())->refHandle;
         GamePlayFormulas::SetBarterRef(hVendorActor);
         NiPointer<Actor> spvendorActor;

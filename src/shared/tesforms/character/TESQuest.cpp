@@ -128,6 +128,7 @@
 #include "layout/TESQuest.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 #include "types/BGSSaveGameBuffer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -574,7 +575,6 @@ namespace ns_TESQuest_InitializeData {
 // 0x100 set, stage 0, no start event, instance 0, not yet run.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 class TESGlobal;
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 BGSStoryManagerTreeForm.h.
@@ -821,6 +821,11 @@ void TESQuest_ClearData(TESQuest* apArg1)
 
 // @f4 0x1405d4a70  shared/tesforms/character/TESQuest.cpp:286
 namespace ns_TESQuest_InitSDM {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state) throw();
+
 // Stand-in for a stored BSFixedString; its assignment is BSFixedString_operator_assign.
 class StoredName_BSFixedString_operator_assign
 {
@@ -843,7 +848,9 @@ BGSRefAlias* BGSRefAlias_ctor_TESQuest_uint(BGSRefAlias* self, int a, uint32_t b
 
 void TESQuest_InitSDM()
 {
-	void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
 	if (memory)
 		TESQuest_pPlayerDefaultAlias = BGSRefAlias_ctor_TESQuest_uint((BGSRefAlias*)memory, 0, 0xfffffffe);
 	else
@@ -1435,7 +1442,6 @@ public:
 
 };
 
-
 // src: PC_PDB_2019 0x1405d5e60
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
@@ -1528,7 +1534,6 @@ class TESFile;
 class TESGlobal;
 class TESQuest;
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1562,7 +1567,6 @@ class BSTSmallArray {
     unsigned int capacity;
     unsigned int size;
 };
-
 
 class BGSQuestObjective {
 public:
@@ -1877,7 +1881,6 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
-
 
 // src: PC_PDB_2019 (BSTSmallIndexScatterTable<...TESQuest::ListObjectivesAccess...>, 32 bytes: a slot per index hash,
 // each holding the objective's position in its high half and the next slot of the chain in its low half, 0xffff
@@ -2829,7 +2832,6 @@ struct BGSLocationLoadedStoryEvent {
 extern "C" void BGSStartQuestEvent_ctor(BGSLocationLoadedStoryEvent* event, TESQuest* quest);
 extern "C" unsigned int BGSStartQuestEvent_uiIndex;
 
-
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> {
     friend class TESQuest;
 
@@ -3572,7 +3574,6 @@ namespace ns_TESQuest_AcceptVisitor {
 // Accepts a story manager visitor: the visitor visits this quest.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 class BGSStoryManagerBranchNode;
@@ -3827,8 +3828,6 @@ public:
     volatile int iLoadedCount;   // +0x108
 };
 
-
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -4003,13 +4002,11 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
 };
-
 
 // src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
@@ -4493,7 +4490,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T& operator[](unsigned int auiIndex) const { return static_cast<T*>(data)[auiIndex]; }
 };
-
 
 // The alias returned for the special alias ID -2, and the type names of reference and reference collection aliases.
 extern BGSBaseAlias* TESQuest_pPlayerDefaultAlias;
@@ -4997,7 +4993,6 @@ namespace ns_TESQuest_RemoveRefFromCollectionAlias {
 struct GlobalLock {
     void* unk00;
 };
-
 
 struct ArrayItem {
     uint64_t unk00;
@@ -5735,7 +5730,6 @@ void BSReadWriteLock_UnlockRead(void*);
 uint32_t TESQuest_GetAliasIndex_uint(const void*, uint32_t);
 }
 
-
 struct BSAutoReadLock {
     BSReadWriteLock* lock;
     BSAutoReadLock(BSReadWriteLock* l) : lock(l) { BSReadWriteLock_LockForRead(lock); }
@@ -5837,7 +5831,6 @@ struct BSTHashMap_unsigned_int_BGSLocation_ptr_BSTDefaultScatterTable
         return e ? e : 0;
     }
 };
-
 
 class TESQuest
 {
@@ -6337,7 +6330,6 @@ struct DD850Text {
     static size_t DynamicMemoryManagementPol_char_1_Allocate(DD850Text* text, size_t capacity, DD850Text* source);  // grows the buffer
 };
 
-
 class DD850Owner;
 
 void* TESQuest_GetStage(DD850Owner* owner, uint16_t index);               // the owner's item at an index
@@ -6446,13 +6438,13 @@ namespace ns_TESQuest_GetAllMatchingInfos_DIALOGUE_TYPE {
 
 enum DIALOGUE_TYPE {
     DT_MISCELLANEOUS = 7,
-    kDialogueNone = 8
+    DIALOGUE_TYPE_COUNT = 8
 };
 
 enum DIALOGUE_SUBTYPE {
     DST_MISC_HELLO = 0x58,
     DST_MISC_IDLE = 0x68,
-    kDialogueSubtypeNone = 0x7D
+    DST_COUNT = 0x7D
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -6483,8 +6475,8 @@ public:
     class GetAllMatchingInfosFunctor {
     public:
         GetAllMatchingInfosFunctor()
-            : topic(nullptr), selectedTopic(nullptr), matchedTopic(false), type(kDialogueNone),
-              subtype(kDialogueSubtypeNone), keyword(nullptr), found(false) {}
+            : topic(nullptr), selectedTopic(nullptr), matchedTopic(false), type(DIALOGUE_TYPE_COUNT),
+              subtype(DST_COUNT), keyword(nullptr), found(false) {}
 
         BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>* infos;
         BSPointerHandle<TESObjectREFR> speaker;
@@ -6564,7 +6556,6 @@ public:
     char pad34[0x3];
     unsigned char ucPriority;   // +0x37
 };
-
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
@@ -6928,47 +6919,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -7036,7 +7034,6 @@ void* AllocateDefaultAlignedBytes(size_t auiSize);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
 // BSTArrayBase constructor.  src: symbol map
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
-
 
 // src: symbol map (BSTArray<T, Allocator>)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -7249,47 +7246,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -7404,7 +7408,6 @@ struct DialogueSubtypeInfo
 };
 
 extern DialogueSubtypeInfo pTopicSubtypeData_0_eType[];     // the dialogue subtype table
-
 
 // src: PC_PDB_2019
 class TESQuest
@@ -7523,47 +7526,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -7612,7 +7622,6 @@ public:
         return result;
     }
 };
-
 
 // src: symbol map
 
@@ -7952,7 +7961,6 @@ public:
     }
 };
 
-
 typedef BSTScatterTableTraits<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<BGSDialogueBranch*>,
                               BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch*,
@@ -7974,7 +7982,6 @@ struct BranchTopicsHashMap
 enum DIALOGUE_TYPE
 {
 };
-
 
 // src: PC_PDB_2019
 class TESQuest
@@ -8269,7 +8276,6 @@ public:
     uint32_t uiHandle;
 };
 
-
 template <class T, class AllocatorT = BSTArrayHeapAllocator>
 class BSTArray : public AllocatorT, public BSTArrayBase
 {
@@ -8469,42 +8475,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry(table);
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -9058,7 +9066,6 @@ bool TESQuest_CheckIsRefAlreadyAliased(Object* object, uint32_t auiFormID)
 namespace ns_TESQuest_CheckIsLocAlreadyAliased {
 // src: PC_PDB_2019 0x1405e2af0
 
-
 template <class K, class V>
 struct BSTScatterTableEntry
 {
@@ -9217,7 +9224,6 @@ class TESGlobal;
 // src: reasoned name for the quest form's inherited form data
 class TESFileArray;
 
-
 // src: PC_PDB_2019 0x1405e2c50
 class BGSBaseAlias {
     virtual ~BGSBaseAlias();
@@ -9263,7 +9269,6 @@ struct BSTHashMap {
     Entry* entries;
 };
 
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
     uint32_t value;
@@ -9271,7 +9276,6 @@ class BSUntypedPointerHandle {
 
 template <class T, unsigned int InlineCapacity>
 class BSTSmallArray;
-
 
 // src: reasoned names for the packed index table's bucket storage and mask
 template <class Array, class Access>
@@ -9716,7 +9720,6 @@ struct RefHeader {
     volatile long refs; // +8
 };
 
-
 // Flushes the queued reference and releases it.  src: reasoned name
 int TESQuest_lambda_70f841fb_operator_call(void* self, void* parameter0, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
@@ -9767,7 +9770,6 @@ struct BSTScatterTableEntry_unsigned_int_unsigned_int {
     unsigned int Value;
     BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
-
 
 class ReserveTable {
 public:
@@ -9984,7 +9986,6 @@ public:
 // BGSRefCollectionAlias type name
 extern const BSFixedString BGSRefAlias_CollType;
 
-
 // src: PC_PDB_2019 (BSTSmallArray<ObjectRefHandle, 1>)
 class ObjectRefHandleSmallArray;
 
@@ -10004,7 +10005,7 @@ namespace
                 uiget = static_cast<BGSRefCollectionAlias*>(apAlias)->ucMaxInitialFillCount;
                 if (!uiget)
                     uiget = auiValidCount;
-                AllocateSufficient_TESObjectREFR(*apOutRefA, uiget < auiValidCount ? uiget : auiValidCount);
+                AllocateSufficient_TESObjectREFR(*apOutRefA, BSMIN(uiget, auiValidCount));
             }
         }
         return uiget;
@@ -11016,7 +11017,6 @@ uint32_t TESQuest_lambda_bc51f26d_operator_call(Node* object, void* context, voi
 // @f4 0x1405e4e60  shared/tesforms/character/TESQuest.h:1030
 namespace ns_TESQuest_lambda_f5e8f026_operator_call {
 
-
 extern BGSSaveLoadGame* pSaveLoadGame;
 
 struct Topic
@@ -11080,7 +11080,6 @@ uint32_t TESQuest_lambda_2506c8c6_operator_call(Node* object, void* context, voi
 
 // @f4 0x1405e4f60  shared/tesforms/character/TESQuest.h:1030
 namespace ns_TESQuest_lambda_fe8e86d2_operator_call {
-
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -11182,7 +11181,6 @@ uint32_t TESQuest_lambda_c61225d1_operator_call(uint32_t** resultPtr, ItemContai
 
 // @f4 0x1405e50e0  shared/tesforms/character/TESQuest.h:1019
 namespace ns_TESQuest_lambda_2c8a76c0_operator_call {
-
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -12591,52 +12589,6 @@ int32_t Find_TESTopic_BSTArrayHeapAllocator_TESTopic(BSTArray_TESTopic_ptr* arAr
 }
 }   // namespace ns_Find_TESTopic_BSTArrayHeapAllocator_TESTopic
 
-// @f4 0x1405e6e60  bscore/bstarrayalg.h:197
-// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start,
-    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor) {
-    uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < fields[4] && result == UINT32_MAX; ++i) {
-        const uint32_t* data = (fields[0] & 0x80000000u) ? (fields + 2) : *reinterpret_cast<const uint32_t* const*>(fields + 2);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
-            result = i;
-        }
-    }
-    return result;
-}
-
-// @f4 0x1405e6ec0  bscore/bstarrayalg.h:220
-namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator_4 {
-struct BSTArray
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    union
-    {
-        uint32_t* heapEntries;
-        uint32_t localEntries[2];
-    };
-    uint32_t iSize;
-};
-
-int Find_BSPointerHandle_4(BSTArray* arArray, const uint32_t& arValue)
-{
-    uint32_t count = arArray->iSize;
-    int found = -1;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        uint32_t* entries;
-        if (arArray->flags & 0x80000000u)
-            entries = arArray->localEntries;
-        else
-            entries = arArray->heapEntries;
-        if (entries[i] == arValue)
-            found = (int)i;
-    }
-    return found;
-}
-}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator_4
-
 // @f4 0x1405e6f20  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSInstancedQuestObjective_ArrayEqualFunctor {
 extern "C" bool BGSInstancedQuestObjective_operator_eq(void* self, void* key);
@@ -13199,7 +13151,6 @@ namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFu
 // src: public symbol PC_PDB_2019 0x1405e76a0
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
-
 struct LocalFindForceIntoFunc
 {
     bool bFound;
@@ -13302,7 +13253,6 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0 {
 // addr: 0x1405e77c0
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
-
 
 class TESFileArray;
 
@@ -13586,7 +13536,6 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0 {
 // addr: 0x1405e77c0
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
-
 
 class TESFileArray;
 
@@ -14321,7 +14270,6 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026 {
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
-
 class TESFileArray;
 
 // BGSSaveLoadGame::LoadForm
@@ -14415,14 +14363,11 @@ namespace BSContainer
     };
 }
 
-
-
 class TESDataHandler
 {
 public:
     void ReleaseForm(TESForm* form);
 };
-
 
 class TESQuest;
 
@@ -14471,7 +14416,6 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2 {
 // addr: 0x1405e77c0
 // src: public symbol PC_PDB_2019 0x1405e77c0
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
-
 
 class TESFileArray;
 
@@ -14683,7 +14627,6 @@ public:
         }
     };
 };
-
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -14997,7 +14940,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -15114,7 +15056,6 @@ private:
     T* m_pObject;
 };
 
-
 // src: reasoned name for the owner of a resolved reference
 class ScopedAliasedRef {
 public:
@@ -15137,7 +15078,6 @@ class BSUntypedPointerHandle {
 public:
     uint32_t bits;
 };
-
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -15167,7 +15107,6 @@ struct BSTSmallArray {
         return (capacity & 0x80000000u) ? reinterpret_cast<const T*>(inlineData) : heapData;
     }
 };
-
 
 struct AliasedLocationMap {
     void* allocator;
@@ -15479,7 +15418,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-
 // BSTArray<T, Allocator>: BSTArray_inst.h has the layout only; these are the two accessors this unit inlines
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -15554,7 +15492,6 @@ public:
     TESQuest* pOwningQuest;       // 0x10
     unsigned int uiAliasID;   // 0x18
 };
-
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
 {
@@ -15886,7 +15823,6 @@ public:
 
 };
 
-
 namespace {
 // Field meanings inferred from the current packet's continuation protocol.
 template<class F>class ForEachWorldSpaceFunctor {
@@ -16047,7 +15983,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-
 // A quest.  src: RTTI; layout src: reasoned (flags at +0xf4)
 class TESQuest : public TESForm {
 public:
@@ -16138,7 +16073,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_58603c1d {
 
 class TESQuest;
 
-
 // src: RTTI for the form and its bases, reasoned names for the dialogue fields.
 class TESTopic : public TESForm, public TESFullName {
 public:
@@ -16155,7 +16089,6 @@ public:
     BSFixedString formEditorID;
     BSTArray<TESTopicInfo*, BSTArrayHeapAllocator> topicInfos;
 };
-
 
 // src: reasoned name for the save/load manager singleton.
 extern BGSSaveLoadGame* pSaveLoadGame;
@@ -16394,7 +16327,6 @@ struct ArrayElementDeleter {
 };
 }
 
-
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the
 // data at +8, its capacity at +0x10, the bytes written at +0x14)
 class BGSSaveGameBuffer {
@@ -16488,7 +16420,6 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_cfce8604<SaveCo
 // @f4 0x1405e9d10  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor {
 struct BSTScatterTableDefaultKVStorage {};
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -16894,7 +16825,6 @@ public:
     }
 };
 
-
 // src: PC_PDB_2019 (TESTopic: the subtype at 0x32, the owning branch at 0x38, the keyword at 0x48)
 class TESTopic : public TESForm
 {
@@ -17100,7 +17030,6 @@ public:
 	iterator end() const { return iterator(empty() ? 0 : static_cast<T*>(Allocator::data) + size); }
 };
 
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
@@ -17211,7 +17140,6 @@ void BSTScatterTableBase<TopicTraits>::ForEachImpl<TESQuest::ForEachTopicFunctor
 namespace ns_BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor {
 // addr: 0x1405ea1a0
 // src: public symbol PC_PDB_2019 0x1405ea1a0
-
 
 struct TESTopic
 {
@@ -17362,7 +17290,6 @@ void BranchTopicTable::BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor(const
 namespace ns_BSTScatterTableBase_ForEachImpl_HasHellosFunctor {
 // addr: 0x1405ea1a0
 // src: public symbol PC_PDB_2019 0x1405ea1a0
-
 
 struct TESTopic
 {
@@ -17673,7 +17600,6 @@ namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstCondition
 // addr: 0x14053fd70
 // src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
 
-
 struct ForEachReferenceFunc {
     void* rFunc;
 };
@@ -17933,7 +17859,6 @@ namespace BSContainer
         Continue = 1,
     };
 }
-
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -18221,7 +18146,6 @@ namespace BSContainer
     };
 }
 
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -18305,7 +18229,6 @@ public:
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
 };
-
 
 class TESTopic : public TESForm, public TESFullName
 {
@@ -18527,7 +18450,6 @@ public:
     unsigned short usSubtype;   // +0x32
 };
 
-
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
@@ -18647,7 +18569,6 @@ public:
     char pad00[0x32];
     unsigned short usSubtype;   // +0x32
 };
-
 
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
@@ -19985,7 +19906,6 @@ struct Unknown_Functor {
 class TESQuest : public TESForm {
 };
 
-
 // Sets every field of a ConditionCheckParams to its default.  src: f4decomp_symbols.json
 uint8_t* ConditionCheckParams_ctor_TESCondition(uint8_t* fields) throw();
 
@@ -20109,7 +20029,6 @@ struct Unknown_Updater {
     }
 
     bool IsDone() const { return pObjective == nullptr; }
-
 
     Unknown_Array& TargetArray;
     const TESQuest* pQuest;
@@ -20304,7 +20223,6 @@ void BGSQuestObjective::VisitTargets(TargetsUpdater& arFunc)
 namespace ns_TESTopic_VisitTopicInfos_lambda_58211eaf {
 // Layouts from the 1.10.155 PDB (data\pdb155_types.h).  // src: PDB 1.10.155
 
-
 class TESGlobal;
 
 class TESQuest;
@@ -20408,7 +20326,6 @@ int32_t TESTopic::TESTopic_VisitTopicInfos_lambda_7d47fbdd()
 
 // @f4 0x1405ed180  shared/tesforms/character/TESTopic.h:254
 namespace ns_TESTopic_VisitTopicInfos_lambda_b1cbd501 {
-
 
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -20787,18 +20704,6 @@ Obj* BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ctor
-
-// @f4 0x1405ed570  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_TESObjectREFR_4 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_TESObjectREFR_4(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_TESObjectREFR_4
 
 // @f4 0x1405ed5a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSTSmallArray_1 {

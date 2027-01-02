@@ -134,7 +134,7 @@ namespace BSScript
     class ErrorLogger
     {
     public:
-        enum Severity { kSeverity0 = 0 };
+        enum Severity { ERR_INFO = 0 };
     private:
         friend class ::GameVM;
         void PostCachedError(const ICachedErrorMessage& message, Severity severity);
@@ -147,7 +147,7 @@ namespace BSScript
     class BoundScript : public BSIntrusiveRefCounted
     {
     public:
-        enum DiffType { kDiffType0 = 0 };
+        enum DiffType { DIFF_ADD = 0 };
         static void Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount>& script, const BSFixedString& type, DiffType diffType);
         void ClearProperties();
         ~BoundScript() { ClearProperties(); }

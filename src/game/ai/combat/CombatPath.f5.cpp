@@ -95,7 +95,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;

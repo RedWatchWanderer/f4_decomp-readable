@@ -182,6 +182,10 @@ BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance(unsigned int 
 // @f4 0x14080c080  shared/animation/BGSSynchronizedAnimationManager.cpp:750
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_BGSSynchronizedAnimationInstance_dtor {
 // src: PC_PDB_2019 0x14080c080
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -315,6 +319,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData);
@@ -349,6 +356,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
     uint32_t uiUnknown58;   // meaning unknown
 };
@@ -361,6 +370,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -562,15 +575,15 @@ public:
       m_pObject->Release();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->Release();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->Release();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }
@@ -779,11 +792,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -821,7 +833,7 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;
@@ -2081,7 +2093,7 @@ template<class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandl
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;
 
 class CFilter { public: uint16_t sCollisionLayer; uint16_t sGroup; };
-class hknpCharacterState { public: enum hknpCharacterStateType { kUnknown }; };
+class hknpCharacterState { public: enum hknpCharacterStateType { HK_CHARACTER_ON_GROUND }; };
 class hknpCharacterContext { public: hknpCharacterState::hknpCharacterStateType getState() const; };
 class bhkNPCollisionObject { public: CFilter GetCollisionFilterInfo() const; };
 class bhkCharacterController : public bhkNPCollisionObject {

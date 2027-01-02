@@ -9,11 +9,10 @@
 #include <intrin.h>
 #include "types/BGSSaveLoadFile.h"
 #include "layout/BGSSaveLoadScrapBuffer.h"
+#include "enums/SIZE_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d0a930  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:23
-enum SIZE_TYPE {
-    SIZE_TYPE_0 = 0
-};
 
 class BGSNumericIDIndex {
 public:
@@ -142,8 +141,7 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* apBuffer, 
     uint32_t uiuncompressedSize = 0;
     p += LoadGameSizeFromBuffer_char_uint(p, &uiuncompressedSize, esizeType);
     uint32_t uicopySize = uiuncompressedSize ? uiuncompressedSize : uidataSize;
-    if (auiSize < uicopySize)
-        uicopySize = auiSize;
+    uicopySize = BSMIN(auiSize, uicopySize);
     if (uiuncompressedSize == 0)
     {
         memcpy(apBuffer, p, uicopySize);

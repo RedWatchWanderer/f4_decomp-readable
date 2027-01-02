@@ -166,9 +166,9 @@ class CombatPath : public NiRefObject
 public:
     enum STATE
     {
-        STATE_IDLE = 0,
-        STATE_PLAYING,
-        STATE_DONE
+        NONE = 0,
+        BUILDING,
+        FOLLOWING
     };
     enum SPEED
     {
@@ -210,10 +210,9 @@ public:
 class CombatMovementRequest : public NiRefObject
 {
 public:
-    // CombatAimController::PRIORITY
     enum PRIORITY
     {
-        VERY_LOW = 0x1
+        MEDIUM = 0x1
     };
 
     CombatFlagsT<int> Flags;   // 0x10
@@ -414,7 +413,7 @@ template <> void CombatSharedPathT<CombatPath>::BuildPartnerPath() throw()
         operator new(sizeof(CombatMovementRequestFollowActor)));
     spMovementRequest =
         pMemory ? CombatMovementRequestFollowActor_ctor_CombatPath(pMemory, partner(), GetActorHandle(), fCombatSharedPathPartnerFollowDistance_uValue_str, spPartnerFollowPath,
-                                CombatMovementRequest::VERY_LOW)
+                                CombatMovementRequest::MEDIUM)
                 : nullptr;
     BeginPath();
 }

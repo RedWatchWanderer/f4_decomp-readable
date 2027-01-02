@@ -10,6 +10,7 @@ class BSPathingStreamRead;
 class MovementParametersFixed : public IMovementParameters
 {
 public:
+    MovementParametersFixed();
     virtual ~MovementParametersFixed();
     virtual void Read(BSPathingStreamRead &);
 

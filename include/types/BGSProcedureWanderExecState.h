@@ -16,6 +16,7 @@ class TESObjectREFR;
 class BGSProcedureWanderExecState : public BGSTypedItem<BGSProcedureWanderExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureWanderExecState();
     virtual ~BGSProcedureWanderExecState();
     void SetTimeRemaining(float);
     void Process(BGSProcessContext &, bool);

@@ -1,6 +1,9 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "NiPoint2.h"
@@ -139,6 +142,8 @@
 #include "AITimeStamp.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -406,8 +411,7 @@ public:
   virtual void DeleteThis() throw();
   volatile long refCount;
   void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -473,14 +477,14 @@ public:
       m_pObject->release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   NiPointer &operator=(const NiPointer &rhs) {
     if (m_pObject != rhs.m_pObject) {
@@ -505,42 +509,48 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
-              index) {
-        aHandle.value = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              aHandle.value = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-      NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
-              index) {
-        spSmartPointerOut.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -926,7 +936,6 @@ struct BSPointerHandleSmartPointer  // src: PDB 1.10.155
 {
     TESObjectREFR* m_pObject;
 };
-
 
 extern "C" {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, BSPointerHandleSmartPointer* spOut);  // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer  // src: PDB 1.10.155
@@ -1374,7 +1383,6 @@ struct TESObjectREFR {
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, TESObjectREFR*& out);
 
-
 __forceinline TESObjectREFR* LookupRef(uint32_t handle) {
     TESObjectREFR* out = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, out);
@@ -1429,7 +1437,6 @@ void LoadGame_ReanimateData(ReanimateData* arData, uint64_t apLoadGameBuffer)
 
 // @f4 0x140e62550  game/ai/AIProcess_High.cpp:586
 namespace ns_LoadGame_QueuedDialogType {
-
 
 struct Reader;
 
@@ -1998,10 +2005,6 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
 namespace ns_SetupEyeTrackingTarget {
 class NiNode;
 
-
-
-
-
 class NiAVObject : public NiRefObject
 {
 public:
@@ -2240,7 +2243,6 @@ struct StackObj50
 {
     void* m0; // +0x0
 };
-
 
 extern int BSUntypedPointerHandle_21_5_hNull;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*, void*, int);
@@ -2824,7 +2826,6 @@ public:
 
 class ClipGeneratorData;
 class BoundAnimationData;
-
 
 template <class M>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {};
@@ -3642,7 +3643,6 @@ namespace ns_CheckAggroRadius {
 
 class TESPackage;
 
-
 class TESActorBase
 {
 public:
@@ -3971,7 +3971,6 @@ public:
     T m_uFlags;
 };
 
-
 // Only the members this function uses are named. Virtual slots 0x00-0xBF, 0xC1-0xD8, 0xDA-0xFD and 0xFF-0x133 are
 // unnamed placeholders: they only put the named virtuals at their real vtable offsets (checked against the
 // PlayerCharacter vftable).
@@ -4210,7 +4209,6 @@ float TESObjectREFR_GetDistanceSqFromReference(void *target, void *owner, int un
 bool Actor_ShouldSkipFallOutBehavior(void *owner, int state);
 uint32_t *Actor_GetActorHandle(void *target, uint32_t *outHandle);
 bool AIProcess_GetReactedToDeadBody(void *map, uint32_t *handle);
-
 
 // The object being checked.
 struct LookupTarget {
@@ -5257,19 +5255,16 @@ int Closure::AIProcess_High_lambda_898fbaca_operator_call(Item* arEquippedItem)
 
 // @f4 0x140e65ae0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;
@@ -5372,7 +5367,6 @@ bool BSTArray_AppendTo_AnimationStateAdjustment(Self const* self, Arena* arDestO
 
 // @f4 0x140e65d80  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_ActorKnowledge {
-
 
 template <class K, class V>
 struct BSTTuple {
@@ -5736,7 +5730,6 @@ struct SubgraphHandle
     uint64_t uiValue;
 };
 
-
 template <class T, class Allocator>
 class BSTArray;
 
@@ -5820,7 +5813,6 @@ struct SubgraphIdentifier
 
     uint64_t uiValue;
 };
-
 
 template <class T, class Allocator>
 class BSTArray;
@@ -6012,7 +6004,6 @@ template unsigned int FindFirstGreaterEqualSorted_ActorKnowledge<
 // @f4 0x140e66a80  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_uint_NiPointer_ActorKnowledge_TupleUtils_FirstObjectSortingFunctor_bool {
 
-
 template <class T1, class T2>
 struct BSTTuple
 {
@@ -6098,7 +6089,6 @@ unsigned int FindFirstGreaterEqualSorted<KnowledgeTuple, KnowledgeFunctor, BSTAr
 // @f4 0x140e66b20  bscore/bstarrayalg.inl:210
 namespace ns_FindFirstGreaterEqualSorted_FindSortedActorKnowledgeFunctor {
 // src: PC_PDB_2019 0x140e66b20
-
 
 // src: PC_PDB_2019 0x140e66b20
 template <class First, class Second>
@@ -6328,7 +6318,6 @@ namespace BSContainer
     };
 }
 
-
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
 {
@@ -6460,12 +6449,10 @@ public:
     unsigned char cFormType;
 };
 
-
 class Actor {
 public:
     void ReparentWeapon(TESObjectWEAP const*, BGSEquipIndex, bool);
 };
-
 
 class EquippedWeaponData {
 public:
@@ -6746,7 +6733,6 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_c5a9f73b {
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
-
 struct EquippedItem {
     TESForm* Item_pObject;
     uint8_t unknown08[0x20];
@@ -6930,7 +6916,6 @@ namespace ns_Projectile_Manager_ForEachProjectile_lambda_53ba5a99 {
 // src: PC_PDB_2019 (projectile array element type)
 class Projectile;
 
-
 template <class HandleInterface>
 class BSPointerHandleSmartPointer {
 public:
@@ -6939,7 +6924,6 @@ public:
 private:
     TESObjectREFR* reference;
 };
-
 
 // src: PC_PDB_2019 (collector result type, continuation value inferred from traversal)
 enum class ForEachResult { Continue = 1 };
@@ -7118,7 +7102,6 @@ void QuickSort_ActorKnowledge(CountedList* arArray, void* arFunctor) {
 namespace ns_RequestLoadSubgraphChange {
 // src: PC_PDB_2019 0x140e68470
 
-
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_CRITICAL
@@ -7156,13 +7139,10 @@ private:
     } m_storage;
 };
 
-
 template <class T, int Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Count> >
 {
 };
-
-
 
 class TES
 {
@@ -7224,7 +7204,6 @@ template bool BSTDefaultScatterTable<BGSKeyword const*, AITimeStamp>::TableBase:
 // @f4 0x140e68750  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_NiPointer {
 class ActorKnowledge;
-
 
 template <class T1, class T2>
 struct BSTTuple
@@ -7603,18 +7582,6 @@ uint8_t* InitializeScrapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserv
 }
 }   // namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_ctor
 
-// @f4 0x140e68b10  bscore/BSTArray.inl:43
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_ctor(void* apArg1)
-{
-    *reinterpret_cast<uint32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x18);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_ctor
-
 // @f4 0x140e68b40  bscore/BSTArray.inl:56
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_ctor_uint {
 class ScrapHeap;
@@ -7666,18 +7633,6 @@ BSTArray_PathingCoverLocation_BSScrapArrayAllocator* BSTArray_PathingCoverLocati
     return self;
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_ctor
-
-// @f4 0x140e68be0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_ctor
 
 // @f4 0x140e68db0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_IDLE_REPLAY_DELAY_1_ctor {
@@ -8029,8 +7984,6 @@ void QueuedDialogueTypePtrArray::BSTArray_QueuedDialogueType_BSTArrayHeapAllocat
 // @f4 0x140e69c20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_ActorKnowledge {
 
-
-
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
 struct BSTTuple
@@ -8315,64 +8268,18 @@ void SmallArray::BSTSmallArray_DEFAULT_OBJECT_2_dtor()
 
 // @f4 0x140e6a7b0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_High {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_PathingRequestFlee {
-    RefObject* pPtr;
-
-    BSTSmartPointer_PathingRequestFlee* BSTSmartPointer_operator_assign_AIProcess_High(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_PathingRequestFlee* BSTSmartPointer_PathingRequestFlee::BSTSmartPointer_operator_assign_AIProcess_High(RefObject* apRhs)
+struct PathingRequestFlee : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~PathingRequestFlee();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_AIProcess_High
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee*);
 
 // @f4 0x140e6a7f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ActorKnowledge>& NiPointer<ActorKnowledge>::operator=(ActorKnowledge*);
 
-struct NiPointer_ActorKnowledge {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_ActorKnowledge* NiPointer_ActorKnowledge_operator_assign_AIProcess_High(NiPointer_ActorKnowledge* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High
 
 // @f4 0x140e6a830  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_StandardDetectionListener_operator_assign {
@@ -8415,7 +8322,6 @@ RefCell42a* NiPointer_StandardDetectionListener_operator_assign(RefCell42a* self
 // addr: 0x140e6a930
 // src: reasoned name -- memberwise copy of movement type data
 
-
 extern "C" {
 BSFixedString* BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* other);
 }
@@ -8454,33 +8360,6 @@ TypeData& TypeData::Movement_TypeData_operator_assign(const TypeData& that)
     return *this;
 }
 
-// @f4 0x140e6aaf0  bscore/BSTArray.inl:471
-namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index {
-// BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index: returns the element at an index of a small array whose elements sit in place while the high bit of
-// its first word is set, and in a heap block otherwise. A private stand-in (the layout of BSTSmallArray after CommonLibF4
-// BSTArray.h, with an 8-byte element) until include/ has it.
-
-struct SmallArray
-{
-    void*& BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index(uint32_t index);
-
-    void** GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;   // high bit: the elements are stored in place
-    uint8_t unknown004[4];
-    union
-    {
-        void** heap;
-        void* local[1];
-    };
-};
-
-void*& SmallArray::BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index(uint32_t aiIndex)
-{
-    return GetData()[aiIndex];
-}
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index
-
 // @f4 0x140e6ab10  bscore/BSTArray.inl:462
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_operator_index {
 // One 0x68-byte entry of the table below (its contents are not known here).
@@ -8516,27 +8395,6 @@ TableEntry* BSTArray_PathingCoverLocation_BSScrapArrayAllocator::BSTArray_Pathin
 	return &pBuffer[aiIndex];
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_operator_index
-
-// @f4 0x140e6ab20  bscore/BSTArray.inl:462
-// name: inline/heap storage flag 0x80000000
-
-struct BSSimpleArray {
-    uint32_t flags;
-    uint32_t size;
-    void* data;
-};
-
-// src: reasoned name (returns a pointer to element `index`, inline or heap storage)
-void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
-{
-    char* base;
-    if (array->flags & 0x80000000) {
-        base = reinterpret_cast<char*>(array) + 8;
-    } else {
-        base = static_cast<char*>(array->data);
-    }
-    return base + static_cast<size_t>(index) * 4;
-}
 
 // @f4 0x140e6ab40  gamebryo/corelibs/nimain/nismartpointer.h:125
 ActorKnowledge* NiPointer_ActorKnowledge_operator_cast_ActorKnowledge(const layout::NiPointer_ActorKnowledge* value)
@@ -8715,9 +8573,12 @@ struct BSPathfindingTemporary_PathingRequestCover
     int uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathfindingTemporary_PathingRequestCover_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PathingRequest_dtor(BSPathfindingTemporary_PathingRequestCover*, int);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSPathfindingTemporary_PathingRequestCover_scalar_deleting_dtor(BSPathfindingTemporary_PathingRequestCover* apArg1, int apArg2)
 {
@@ -8726,7 +8587,11 @@ void* BSPathfindingTemporary_PathingRequestCover_scalar_deleting_dtor(BSPathfind
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -8813,7 +8678,6 @@ struct BSTTuple_unsigned_int_NiPointer_ActorKnowledge
 	char pad00[0x8];
 	NiRefObject* Second;
 };
-
 
 BSTTuple_unsigned_int_NiPointer_ActorKnowledge* BSTTuple_unsigned_int_NiPointer_ActorKnowledge_scalar_deleting_dtor(BSTTuple_unsigned_int_NiPointer_ActorKnowledge* apThis, unsigned int auiFlags)
 {
@@ -9100,85 +8964,6 @@ uint32_t Anonymous_namespace_AttractDataArrayScrap::Add(Anonymous_namespace_Attr
 }
 }   // namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_Add
 
-// @f4 0x140e6ba90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<16> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 2 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x18
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_Add
-
-// @f4 0x140e6bb10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<8> allocator;  // 00
-    BSTArrayBase base;                        // 10
-
-    uint32_t BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add(const uint32_t& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (iindex != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add
-
 // @f4 0x140e6bb90  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes {
 // src: reasoned (an entry: a name string, a value and two flags)
@@ -9316,45 +9101,6 @@ uint32_t Anonymous_namespace_AttractDataArrayScrap::AddUninitialized()
 }
 }   // namespace ns_BSTArray_AttractData_BSScrapArrayAllocator_AddUninitialized
 
-// @f4 0x140e6bd80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_SubgraphIdentifier {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_SubgraphIdentifier();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_SubgraphIdentifier()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_SubgraphIdentifier
-
-// @f4 0x140e6bdc0  bscore/BSTArray.inl:731
-// src: PDB 1.10.155 name BSTArray::AddUninitialized.
-extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-
-// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
-    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
-    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
-        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
-}
-
 // @f4 0x140e6be00  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<BGSKeyword const*, AITimeStamp, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const*, AITimeStamp, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
@@ -9412,8 +9158,6 @@ void QueuedDialogueTypePtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x140e6bf00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ActorKnowledge {
-
-
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
@@ -9538,30 +9282,6 @@ void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear(int64_t self,char
   }
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Clear
-
-// @f4 0x140e6c090  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Clear {
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
-
-struct BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8
-{
-    uint32_t flags;         // 0x00: top bit set = storage is inline
-    uint32_t pad04;
-    void* storage;          // 0x08 (pointer, or inline storage start)
-    uint32_t iSize;          // 0x10
-};
-
-void BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Clear(BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8* self, bool abFreeMemory)
-{
-    void* data = (self->flags & 0x80000000) ? (void*)&self->storage : self->storage;
-    if (data)
-    {
-        if (abFreeMemory)
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Clear
 
 // @f4 0x140e6c0d0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_AnimationSpeedInformationTypes {
@@ -10335,8 +10055,6 @@ void BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_Remove(void* storage, uin
 namespace ns_BSTArray_Remove_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-
-
 template <class K, class V>
 struct BSTTuple {
     K first;
@@ -10456,8 +10174,6 @@ BSTArrayIterator_BSTTuple_unsigned_int_NiPointer_ActorKnowledge EntryArray::BSTA
 // @f4 0x140e6da70  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_BSTTuple_uint_NiPointer_ActorKnowledge {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-
 
 template<class First, class Second>
 struct BSTTuple {
@@ -10583,40 +10299,6 @@ void Array::BSTArray_SetAllocSize_AnimationSpeedInformationTypes(uint32_t aiAllo
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
 }
 }   // namespace ns_BSTArray_SetAllocSize_AnimationStateAdjustment
-
-// @f4 0x140e6dcc0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_SetAllocSize {
-struct SubgraphIdentifier;  // SubgraphIdentifier
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<SubgraphIdentifier, BSTSmallArrayHeapAllocator<16>>
-struct SubgraphIdentifierArraySmall16 : BSTSmallArrayHeapAllocator<16>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void SubgraphIdentifierArraySmall16::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 8  /* sizeof(SubgraphIdentifier) */);
-}
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_SetAllocSize
 
 // @f4 0x140e6dd10  bscore/BSTScatterTable.h:370
 template bool BSTDefaultScatterTable<BGSKeyword const*, AITimeStamp>::TableKernel::SetAt(BSTDefaultScatterTable<BGSKeyword const*, AITimeStamp>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSKeyword const*, AITimeStamp>::TableEntry*);
@@ -10784,7 +10466,6 @@ public:
     };
 };
 
-
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
@@ -10844,7 +10525,6 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_DestructItems(void* self, uint3
 bool BSTArrayHeapAllocator_Allocate(void* self, uint32_t auiCount, uint32_t auiItemSize);  // BSTArrayHeapAllocator::Allocate
 bool BSTArrayHeapAllocator_Reallocate(void* self, uint32_t auiMinCount, uint32_t auiFrontCount, uint32_t auiShiftCount,
                    uint32_t auiBackCount, uint32_t auiItemSize);         // BSTArrayHeapAllocator::Reallocate
-
 
 // The reference-counted form that releases itself through its own virtual call.
 class EquippedItemData

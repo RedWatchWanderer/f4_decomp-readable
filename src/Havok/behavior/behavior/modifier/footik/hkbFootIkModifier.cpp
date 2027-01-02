@@ -222,20 +222,20 @@ public:
 
 struct hkbFootIkGains
 {
-    hkbFootIkGains() : unk00((uint32_t)0x3e4ccccd), unk04((uint32_t)0x3f800000), unk08((uint32_t)0x3f800000), unk0C((uint32_t)0x3f800000), unk10((uint32_t)0x3f800000), unk14((uint32_t)0x3f800000), unk18(0), unk1C((uint32_t)0x3f800000), unk20(0), unk24(0), unk28(0), unk2C((uint32_t)0x3f000000) {}
+    hkbFootIkGains() : m_onOffGain((uint32_t)0x3e4ccccd), m_groundAscendingGain((uint32_t)0x3f800000), m_groundDescendingGain((uint32_t)0x3f800000), m_footPlantedGain((uint32_t)0x3f800000), m_footRaisedGain((uint32_t)0x3f800000), m_footLockingGain((uint32_t)0x3f800000), m_worldFromModelFeedbackGain(0), m_errorUpDownBias((uint32_t)0x3f800000), m_alignWorldFromModelGain(0), m_hipOrientationGain(0), m_maxKneeAngleDifference(0), m_ankleOrientationGain((uint32_t)0x3f000000) {}
 
-    uint32_t unk00;   // 00
-    uint32_t unk04;   // 04
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-    uint32_t unk10;   // 10
-    uint32_t unk14;   // 14
-    uint32_t unk18;   // 18
-    uint32_t unk1C;   // 1C
-    uint32_t unk20;   // 20
-    uint32_t unk24;   // 24
-    uint32_t unk28;   // 28
-    uint32_t unk2C;   // 2C
+    uint32_t m_onOffGain;   // 00
+    uint32_t m_groundAscendingGain;   // 04
+    uint32_t m_groundDescendingGain;   // 08
+    uint32_t m_footPlantedGain;   // 0C
+    uint32_t m_footRaisedGain;   // 10
+    uint32_t m_footLockingGain;   // 14
+    uint32_t m_worldFromModelFeedbackGain;   // 18
+    uint32_t m_errorUpDownBias;   // 1C
+    uint32_t m_alignWorldFromModelGain;   // 20
+    uint32_t m_hipOrientationGain;   // 24
+    uint32_t m_maxKneeAngleDifference;   // 28
+    uint32_t m_ankleOrientationGain;   // 2C
 };
 
 struct hkArray_hkbFootIkModifier_Leg

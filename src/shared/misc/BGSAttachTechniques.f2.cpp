@@ -14,7 +14,7 @@ public:
 
 extern NiRTTI NiPointLight_ms_RTTI; // RTTI the light must derive from
 
-namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
+namespace BSVisit { enum BSVisitControl { Continue = 0, Stop = 1 }; }
 
 class NiLight
 {
@@ -71,5 +71,5 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObj) const
             pssn->AddLight(plight, true);
         }
     }
-    return BSVisit::kContinue;
+    return BSVisit::Continue;
 }

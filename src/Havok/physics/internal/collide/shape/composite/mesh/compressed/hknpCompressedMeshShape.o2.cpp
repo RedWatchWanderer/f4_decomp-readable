@@ -3765,7 +3765,7 @@ class hknpCompositeShape : public hknpShape {};
 class hknpCompressedMeshShape : public hknpCompositeShape {
 public:
     unsigned char precedingTree[0x60 - sizeof(hknpCompositeShape)];
-    const hknpCompressedMeshShapeTree* m_tree;
+    const hknpCompressedMeshShapeTree* m_data;
 };
 
 
@@ -3781,7 +3781,7 @@ struct KeyMask : hknpShapeKeyMask {
 // src: PC_PDB_2019 0x1415e8d30
 bool hknpCompressedMeshShapeInternals::KeyMask::isShapeKeyEnabled(hkUint32 key) const
 {
-    const hknpCompressedMeshShapeTree* tree = m_shape->m_tree;
+    const hknpCompressedMeshShapeTree* tree = m_shape->m_data;
     const unsigned char shift = static_cast<unsigned char>(32 - m_shape->getNumShapeKeyBits());
     const hkUint32 index = (key >> shift) & ((1u << m_shape->getNumShapeKeyBits()) - 1);
     return tree->m_meshTree.getKeyFilter(m_filter, index);

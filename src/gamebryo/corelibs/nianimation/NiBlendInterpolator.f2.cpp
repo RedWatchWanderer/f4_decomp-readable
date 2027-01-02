@@ -8,6 +8,7 @@
 #include <cmath>
 #include "NiPointer.h"
 #include "types/NiInterpolator.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c29f70  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:882
 namespace ns_NiBlendInterpolator_IsEqual {
@@ -357,7 +358,7 @@ void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& arBe
             float curEnd = 0.0f;
             NiInterpolator_GetActiveTimeRange(pinterpolator, &curBegin, &curEnd, 0);
             arBegin = arBegin < curBegin ? arBegin : curBegin;
-            arEnd = arEnd > curEnd ? arEnd : curEnd;
+            arEnd = BSMAX(arEnd, curEnd);
         }
     }
 }

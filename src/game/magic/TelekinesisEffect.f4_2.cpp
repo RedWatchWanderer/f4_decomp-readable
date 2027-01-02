@@ -253,9 +253,9 @@ class PlayerCharacter : public Actor
 public:
     enum GrabbingType
     {
-        GRABBING_NONE,
-        GRABBING_DEFAULT,
-        GRABBING_TELEKINESIS
+        GRAB_NONE,
+        GRAB_NORMAL,
+        GRAB_TELEKINESIS
     };
     bool CreateMouseSpring(TESObjectREFR* apRef, GrabbingType aeType, float afDistance, NiAVObject* apNode,
                            const NiPoint3& arOffset);
@@ -740,6 +740,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0) {}
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& arHit) = 0;
     virtual bool hasHit() const = 0;
@@ -757,8 +758,8 @@ public:
     ~hknpAllHitsCollector() { reset(); }
     virtual void reset()
     {
-        m_hits.clear();
         m_earlyOutHitFraction.m_real = g_vectorfConstants_34_m128_f32_0;
+        m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& arHit);
     virtual bool hasHit() const;
@@ -1336,7 +1337,7 @@ class TelekinesisEffect : public ActiveEffect
 public:
     enum State
     {
-        STATE_NONE
+        DRAW
     };
 protected:
     bool CreateSpring();
@@ -1406,7 +1407,7 @@ bool TelekinesisEffect::CreateSpring()
         }
 
         pPlayer->DestroyMouseSprings();
-        if (pPlayer->CreateMouseSpring(spref, PlayerCharacter::GRABBING_TELEKINESIS, 0.0f, 0, NiPoint3::ZERO))
+        if (pPlayer->CreateMouseSpring(spref, PlayerCharacter::GRAB_TELEKINESIS, 0.0f, 0, NiPoint3::ZERO))
         {
             NiPoint3A location;
             spref->AddChange(4);
@@ -1446,7 +1447,7 @@ bool TelekinesisEffect::CreateSpring()
                         const hknpCollisionResult* pHit = reinterpret_cast<const hknpCollisionResult*>(reinterpret_cast<const hkUint8*>(collector.getHits()) + iOff);
                         TESObjectREFR* pRef = TESHavokUtilities::FindBodyIdRef(*pmouseWorld, pHit->m_hitBodyInfo.m_bodyId);
                         if (pRef != spref && MagicUtilities::IsValidTelekinesisRef(pRef)
-                            && pPlayer->CreateMouseSpring(pRef, PlayerCharacter::GRABBING_TELEKINESIS, fholdDistance, 0, NiPoint3::ZERO))
+                            && pPlayer->CreateMouseSpring(pRef, PlayerCharacter::GRAB_TELEKINESIS, fholdDistance, 0, NiPoint3::ZERO))
                         {
                             pRef->AddChange(4);
                             pRef->pExtraList->NotifyGuardsAboutActivation(pRef, pPlayer, true);

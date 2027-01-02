@@ -50,9 +50,6 @@ public:
 };
 class MagicItem : public TESForm {};
 class SpellItem : public MagicItem {};
-namespace MagicSystem {
-enum CastingSource {};
-}
 
 class EquippedItem {
 public:

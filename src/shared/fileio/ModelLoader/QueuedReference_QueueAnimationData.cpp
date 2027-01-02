@@ -112,7 +112,6 @@ class QueuedFile {
     void QueueMe();
 };
 
-enum IO_TASK_PRIORITY : int {};
 
 namespace BShkbHkxDB {
 class QueuedHandles : public QueuedFile {

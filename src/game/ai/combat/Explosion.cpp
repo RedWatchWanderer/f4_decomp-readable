@@ -1,4 +1,10 @@
 // Functions of game/ai/combat/Explosion in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -83,6 +89,7 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2210,18 +2217,11 @@ void Explosion::UpdateAudioLifetime()
 // @f4 0x140fafe70  game/ai/combat/Explosion.cpp:2013
 namespace ns_Explosion_DetachLight {
 // A reference-counted scene object (refcount after the vtable, deleted through DeleteThis).
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
+class NiLight : public NiRefObject {};
 
 struct Explosion {
     uint8_t unknown000[0x588];
-    NiLight* spLight;
+    NiPointer<NiLight> spLight;
     void DetachLight();
 };
 
@@ -2233,13 +2233,7 @@ void Explosion::DetachLight()
 {
     if (spLight) {
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, spLight);
-        NiLight* object = spLight;
-        if (object) {
-            spLight = nullptr;
-            if (_InterlockedDecrement(&object->m_uiRefCount) == 0) {
-                object->DeleteThis();
-            }
-        }
+        spLight = nullptr;
     }
 }
 }   // namespace ns_Explosion_DetachLight
@@ -5332,16 +5326,7 @@ struct ExplodedLimb {
 template BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_ctor::ExplodedLimb, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140fb4cc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_ctor
+template BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::BSTArray();
 
 // @f4 0x140fb4cf0  bscore/bstbtree.h:1214
 namespace ns_BSTBTree_ctor_hknpBodyId_uint {
@@ -6366,43 +6351,7 @@ struct ExplodedLimb {
 template void BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Clear::ExplodedLimb, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140fb5b80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear {
-// BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-};
-
-struct BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32 {
-    void BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 28
-};
-
-void BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear
+template void BSTArray<BSSoundHandle, BSTSmallArrayHeapAllocator<32>>::Clear(bool);
 
 // @f4 0x140fb5bc0  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_hknpBodyId {

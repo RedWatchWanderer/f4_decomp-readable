@@ -18,6 +18,7 @@ class NiPoint3;
 class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState
 {
 public:
+    MovementTweenerAgentTargetPosAndVel();
     virtual ~MovementTweenerAgentTargetPosAndVel();
     virtual void Init(BSPathingStreamRead &);
     virtual void UnregisterWithController();

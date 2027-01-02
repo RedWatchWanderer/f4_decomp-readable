@@ -259,7 +259,7 @@ public:
 
 class CombatPath : public NiRefObject {
 public:
-    enum STATE { Failed = 6, Ready = 8 };
+    enum STATE { FAILED = 6, BUILT = 8 };
     ActorHandle hActor;
     STATE state, eLastState;
     int pathFlags;
@@ -378,10 +378,10 @@ protected:
 template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
 {
     // A finished meeting route is useful only if it shortens the combined trip.
-    if (spMeetPartnerPath && spMeetPartnerPath->state != Ready) {
+    if (spMeetPartnerPath && spMeetPartnerPath->state != BUILT) {
         spMeetPartnerPath->Update();
-        if (spMeetPartnerPath->state == Failed || spMeetPartnerPath->state == Ready) {
-            float distance = spMeetPartnerPath->state == Failed ? FLT_MAX :
+        if (spMeetPartnerPath->state == FAILED || spMeetPartnerPath->state == BUILT) {
+            float distance = spMeetPartnerPath->state == FAILED ? FLT_MAX :
                 spMeetPartnerPath->GetPathDistance() + spPartnerPath->GetPathDistance();
             if (distance < fPathLength + fFollowPathLength) {
                 void* storage = ::operator new(sizeof(CombatMovementRequestFollowActor));
@@ -401,7 +401,7 @@ template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
 
     if (spPartnerPath) {
         spPartnerPath->Update();
-        if (spPartnerPath->state == Failed) {
+        if (spPartnerPath->state == FAILED) {
             if (spPartnerFollowPath &&
                 spPartnerPath->GetRequest()->start.Location == spPartnerFollowPath->GetRequest()->start.Location) {
                 spPartnerPath = 0;
@@ -409,7 +409,7 @@ template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
             } else {
                 ClearCurrentPartner();
             }
-        } else if (spPartnerPath->state == Ready) {
+        } else if (spPartnerPath->state == BUILT) {
             // Keep the initial follow route while checking a possible shortcut.
             if (!spPartnerFollowPath) {
                 spPartnerFollowPath = spPartnerPath;

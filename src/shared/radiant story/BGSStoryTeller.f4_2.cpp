@@ -162,7 +162,7 @@ namespace ns_BGSStoryTeller_GetRunningQuestTopicInfo {
 enum DIALOGUE_TYPE
 {
     DT_MISCELLANEOUS = 7,
-    DIALOGUE_TYPE_NONE = 8
+    DIALOGUE_TYPE_COUNT = 8
 };
 
 enum DIALOGUE_SUBTYPE
@@ -273,7 +273,7 @@ public:
             pPrevTopic = 0;
             pInfo = 0;
             bDipFailure = false;
-            eType = DIALOGUE_TYPE_NONE;
+            eType = DIALOGUE_TYPE_COUNT;
             eSubtype = DST_COUNT;
             pBranch = apBranch;
             pKeyword = 0;

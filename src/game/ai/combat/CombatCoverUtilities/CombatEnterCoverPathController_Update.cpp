@@ -766,7 +766,7 @@ public:
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = rEntry.spPointer;
-            if (!rEntry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
         else
@@ -783,7 +783,7 @@ public:
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<TObject*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle.iBits = 0;
                 spSmartPointerOut = 0;

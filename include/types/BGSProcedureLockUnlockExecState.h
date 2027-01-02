@@ -14,6 +14,7 @@ class IAIWorldLocation;
 class BGSProcedureLockUnlockExecState : public BGSTypedItem<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureLockUnlockExecState();
     virtual ~BGSProcedureLockUnlockExecState();
     void Process(BGSProcessContext &);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

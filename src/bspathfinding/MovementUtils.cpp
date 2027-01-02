@@ -13,6 +13,7 @@
 #include "NiMatrix3.h"
 #include "enums/Movement_SPEED_DIRECTION.h"
 #include "NiPoint3A.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
@@ -452,10 +453,7 @@ float LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afF
 // src: PC_PDB_2019 0x1424eabd0
 float MovementUtils::LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afFrameDeltaTimeC, float afMaxAccelerationC, float afAngularDistanceC)
 {
-    if (afAngularDistanceC > 3.14159274f)
-        afAngularDistanceC = fmodf(afAngularDistanceC - -3.14159274f, 6.28318548f) - 3.14159274f;
-    else if (afAngularDistanceC < -3.14159274f)
-        afAngularDistanceC = fmodf(afAngularDistanceC - -3.14159274f, 6.28318548f) + 3.14159274f;
+    BSWrap(afAngularDistanceC, -3.14159274f, 3.14159274f);
     float fAbsVelocity = fabsf(afRequestedAngularVelocityC);
     float fspeedToReachTarget = fAbsVelocity;
     float fAbsDistance = fabsf(afAngularDistanceC);
@@ -623,7 +621,7 @@ namespace ns_MovementUtils_DenormalizeSpeedForDirection {
 // src: PC_PDB_2019 0x1424eb190
 
 namespace Movement {
-enum SPEED_DIRECTION { SD_LEFT = 0, RIGHT = 1, FORWARD = 2, BACK = 3, SD_ROTATE = 4 };
+enum SPEED_DIRECTION { LEFT = 0, RIGHT = 1, FORWARD = 2, BACK = 3, ROTATIONS = 4 };
 
 // The maximum speeds per direction: a 0 entry, walk, run and sprint.
 struct MaxSpeeds {
@@ -1136,17 +1134,11 @@ float MovementUtils_QuadraticSmoothing(float afCurrentValue, float afCurrentSpee
                 change = (fscalingFactor * (afCurrentSpeed + facceleration * afTimeDelta)) - afCurrentSpeed;
             }
             float lowerLimit = -fmaxVelDeltaThisFrame;
-            if (change > fmaxVelDeltaThisFrame)
-                change = fmaxVelDeltaThisFrame;
-            else if (change < lowerLimit)
-                change = lowerLimit;
+            BSClamp(change, lowerLimit, fmaxVelDeltaThisFrame);
             newVelocity = change + afCurrentSpeed;
         }
     }
     float minSpeed = -afMaxSpeed;
-    if (newVelocity > afMaxSpeed)
-        newVelocity = afMaxSpeed;
-    else if (newVelocity < minSpeed)
-        newVelocity = minSpeed;
+    BSClamp(newVelocity, minSpeed, afMaxSpeed);
     return newVelocity * afTimeDelta + afCurrentValue;
 }

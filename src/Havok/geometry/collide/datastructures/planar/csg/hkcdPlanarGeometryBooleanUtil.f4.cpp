@@ -230,9 +230,9 @@ public:
         hkArray<Node> uiUnknown10; // meaning unknown
         NodeId uiUnknown20; // meaning unknown
     };
-    hkcdPlanarEntityDebugger* uiUnknown10; // meaning unknown
-    NodeStorage* uiUnknown18; // meaning unknown
-    const hkcdPlanarGeometryPlanesCollection* uiUnknown20; // meaning unknown
+    hkcdPlanarEntityDebugger* m_debugger;
+    NodeStorage* m_nodes;
+    const hkcdPlanarGeometryPlanesCollection* m_planes;
     NodeId uiUnknown28; // meaning unknown
 };
 class hkcdPlanarCsgOperand : public hkReferencedObject {
@@ -260,7 +260,7 @@ void hkcdBspBooleanImpl::setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand* input
     m_regions = new (memory) hkcdConvexCellsTree3D(&commonGeom, false);
     hkcdConvexCellsCollection::CellId firstRegionId = m_regions->createBoundaryCell();
 
-    hkcdPlanarSolid::NodeStorage* storage = solid->uiUnknown18;
+    hkcdPlanarSolid::NodeStorage* storage = solid->m_nodes;
     hkcdPlanarSolid::NodeId nodeId = storage->uiUnknown20;
     if (nodeId.value() != hkcdPlanarSolid::NodeId::InvalidValue) {
         storage->uiUnknown20 = storage->uiUnknown10[storage->uiUnknown20.value()].uiUnknown0C;
@@ -270,13 +270,13 @@ void hkcdBspBooleanImpl::setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand* input
         nodeId = hkcdPlanarSolid::NodeId(storage->uiUnknown10.getSize() - 1);
     }
 
-    hkcdPlanarSolid::Node& node = solid->uiUnknown18->uiUnknown10[nodeId.value()];
+    hkcdPlanarSolid::Node& node = solid->m_nodes->uiUnknown10[nodeId.value()];
     node.uiUnknown10 = 0x0fffffff;
     node.uiUnknown14 = 0;
     node.uiUnknown04 = node.uiUnknown08 = -1;
     node.uiUnknown18 = 0;
 
-    hkcdPlanarSolid::Node& root = solid->uiUnknown18->uiUnknown10[nodeId.value()];
+    hkcdPlanarSolid::Node& root = solid->m_nodes->uiUnknown10[nodeId.value()];
     root.uiUnknown00 = -1;
     root.uiUnknown14 = firstRegionId.value();
     root.uiUnknown18 = 3;

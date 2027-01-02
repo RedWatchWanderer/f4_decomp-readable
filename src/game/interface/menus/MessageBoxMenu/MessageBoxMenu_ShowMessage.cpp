@@ -6,6 +6,8 @@
 #include "NewOverloads.h"
 #include "Scaleform_GFx_Value.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // src: PC_PDB_2019 MessageBoxMenu::ShowMessage 0x1412adfd0 (MessageBoxMenu.obj)
 
@@ -281,16 +283,7 @@ struct GFxValue : public Scaleform::GFx::Value
     }
 };
 
-enum UI_DEPTH_PRIORITY
-{
-    UDP_STANDARD = 6
-};
 
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_TYPE_SHOW = 1,
-    UI_MESSAGE_TYPE_HIDE = 3
-};
 
 // src: PC_PDB_2019 class MessageBoxData (size 0x68)
 class IMessageBoxCallback;
@@ -434,6 +427,6 @@ void MessageBoxMenu::ShowMessage()
     if (!pCurrMessage)
     {
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UI_MESSAGE_TYPE_HIDE);
+        pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UIMT_HIDE);
     }
 }

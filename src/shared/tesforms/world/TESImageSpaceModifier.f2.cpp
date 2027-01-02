@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/world/TESImageSpaceModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiColorA.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14039a430  shared/tesforms/world/TESImageSpaceModifier.cpp:513
 struct Color { float r, g, b, a;  };
@@ -117,8 +118,7 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     NiFloatInterpolator::Sample(this->DepthOfFieldVignetteStrengthInterpolator, afAge, fdofvignettestrength);
     NiFloatInterpolator::Sample(this->MotionBlurStrengthInterpolator, afAge, fmbstr);
     fblurval *= weight;
-    if (fblurval > 7.0f) fblurval = 7.0f;
-    else if (fblurval < 0.0f) fblurval = 0.0f;
+    BSClamp(fblurval, 0.0f, 7.0f);
     kmodData.blur = fblurval;
     kmodData.doubleVision = fdoubleval * weight;
     Point kcenter = this->Data_RadialBlurCenter;

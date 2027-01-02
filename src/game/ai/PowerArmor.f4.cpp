@@ -78,6 +78,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/ActorValue_AVType.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1409cb1f0  game/ai/PowerArmor.cpp:1132
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -2591,11 +2592,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -3142,11 +3142,6 @@ namespace BSContainer
 }
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 
 
 
@@ -3538,14 +3533,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 struct HandleEntry {
@@ -3679,7 +3674,7 @@ enum SEX
 enum PROCESS_TYPE
 {
     PROCESS_TYPE_MIDDLE_HIGH = 1,  // the process levels below the highest start here
-    kProcessValue4 = 4       // meaning unknown
+    PROCESS_TYPE_COUNT = 4       // meaning unknown
 };
 
 enum IO_TASK_PRIORITY
@@ -4290,7 +4285,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
     else if (state == 3)
     {
         if (sparmorFurniture->UnknownVirtual468())
-            SwitchFromPowerArmorFurnitureLoaded(arWearer, kProcessValue4);
+            SwitchFromPowerArmorFurnitureLoaded(arWearer, PROCESS_TYPE_COUNT);
     }
     else if (state == 5)
     {
@@ -4304,7 +4299,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
             {
                 if (&arWearer == TESObjectREFR_pPlayerRefr || IsExitLocationClear(arWearer, 0))
                 {
-                    SwitchFromPowerArmorActorLoaded(arWearer, kProcessValue4);
+                    SwitchFromPowerArmorActorLoaded(arWearer, PROCESS_TYPE_COUNT);
                 }
                 else if (arWearer.pCurrentProcess)
                 {
@@ -4321,7 +4316,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
         {
             if (pPreload)
                 pPreload->bUnknown156 = true;
-            DoActorToFurnitureSwap(arWearer, *sparmorFurniture, kProcessValue4);
+            DoActorToFurnitureSwap(arWearer, *sparmorFurniture, PROCESS_TYPE_COUNT);
         }
     }
 
@@ -4782,7 +4777,7 @@ public:
   char actorState[0x300 - 0x108];
   AIProcess *pCurrentProcess;
 };
-enum PROCESS_TYPE { PROCESS_NONE = 4 };
+enum PROCESS_TYPE { PROCESS_TYPE_COUNT = 4 };
 struct Items : BSTArrayHeapAllocator, BSTArrayBase {
   Items() {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
@@ -4890,7 +4885,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
                             PROCESS_TYPE aProcessTypeOverride) {
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(
       true, false);
-  int wearerProcessLevel = aProcessTypeOverride == PROCESS_NONE ? Actor_GetProcessLevel(&arWearer)
+  int wearerProcessLevel = aProcessTypeOverride == PROCESS_TYPE_COUNT ? Actor_GetProcessLevel(&arWearer)
                                                      : aProcessTypeOverride;
   arFurniture.spExtraList->Remove(0x35);
   arWearer.spExtraList->Remove(0xd4);
@@ -5120,11 +5115,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -5329,7 +5323,7 @@ public:
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;

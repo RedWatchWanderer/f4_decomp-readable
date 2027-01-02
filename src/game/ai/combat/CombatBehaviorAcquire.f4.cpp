@@ -226,7 +226,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -2599,14 +2599,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -3962,7 +3962,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; CombatBehaviorAcquire_lambda_0a74d5cb_operator_call is its operator().
@@ -3977,7 +3977,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? CombatBehaviorAcquire_lambda_0a74d5cb_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -4045,8 +4045,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 };

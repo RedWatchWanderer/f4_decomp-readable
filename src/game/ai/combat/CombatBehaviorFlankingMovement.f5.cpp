@@ -20,6 +20,7 @@
 #include "shared/BSPrecisionTimer.h"
 #include "shared/AStarSearchBase.h"
 #include "types/BSFastNavmeshTriLocation.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14111c2e0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:691
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -240,7 +241,7 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
                 }
             }
             angle = (angle >= -DEG_15_CombatBehaviorFlankingMovement && angle <= 0) ? 0.0f : WrapAngle(angle);
-            spSearchData->fCurrentAngle = angle > spSearchData->fCurrentAngle ? angle : spSearchData->fCurrentAngle;
+            spSearchData->fCurrentAngle = BSMAX(angle, spSearchData->fCurrentAngle);
         }
     }
     NiPoint3 &chosen = spSearchData->ChosenLocation;
@@ -763,8 +764,7 @@ bool CombatPathingSearchPolicyDistract::GetNodeConnections(
         float transverseWeight = angleTravelled / fgoalAngle * (rangeFraction < one ? rangeFraction : one);
         const float minWeight = CombatAIFormulas_Interpolate(rangeFraction, 1.0f - fCombatFlankingDirectionDistancePercentRange.uValue.f,
                                                 one, 0.0f, fCombatFlankingDirectionDistancePercentMult.uValue.f);
-        if (transverseWeight <= minWeight)
-            transverseWeight = minWeight;
+        transverseWeight = BSMAX(transverseWeight, minWeight);
         if (rangeFraction > one) {
             rangeFraction = BSMin(rangeFraction * rangeFraction - one, one);
         } else {

@@ -17,6 +17,7 @@
 #include "types/BSInputDeviceManager.h"
 #include "types/BGSMessage.h"
 #include "enums/Scaleform_GFx_Event_EventType.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 class BGSNote;
 class HolotapeMenuItemHandler;
@@ -44,7 +45,6 @@ struct MemoryContextScope {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
 enum UI_MESSAGE_RESULTS { UIMR_HANDLED, UIMR_IGNORE, UIMR_PASS_ON };
 
 class IUIMessageData {
@@ -408,10 +408,10 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS eResult = UIMR_HANDLED;
     switch (arMessage.eType) {
-    case kShow:
+    case UIMT_SHOW:
         TerminalMenu_InitMenu(this, arMessage.QData());
         break;
-    case kReshow:
+    case UIMT_RESHOW:
         if (TerminalMenuUtils_pHolotapeMovie) {
             TerminalMenu_SwapMovies(this, *uiMovie, *TerminalMenuUtils_pHolotapeMovie);
             if (TerminalMenuUtils_pHolotapeMovie)
@@ -420,10 +420,10 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
             if (!AutoLoadHolotape)
                 TerminalMenu_SetMode(this, 3);
             else
-                GetUIMessageQueue()->AddMessage(InterfaceStrings_QTerminalMenu(), kHide);
+                GetUIMessageQueue()->AddMessage(InterfaceStrings_QTerminalMenu(), UIMT_HIDE);
         }
         break;
-    case kHide: {
+    case UIMT_HIDE: {
         if (TerminalMenuUtils_pHolotapeMovie) {
             if (uiMovie->GetVisible()) {
                 TerminalMenu_SwapMovies(this, *TerminalMenuUtils_pHolotapeMovie, *uiMovie);
@@ -461,8 +461,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 if (bAutoEjectHolotapeOnExit) {
                     RemoveItemData data(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer);
                     data.StackDataA.Add(0);
-                    ObjectRefHandle hDropped;
-                    TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &data);
+                    TerminalMenuUtils_spTerminalRef->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&data));
                 }
             }
         }
@@ -477,7 +476,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
         } else if (TerminalMenuUtils_pDefaultTerminalObj) {
             PipboyManager_PlayPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, true);
         } else if (!GetUI()->GetMenuOpen(InterfaceStrings_QPipboyMenu())) {
-            BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QPipboyMenu(), kShow, true);
+            BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_SHOW, true);
         }
         if (eMode == 1)
             BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource, TutorialEvent(BSFixedString("HackingExited")));
@@ -517,8 +516,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     }
                     if (removeData.pObject) {
                         UIUtils_PlayMenuSound_char("UITerminalHolotapeIn");
-                        ObjectRefHandle hDropped;
-                        pPlayer->RemoveItem(&hDropped, &removeData);
+                        pPlayer->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&removeData));
                         HolotapeMenuItemHandler_SetActiveHolotape(&TerminalMenuUtils_holotapeMenuItemHandler, reinterpret_cast<BGSNote*>(removeData.pObject));
                         bAutoEjectHolotapeOnExit = true;
                         TerminalMenu_SetMode(this, 6);

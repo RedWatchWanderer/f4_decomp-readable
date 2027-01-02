@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "BSTObjectArena.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -4394,7 +4395,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4402,10 +4402,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData) {
-        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ProcessEvent
@@ -4456,7 +4453,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4464,10 +4460,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDia
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
@@ -4518,7 +4511,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4526,10 +4518,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVAT
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingVATSCritAnim
@@ -4578,7 +4567,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4586,10 +4574,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeA
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingDialogueSpeechChallengeAnim
@@ -4638,7 +4623,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4646,10 +4630,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingVATSCritAnim >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ProcessEvent

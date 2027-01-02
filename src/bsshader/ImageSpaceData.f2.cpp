@@ -4,6 +4,7 @@
 #include "types/ImageSpaceBaseData.h"
 #include "types/ImageSpaceData.h"
 #include "types/ImageSpaceModData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14284cc30  bsshader/ImageSpaceData.cpp:208
 // src: PC_PDB_2019 0x14284cc30
@@ -14,11 +15,6 @@
 
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x14000c460
-inline float BSMAX(float fA, float fB)
-{
-	return fA > fB ? fA : fB;
-}
-
 void ImageSpaceData::NormalizeColors()
 {
 	if (kBaseData.fTintDataA[0] > 0.0f)

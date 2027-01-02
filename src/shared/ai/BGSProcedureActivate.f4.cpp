@@ -881,14 +881,14 @@ public:
   T *m_pObject;
   NiPointer() throw() : m_pObject(0) {}
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->DecRef();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->DecRef();
+      }
   }
   ~NiPointer() throw() {
     if (m_pObject)

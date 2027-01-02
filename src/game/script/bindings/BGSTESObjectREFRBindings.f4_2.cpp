@@ -1554,6 +1554,13 @@ namespace ActorValueEvents {
 struct ActorValueChangedEvent;
 }
 
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+
+
 // src: modding community
 template <class Event>
 class BSTEventSource {
@@ -1572,6 +1579,11 @@ struct __declspec(align(16)) NiPoint3A {
 };
 
 // src: PC_PDB_2019 0x141407dd0
+struct OBJ_REFR {
+    NiPoint3A angle;
+    NiPoint3A location;
+    TESBoundObject* objectReference;
+};
 
 // src: PC_PDB_2019 0x141407dd0
 class TESObjectREFR : public TESForm,

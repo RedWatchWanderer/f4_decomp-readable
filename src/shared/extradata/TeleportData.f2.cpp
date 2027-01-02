@@ -6,7 +6,7 @@
 
 // @f4 0x1400e0660  shared/extradata/TeleportData.cpp:521
 
-template <unsigned int A, unsigned int B>
+template <int A, int B>
 class BSUntypedPointerHandle {
 public:
     uint32_t iBits;

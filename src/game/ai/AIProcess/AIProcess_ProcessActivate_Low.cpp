@@ -13,6 +13,7 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/PACK_SCHED_DATA.h"
 #include "enums/PTYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -83,10 +84,6 @@ static inline bool LookupByHandle(BSPointerHandle<T, BSUntypedPointerHandle<21, 
     return BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(static_cast<const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >&>(ahHandle), arOut);
 }
 
-enum PACKAGE_OBJECT_TYPE
-{
-    PACKAGE_OBJECT_TYPE_NONE = 0
-};
 
 enum PACK_TARG_TYPE
 {

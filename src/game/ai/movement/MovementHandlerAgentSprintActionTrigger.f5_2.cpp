@@ -9,6 +9,7 @@
 #include <math.h>
 #include "shared/HandleManager.h"
 #include "types/IMovementSetSprinting.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140f398f0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:140
 // Starts the sprint action when the agent wants to sprint and the path ahead allows it, and stops it again when the
@@ -328,10 +329,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                                             bcanSprint = true;
                                         } else {
                                             float feulerDelta = tangentOnPath.GetZAngleFromVector() - euler.z;
-                                            if (feulerDelta > 3.1415927f)
-                                                feulerDelta = fmodf(feulerDelta - -3.1415927f, 6.2831855f) - 3.1415927f;
-                                            else if (feulerDelta < -3.1415927f)
-                                                feulerDelta = fmodf(feulerDelta - -3.1415927f, 6.2831855f) + 3.1415927f;
+                                            BSWrap(feulerDelta, -3.1415927f, 3.1415927f);
                                             if (spactor->IsRunning() && fDistSq < fdistToPathThresholdSqr &&
                                                 fabsf(feulerDelta) < fSprintAngleToPathThresholdSC.uValue.f * 0.017453292f)
                                                 bcanSprint = true;

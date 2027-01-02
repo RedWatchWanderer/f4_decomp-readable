@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "shared/SettingLifetime.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d4fe40  bsgraphics/win32/BSGraphicsRenderer_StateObjects.cpp:32
 namespace ns_BSGraphics_CreateAlphaBlendStateObjects {
@@ -1207,10 +1208,7 @@ namespace BSGraphics
 void BSGraphics::CreateSamplerStateObjects()
 {
     unsigned int maxAniso = BSGraphics_iMaxAnisotropy_uValue_str;
-    if (maxAniso > 16)
-        maxAniso = 16;
-    else if (maxAniso < 1)
-        maxAniso = 1;
+    BSClamp<unsigned int>(maxAniso, 1, 16);
 
     D3D11_SAMPLER_DESC desc;
     desc.MipLODBias = 0.0f;

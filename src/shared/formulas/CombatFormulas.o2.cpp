@@ -65,6 +65,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065ef90  shared/formulas/CombatFormulas.cpp:1176
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -853,8 +854,8 @@ public:
 };
 
 enum STAGGER_MAGNITUDE {
-    kStaggerNone = 0,
-    kStaggerLarge = 4
+    STAGGER_NONE = 0,
+    STAGGER_EXTRA_LARGE = 4
 };
 
 class CombatFormulas {
@@ -1211,7 +1212,7 @@ float CombatFormulas_GetInitialTargetValue(float afTargetBaseHealth, float afTar
     float fvulnerability = (afTargetBaseHealth - afTargetCurrentHealth) * fCombatVulnerabilityMod_uValue_str;
     float fthreat = (afTargetModfiedDamage / afActorBaseHealth) * fCombatRelativeDamageMod_uValue_str;
     float fdistancefactor = afDistance - fCombatDistanceMin_uValue_str;
-    float fScaled = (fdistancefactor > 0.0f ? fdistancefactor : 0.0f) * 0.01f;
+    float fScaled = (BSMAX(fdistancefactor, 0.0f)) * 0.01f;
     return powf(1.0f / (fScaled + 1.0f), fCombatDamageScale_uValue_str) * (fthreat + fvulnerability);
 }
 }   // namespace ns_CombatFormulas_GetInitialTargetValue

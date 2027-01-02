@@ -35,7 +35,7 @@ class NiAnimationKey
 public:
     enum KeyType
     {
-        COLOR_KEY = 1
+        LINKEY = 1
     };
 };
 
@@ -155,7 +155,7 @@ NiColorInterpolator* LoadChunkColor(TESFile* apFile, unsigned int& auiSize, bool
         memcpy_s(pkKeys, auiSize * sizeof(NiColorKey), scrap.pPtr, auiSize * sizeof(NiColorKey));
 
         NiColorData* pdata = new NiColorData();
-        pdata->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::COLOR_KEY);
+        pdata->ReplaceAnim(pkKeys, auiSize, NiAnimationKey::LINKEY);
 
         pkResult = new NiColorInterpolator(pdata);
     }

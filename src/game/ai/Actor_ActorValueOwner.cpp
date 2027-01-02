@@ -3153,9 +3153,9 @@ class PlayerCharacter;
 // src: PC_PDB_2019 (ACTOR_VALUE_MODIFIER)
 enum ACTOR_VALUE_MODIFIER
 {
-    ACTOR_VALUE_MODIFIER_PERMANENT = 0,
-    ACTOR_VALUE_MODIFIER_TEMPORARY = 1,
-    ACTOR_VALUE_MODIFIER_DAMAGE = 2
+    AVM_PERMANENT = 0,
+    AVM_TEMPORARY = 1,
+    AVM_DAMAGE = 2
 };
 
 
@@ -3214,7 +3214,7 @@ namespace
                 const ActorValueInfo& kDamaged = *ActorValue::QInstance().Perception;
                 const ActorValueInfo& kRestored = *ActorValue::QInstance().Perception;
                 apActor->kAVOwner.RestoreActorValue(kRestored,
-                    apActor->kAVOwner.GetModifier(ACTOR_VALUE_MODIFIER_DAMAGE, kDamaged) * -1.0f);
+                    apActor->kAVOwner.GetModifier(AVM_DAMAGE, kDamaged) * -1.0f);
                 if (apActor == TESObjectREFR_pPlayerRefr)
                     static_cast<PlayerCharacter*>(apActor)->UpdateConcussionIMod(false);
             }
@@ -3222,7 +3222,7 @@ namespace
             {
                 const ActorValueInfo& kPermanent = *ActorValue::QInstance().Perception;
                 const ActorValueInfo& kDamaged = *ActorValue::QInstance().Perception;
-                apActor->kAVOwner.ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, kDamaged,
+                apActor->kAVOwner.ModActorValue(AVM_DAMAGE, kDamaged,
                     -apActor->kAVOwner.GetPermanentActorValue(kPermanent));
                 if (apActor == TESObjectREFR_pPlayerRefr)
                     static_cast<PlayerCharacter*>(apActor)->UpdateConcussionIMod(true);
@@ -4243,7 +4243,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        kAll = 10
+        TYPE_COUNT = 10
     };
 
     template <class Functor>
@@ -4535,7 +4535,7 @@ void ActorValue::ForEachActorValue(const lambda_8e475e2eb9a25bc1d065771c1bee637f
     const auto& forms = BSTSingletonSDMBase_pinstanceS_TESDataHandler->forms[TESDataHandler::kActorValueInfo];
     for (const TESForm* form : forms) {
         const auto* info = static_cast<const ActorValueInfo*>(form);
-        if (info && (aeType == kAll || info->eAVType == aeType)) {
+        if (info && (aeType == TYPE_COUNT || info->eAVType == aeType)) {
             const auto flags = info->uFlags;
             const auto typeFlag = static_cast<uint8_t>(flags >> ActorValueInfo::kSkipTypeScanBit);
             if (!(typeFlag & 1)) {

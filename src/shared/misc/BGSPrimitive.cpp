@@ -22,6 +22,7 @@
 #include "types/BSMultiBoundSphere.h"
 #include "types/BSFadeNode.h"
 #include "layout/NiPointer_BSFadeNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1401bbb90  shared/misc/BGSPrimitive.cpp:85
 namespace ns_BGSPrimitive_Copy {
@@ -137,8 +138,8 @@ class BGSPrimitivePlane;
 class BGSPrimitive {
 public:
     enum PRIMITIVE_TYPE {
-        NONE = 0,
-        PLANE = 3
+        PRIMITIVE_NONE = 0,
+        PRIMITIVE_PLANE = 3
     };
 
     BGSPrimitive() : spNode(0) {}
@@ -157,7 +158,7 @@ public:
 
 class BGSPrimitivePlane : public BGSPrimitive {
 public:
-    BGSPrimitivePlane() { eType = PLANE; }
+    BGSPrimitivePlane() { eType = PRIMITIVE_PLANE; }
 
     virtual ~BGSPrimitivePlane();
 };
@@ -173,7 +174,7 @@ BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColo
     pPlane->Radii.y = 1.0f;
     pPlane->Radii.z = aSize.y * 0.5f;
     pPlane->SetColor(aColor);
-    pPlane->eType = PLANE;
+    pPlane->eType = PRIMITIVE_PLANE;
     etMemContextS = saved.value;
     return pPlane;
 }
@@ -621,39 +622,14 @@ void BSOcclusionShape_operator_delete(void* ptr)
 }   // namespace ns_BSOcclusionShape_operator_delete
 
 // @f4 0x1401bd020  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_BSPortalSharedNode_operator_assign {
+// Only the counted base of the class matters here.
+class BSPortalSharedNode : public NiRefObject {};
+}   // namespace ns_NiPointer_BSPortalSharedNode_operator_assign
+template NiPointer<ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode>&
+    NiPointer<ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode>::operator=(
+        ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401bd090
 namespace ns_BGSPrimitive_scalar_deleting_dtor {

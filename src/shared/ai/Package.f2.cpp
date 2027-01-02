@@ -9,6 +9,7 @@
 #include "enums/PACK_LOC_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14071a940  shared/ai/Package.cpp:6530
 namespace ns_TESPackage_GetLocationRadius {
@@ -73,10 +74,8 @@ uint32_t TESPackage::GetLocationRadius(Actor* apActor)
                 NiPoint3 dimensions = pbound->GetBoundMax();
                 dimensions -= pbound->GetBoundMin();
                 float smallest = dimensions.x;
-                if (smallest >= dimensions.y)
-                    smallest = dimensions.y;
-                if (smallest >= dimensions.z)
-                    smallest = dimensions.z;
+                smallest = BSMIN(smallest, dimensions.y);
+                smallest = BSMIN(smallest, dimensions.z);
                 return (uint32_t)(smallest * 0.5f);
             }
         }
@@ -586,8 +585,7 @@ public:
     virtual void DeleteThis() throw();
     void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
     void DecRefCount() throw() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) & 0x3ff) == 0)
             DeleteThis();
     }
     unsigned refCount;
@@ -641,8 +639,8 @@ struct SmartPtr {
     __forceinline SmartPtr(const unsigned* ahHandle) throw() : m_pObject(0) { ResolveHandle(ahHandle, *this); }
     ~SmartPtr() throw() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) throw() {
-        TESObjectREFR* old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR* old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;

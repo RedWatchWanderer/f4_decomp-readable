@@ -18,6 +18,7 @@ class TESForm;
 class BGSProcedureTreeProcedure : public BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>
 {
 public:
+    BGSProcedureTreeProcedure();
     virtual ~BGSProcedureTreeProcedure();
     virtual void Copy(const IProcedureTreeItem *, TESForm *);
     virtual void Load(TESFile *);

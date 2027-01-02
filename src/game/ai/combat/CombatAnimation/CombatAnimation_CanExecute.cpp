@@ -23,7 +23,7 @@ class ActionInput
 public:
     enum ACTIONPRIORITY
     {
-        ACTIONPRIORITY_2 = 2
+        AP_TRY = 2
     };
 
     struct Data
@@ -174,7 +174,7 @@ public:
 
     enum STATE
     {
-        STATE_0 = 0
+        UNLOADED = 0
     };
 
     CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
@@ -188,7 +188,7 @@ public:
 };
 
 CombatAnimation::CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data aData)
-    : ActionData(ActionInput::ACTIONPRIORITY_2, apActor, 0, 0, aData), eState(STATE_0)
+    : ActionData(ActionInput::AP_TRY, apActor, 0, 0, aData), eState(UNLOADED)
 {
     int iDefaultObject = pCombatAnimationActionArray[aeAnim];
     ActionData.pAction = (BGSAction*)BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjects[iDefaultObject];

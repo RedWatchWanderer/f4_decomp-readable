@@ -6,6 +6,7 @@
 #include <immintrin.h>
 #include "shared/Point3.h"
 #include "types/BSShaderPropertyLightData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142812cc0  bsshader/ShadowSceneNode.cpp:3478
 struct NiPoint3
@@ -169,9 +170,8 @@ void ShadowSceneNode::ComputeAverageLightPos(const NiPoint3& origin, const NiPoi
     } else {
         if ((S107 & 1) == 0)
             S107 |= 1;
-        float baseExtent = NiPoint3_ZERO.x > NiPoint3_ZERO.y ? NiPoint3_ZERO.x : NiPoint3_ZERO.y;
-        if (!(baseExtent > NiPoint3_ZERO.z))
-            baseExtent = NiPoint3_ZERO.z;
+        float baseExtent = BSMAX(NiPoint3_ZERO.x, NiPoint3_ZERO.y);
+        baseExtent = BSMAX(baseExtent, NiPoint3_ZERO.z);
 
         int32_t significant = 0;
         float totalWeight = 0.0f;

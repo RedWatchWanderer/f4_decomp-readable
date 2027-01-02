@@ -24,7 +24,7 @@ struct __declspec(novtable) CombatInventoryItem {
 struct CombatInventoryItemMelee : CombatInventoryItem {
     uint32_t fMaxRange;
 
-    virtual void Unk00() {}
+    virtual void Unk00();
 };
 
 CombatInventoryItemMelee* CombatInventoryItemMelee_Clone(const CombatInventoryItemMelee* other) {

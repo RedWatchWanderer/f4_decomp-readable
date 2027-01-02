@@ -1,4 +1,10 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -44,6 +50,7 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -1411,16 +1418,8 @@ class BGSHeadPart;
 template BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140515300  bscore/BSTArray.inl:43
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x408);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_TESScriptFunctions
+class TESFaction;
+template BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::BSTArray();
 
 // @f4 0x140515330  bscore/BSTArray.inl:56
 template BSTArray<TESForm*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -1664,66 +1663,15 @@ void BSTThreadScrapFunction_void_BSFixedString::BSTThreadScrapFunction_void_cdec
 }   // namespace ns_BSTThreadScrapFunction_void_cdecl_BSFixedString_dtor
 
 // @f4 0x140515970  VC/functional:515
-namespace ns_std_Func_class_dtor_TESScriptFunctions {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_TESScriptFunctions(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_TESScriptFunctions
+class BSFixedString;
+template std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1405159b0  VC/functional:637
 namespace ns_std_function_void_cdecl_BSFixedString_dtor {
-struct std_function_void_BSFixedString
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSFixedString_dtor();
-};
-
-void std_function_void_BSFixedString::std_function_void_cdecl_BSFixedString_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class BSFixedString;
 }   // namespace ns_std_function_void_cdecl_BSFixedString_dtor
+template std::function<void(ns_std_function_void_cdecl_BSFixedString_dtor::BSFixedString&)>::~function();
+
 
 // @f4 0x140515a00
 namespace ns_BSScrapNavmeshInfoPath_dtor {
@@ -2291,33 +2239,8 @@ class BGSHeadPart;
 template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear {
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
-
-struct BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024 {
-    uint32_t flags;
-    uint32_t unk04;
-    void* data;
-    uint8_t unk10[0x3F8];
-    uint32_t iSize;
-};
-
-extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_TESFaction_ptr_BSTSmallArrayHeapAllocator_1024* self, uint8_t abFreeMemory)
-{
-    void* ptr;
-    if ((self->flags & 0x80000000U) != 0) {
-        ptr = (reinterpret_cast<uint8_t*>(self) + 8);
-    } else {
-        ptr = self->data;
-    }
-    if (ptr != nullptr) {
-        if (abFreeMemory != 0) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-        }
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear
+class TESFaction;
+template void BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::Clear(bool);
 
 // @f4 0x1405169b0  bscore/BSTArray.inl:1188
 template void BSTArray<TESNPC*, BSScrapArrayAllocator>::Clear(bool);
@@ -2751,21 +2674,8 @@ void* std_Func_impl_Get_lambda_fad6a62d(UnkObject* self) {
 }
 
 // @f4 0x1405174f0  VC/functional:515
-namespace ns_std_Func_class_Local_TESScriptFunctions {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_TESScriptFunctions();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_TESScriptFunctions()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_TESScriptFunctions
+class BSFixedString;
+template bool std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140517500  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_fad6a62d {
@@ -2832,37 +2742,8 @@ void* std_Func_impl_Target_type_lambda_fad6a62d()
 }
 
 // @f4 0x140517590  VC/functional:515
-namespace ns_std_Func_class_Tidy_TESScriptFunctions {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_TESScriptFunctions(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_TESScriptFunctions
+class BSFixedString;
+template void std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1405175c0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d {

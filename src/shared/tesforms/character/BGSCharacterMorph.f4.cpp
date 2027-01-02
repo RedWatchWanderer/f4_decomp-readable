@@ -8,6 +8,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // @f4 0x1402a3480  shared/tesforms/character/BGSCharacterMorph.cpp:141
 // BGSCharacterMorph::FacialBoneRegion::AddBone (0x1402a3480): gives a bone a min/max transform entry in the region
@@ -19,14 +20,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
 
 template <class T1, class T2>
 struct BSTTuple
@@ -151,8 +144,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 

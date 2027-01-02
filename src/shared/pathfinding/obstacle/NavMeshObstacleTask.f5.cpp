@@ -5,6 +5,8 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include "types/BSNavmeshObstacleData.h"
+#include "enums/OBSTACLE_TASK_RESULT.h"
+#include "enums/OBSTACLE_TASK_TYPE.h"
 
 // @f4 0x140766a10  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:238
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -48,20 +50,7 @@ public:
     T* pPtr;
 };
 
-enum OBSTACLE_TASK_TYPE
-{
-    OBSTACLE_TASK_ADD = 0x10,
-    OBSTACLE_TASK_ADD_BACKGROUND = 0x11,
-    OBSTACLE_TASK_REMOVE = 0x20,
-    OBSTACLE_TASK_REMOVE_BACKGROUND = 0x21,
-    OBSTACLE_TASK_CLEAR = 0x30,
-    OBSTACLE_TASK_REBUILD = 0x40,
-};
 
-enum OBSTACLE_TASK_RESULT
-{
-    OBSTACLE_TASK_RESULT_NONE = 0
-};
 
 class ObstacleTaskNavMeshOperation
 {
@@ -83,50 +72,50 @@ int ObstacleTaskData::SortOperationsFunction(const ObstacleTaskNavMeshOperation&
     int iRetVal = 0;
     switch (apOp1.eType)
     {
-    case OBSTACLE_TASK_REBUILD:
-        iRetVal = (apOp2.eType == OBSTACLE_TASK_REBUILD) ? 0 : -1;
+    case OBSTACLE_TASK_TYPE_REMOVE_DOOR:
+        iRetVal = (apOp2.eType == OBSTACLE_TASK_TYPE_REMOVE_DOOR) ? 0 : -1;
         break;
-    case OBSTACLE_TASK_CLEAR:
-        iRetVal = (apOp2.eType == OBSTACLE_TASK_CLEAR) ? 0 : 1;
+    case OBSTACLE_TASK_TYPE_ADD_DOOR:
+        iRetVal = (apOp2.eType == OBSTACLE_TASK_TYPE_ADD_DOOR) ? 0 : 1;
         break;
-    case OBSTACLE_TASK_ADD:
-    case OBSTACLE_TASK_ADD_BACKGROUND:
+    case OBSTACLE_TASK_TYPE_ADD_OBSTACLE:
+    case OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE:
         switch (apOp2.eType)
         {
-        case OBSTACLE_TASK_REMOVE:
-        case OBSTACLE_TASK_REMOVE_BACKGROUND:
+        case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE:
+        case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE:
             iRetVal = 1;
             break;
-        case OBSTACLE_TASK_REBUILD:
+        case OBSTACLE_TASK_TYPE_REMOVE_DOOR:
             iRetVal = 1;
             break;
-        case OBSTACLE_TASK_CLEAR:
+        case OBSTACLE_TASK_TYPE_ADD_DOOR:
             iRetVal = -1;
             break;
-        case OBSTACLE_TASK_ADD:
-        case OBSTACLE_TASK_ADD_BACKGROUND:
+        case OBSTACLE_TASK_TYPE_ADD_OBSTACLE:
+        case OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE:
             iRetVal = apOp1.spObstacle->SourceFormID - apOp2.spObstacle->SourceFormID;
             break;
         default:
             break;
         }
         break;
-    case OBSTACLE_TASK_REMOVE:
-    case OBSTACLE_TASK_REMOVE_BACKGROUND:
+    case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE:
+    case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE:
         switch (apOp2.eType)
         {
-        case OBSTACLE_TASK_ADD:
-        case OBSTACLE_TASK_ADD_BACKGROUND:
+        case OBSTACLE_TASK_TYPE_ADD_OBSTACLE:
+        case OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE:
             iRetVal = -1;
             break;
-        case OBSTACLE_TASK_CLEAR:
+        case OBSTACLE_TASK_TYPE_ADD_DOOR:
             iRetVal = -1;
             break;
-        case OBSTACLE_TASK_REBUILD:
+        case OBSTACLE_TASK_TYPE_REMOVE_DOOR:
             iRetVal = 1;
             break;
-        case OBSTACLE_TASK_REMOVE:
-        case OBSTACLE_TASK_REMOVE_BACKGROUND:
+        case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE:
+        case OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE:
             {
                 BSTSmartPointer<BSNavmesh> spMesh = apOp1.spNavMesh;
                 if (spMesh)
@@ -159,7 +148,7 @@ int ObstacleTaskData::SortOperationsFunction(const ObstacleTaskNavMeshOperation&
         else
             iRetVal = 0;
 
-        if (apOp1.eType == OBSTACLE_TASK_REMOVE || apOp1.eType == OBSTACLE_TASK_REMOVE_BACKGROUND)
+        if (apOp1.eType == OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE || apOp1.eType == OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE)
             iRetVal = -iRetVal;
     }
     return iRetVal;

@@ -13,6 +13,7 @@ class TESBoundObject;
 class BGSProcedureEatExecState : public BGSTypedItem<BGSProcedureEatExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureEatExecState();
     virtual ~BGSProcedureEatExecState();
     void Init(bool);
     void Process(BGSProcessContext &);

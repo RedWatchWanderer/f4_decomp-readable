@@ -12773,7 +12773,14 @@ protected:
         Shift_Display   = 11,
         Mask_Bullet     = 0x8000
     };
-    UInt16 PresentMask;
+    unsigned  RefCount;
+    unsigned* pTabStops;
+    UInt16    BlockIndent;
+    SInt16    Indent;
+    SInt16    Leading;
+    UInt16    LeftMargin;
+    UInt16    RightMargin;
+    UInt16    PresentMask;
 public:
     AlignType GetAlignment() const     { return (AlignType)((PresentMask & Mask_Align) >> Shift_Align); }
 };
@@ -12792,6 +12799,13 @@ class Paragraph : public NewOverrideBase<StatRender_Text_Mem>
 public:
     const ParagraphFormat* GetFormat() const { return pFormat.GetPtr(); }
 private:
+    class TextBuffer
+    {
+        wchar_t* pText;
+        UPInt    Size;
+        UPInt    Allocated;
+    };
+    TextBuffer              Text;
     Ptr<ParagraphFormat>    pFormat;
 };
 class StyledText : public RefCountBaseNTS<StyledText, StatRender_Text_Mem>
@@ -12811,6 +12825,7 @@ public:
     }
     unsigned GetParagraphsCount() const { return (unsigned)Paragraphs.GetSize(); }
 protected:
+    class Allocator*        pTextAllocator;     // a Ptr<Allocator> in the record
     ParagraphArrayType      Paragraphs;
 };
 }}}

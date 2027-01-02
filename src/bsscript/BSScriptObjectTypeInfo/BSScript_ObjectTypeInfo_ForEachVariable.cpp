@@ -69,7 +69,7 @@ public:
 class PropertyGroupInfo;
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST };
     struct VariableInfo {
         BSFixedString name;
         TypeInfo type;
@@ -114,7 +114,7 @@ ForEachResult ObjectTypeInfo::ForEachVariable(
 {
     ForEachResult result = Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         BSBitReader flagReader = { static_cast<const uint64_t*>(QVariableUserFlags()), 0 };
         const VariableInfo* pvar = QVariables();
@@ -129,7 +129,7 @@ ForEachResult ObjectTypeInfo::ForEachVariable(
             }
             result = arFunctor(pvar->name, pvar->type, userFlags, pvar->isConst);
         }
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo && result == Continue)
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && result == Continue)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
     }
     return result;

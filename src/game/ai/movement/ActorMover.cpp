@@ -1,5 +1,7 @@
 // Functions of game/ai/movement/ActorMover in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -47,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x140f1ebd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -301,7 +304,6 @@ struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct IMovementSetGoal;
 
-
 struct BSTSmartPointer_MovementControllerNPC
 {
     MovementControllerNPC* pPtr;
@@ -374,9 +376,6 @@ struct IMovementParameters
     float fNormalizedDeceleration;      // 0x24
     float fNormalizedAngleAcceleration; // 0x28
 };
-
-
-
 
 class BSPathingRequest
 {
@@ -600,14 +599,12 @@ releaseController:
 namespace ns_ActorMover_ClearPath {
 // ActorMover::ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
 
-
 struct ActorMover { // src: PDB 1.10.155
     void* vftable;  // +0
     Actor* pActor;  // +8
 
     void ClearPath(); // src: PDB 1.10.155
 };
-
 
 // MovementControllerNPC vtable order. // src: PDB 1.10.155
 struct MovementControllerNPC {
@@ -618,7 +615,6 @@ struct MovementControllerNPC {
     virtual void UnregisterInterface(const void* name) = 0;            // +0x20
     volatile long uiRefCount; // +8  (BSIntrusiveRefCounted) // src: PDB 1.10.155
 };
-
 
 // Actor::QMovementControllerNPC result. // src: PDB 1.10.155
 struct BSTSmartPointer_MovementControllerNPC {
@@ -959,7 +955,6 @@ public:
     virtual unsigned int check(void** p) = 0;
 };
 
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class R>
@@ -1158,7 +1153,6 @@ struct IMovementQueryPathingState
     virtual void IsPathingComplete();
     virtual unsigned char IsPathing();
 };
-
 
 extern unsigned char IMovementQueryPathingState_TypeString[];
 BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
@@ -1693,7 +1687,6 @@ class MovementControllerNPC;
 class PathingRequestSafeStraightLine;
 struct BSTSmartPointerIntrusiveRefCount {};
 
-
 template <class T, class Policy>
 class BSTSmartPointer {
 public:
@@ -1983,19 +1976,16 @@ uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** arEquipp
 }   // namespace ns_ActorMover_lambda_d5ae8381_operator_call
 
 // @f4 0x140f23070  bssystem/BSTSmartPointer.h:224
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
+	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;
@@ -2130,238 +2120,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorM
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover
-
-// @f4 0x140f23350  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementParameters {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > > : public BSTDerivedCreator<MovementParameters, IMovementParameters > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<IMovementParameters>* creator = this;
-        BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementParameters
-
-// @f4 0x140f233a0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > > : public BSTDerivedCreator<MovementParametersFixed, IMovementParameters > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<IMovementParameters>* creator = this;
-        BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed
-
-// @f4 0x140f233f0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementParameters {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<IMovementParameters>* creator = this;
-    BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementParameters
-
-// @f4 0x140f23440  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementParametersFixed {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class IMovementParameters;
-class MovementParametersFixed;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<IMovementParameters>* creator = this;
-    BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementParametersFixed
 
 // @f4 0x140f23490  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters {
@@ -2976,7 +2734,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
 struct BSTDerivedCreator {
@@ -3023,79 +2780,6 @@ IMovementParameters* BSTDerivedCreator<MovementParameters, IMovementParameters>:
     return new MovementParameters;
 }
 }   // namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Create
-
-// @f4 0x140f23dc0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Create {
-class MovementParametersFixed;
-class IMovementParameters;
-
-extern MovementParametersFixed* MovementParametersFixed_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<MovementParametersFixed, IMovementParameters> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual MovementParametersFixed* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-MovementParametersFixed* BSTDerivedCreator<MovementParametersFixed, IMovementParameters>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x30;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return MovementParametersFixed_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Create
-
-// @f4 0x140f23e20  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Destroy {
-class MovementParameters;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-
-// src: RTTI (.?AVIMovementParameters@@)
-class IMovementParameters : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMovementParameters() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementParameters, IMovementParameters>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementParameters, IMovementParameters>* creator, IMovementParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Destroy
-
-// @f4 0x140f23e40  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy {
-class MovementParametersFixed;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-
-// src: RTTI (.?AVIMovementParameters@@)
-class IMovementParameters : public BSIntrusiveRefCounted {
-public:
-    virtual ~IMovementParameters() {}
-};
-
-// src: RTTI (slot 2 of BSTDerivedCreator<MovementParametersFixed, IMovementParameters>'s vtable, shared by the factory classes built on it). Destroys an object
-// this creator made: deletes it through its virtual destructor.
-void Destroy(BSTDerivedCreator<MovementParametersFixed, IMovementParameters>* creator, IMovementParameters* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy
 
 // @f4 0x140f23e60  bscore/BSTScatterTable.h:211
 struct Self {
@@ -3161,7 +2845,6 @@ void BSTScatterTableKernel_NoOpFunctor_IMovementParameters()
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_IMovementParameters;
 
@@ -3184,7 +2867,6 @@ public:
     Entry staticEntries[N];             // 20
     Entry* pEntries;                    // 620 (N = 64)
 };
-
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<IMovementParameters>, 64, BSTSingletonImplicit> MovementParametersFactory;
 

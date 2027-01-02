@@ -70,7 +70,11 @@ class hknpBSWorld : public hkReferencedObject
 class hknpCollisionQueryCollector;
 class hknpMaterialIdBaseDiscriminant;
 
-typedef hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hknpBodyId;
+struct hknpBodyId : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+    hknpBodyId() {}
+    hknpBodyId(const hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>& arId) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(arId) {}
+};
 typedef hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
 
 

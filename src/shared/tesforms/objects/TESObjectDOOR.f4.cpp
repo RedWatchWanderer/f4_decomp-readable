@@ -1774,7 +1774,7 @@ class TESObjectLAND;
 int BSsprintf(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 namespace BSContainer {
-enum ForEachResult { STOP = 0, CONTINUE = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace BSVisit {
@@ -2271,7 +2271,7 @@ struct AttachReferenceFunctor {
                 rpWorld->AddObjects(spclone, true, true, 0, true, nullptr);
             }
         }
-        return BSContainer::CONTINUE;
+        return BSContainer::Continue;
     }
 
     NiTransform& rDeltaTransform;

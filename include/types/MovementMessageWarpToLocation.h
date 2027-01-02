@@ -13,6 +13,7 @@ class NiPoint3;
 class MovementMessageWarpToLocation : public MovementMessage
 {
 public:
+    MovementMessageWarpToLocation();
     virtual ~MovementMessageWarpToLocation();
     virtual unsigned int GetType() const;
     virtual void Write(BSPathingStreamWrite &) const;

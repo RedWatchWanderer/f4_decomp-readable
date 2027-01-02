@@ -465,8 +465,8 @@ struct AutoMemContext {
 
 namespace BSContainer {
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -714,8 +714,8 @@ protected:
 
 template <class F>
 void QueuedHandles::ForEachLoadedHandle(F& arFunctor) const throw() { // Q14: target has no EH frame
-    BSContainer::ForEachResult res = BSContainer::kContinue;
-    for (uint32_t i = 0; i < resources.count && res == BSContainer::kContinue; ++i) {
+    BSContainer::ForEachResult res = BSContainer::Continue;
+    for (uint32_t i = 0; i < resources.count && res == BSContainer::Continue; ++i) {
         res = arFunctor(resources[i].name, resources[i].handle);
     }
 }

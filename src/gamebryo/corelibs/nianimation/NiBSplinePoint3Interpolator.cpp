@@ -31,6 +31,7 @@
 #include "types/BSLines.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiCloningProcess.h"
+#include "NiPointer.h"
 
 // @f4 0x141c38cc0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:147
 namespace ns_NiBSplinePoint3Interpolator_CopyMembers {
@@ -382,19 +383,12 @@ bool NiBSplinePoint3Interpolator_IsPoint3ValueSupported(const NiBSplineCompPoint
 // @f4 0x141c39090  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:107
 struct Vec3 { float x, y, z; };
 
-class Refd
-{
-public:
-    virtual void Dummy() {}
-    virtual void DeleteThis() {}
-
-    volatile long m_uiRefCount;
-};
+class Refd : public NiRefObject {};
 
 struct Holder
 {
     char pad[0x20];
-    Refd* m_spData;
+    NiPointer<Refd> m_spData;
     uint64_t pad2;
     Vec3 m_kPoint3Value;
     uint32_t m_kPoint3CPHandle;
@@ -411,8 +405,6 @@ void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* rkPoseValue)
     if (o) {
         m_kPoint3CPHandle = 0xffff;
         m_spData = 0;
-        if (_InterlockedDecrement((long*)&o->m_uiRefCount) == 0)
-            o->DeleteThis();
     }
 }
 

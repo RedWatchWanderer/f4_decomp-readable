@@ -25,6 +25,7 @@ class NiPoint3;
 class MovementAgentPathFollowerFlight : public MovementAgent, public IMovementSetState, public IMovementQueryState, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementHandlerAgent, public IMovementQueryPathFollowing, public IMovementQueryFlight
 {
 public:
+    MovementAgentPathFollowerFlight();
     // src: PC_PDB_2019
     enum PATH_FOLLOWER_STATE
     {

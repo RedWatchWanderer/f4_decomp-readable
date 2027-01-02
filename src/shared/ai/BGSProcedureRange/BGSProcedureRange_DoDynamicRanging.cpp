@@ -62,6 +62,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 #include <DirectXMath.h>
 #include <xmmintrin.h>
 #include <stdlib.h>
+#include "shared/bscoremath.h"
 class AIProcess;
 class BSPathingAvoidNodeArray;
 class TESObjectCELL;
@@ -650,14 +651,6 @@ inline float RandomFloat(float afMin, float afMax) { return BSRandom::Float(afMi
 inline float RandomFloatTwoPi() { return BSRandom::FloatTwoPi(); }
 
 template <class T> inline T BSMin(T a, T b) { return a < b ? a : b; }
-template <class T> inline void BSClamp(T& arValue, T aMin, T aMax)
-{
-    if (arValue > aMax)
-        arValue = aMax;
-    else if (arValue < aMin)
-        arValue = aMin;
-}
-
 class CompanionWarpUtil
 {
 public:

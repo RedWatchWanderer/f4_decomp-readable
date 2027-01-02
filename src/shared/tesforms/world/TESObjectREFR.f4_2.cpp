@@ -18,6 +18,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
+#include "types/BGSOutfit.h"
 
 // @f4 0x1403fa2b0  shared/tesforms/world/TESObjectREFR.cpp:19426
 namespace ns_TESObjectREFR_RemoveStolenItems {
@@ -708,7 +709,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class TESBoundObject;
 class BGSInventoryItem {
 public:
   TESBoundObject *pObject;
@@ -728,7 +728,6 @@ public:
   char pad08[0xc];
   unsigned iFormID;
 };
-class BGSOutfit : public TESForm {};
 extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *self, unsigned auiComponentType);
 
 struct OutfitEntry {
@@ -1096,7 +1095,6 @@ void TESObjectREFR::RemoveAllFromLeveledItem(TESForm* apLeveledItem)
 
 // @f4 0x1403fe8d0  shared/tesforms/world/TESObjectREFR.cpp:17833
 namespace ns_TESObjectREFR_RemoveMostValuableItem {
-class TESBoundObject;
 class TESObjectREFR;
 
 class TESForm {
@@ -1368,10 +1366,6 @@ public:
 
     template <typename U, typename OtherAllocator>
     bool CopyTo(BSTArray<U, OtherAllocator>& a_dest) const;
-};
-
-struct BGSInventoryItem {
-    TESBoundObject* pObject;
 };
 
 struct BGSInventoryList {

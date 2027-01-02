@@ -155,7 +155,7 @@ class BGSTerrainManager {
   public:
     char pad00[0x3c];
     bool bInitialUpdateDone;
-    enum UPDATE_TYPE { DetachCell = 3 };
+    enum UPDATE_TYPE { CELL_GRID_SHIFT = 3 };
     void Update(const NiPoint3 &aViewPos, const UPDATE_TYPE &aeUpdateType, bool abExteriorPreload);
 };
 class TESWorldSpace {
@@ -349,7 +349,7 @@ void TESObjectCELL::Detach(bool abDetachHavok, bool abDetachingDuringCellUnload)
             if (!tes->pInteriorCell && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSaveLoadGame) {
                 BGSTerrainManager *pterrain = pworld->GetTerrainManager(false);
                 if (pterrain->bInitialUpdateDone)
-                    pterrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::DetachCell,
+                    pterrain->Update(Main_spWorldRoot->pCameraNode->m_kWorld.m_Translate, BGSTerrainManager::CELL_GRID_SHIFT,
                                      false);
             }
         }

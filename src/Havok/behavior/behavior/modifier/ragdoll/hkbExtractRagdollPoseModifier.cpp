@@ -19,7 +19,7 @@ typedef short hkInt16;
 
 enum hkbNodeType
 {
-	HKB_NODE_TYPE_EXTRACT_RAGDOLL_POSE_MODIFIER = 0x67
+	HKB_NODE_TYPE_OTHER_MODIFIER = 0x67
 };
 
 class __declspec(novtable) hkbNode
@@ -53,7 +53,7 @@ public:
 
 // src: PC_PDB_2019 0x141ed4e60
 hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier() :
-	hkbModifier(HKB_NODE_TYPE_EXTRACT_RAGDOLL_POSE_MODIFIER),
+	hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER),
 	m_poseMatchingBone0(-1),
 	m_poseMatchingBone1(-1),
 	m_poseMatchingBone2(-1),

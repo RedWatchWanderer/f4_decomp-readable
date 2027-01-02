@@ -68,14 +68,14 @@ namespace Internal { class CodeTasklet; }
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5,
-        kArray = 6,
-        kStruct = 7
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5,
+        VAR = 6,
+        STRUCT = 7
     };
 
     TypeInfo() {}
@@ -154,9 +154,9 @@ public:
 class ErrorLogger {
 public:
     enum Severity {
-        kSeverityInfo = 0,
-        kSeverityWarning = 1,
-        kSeverityError = 2
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2
     };
 
     void PostCachedError(const ICachedErrorMessage& kMessage, Severity eSeverity);
@@ -174,7 +174,7 @@ public:
         Var = 1,
         StringLit = 2,
         IntLit = 3,
-        kTypeBool = 4,
+        TYPE_BITS = 4,
         BoolLit = 5,
         LocalVar = 6,
         MemberVar = 7,
@@ -315,7 +315,7 @@ extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_vftable[];
 
-#define POST_ERR_THIS(kMsgField, pCapField, vtablePtr) do { (pCapField) = this; BSScript::ErrorLogger* pLogger = pkErrorLogger; ::new (&(kMsgField)) BSScript::ICachedErrorMessage(); (kMsgField).vtable = (vtablePtr); (kMsgField).captured = &(pCapField); ::new ((kMsgField).textBuf) BSFixedString(); pLogger->PostCachedError(*reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField)), BSScript::ErrorLogger::kSeverityError); reinterpret_cast<BSFixedString*>((kMsgField).textBuf)->~BSFixedString(); reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField))->ICachedErrorMessage::~ICachedErrorMessage(); } while (0)
+#define POST_ERR_THIS(kMsgField, pCapField, vtablePtr) do { (pCapField) = this; BSScript::ErrorLogger* pLogger = pkErrorLogger; ::new (&(kMsgField)) BSScript::ICachedErrorMessage(); (kMsgField).vtable = (vtablePtr); (kMsgField).captured = &(pCapField); ::new ((kMsgField).textBuf) BSFixedString(); pLogger->PostCachedError(*reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField)), BSScript::ErrorLogger::ERR_ERROR); reinterpret_cast<BSFixedString*>((kMsgField).textBuf)->~BSFixedString(); reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField))->ICachedErrorMessage::~ICachedErrorMessage(); } while (0)
 
 // src: PC_PDB_2019 0x142775d60
 void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arArgStream)
@@ -333,7 +333,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
         !ConvertArgument(f.top.newItemArg, f.top.newItemVar))
         return;
 
-    f.intType.Init(TypeInfo::kInt);
+    f.intType.Init(TypeInfo::INT);
     if (f.intType != f.top.indexVar.VarType) {
         POST_ERR_THIS(f.kMsg1, f.pCap1, BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_vftable);
         return;
@@ -348,7 +348,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
     Variable* pArrVar = f.parrayVar;
     if (pArrVar != 0 && ((pArrVar->VarType.rawType32 - 0xb) <= 6 || (pArrVar->VarType.rawType32 >= 0x12 && (pArrVar->VarType.rawType32 & 1)))) {
         unsigned int uiinsertIndex;
-        if (f.top.indexVar.VarType.GetRawType() == TypeInfo::kInt) {
+        if (f.top.indexVar.VarType.GetRawType() == TypeInfo::INT) {
             int iInsertIndex = static_cast<int>(f.top.indexVar.uiValue);
             if (iInsertIndex < 0) {
                 POST_ERR_THIS(f.kMsg2, f.pCap2, BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_vftable);
@@ -382,7 +382,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
                 f.kMsg4.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_vftable;
                 f.kMsg4.captured = &f.insCap;
                 ::new (f.kMsg4.textBuf) BSFixedString();
-                pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&f.kMsg4), ErrorLogger::kSeverityError);
+                pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&f.kMsg4), ErrorLogger::ERR_ERROR);
                 reinterpret_cast<BSFixedString*>(f.kMsg4.textBuf)->~BSFixedString();
                 reinterpret_cast<ICachedErrorMessage*>(&f.kMsg4)->ICachedErrorMessage::~ICachedErrorMessage();
             } else {
@@ -405,13 +405,13 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
                 MemoryManager_Instance_cbuffer.Deallocate(parray, false);
             }
         } else {
-            FormatError(pStack, "Cannot insert elements into a None array", ErrorLogger::kSeverityError, f.serrorText, sizeof(f.serrorText));
+            FormatError(pStack, "Cannot insert elements into a None array", ErrorLogger::ERR_ERROR, f.serrorText, sizeof(f.serrorText));
             ErrorLogger* pLogger = pkErrorLogger;
             ::new (&f.kMsg5) ICachedErrorMessage();
             f.kMsg5.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
             f.kMsg5.captured = f.serrorText;
             ::new (f.kMsg5.textBuf) BSFixedString();
-            pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&f.kMsg5), ErrorLogger::kSeverityError);
+            pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&f.kMsg5), ErrorLogger::ERR_ERROR);
             reinterpret_cast<BSFixedString*>(f.kMsg5.textBuf)->~BSFixedString();
             reinterpret_cast<ICachedErrorMessage*>(&f.kMsg5)->ICachedErrorMessage::~ICachedErrorMessage();
         }

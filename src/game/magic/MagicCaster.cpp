@@ -2504,7 +2504,6 @@ class MagicItem;
 namespace MagicSystem {
 enum CannotCastReason : int;
 enum CastingSource : int;
-enum SoundID { ESSID_DRAWSHEATHE_LPM, ESSID_CHARGE, ESSID_READY_LOOP, ESSID_RELEASE, ESSID_CAST_LOOP, ESSID_HIT, ESSID_COUNT };
 }
 
 

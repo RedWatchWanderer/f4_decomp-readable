@@ -256,8 +256,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -2115,8 +2115,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -2718,8 +2718,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -4519,7 +4519,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
-        apSelf->UnequipArmorFromSlot((unsigned int)arg1, nullptr);
+        apSelf->UnequipArmorFromSlot(static_cast<BIPED_OBJECT>(arg1), nullptr);
     } else {
         char sbuffer[0x400];
         FormatTextBuffer(sbuffer, 0x400, "Slot of %u is out of range", arg1);
@@ -7797,8 +7797,8 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSActorBindings_lambda_16c8da
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         eResult = rFunctor(ritem);
@@ -8919,8 +8919,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);
@@ -9355,7 +9355,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage, public MessageValue<T> {
 public:
     __forceinline explicit CachedErrorMessageImpl(T text) : MessageValue<T>(text) {}
-    void GetMessage() override {}
+    void GetMessage() override;
 };
 
 }  // namespace Internal

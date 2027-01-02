@@ -1,6 +1,7 @@
 // Functions of bscore/BSTimer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/BSTimer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b138d0  bscore/BSTimer.cpp:83
 extern float BSTimer_fGlobalTimeMultiplier;     // global time multiplier
@@ -94,7 +95,7 @@ void BSTimer::UpdateGlobalTimeMultiplier()
     const float target = BSTimer_fGlobalTimeMultiplierTarget;
     if (current != target) {
         const float scaledStep = current * 0.02f;
-        const float step = scaledStep < 0.02f ? 0.02f : scaledStep;
+        const float step = BSMAX(0.02f, scaledStep);
         if (current < target) {
             current += step;
             if (current < target) {

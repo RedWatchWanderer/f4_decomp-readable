@@ -25,6 +25,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct HUDModeEvent;
@@ -2626,7 +2627,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDModeEvent >* BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2634,10 +2634,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDModeEvent >::ProcessEvent(Ki
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDModeEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ProcessEvent
@@ -2684,7 +2681,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2692,10 +2688,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Directiona
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
@@ -2744,7 +2737,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2752,10 +2744,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEv
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent

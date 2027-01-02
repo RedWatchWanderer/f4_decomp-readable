@@ -1,0 +1,38 @@
+// BGSBodyPartDefs::LIMB_ENUM
+// src: PDB
+#pragma once
+
+namespace BGSBodyPartDefs {
+enum LIMB_ENUM
+{
+    LIMB_NONE = -1,
+    LIMB_BEGIN = 0,
+    LIMB_TORSO = 0,
+    LIMB_HEAD_1 = 1,
+    LIMB_EYE_1 = 2,
+    LIMB_LOOKAT_1 = 3,
+    LIMB_FLY_GRAB = 4,
+    LIMB_HEAD_2 = 5,
+    LIMB_LEFT_ARM_1 = 6,
+    LIMB_LEFT_ARM_2 = 7,
+    LIMB_RIGHT_ARM_1 = 8,
+    LIMB_RIGHT_ARM_2 = 9,
+    LIMB_LEFT_LEG_1 = 10,
+    LIMB_LEFT_LEG_2 = 11,
+    LIMB_LEFT_LEG_3 = 12,
+    LIMB_RIGHT_LEG_1 = 13,
+    LIMB_RIGHT_LEG_2 = 14,
+    LIMB_RIGHT_LEG_3 = 15,
+    LIMB_BRAIN = 16,
+    LIMB_WEAPON = 17,
+    LIMB_ROOT = 18,
+    LIMB_COM = 19,
+    LIMB_PELVIS = 20,
+    LIMB_CAMERA = 21,
+    LIMB_OFFSET_ROOT = 22,
+    LIMB_LEFT_FOOT = 23,
+    LIMB_RIGHT_FOOT = 24,
+    LIMB_FACE_TARGET_SOURCE = 25,
+    LIMB_COUNT = 26,
+};
+}

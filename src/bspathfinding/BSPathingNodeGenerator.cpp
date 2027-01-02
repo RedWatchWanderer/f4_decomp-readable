@@ -32,6 +32,7 @@
 #include "enums/ANGLE_DIRECTION.h"
 #include "types/WaterPathPathingNodeGenerator.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 #include "NewOverloads.h"
 
 // @f4 0x142557b50  bspathfinding/BSPathingNodeGenerator.cpp:506
@@ -89,7 +90,7 @@ bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV
 	const float step = (arThisPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL) ? fGoalZDelta : fSmoothingStepHeight_uValue_str;
 	const float slope = fxySqrDist * 2.0f * 2.0f;
 	const float stepSq = step * step;
-	const float allowed = (stepSq > slope) ? stepSq : slope;
+	const float allowed = BSMAX(stepSq, slope);
 	return allowed >= fzSqrDist;
 }
 }   // namespace ns_GroundPathRayValidator_ValidateZDelta
@@ -625,7 +626,7 @@ bool GenerateFloatingLocationsAndTangents(const PathSequence &arEdgeLocations, W
       const BSNavmeshTriangle *first = a.face(), *last = b.face();
       float startHeight = first ? first->height : FLT_MAX;
       float endHeight = last ? last->height : FLT_MAX;
-      float height = startHeight > endHeight ? startHeight : endHeight;
+      float height = BSMAX(startHeight, endHeight);
       for (unsigned i = start + 1; i < inextIndex && !split; ++i) {
         const NavLocation &mid = arEdgeLocations.steps[i];
         const BSNavmeshTriangle *face = mid.face();

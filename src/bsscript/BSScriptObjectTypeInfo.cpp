@@ -1,5 +1,8 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -2920,7 +2923,7 @@ namespace BSScript
         const VariableInfo* GetVariableIter() const { return reinterpret_cast<const VariableInfo*>(GetUserFlagIter() + uiUserFlagCount); }
         const InitialValueInfo* GetInitialValueIter() const { return reinterpret_cast<const InitialValueInfo*>(GetVariableIter() + uiVariableCount); }
         const PropertyInfo* GetPropertyIter() const { return reinterpret_cast<const PropertyInfo*>(GetInitialValueIter() + uiInitialValueCount); }
-        enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
+        enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST };
         template<class F> BSContainer::ForEachResult ForEachProperty(F& visitor, ParentTraversalOrder order) const;
 
         BSFixedString sName;
@@ -2954,7 +2957,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97fa
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (order == kParentsFirst && pParentTypeInfo)
+        if (order == PARENTS_FIRST && pParentTypeInfo)
             econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
         const PropertyInfo* pprop = GetPropertyIter();
         const PropertyInfo* pend = pprop + uiPropertyCount;
@@ -2963,7 +2966,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97fa
             ++pprop;
             econtinue = BSContainer::Continue;
         }
-        if (order == kParentsLast && pParentTypeInfo && econtinue == BSContainer::Continue)
+        if (order == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
             econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
     }
     return econtinue;
@@ -3003,9 +3006,9 @@ namespace BSScript {
         };
 
         enum ParentTraversalOrder {
-            PTO_PARENTS_FIRST = 0,
+            PARENTS_FIRST = 0,
             THIS_TYPE_ONLY = 1,
-            PTO_PARENTS_LAST = 2,
+            PARENTS_LAST = 2,
         };
 
         BSContainer::ForEachResult ForEachPropertyGroup(PropertyGroupFunctor& arFunctor, ParentTraversalOrder aeTraverseParents) const;
@@ -3026,11 +3029,11 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachPropertyGroup(Proper
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == LVS_LINKED_VALID) {
-        if (aeTraverseParents == PTO_PARENTS_FIRST && pParentTypeInfo)
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
             econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
         if (econtinue == BSContainer::Continue) {
             econtinue = BSTArray_ForEach_lambda_35d1acc0(&kPropertyGroups, arFunctor);
-            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
+            if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
                 econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
         }
     }
@@ -3056,9 +3059,9 @@ enum LinkValidState
 // src: PDB 1.10.155 (BSScript::ObjectTypeInfo::ParentTraversalOrder)
 enum ParentTraversalOrder
 {
-    kParentsFirst = 0,
+    PARENTS_FIRST = 0,
     THIS_TYPE_ONLY = 1,
-    kParentsLast = 2
+    PARENTS_LAST = 2
 };
 
 // One member variable of a script type: its name and its value.  src: PDB 1.10.155
@@ -3122,8 +3125,8 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
 
     if (eLinkedValid == kLinkedValid)
     {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo != nullptr)
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentsFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo != nullptr)
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
 
         VariableInfo* pvar = (VariableInfo*)&pData[uiUserFlagCount];
         VariableInfo* pend = pvar + uiVariableCount;
@@ -3165,8 +3168,8 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
             econtinue = arFunctor->operator()(pvar, uiUserFlags);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo != nullptr && econtinue == 1)
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentsLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo != nullptr && econtinue == 1)
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
     }
 
     return econtinue;
@@ -3230,7 +3233,7 @@ struct MemberHashBuilderFunctor;
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST };
 
     template <class F>
     BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeTraverseParents) const;
@@ -3279,8 +3282,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo.pPtr)
-            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo.pPtr)
+            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, PARENTS_FIRST);
 
         const size_t flagOffset = sizeof(void*) * uiUserFlagCount + sizeof(VariableInfo) * uiVariableCount
             + 24 * size_t(uiInitialValueCount) + 72 * size_t(uiPropertyCount)
@@ -3303,8 +3306,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
             econtinue = BSScript_MemberHashBuilderFunctor_operator_call(arFunctor, pvar->sName, pvar->kType, uiuserFlag, pvar->bConst);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && econtinue == BSContainer::Continue)
-            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo.pPtr && econtinue == BSContainer::Continue)
+            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, PARENTS_LAST);
     }
     return econtinue;
 }
@@ -3878,51 +3881,25 @@ void BSScript_MemberArrayBuilderFunctor_dtor(MemberArrayBuilderFunctor* self)
 
 // @f4 0x1426fa2c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSScript_IFunction {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSScript_IFunction* BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSScript_IFunction* BSTSmartPointer_BSScript_IFunction::BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* apRhs)
+struct IFunction : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~IFunction();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction*);
 
 // @f4 0x1426fa300  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSScript_ObjectTypeInfo {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_BSScript_ObjectTypeInfo::BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* apRhs)
+struct ObjectTypeInfo : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~ObjectTypeInfo();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo*);
 
 // @f4 0x1426fa360  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_BSScriptObjectTypeInfo {

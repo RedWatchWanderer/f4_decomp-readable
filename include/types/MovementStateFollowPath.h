@@ -12,6 +12,7 @@ class BSFixedString;
 class MovementStateFollowPath : public MovementAgent, public MovementStateTransformOverride
 {
 public:
+    MovementStateFollowPath();
     virtual ~MovementStateFollowPath();
     virtual void DoGetLocation(NiPoint3 &) const;
     virtual void DoGetEulerAngles(NiPoint3 &) const;

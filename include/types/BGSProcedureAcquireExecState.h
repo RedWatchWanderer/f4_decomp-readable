@@ -15,6 +15,7 @@ class TESBoundObject;
 class BGSProcedureAcquireExecState : public BGSTypedItem<BGSProcedureAcquireExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureAcquireExecState();
     virtual ~BGSProcedureAcquireExecState();
     bool SetTargetIfValid(IAITarget &, AITargetContext &, bool, bool, bool);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

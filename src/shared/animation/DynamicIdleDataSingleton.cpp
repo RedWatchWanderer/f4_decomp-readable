@@ -44,6 +44,7 @@
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
 #include "NewOverloads.h"
 
 // @f4 0x1400376e0  bsmain/BSModelDB.h:365
@@ -115,17 +116,12 @@ void DynamicIdleDataSingleton_InitSDM()
 // @f4 0x140037790  shared/animation/DynamicIdleDataSingleton.cpp:369
 namespace ns_DynamicIdleDataSingleton_KillSDM {
 struct DynamicIdleDataSingletonHelper {
-    virtual void vf0(uint32_t);
+    virtual ~DynamicIdleDataSingletonHelper();
 };
-extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 
 void DynamicIdleDataSingleton_KillSDM()
 {
-    DynamicIdleDataSingletonHelper* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
-    if (p) {
-        p->vf0(0);
-        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = nullptr;
-    }
+    BSTSingletonSDM<DynamicIdleDataSingletonHelper, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_DynamicIdleDataSingleton_KillSDM
 

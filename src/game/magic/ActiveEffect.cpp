@@ -2283,7 +2283,7 @@ public:
     uint32_t uiFlags;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindAppropriateDisplaceEffect
 {
@@ -2297,7 +2297,7 @@ struct FindAppropriateDisplaceEffect
                 (apEffect->pSpell == spell ||
                  (apEffect->pSpell->GetSpellType() == MagicSystem::kAlchemy &&
                   static_cast<AlchemyItem*>(apEffect->pSpell)->data.pAddictionItem == addiction));
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -2332,10 +2332,10 @@ public:
 // src: PC_PDB_2019 0x140c51200 (BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<FindAppropriateDisplaceEffect>; placeholder name)
 ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(FindAppropriateDisplaceEffect& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;

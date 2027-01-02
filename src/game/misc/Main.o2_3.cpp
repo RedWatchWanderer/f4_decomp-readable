@@ -26,6 +26,7 @@
 #include "NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
@@ -1679,7 +1680,7 @@ void Main::OnIdle()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler)
         BSPlatform_BSBethesdaPlatform_Update(BSTSingletonSDMBase_pinstanceS_BSPlatform);
 
-    Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
+    Main_OnIdle_UpdateHighActorsArraySorted(this, BSMAX(fMaxFocusShadowMapDistance_uValue_str, fMaxActorVegetationCollisionDistance_uValue_str));
     Main_Swap(this);
 
     bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);
@@ -2074,47 +2075,23 @@ void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 
 // @f4 0x140d3c710  game/misc/Main.cpp:6833
 namespace ns_Main_FreeMenuRootNode {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_spMenuRoot;
+extern NiPointer<NiRefObject> Main_spMenuRoot;
 
 void Main_FreeMenuRootNode()
 {
-	NiRefObject* pObject = Main_spMenuRoot;
-	if (pObject)
-	{
-		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_spMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode
 
 // @f4 0x140d3c740  game/misc/Main.cpp:6828
 namespace ns_Main_FreeMenuRootNode3D {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_sp3DMenuRoot;
+extern NiPointer<NiRefObject> Main_sp3DMenuRoot;
 
 void Main_FreeMenuRootNode3D()
 {
-	NiRefObject* pObject = Main_sp3DMenuRoot;
-	if (pObject)
-	{
-		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_sp3DMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode3D
 
@@ -3220,7 +3197,7 @@ public:
 };
 class BSSystemUtility {
 public:
-    enum EVENT_NOTIFICATION { SignOut, FocusChanged, UserChanged, NativeUIOpen = 5, NativeUIClosed, Shutdown, Constrained, Unconstrained };
+    enum EVENT_NOTIFICATION { EVENT_NOTIFICATION_CURRENT_USER_SIGN_OUT_STARTED, EVENT_NOTIFICATION_CURRENT_USER_CHANGED, EVENT_NOTIFICATION_CURRENT_USER_CHANGED_FROM_PICKER, EVENT_NOTIFICATION_UTILITY_SYSTEM_MENU_OPEN = 5, EVENT_NOTIFICATION_UTILITY_SYSTEM_MENU_CLOSE, EVENT_NOTIFICATION_USER_REQUEST_EXIT, EVENT_NOTIFICATION_GPU_ENTER_CONSTRAINED_MODE, EVENT_NOTIFICATION_GPU_ENTER_FULL_MODE };
     char platformState[0xbc];
     bool bLostFocus;
     char userState[0xe4-0xbd];
@@ -3300,7 +3277,7 @@ extern BSPlatform::BSBethesdaPlatform *BSTSingletonSDMBase_pinstanceS_BSPlatform
 // src: PC_PDB_2019 0x140d3fd60
 void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION aeEventNotification) {
     switch (aeEventNotification) {
-    case BSSystemUtility::SignOut: {
+    case BSSystemUtility::EVENT_NOTIFICATION_CURRENT_USER_SIGN_OUT_STARTED: {
         appMain->bSignOutPending = true;
         UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (!ui->GetMenuOpen(InterfaceStrings::QMainMenu())) {
@@ -3311,9 +3288,9 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
         }
         break;
     }
-    case BSSystemUtility::FocusChanged:
+    case BSSystemUtility::EVENT_NOTIFICATION_CURRENT_USER_CHANGED:
         if (BSSystemUtility::QInstance().bLostFocus) break;
-    case BSSystemUtility::UserChanged: {
+    case BSSystemUtility::EVENT_NOTIFICATION_CURRENT_USER_CHANGED_FROM_PICKER: {
         UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (ui->GetMenuOpen(InterfaceStrings::QMainMenu())) {
             BSUIMessageData::SendUIStringBoolMessage(InterfaceStrings::QMainMenu(),UIMT_USER_EVENT,MainMenu_UserSignEventFS,
@@ -3323,15 +3300,15 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
         }
         break;
     }
-    case BSSystemUtility::NativeUIOpen:
+    case BSSystemUtility::EVENT_NOTIFICATION_UTILITY_SYSTEM_MENU_OPEN:
         if (UIMessageQueue *queue=BSTSingletonSDMBase_pinstanceS_UIMessageQueue) queue->AddMessage(InterfaceStrings::QConsoleNativeUIMenu(),UIMT_SHOW);
         break;
-    case BSSystemUtility::NativeUIClosed:
+    case BSSystemUtility::EVENT_NOTIFICATION_UTILITY_SYSTEM_MENU_CLOSE:
         if (!Main_bSaveDataMenuPauseActive) {
             if (UIMessageQueue *queue=BSTSingletonSDMBase_pinstanceS_UIMessageQueue) queue->AddMessage(InterfaceStrings::QConsoleNativeUIMenu(),UIMT_HIDE);
         }
         break;
-    case BSSystemUtility::Shutdown:
+    case BSSystemUtility::EVENT_NOTIFICATION_USER_REQUEST_EXIT:
         AppResourceCaching_Exit();
         BGSMoviePlayer::Destroy();
         while (pIOManager && pIOManager->bTasksPaused) pIOManager->Resume();
@@ -3349,7 +3326,7 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
         BSBatchRenderer::KillSDM();
         BSResource::UnmountGlobalLocations();
         break;
-    case BSSystemUtility::Unconstrained:
+    case BSSystemUtility::EVENT_NOTIFICATION_GPU_ENTER_FULL_MODE:
         if (BSSystemUtility::QInstance().IsEngagedUserSignedOut()) {
             UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (!ui->GetMenuOpen(InterfaceStrings::QLoadingMenu()))
@@ -3363,7 +3340,7 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
             BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleAppConstrained(false);
         }
         break;
-    case BSSystemUtility::Constrained:
+    case BSSystemUtility::EVENT_NOTIFICATION_GPU_ENTER_CONSTRAINED_MODE:
         if (bPauseOnAltTab_uValue_str) BSTSingletonSDMBase_pinstanceS_MenuControls->ForcePauseGame();
         BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleAppConstrained(true);
         break;

@@ -242,7 +242,7 @@ struct NiAVObjectData {
 // player singleton (runtime-initialized)
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 
 struct BGSAnimAudioStateManager_lambda_0d39bfce_operator_call {
     TESObjectREFR*& rpRef;
@@ -276,5 +276,5 @@ ForEachResult BGSAnimAudioStateManager_lambda_0d39bfce_operator_call::operator()
     } else if (!BSSoundHandle_IsValid(&arspEntry->Handle)) {
         arRemoveEntry = true;
     }
-    return kContinue;
+    return Continue;
 }

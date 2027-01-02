@@ -55,14 +55,14 @@ public:
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5,
-        kArray = 6,
-        kStruct = 7
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5,
+        VAR = 6,
+        STRUCT = 7
     };
 
     TypeInfo() {}
@@ -136,9 +136,9 @@ public:
 class ErrorLogger {
 public:
     enum Severity {
-        kSeverityInfo = 0,
-        kSeverityWarning = 1,
-        kSeverityError = 2
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2
     };
 
     void PostCachedError(const ICachedErrorMessage& kMessage, Severity eSeverity);
@@ -177,7 +177,7 @@ public:
         Var = 1,
         StringLit = 2,
         IntLit = 3,
-        kTypeBool = 4,
+        TYPE_BITS = 4,
         BoolLit = 5,
         LocalVar = 6,
         MemberVar = 7,
@@ -298,7 +298,7 @@ private:
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_vftable[];
 
-#define POST_ERR_THIS_142776D80(kMsgField, pCapField, vtablePtr) do { BSScript::ErrorLogger* pLogger = pkErrorLogger; (pCapField) = this; ::new (&(kMsgField)) BSScript::ICachedErrorMessage(); (kMsgField).vtable = (vtablePtr); (kMsgField).captured = &(pCapField); ::new ((kMsgField).textBuf) BSFixedString(); pLogger->PostCachedError(*reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField)), BSScript::ErrorLogger::kSeverityError); reinterpret_cast<BSFixedString*>((kMsgField).textBuf)->~BSFixedString(); reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField))->ICachedErrorMessage::~ICachedErrorMessage(); } while (0)
+#define POST_ERR_THIS_142776D80(kMsgField, pCapField, vtablePtr) do { BSScript::ErrorLogger* pLogger = pkErrorLogger; (pCapField) = this; ::new (&(kMsgField)) BSScript::ICachedErrorMessage(); (kMsgField).vtable = (vtablePtr); (kMsgField).captured = &(pCapField); ::new ((kMsgField).textBuf) BSFixedString(); pLogger->PostCachedError(*reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField)), BSScript::ErrorLogger::ERR_ERROR); reinterpret_cast<BSFixedString*>((kMsgField).textBuf)->~BSFixedString(); reinterpret_cast<BSScript::ICachedErrorMessage*>(&(kMsgField))->ICachedErrorMessage::~ICachedErrorMessage(); } while (0)
 
 // src: PC_PDB_2019 0x142776d80
 void BSScript::Internal::CodeTasklet::HandleStructCreate(BSBitReader& arArgStream)

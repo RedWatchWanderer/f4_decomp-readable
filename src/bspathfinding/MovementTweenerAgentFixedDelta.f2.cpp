@@ -5,6 +5,7 @@
 #include "shared/IMovementQueryTweenerState.h"
 #include "IMovementState.h"
 #include "types/MovementAgent.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424f8a40  bspathfinding/MovementTweenerAgentFixedDelta.cpp:263
 struct Bounds
@@ -22,16 +23,14 @@ bool MovementTweenerAgentFixedDelta_GetTweenerActive(Bounds* bounds)
 {
     float lower = bounds->unknown060;
     float upper = bounds->unknown058;
-    if (upper >= lower)
-        upper = lower;
+    upper = BSMIN(upper, lower);
 
     float value = bounds->unknown008;
     if (value >= upper)
     {
         float lowZ = bounds->unknown064;
         float highZ = bounds->unknown05c;
-        if (highZ <= lowZ)
-            highZ = lowZ;
+        highZ = BSMAX(highZ, lowZ);
 
         if (value < highZ)
             return true;

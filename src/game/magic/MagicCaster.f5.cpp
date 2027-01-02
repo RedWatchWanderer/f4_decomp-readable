@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "AIProcess.h"
+#include "enums/SOUND_LEVEL.h"
 
 // @f4 0x140c66e70  game/magic/MagicCaster.cpp:2287
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -32,7 +33,6 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-enum SOUND_LEVEL { kLoud, kNormal, kSilent, kVeryLoud, kQuiet };
 class EffectSetting {
     char effectData[0x160];
 
@@ -67,7 +67,7 @@ private:
 };
 class BGSEntryPoint {
 public:
-    enum ENTRY_POINT { kModSpellCastingSound = 0x37 };
+    enum ENTRY_POINT { MOD_SPELL_CASTING_SOUND_EVENT = 0x37 };
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* actor, ...);
 };
 class AiFormulas {
@@ -95,7 +95,7 @@ void MagicCaster::SendCastingDetectionEvent(MagicItem* apSpell)
     if (apSpell && pcasterActor && pcasterActor->pCurrentProcess) {
         float fsendEvent = 1.0f;
         BGSObjectInstance spellInstance(apSpell, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpellCastingSound, pcasterActor, &spellInstance, &fsendEvent);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_SPELL_CASTING_SOUND_EVENT, pcasterActor, &spellInstance, &fsendEvent);
         if (fsendEvent != 0.0f) {
             EffectSetting* pavEffect = apSpell->GetAVEffect();
             if (pavEffect) {

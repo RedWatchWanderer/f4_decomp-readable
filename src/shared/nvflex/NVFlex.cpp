@@ -21,6 +21,8 @@
 #include "types/TESObjectCELL.h"
 #include "shared/BSSemaphore.h"
 #include "BSTArray.inl"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140267cd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NVFlex_lambda_3917b636_operator_call {
@@ -980,41 +982,14 @@ uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 }   // namespace ns_NVFlex_FlexThread_dtor
 
 // @f4 0x14026a160  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisInstanceManager {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceManager : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign::NVFlex::DebrisInstanceManager>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign::NVFlex::DebrisInstanceManager>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceManager_operator_assign::NVFlex::DebrisInstanceManager*);
 
-struct RefCell42a {
-    NVFlex::DebrisInstanceManager* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceManager* apObject)
-{
-    NVFlex::DebrisInstanceManager* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14026a2b0
 namespace ns_NVFlex_FlexThread_scalar_deleting_dtor {

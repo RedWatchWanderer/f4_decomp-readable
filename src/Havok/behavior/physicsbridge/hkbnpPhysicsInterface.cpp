@@ -150,7 +150,7 @@ struct hknpBodyId
 
 struct hknpBody
 {
-    uint8_t pad00[0x40];
+    uint8_t m_transform[0x40];
     uint8_t m_flags;
     uint8_t pad41[0x4f];
 };
@@ -3304,7 +3304,7 @@ public:
 class hknpBody
 {
 public:
-    char pad00[0x40];
+    char m_transform[0x40];
     uint32_t m_flags;           // 0x40
     char pad44[0x90 - 0x44];
 };
@@ -6435,7 +6435,7 @@ struct hknpMotion {
     uint32_t unk38;
     uint16_t m_maxRotationToPreventTunneling_m_value;
     uint8_t m_cellIndex;
-    uint8_t m_isAllocated;
+    uint8_t m_spaceSplitterWeight;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -6467,7 +6467,7 @@ public:
 // src: PC_PDB_2019 0x1418dad50
 unsigned int hknpMotionManager::isMotionValid(hknpMotionId id) const {
     if (id.value() <= m_peakMotionIndex) {
-        if (m_motions[static_cast<int32_t>(id.value())].m_isAllocated != 0) {
+        if (m_motions[static_cast<int32_t>(id.value())].m_spaceSplitterWeight != 0) {
             return 1;
         }
     }

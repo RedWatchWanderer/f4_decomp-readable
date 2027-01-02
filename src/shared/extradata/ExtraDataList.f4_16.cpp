@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "NewOverloads.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008a960  shared/extradata/ExtraDataList.cpp:6884
 
@@ -20,9 +21,6 @@ private:
     uint32_t uiPrevious;
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45
-};
 
 
 
@@ -75,7 +73,7 @@ public:
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraHeadingTarget : public BSExtraData {
 public:
-    explicit ExtraHeadingTarget(ObjectRefHandle ahTarget) : uiTarget(ahTarget.iBits) { usFlags = 0; cEtype = kExtraData_HeadingTarget; }
+    explicit ExtraHeadingTarget(ObjectRefHandle ahTarget) : uiTarget(ahTarget.iBits) { usFlags = 0; cEtype = EXTRA_HEAD_TRACK_TARGET; }
     virtual ~ExtraHeadingTarget();
 
     void SetTarget(ObjectRefHandle ahTarget) { uiTarget = ahTarget.iBits; }
@@ -102,7 +100,7 @@ void ExtraDataList::SetHeadTrackTargetExtra(ObjectRefHandle ahRef)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
     NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
     if (spRef) {
-        ExtraHeadingTarget* pExtra = static_cast<ExtraHeadingTarget*>(ExtraDataList_GetExtraData(this, kExtraData_HeadingTarget));
+        ExtraHeadingTarget* pExtra = static_cast<ExtraHeadingTarget*>(ExtraDataList_GetExtraData(this, EXTRA_HEAD_TRACK_TARGET));
         if (pExtra) {
             pExtra->SetTarget(ahRef);
         } else {
@@ -110,6 +108,6 @@ void ExtraDataList::SetHeadTrackTargetExtra(ObjectRefHandle ahRef)
         }
         TESObjectREFR_SetTargeted(spRef, true);
     } else {
-        RemoveExtra(kExtraData_HeadingTarget);
+        RemoveExtra(EXTRA_HEAD_TRACK_TARGET);
     }
 }

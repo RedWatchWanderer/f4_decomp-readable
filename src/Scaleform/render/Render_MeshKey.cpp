@@ -1954,6 +1954,8 @@ class NewOverrideBase
 namespace Scaleform {
 class RefCountImplCore
 {
+protected:
+    int RefCount;
 public:
      virtual ~RefCountImplCore();
 };
@@ -2024,7 +2026,7 @@ class Matrix2x4Data
 {
 public:
     static const unsigned Rows = 2;
-    T   M[Rows][4];
+    __declspec(align(16)) T   M[Rows][4];
 };
 template <typename T>
 class Matrix2x4 : public Matrix2x4Data<T>
@@ -2052,6 +2054,10 @@ enum GStatRenderer
 namespace Scaleform { namespace Render {
 struct ToleranceParams
 {
+    float      Epsilon;
+    float      CurveTolerance;
+    float      CollinearityTolerance;
+    float      IntersectionEpsilon;
     float      FillLowerScale;
     float      FillUpperScale;
     float      FillAliasedLowerScale;
@@ -2062,13 +2068,18 @@ struct ToleranceParams
     float      HintedStrokeUpperScale;
     float      Scale9LowerScale;
     float      Scale9UpperScale;
+    float      EdgeAAScale;
     float      MorphTolerance;
+    float      MinDet3D;
+    float      MinScale3D;
 };
 }}
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
 struct MeshStagingNode : public ListNode<MeshStagingNode>
 {
+    virtual ~MeshStagingNode();
+
     UPInt       StagingBufferSize;
     UPInt       StagingBufferOffset;
     UPInt       StagingBufferIndexOffset;
@@ -2124,6 +2135,7 @@ public:
     Ptr<MeshBase> pMesh;
     UInt16      Size;
     UInt16      Flags;
+    unsigned    UseCount;
     float       Data[1];
 };
 class MeshKeySetHandle

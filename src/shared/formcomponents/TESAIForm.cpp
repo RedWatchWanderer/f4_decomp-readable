@@ -14,6 +14,7 @@
 #include "NewOverloads.h"
 #include "types/PackageList.h"
 #include "types/TESPackage.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14014c810  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -487,10 +488,7 @@ inline float CeilValue(float a_value)
 
 float TESAIForm_GetConfidenceLevel_float(float afConfidence)
 {
-	if (afConfidence > 4.0f)
-		afConfidence = 4.0f;
-	else if (!(afConfidence >= 0.0f))
-		afConfidence = 0.0f;
+	BSClamp(afConfidence, 0.0f, 4.0f);
 	uint32_t low = static_cast<uint32_t>(FloorValue(afConfidence));
 	uint32_t high = static_cast<uint32_t>(CeilValue(afConfidence));
 	float lowValue = pConfidenceLevelsA[low]->value;

@@ -57,6 +57,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140f9bc80  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:205
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -166,11 +167,9 @@ struct ContactListenerData
 
 extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA;   // ContactListenerDataA
 
-
 extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;   // the registered modifier
 
 class BSRagdollContactListenerModifierInterface;
-extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;      // pinstanceS
 
 // src: PC_PDB_2019 (BSRagdollContactListenerModifierInterface)
 class BSRagdollContactListenerModifierInterface : public BSIRagdollContactListenerModifierSingleton
@@ -184,10 +183,7 @@ public:
 void BSRagdollContactListenerModifierInterface::KillSDM()
 {
     BSIRagdollContactListenerModifierSingleton_pInstanceS = 0;
-    if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface) {
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface->~BSRagdollContactListenerModifierInterface();
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = 0;
-    }
+    BSTSingletonSDM<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     ContactListenerDataA.Clear(true);
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterface_KillSDM
@@ -201,9 +197,6 @@ void BSRagdollContactListenerModifierInterface_ProcessQueue()
 // @f4 0x140f9bdc0  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:303
 namespace ns_BSRagdollContactListenerModifierInterface_ReleaseRagdoll {
 // Types the shared headers do not carry yet.  src: PC_PDB_2019 (class names and layouts).
-
-
-
 
 // One node of the set's tree: six subtree links, the six entries they bound (the seventh holds the upper key)
 // and the entry count.  src: PC_PDB_2019 (BSTScrapSet<bhkPhysicsSystem*>::Entry, node stride 0x80)
@@ -404,7 +397,6 @@ enum ForEachResult
 };
 }
 
-
 // src: PDB 1.10.155
 struct hknpCollisionFlags : public hkFlags<void, int>
 {
@@ -416,7 +408,7 @@ struct hknpCollisionFlags : public hkFlags<void, int>
 class hknpBody
 {
 public:
-    uint8_t unknown000[0x40];
+    uint8_t m_transform[0x40];
     hknpCollisionFlags m_flags;
     unsigned int m_collisionFilterInfo;
     uint8_t unknown048[0x90 - 0x48];
@@ -561,7 +553,7 @@ public:
 class hkBitField
 {
 public:
-    uint8_t unknown000[0x18];
+    uint8_t m_storage[0x18];
 };
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -595,7 +587,6 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
 {
     BSTScatterTableEntry* pNext;
 };
-
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
 template <class TLookup>
@@ -715,8 +706,6 @@ public:
     } ExtendedBuffer;
 };
 
-
-
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end with their bodies as the
 // template defines them); an empty array gives a null iterator
 template <class T, class BlockAllocator>
@@ -822,8 +811,6 @@ class hknpBody;
 struct hknpMotionManager;
 class hknpWorld;
 
-
-
 // src: PDB 1.10.155 (struct and its enumeration with the enumerators); the hknp source is not shipped with the Havok 2014.1.0 SDK
 struct hknpEventType
 {
@@ -859,14 +846,13 @@ struct hknpEventType
     };
 };
 
-
 // src: PDB 1.10.155 (class, members m_flags and m_collisionFilterInfo, isValid; the layout, 0x90); the hknp source is not shipped with the Havok 2014.1.0 SDK
 class hknpBody
 {
 public:
     unsigned int isValid() const { return m_flags.anyIsSet(3); }
 
-    uint8_t unknown000[0x40];
+    uint8_t m_transform[0x40];
     hknpCollisionFlags m_flags;
     unsigned int m_collisionFilterInfo;
     uint8_t unknown048[0x90 - 0x48];
@@ -1046,7 +1032,7 @@ struct hknpEventSignal : hkSignal
 
 struct hknpBody
 {
-    uint64_t unk00[8];
+    uint64_t m_transform[8];
     uint8_t m_flags;
     uint8_t unk41[0x4f];
 };
@@ -1174,7 +1160,6 @@ public:
     char cData20[0x08];
     Entry* pEntries;           // 0x28
 };
-
 
 // src: PC_PDB_2019 (NiAVObject)
 
@@ -1404,7 +1389,6 @@ struct hknpBodyId
 {
     int m_value; // +0x0
 };
-
 
 void* SubscribeToBodyContact_hknpBodyId_hknpBSWorld(int, void*);
 int BSTScatterTableKernel_SetAtIfNotPresent_NiPointer(void*, void*, int, void*, void*, void*);
@@ -1666,7 +1650,6 @@ struct BSTScatterTable {
         return found;
     }
 };
-
 
 struct Owner {
     uint64_t pad00;
@@ -1971,7 +1954,6 @@ void BSTSetBase_ForEach_bhkPhysicsSystem(void* self, void* arFunctor)
 // @f4 0x140f9d880  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem {
 
-
 struct BSTScatterTableEntry
 {
     bhkPhysicsSystem* Item;
@@ -2065,8 +2047,6 @@ void BSTScatterTableBase_ForEachImpl_bhkPhysicsSystem(const PhysicsSystemTable* 
 // @f4 0x140f9d940  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_bhkPhysicsSystem_BSTSetKeyValuePolicy {
 template <class Entry> struct BSTScatterTableHeapAllocator {};
-
-
 
 template <class K, class V> struct BSTSetKeyValuePolicy {
     K key;
@@ -2417,6 +2397,11 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
 struct bhkPhysicsSystem {
     virtual void v0();
@@ -2456,7 +2441,9 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            ourFree(block);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
             uiSize = 0;
             pTable = 0;
         }
@@ -3193,21 +3180,8 @@ void hkBitField_dtor(hkBitField* array) {
 }   // namespace ns_hkBitField_dtor
 
 // @f4 0x140f9f0c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<bhkPhysicsSystem>& NiPointer<bhkPhysicsSystem>::operator=(const NiPointer<bhkPhysicsSystem>&);
+
 
 // @f4 0x140f9f110  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** slot, SharedObject* object)
@@ -3308,7 +3282,6 @@ struct BSTScatterTableEntry
 	unsigned __int64 pNext;
 };
 
-
 BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhysicsSystem(BSTScatterTableEntry* apThis, unsigned int auiFlags)
 {
 	apThis->pNext = 0;
@@ -3388,7 +3361,6 @@ public:
 };
 
 extern const char BSTScatterTableKernel_deadbeef_NiPointer_bhkPhysicsSystem[];
-
 
 struct LocalContactListenerData
 {
@@ -3480,15 +3452,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem(Output* output, B
     output->pNode = apNode->unknown030[auiIndex + 1];
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_bhkPhysicsSystem
-
-// @f4 0x140f9f740  bscore/BSTArray.h:838
-struct Obj {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, b, c, 1760); }
 
 // @f4 0x140f9f750  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
@@ -3592,27 +3555,6 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearImpl_bhkPhysicsSystem(bool abFreeMemory
     uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_bhkPhysicsSystem
-
-// @f4 0x140f9f970  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Deallocate
 
 // @f4 0x140f9f980  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>*) const;
@@ -3838,27 +3780,6 @@ void BSTScatterTableKernel_NoOpFunctor_NiPointer_bhkPhysicsSystem()
 }
 template void BSTSet<NiPointer<bhkPhysicsSystem>>::TableKernel::NoOpFunctor(const NiPointer<bhkPhysicsSystem>&, const NiPointer<bhkPhysicsSystem>&);
 
-// @f4 0x140f9fed0  bscore/BSTSmallArray.inl:28
-unsigned int BSTSmallArrayHeapAllocator_1760_QAllocSize(const unsigned int* value)
-{
-    return *value & 0x7fffffff;
-}
-
-// @f4 0x140f9fee0  bscore/BSTSmallArray.inl:68
-struct TaggedPointer
-{
-    uint32_t flags;
-    uint8_t unknown004[0x4];
-    void* value;
-};
-
-void* BSTSmallArrayHeapAllocator_1760_QBuffer(TaggedPointer* object)
-{
-    if ((object->flags & 0x80000000u) != 0)
-        return &object->value;
-    return object->value;
-}
-
 // @f4 0x140f9ff00  bscore/BSTScatterTable.h:77
 template const NiPointer<bhkPhysicsSystem>& BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>::QKey() const;
 
@@ -3904,25 +3825,6 @@ template const NiPointer<bhkPhysicsSystem>& BSTSetKeyValuePolicy<NiPointer<bhkPh
 void* BSTScrapSet_Entry_QValue_bhkPhysicsSystem(void* value)
 {
     return value;
-}
-
-// @f4 0x140f9ff90  bscore/BSTArray.h:844
-// BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x6E0>>::Reallocate (vtable slot 1).  src: RTTI
-// The shared template cannot take a member named BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate, so this stand-in repeats its layout.
-// BSTSmallArrayHeapAllocatorCore_Reallocate: the small-array allocator's Reallocate, given the size of its inline buffer last.
-bool BSTSmallArrayHeapAllocatorCore_Reallocate(void* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-
-struct BSTSmallArrayAllocatorFunctor6E0
-{
-    bool BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-    void* vtable;     // +00
-    void* pAllocator;  // +08
-};
-
-bool BSTSmallArrayAllocatorFunctor6E0::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1760_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-{
-    return BSTSmallArrayHeapAllocatorCore_Reallocate(pAllocator, minCount, frontCount, shiftCount, backCount, itemSize, 0x6E0);
 }
 
 // @f4 0x140f9fff0  bscore/BSTScatterTable.h:916
@@ -4143,8 +4045,6 @@ namespace ns_hkArrayBase_unsigned_int_setSize_BSRagdollContactListenerModifierIn
 // src: Havok (hkArrayBase<T>::_setSize for a 4-byte element): sets the size to n, first reserving
 // max(n, twice the capacity) through hkArrayUtil::_reserve when the capacity is too small.
 
-
-
 struct Element
 {
     char data[0x4];
@@ -4184,7 +4084,6 @@ template class LocalHkArrayBase<Element>;
 namespace ns_hkBitFieldBase_assignRange {
 typedef uint32_t hkUint32;
 
-
 template<typename T, typename Allocator>
 class hkArray
 {
@@ -4196,7 +4095,6 @@ public:
     int m_capacityAndFlags;
 };
 
-
 namespace hkString
 {
     // (Havok declares this HK_FORCE_INLINE.)
@@ -4207,7 +4105,6 @@ namespace hkString
             *(dst32++) = value;
     }
 }
-
 
 template<typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
@@ -4320,7 +4217,6 @@ namespace ns_hkBitFieldStorage_hkArray_unsigned_int_hkContainerHeapAllocator_res
 
 class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-
 
 // src: Havok (hkArrayUtil::_reserve)
 hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);

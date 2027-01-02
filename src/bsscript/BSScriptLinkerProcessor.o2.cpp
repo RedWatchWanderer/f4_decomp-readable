@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include <functional>
 
 // @f4 0x1427ac250  VC/xrefwrap:321
 void* std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2(void* self) {
@@ -49,19 +50,8 @@ void* std_Func_impl_Get_lambda_ba854661(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_ba854661
 
 // @f4 0x1427ac290  VC/functional:514
-class std___Func_class {
-public:
-    bool std_Func_class_Local_BSScriptLinkerProcessor();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Local_BSScriptLinkerProcessor()
-{
-    return _Impl == this;
-}
+class BSFixedString;
+template bool std::_Func_class<BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1427ac2a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_193429bc {

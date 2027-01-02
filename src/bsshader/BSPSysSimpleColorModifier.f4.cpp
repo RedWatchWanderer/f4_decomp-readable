@@ -4,16 +4,38 @@
 #include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
+#include "enums/MEM_CONTEXT.h"
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 
 // @f4 0x1428c6b10  bsshader/BSPSysSimpleColorModifier.cpp:260
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
-enum MEM_CONTEXT : int
-{
-    kSubTex = 0x3b
-};
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -83,7 +105,7 @@ private:
 // src: PC_PDB_2019 0x1428c6b10
 NiObject* BSPSysSimpleColorModifier::CreateClone(NiCloningProcess& kCloning)
 {
-    AutoMemContext context(kSubTex);
+    AutoMemContext context(MC_GB_SYSTEM);
     BSPSysSimpleColorModifier* pkObject = new BSPSysSimpleColorModifier;
     CopyMembers(pkObject, kCloning);
     return pkObject;

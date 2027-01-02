@@ -28,6 +28,7 @@
 #include "layout/EffectItemData.h"
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14006ca00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_EffectItem_lambda_3917b636_operator_call {
@@ -755,7 +756,7 @@ float EffectItem_GetCost(const layout::EffectItem* context, void* target)
         fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, fcost, static_cast<int32_t>(index));
     }
 
-    return fcost > 0.0f ? fcost : 0.0f;
+    return BSMAX(fcost, 0.0f);
 }
 
 // @f4 0x14006d420  shared/magic/EffectItem.cpp:464

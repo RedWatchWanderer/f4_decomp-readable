@@ -36,6 +36,7 @@
 #include "types/NiParticleInfo.h"
 #include "shared/NiQuaternion.h"
 #include "types/NiPSysModifier.h"
+#include "NiPointer.h"
 
 // @f4 0x141c6d910  gamebryo/corelibs/niparticle/NiPSysColorModifier.cpp:99
 namespace ns_NiPSysColorModifier_CreateClone {
@@ -725,20 +726,15 @@ const NiRTTI* NiPSysColorModifier::GetRTTI() const
 }   // namespace ns_NiPSysColorModifier_GetRTTI
 
 // @f4 0x141c6e030  gamebryo/corelibs/niparticle/NiPSysColorModifier.inl:21
-struct NiPSysColorModifier_SetColorData_RefObj
-{
-	virtual void VFunc00();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;	// 0x08
-	uint32_t unk0C;			// 0x0C
-	uint32_t m_uiNumKeys;			// 0x10
-	uint32_t unk14;			// 0x14
-	uint8_t *m_pkKeys;			// 0x18
-	uint32_t m_eType;			// 0x20
-	uint8_t m_ucKeySize;	// 0x24
-	uint8_t unk25;			// 0x25
-	uint8_t unk26;			// 0x26
-	uint8_t unk27;			// 0x27
+struct NiPSysColorModifier_SetColorData_RefObj : public NiRefObject {			
+	uint32_t m_uiNumKeys;			
+	uint32_t unk14;			
+	uint8_t *m_pkKeys;			
+	uint32_t m_eType;			
+	uint8_t m_ucKeySize;	
+	uint8_t unk25;			
+	uint8_t unk26;			
+	uint8_t unk27;			
 };
 
 struct NiPSysColorModifier_SetColorData_Object
@@ -749,25 +745,14 @@ struct NiPSysColorModifier_SetColorData_Object
 	uint64_t unk18;
 	uint64_t m_pkTarget;
 	uint64_t unk28;
-	NiPSysColorModifier_SetColorData_RefObj *m_spColorData;	// 0x30
+	NiPointer<NiPSysColorModifier_SetColorData_RefObj> m_spColorData;	// 0x30
 	uint32_t m_fLoKeyTime;			// 0x38
 	uint32_t m_fHiKeyTime;				// 0x3C
 };
 
 void NiPSysColorModifier_SetColorData(NiPSysColorModifier_SetColorData_Object *self, NiPSysColorModifier_SetColorData_RefObj *pkColorData)
 {
-	NiPSysColorModifier_SetColorData_RefObj *oldRef = self->m_spColorData;
-	if (oldRef != pkColorData) {
-		if (pkColorData) {
-			_InterlockedIncrement(&pkColorData->m_uiRefCount);
-		}
-		self->m_spColorData = pkColorData;
-		if (oldRef) {
-			if (_InterlockedDecrement(&oldRef->m_uiRefCount) == 0) {
-				oldRef->DeleteThis();
-			}
-		}
-	}
+	self->m_spColorData = pkColorData;
 
 	self->m_fLoKeyTime = 0;
 	self->m_fHiKeyTime = 0;

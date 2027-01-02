@@ -5524,7 +5524,7 @@ namespace hkgpMesh
 		{
 		public:
 			virtual ~IConvexShape() {}
-			virtual int getMaxIndex() const { return 0; }
+			virtual int getMaxIndex() const;
 			virtual void getSupportingVertex(const hkVector4f& dir, hkVector4f& vertexOut) const = 0;
 			virtual hkAabb getBoundingBox() const = 0;
 		};

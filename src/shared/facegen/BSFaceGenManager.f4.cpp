@@ -504,7 +504,7 @@ public:
   }
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 extern void QueuedFile_QueueMe(QueuedFile *self);
 extern __declspec(thread) unsigned ModelLoader_uiTextureLoadLevel;
 namespace BSTextureDB {
@@ -1344,15 +1344,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

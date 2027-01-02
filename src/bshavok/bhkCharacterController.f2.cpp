@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d99310  bshavok/bhkCharacterController.cpp:2494
 // src: reasoned - clamps a sensor range against a bounds component.
@@ -86,7 +87,7 @@ void BoundDistanceTracker::UpdateLODDistance(const NiPoint3& aReferencePoint, co
         float dy = aReferencePoint.y - pobject->m_kWorldBound.m_kCenter.y;
         float dz = aReferencePoint.z - pobject->m_kWorldBound.m_kCenter.z;
         float distance = sqrtf(dx * dx + dy * dy + dz * dz) - pobject->m_kWorldBound.radius;
-        fLODDistance = distance > 0.0f ? distance : 0.0f;
+        fLODDistance = BSMAX(distance, 0.0f);
     }
 }
 

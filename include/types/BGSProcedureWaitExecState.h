@@ -10,6 +10,7 @@ class BGSLoadFormBuffer;
 class BGSProcedureWaitExecState : public BGSTypedItem<BGSProcedureWaitExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureWaitExecState();
     virtual ~BGSProcedureWaitExecState();
     virtual void RecycleChildren();
     virtual void InitLoadGame(BGSLoadFormBuffer *);

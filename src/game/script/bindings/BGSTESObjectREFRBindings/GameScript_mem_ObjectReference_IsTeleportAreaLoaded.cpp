@@ -11,10 +11,10 @@ class ErrorLogger
 public:
     enum Severity
     {
-        kInfo = 0,
-        kWarning = 1,
-        kError = 2,
-        kFatal = 3
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2,
+        ERR_FATAL = 3
     };
 };
 }
@@ -155,7 +155,7 @@ bool mem_ObjectReference_IsTeleportAreaLoaded(BSScript::IVirtualMachine* apVM, u
     }
     else
     {
-        LogFormError(apSelf, "is not a teleport door", apVM, auiStackID, BSScript::ErrorLogger::kError);
+        LogFormError(apSelf, "is not a teleport door", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return bretval;
 }

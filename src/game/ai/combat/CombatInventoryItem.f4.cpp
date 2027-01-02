@@ -40,6 +40,7 @@
 #include "types/CombatEventSource.h"
 #include "types/CombatInventoryItemSlot.h"
 #include "types/BGSMaterialSwap.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14104da10  game/ai/combat/CombatInventoryItem.cpp:177
 namespace ns_CombatInventoryItem_ctor_BGSObjectInstance {
@@ -218,7 +219,7 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     if (!(fweaponRangeDamageMult >= 1.0f))
     {
         float fT = (fCombatInventoryOptimalWeaponRangeDamagePercent_uValue_str - fweaponRangeDamageMult) / (1.0f - fweaponRangeDamageMult);
-        fT = fT > 0.0f ? fT : 0.0f;
+        fT = BSMAX(fT, 0.0f);
         fRange = (fMaxRange - fweaponMinRange) * (1.0f - fT) + fweaponMinRange;
     }
     float fCap = weapon.GetFlag21() ? fCombatInventoryOptimalWeaponRangeScopeMax_uValue_str : fCombatInventoryOptimalWeaponRangeMax_uValue_str;
@@ -783,15 +784,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1031,15 +1030,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

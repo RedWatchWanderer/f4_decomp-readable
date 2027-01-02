@@ -1358,18 +1358,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1398,27 +1393,23 @@ public:
     // references it is handed; at this size it stays out of line, as in the game.
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.iBits;
-        if (uiHandle != 0)
+        const unsigned int bits = arHandle.iBits;
+        if (bits)
         {
-            uint32_t uiIndex = uiHandle & 0x1FFFFF;
-            uint32_t uiAge = uiHandle & 0x3E00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pObj = rEntry.pObject;
-            arSmartPointer = pObj ? static_cast<T*>(pObj) : 0;
-            uint32_t uiEntryFlags = rEntry.uiFlags;
-            if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointer = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != index)
             {
-                if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
-                {
-                    return arSmartPointer != 0;
-                }
+                arHandle.iBits = 0;
+                arSmartPointer = 0;
             }
-            arHandle.iBits = 0;
-            arSmartPointer = 0;
-            return arSmartPointer != 0;
         }
-        arSmartPointer = 0;
+        else
+        {
+            arSmartPointer = 0;
+        }
         return arSmartPointer != 0;
     }
 };
@@ -2895,15 +2886,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3576,8 +3565,8 @@ class LatentPlayerMover : public BSTEventSink<BGSActorCellEvent>
 public:
     enum MOVE_TYPE
     {
-        kCell = 0,
-        kReference = 1
+        MT_COC = 0,
+        MT_MOVETO = 1
     };
 
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent& arEvt, BSTEventSource<BGSActorCellEvent>* apSrc);
@@ -3602,10 +3591,10 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
         pPlayer->kActorCellEventSource.RegisterSink(this);
         switch (aeMoveType)
         {
-        case kCell:
+        case MT_COC:
             pPlayer->CenterOnCell(astrDest.QString(), 0);
             break;
-        case kReference:
+        case MT_MOVETO:
         {
             TESForm* dest = TESForm::GetFormByEditorID(astrDest);
             TESObjectREFR* destRef = dest ? dest->IsReference() : 0;
@@ -3962,7 +3951,7 @@ class LatentPlayerMover
 public:
     enum MOVE_TYPE
     {
-        kMove_Cell = 0
+        MT_COC = 0
     };
 
     bool TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMoveType, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);

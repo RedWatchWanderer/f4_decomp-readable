@@ -23,12 +23,7 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiObject {
-public:
-    virtual void UnusedSlot0();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
+class NiObject : public NiRefObject {};
 
 struct NiStream;
 
@@ -43,7 +38,7 @@ struct NiQuatTransform {
 struct NiTransformInterpolator {
     char reserved[0x18];
     NiQuatTransform m_kTransformValue;
-    NiObject* m_spData;
+    NiPointer<NiObject> m_spData;
     char reserved40[6];
     bool bPose;
 };
@@ -57,16 +52,7 @@ void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, NiSt
     NiKeyBasedInterpolator_LoadBinary(transform, kStream);
     NiQuatTransform_LoadBinary(&transform->m_kTransformValue, kStream);
     NiObject* next = NiStream_ResolveLinkID(kStream);
-    NiObject* previous = transform->m_spData;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->m_uiRefCount);
-        }
-        transform->m_spData = next;
-        if (previous && AtomicDecrement(&previous->m_uiRefCount) == 0) {
-            previous->DeleteThis();
-        }
-    }
+    transform->m_spData = next;
 
 
     if (!transform->m_spData && (transform->m_kTransformValue.m_fScale != -FLT_MAX ||

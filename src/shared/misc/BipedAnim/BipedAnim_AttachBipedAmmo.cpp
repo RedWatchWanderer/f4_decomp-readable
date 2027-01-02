@@ -62,7 +62,6 @@ class BGSObjectInstance;
 class MagicCaster;
 class TESActorBase;
 class BSFaceGenNiNode;
-enum BIPED_OBJECT : int { BIPED_OBJECT_QUIVER = 40 };
 enum IO_TASK_PRIORITY : int;
 enum ITEM_REMOVE_REASON : int;
 namespace MagicSystem {
@@ -217,8 +216,8 @@ void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
     return;
   NiPointer<TESObjectREFR> spactorRef;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, spactorRef);
-  BIPOBJECT &part = object[BIPED_OBJECT_QUIVER];
-  const BIPOBJECT &buffered = bufferedObjects[BIPED_OBJECT_QUIVER];
+  BIPOBJECT &part = object[BO_QUIVER];
+  const BIPOBJECT &buffered = bufferedObjects[BO_QUIVER];
   if (part.pPart && buffered.spPartClone && part.pPart == buffered.pPart &&
       buffered.Parent.pObject == part.Parent.pObject &&
       buffered.Parent.spInstanceData == part.Parent.spInstanceData)
@@ -232,10 +231,10 @@ void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
     const NiPointer<PlayerCharacter> &player = pPlayer;
     if (reference == player) {
       part.spPartClone =
-          LoadAndAttachAddOn(part.pPart, BIPED_OBJECT_QUIVER, reference, spthis,
+          LoadAndAttachAddOn(part.pPart, BO_QUIVER, reference, spthis,
                              player->Get3D(player->Is1stPersonBiped(spthis)));
     } else {
-      part.spPartClone = LoadAndAttachAddOn(part.pPart, BIPED_OBJECT_QUIVER,
+      part.spPartClone = LoadAndAttachAddOn(part.pPart, BO_QUIVER,
                                             reference, spthis, nullptr);
     }
     if (part.spPartClone) {

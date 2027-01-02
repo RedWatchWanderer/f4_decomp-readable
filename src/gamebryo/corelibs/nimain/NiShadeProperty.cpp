@@ -11,6 +11,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Pointer.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141bcf340  gamebryo/corelibs/nimain/NiShadeProperty.cpp:27
 namespace ns_NiShadeProperty_CreateClone {
@@ -201,24 +202,12 @@ extern "C" void NiShadeProperty_SDMInit()
 
 // @f4 0x141bcf5d0  gamebryo/corelibs/nimain/NiShadeProperty.cpp:96
 namespace ns_NiShadeProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiShadeProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiShadeProperty_ms_spDefault;
 
 void NiShadeProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiShadeProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiShadeProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiShadeProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiShadeProperty_SDMShutdown
 

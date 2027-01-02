@@ -121,13 +121,6 @@ class HandleManager;
 class TESObjectCELL;
 class TESWorldSpace;
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_COUNT = 9
-};
 
 // The form types this function tells apart
 enum FORM_TYPE
@@ -163,6 +156,8 @@ enum FORM_TYPE
 #include "NiTransform.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 enum ACTOR_LIFE_STATE
 {
     ACTOR_LIFE_STATE_RESTRAINED = 6
@@ -1114,10 +1109,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, ucCellFlags) == 0x40, "cell flags");
 
-enum PACK_LOC_TYPE
-{
-    PACK_LOC_NEAR_EDITOR = 3
-};
 
 class PackageLocation
 {
@@ -1640,7 +1631,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
             }
             else if (epackType == PACKAGE_DIALOGUE || epackType == PACKAGE_SEARCH_FOR_ATTACKER)
             {
-                if (!pPackage->GetPackageLocation() || (pPackage->GetLocationReference(apActor) == apActor && pPackage->GetPackageLocation()->GetLocType() != PACK_LOC_NEAR_EDITOR))
+                if (!pPackage->GetPackageLocation() || (pPackage->GetLocationReference(apActor) == apActor && pPackage->GetPackageLocation()->GetLocType() != PLT_EDITORLOC))
                 {
                     AddToProcedureIndexRunning(apActor, 1);
                     return;
@@ -1681,7 +1672,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
             {
                 if (pRef && pRef->IsFurniture())
                 {
-                    if ((spcurrentFurniture == pRef && esitSleepState == SITTING) || esitSleepState == SIT_SLEEP_IS_SLEEPING)
+                    if ((spcurrentFurniture == pRef && esitSleepState == SIT_SLEEP_IS_SITTING) || esitSleepState == SIT_SLEEP_IS_SLEEPING)
                     {
                         if (pPackage->IsMustComplete() && !pPackage->pPackTarg)
                             pHigh->fPackageEvalTimer = 0.0f;
@@ -1702,7 +1693,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             return;
                         }
                     }
-                    if (spcurrentFurniture && pRef != spcurrentFurniture && esitSleepState == SITTING)
+                    if (spcurrentFurniture && pRef != spcurrentFurniture && esitSleepState == SIT_SLEEP_IS_SITTING)
                     {
                         apActor->InitiateGetUpPackage();
                         return;
@@ -1990,7 +1981,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         TESObjectCELL* pActorCell = apActor->GetParentCell();
                         if (!pActorCell || !pActorCell->IsInterior() || pActorCell == spcurrentFurniture->GetParentCell())
                         {
-                            if (esitSleepState != SITTING && esitSleepState != SIT_SLEEP_IS_SLEEPING)
+                            if (esitSleepState != SIT_SLEEP_IS_SITTING && esitSleepState != SIT_SLEEP_IS_SLEEPING)
                             {
                                 if (pMiddleHigh->iAnimActionSuccess == 0)
                                 {
@@ -2018,7 +2009,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     if (!bPathingFailed)
                     {
                         if ((pRef && pRef->GetBaseForm()->IsHeadingMarker()) ||
-                            (pPackage->GetPackageLocation() && pPackage->GetPackageLocation()->GetLocType() == PACK_LOC_NEAR_EDITOR))
+                            (pPackage->GetPackageLocation() && pPackage->GetPackageLocation()->GetLocType() == PLT_EDITORLOC))
                         {
                             if (!apActor->DidPathingFail() && esitSleepState == SIT_SLEEP_NORMAL && (!pHigh || !pHigh->bForceRotate))
                             {

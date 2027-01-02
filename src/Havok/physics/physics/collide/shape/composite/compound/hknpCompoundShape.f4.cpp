@@ -377,7 +377,7 @@ struct hkDiagonalizedMassProperties
 struct hkCompressedMassProperties
 {
     hkInt16 m_centerOfMass[4];
-    hkInt16 m_inertiaTensor[4];
+    hkInt16 m_inertia[4];
     hkUint16 m_majorAxisSpace[4];
     hkReal m_mass;
     hkReal m_volume;
@@ -387,7 +387,7 @@ struct hkCompressedMassProperties
 
 struct hknpShapeMassProperties : hkReferencedObject
 {
-    hkCompressedMassProperties m_massProperties;
+    hkCompressedMassProperties m_compressedMassProperties;
 };
 
 class hkRefCountedProperties
@@ -522,7 +522,7 @@ public:
             const hknpShapeMassProperties* property =
                 static_cast<const hknpShapeMassProperties*>(m_properties->accessProperty(massPropertiesKey));
             if (property) {
-                property->m_massProperties.unpack(&properties);
+                property->m_compressedMassProperties.unpack(&properties);
                 return HK_SUCCESS;
             }
         }

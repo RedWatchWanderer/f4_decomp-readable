@@ -2584,14 +2584,14 @@ public:
       _InterlockedIncrement(&ptr->refCount);
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
   ~NiPointer() {
     if (ptr)
@@ -5158,7 +5158,7 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(BSPointerHandle<TESObjectREFR>& 
 // src: PC_PDB_2019 (PLAYER_ACTION; only the count is used here)
 enum PLAYER_ACTION
 {
-    PLAYER_ACTION_COUNT = 15
+    PLAYER_ACTION_TOTAL = 15
 };
 
 // src: PC_PDB_2019 (PlayerCharacter, 3600 bytes: PlayerActionObjectsA at 0xa64, eMostRecentAction at 0xb18)
@@ -5176,7 +5176,7 @@ public:
     void RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apActObject);
 
     char cData00[0xa64];
-    PlayerActionObject PlayerActionObjectsA[PLAYER_ACTION_COUNT];   // 0xa64
+    PlayerActionObject PlayerActionObjectsA[PLAYER_ACTION_TOTAL];   // 0xa64
     PLAYER_ACTION eMostRecentAction;                                // 0xb18
 };
 
@@ -5184,9 +5184,9 @@ public:
 // src: PC_PDB_2019 0x140eb3540
 void PlayerCharacter::RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apActObject)
 {
-    PLAYER_ACTION eprev = PLAYER_ACTION_COUNT;
+    PLAYER_ACTION eprev = PLAYER_ACTION_TOTAL;
     PLAYER_ACTION ecurr = eMostRecentAction;
-    while (ecurr < PLAYER_ACTION_COUNT)
+    while (ecurr < PLAYER_ACTION_TOTAL)
     {
         PlayerActionObject& rAction = PlayerActionObjectsA[ecurr];
         if (ecurr == aeAction && (!apActObject || apActObject == GetSmartPointer(rAction.hRefObj)))
@@ -5197,7 +5197,7 @@ void PlayerCharacter::RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* 
                 PlayerActionObjectsA[eprev].eNext = rAction.eNext;
             ecurr = rAction.eNext;
             rAction.fTimer = -1.0f;
-            rAction.eNext = static_cast<PLAYER_ACTION>(PLAYER_ACTION_COUNT + 1);
+            rAction.eNext = static_cast<PLAYER_ACTION>(PLAYER_ACTION_TOTAL + 1);
         }
         else
         {
@@ -6490,7 +6490,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -6945,7 +6945,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -8108,15 +8108,15 @@ public:
       ptr->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = ptr;
-    if (pOld != apObject) {
-      if (apObject)
-        _InterlockedIncrement(&apObject->refCount);
-      ptr = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (ptr != apObject) {
+          T *pOld = ptr;
+          if (apObject)
+              _InterlockedIncrement(&apObject->refCount);
+          ptr = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
 };
 
@@ -8516,7 +8516,7 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;
@@ -12280,15 +12280,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -13147,11 +13145,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -13188,27 +13185,23 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
     NiPointer<T>& arSmartPointer)
 {
-    uint32_t uiHandle = arHandle.iBits;
-    if (uiHandle != 0)
+    const unsigned int bits = arHandle.iBits;
+    if (bits)
     {
-        uint32_t uiIndex = uiHandle & 0x1FFFFF;
-        uint32_t uiAge = uiHandle & 0x3E00000;
-        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        BSHandleRefObject* pObj = rEntry.pObject;
-        arSmartPointer = pObj ? static_cast<T*>(pObj) : 0;
-        uint32_t uiEntryFlags = rEntry.uiFlags;
-        if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        arSmartPointer = static_cast<T*>(rEntry.pObject);
+        if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != index)
         {
-            if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
-            {
-                return arSmartPointer != 0;
-            }
+            arHandle.iBits = 0;
+            arSmartPointer = 0;
         }
-        arHandle.iBits = 0;
-        arSmartPointer = 0;
-        return arSmartPointer != 0;
     }
-    arSmartPointer = 0;
+    else
+    {
+        arSmartPointer = 0;
+    }
     return arSmartPointer != 0;
 }
 

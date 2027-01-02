@@ -16,15 +16,10 @@
 #include "AIProcess.h"
 #include "MagicTarget.h"
 #include "types/Script.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-namespace BSContainer {
-    enum ForEachResult {
-        ForEachResult_Stop = 0,
-        ForEachResult_Continue = 1
-    };
-}
 
 
 template <class T, class A = BSTArrayHeapAllocator>
@@ -91,7 +86,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-enum ITEM_REMOVE_REASON { ITEM_REMOVE_REASON_REMOVE = 0 };
 
 class BGSInventoryItem {
 public:
@@ -156,7 +150,7 @@ public:
     struct RemoveItemData {
         RemoveItemData(TESBoundObject* apItem, int aiCount, ITEM_REMOVE_REASON aeReason, uint32_t auiStackIdx,
                        TESObjectREFR* apOther, const NiPoint3* apDropLoc, const NiPoint3* apDropRot);
-        RemoveItemData(TESBoundObject* apItem, int aiCount, ITEM_REMOVE_REASON aeReason = ITEM_REMOVE_REASON_REMOVE,
+        RemoveItemData(TESBoundObject* apItem, int aiCount, ITEM_REMOVE_REASON aeReason = IRR_NONE,
                        TESObjectREFR* apOther = 0, const NiPoint3* apDropLoc = 0, const NiPoint3* apDropRot = 0)
             : pItem(apItem), iCount(aiCount), eReason(aeReason), pOther(apOther), pDropLoc(apDropLoc), pDropRot(apDropRot)
         {}
@@ -322,7 +316,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
         if (pList) {
             BSAutoReadLock lock(pList->RWLock);
             for (const BGSInventoryItem& item : pList->data) {
-                if (findIt(item) != BSContainer::ForEachResult_Continue)
+                if (findIt(item) != BSContainer::Continue)
                     break;
             }
         } else {
@@ -357,7 +351,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
             if (iremovecount > 0) {
                 if (bequipped)
                     pactor->Dispel(item, true);
-                TESObjectREFR::RemoveItemData kdata(item, iremovecount, ITEM_REMOVE_REASON_REMOVE, uiequippedStackIdx, 0, 0, 0);
+                TESObjectREFR::RemoveItemData kdata(item, iremovecount, IRR_NONE, uiequippedStackIdx, 0, 0, 0);
                 pactor->RemoveItem(kdata);
                 if (pactor != TESObjectREFR::QPlayerRefr() && bequipped && pactor->pCurrentProcess && pactor->GetBiped())
                     pactor->pCurrentProcess->ProcessRemoveWorn(pactor, false);

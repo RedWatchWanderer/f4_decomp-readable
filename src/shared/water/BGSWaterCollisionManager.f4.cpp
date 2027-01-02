@@ -12,7 +12,6 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include "havok_base.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -619,11 +618,15 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread i
 
 static inline void* AllocateFromManager(unsigned __int64 size)
 {
-    return operator new(size);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class bhkWorld;
-class hknpBSWorld;
+class hknpBSWorld {
+public:
+    char worldState[0x6d0];
+    bhkWorld* m_userData;
+};
 class bhkWorld {
 public:
     char worldState[0x60];
@@ -986,6 +989,12 @@ public:
 
 
 class TESBoundObject;
+struct OBJ_REFR
+{
+    NiPoint3A Angle;                   // 00
+    NiPoint3A Location;                // 10
+    TESBoundObject* pObjectReference;             // 20
+};
 
 class TESObjectREFR : public TESForm
 {

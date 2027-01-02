@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "shared/CallbackSlot.h"
 #include "shared/SourceStruct.h"
+#include "shared/bnet_types.h"
 
 // @f4 0x1425c2600  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:362
 // src: PDB 1.10.155 name bnet::_impl::_detail::FixedString::capacity; description (ours): returns the last byte index, or the observed default for an empty range.
@@ -110,18 +111,12 @@ uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
 }
 
 // @f4 0x1425c26d0  VC/vector:1032
-namespace ns_std_vector_cend {
-struct std_vector {
-    void* padding;
-    void* _Mylast;
-};
-
-void* std_vector_cend(std_vector* src, void* dst)
-{
-    *(void**)dst = src->_Mylast;
-    return dst;
+namespace bnet {
+    namespace Entitlements {
+        class Item;
+    }
 }
-}   // namespace ns_std_vector_cend
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item> > > std::vector<bnet::Entitlements::Item,bnet::_impl::StdAllocator<bnet::Entitlements::Item> >::cend(void) const;
 
 // @f4 0x1425c26e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:287
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_clear {
@@ -215,18 +210,12 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end
 }
 
 // @f4 0x1425c28f0  VC/vector:996
-namespace ns_std_vector_end_Entitlements {
-struct std_vector {
-    void* padding;
-    void* _Mylast;
-};
-
-void* std_vector_end_Entitlements(std_vector* src, void* dst)
-{
-    *(void**)dst = src->_Mylast;
-    return dst;
+namespace bnet {
+    namespace Entitlements {
+        class Item;
+    }
 }
-}   // namespace ns_std_vector_end_Entitlements
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<bnet::Entitlements::Item> > > std::vector<bnet::Entitlements::Item,bnet::_impl::StdAllocator<bnet::Entitlements::Item> >::end(void) const;
 
 // @f4 0x1425c2900  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:60
 namespace ns_bnet_UniquePtr_get_LegalDocument {
@@ -390,80 +379,10 @@ extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_b
 }   // namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back
 
 // @f4 0x1425c2a50  VC/vector:836
-namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager {
-// A std::vector<uint32_t> (VC11 layout: first, last, end).
-struct std_vector_int_bnet__impl_StdAllocator_int {
-    uint32_t* _Myfirst;  // 00
-    uint32_t* _Mylast;   // 08
-    uint32_t* _Myend;    // 10
-
-    void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& value);
-};
-// vector::_Reserve(count).
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count);
-
-// src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& _Val)
-{
-    if (&_Val < _Mylast && _Myfirst <= &_Val)
-    {
-        size_t _Idx = &_Val - _Myfirst;
-        if (_Mylast == _Myend)
-        {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
-        }
-        new (_Mylast) uint32_t(_Myfirst[_Idx]);
-        ++_Mylast;
-    }
-    else
-    {
-        if (_Mylast == _Myend)
-        {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
-        }
-        new (_Mylast) uint32_t(_Val);
-        ++_Mylast;
-    }
-}
-}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager
+template void std::vector<int,bnet::_impl::StdAllocator<int> >::push_back(int &&);
 
 // @f4 0x1425c2ae0  VC/vector:1184
-namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2 {
-// A std::vector<uint32_t> (VC11 layout: first, last, end).
-struct std_vector_int_bnet__impl_StdAllocator_int {
-    uint32_t* _Myfirst;  // 00
-    uint32_t* _Mylast;   // 08
-    uint32_t* _Myend;    // 10
-
-    void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& value);
-};
-// vector::_Reserve(count).
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count);
-
-// src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& _Val)
-{
-    if (&_Val < _Mylast && _Myfirst <= &_Val)
-    {
-        size_t _Idx = &_Val - _Myfirst;
-        if (_Mylast == _Myend)
-        {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
-        }
-        new (_Mylast) uint32_t(_Myfirst[_Idx]);
-        ++_Mylast;
-    }
-    else
-    {
-        if (_Mylast == _Myend)
-        {
-            std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
-        }
-        new (_Mylast) uint32_t(_Val);
-        ++_Mylast;
-    }
-}
-}   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2
+template void std::vector<int,bnet::_impl::StdAllocator<int> >::push_back(const int &);
 
 // @f4 0x1425c2b70  VC/vector:956
 struct IndexVector

@@ -2712,7 +2712,7 @@ namespace BSScript
                 BSFixedString_dtor(&text);
                 ICachedErrorMessage::Release();
             }
-            virtual void GetMessageText() {}
+            virtual void GetMessageText();
 
             Source source;
             ErrorText text;

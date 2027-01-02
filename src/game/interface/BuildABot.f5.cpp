@@ -12,6 +12,9 @@
 #include "types/TESObjectCELL.h"
 
 // @f4 0x1409e7fc0  game/interface/BuildABot.cpp:1418
+class ActionQueue;
+class ActorState;
+class BGSAnimationSequencer;
 namespace ns_BuildABot_InputHandler_HandleEvent_ButtonEvent {
 class BSFixedString {
 public:
@@ -122,6 +125,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
@@ -164,6 +170,9 @@ public:
         : BGSActionData(aePriority, apRef, apAction, apTarget, aData), uiUnk58(0)
     {
     }
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 

@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSDynamicNavmesh in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -20,6 +22,8 @@
 #include "types/TESObjectCELL.h"
 #include "shared/Visitor.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class NavMesh;
@@ -1838,9 +1842,7 @@ extern "C" void DynamicNavmesh_OperationRecord_dtor(OperationRecord* self)
 
 // @f4 0x1424e3f80  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSDynamicNavmesh {
-struct DynamicNavmesh_BuildTask {
-    uint32_t uiRefCount;
-};
+struct DynamicNavmesh_BuildTask : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_DynamicNavmesh_BuildTask {
     DynamicNavmesh_BuildTask* pPtr;
@@ -1854,9 +1856,7 @@ BSTSmartPointer_DynamicNavmesh_BuildTask* BSTSmartPointer_operator_assign_Dynami
     DynamicNavmesh_BuildTask* incoming = aRhs->pPtr;
     DynamicNavmesh_BuildTask* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<DynamicNavmesh_BuildTask>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             DynamicNavmesh_BuildTask_dtor(ptmp);
             MemoryManager::Instance().Deallocate(ptmp, false);

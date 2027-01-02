@@ -9,6 +9,7 @@
 class MovementMessagePlayIdle : public MovementMessage
 {
 public:
+    MovementMessagePlayIdle();
     virtual ~MovementMessagePlayIdle();
 
     MovementCorrection Correction;   // 0x10

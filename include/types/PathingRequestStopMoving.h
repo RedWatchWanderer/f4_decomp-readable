@@ -7,6 +7,7 @@
 class PathingRequestStopMoving : public PathingRequest
 {
 public:
+    PathingRequestStopMoving();
     virtual ~PathingRequestStopMoving();
     static unsigned int GetClassType();
 };   // 0x140

@@ -40,10 +40,10 @@ struct hkbCharacterSetup
     hkUint64 unk08;
     hkUint64 unk10;
     hkUint64 unk18;
-    hkUint64 unk20;
-    hkUint64 unk28;
-    hkUint64 unk30;
-    hkUint64 unk38;
+    hkUint64 m_animationSkeleton;
+    hkUint64 m_ragdollToAnimationSkeletonMapper;
+    hkUint64 m_animationToRagdollSkeletonMapper;
+    hkUint64 m_animationBindingSet;
     hkbCharacterData* m_data;
 };
 
@@ -63,12 +63,12 @@ public:
     hkUint64 unk08;
     hkUint64 unk10;
     hkUint64 unk18;
-    hkUint64 unk20;
+    hkUint64 m_userData;
     hkUint64 unk28;
-    hkUint64 unk30;
-    hkUint64 unk38;
+    hkUint64 m_generatorOutput;
+    hkUint64 m_name;
     hkUint64 unk40;
-    hkUint64 unk48;
+    hkUint64 m_ragdollInterface;
     hkUint64 unk50;
     hkUint64 unk58;
     hkUint64 unk60;

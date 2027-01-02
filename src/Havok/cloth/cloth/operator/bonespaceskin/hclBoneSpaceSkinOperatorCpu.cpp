@@ -23,7 +23,7 @@ struct hkStringPtr {
 
 
 struct hclOperator {
-    virtual void Dummy() {}
+    virtual void Dummy();
     uint32_t m_memSizeAndRefCount;
     uint32_t m_pad;
     hkStringPtr m_name;
@@ -45,7 +45,7 @@ struct hclBoneSpaceDeformer {
 
 class hclBoneSpaceSkinOperator : public hclOperator {
 public:
-    virtual void Dummy() {}
+    virtual void Dummy();
     hkArray<uint16_t> m_transformSubset;
     uint32_t m_outputBufferIndex;
     uint32_t m_transformSetIndex;

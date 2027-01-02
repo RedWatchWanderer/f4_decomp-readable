@@ -19,6 +19,7 @@ struct PlayerControlsMovementData;
 class MovementHandlerAgentPlayerControls : public MovementHandlerAgent, public IMovementSetPlayerControls, public IMovementQueryDesiredDeltas, public IMovementTweenerAgent
 {
 public:
+    MovementHandlerAgentPlayerControls();
     virtual ~MovementHandlerAgentPlayerControls();
     virtual void Init(BSPathingStreamRead &);
     static const BSFixedString &QClassAgentType();

@@ -2046,7 +2046,7 @@ struct NiPoint3 {
 extern NiPoint3 NiPoint3_ZERO;
 namespace BGSCharacterMorph {
 enum Axis {
-  Axis_PosX, Axis_PosY, Axis_PosZ, Axis_RotX, Axis_RotY, RotZ, Axis_ScaleX, Axis_ScaleY, Axis_ScaleZ
+  Axis_PosX, Axis_PosY, Axis_PosZ, Axis_RotX, Axis_RotY, Axis_RotZ, Axis_ScaleX, Axis_ScaleY, Axis_ScaleZ
 };
 struct Transform {
   NiPoint3 kPosition, kRotation, kScale;
@@ -2160,7 +2160,7 @@ void BGSChargenUtils::SetFacialBoneRegionValue(unsigned auiID, Axis aeAxis,
     case Axis_RotY:
       ktransform.kRotation.y = afValue;
       break;
-    case RotZ:
+    case Axis_RotZ:
       ktransform.kRotation.z = afValue;
       break;
     case Axis_ScaleX:

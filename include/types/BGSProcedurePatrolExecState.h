@@ -14,6 +14,7 @@ class PatrolActorPackageData;
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedurePatrolExecState();
     virtual ~BGSProcedurePatrolExecState();
     virtual void LoadGame(BGSLoadFormBuffer *, CustomActorPackageData *);
     float GetPatrolPointRadius() const;

@@ -22,6 +22,7 @@
 #include <math.h>
 #include "NiObject.h"
 #include "shared/PointerList.h"
+#include "enums/MEM_CONTEXT.h"
 
 using namespace DirectX;
 
@@ -415,7 +416,7 @@ public:
 }
 
 enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 99 };
-namespace BSShaderManager { enum etRenderMode { ShadowMapMode = 16 }; }
+namespace BSShaderManager { enum etRenderMode { BSSM_RENDER_SHADOWMAP_DIR = 16 }; }
 
 struct FadeNodeList : PointerList { void* pFence; };
 struct SunOcclusionTest
@@ -508,7 +509,6 @@ static_assert(sizeof(BSShaderAccumulator) == 0x590, "accumulator size");
 ShadowSceneNode* GetShadowSceneNode(int aiIndex);
 
 extern __declspec(thread) unsigned int etMemContextS;
-enum MEM_CONTEXT { ShadowContext = 27 };
 // Q14: CameraMemoryContext is our name for the inline thread context switch.
 // The accumulator uses the out-of-line context constructor and destructor.
 class CameraMemoryContext
@@ -966,7 +966,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         const float fEnd = fsplits[i] + BSShadowLight_fSunShadowBlend;
         if (!lShadowMapData[i].spCamera)
         {
-            CameraMemoryContext kContext(ShadowContext);
+            CameraMemoryContext kContext(MC_RENDER_SHADOWS);
             lShadowMapData[i].spCamera = new NiCamera;
         }
         NiCamera* pCamera = lShadowMapData[i].spCamera;
@@ -1089,9 +1089,9 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
 
         if (!NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator))
         {
-            AutoMemContext tempMemContext24(ShadowContext, true, "BSShadowDirectionalLight.cpp", 862);
+            AutoMemContext tempMemContext24(MC_RENDER_SHADOWS, true, "BSShadowDirectionalLight.cpp", 862);
             NiPointer_BSShaderAccumulator_operator_assign(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator, new BSShaderAccumulator(BRCM_NORMAL));
-            NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetRenderMode(BSShaderManager::ShadowMapMode);
+            NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetRenderMode(BSShaderManager::BSSM_RENDER_SHADOWMAP_DIR);
             BSShaderAccumulator_SetDepthPassIndex(NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator), i);
         }
         NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetShadowSceneNode(GetShadowSceneNode(0));

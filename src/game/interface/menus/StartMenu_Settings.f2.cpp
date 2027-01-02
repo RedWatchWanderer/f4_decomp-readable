@@ -5,6 +5,7 @@
 #include "shared/BSISoundCategory.h"
 #include "types/BSSoundCategoryHandle.h"
 #include "types/BGSGrassManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140bc1170  game/interface/menus/StartMenu_Settings.cpp:195
 namespace ns_StartMenuBase_SendGameplayOptions {
@@ -549,8 +550,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
         break;
     case 21: {
         double v = adNewValue;
-        if (v > 1.0) v = 1.0;
-        else if (v < 0.005) v = 0.005;
+        BSClamp(v, 0.005, 1.0);
         iHUDColorR_uValue_str = (int)(v * 255.0);
         SettingHandlerMap::SettingUpdated(iHUDColorR);
         fModMenuEffectColorR_uValue_str = (float)v;
@@ -561,8 +561,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     }
     case 22: {
         double v = adNewValue;
-        if (v > 1.0) v = 1.0;
-        else if (v < 0.005) v = 0.005;
+        BSClamp(v, 0.005, 1.0);
         iHUDColorG_uValue_str = (int)(v * 255.0);
         SettingHandlerMap::SettingUpdated(iHUDColorG);
         fModMenuEffectColorG_uValue_str = (float)v;
@@ -573,8 +572,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     }
     case 23: {
         double v = adNewValue;
-        if (v > 1.0) v = 1.0;
-        else if (v < 0.005) v = 0.005;
+        BSClamp(v, 0.005, 1.0);
         iHUDColorB_uValue_str = (int)(v * 255.0);
         SettingHandlerMap::SettingUpdated(iHUDColorB);
         fModMenuEffectColorB_uValue_str = (float)v;
@@ -585,24 +583,21 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     }
     case 24: {
         double v = adNewValue;
-        if (v > 1.0) v = 1.0;
-        else if (v < 0.005) v = 0.005;
+        BSClamp(v, 0.005, 1.0);
         fPipboyEffectColorR_uValue_str = (float)v;
         SettingHandlerMap::SettingUpdated(fPipboyEffectColorR);
         break;
     }
     case 25: {
         double v = adNewValue;
-        if (v > 1.0) v = 1.0;
-        else if (v < 0.005) v = 0.005;
+        BSClamp(v, 0.005, 1.0);
         fPipboyEffectColorG_uValue_str = (float)v;
         SettingHandlerMap::SettingUpdated(fPipboyEffectColorG);
         break;
     }
     case 26: {
         double v = adNewValue;
-        if (v > 1.0) v = 1.0;
-        else if (v < 0.005) v = 0.005;
+        BSClamp(v, 0.005, 1.0);
         fPipboyEffectColorB_uValue_str = (float)v;
         SettingHandlerMap::SettingUpdated(fPipboyEffectColorB);
         break;

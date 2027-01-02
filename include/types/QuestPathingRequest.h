@@ -10,6 +10,7 @@ class BSPathingLocation;
 class QuestPathingRequest : public BSPathingRequest
 {
 public:
+    QuestPathingRequest();
     virtual ~QuestPathingRequest();
     void SetStraightLinePath(bool);
     void SetFallbackStartAndEnd(BSPathingLocation &, BSPathingLocation &);

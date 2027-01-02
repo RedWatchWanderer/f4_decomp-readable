@@ -16,6 +16,7 @@ class IAIWorldLocation;
 class BGSProcedureEscortExecState : public BGSTypedItem<BGSProcedureEscortExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureEscortExecState();
     virtual ~BGSProcedureEscortExecState();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);
     virtual void LoadGame(BGSLoadFormBuffer *, CustomActorPackageData *);

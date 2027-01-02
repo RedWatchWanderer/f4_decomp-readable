@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "TESForm.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1404f0f90  shared/tesforms/gameplay/TESScriptFunctions.cpp:23899
 namespace ns_Script_SetActorValueFunction {
@@ -185,10 +186,7 @@ bool Cmd_FadeSFX_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fseconds)) {
         SFXCategoryOwner* pmasterSoundCategory = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->m_sfx;
         if (pmasterSoundCategory) {
-            if (fseconds > 60.0f)
-                fseconds = 60.0f;
-            else if (fseconds < 0.0f)
-                fseconds = 0.0f;
+            BSClamp(fseconds, 0.0f, 60.0f);
             SoundCategoryFader pcatHandle;
             pcatHandle.BSSoundCategoryHandle_ctor(&pmasterSoundCategory->m_category);
             pcatHandle.BSSoundCategoryHandle_Pause(0, (int64_t)(fseconds * 1000.0f));

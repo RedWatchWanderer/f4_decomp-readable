@@ -184,7 +184,7 @@ class HUDQuickContainerDataModel : public BSInputEventUser,
     bool GetPipboyActive() const;
 };
 
-enum UI_MESSAGE_TYPE { kShow = 1 };
+enum UI_MESSAGE_TYPE { UIMT_SHOW = 1 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -244,7 +244,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(
 
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings::QContainerMenu();
-    if (!queue->HasMessage(menu, kShow)) {
+    if (!queue->HasMessage(menu, UIMT_SHOW)) {
         AutoMemContext memoryContext(kUIContext);
         if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -255,7 +255,7 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(
                 storage ? ::new (storage) OpenContainerMenuMessage(arEvent) : nullptr);
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             const BSFixedString& menu = InterfaceStrings::QContainerMenu();
-            queue->AddMessage(menu, kShow, pdata);
+            queue->AddMessage(menu, UIMT_SHOW, pdata);
         }
     }
     return Continue;
@@ -1704,7 +1704,7 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, kContinue }; }
 
 template <class T>
 class BSTArrayIterator

@@ -25,11 +25,6 @@ class BGSMaterialType;
 class hknpBSWorld : public hkReferencedObject {
 };
 
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-    LIMB_NONE = -1
-};
-}
 
 class CFilter {
 public:
@@ -74,7 +69,7 @@ class hknpCollisionQueryCollector;
 class bhkPickData {
 public:
     enum COLLECTOR_TYPE {
-        COLLECTOR_TYPE_DEFAULT = 0
+        ALL_HIT = 0
     };
 
     bhkPickData(CFilter aiFilter, const NiPoint3& arStart, const NiPoint3& arDir, float afLen);
@@ -128,9 +123,8 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;

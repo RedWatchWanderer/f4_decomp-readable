@@ -1,6 +1,9 @@
 // Functions of game/ai/movement/MovementControllerNPC in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -63,6 +66,8 @@
 #include "layout/MovementControllerNPC.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -5473,135 +5478,58 @@ void EffectCollection::BSTScatterTableBase_dtor_MovementArbiter()
 
 // @f4 0x140f2d7a0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementAgent {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_MovementAgent {
-    RefObject* pPtr;
-
-    BSTSmartPointer_MovementAgent* BSTSmartPointer_operator_assign_MovementAgent(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_MovementAgent* BSTSmartPointer_MovementAgent::BSTSmartPointer_operator_assign_MovementAgent(RefObject* apRhs)
+struct MovementAgent : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~MovementAgent();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementAgent
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementAgent::MovementAgent, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementAgent::MovementAgent, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_MovementAgent::MovementAgent*);
 
 // @f4 0x140f2d7e0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementArbiter {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_MovementArbiter {
-    RefObject* pPtr;
-
-    BSTSmartPointer_MovementArbiter* BSTSmartPointer_operator_assign_MovementArbiter(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_MovementArbiter* BSTSmartPointer_MovementArbiter::BSTSmartPointer_operator_assign_MovementArbiter(RefObject* apRhs)
+struct MovementArbiter : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~MovementArbiter();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementArbiter
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementArbiter::MovementArbiter, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementArbiter::MovementArbiter, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_MovementArbiter::MovementArbiter*);
 
 // @f4 0x140f2d820  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct MovementMessage {
+struct MovementMessage : public BSIntrusiveRefCounted {
     virtual ~MovementMessage();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_MovementMessage {
-    MovementMessage* pPtr;
-
-    BSTSmartPointer_MovementMessage* BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC(const BSTSmartPointer_MovementMessage& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_MovementMessage* BSTSmartPointer_MovementMessage::BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC(const BSTSmartPointer_MovementMessage& aRhs)
-{
-    MovementMessage* newObject = aRhs.pPtr;
-    MovementMessage* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC::MovementMessage, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC::MovementMessage, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC::MovementMessage, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140f2d860  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2 {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_MovementMessage {
-    RefObject* pPtr;
-
-    BSTSmartPointer_MovementMessage* BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_MovementMessage* BSTSmartPointer_MovementMessage::BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2(RefObject* apRhs)
+struct MovementMessage : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~MovementMessage();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2::MovementMessage, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2::MovementMessage, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_MovementMessage_BSTSmartPointerIntrusiveRefCount_MovementControllerNPC_2::MovementMessage*);
 
 // @f4 0x140f2d8a0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementMessagePlayIdle {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_MovementMessagePlayIdle {
-    RefObject* pPtr;
-
-    BSTSmartPointer_MovementMessagePlayIdle* BSTSmartPointer_operator_assign_MovementMessagePlayIdle(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_MovementMessagePlayIdle* BSTSmartPointer_MovementMessagePlayIdle::BSTSmartPointer_operator_assign_MovementMessagePlayIdle(RefObject* apRhs)
+struct MovementMessagePlayIdle : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~MovementMessagePlayIdle();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementMessagePlayIdle
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessagePlayIdle::MovementMessagePlayIdle, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementMessagePlayIdle::MovementMessagePlayIdle, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_MovementMessagePlayIdle::MovementMessagePlayIdle*);
 
 // @f4 0x140f2d8e0
 namespace ns_IdleMovementData_operator_assign {

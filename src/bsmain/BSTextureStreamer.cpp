@@ -59,6 +59,7 @@
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141caeb30  bsmain/BSTextureStreamer.cpp:90
 struct TargetStruct
@@ -439,16 +440,12 @@ void BSTextureStreamer_InitSDM()
 namespace ns_BSTextureStreamer_KillSDM {
 class Manager {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~Manager();
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTextureStreamer_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_BSTextureStreamer) {
-        BSTSingletonSDMBase_pinstanceS_BSTextureStreamer->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_BSTextureStreamer = nullptr;
-    }
+    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // BSTextureStreamer::Manager
 }
 }   // namespace ns_BSTextureStreamer_KillSDM
 
@@ -1299,8 +1296,7 @@ bool ReadState::BSTextureStreamer_ReadState_ReadMipsToTexture(BSTextureStreamer_
     do {
       complete(arStream);
       unsigned uitoread = uiBufferSize;
-      if (uiRemainIn < uitoread)
-        uitoread = uiRemainIn;
+      uitoread = BSMIN(uiRemainIn, uitoread);
       if (uitoread) {
         uiRemainIn -= uitoread;
         arStream.pStreamDetail->methods->SetAvailableIn(arStream.pStreamDetail, uitoread);
@@ -1565,8 +1561,7 @@ bool BSTextureStreamer::ReadState::ReadNextMip(Stream& arStream, void* apDest, u
 
                 unsigned int uitoread = uiBufferSize;
                 unsigned int remainIn = uiRemainIn;
-                if (remainIn < uitoread)
-                    uitoread = remainIn;
+                uitoread = BSMIN(remainIn, uitoread);
                 uiRemainIn = remainIn - uitoread;
                 arStream.pStreamDetail->SetAvailableIn(uitoread);
                 arStream.pStreamDetail->SetInputBuffer(pBuffers[uiWhichWait]);
@@ -1734,7 +1729,7 @@ bool BSTextureStreamer::ReadState::SkipBytes(Stream& arStream, unsigned __int64 
 
                 if (uiRemainFetch)
                 {
-                    uiToFetch = uiRemainFetch < uiBufferSize ? uiRemainFetch : uiBufferSize;
+                    uiToFetch = BSMIN(uiRemainFetch, uiBufferSize);
                     uiWhichFetch ^= 1u;
                     uiTagVals[uiWhichFetch] = 0;
                     uiTags[uiWhichFetch] = 0;
@@ -1752,8 +1747,7 @@ bool BSTextureStreamer::ReadState::SkipBytes(Stream& arStream, unsigned __int64 
 
                 unsigned int uitoread = uiBufferSize;
                 unsigned int remainIn = uiRemainIn;
-                if (remainIn < uitoread)
-                    uitoread = remainIn;
+                uitoread = BSMIN(remainIn, uitoread);
                 uiRemainIn = remainIn - uitoread;
                 arStream.pStreamDetail->SetAvailableIn(uitoread);
                 arStream.pStreamDetail->SetInputBuffer(pBuffers[uiWhichWait]);
@@ -1901,7 +1895,7 @@ void BSTextureStreamer::ReadState::StartNextFetch(BSTextureStreamer::Stream& arS
     if (uiRemainFetch != 0)
     {
         uiToFetch = arStream.pStreamDetail->isSoftware
-            ? ((uiRemainFetch < uiBufferSize) ? uiRemainFetch : uiBufferSize)
+            ? (BSMIN(uiRemainFetch, uiBufferSize))
             : uiRemainFetch;
         uiWhichFetch ^= 1;
         uiTagVals[uiWhichFetch] = 0;
@@ -2498,8 +2492,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_BSResource {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2508,7 +2502,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2593,7 +2587,7 @@ struct SetForEachConstShimFunctor {
     BSContainer::ForEachResult operator()(BSResource::ID const& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -2618,8 +2612,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSResource<SetForEachC
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;

@@ -266,7 +266,7 @@ struct OutEntry {
 };
 
 struct InteractionCombatDataCollectFunctor {
-    virtual void Run() {}
+    virtual void Run();
     void* Identifier;
     void* rCombatData;
     bool bSuccess;

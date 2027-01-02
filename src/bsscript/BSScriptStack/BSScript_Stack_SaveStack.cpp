@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 int BSsprintf(char* apDest, unsigned __int64 auiDestSize, const char* apFormat, ...);
 
@@ -46,9 +47,6 @@ public:
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode {
-        kNone = 0
-    };
     struct StreamBuffer {
         unsigned char pad00[0x10];
         unsigned char* pHead;
@@ -81,11 +79,11 @@ public:
     inline BSStorageDefs::ErrorCode Write(T aVal) {
         if (UseStreamBuffer && upStreamBuffer) {
             BSStorageDefs::ErrorCode err = PrepareStreamBuffer(sizeof(T));
-            if (err != BSStorageDefs::kNone) {
+            if (err != BSStorageDefs::NONE) {
                 return err;
             }
             upStreamBuffer->Write(aVal);
-            return BSStorageDefs::kNone;
+            return BSStorageDefs::NONE;
         }
         return WriteBytes(sizeof(T), &aVal);
     }
@@ -143,9 +141,9 @@ class IProfilePolicy;
 
 class Stack : public BSIntrusiveRefCounted {
 public:
-    enum State { kStateNone = 0 };
-    enum FreezeState { kFreezeNone = 0 };
-    enum StackType { kTypeNone = 0 };
+    enum State { STATE_RUNNING = 0 };
+    enum FreezeState { FREEZE_UNFROZEN = 0 };
+    enum StackType { TYPE_NORMAL = 0 };
 
     unsigned char pad04[0x04];
     IMemoryPagePolicy& rkPolicy;                                                            // 0x08
@@ -177,8 +175,8 @@ bool Stack::SaveStack(
     const IVirtualMachine& akVM,
     const IStackCallbackSaveInterface& akStackCallbackSaveInterface) const
 {
-    bool bretVal = (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eState)) == BSStorageDefs::kNone)
-                 && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eFreezeState)) == BSStorageDefs::kNone)
+    bool bretVal = (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eState)) == BSStorageDefs::NONE)
+                 && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eFreezeState)) == BSStorageDefs::NONE)
                  && kReturnValue.WriteVariable(arkStorage, akSaveLoadInterface);
 
     unsigned char ucflags = 0;
@@ -189,16 +187,16 @@ bool Stack::SaveStack(
         ucflags |= 2;
     }
 
-    bretVal = bretVal && (arkStorage.Write<unsigned char>(ucflags) == BSStorageDefs::kNone);
-    bretVal = bretVal && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eStackType)) == BSStorageDefs::kNone);
+    bretVal = bretVal && (arkStorage.Write<unsigned char>(ucflags) == BSStorageDefs::NONE);
+    bretVal = bretVal && (arkStorage.Write<unsigned char>(static_cast<unsigned char>(eStackType)) == BSStorageDefs::NONE);
 
     if (kNextStack) {
-        bretVal = bretVal && (arkStorage.Write<unsigned int>(kNextStack->uiStackID) == BSStorageDefs::kNone);
+        bretVal = bretVal && (arkStorage.Write<unsigned int>(kNextStack->uiStackID) == BSStorageDefs::NONE);
     }
 
     bretVal = bretVal && akStackCallbackSaveInterface.SaveStackCallback(arkStorage, kCallback);
-    bretVal = bretVal && (arkStorage.Write<unsigned __int64>(akSaveLoadInterface.GetSaveHandleForObject(kObjToUnbind.get())) == BSStorageDefs::kNone);
-    bretVal = bretVal && (arkStorage.Write<unsigned int>(uiFrames) == BSStorageDefs::kNone);
+    bretVal = bretVal && (arkStorage.Write<unsigned __int64>(akSaveLoadInterface.GetSaveHandleForObject(kObjToUnbind.get())) == BSStorageDefs::NONE);
+    bretVal = bretVal && (arkStorage.Write<unsigned int>(uiFrames) == BSStorageDefs::NONE);
 
     if (bretVal && uiFrames > 0) {
         BSScrapArray<StackFrame*> kframeArray(uiFrames, uiFrames);

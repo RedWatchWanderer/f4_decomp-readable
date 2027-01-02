@@ -31,6 +31,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "BSFixedString.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
 
 // src: PC_PDB_2019 0x140d70ba0 (function name, the parameters abFlag, abForceGreet and apTopicInfo, the locals spfurniture and spmount)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -894,11 +895,6 @@ enum DIALOGUE_SUBTYPE
     DST_MISC_GREETING = 0x76
 };
 
-// src: PDB 1.10.155 (enumeration ACTOR_ACTION_TYPE, the enumerator the code passes)
-enum ACTOR_ACTION_TYPE
-{
-    ACTOR_ACTION_OUTSIDE_DIALOGUE = 2
-};
 
 class BGSDialogueBranch;
 class BGSKeyword;

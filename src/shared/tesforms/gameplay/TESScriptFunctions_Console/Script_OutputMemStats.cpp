@@ -34,8 +34,8 @@ extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class BSSystemFile {
 public:
-    enum AccessMode { Write = 1 };
-    enum OpenMode { CreateAlways = 2 };
+    enum AccessMode { AM_RDWR = 1 };
+    enum OpenMode { OM_CREAT = 2 };
     unsigned uiFlags;
     void *hFile;
     BSSystemFile(const char *, AccessMode, OpenMode, bool, size_t, bool);
@@ -61,7 +61,7 @@ public:
     BSSystemFile File;
     unsigned uiPos;
     OutputInfoStream(const char *name)
-      : File(name, BSSystemFile::Write, BSSystemFile::CreateAlways, false, 0, false), uiPos(0) {}
+      : File(name, BSSystemFile::AM_RDWR, BSSystemFile::OM_CREAT, false, 0, false), uiPos(0) {}
     ~OutputInfoStream() {
         vft = OutputInfoStream_vftable;
         if (uiPos) {

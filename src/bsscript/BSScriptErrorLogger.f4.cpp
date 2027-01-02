@@ -351,7 +351,7 @@ public:
         return false;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -369,40 +369,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -560,7 +564,7 @@ struct MemoryContext {
 namespace BSScript {
 class Stack;
 namespace ErrorLogger {
-enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, kCritical };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, ERR_COUNT };
 }
 
 // src: PC_PDB_2019 0x14270ac20
@@ -584,7 +588,7 @@ void FormatError(Stack *apStack, const char *asText,
   case ErrorLogger::ERR_FATAL:
     sseverity = sFatalSeverityC;
     break;
-  case ErrorLogger::kCritical:
+  case ErrorLogger::ERR_COUNT:
     sseverity = sInvalidSeverityC;
     break;
   }
@@ -651,7 +655,7 @@ struct MemoryContext {
 namespace BSScript {
 class ErrorLogger {
 public:
-  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, Unknown };
+  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, ERR_COUNT };
 };
 
 // src: PC_PDB_2019 0x14270b000
@@ -681,7 +685,7 @@ void FormatError(const char *asSelfName, const char *asObjName,
       case ErrorLogger::ERR_FATAL:
         sseverity = sFatalSeverityC;
         break;
-      case ErrorLogger::Unknown:
+      case ErrorLogger::ERR_COUNT:
         sseverity = sInvalidSeverityC;
         break;
       }
@@ -737,7 +741,7 @@ struct MemoryContext {
 
 namespace BSScript {
 namespace ErrorLogger {
-enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, kCritical };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, ERR_COUNT };
 }
 
 // src: PC_PDB_2019 0x14270b250
@@ -764,7 +768,7 @@ void FormatError(const char *asText, ErrorLogger::Severity aeSeverity,
   case ErrorLogger::ERR_FATAL:
     sseverity = sFatalSeverityC;
     break;
-  case ErrorLogger::kCritical:
+  case ErrorLogger::ERR_COUNT:
     sseverity = sInvalidSeverityC;
     break;
   }
@@ -823,7 +827,7 @@ enum Severity {
     ERR_WARNING = 1,
     ERR_ERROR = 2,
     ERR_FATAL = 3,
-    kInvalid = 4
+    ERR_COUNT = 4
 };
 
 struct lambda_96ccd3487d363b9ff44245908443dff5 {
@@ -843,7 +847,7 @@ void lambda_96ccd3487d363b9ff44245908443dff5::operator()(BSFixedString& arsMessa
     case ERR_WARNING: severityString = sWarningSeverityC; break;
     case ERR_ERROR:   severityString = sErrorSeverityC;   break;
     case ERR_FATAL:   severityString = sFatalSeverityC;   break;
-    case kInvalid: severityString = sInvalidSeverityC; break;
+    case ERR_COUNT: severityString = sInvalidSeverityC; break;
     }
 
     BSFixedString errMessage;

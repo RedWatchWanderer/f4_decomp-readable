@@ -19,6 +19,7 @@
 #include "types/Sphere.h"
 #include "types/AngleSinCosArc.h"
 #include "enums/ANGLE_DIRECTION.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424c4570  bspathfinding/BSNavmeshMath.cpp:2666
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains2D {
@@ -195,12 +196,9 @@ AxisBounds &ComputeWorldBoxBounds(AxisBounds &result,
           arOBB.Transform_m_Rotate[0][j] * x + arOBB.Transform_m_Rotate[1][j] * y + arOBB.Transform_m_Rotate[2][j] * z;
     const PackedBoxVector world = offset + rotation * arOBB.Transform_m_fScale;
     const __m128 point = world.packed;
-    result.lower.x = !(point.m128_f32[0] < result.lower.x) ? result.lower.x
-                                                           : point.m128_f32[0];
-    result.lower.y = !(point.m128_f32[1] < result.lower.y) ? result.lower.y
-                                                           : point.m128_f32[1];
-    result.lower.z = !(point.m128_f32[2] < result.lower.z) ? result.lower.z
-                                                           : point.m128_f32[2];
+    result.lower.x = BSMIN(point.m128_f32[0], result.lower.x);
+    result.lower.y = BSMIN(point.m128_f32[1], result.lower.y);
+    result.lower.z = BSMIN(point.m128_f32[2], result.lower.z);
     result.upper.x = !(point.m128_f32[0] > result.upper.x) ? result.upper.x
                                                            : point.m128_f32[0];
     result.upper.y = !(point.m128_f32[1] > result.upper.y) ? result.upper.y
@@ -358,10 +356,7 @@ float BSNavmeshMath::GetInnerAngle(const NiPoint3& aVCenter, const NiPoint3& aV1
     const float secondLength = sqrtf(edge2.x * edge2.x + edge2.y * edge2.y + edge2.z * edge2.z);
     const float fdot = edge1.x * edge2.x + edge1.y * edge2.y + edge1.z * edge2.z;
     float fcosAngle = fdot / (firstLength * secondLength);
-    if (fcosAngle > 1.0f)
-        fcosAngle = 1.0f;
-    else if (fcosAngle < -1.0f)
-        fcosAngle = -1.0f;
+    BSClamp(fcosAngle, -1.0f, 1.0f);
     return acosf(fcosAngle) * RAD_TO_DEG_BSNavmeshMath;
 }
 }   // namespace ns_BSNavmeshMath_GetInnerAngle
@@ -395,10 +390,7 @@ float BSNavmeshMath::GetFullXYAngle(const NiPoint3& aVCenter, const NiPoint3& aV
     const float fDot = Dot3(edge1, edge2);
     const float fscalar = Length3(edge1) * Length3(edge2);
     float fcosAngle = fDot / fscalar;
-    if (fcosAngle > 1.0f)
-        fcosAngle = 1.0f;
-    else if (fcosAngle < -1.0f)
-        fcosAngle = -1.0f;
+    BSClamp(fcosAngle, -1.0f, 1.0f);
     const float fAngle = acosf(fcosAngle) * RAD_TO_DEG_BSNavmeshMath;
     const float fsimple = edge1.x * edge2.y - edge1.y * edge2.x;
     if ((fsimple != 0.0f && abLeft && fsimple < 0.0f) || (!abLeft && fsimple > 0.0f))
@@ -1021,10 +1013,8 @@ void ClosestPointsOnNavSegments(const NiPoint3& arSegment1Start, const NiPoint3&
         arfOutPointOnSegment1Param = (uv * e - c * d) * inverse;
         arfOutPointOnSegment2Param = (a * e - uv * d) * inverse;
     }
-    if (arfOutPointOnSegment1Param > 1.0f) arfOutPointOnSegment1Param = 1.0f;
-    else if (arfOutPointOnSegment1Param < 0.0f) arfOutPointOnSegment1Param = 0.0f;
-    if (arfOutPointOnSegment2Param > 1.0f) arfOutPointOnSegment2Param = 1.0f;
-    else if (arfOutPointOnSegment2Param < 0.0f) arfOutPointOnSegment2Param = 0.0f;
+    BSClamp(arfOutPointOnSegment1Param, 0.0f, 1.0f);
+    BSClamp(arfOutPointOnSegment2Param, 0.0f, 1.0f);
     arRetPointOnSegment1 = arSegment1Start + u * arfOutPointOnSegment1Param;
     arRetPointOnSegment2 = arSegment2Start + v * arfOutPointOnSegment2Param;
 }
@@ -1377,7 +1367,7 @@ class Sphere
 };
 enum ANGLE_DIRECTION
 {
-    CLOCKWISE,
+    AD_CCW,
     AD_CW
 };
 class CCTResult
@@ -1428,7 +1418,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         float inverse = FUN_004019b0(sqr_length - deltaRadius_sqr);
         if (aDirection == AD_CCW)
         {
-            aResults.Results[ivalidCount].Direction = CLOCKWISE;
+            aResults.Results[ivalidCount].Direction = AD_CCW;
             aResults.Results[ivalidCount].Circle1Param.fCos = (deltaRadius * v.x + v.y * inverse) * tangent;
             aResults.Results[ivalidCount].Circle1Param.fSin = (deltaRadius * v.y - v.x * inverse) * tangent;
         }
@@ -1456,7 +1446,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         }
         else
         {
-            aResults.Results[ivalidCount].Direction = CLOCKWISE;
+            aResults.Results[ivalidCount].Direction = AD_CCW;
             aResults.Results[ivalidCount].Circle1Param.fCos = (sumRadius * v.x - v.y * tangent2) * inverse2;
             aResults.Results[ivalidCount].Circle1Param.fSin = (sumRadius * v.y + v.x * tangent2) * inverse2;
         }

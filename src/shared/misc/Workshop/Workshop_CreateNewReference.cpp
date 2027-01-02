@@ -30,7 +30,6 @@ public:
     BSReadWriteLock lock;
 };
 
-enum ITEM_REMOVE_REASON : int { IRR_NONE = 0 };
 
 // Q14: Call member functions not declared on the shared TESObjectREFR/Actor headers using the x64 calling convention.
 extern "C" int TESObjectREFR_GetInventoryCount_(const TESObjectREFR* reference, bool includeQuestItems, bool includeEquipped);

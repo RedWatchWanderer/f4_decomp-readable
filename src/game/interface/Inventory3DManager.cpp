@@ -5948,7 +5948,7 @@ extern "C" void BSTArrayBase_ctor(BSTArrayBase* apBase);
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 
 enum IO_TASK_PRIORITY {
-    kPriority_3 = 3
+    IO_TASK_PRIORITY_MID = 3
 };
 
 
@@ -6029,7 +6029,7 @@ public:
 // src: PC_PDB_2019 0x141293140
 NewInventoryMenuItemMaterialSwapMaterialLoadTask::NewInventoryMenuItemMaterialSwapMaterialLoadTask(
     NewInventoryMenuItemMaterialSwapTextureLoadTask* apParent)
-    : BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>(kPriority_3, apParent, true) {}
+    : BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>(IO_TASK_PRIORITY_MID, apParent, true) {}
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_ctor
 

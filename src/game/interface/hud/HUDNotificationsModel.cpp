@@ -69,7 +69,7 @@ struct HUDNotificationEvent;
 struct HUDModeEvent;
 
 // src: RTTI and event registration signatures.
-enum BSEventNotifyControl { kContinue, kStop };
+enum BSEventNotifyControl { Continue, Stop };
 
 template <class Event>
 class BSTEventSource;

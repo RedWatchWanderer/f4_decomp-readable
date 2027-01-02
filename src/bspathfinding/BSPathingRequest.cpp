@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -43,6 +46,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "layout/BSPathingRequest.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 class IMovementParameters;
 
@@ -248,7 +252,6 @@ struct BSPathingLockData
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern unsigned char BSPathingRequest_vftable[];
 void* BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void*);
@@ -536,7 +539,6 @@ public:
     virtual bool WriteBool(bool) = 0;
 };
 
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -562,7 +564,6 @@ class BSTSmallArrayHeapAllocator {
         unsigned char local[Bytes];
     };
 };
-
 
 class BSPathingStart {
 public:
@@ -715,10 +716,6 @@ public:
 struct BSPathingStart {
     unsigned char data[0x38];
 };
-
-
-
-
 
 struct MovementActorAvoidanceParameters {
     unsigned char data[0x20];
@@ -1015,7 +1012,6 @@ IPathBuilderTracker& BSPathingRequest::GetPathBuilderTracker() const
 
 // @f4 0x1424c2a70  bspathfinding/BSPathingRequest.cpp:393
 namespace ns_BSPathingRequest_IsValid {
-
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes; the shared layout with its GetCell)
 class BSPathingLocation
@@ -1331,125 +1327,6 @@ bool BSTScatterTableKernel_GetAt_BSPathingRequest(BSTScatterTableKernel* table, 
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSPathingRequest
 
-// @f4 0x1424c2fd0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BSPathingRequest, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<BSPathingRequest, BSPathingRequest > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BSPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<BSPathingRequest, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BSPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BSPathingRequest, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BSPathingRequest_BSTSmartPointerPathingFactoryManager
-
-// @f4 0x1424c3020  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<BSPathingRequest, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSPathingRequest_BSTSmartPointerPathingFactoryManager
-
 // @f4 0x1424c3070  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_BSPathingRequest {
 extern const uint8_t AutoRegisterFactory_vftable_BSPathingRequest_BSTSmartPointerPathingFactoryManager;
@@ -1581,38 +1458,13 @@ void BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* s
 // @f4 0x1424c3460  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingLockData {
+struct BSPathingLockData : public BSIntrusiveRefCounted {
     virtual ~BSPathingLockData();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingLockData {
-    BSPathingLockData* pPtr;
-
-    BSTSmartPointer_BSPathingLockData* BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingLockData* BSTSmartPointer_BSPathingLockData::BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& aRhs)
-{
-    BSPathingLockData* newObject = aRhs.pPtr;
-    BSPathingLockData* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1424c34a0  bspathfinding/BSPathingActorAttributes.h:124
 struct SharedRefCount {
@@ -1750,7 +1602,6 @@ inline void GameHeapFree(void* memory)
     operator delete(memory);
 }
 
-
 // Interface for objects that create instances of T.
 template <class T>
 class IBSTCreator
@@ -1781,6 +1632,12 @@ PathingRequestFactory* PathingRequestFactory::AutoRegisterFactory_scalar_deletin
 
 // @f4 0x1424c36c0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_BSPathingRequest {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1796,7 +1653,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterPathing_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -2040,37 +1899,6 @@ void* CreateByName(const BSFixedString& name)
         result = creator->Create();
     return result;
 }
-
-// @f4 0x1424c3a80  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Create {
-
-BSPathingRequest* BSPathingRequest_ctor(void* memory);  // BSPathingRequest's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<BSPathingRequest, BSPathingRequest>'s vtable, shared by the factory classes built on it). Makes a new BSPathingRequest on the
-// engine heap for this creator.
-BSPathingRequest* Create(BSTDerivedCreator<BSPathingRequest, BSPathingRequest>* creator)
-{
-    void* memory = operator new(0x140);
-    if (memory) {
-        return BSPathingRequest_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Create
-
-// @f4 0x1424c3ad0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BSPathingRequest_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x1424c3af0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_IMovementParameters {

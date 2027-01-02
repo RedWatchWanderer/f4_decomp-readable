@@ -237,16 +237,12 @@ void BGSAttackDataForm::AllocateData()
 // @f4 0x140138410  shared/formcomponents/BGSAttackDataForm.cpp:113
 namespace ns_BGSAttackDataForm_SetAttackDataMap {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BGSAttackDataMap {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BGSAttackDataMap : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char unknown000[0x8];
-    BGSAttackDataMap* spAttackDataMap;
+    NiPointer<BGSAttackDataMap> spAttackDataMap;
 
     void BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* other);
 };
@@ -254,14 +250,7 @@ struct BGSAttackDataForm {
 // Takes a reference to the new object and releases the old one.
 void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* apAttackDataMap)
 {
-    BGSAttackDataMap* old = spAttackDataMap;
-    if (old != apAttackDataMap) {
-        if (apAttackDataMap)
-            _InterlockedIncrement(&apAttackDataMap->m_uiRefCount);
-        spAttackDataMap = apAttackDataMap;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spAttackDataMap = apAttackDataMap;
 }
 }   // namespace ns_BGSAttackDataForm_SetAttackDataMap
 
@@ -381,56 +370,12 @@ bool BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl(Asset* const& aHandle)
 }   // namespace ns_BGSAttackDataForm_lambda_f6c4be98_helper_func_cdecl
 
 // @f4 0x140138700  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BGSAttackDataMap>& NiPointer<BGSAttackDataMap>::operator=(const NiPointer<BGSAttackDataMap>&);
+
 
 // @f4 0x140138740  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BGSAttackDataMap>& NiPointer<BGSAttackDataMap>::operator=(BGSAttackDataMap*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackDataMap_operator_assign_BGSAttackDataForm_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401387a0
 namespace ns_BGSAttackDataForm_scalar_deleting_dtor {

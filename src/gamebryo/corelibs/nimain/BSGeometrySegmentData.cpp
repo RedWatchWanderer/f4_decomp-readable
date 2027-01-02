@@ -28,6 +28,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -93,8 +94,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -207,8 +208,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -276,7 +277,7 @@ struct FindDisabledSegmentFunctor
     {
         if (arName == BSGeometrySegmentFlagData_SegmentBoneDisabledC)
             rbResult = false;
-        return rbResult ? BSContainer::kContinue : BSContainer::kStop;
+        return rbResult ? BSContainer::Continue : BSContainer::Stop;
     }
     bool& rbResult;
 };
@@ -2730,7 +2731,7 @@ void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t 
                 if (uinewStartPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) {
                     return;
                 }
-                const uint32_t firstIndex = draw.uiStartIndex < auiStartIndex ? draw.uiStartIndex : auiStartIndex;
+                const uint32_t firstIndex = BSMIN(draw.uiStartIndex, auiStartIndex);
                 const uint32_t last = uinewEndPrimitive > drawEnd ? uinewEndPrimitive : drawEnd;
                 draw.uiStartIndex = firstIndex;
                 draw.uiNumPrimitives = last - firstIndex / 3;
@@ -3745,8 +3746,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3859,8 +3860,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -3937,7 +3938,7 @@ struct FindDisabledSegmentFunctor
     {
         if (arName == BSGeometrySegmentFlagData_SegmentBoneDisabledC)
             rbResult = false;
-        return rbResult ? BSContainer::kContinue : BSContainer::kStop;
+        return rbResult ? BSContainer::Continue : BSContainer::Stop;
     }
     bool& rbResult;
 };

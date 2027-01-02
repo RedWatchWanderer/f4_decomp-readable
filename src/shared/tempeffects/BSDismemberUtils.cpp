@@ -4310,15 +4310,11 @@ void BSTObjectArena_dtor_BSDismember(void* apArg1)
 
 // @f4 0x1402a0300  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSubIndexTriShape_dtor {
-struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long m_uiRefCount; };
-struct NiPointer_BSSubIndexTriShape { BSSubIndexTriShape* m_pObject; };
-void NiPointer_BSSubIndexTriShape_dtor(NiPointer_BSSubIndexTriShape* self)
-{
-    BSSubIndexTriShape* o = self->m_pObject;
-    if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
-        o->vt[1](o);
-}
+// Only the counted base of the class matters here.
+class BSSubIndexTriShape : public NiRefObject {};
 }   // namespace ns_NiPointer_BSSubIndexTriShape_dtor
+template NiPointer<ns_NiPointer_BSSubIndexTriShape_dtor::BSSubIndexTriShape>::~NiPointer();
+
 
 // @f4 0x1402a0320  VC/functional:148
 namespace ns_std_Func_base_dtor_BSContainer {
@@ -4331,64 +4327,20 @@ void std_Func_base_dtor_BSContainer(void** apObject)
 }   // namespace ns_std_Func_base_dtor_BSContainer
 
 // @f4 0x1402a0330  VC/functional:516
-namespace ns_std_Func_class_dtor_BSFlattenedBoneTree {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSFlattenedBoneTree(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1402a0370  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_BSFlattenedBoneTree {
+namespace BSContainer { enum ForEachResult {}; }
+class BSFlattenedBoneTree;
+}   // namespace ns_std_function_dtor_BSFlattenedBoneTree
+template std::function<ns_std_function_dtor_BSFlattenedBoneTree::BSContainer::ForEachResult(const ns_std_function_dtor_BSFlattenedBoneTree::BSFlattenedBoneTree&,
+    int)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSFlattenedBoneTree();
-};
-
-void ObjectStub::std_function_dtor_BSFlattenedBoneTree()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1402a03c0  shared/tempeffects/BSDismemberUtils.cpp:675
 namespace ns_BSDismember_ConnectedTRI_dtor {
@@ -4731,42 +4683,11 @@ NiColorA NiColorA::NiColorA_operator_add(const NiColorA& d) const {
 }   // namespace ns_NiColorA_operator_add
 
 // @f4 0x1402a0830  VC/functional:516
-namespace ns_std_Func_class_operator_call_BSFlattenedBoneTree {
-// The callable's vtable: slot 2 takes the value and the referenced argument.  src: reasoned name
-struct CallableVtbl
-{
-    void* m_pad00[2];
-    void (*slot2)(void* self, int a2, int& a3);   // +0x10
-};
-
-// The callable stored by the functor.  src: reasoned name
-struct Callable
-{
-    CallableVtbl* m_pVtable;   // +0x00
-};
-
-// The functor that owns the callable.  src: reasoned name
-struct std__Func_class
-{
-    uint8_t   m_pad00[0x18];
-    Callable* _Impl;     // +0x18
-};
-
-// Reports a call on an empty functor.  src: symbol (std::_Xbad_function_call)
-namespace std {
-__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-
-// Invokes the stored callable.  src: reasoned name
-void std_Func_class_operator_call_BSFlattenedBoneTree(std__Func_class* self, int _Vx0, int _Vx1)
-{
-    Callable* pCallable = self->_Impl;
-    if (pCallable == NULL)
-        std::_Xbad_function_call();
-
-    pCallable->m_pVtable->slot2(pCallable, _Vx0, _Vx1);
-}
-}   // namespace ns_std_Func_class_operator_call_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template BSContainer::ForEachResult std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(const BSFlattenedBoneTree &, int) const;
 
 // @f4 0x1402a0870
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
@@ -6418,21 +6339,11 @@ void* std_Func_impl_Get_BSFlattenedBoneTree(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_BSFlattenedBoneTree
 
 // @f4 0x1402a2390  VC/functional:516
-namespace ns_std_Func_class_Local_BSFlattenedBoneTree {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSFlattenedBoneTree();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSFlattenedBoneTree()
-{
-    return _Impl == this;
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Local_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template bool std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1402a23a0  VC/functional:239
 namespace ns_std_Func_impl_Move_BSFlattenedBoneTree {
@@ -6479,37 +6390,11 @@ void* std_Func_impl_Target_type_BSFlattenedBoneTree()
 }
 
 // @f4 0x1402a2440  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSFlattenedBoneTree {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSFlattenedBoneTree(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template void std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1402a2470  VC/xmemory0:590
 namespace ns_std_allocator_allocate_BSFlattenedBoneTree {

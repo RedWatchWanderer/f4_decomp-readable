@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureHover in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -8,7 +12,6 @@
 #include "BSTArray.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/IProcedure.h"
@@ -23,9 +26,8 @@
 #include "shared/BGSPackageDataList.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
-#include "NewOverloads.h"
+#include "MemoryManager.h"
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -36,8 +38,12 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
+#include "NewOverloads.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSProcessParams.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 struct BSPathingFaceTarget;
 
@@ -488,6 +494,7 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
 
 // @f4 0x1406e5520  shared/ai/BGSProcedureHover.cpp:88
 namespace ns_BGSProcedureHover_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureHover; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -545,12 +552,20 @@ extern "C" uint64_t      autoRegBGSProcedureHover;
 extern "C" uint32_t      S17_BGSProcedureHover;
 extern "C" void          atexit_BGSProcedureHover_InitSDM_autoRegBGSProcedureHover();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -811,6 +826,13 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
 // @f4 0x1406e6140  shared/ai/BGSProcedureHover.cpp:544
 namespace ns_BGSProcedureHoverExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -1200,20 +1222,17 @@ int BGSProcedureHover_lambda_69c2e783_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x1406e6780  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyHover {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyHover(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1595,18 +1614,8 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
 }   // namespace ns_BGSProcedureHoverExecState_scalar_deleting_dtor
 
 // @f4 0x1406e6d60  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureHover_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureHover;
+template void BSTDerivedCreator<BGSProcedureHover, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e6d80  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes {

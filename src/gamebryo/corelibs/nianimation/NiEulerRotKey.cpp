@@ -13,6 +13,7 @@
 #include "types/NiFloatKey.h"
 #include "types/NiRotKey.h"
 #include "types/NiEulerRotKey.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c4d4d0  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:22
 // src: reasoned name - runtime subsystem initializer that registers callbacks once.
@@ -742,12 +743,11 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* arBegin, floa
             {
                 float firstValue = *(float*)pkeyArrayStart;
                 float currentMin = *arBegin;
-                if (currentMin >= firstValue)
-                    currentMin = firstValue;
+                currentMin = BSMIN(currentMin, firstValue);
                 *arBegin = currentMin;
 
                 float lastValue = *(float*)plastKey;
-                *arEnd = (*arEnd > lastValue) ? *arEnd : lastValue;
+                *arEnd = BSMAX(*arEnd, lastValue);
             }
         }
         ++countPtr;

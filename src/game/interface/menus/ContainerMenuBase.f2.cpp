@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/ContainerMenuBase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x140b0aa80  game/interface/menus/ContainerMenuBase.cpp:823
 // src: PC_PDB_2019 0x140b0aa80
@@ -51,10 +52,7 @@ void ContainerMenuBase::HandleEvent(const ThumbstickEvent* apEvent)
         if (fabsf(dy) > fContainerMenu_ThumbstickAxisMin_uValue_str)
         {
             float newZoom = nsContainerMenuBase_CurrentZoom - nsContainerMenuBase_FrameTimeDelta * dy * fContainerMenu_ThumbstickToZoomSpeed_uValue_str;
-            if (newZoom > fContainerMenu_MaxZoomDistance_uValue_str)
-                newZoom = fContainerMenu_MaxZoomDistance_uValue_str;
-            else if (newZoom < fContainerMenu_MinZoomDistance_uValue_str)
-                newZoom = fContainerMenu_MinZoomDistance_uValue_str;
+            BSClamp(newZoom, fContainerMenu_MinZoomDistance_uValue_str, fContainerMenu_MaxZoomDistance_uValue_str);
             float realDelta = newZoom - nsContainerMenuBase_CurrentZoom;
             if (fabsf(realDelta) > 0.0f)
             {

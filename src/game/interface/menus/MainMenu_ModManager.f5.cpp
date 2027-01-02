@@ -580,7 +580,7 @@ enum BNetResult {
 };
 class BSUserContent {
 public:
-    enum DLC { NoDLC };
+    enum DLC { UGC_DLC_NONE };
 
     BSUserContent(const BSUserContent&);
     ~BSUserContent();

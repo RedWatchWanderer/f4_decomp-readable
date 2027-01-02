@@ -83,7 +83,7 @@ typedef BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCou
 
 class IFunction : public BSIntrusiveRefCounted {
   public:
-    enum CallResult { Completed, InProgress, Suspended, Retry, Failed };
+    enum CallResult { CR_COMPLETED, CR_SETUPFORVM, CR_INPROGRESS, CR_FAILED_RETRY, CR_FAILED_ABORT };
     virtual ~IFunction();
     virtual const BSFixedString &GetName() const = 0;
     virtual const BSFixedString &GetObjectTypeName() const = 0;
@@ -213,7 +213,7 @@ struct IMemoryPagePolicy {
 namespace Internal {
 class IFuncCallQuery : public BSIntrusiveRefCounted {
   public:
-    enum CallType { Method, Static, PropertyGet, PropertySet };
+    enum CallType { METHOD, STATIC, PROP_GET, PROP_SET };
     virtual ~IFuncCallQuery();
     virtual bool GetFunctionCallInfo(CallType &, TypePtr &, BSFixedString &, Variable &,
                                      BSScrapArray<Variable> &) const = 0;
@@ -233,21 +233,21 @@ class Stack : public BSIntrusiveRefCounted {
     StackFrame *pTop;
     enum State {
         Running,
-        Finished,
-        WaitingOnMemory,
-        WaitingOnLatentFunction,
-        WaitingForCall,
-        WaitingForReturn,
-        WaitingForReturnNoPop,
-        WaitingOnRetry,
-        RetryCall
+        STATE_FINISHED,
+        STATE_WAITING_ON_MEMORY,
+        STATE_WAITING_ON_LATENT_FUNCTION,
+        STATE_WAITING_ON_OTHER_STACK_FOR_CALL,
+        STATE_WAITING_ON_OTHER_STACK_FOR_RETURN,
+        STATE_WAITING_ON_OTHER_STACK_FOR_RETURN_NO_POP,
+        STATE_RETRY_RETURN_NO_POP,
+        STATE_RETRY_CALL
     };
     State eState;
     unsigned eFreezeState;
     Variable kReturnValue;
     unsigned uiStackID;
-    enum StackType { Normal, PropertyInit, Init } eStackType;
-    enum PushResult { Pushed, PushFailed, OutOfMemory };
+    enum StackType { TYPE_NORMAL, TYPE_PROPERTY_INIT, TYPE_INIT_EVENT } eStackType;
+    enum PushResult { PUSH_SUCCESS, PUSH_FAIL, PUSH_WAIT };
     void SetState(State, IVMObjectBindInterface &);
     bool PopFrame();
     PushResult PushFrame(const FunctionPtr &, const TypePtr &, const Variable &, const BSScrapArray<Variable> &);
@@ -341,7 +341,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
     bool fail = false;
     bool unlockOnError = false;
     FunctionCallStatus ecallStatus = FCS_QUEUED;
-    IFuncCallQuery::CallType ecallType = IFuncCallQuery::Method;
+    IFuncCallQuery::CallType ecallType = IFuncCallQuery::METHOD;
     TypePtr pobjType;
     BSFixedString sfuncName;
     Variable kself;
@@ -379,8 +379,8 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                 fail = true;
                 proceed = false;
             } else if (!pself.pPtr->IsConstructed() ||
-                       (!pself.pPtr->IsInitialized() && apStack->eStackType != Stack::PropertyInit &&
-                        apStack->eStackType != Stack::Init)) {
+                       (!pself.pPtr->IsInitialized() && apStack->eStackType != Stack::TYPE_PROPERTY_INIT &&
+                        apStack->eStackType != Stack::TYPE_INIT_EVENT)) {
                 if (apStack->pTop) {
                     Variable kprevSelf;
                     kprevSelf.Assign(apStack->pTop->kSelf);
@@ -391,12 +391,12 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                 if (abInScriptTasklet)
                     QueueFunctionCall(apStack, apQuery);
                 else if (SuspendStack(apStack, apQuery))
-                    apStack->SetState(Stack::WaitingForCall, *this);
+                    apStack->SetState(Stack::STATE_WAITING_ON_OTHER_STACK_FOR_CALL, *this);
                 else
                     fail = true;
                 proceed = false;
             }
-        } else if (ecallType != IFuncCallQuery::Static) {
+        } else if (ecallType != IFuncCallQuery::STATIC) {
             {
                 InstanceError context = {sfuncName, apStack};
                 ErrorLogger &logger = rkErrorLogger;
@@ -429,7 +429,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                         if (abInScriptTasklet)
                             QueueFunctionCall(apStack, apQuery);
                         else if (SuspendStack(apStack, apQuery))
-                            apStack->SetState(Stack::WaitingForCall, *this);
+                            apStack->SetState(Stack::STATE_WAITING_ON_OTHER_STACK_FOR_CALL, *this);
                         else
                             fail = true;
                         proceed = false;
@@ -441,7 +441,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
         if (proceed) {
             FunctionPtr pfunc;
             switch (ecallType) {
-            case IFuncCallQuery::Method: {
+            case IFuncCallQuery::METHOD: {
                 TypePtr pfuncOwningType;
                 if (GetMethod(pobjType, sfuncName, pself.pPtr->sCurrentState, pfuncOwningType, pfunc))
                     kself.FromObject(pself, pfuncOwningType);
@@ -457,7 +457,7 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                 }
                 break;
             }
-            case IFuncCallQuery::Static:
+            case IFuncCallQuery::STATIC:
                 pobjType.pPtr->GetStaticFunction(sfuncName, pfunc, true);
                 if (!pfunc.pPtr) {
                     {
@@ -470,14 +470,14 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                     fail = true;
                 }
                 break;
-            case IFuncCallQuery::PropertyGet:
-            case IFuncCallQuery::PropertySet: {
+            case IFuncCallQuery::PROP_GET:
+            case IFuncCallQuery::PROP_SET: {
                 TypePtr ppropOwningType;
                 PropertyTypeInfo kpropInfo;
                 const char *name = sfuncName.QString();
                 if (GetProperty(pobjType, name, ppropOwningType, kpropInfo)) {
                     kself.FromObject(pself, ppropOwningType);
-                    if (ecallType == IFuncCallQuery::PropertyGet)
+                    if (ecallType == IFuncCallQuery::PROP_GET)
                         kpropInfo.GetGetFunction(pfunc);
                     else
                         kpropInfo.GetSetFunction(pfunc);
@@ -521,14 +521,14 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                             }
                         }
                         Stack::PushResult epushResult = apStack->PushFrame(pfunc, pobjType, kself, kargs);
-                        if (epushResult == Stack::OutOfMemory) {
+                        if (epushResult == Stack::PUSH_WAIT) {
                             if (SuspendStack(apStack, apQuery)) {
-                                apStack->SetState(Stack::WaitingOnMemory, *this);
+                                apStack->SetState(Stack::STATE_WAITING_ON_MEMORY, *this);
                                 if (locked && pself.pPtr)
                                     pself.pPtr->UnlockForRunning(apStack);
                             } else
                                 fail = true;
-                        } else if (epushResult == Stack::PushFailed) {
+                        } else if (epushResult == Stack::PUSH_FAIL) {
                             {
                                 ObjectError context = {pobjType, sfuncName, apStack};
                                 ErrorLogger &logger = rkErrorLogger;
@@ -539,12 +539,12 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                         } else {
                             IFunction::CallResult eresult =
                                 pfunc->Call(StackPtr(apStack), rkErrorLogger, *this, abInScriptTasklet);
-                            if (eresult == IFunction::Retry) {
+                            if (eresult == IFunction::CR_FAILED_RETRY) {
                                 apStack->PopFrame();
                                 if (locked && pself.pPtr)
                                     pself.pPtr->UnlockForRunning(apStack);
                                 if (SuspendStack(apStack, apQuery))
-                                    apStack->SetState(Stack::RetryCall, *this);
+                                    apStack->SetState(Stack::STATE_RETRY_CALL, *this);
                                 else {
                                     {
                                         ObjectError context = {pobjType, sfuncName, apStack};
@@ -554,14 +554,14 @@ VirtualMachine::FunctionCallStatus VirtualMachine::AttemptFunctionCall(Stack *ap
                                     }
                                     fail = true;
                                 }
-                            } else if (eresult == IFunction::Failed) {
+                            } else if (eresult == IFunction::CR_FAILED_ABORT) {
                                 apStack->PopFrame();
                                 fail = true;
-                            } else if (eresult == IFunction::Completed) {
+                            } else if (eresult == IFunction::CR_COMPLETED) {
                                 if (AttemptFunctionReturn(apStack, true, abInScriptTasklet))
                                     ecallStatus = FCS_RETURNED;
                             } else {
-                                ecallStatus = eresult == IFunction::InProgress ? Running : FCS_QUEUED;
+                                ecallStatus = eresult == IFunction::CR_SETUPFORVM ? Running : FCS_QUEUED;
                             }
                         }
                     } else {

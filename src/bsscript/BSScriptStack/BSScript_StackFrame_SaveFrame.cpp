@@ -4,6 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 // Papyrus stack frame save: writes the frame size and flags, the owning function's identity (or its
 // unlinked body), the instruction pointer, self, and every frame variable from the stack's pages.
@@ -13,7 +14,6 @@ int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFor
 
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess = 0 };
     struct StreamBuffer
     {
         char pad00[0x10];
@@ -38,7 +38,7 @@ public:
         if (UseStreamBuffer && upStreamBuffer)
         {
             eResult = PrepareStreamBuffer(sizeof(aValue));
-            if (eResult == BSStorageDefs::kSuccess)
+            if (eResult == BSStorageDefs::NONE)
             {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
                 *reinterpret_cast<T*>(pBuffer->pHead) = aValue;
@@ -120,7 +120,7 @@ namespace BSScript
     class IFunction
     {
     public:
-        enum FunctionType { kNormal = 0 };
+        enum FunctionType { FT_NORMAL = 0 };
 
         virtual ~IFunction();
         virtual const BSFixedString& GetName() const = 0;
@@ -274,22 +274,22 @@ bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInt
 {
     char serrorText[1024];
 
-    bool bretVal = arkStorage.WriteInl<unsigned int>(uiSize) == BSStorageDefs::kSuccess;
+    bool bretVal = arkStorage.WriteInl<unsigned int>(uiSize) == BSStorageDefs::NONE;
     bool bisStatic = pOwningFunction->GetIsStatic();
     unsigned char ucflags = 0;
     if (bisStatic)
         ucflags |= 1;
     if (bInstructionsValid)
         ucflags |= 2;
-    bretVal = bretVal && arkStorage.WriteInl<unsigned char>(ucflags) == BSStorageDefs::kSuccess
-        && arkStorage.WriteInl<unsigned char>(static_cast<unsigned char>(pOwningFunction->GetFunctionType())) == BSStorageDefs::kSuccess;
+    bretVal = bretVal && arkStorage.WriteInl<unsigned char>(ucflags) == BSStorageDefs::NONE
+        && arkStorage.WriteInl<unsigned char>(static_cast<unsigned char>(pOwningFunction->GetFunctionType())) == BSStorageDefs::NONE;
 
     const Internal::WritableStringTable& kTable = akSaveLoadInterface.GetWritableStringTable();
     bretVal = bretVal && kTable.WriteString(arkStorage, pOwningObjectType->sName)
         && kTable.WriteString(arkStorage, pOwningFunction->GetObjectTypeName())
         && kTable.WriteString(arkStorage, pOwningFunction->GetName());
 
-    if (!bisStatic && pOwningFunction->GetFunctionType() == IFunction::kNormal)
+    if (!bisStatic && pOwningFunction->GetFunctionType() == IFunction::FT_NORMAL)
         bretVal = bretVal && kTable.WriteString(arkStorage, pOwningFunction->GetStateName());
 
     if (bretVal)
@@ -297,15 +297,15 @@ bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInt
         UnlinkedTypes::Function kunlinkedFunction;
         bretVal = BuildUnlinkedFunction(pOwningFunction, pOwningObjectType, akVM, kunlinkedFunction);
         if (bretVal)
-            bretVal = arkStorage.WriteInl<unsigned char>(3) == BSStorageDefs::kSuccess
-                && arkStorage.Write<unsigned char>(9) == BSStorageDefs::kSuccess
+            bretVal = arkStorage.WriteInl<unsigned char>(3) == BSStorageDefs::NONE
+                && arkStorage.Write<unsigned char>(9) == BSStorageDefs::NONE
                 && kunlinkedFunction.WriteToStorage(kTable, arkStorage);
     }
 
     unsigned int uiinstructionNumber = uiIP;
     if (!pOwningFunction->GetIsNative())
         uiinstructionNumber = static_cast<Internal::ScriptFunction*>(pOwningFunction.pPtr)->kInstructions.GetInstructionNumberForOffset(uiIP);
-    bretVal = bretVal && arkStorage.WriteInl<unsigned int>(uiinstructionNumber) == BSStorageDefs::kSuccess
+    bretVal = bretVal && arkStorage.WriteInl<unsigned int>(uiinstructionNumber) == BSStorageDefs::NONE
         && kSelf.WriteVariable(arkStorage, akSaveLoadInterface);
 
     unsigned int uiPageHint = rkParent.GetPageForFrame(this);

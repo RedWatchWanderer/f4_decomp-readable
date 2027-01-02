@@ -62,6 +62,7 @@
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424d6c20  bspathfinding/BSDynamicNavmesh.cpp:758
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -776,13 +777,11 @@ void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<Nav
                 BSNavmeshObstacleData* pLast = spLast;
                 if (kMin.x >= pLast->BoxMin.x)
                     kMin.x = pLast->BoxMin.x;
-                if (kMin.y >= pLast->BoxMin.y)
-                    kMin.y = pLast->BoxMin.y;
+                kMin.y = BSMIN(kMin.y, pLast->BoxMin.y);
                 kMin.z = pLast->BoxMin.z;
                 if (kMax.x <= pLast->BoxMax.x)
                     kMax.x = pLast->BoxMax.x;
-                if (kMax.y <= pLast->BoxMax.y)
-                    kMax.y = pLast->BoxMax.y;
+                kMax.y = BSMAX(kMax.y, pLast->BoxMax.y);
                 kMax.z = pLast->BoxMax.z;
                 pLast->BoxMin = kMin;
                 pLast->BoxMax = kMax;

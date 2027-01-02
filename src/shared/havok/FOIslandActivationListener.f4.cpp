@@ -9,6 +9,7 @@
 #include "hknpCollisionTypes.h"
 #include "NiRefObject.h"
 #include "types/ExtraDataList.h"
+#include "ENUM_FORM_ID.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/hknpEvent.h"

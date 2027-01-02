@@ -197,7 +197,7 @@ public:
 class BGSTerrainManager {
 public:
     enum UPDATE_TYPE {
-        UPDATE_LOAD = 2
+        FULL = 2
     };
     void Update(const NiPoint3& arPos, const UPDATE_TYPE& arType, bool abUnk);
 };
@@ -214,10 +214,6 @@ struct CameraHolder {
     Block40 unk0c0;
     Block40 unk100;
     NiAVObject* pCameraRoot;     // 0x140
-};
-
-enum IO_TASK_PRIORITY {
-    IO_PRIORITY_LOADGAME = 5
 };
 
 class IOManager {
@@ -825,10 +821,10 @@ void BGSSaveLoadManager::EndLoadGame()
     TESWorldSpace* pworldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
     if (pworldSpace) {
         TESObjectCELL::SkipVisibleDistantFadeForLoadedCells();
-        pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::UPDATE_LOAD, false);
+        pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::FULL, false);
         tes->UpdateCurrentGridCell(pPlayer->data.Location, true, 0);
     }
-    pIOManager->LoadQueuedPriority(IO_PRIORITY_LOADGAME);
+    pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);
     tes->HideLoadingMenu(TESObjectREFR_GetCurrentLocation(pPlayer), false, -1.0f, false);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->RebuildActorsCloseToPlayer();
     pSaveLoadGame->uiFlags &= ~0x40u;

@@ -359,8 +359,6 @@ public:
     virtual IMovementMotionDrivenControl* GetInterface(const Unknown_InterfaceID& arID);
 };
 
-
-
 // A part of a movement controller.  src: PC_PDB_2019 MovementAgent
 class MovementAgent : public BSIntrusiveRefCounted {
 public:
@@ -753,52 +751,6 @@ extern "C" bool BSPathingStreamWrite_Write_NiPoint3(BSPathingStreamWrite_Write_N
     return true;
 }
 
-// @f4 0x140281960  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAnimationDriven {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
-// vtable of AutoRegisterCreator<MovementHandlerAgentAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterCreator_vftable_MovementHandlerAgentAnimationDriven;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<MovementHandlerAgentAnimationDriven, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the MovementAgent
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_MovementHandlerAgentAnimationDriven(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_MovementHandlerAgentAnimationDriven;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentAnimationDriven
-
-// @f4 0x1402819b0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnimationDriven {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-extern const void* const AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_MovementAgent();
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
-// (constructor): registers the creator under its key with the MovementAgent factory manager.
-const void** AutoRegisterFactory_MovementHandlerAgentAnimationDriven(const void** creator, const BSFixedString& aIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_MovementHandlerAgentAnimationDriven;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementAgent()) + 8, aIdentifier, &self);
-    return creator;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentAnimationDriven
-
 // @f4 0x140281a00  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentAnimationDriven {
 // Vtables stored into the object during construction.
@@ -1151,7 +1103,6 @@ public:
     virtual ~MovementHandlerAgentAnimationDriven();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1343,20 +1294,6 @@ void BSTScatterTableKernel_ConstructEntry_MovementAgent(ChainTarget* apEntry, vo
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MovementAgent
 
-// @f4 0x1402822b0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_MovementHandlerAgentAnimationDriven(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
-
 // @f4 0x1402822d0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_MovementAgent {
 void BSFixedString_dtor(void*);
@@ -1484,7 +1421,6 @@ void* MovementVector_QEulerAngles(void* self) { return self; }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
 extern char BSTScatterTableKernel_deadbeef_MovementAgent;
 
@@ -1507,7 +1443,6 @@ public:
     Entry staticEntries[N];             // 20
     Entry* pEntries;                    // 620 (N = 64)
 };
-
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<MovementAgent>, 64, BSTSingletonImplicit> FactoryInstance;
 

@@ -33,7 +33,7 @@ public:
 } // namespace Internal
 class ErrorLogger {
 public:
-  enum Severity { kInfo, kWarning, kError, kFatal };
+  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL };
 
 private:
   void PostCachedError(const ICachedErrorMessage &aErrorFunctor, Severity aeSeverity);
@@ -124,7 +124,7 @@ bool GameVM::LoadDelayFunctorQueue(
       arDataValid = arDataValid && functorValid;
       {
         BSScript::Internal::CachedErrorMessageImpl<const char *> kMessage("Failed to load delayed functor - call will be aborted");
-        kLogger.PostCachedError(kMessage, BSScript::ErrorLogger::kError);
+        kLogger.PostCachedError(kMessage, BSScript::ErrorLogger::ERR_ERROR);
       }
       if (spfunctor.pPtr->IsLatent()) {
         unsigned uiLatentID = spfunctor.pPtr->uiStackID;

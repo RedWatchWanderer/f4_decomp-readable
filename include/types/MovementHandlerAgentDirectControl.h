@@ -14,6 +14,7 @@ class NiPoint3;
 class MovementHandlerAgentDirectControl : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentDirectControl();
     virtual ~MovementHandlerAgentDirectControl();
     static const BSFixedString &QClassAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);

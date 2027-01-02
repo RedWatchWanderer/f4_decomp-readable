@@ -242,51 +242,59 @@ template <class TTraits>
 template <class TFunctor>
 bool BSTScatterTableKernel<TTraits>::SetAt(EntryType* apTable, unsigned int auiHashValue, const KeyType& aKey, const ValueType& aValue, TFunctor& arPreviousValueHandler)
 {
-    if (!apTable)
-        return false;
-
-    EntryType* pBucket = apTable + HashToIndex(auiHashValue);
-    if (!pBucket->pNext)
+    bool result = false;
+    if (apTable)
     {
-        new (pBucket) EntryType(aKey, aValue, pTerminator);
-        --uiFree;
-        return true;
-    }
-
-    EntryType* pCurr = pBucket;
-    do
-    {
-        if (pCurr->QKey() == aKey)
+        EntryType* head = apTable + HashToIndex(auiHashValue);
+        if (!head->pNext)
         {
-            arPreviousValueHandler(pCurr->QValue());
-            pCurr->QValue() = aValue;
-            return true;
+            new (head) EntryType(aKey, aValue, pTerminator);
+            --uiFree;
+            result = true;
         }
-        pCurr = pCurr->pNext;
-    } while (pCurr != pTerminator);
-
-    EntryType* pFree = GetNewEntry(apTable);
-    if (!pFree)
-        return false;
-
-    EntryType* pHome = apTable + HashToIndex(this->Hash(pBucket->QKey()));
-    if (pBucket == pHome)
-    {
-        new (pFree) EntryType(aKey, aValue, pBucket->pNext);
-        pBucket->pNext = pFree;
+        else
+        {
+            EntryType* entry = head;
+            do
+            {
+                if (entry->QKey() == aKey)
+                {
+                    arPreviousValueHandler(entry->QValue());
+                    entry->QValue() = aValue;
+                    result = true;
+                }
+                else
+                {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != pTerminator);
+            if (!result)
+            {
+                entry = GetNewEntry(apTable);
+                if (entry)
+                {
+                    EntryType* home = apTable + HashToIndex(this->Hash(head->QKey()));
+                    if (head == home)
+                    {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        new (entry) EntryType(aKey, aValue, head->pNext);
+                        head->pNext = entry;
+                    }
+                    else
+                    {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(EntryType), head, sizeof(EntryType));
+                        home->pNext = entry;
+                        new (head) EntryType(aKey, aValue, pTerminator);
+                    }
+                    result = true;
+                }
+            }
+        }
     }
-    else
-    {
-        EntryType* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-
-        memcpy_s(pFree, sizeof(EntryType), pBucket, sizeof(EntryType));
-        pPrev->pNext = pFree;
-
-        new (pBucket) EntryType(aKey, aValue, pTerminator);
-    }
-    return true;
+    return result;
 }
 
 template <class TTraits>

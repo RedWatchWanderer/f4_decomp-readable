@@ -971,7 +971,7 @@ enum SEX
     SEX_NONE = -1,   // src: reasoned name
     SEX_MALE = 0,    // src: reasoned name
     SEX_FEMALE = 1,  // src: reasoned name
-    SEX_TOTAL = 2    // src: reasoned name
+    SEX_COUNT = 2    // src: reasoned name
 };
 
 namespace BSResource {
@@ -1003,7 +1003,7 @@ const char* BSFaceGenUtils::GetAsNearestDetailDDSFile(char* apDest, SEX aeSex, u
     const char* presult = 0;
     BSResource::ID scratchID = { 0, 0, 0 };
     char sexChar = 'M';
-    if (apModel && auiAge <= 100 && aeSex < SEX_TOTAL && aeSex != SEX_NONE) {
+    if (apModel && auiAge <= 100 && aeSex < SEX_COUNT && aeSex != SEX_NONE) {
         char porigFilename[260];
         strcpy_s(porigFilename, sizeof(porigFilename), apModel);
         char* pextension = strrchr(porigFilename, '.');
@@ -7573,41 +7573,14 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
 }   // namespace ns_FR2MatrixVTC_float_operator_assign
 
 // @f4 0x1406930d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace BSTextureArray {
-struct StaticTextureIndexed {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSTextureArray { class StaticTextureIndexed : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign
+template NiPointer<ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign::BSTextureArray::StaticTextureIndexed>&
+    NiPointer<ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign::BSTextureArray::StaticTextureIndexed>::operator=(
+        ns_NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign::BSTextureArray::StaticTextureIndexed*);
 
-struct RefCell42a {
-    BSTextureArray::StaticTextureIndexed* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCell42a* self, BSTextureArray::StaticTextureIndexed* apObject)
-{
-    BSTextureArray::StaticTextureIndexed* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140693120  facegen/matrixvt.hpp:232
 namespace ns_FR2MatrixVTC_float_operator_eq {

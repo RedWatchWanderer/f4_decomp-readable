@@ -272,8 +272,8 @@ unsigned int BSTArray_Add_HUDExplosiveIndicatorData(void* arData, ExplosiveIndic
 
 enum ForEachResult
 {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 
@@ -291,14 +291,14 @@ struct ExplosiveIndicatorCollector
 ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRef) const
 {
     if (!apRef || !apRef->IsGrenadeProjectile())
-        return kContinue;
+        return Continue;
     const Projectile* pProjectile = static_cast<const Projectile*>(apRef);
     if (pProjectile->IsDestroyed() || pProjectile->IsDisarmed())
-        return kContinue;
+        return Continue;
 
     float timer = pProjectile->GetProjectileBase()->GetExplosion() == 0 ? 0.0f : pProjectile->GetExplosionTimer();
     if (!(timer > 0.0f) || timer >= FLT_MAX)
-        return kContinue;
+        return Continue;
 
     __m128 kDelta = _mm_sub_ps(_mm_load_ps(&pProjectile->GetLocation().x), _mm_load_ps(&kPlayerPos.x));
     float fX = kDelta.m128_f32[0];
@@ -307,13 +307,13 @@ ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRe
     float distSquared = fX * fX + fY * fY + fZ * fZ;
     float range = pProjectile->GetProjectileBase()->GetExplosion()->GetRadius() + fExtraRadius;
     if (distSquared > range * range)
-        return kContinue;
+        return Continue;
 
     float theta = 0.0f;
     if (distSquared != 0.0f)
         theta = -atan2f(fY, fX) - fPlayerHeading;
     BSTArray_Add_HUDExplosiveIndicatorData(kIndicators, pProjectile->IsMine() ? EIT_Grenade : EIT_Explosive, distSquared, theta);
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_HUDExplosivesDataModel_lambda_e0dea8c4_operator_call
 

@@ -10,6 +10,7 @@ class BSPathingLocation;
 class PathingDoor : public BSPathingDoor
 {
 public:
+    PathingDoor();
     virtual ~PathingDoor();
     static unsigned int GetClassType();
     virtual unsigned int GetType() const;

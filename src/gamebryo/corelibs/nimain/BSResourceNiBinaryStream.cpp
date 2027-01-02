@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "enums/BSResource.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b93740  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:62
 namespace ns_BSResourceNiBinaryStream_ctor_char {
@@ -1130,7 +1131,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::
                         uiPosInStream += buffered.size;
                         uiEndPosInStream = uiPosInStream;
                     }
-                    uiread = uiavail < auiBytes ? uiavail : auiBytes;
+                    uiread = BSMIN(uiavail, auiBytes);
                 }
             } while (result == kNone);
         }
@@ -1212,7 +1213,7 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
             if (!uiremain)
                 break;
             if (available) {
-                uiwrite = available < uiremain ? available : uiremain;
+                uiwrite = BSMIN(available, uiremain);
                 memcpy_s(dest, static_cast<uint32_t>(available), psrc, uiwrite);
                 position += uiwrite;
                 psrc += uiwrite;

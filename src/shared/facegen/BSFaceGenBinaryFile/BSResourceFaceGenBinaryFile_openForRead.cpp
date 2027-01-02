@@ -1,9 +1,11 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "NewOverloads.h"
 #include <string>
 #include <vector>
 #include "BSFixedString.h"
+#include "enums/FutErrorCodeE.h"
 
 namespace BSResource {
 class Stream {
@@ -48,9 +50,6 @@ public:
     unsigned __int64 unk28;
 };
 
-enum FutErrorCodeE {
-    FUT_ERR_NONE = 0
-};
 
 void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);
 

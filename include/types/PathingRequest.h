@@ -10,6 +10,7 @@ class BSPathingStreamWrite;
 class PathingRequest : public BSPathingRequest
 {
 public:
+    PathingRequest();
     virtual ~PathingRequest();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

@@ -1,5 +1,8 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleTask in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -24,6 +27,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140766510  bsmain/BSModelDB.h:365
 // Capture object for the obstacle-task navigation-mesh operation lambda.
@@ -806,38 +811,13 @@ void ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation_dtor()
 // @f4 0x1407679d0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSNavmesh {
+struct BSNavmesh : public BSIntrusiveRefCounted {
     virtual ~BSNavmesh();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSNavmesh {
-    BSNavmesh* pPtr;
-
-    BSTSmartPointer_BSNavmesh* BSTSmartPointer_operator_assign_NavMeshObstacleTask(const BSTSmartPointer_BSNavmesh& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_operator_assign_NavMeshObstacleTask(const BSTSmartPointer_BSNavmesh& aRhs)
-{
-    BSNavmesh* newObject = aRhs.pPtr;
-    BSNavmesh* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask::BSNavmesh, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask::BSNavmesh, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleTask::BSNavmesh, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140767a40
 void ObstacleTaskData_dtor(void*, int);

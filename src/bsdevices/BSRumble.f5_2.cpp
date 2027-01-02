@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b264a0  bsdevices/BSRumble.cpp:234
 template <class TElement, class TArrayAllocator = BSTArrayHeapAllocator>
@@ -166,8 +167,7 @@ void Update(float afElapsedTime)
 
 	for (Continuous& rContinuous : BigMotorContinuousA)
 	{
-		if (fbigRumble <= rContinuous.fIntensity)
-			fbigRumble = rContinuous.fIntensity;
+		fbigRumble = BSMAX(fbigRumble, rContinuous.fIntensity);
 	}
 
 	BSTArray<Timed, BSTArrayHeapAllocator>::iterator itTimed = BigMotorDiscreteA.begin();
@@ -188,8 +188,7 @@ void Update(float afElapsedTime)
 
 	for (Continuous& rContinuous : SmallMotorContinuousA)
 	{
-		if (fsmallRumble <= rContinuous.fIntensity)
-			fsmallRumble = rContinuous.fIntensity;
+		fsmallRumble = BSMAX(fsmallRumble, rContinuous.fIntensity);
 	}
 
 	BSTArray<Timed, BSTArrayHeapAllocator>::iterator itTimedSmall = SmallMotorDiscreteA.begin();

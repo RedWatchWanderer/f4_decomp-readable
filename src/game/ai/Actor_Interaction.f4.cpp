@@ -369,7 +369,7 @@ public:
             const unsigned int uiEntryAge = arHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             arSmartPointer = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiEntryAge) || arSmartPointer->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (arSmartPointer->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 arHandle = 0;
                 arSmartPointer = 0;

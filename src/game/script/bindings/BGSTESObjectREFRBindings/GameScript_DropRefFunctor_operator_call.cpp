@@ -24,10 +24,10 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo = 0,
-            kWarning,
-            kError,
-            kFatal
+            ERR_INFO = 0,
+            ERR_WARNING,
+            ERR_ERROR,
+            ERR_FATAL
         };
     };
 
@@ -115,7 +115,7 @@ namespace BSScript
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
+template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
 public:
@@ -217,12 +217,12 @@ BSScript::Variable GameScript::DropRefFunctor::operator()()
         }
         else
         {
-            LogFormError(prefOrContainerForm, "is not a reference and so cannot be dropped as one", pVM, uiStackID, BSScript::ErrorLogger::kError);
+            LogFormError(prefOrContainerForm, "is not a reference and so cannot be dropped as one", pVM, uiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
     {
-        pVM->TraceStack("Cannot drop a None item from a container", uiStackID, BSScript::ErrorLogger::kError);
+        pVM->TraceStack("Cannot drop a None item from a container", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))

@@ -164,8 +164,8 @@ static __forceinline DirectX::XMVECTOR Normalize3(DirectX::FXMVECTOR aV) {
 class BSLightingShader {
 protected:
     enum Space {
-        WORLD_SPACE = 0,
-        MODEL_SPACE = 1,
+        WORLDSPACE = 0,
+        MODELSPACE = 1,
         VIEW_SPACE = 2
     };
 
@@ -208,7 +208,7 @@ void BSLightingShader::GeometrySetupConstantDirectionalLight(
 
     float* pDirection = GetPSConstant(apPerGeometryPS, 2);
     XMVECTOR vDir = XMVectorNegate(XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&GetWorldDirection(pNiLight))));
-    if (aeSpace == MODEL_SPACE) {
+    if (aeSpace == MODELSPACE) {
         XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(pDirection), Normalize3(XMVector3TransformNormal(vDir, aInvworld)));
     } else {
         XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(pDirection), Normalize3(vDir));

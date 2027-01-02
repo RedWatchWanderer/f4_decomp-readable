@@ -90,7 +90,6 @@ struct BGSOpenCloseForm {
   static bool IsOpenCloseForm(TESForm *);
   static bool SetOpenState(TESObjectREFR *, bool, bool);
 };
-enum OBJECT_ACTION { OPEN_BY_DEFAULT = 8 };
 class ExtraDataList {
 public:
   bool GetAction(OBJECT_ACTION) const;
@@ -256,7 +255,7 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
       success = true;
       if (BGSOpenCloseForm::IsOpenCloseForm(data.pObjectReference) &&
           !GetBit(pSaveLoadGame->iGlobalFlags, 1)) {
-        spExtraList.pPtr->GetAction(OPEN_BY_DEFAULT);
+        spExtraList.pPtr->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT);
         bool bopenByDefault = TESObjectREFR_GetOriginalOpenByDefaultState(this);
         bool bopen = bopenByDefault != HasOpenStateChange();
         bool snapInitial = Get3D() && GetBit(sInGameFormFlags, 2) &&

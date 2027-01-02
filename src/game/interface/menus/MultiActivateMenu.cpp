@@ -148,9 +148,7 @@ bool MultiActivateMenu_lambda_4b841932_operator_call(const void*, Asset* const& 
 // @f4 0x140b7abf0  game/interface/menus/MultiActivateMenu.cpp:119
 namespace ns_MultiActivateManager_ProcessEvent_MenuOpenCloseEvent {
 
-
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // the UI singleton (modding community: UI::GetSingleton)
-
 
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;  // the UI message queue (modding community: UIMessageQueue::GetSingleton)
 
@@ -220,7 +218,6 @@ namespace ns_MultiActivateManager_ButtonInfo_ctor_BUTTON_INDEX {
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
-
 
 // The empty string.  src: reasoned (.rdata)
 
@@ -421,7 +418,6 @@ enum UI_MESSAGE_RESULTS {
     UIMR_HANDLED = 0,
 };
 
-
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
 class UIMessage {
 public:
@@ -568,8 +564,6 @@ public:
     int x;
     int y;
 };
-
-
 
 extern SettingT<INISettingCollection> bUseDialogueCursor;
 extern SettingT<INISettingCollection> fDialogueScreenDivider;
@@ -901,7 +895,6 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateM
 namespace ns_BSTArray_CopyTo_MultiActivateManager {
 // src: PC_PDB_2019 0x140b7c270
 
-
 template <class CharT, int N, class Policy>
 class BSStringT : public Policy {
 public:
@@ -1036,18 +1029,6 @@ void BSTGlobalEvent_Notify_MultiActivateUseRolloverEvent(void* arEvent)
 }
 }   // namespace ns_BSTGlobalEvent_Notify_MultiActivateUseRolloverEvent
 
-// @f4 0x140b7c5b0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BGSEntryPointFunctionDataActivateChoice {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_BGSEntryPointFunctionDataActivateChoice(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_BGSEntryPointFunctionDataActivateChoice
-
 // @f4 0x140b7c5e0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_IMultiActivateUser {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -1156,8 +1137,6 @@ enum MultiActivateRolloverMode
 class MultiActivateUseRolloverEvent
 {
 };
-
-
 
 // src: PC_PDB_2019 (BSTEventSource<T>, reduced)
 template <class T>
@@ -1754,6 +1733,11 @@ CompanionListener* CompanionListener_scalar_deleting_dtor(CompanionListener* apT
 
 // @f4 0x140b7d1d0
 namespace ns_IMultiActivateUser_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 // src: RTTI (.?AVIMultiActivateUser@@)
 class IMultiActivateUser : public BSIntrusiveRefCounted {
 public:
@@ -1766,7 +1750,10 @@ void* ScalarDeletingDestructor(IMultiActivateUser* object, unsigned int flags)
 {
     object->IMultiActivateUser::~IMultiActivateUser();
     if (flags & 1) {
-        operator delete(object);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
     }
     return object;
 }
@@ -1962,7 +1949,6 @@ void BSTValueEventSource_MultiActivateUseRolloverEvent::LockedReset() {
 namespace ns_BSTArray_ConstructDefaultItems_MultiActivateManager {
 // src: reasoned name (BSTSmallArray construct-range shape): default-constructs count 32-byte records starting at
 // index: an empty string (data/size cleared, then set to ""), no pointer, value 4, flag set.
-
 
 struct BSStringT_char_1;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* string, const char* text, uint32_t length) throw();   // Set

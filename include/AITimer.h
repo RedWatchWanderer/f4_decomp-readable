@@ -6,12 +6,18 @@
 // out (call a method you need through its FUN_<address> name).
 #pragma once
 #include "f4_common.h"
+#if defined(AITIMER_SPECIAL_MEMBERS)
+#include <float.h>
+#endif
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class AITimer
 {
 public:
+#if defined(AITIMER_SPECIAL_MEMBERS)
+    AITimer() : fStartTime(-FLT_MAX), fTargetTime(-FLT_MAX) {}   // opt-in: the constructor of the original type record, a timer that is not set
+#endif
     float fStartTime;    // 0x0
     float fTargetTime;   // 0x4
 

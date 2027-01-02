@@ -958,7 +958,7 @@ template<class T, class Owner> struct NiTFlags
 template<class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {};
 class TESQuest;
-enum SCENE_PROGRESSION_TYPE { SCENE_PROGRESSION_PAUSE = 1, Progression2 = 2 };
+enum SCENE_PROGRESSION_TYPE { SCENE_PROGRESSION_PAUSE = 1, SCENE_PROGRESSION_END = 2 };
 enum ACTOR_ACTION_TYPE { ACTOR_ACTION_COMBAT = 1, ACTOR_ACTION_PLAYER_DIALOGUE, ACTOR_ACTION_OBSERVE_COMBAT };
 
 class BGSScene;
@@ -1044,7 +1044,7 @@ void BGSScene::EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abAct
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SpeakerShutMenu(spspeaker, this, true);
         }
         break;
-    case Progression2:
+    case SCENE_PROGRESSION_END:
         if (!abActionDone)
             m_uFlags.flags |= 0x100000;
         break;
@@ -1376,8 +1376,8 @@ public:
       ptr->Release();
   }
   void Set(T *const &value) throw() {
-    T *old = ptr;
-    if (old != value) {
+    if (ptr != value) {
+      T* old = ptr;
       if (value)
         _InterlockedIncrement(&value->refCount);
       ptr = value;
@@ -3095,8 +3095,7 @@ public:
     virtual void DeleteThis();
     volatile long refCount;
     void DecRef() {
-        unsigned count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff)) DeleteThis();
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis();
     }
 };
 class TESForm {
@@ -3146,14 +3145,14 @@ public:
       m_pObject->DecRef();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->DecRef();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->DecRef();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -3169,20 +3168,26 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
-      NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
-        out.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+        NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 struct AliasReference : NiPointer<TESObjectREFR> {

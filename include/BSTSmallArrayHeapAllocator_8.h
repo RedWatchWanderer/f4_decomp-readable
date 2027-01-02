@@ -5,6 +5,9 @@
 #pragma once
 #include "f4_common.h"
 
+#if defined(BSTSMALLARRAY_SPECIAL_MEMBERS)
+#include "BSTSmallArrayHeapAllocator.h"
+#else
 template<int V0> class BSTSmallArrayHeapAllocator;
 
 // bscore/bstsmallarray.h:92  (size 0x10)
@@ -13,3 +16,4 @@ template<> class BSTSmallArrayHeapAllocator<8>
 public:
     __declspec(align(8)) unsigned char ExtendedBuffer[0x10];   // 0x0: unnamed type in the PDB (no record); its bytes up to the next field
 };
+#endif

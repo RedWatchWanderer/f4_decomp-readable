@@ -16,6 +16,7 @@ class BSFixedString;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing
 {
 public:
+    MovementAgentPathFollowerVirtual();
     // src: PC_PDB_2019
     enum PATH_FOLLOWER_STATE
     {

@@ -36,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x14147a360  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -3944,37 +3945,21 @@ void* std_Func_impl_Target_type_lambda_a3690e09()
 }
 
 // @f4 0x14147f4e0  VC/functional:516
-namespace ns_std_Func_class_Tidy_DistanceEventData {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DistanceEventData(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
+}
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+class TESObjectREFR;
+namespace GameScript {
+    namespace Internal {
+        class DistanceEventData {
+        public:
+            enum EventType : int;
+        };
     }
 }
-}   // namespace ns_std_Func_class_Tidy_DistanceEventData
+template void std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,TESObjectREFR *,TESObjectREFR *,float,enum GameScript::Internal::DistanceEventData::EventType,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14147f510  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_DistanceEventData {

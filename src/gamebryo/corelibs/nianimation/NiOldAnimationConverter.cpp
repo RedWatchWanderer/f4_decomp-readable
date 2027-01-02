@@ -7,6 +7,7 @@
 #include "types/NiFloatKey.h"
 #include "types/NiPosKey.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
 // Same code as 0x140043a30 (matched). Original: NiOldAnimationConverter::Convert
@@ -146,54 +147,22 @@ RefObject** NiPointer_NiTransformController_ctor(RefObject** slot, RefObject* ap
 }
 
 // @f4 0x141c30c20  gamebryo/corelibs/nimain/nismartpointer.h:119
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+namespace ns_NiPointer_NiTransformController_dtor {
+// Only the counted base of the class matters here.
+class NiTransformController : public NiRefObject {};
+}   // namespace ns_NiPointer_NiTransformController_dtor
+template NiPointer<ns_NiPointer_NiTransformController_dtor::NiTransformController>::~NiPointer();
 
-void NiPointer_NiTransformController_dtor(RefCounted** apObject)
-{
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
 
 // @f4 0x141c30c40  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiTransformController {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_NiTransformController_operator_assign {
+// Only the counted base of the class matters here.
+class NiTransformController : public NiRefObject {};
+}   // namespace ns_NiPointer_NiTransformController_operator_assign
+template NiPointer<ns_NiPointer_NiTransformController_operator_assign::NiTransformController>&
+    NiPointer<ns_NiPointer_NiTransformController_operator_assign::NiTransformController>::operator=(
+        ns_NiPointer_NiTransformController_operator_assign::NiTransformController*);
 
-struct RefCell42a {
-    NiTransformController* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, NiTransformController* apObject)
-{
-    NiTransformController* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c30f30  gamebryo/corelibs/nianimation/NiFloatInterpolator.inl:61
 namespace ns_NiFloatInterpolator_SetKeys {

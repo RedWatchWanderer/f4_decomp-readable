@@ -11,6 +11,7 @@ class BSPathingStreamWrite;
 class PathingRequestOptimalLocation : public PathingRequest
 {
 public:
+    PathingRequestOptimalLocation();
     virtual ~PathingRequestOptimalLocation();
     void SetMinDistance(float);
     void SetMaxDistance(float);

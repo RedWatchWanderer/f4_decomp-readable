@@ -25,6 +25,7 @@ class NiPoint3;
 class BGSProcedureRangeExecState : public BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>, public BSTEventSink<MovementMessageUpdateRequestImmediate>
 {
 public:
+    BGSProcedureRangeExecState();
     // src: PC_PDB_2019
     enum RANGE_STATE
     {

@@ -3,12 +3,12 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "enums/PROCESS_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;    // the null handle bits
 
-enum PROCESS_TYPE { kHigh = 0, kMiddleHigh = 1, kMiddleLow = 2, kLow = 3 };
 
 // src: PC_PDB_2019 (class key); only what this function needs
 class AIProcess {

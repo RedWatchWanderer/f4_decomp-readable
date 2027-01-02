@@ -1,3 +1,4 @@
+#define _VARIADIC_MAX 10
 // Functions of bsplatform/BSCoreServicesManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -15,6 +16,7 @@
 #include "shared/CallbackMove.h"
 #include "shared/DeleterPtrStub.h"
 #include "BSFixedString.h"
+#include <functional>
 
 // @f4 0x1425dc180  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_CMS {
@@ -428,7 +430,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSExternalServerStatusInfo {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -2081,19 +2083,11 @@ void std_Func_impl_Do_call_lambda_d63480f7(Captures* captures, const int* code, 
 }
 
 // @f4 0x1425dd990  VC/functional:516
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_BSExternalServerStatusInfo();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_BSExternalServerStatusInfo()
-{
-    return _Impl == 0;
+namespace BSPlatform {
+    enum BNetResult : int;
+    struct BSExternalServerStatusInfo;
 }
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425dd9a0  VC/xrefwrap:326
 void* std_Callable_base_lambda_b868380e_0_Get_BSCoreServicesManager(void* value)

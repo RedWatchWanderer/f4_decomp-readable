@@ -302,7 +302,7 @@ template <class Data, class Link, int N> class AStarSearch : public AStarSearchB
 };
 
 namespace BSPathing {
-enum DOOR_LOCK_DISPOSITION { SkipLockedDoors, IgnoreDoorLocks, PenalizeLockedDoors };
+enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_NORMAL, DOOR_LOCK_DISPOSITION_IGNORELOCKS, DOOR_LOCK_DISPOSITION_LOCKS_ARE_MINIMAL_USE };
 }
 
 class BSNavmeshInfoSearch : public AStarSearch<const BSNavmeshInfo *, BSTSmartPointer<BSPathingDoor>, 22> {
@@ -361,7 +361,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
         }
     }
 
-    if (pActorLockData || DoorLockDisposition == BSPathing::IgnoreDoorLocks) {
+    if (pActorLockData || DoorLockDisposition == BSPathing::DOOR_LOCK_DISPOSITION_IGNORELOCKS) {
         unsigned short usDoorCount = pInfo->usConnectedDoorCount;
         for (unsigned short i = 0; i < usDoorCount; ++i) {
             BSTSmartPointer<BSPathingDoor> spdoorToCheck(pInfo->pConnectedDoorsA[i]);
@@ -375,9 +375,9 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
                 if (spLockedDoor) {
                     if (!pActorLockData->CanTraverse(spLockedDoor)) {
                         switch (DoorLockDisposition) {
-                        case BSPathing::SkipLockedDoors:
+                        case BSPathing::DOOR_LOCK_DISPOSITION_NORMAL:
                             continue;
-                        case BSPathing::PenalizeLockedDoors:
+                        case BSPathing::DOOR_LOCK_DISPOSITION_LOCKS_ARE_MINIMAL_USE:
                             fdoorAdditionalCost = fMinimalUsePathingCostSC_uValue_str;
                             break;
                         }

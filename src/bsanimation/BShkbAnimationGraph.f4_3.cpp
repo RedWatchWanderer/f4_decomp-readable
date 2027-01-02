@@ -9,6 +9,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/AnimationSpeedInformation.h"
 #include "types/BShkbAnimationGraphSwapData.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x14161ede0  bsanimation/BShkbAnimationGraph.cpp:665
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -233,10 +234,6 @@ namespace BSResource
         EntryType* pEntry;
     };
 
-    enum ErrorCode
-    {
-        kErrorNone = 0
-    };
 
     struct EntryBase;
 
@@ -1282,7 +1279,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                             filePath.pBuffer ? filePath.pBuffer : "",
                             handle,
                             false,
-                            args) == BSResource::kErrorNone;
+                            args) == BSResource::EC_NONE;
                 }
                 if (bDemandLoaded)
                     initData.pHandleA->pushBack(handle);
@@ -1296,7 +1293,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                             filePath.QString() ? filePath.QString() : "",
                             handle,
                             false,
-                            args) == BSResource::kErrorNone;
+                            args) == BSResource::EC_NONE;
                 }
                 if (bDemandLoaded)
                     initData.pHandleA->pushBack(handle);

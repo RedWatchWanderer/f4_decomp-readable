@@ -20,7 +20,6 @@
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
 enum MEM_CONTEXT {};
-enum IO_TASK_PRIORITY {};
 enum ENUM_LOD_MULT {};
 
 // Form types tested here (src: CommonLibF4 ENUM_FORM_ID)

@@ -1083,7 +1083,9 @@ class MeshCacheItem : public ListNode<MeshCacheItem>
     MeshCacheListSet*   pCacheList;
     MeshCacheListType   ListType;
 public:
+    int        Type;       // MeshType
     List<MeshCacheItemUseNode> PrimitiveBatches;
+    unsigned   HashKey;
     unsigned   MeshCount;
     MeshBase** pMeshes;
     UPInt       AllocSize;

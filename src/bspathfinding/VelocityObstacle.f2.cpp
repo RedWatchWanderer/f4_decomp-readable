@@ -12,6 +12,7 @@
 #include "types/BSNavmeshMath.h"
 #include "BSPathingLocation.h"
 #include "types/ScrapHeap.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142563480  bspathfinding/VelocityObstacle.cpp:125
 namespace ns_VelocityObstacle_Polygon_AddVertex {
@@ -44,11 +45,11 @@ void Polygon::AddVertex(const NiPoint3& arVertex)
     float minX = BoundsMin.x;
     BoundsMin.x = (arVertex.x < minX) ? arVertex.x : minX;
     float maxX = BoundsMax.x;
-    BoundsMax.x = (arVertex.x > maxX) ? arVertex.x : maxX;
+    BoundsMax.x = BSMAX(arVertex.x, maxX);
     BoundsMin.y = (arVertex.y < BoundsMin.y) ? arVertex.y : BoundsMin.y;
-    BoundsMax.y = (arVertex.y > BoundsMax.y) ? arVertex.y : BoundsMax.y;
+    BoundsMax.y = BSMAX(arVertex.y, BoundsMax.y);
     BoundsMin.z = (arVertex.z < BoundsMin.z) ? arVertex.z : BoundsMin.z;
-    BoundsMax.z = (arVertex.z > BoundsMax.z) ? arVertex.z : BoundsMax.z;
+    BoundsMax.z = BSMAX(arVertex.z, BoundsMax.z);
     Vertices.Add(arVertex);
 }
 

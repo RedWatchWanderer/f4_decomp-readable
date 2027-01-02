@@ -9,10 +9,10 @@ namespace BSScript
     public:
         enum DiffType
         {
-            kDiff_None = 0,
-            kDiff_Added = 1,
-            kDiff_Changed = 2,
-            kDiff_Removed = 3
+            DIFF_ADD = 0,
+            DIFF_EDIT = 1,
+            DIFF_INHERITED = 2,
+            DIFF_DELETE = 3
         };
 
         class SimpleValue;
@@ -72,12 +72,12 @@ bool BSScript::BoundScript::SimpleValue::operator==(const SimpleValue& arOther) 
     {
         if (eDiffType != arOther.eDiffType)
         {
-            if (eDiffType == kDiff_Removed || arOther.eDiffType == kDiff_Removed)
+            if (eDiffType == DIFF_DELETE || arOther.eDiffType == DIFF_DELETE)
                 bretVal = false;
             else
                 bretVal = true;
         }
-        else if (eDiffType == kDiff_Removed)
+        else if (eDiffType == DIFF_DELETE)
         {
              return bretVal;
         }
