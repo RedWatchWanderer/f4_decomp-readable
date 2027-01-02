@@ -116318,7 +116318,7 @@
 "?inflateEnd_2@ns_BSResource_Archive2_ReaderStream_DestroyStandardContext@@YAX_K@Z":"0x141b586a0",
 "?inflateEnd_2@ns_BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor@@YAXPEAXH@Z":"0x141b586a0",
 "?ourMalloc@@YAPEAX_K@Z":"0x140027370",
-"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VThreadCursor@ns_BSResource_SDirectory2_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VThreadCursor@ns_BSResource_SDirectory2_KillSDM@@@@@@@@2PEAVThreadCursor@ns_BSResource_SDirectory2_KillSDM@@EA":"0x145c05ff0",
+"?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VThreadCursor@ns_BSResource_SDirectory2_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VThreadCursor@ns_BSResource_SDirectory2_KillSDM@@@@@@@@CAAEAPEAVThreadCursor@ns_BSResource_SDirectory2_KillSDM@@XZ@4PEAV34@EA":"0x145c05ff0",
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",
 "BSBTreeFile_BPTree_CursorGoto_Archive2":"0x141b77a90",
 "BSBTreeFile_BPTree_CursorInsertAt_Archive2":"0x141b77be0",

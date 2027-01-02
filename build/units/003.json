@@ -172906,7 +172906,7 @@
 "?ourFree@@YAXPEAX@Z":"0x140027330",
 "?pExplosionFactoriesA@ns_atexit_sDefaultExplosionFactory@@3VExplosionManager@1@A":"0x145ad6d00",
 "?pExplosionFactoriesA@ns_init_sDefaultExplosionFactory@@3UExplosionFactoryLink@1@A":"0x145ad6d00",
-"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@@@@@@@2PEAVBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@EA":"0x1459d6e08",
+"?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@@@@@@@CAAEAPEAVBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@XZ@4PEAV34@EA":"0x1459d6e08",
 "?releaseReadAccess@hknpThreadSafetyCheck@ns_SubscribeToBodyContact@@QEAAXXZ":"0x1414b2640",
 "?releaseReadAccess@hknpThreadSafetyCheck@ns_UnsubscribeFromBodyContact@@QEAAXXZ":"0x1414b2640",
 "?releaseReadAccess@hknpThreadSafetyCheck@ns_onManifoldEvent@@QEAAXXZ":"0x1414b2640",
