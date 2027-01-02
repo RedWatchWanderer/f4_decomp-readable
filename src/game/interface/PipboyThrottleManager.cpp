@@ -62,12 +62,12 @@ void PipboyThrottleManager_Register(__int64 self, __int64 apValue, unsigned int 
     __int64 v1022;
     __int64 v1023;
     __int64 v1025;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1054;
     __int64 v1055;
     __int64 v1056;
     __int64 v1057;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     char v_lh0;
     v1003 = self + (__int64)8;
     BSCRC32_GenerateCRC_2((__int64)&v_lh3, (int)(aId), (int)(0));
@@ -76,16 +76,16 @@ void PipboyThrottleManager_Register(__int64 self, __int64 apValue, unsigned int 
     v1022 = (__int64)&v_lh0;
     v1023 = (__int64)&aId;
     v1025 = (__int64)&apValue;
-    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1003, v1021, (int)(v1020), v1023, v1025, v1022);
-    if (noOpPreviousValueFunctor == (unsigned char)0) {
+    inserted = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1003, v1021, (int)(v1020), v1023, v1025, v1022);
+    if (inserted == (unsigned char)0) {
         do {
             BSTScatterTableBase_Rehash_IPipboyThrottledValue(v1003);
             v1054 = *(__int64*)((char*)(v1003) + 32);
             v1055 = (__int64)&v_lh0;
             v1056 = (__int64)&apValue;
             v1057 = (__int64)&aId;
-            noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1003, v1054, (int)(v1020), v1057, v1056, v1055);
-        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+            inserted2 = BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(v1003, v1054, (int)(v1020), v1057, v1056, v1055);
+        } while (inserted2 == (unsigned char)0);
     }
     return;
 }

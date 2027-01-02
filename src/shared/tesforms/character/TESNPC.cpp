@@ -2781,7 +2781,7 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     __int64 v1091;
     __int64 v1093;
     __int64 v1094;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1108;
     __int64 v1122;
     __int64 v1123;
@@ -2789,7 +2789,7 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     __int64 v1125;
     unsigned int v1126;
     __int64 v1127;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1141;
     __int64 v_lh3;
     afValue = afValue;
@@ -2837,8 +2837,8 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
             v1091 = (__int64)&auiPresetID;
             v1093 = (__int64)&afValue;
             v1094 = v1074;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1094, v1089, (int)(v1088), v1091, v1093, v1090);
-            if (noOpPreviousValueFunctor == (unsigned char)0) {
+            inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1094, v1089, (int)(v1088), v1091, v1093, v1090);
+            if (inserted == (unsigned char)0) {
                 do {
                     v1108 = v1074;
                     BSTScatterTableBase_Rehash_uint_float(v1108);
@@ -2848,8 +2848,8 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
                     v1125 = (__int64)&auiPresetID;
                     v1126 = v1088;
                     v1127 = v1074;
-                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1127, v1122, (int)(v1126), v1125, v1124, v1123);
-                } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                    inserted2 = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1127, v1122, (int)(v1126), v1125, v1124, v1123);
+                } while (inserted2 == (unsigned char)0);
             }
         }
         v1141 = (unsigned int)(v_lh0);

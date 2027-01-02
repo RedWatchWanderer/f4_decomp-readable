@@ -756,7 +756,7 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
     FillBoneMapFunctor* v1005;
     __int64 v1012;
     __int64 v1023;
-    unsigned char niAVObject;
+    unsigned char containsKey;
     __int64 v1038;
     __int64 v1040;
     __int64 v1042;
@@ -769,7 +769,7 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
     __int64 v1057;
     __int64 v1058;
     __int64 v1060;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1076;
     __int64 v1090;
     __int64 v1091;
@@ -777,7 +777,7 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
     __int64 v1093;
     unsigned int v1094;
     __int64 v1095;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1110;
     __int64 v_lh2;
     v1004 = apObject;
@@ -787,8 +787,8 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
         if (v1012 == (__int64)0) {
             if ((unsigned char)v1005->bTest != (unsigned char)(v1012)) {
                 v1023 = reinterpret_cast<__int64>(v1005->rBoneMap) + (__int64)8;
-                niAVObject = BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(v1023, v1004 + (__int64)16);
-                if (niAVObject != (unsigned char)0) goto LocalL;
+                containsKey = BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(v1023, v1004 + (__int64)16);
+                if (containsKey != (unsigned char)0) goto LocalL;
             }
             v1038 = v1004 + (__int64)16;
             v1040 = (__int64)((char*)&v_lh3 + 0x18);
@@ -798,8 +798,8 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
             v1057 = *(__int64*)((char*)(v1042) + 32);
             v1058 = (__int64)&v_lh2;
             v1060 = (__int64)&apObject;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1042, v1057, (int)(v1056), v1038, v1060, v1058);
-            if (noOpPreviousValueFunctor == (unsigned char)0) {
+            inserted = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1042, v1057, (int)(v1056), v1038, v1060, v1058);
+            if (inserted == (unsigned char)0) {
                 do {
                     v1076 = v1042;
                     BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(v1076);
@@ -809,8 +809,8 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
                     v1093 = v1038;
                     v1094 = v1056;
                     v1095 = v1042;
-                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1095, v1090, (int)(v1094), v1093, v1092, v1091);
-                } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                    inserted2 = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1095, v1090, (int)(v1094), v1093, v1092, v1091);
+                } while (inserted2 == (unsigned char)0);
             }
         }
     }

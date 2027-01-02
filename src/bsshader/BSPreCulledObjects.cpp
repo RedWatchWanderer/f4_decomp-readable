@@ -756,7 +756,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
     __int64 v1062;
     __int64 v1063;
     unsigned int v1064;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1078;
     __int64 v1092;
     __int64 v1093;
@@ -764,7 +764,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
     __int64 v1095;
     __int64 v1096;
     unsigned int v1097;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1111;
     unsigned int v1112;
     char v_lh1;
@@ -798,8 +798,8 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
                     v1062 = (__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8;
                     v1063 = (__int64)&apObj;
                     v1064 = v1058;
-                    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
-                    if (noOpPreviousValueFunctor == (unsigned char)0) {
+                    inserted = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
+                    if (inserted == (unsigned char)0) {
                         do {
                             v1078 = (__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8;
                             BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(v1078);
@@ -809,8 +809,8 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
                             v1095 = (__int64)&apObj;
                             v1096 = (__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8;
                             v1097 = v1058;
-                            noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
-                        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                            inserted2 = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
+                        } while (inserted2 == (unsigned char)0);
                     }
                 }
                 break;
@@ -1343,7 +1343,7 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
     __int64 v1062;
     __int64 v1063;
     unsigned int v1064;
-    __int64 noOpPreviousValueFunctor;
+    __int64 inserted;
     __int64 v1078;
     __int64 v1092;
     __int64 v1093;
@@ -1351,7 +1351,7 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
     __int64 v1095;
     __int64 v1096;
     unsigned int v1097;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1111;
     unsigned int v1112;
     char v_lh1;
@@ -1385,8 +1385,8 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
                     v1062 = (__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8;
                     v1063 = (__int64)&auiID;
                     v1064 = v1058;
-                    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
-                    if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
+                    inserted = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
+                    if ((unsigned char)(inserted) == (unsigned char)0) {
                         do {
                             v1078 = (__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8;
                             BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(v1078);
@@ -1396,8 +1396,8 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
                             v1095 = (__int64)&auiID;
                             v1096 = (__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8;
                             v1097 = v1058;
-                            noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
-                        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                            inserted2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
+                        } while (inserted2 == (unsigned char)0);
                     }
                 }
                 break;
