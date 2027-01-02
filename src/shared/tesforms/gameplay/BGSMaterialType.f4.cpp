@@ -144,7 +144,7 @@ struct BGSMaterialType {
     BGSImpactDataSet* pHavokImpactDataSet;
     BSFixedString MaterialName;
     uint32_t uiMaterialID;
-    NiPoint3 position;
+    NiPoint3 MaterialColor;
     float fBuoyancy;
     uint32_t uiFlags;
 };
@@ -155,7 +155,7 @@ void BGSMaterialType_InitializeData(BGSMaterialType* state) {
     state->pParentType = 0;
     state->uiMaterialID = 0;
     state->uiFlags = 0;
-    state->position = NiColor_WHITE;
+    state->MaterialColor = NiColor_WHITE;
     state->pHavokImpactDataSet = 0;
     state->fBuoyancy = 1.0f;
     state->BreakableFXModel.InitializeDataComponent();

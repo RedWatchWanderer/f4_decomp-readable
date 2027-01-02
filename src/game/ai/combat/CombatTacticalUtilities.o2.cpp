@@ -335,7 +335,7 @@ public:
   ActorHandle hSuppressor;        // 1c
   ActorHandle hRequester;    // 20
   char pad24[0x2c - 0x24];
-  int eDialogueType;          // 2c
+  int eType;          // 2c
   unsigned Flags;           // 30
   bool TestFlag(unsigned auiBit) const throw() { return (Flags >> auiBit) & 1; }
 };
@@ -361,7 +361,7 @@ CombatSuppressiveFireBehavior *CombatTacticalUtilities::RequestSuppressiveFireBe
         !arRequest.pActor->TestFlag(14)) {
       bool bresult;
       {
-        const int eType = pbehavior->eDialogueType;
+        const int eType = pbehavior->eType;
         const int edialogueTopicArray[5] = {0x2a, 0x2a, 0x2a, 0x29, 0x2a};
         ActorHandle hTarget(pbehavior->hSuppressor.value);
         ActorRef sptarget(hTarget);
@@ -1709,7 +1709,7 @@ public:
     uint32_t uiGroupID;
     uint32_t uiGroupNum;
     MemberArray TargetArray;
-    MemberArray MemberArrayData;
+    MemberArray MemberArray;
     int CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* functor, Actor* ignore) const;
 };
 int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, Actor* actor) throw();
@@ -1717,8 +1717,8 @@ int CombatTacticalUtilities_lambda_be87cff8_operator_call(const void* functor, A
 int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_be87cff8(const void* arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t i = 0; i < MemberArrayData.base.size && result == 1; ++i) {
-        Actor* spmember = ((CombatMember*)MemberArrayData.allocator.data)[i].hActor.get();
+    for (uint32_t i = 0; i < MemberArray.base.size && result == 1; ++i) {
+        Actor* spmember = ((CombatMember*)MemberArray.allocator.data)[i].hActor.get();
         if (spmember) {
             if (spmember->IsInActiveCombat() && !spmember->IsDead(false) && spmember != apIgnoreMember)
                 result = CombatTacticalUtilities_lambda_be87cff8_operator_call(arFunctor, spmember);

@@ -15068,7 +15068,7 @@ class BSScrapArrayAllocator {
 public:
     ScrapHeap* pHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -15116,7 +15116,7 @@ uint32_t Unknown_Array::BSTArray_Add_Stack_4(const BSTTuple& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = this;
-    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiBufferSize, sizeof(BSTTuple));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(BSTTuple));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xffffffff) {
         new (static_cast<BSTTuple*>(pBuffer) + iindex) BSTTuple(aValue);

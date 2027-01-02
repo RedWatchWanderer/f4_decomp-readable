@@ -154,11 +154,11 @@ enum ANGLE_DIRECTION : int;
 struct AngleSinCosArc
 {
     AngleSinCosArc(AngleSinCos aStart, AngleSinCos aEnd, ANGLE_DIRECTION aDirection)
-        : start(aStart), end(aEnd), direction(aDirection) {}
+        : start(aStart), end(aEnd), Dir(aDirection) {}
 
     AngleSinCos start;          // 0x00
     AngleSinCos end;            // 0x08
-    ANGLE_DIRECTION direction;  // 0x10
+    ANGLE_DIRECTION Dir;  // 0x10
 };
 
 

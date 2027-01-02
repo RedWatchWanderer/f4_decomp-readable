@@ -705,14 +705,14 @@ struct BGSChargenUtils {
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t rTargetActor;  // 58
-    TESNPC* inner;  // 60
+    TESNPC* pTargetNPC;  // 60
 
     void BGSChargenUtils_GetBodyMorphRegionValue();
 };
 
 void BGSChargenUtils::BGSChargenUtils_GetBodyMorphRegionValue()
 {
-    inner->TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph();
+    pTargetNPC->TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph();
 }
 }   // namespace ns_BGSChargenUtils_GetBodyMorphRegionValue
 

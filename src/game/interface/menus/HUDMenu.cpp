@@ -5142,7 +5142,7 @@ class HUDMenu {
 
 public:
     uint8_t m_00[0x70];
-    BSTArray_BSGFxShaderFXTarget_ptr m_HUDObjects;          // +0x70
+    BSTArray_BSGFxShaderFXTarget_ptr ShaderFXObjectsA;          // +0x70
     BSGFxShaderFXTarget* pFilterHolder;        // +0x88
     uint8_t m_90[0x60];
     SmallArray HUDObjectsA;        // +0xf0
@@ -5185,7 +5185,7 @@ void HUDMenu::AddHUDObject(char const* apMemberName)
         ReleaseWidget(widget);
 
     Widget* lastWidget = GetSmallData(widgets)[widgets->base.size - 1];
-    BSTArray_BSGFxShaderFXTarget_ptr* objects = &m_HUDObjects;
+    BSTArray_BSGFxShaderFXTarget_ptr* objects = &ShaderFXObjectsA;
     functor.vtable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = objects;
     uint32_t secondIndex = objects->base.AddUninitialized(

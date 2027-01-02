@@ -4423,7 +4423,7 @@ inline void GetRef(uint32_t handle, TESObjectREFR*& outRef) {
 class CombatPathDestinationRef {
 public:
     virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
-    BGSWorldLocation location;
+    BGSWorldLocation Destination;
     float fRadius;
     uint32_t pad24;
     uint32_t hRef;
@@ -4435,7 +4435,7 @@ public:
 // src: PC_PDB_2019 0x1411ddaf0
 void CombatPathDestinationRef::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
 
-    BGSWorldLocation_SaveGame(&location, apSaveGameBuffer);
+    BGSWorldLocation_SaveGame(&Destination, apSaveGameBuffer);
     apSaveGameBuffer->SaveFloat(fRadius);
     {
         __declspec(align(16)) TESObjectREFR* refPtr = 0;

@@ -618,7 +618,7 @@ struct TESActionData
     uint64_t spTargetRef;
     uint64_t pAction;
     uint64_t unk20;
-    FixedString name1;
+    FixedString AnimEvent;
     FixedString TargetAnimEvent;
     uint32_t iResult;
     uint32_t unk3c;
@@ -661,7 +661,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             TESActionData actionData;
 
             ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, paction, 0, input);
-            BSFixedString_ctor(&actionData.name1);
+            BSFixedString_ctor(&actionData.AnimEvent);
             BSFixedString_ctor(&actionData.TargetAnimEvent);
 
             actionData.iResult = 0;
@@ -674,7 +674,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 
             actionData.vtable = &BGSActionData_vftable;
             BSFixedString_dtor(&actionData.TargetAnimEvent);
-            BSFixedString_dtor(&actionData.name1);
+            BSFixedString_dtor(&actionData.AnimEvent);
             ActionInput_dtor(&actionData);
         }
 

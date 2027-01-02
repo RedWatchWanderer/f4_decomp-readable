@@ -509,7 +509,7 @@ namespace GameScript {
         uint64_t unk60;
         uint64_t unk68;
         mutable BSSpinLock TimerLock;
-        TimerQueue Timers;
+        TimerQueue TimerQueue;
     };
 }
 
@@ -520,7 +520,7 @@ void GameScript::TimerEventHandler::ForEachTimer(
 {
     BSAutoLock<BSSpinLock> lock(TimerLock);
 
-    Timers.ForEach([&](const BSTSmartPointer<Internal::ScriptTimer>& spTimer) -> BSContainer::ForEachResult {
+    TimerQueue.ForEach([&](const BSTSmartPointer<Internal::ScriptTimer>& spTimer) -> BSContainer::ForEachResult {
         if (spTimer && spTimer->pObject == &aObject)
         {
             float seconds = static_cast<float>(spTimer->uiExpireTime - BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMTime()) * 0.001f;

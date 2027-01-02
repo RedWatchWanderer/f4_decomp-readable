@@ -112,7 +112,7 @@ struct BSReverseSpineTwistModifier
 	unsigned char m_enable;
 	char pad51[0x7];
 	Member58_Object k58;
-	BSSpringState kd0;
+	BSSpringState m_SpringZ;
 	unsigned __int64 m_parentOfBone0ToCOMIndices_m_data;
 	unsigned int m_parentOfBone0ToCOMIndices_m_size;
 	unsigned int m_parentOfBone0ToCOMIndices_m_capacityAndFlags;
@@ -143,7 +143,7 @@ BSReverseSpineTwistModifier* BSReverseSpineTwistModifier_ctor(BSReverseSpineTwis
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->m_enable = mod->m_enable;
 	apThis->pVtable = BSReverseSpineTwistModifier_vftable;
-	BSSpringState_ctor(&apThis->kd0);
+	BSSpringState_ctor(&apThis->m_SpringZ);
 	apThis->m_parentOfBone0ToCOMIndices_m_data = 0;
 	apThis->m_parentOfBone0ToCOMIndices_m_size = 0;
 	apThis->m_parentOfBone0ToCOMIndices_m_capacityAndFlags = 0x80000000;

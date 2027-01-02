@@ -4072,9 +4072,9 @@ struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();v
 };
 
 struct Name{const char* m_stringAndFlag;void hkStringPtr_operator_assign(const Name&);};
-struct hknpBodyCinfo{void* shape;unsigned reserved,motion;unsigned char quality;unsigned short material;unsigned filter,flags;float distance;Name name;unsigned long long user;__m128 position,orientation;unsigned char spu;hkReferencedObject* frame;hknpBodyCinfo& operator=(const hknpBodyCinfo&);};
+struct hknpBodyCinfo{void* shape;unsigned reserved,motion;unsigned char quality;unsigned short material;unsigned m_collisionFilterInfo,flags;float distance;Name name;unsigned long long m_userData;__m128 position,orientation;unsigned char spu;hkReferencedObject* frame;hknpBodyCinfo& operator=(const hknpBodyCinfo&);};
 // src: PC_PDB_2019 0x140302f80
-hknpBodyCinfo& hknpBodyCinfo::operator=(const hknpBodyCinfo& other){shape=other.shape;reserved=other.reserved;motion=other.motion;quality=other.quality;material=other.material;filter=other.filter;flags=other.flags;distance=other.distance;name.hkStringPtr_operator_assign(other.name);user=other.user;position=other.position;orientation=other.orientation;spu=other.spu;if(other.frame)other.frame->Add();if(frame)frame->Drop();frame=other.frame;return *this;}
+hknpBodyCinfo& hknpBodyCinfo::operator=(const hknpBodyCinfo& other){shape=other.shape;reserved=other.reserved;motion=other.motion;quality=other.quality;material=other.material;m_collisionFilterInfo=other.m_collisionFilterInfo;flags=other.flags;distance=other.distance;name.hkStringPtr_operator_assign(other.name);m_userData=other.m_userData;position=other.position;orientation=other.orientation;spu=other.spu;if(other.frame)other.frame->Add();if(frame)frame->Drop();frame=other.frame;return *this;}
 }   // namespace ns_hknpBodyCinfo_operator_assign
 
 // @f4 0x140303090

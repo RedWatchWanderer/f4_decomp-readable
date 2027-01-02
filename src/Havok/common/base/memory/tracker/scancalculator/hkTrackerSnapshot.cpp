@@ -24,7 +24,7 @@ struct hkMemorySnapshot
 		const void* m_start;
 		int m_size;
 		int m_sourceId;
-		int m_status;
+		int m_traceId;
 	};
 	hkMemoryAllocator* m_mem;
 	hkArrayBase<Allocation> m_allocations;

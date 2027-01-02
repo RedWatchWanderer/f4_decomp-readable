@@ -942,7 +942,7 @@ public:
 
     MagicCaster* pMagicCaster;                                       // 00
     MagicItem* pMagic;                                               // 08
-    BSTSmartPointer<CombatMagicCaster> spCombatMagicCaster;          // 10
+    BSTSmartPointer<CombatMagicCaster> spCaster;          // 10
     BSTSmartPointer<CombatProjectileAimController> spAimController;  // 18
 };
 
@@ -951,7 +951,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 {
     bool bresult = false;
     if (pMagicCaster->eState == 0) {
-        CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
+        CombatHandlePtrProxy<Actor> targetProxy = spCaster->GetTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
         CombatHandlePtr<Actor> sptarget(targetProxy);
         if (abDualCast) {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
@@ -963,7 +963,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
         } else {
             bresult = pMagicCaster->CastSpell(pMagic, sptarget, false);
             if (bresult && pMagic->GetCastingType() == 2) {
-                spCombatMagicCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
+                spCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
                 if (spAimController) {
                     spAimController->StartFiring();
                 }

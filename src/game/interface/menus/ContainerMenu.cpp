@@ -118,7 +118,7 @@ bool ExtraDataList_GetOwnedNoCrime(ExtraDataList* extras);
 
 struct OpenContainerMenuEventData
 {
-    ReferenceHandle handle;
+    ReferenceHandle hContainerRef;
     uint32_t eMode;
     bool ContainerAnimatingOpen;
 
@@ -127,7 +127,7 @@ struct OpenContainerMenuEventData
 
 OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventData_ctor(TESObjectREFR& arContainer, uint32_t aeMode, bool aContainerAnimatingOpen)
 {
-    TESObjectREFR_GetHandle(&arContainer, &handle);
+    TESObjectREFR_GetHandle(&arContainer, &hContainerRef);
     eMode = aeMode;
     ContainerAnimatingOpen = aContainerAnimatingOpen;
     if (aeMode == LOOT && !arContainer.AsActor()

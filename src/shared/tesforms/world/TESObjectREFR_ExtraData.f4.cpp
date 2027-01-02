@@ -1042,7 +1042,7 @@ struct RADIO_DATA {
     float fMinWeakSignalRange;
     float fMaxWeakSignalRange;
     union {
-        bool useEmitterLocation;
+        bool bIgnoreDistanceCheck;
         uint32_t flags;
     };
 };
@@ -1088,7 +1088,7 @@ bool TESObjectREFR::GetTransmitterData(RADIO_DATA& arOutData) const
                     arOutData.fRadioStation = sourceRadio->data.fRadioStation;
                     arOutData.fMinWeakSignalRange = prepeaterExtra->InnerRadius;
                     arOutData.fMaxWeakSignalRange = prepeaterExtra->OuterRadius;
-                    arOutData.useEmitterLocation = prepeaterExtra->UnlimitedRange;
+                    arOutData.bIgnoreDistanceCheck = prepeaterExtra->UnlimitedRange;
                 }
                 source->DecRefCount();
             }

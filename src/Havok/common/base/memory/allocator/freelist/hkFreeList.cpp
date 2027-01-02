@@ -915,7 +915,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 struct hkFreeList
 {
     uint64_t m_free;
-    uint64_t alignment;
+    uint64_t m_elementSize;
     uint64_t m_lastIncrementalBlock;
     uint64_t m_activeBlocks;
     uint64_t m_freeBlocks;
@@ -958,7 +958,7 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, 
         align = (elementSize + end - 1) & ~(end - 1);
     }
 
-    allocator->alignment = align;
+    allocator->m_elementSize = align;
     allocator->m_numBlockElements = blockSize / align;
 }
 }   // namespace ns_hkFreeList_init_2

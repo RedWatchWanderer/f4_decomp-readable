@@ -1477,7 +1477,7 @@ public:
     char cPad58[0x84 - 0x58];
     unsigned int uiFlags;       // 84
     char cPad88[0x90 - 0x88];
-    int eCastingType;           // 90
+    int eCastingSource;           // 90
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1506,7 +1506,7 @@ namespace nsPipboyStatsData
 
     inline bool ShouldDisplayEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect, float afDuration)
     {
-        return arspEffect->GetActive() && (arspEffect->eCastingType != 3 || afDuration > 0.0f || arspEffect->QEffectSetting()->GetFlag9());
+        return arspEffect->GetActive() && (arspEffect->eCastingSource != 3 || afDuration > 0.0f || arspEffect->QEffectSetting()->GetFlag9());
     }
 }
 

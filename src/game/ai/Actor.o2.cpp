@@ -19756,7 +19756,7 @@ struct ExtraScrapArray {
 };
 
 struct CALCED_OBJECT {
-    TESBoundObject* pForm;             // 00
+    TESBoundObject* pObject;             // 00
     uint8_t unknown08[0x8];
     uint32_t iCount;                   // 10
     uint32_t unknown14;
@@ -19834,9 +19834,9 @@ bool AddLevItemToActor(TESLevItem* apItem, Actor& arActor) {
         CalcedObjectArray calcobjA;
         TESLeveledList_CalculateCurrentFormList(&apItem->leveledList, TESActorBaseData_GetLevel(&arActor.data_pObjectReference->actorData), 1, calcobjA, DEFAULT, true, 0, 0);
         for (uint32_t index = 0; index < calcobjA.base.size; ++index) {
-            TESBoundObject* form = calcobjA[index].pForm;
+            TESBoundObject* form = calcobjA[index].pObject;
             if (form && form->vtable->IsBoundObject(form)) {
-                TESBoundObject* object = calcobjA[index].pForm;
+                TESBoundObject* object = calcobjA[index].pObject;
                 if (object) {
                     added = true;
                     BSTSmartPointer_ExtraDataList extraList;
@@ -19849,7 +19849,7 @@ bool AddLevItemToActor(TESLevItem* apItem, Actor& arActor) {
                                 extraList.pPtr = list;
                             }
                         }
-                        ContainerItemExtra_AddToExtraDataList(&calcobjA[index].itemExtra, extraList, calcobjA[index].pForm);
+                        ContainerItemExtra_AddToExtraDataList(&calcobjA[index].itemExtra, extraList, calcobjA[index].pObject);
                         arActor.vtable->AddObjecttoContainer(&arActor, object, extraList, calcobjA[index].iCount, 0, 0);
                         extraList.Release();
                     } else {

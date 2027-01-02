@@ -609,7 +609,7 @@ public:
     uint32_t fLastParameter;
     uint32_t MyID;
     uint64_t pRegisterInterface;
-    BSReadWriteLock pathLock;
+    BSReadWriteLock Lock;
     int32_t state;
     uint32_t unk1AC;
     BSTSmartPointer<RefCountedObject> unk1B0;
@@ -619,7 +619,7 @@ public:
 // src: PC_PDB_2019 0x142505860
 void MovementAgentPathFollowerStandard::ClearPath()
 {
-    BSAutoWriteLock guard(&pathLock);
+    BSAutoWriteLock guard(&Lock);
     unk1B0.reset();
     unk1B8.reset();
     fLastParameter = 0;

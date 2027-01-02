@@ -5449,7 +5449,7 @@ struct EquippedWeapon {
             }
         }
     }
-    BGSObjectInstance instance;
+    BGSObjectInstance Item;
     BGSEquipSlot* pEquipSlot;
     unsigned int EquipIndex;
     EquippedItemData* spData;
@@ -5476,7 +5476,7 @@ const AnimationStanceFireLocationData_NiPoint3* EquippedWeaponData_GetFireLocati
 float Actor::GetFireLocationVerticalOffset(BGSEquipIndex aEquipIndex, const ActorStance& arStance) const {
     float result = 0.0f;
     EquippedWeapon equippedWeapon;
-    BGSObjectInstance_ctor_TESForm(&equippedWeapon.instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&equippedWeapon.Item, 0, 0);
     equippedWeapon.pEquipSlot = 0;
     equippedWeapon.EquipIndex = 0xffffffff;
     equippedWeapon.spData = 0;

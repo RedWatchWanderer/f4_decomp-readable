@@ -1714,7 +1714,7 @@ public:
   float fStartWaterDistance;  // 0x50
   float fEndWaterDistance;      // 0x54
   unsigned char pad58[0x18];
-  NiColor kAmbient;       // 0x70
+  NiColor kWaterColor;       // 0x70
   float fPower;        // 0x7c
   float fClamp;         // 0x80
   unsigned char pad84[4];
@@ -1748,7 +1748,7 @@ void ShadowSceneNode::SetFogProperty(BSFogProperty *apFog) {
     spFog->SetDistances(500000.0f, 500000.0f, 1.0f, 1.0f, 500000.0f, 500000.0f);
     spFog->kNearColor = kColor;
     spFog->kFarColor = kColor;
-    spFog->kAmbient = kColor;
+    spFog->kWaterColor = kColor;
   } else {
     spFog = apFog;
   }

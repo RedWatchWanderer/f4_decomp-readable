@@ -1061,7 +1061,7 @@ struct ArrayBlock {
 struct MagicItemDataCollector {
     void* vtbl;
     uint64_t result;
-    ArrayBlock block10;
+    ArrayBlock ProjectileEffectList;
     EffectItem* pCostliestEffect;
     int iHighestCost;
     uint32_t unk34;
@@ -1086,7 +1086,7 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
         if (!(flag1 & 1)) {
             EffectSetting* data = apItem->pEffectSetting;
             if (data->data_eDelivery == MagicSystem::TARGET_LOCATION && data->data_pProjectileBase != 0) {
-                ArrayBlock* block = &block10;
+                ArrayBlock* block = &ProjectileEffectList;
                 BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&block->allocator);
                 uint32_t index = block->array.AddUninitialized(functor, block->allocator.capacity, 8);
                 if (index != 0xFFFFFFFF) {

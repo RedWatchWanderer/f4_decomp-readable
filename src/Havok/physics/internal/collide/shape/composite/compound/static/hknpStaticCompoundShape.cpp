@@ -52953,7 +52953,7 @@ struct hknpStaticCompoundShape;
 struct hknpStaticCompoundShapeKeyMask : public hknpShapeKeyMask
 {
     const hknpStaticCompoundShape* m_shape;
-    hkArrayBase<hknpShapeKeyMask*> m_childMasks;
+    hkArrayBase<hknpShapeKeyMask*> m_instanceMasks;
     unsigned int* m_filter_m_data;
     virtual bool commitChanges();
 };
@@ -52961,9 +52961,9 @@ struct hknpStaticCompoundShapeKeyMask : public hknpShapeKeyMask
 // src: PC_PDB_2019 0x141572640
 bool hknpStaticCompoundShapeKeyMask::commitChanges()
 {
-    for (int i = 0; i < m_childMasks.getSize(); ++i)
+    for (int i = 0; i < m_instanceMasks.getSize(); ++i)
     {
-        hknpShapeKeyMask* child = m_childMasks[i];
+        hknpShapeKeyMask* child = m_instanceMasks[i];
         if (child)
         {
             unsigned int* words = m_filter_m_data;

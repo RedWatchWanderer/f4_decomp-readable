@@ -255,7 +255,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    NiPointer<NiTexture> spReflectionTexture;
+    NiPointer<NiTexture> spStaticReflectionMap;
     uint64_t spNormalMap01_m_pObject;
     uint64_t spNormalMap02_m_pObject;
     uint64_t spNormalMap03_m_pObject;
@@ -912,7 +912,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
             {
                 pWaterObj->spWaterReflections = spReflections;
                 if (pProperty->pMaterial)
-                    static_cast<BSWaterShaderMaterial*>(pProperty->pMaterial)->spReflectionTexture = spReflections->pRenderTarget ? spReflections->pRenderTarget->pTexture : 0;
+                    static_cast<BSWaterShaderMaterial*>(pProperty->pMaterial)->spStaticReflectionMap = spReflections->pRenderTarget ? spReflections->pRenderTarget->pTexture : 0;
             }
             else
             {

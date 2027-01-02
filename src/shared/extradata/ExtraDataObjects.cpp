@@ -2657,7 +2657,7 @@ struct ExtraPlayerCrimeList
     ExtraPlayerCrimeList* next;
     uint16_t flags;
     uint8_t type;
-    BSSimpleList_Crime_ptr* crimes;
+    BSSimpleList_Crime_ptr* pCrime;
 };
 
 ExtraPlayerCrimeList* ExtraPlayerCrimeList_ctor_Crime(ExtraPlayerCrimeList* extra, Crime* apCrime)
@@ -2668,10 +2668,10 @@ ExtraPlayerCrimeList* ExtraPlayerCrimeList_ctor_Crime(ExtraPlayerCrimeList* extr
     extra->flags = 0;
 
     void* storage = AllocateCrimeNode(sizeof(BSSimpleList_Crime_ptr));
-    extra->crimes = storage ? new (storage) BSSimpleList_Crime_ptr : nullptr;
+    extra->pCrime = storage ? new (storage) BSSimpleList_Crime_ptr : nullptr;
     if (apCrime)
     {
-        BSSimpleList_Crime_ptr* head = extra->crimes;
+        BSSimpleList_Crime_ptr* head = extra->pCrime;
         if (head->m_item)
         {
             void* followingStorage = AllocateCrimeNode(sizeof(BSSimpleList_Crime_ptr));

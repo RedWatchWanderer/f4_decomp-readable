@@ -15682,7 +15682,7 @@ struct RayCastQuery
             triangleShape->m_convexRadius = m_targetShape->m_convexRadius;
 
             const hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(triangleIndex);
-            m_targetShapeTagCodec->decode(shapeTag, hknpCollisionQueryType::RAY_CAST, m_targetShapeInfo->m_body,
+            m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::RAY_CAST, m_targetShapeInfo->m_body,
                 m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, triangleShape, &targetShapeFilterData);
 
             if (m_query->m_filter)
@@ -15745,7 +15745,7 @@ struct RayCastQuery
     const hknpExternMeshShape* m_targetShape;
     hknpCollisionQueryContext* m_queryContext;
     const hknpRayCastQuery* m_query;
-    const hknpShapeTagCodec* m_targetShapeTagCodec;
+    const hknpShapeTagCodec* m_shapeTagCodec;
     const hknpShapeQueryInfo* m_targetShapeInfo;
     const hknpQueryFilterData* m_targetShapeFilterData;
     hknpCollisionQueryCollector* m_collector;

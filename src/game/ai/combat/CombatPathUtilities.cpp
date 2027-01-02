@@ -2729,7 +2729,7 @@ public:
     float fTargetAimHeading;
     float fTargetRadius;
     float fDistance;
-    GoalLocationArray kGoalLocations;
+    GoalLocationArray GoalLocationArray;
     unsigned int uiDesiredGoalIndex;
     unsigned int uiCurrentGoalIndex;
 
@@ -2745,13 +2745,13 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFollow::IsGoal(const Comb
     unsigned int key = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     int found = -1;
     bool hit = false;
-    if (kGoalLocations.size == 0) {
+    if (GoalLocationArray.size == 0) {
         found = 0;
     } else {
-        int hi = kGoalLocations.size - 1;
+        int hi = GoalLocationArray.size - 1;
         int lo = 0;
         while (lo <= hi && found == -1) {
-            unsigned int k = kGoalLocations[lo + ((hi - lo) >> 1)].uiKey;
+            unsigned int k = GoalLocationArray[lo + ((hi - lo) >> 1)].uiKey;
             int mid = lo + ((hi - lo) >> 1);
             int compare = CompareKeys(key, k);
             if (compare > 0) {
@@ -2771,7 +2771,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFollow::IsGoal(const Comb
         unsigned int desired = uiDesiredGoalIndex;
         if (uiindex == desired
             || uiCurrentGoalIndex == 0xFFFFFFFF
-            || CombatUtilities::CheckDistanceCloser(kGoalLocations[uiindex].kPoint, kGoalLocations[uiCurrentGoalIndex].kPoint, kGoalLocations[desired].kPoint)) {
+            || CombatUtilities::CheckDistanceCloser(GoalLocationArray[uiindex].kPoint, GoalLocationArray[uiCurrentGoalIndex].kPoint, GoalLocationArray[desired].kPoint)) {
             uiCurrentGoalIndex = uiindex;
             result = (uiindex != desired) + 1;
         }

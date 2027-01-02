@@ -3473,7 +3473,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const CombatBehaviorTreeNode* pActiveNode;
+    const CombatBehaviorTreeNode* pCurrentNode;
     char pad140[8];
     int eStatus;
     void Ascend();
@@ -3505,8 +3505,8 @@ public:
 // src: PC_PDB_2019 0x1411b97a0
 template<>
 void CombatBehaviorTreeNodeUpdateFunction<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch, bool (CombatBehaviorContextSearch::*)()>, OpNot> > >::Update(CombatBehaviorThread* apThread) const {
-    const void* pNode = apThread->pActiveNode;
-    if (!(!(CurrentBehaviorContext<CombatBehaviorContextSearch>()->*Value.Expression.Operand.Function)()) && pNode == apThread->pActiveNode)
+    const void* pNode = apThread->pCurrentNode;
+    if (!(!(CurrentBehaviorContext<CombatBehaviorContextSearch>()->*Value.Expression.Operand.Function)()) && pNode == apThread->pCurrentNode)
         apThread->Ascend();
 }
 }   // namespace ns_CombatBehaviorTreeNodeUpdateFunction_Update

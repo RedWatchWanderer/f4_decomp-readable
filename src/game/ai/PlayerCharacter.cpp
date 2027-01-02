@@ -8304,14 +8304,14 @@ struct PlayerCharacter {
     uint64_t unk2E8;  // 2E8
     uint64_t pEditorLocForm;  // 2F0
     uint64_t pEditorLocation;  // 2F8
-    AIProcess* inner;  // 300
+    AIProcess* pCurrentProcess;  // 300
 
     void PlayerCharacter_ModAwarePlayerTimer();
 };
 
 void PlayerCharacter::PlayerCharacter_ModAwarePlayerTimer()
 {
-    inner->AIProcess_ModAwarePlayerTimer();
+    pCurrentProcess->AIProcess_ModAwarePlayerTimer();
 }
 }   // namespace ns_PlayerCharacter_ModAwarePlayerTimer
 

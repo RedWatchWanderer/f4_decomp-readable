@@ -8962,7 +8962,7 @@ struct CombatNavmeshSearchNode
     SoundSource* pNavMesh;
     uint16_t usTriangle;
     uint32_t positionFlags;
-    NiPoint3 position;
+    NiPoint3 Location;
     uint32_t playbackContext;
     uint32_t fDistance;
     uint16_t usUserData;
@@ -8973,7 +8973,7 @@ struct CombatNavmeshSearchNode
     {
         pNavMesh = settings.pNavMesh;
         usTriangle = settings.usTriangle;
-        position.CopyFrom(settings.position);
+        Location.CopyFrom(settings.Location);
         fDistance = settings.fDistance;
         usUserData = settings.usUserData;
         ucGoalIndex = settings.ucGoalIndex;

@@ -16728,15 +16728,15 @@ class TESQuest {
 public:
     class ContainsDialogueOfSubtypeFunctor {
     public:
-        TESTopic* topic;  // src: reasoned name
+        TESTopic* pResult;  // src: reasoned name
         BGSDialogueBranch* branch;  // src: reasoned name
         uint32_t subtype;  // src: reasoned name
 
         bool operator()(TESTopic* aTopic)
         {
             if ((!branch || aTopic->ownerBranch == branch) && aTopic->subtype == subtype)
-                topic = aTopic;
-            return topic == 0;
+                pResult = aTopic;
+            return pResult == 0;
         }
     };
 

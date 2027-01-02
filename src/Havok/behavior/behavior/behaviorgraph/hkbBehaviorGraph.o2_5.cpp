@@ -823,7 +823,7 @@ struct hkbNode {
     virtual void getMaxNumChildren();
     virtual void getChildren();
     virtual bool isValid(hkbCharacter*, ErrorString&) = 0;
-    union { volatile long countAndFlags; struct { unsigned short refCount, memFlags; }; };
+    union { volatile long m_memSizeAndRefCount; struct { unsigned short refCount, memFlags; }; };
     char bindableData[0x24];
     uint64_t m_userData;
     const char* m_name;
@@ -835,9 +835,9 @@ struct hkbNode {
         if (memFlags) {
             long previous, replacement;
             do {
-                previous = countAndFlags;
+                previous = m_memSizeAndRefCount;
                 replacement = (previous & ~0xffff) | ((previous - 1) & 0xffff);
-            } while (_InterlockedCompareExchange(&countAndFlags, replacement, previous) != previous);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, replacement, previous) != previous);
             if ((unsigned short)replacement == 0) DeleteThis();
         }
     }

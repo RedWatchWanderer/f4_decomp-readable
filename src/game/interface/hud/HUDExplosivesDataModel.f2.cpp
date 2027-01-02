@@ -323,7 +323,7 @@ namespace ns_ArrayPartitionRecursive_HUDExplosiveIndicatorData {
 struct HUDExplosiveIndicatorData
 {
     float IndicatorType;
-    float key;
+    float DistanceSquared;
     float AngleToPlayer;
 };
 
@@ -354,13 +354,13 @@ unsigned int ArrayPartitionRecursive_HUDExplosiveIndicatorData(ExplosiveIndicato
 
         while (low < high)
         {
-            const float upperKey = current[high].key;
+            const float upperKey = current[high].DistanceSquared;
             if (upperKey < pivot || upperKey == pivot)
                 break;
             --high;
         }
 
-        while (low < high && (current[low].key < pivot || current[low].key == pivot))
+        while (low < high && (current[low].DistanceSquared < pivot || current[low].DistanceSquared == pivot))
             ++low;
 
         if (low >= high)

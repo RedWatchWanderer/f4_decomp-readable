@@ -9021,7 +9021,7 @@ class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
     BSTTuple<float, BSPointerHandle<TESObjectREFR> >* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 template <class T, class Allocator>
@@ -9033,7 +9033,7 @@ public:
     unsigned int Add(float aP0, BSPointerHandle<Actor> aP1)
     {
         BSTArrayAllocatorFunctor<Allocator> allocatorFunctor(&allocator);
-        uint32_t capacity = allocator.uiBufferSize;
+        uint32_t capacity = allocator.uiAllocSize;
         unsigned int iindex = base.AddUninitialized(allocatorFunctor, capacity, sizeof(T));
         if (iindex != 0xFFFFFFFF) {
             BSPointerHandle<TESObjectREFR> kHandle(aP1);
@@ -11162,7 +11162,7 @@ public:
 
 	uint64_t SourceFiles_pArray;
 	uint32_t iFormFlags;
-	uint32_t m_formID;
+	uint32_t iFormID;
 };
 
 struct LocationArray
@@ -11192,7 +11192,7 @@ int LocationArray::BSTArray_BGSLocation_BSScrapArrayAllocator_ForEach_lambda_f6f
 	BGSLocation** last = end();
 	for (; it.pCurr != last; ++it.pCurr) {
 		ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-		uint32_t id = (*it.pCurr)->m_formID;
+		uint32_t id = (*it.pCurr)->iFormID;
 		const char* name = (*it.pCurr)->GetName();
 		log->PrintLine("-%s (%08X)", name, id);
 	}
