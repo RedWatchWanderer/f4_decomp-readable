@@ -3689,14 +3689,7 @@ struct BSCriticalSectionLock {
 
 namespace BSPlatform {
 
-class BSAsyncRequestBase {
-public:
-    virtual ~BSAsyncRequestBase();
-    uint8_t asyncProxy[32];
-    __int64 iCreateTime;
-    uint64_t sName;
-    unsigned int uNameCrc32;
-};
+class BSAsyncRequestBase;
 
 class BSBethesdaPlatform : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer> {
 public:

@@ -176,13 +176,6 @@ protected:
 public:
     bool m_enable;          // +50
 };
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 class hkVector4f {
 public:

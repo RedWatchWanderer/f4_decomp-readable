@@ -1971,14 +1971,7 @@ void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1::BSTObjectArena_B
 namespace ns_BSTObjectArena_RemoveHeadPage_CullingJob {
 extern "C" void BSCullingGroup_CullerArenaAlloc_Deallocate();
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
+struct Node;
 
 struct BSTObjectArena {
     Node* pHead;

@@ -3807,11 +3807,6 @@ struct Matcher
     char* text;
 };
 
-struct Target
-{
-    void** slot;
-};
-
 int hkStringPtr_getLength(void* stringBase);
 
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_fbc51225_operator_call(Matcher** matcher, NameRef** akKey)
@@ -4493,11 +4488,7 @@ namespace ns_BSClothUtils_BSTriShapeBuffer_notifyBeginAccess {
 extern const __m128 g_vectorfConstants_35_m128_f32_0;
 
 
-struct hclBufferUsage
-{
-    unsigned char m_perComponentFlags[4];
-    bool m_trianglesRead;
-};
+struct hclBufferUsage;
 
 
 hkQsTransformf& NI2HKNS(hkQsTransformf& out, const NiTransform& in);

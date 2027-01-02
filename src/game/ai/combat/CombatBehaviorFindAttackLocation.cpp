@@ -3897,9 +3897,7 @@ namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatShared
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_11[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -4732,12 +4730,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -4754,12 +4746,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -4828,36 +4814,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -4971,12 +4927,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -4993,12 +4943,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -5067,36 +5011,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -5218,12 +5132,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -5240,12 +5148,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -5314,36 +5216,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -5451,12 +5323,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
 // Attack-location goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathAttackGoalData {
     CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
@@ -5473,12 +5339,6 @@ public:
 struct CombatPathFollowGoalData {
     CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
     void* data[13];
-};
-
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
 };
 
 // src: RTTI (goal policies whose request copy is not inlined)
@@ -5547,36 +5407,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -8465,10 +8295,6 @@ CombatPathT* CombatPathT_Path_RequestGeneric_GoalPolicyFindAttackLocation_Search
 
 // @f4 0x14110fb90
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyFindAttackLocation {
-struct CombatPathingGoalPolicyFindAttackLocation
-{
-	char pSearch[0x8];
-};
 
 struct Object
 {
@@ -12690,14 +12516,6 @@ public:
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -12780,14 +12598,6 @@ class CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer
 public:
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI

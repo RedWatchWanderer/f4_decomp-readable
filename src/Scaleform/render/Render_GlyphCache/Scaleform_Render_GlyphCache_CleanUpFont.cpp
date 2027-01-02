@@ -17,12 +17,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -113,17 +107,10 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -232,9 +219,7 @@ public:
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -551,12 +536,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -588,17 +569,13 @@ class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Defaul
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
 };
-class PrimitiveFillManager : public RefCountBase<PrimitiveFillManager, StatRender_TreeCache_Mem>
-{
-};
+class PrimitiveFillManager;
 class CacheBase
 {
 public:
     virtual ~CacheBase() ;
 };
-class RQCacheInterface
-{
-};
+class RQCacheInterface;
 }}
 namespace Scaleform { namespace Render {
 class GlyphCache;

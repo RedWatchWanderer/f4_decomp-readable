@@ -487,14 +487,7 @@ struct Object2
     uint64_t m14;
 };
 
-struct lua_State
-{
-    uint64_t m_flags;
-    uint64_t m_next;
-    uint8_t pad10[0x38];
-    uint64_t m_apistack_top;
-    uint64_t m_apistack_base;
-};
+struct lua_State;
 
 struct Object4
 {
@@ -2451,7 +2444,7 @@ struct lua_State {
     char* m_apistack_top;
     char* m_apistack_base;
 };
-struct HksFile {};
+struct HksFile;
 
 void* luaL_checkudata(lua_State* L, int idx, const char* name);
 typedef const char* const* ConstStringArray;
@@ -8154,10 +8147,7 @@ struct lua_State
     StackValue* m_apistack_base;
 };
 
-struct HksObject
-{
-    uint8_t unknown000[1];
-};
+struct HksObject;
 
 void hksL_checktable(lua_State* state, int index);
 
@@ -9886,9 +9876,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -10066,9 +10054,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -10246,9 +10232,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -10426,9 +10410,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -10606,9 +10588,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -10786,9 +10766,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -11137,9 +11115,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -11263,10 +11239,7 @@ namespace hks
 
 namespace LPCD
 {
-    // src: PC_PDB_2019 (hkbInternal::LPCD::LuaNil)
-    struct LuaNil
-    {
-    };
+    struct LuaNil;
 
     inline void Push(lua_State* L, const char* value) { lua_pushstring(L, value); }
     inline void Push(lua_State* L, const LuaNil&) { lua_pushnil(L); }
@@ -11417,10 +11390,7 @@ struct HksObject
 };
 
 // src: PC_PDB_2019 0x141a45340
-struct hksInstruction
-{
-    unsigned int code;
-};
+struct hksInstruction;
 
 namespace ktl
 {
@@ -11633,15 +11603,6 @@ namespace hkbInternal
             static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocate(size, type); }
         };
 
-        struct getMemoryNoHeaderAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNoHeader(size, type); }
-        };
-
-        struct getMemoryNoSweepAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNonSweptMemory(size, type); }
-        };
     }
 
     struct lua_State
@@ -11744,20 +11705,11 @@ namespace hkbInternal
 
         int OutOfMemoryError(lua_State* s, size_t size);
 
-        struct getMemoryAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocate(size, type); }
-        };
-
         struct getMemoryNoHeaderAllocator
         {
             static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNoHeader(size, type); }
         };
 
-        struct getMemoryNoSweepAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNonSweptMemory(size, type); }
-        };
     }
 
     struct lua_State
@@ -11860,20 +11812,11 @@ namespace hkbInternal
 
         int OutOfMemoryError(lua_State* s, size_t size);
 
-        struct getMemoryAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocate(size, type); }
-        };
-
         struct getMemoryNoHeaderAllocator
         {
             static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNoHeader(size, type); }
         };
 
-        struct getMemoryNoSweepAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNonSweptMemory(size, type); }
-        };
     }
 
     struct lua_State
@@ -11975,16 +11918,6 @@ namespace hkbInternal
         };
 
         int OutOfMemoryError(lua_State* s, size_t size);
-
-        struct getMemoryAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocate(size, type); }
-        };
-
-        struct getMemoryNoHeaderAllocator
-        {
-            static void* get(MemoryManager& m, size_t size, AllocTypes type) { return m.allocateNoHeader(size, type); }
-        };
 
         struct getMemoryNoSweepAllocator
         {
@@ -12395,7 +12328,7 @@ namespace ns_hkbInternal_hks_operator_cast_outofline_hkbInternal_hks_OpcodePow {
 namespace hkbInternal {
 
 struct lua_State;
-struct hksInstruction { unsigned int code; };
+struct hksInstruction;
 
 namespace hks {
 struct InternString
@@ -12828,7 +12761,7 @@ struct GarbageCollector { char pad[0x60]; int m_phase; };
 struct HksGlobalX { char pad[0x58]; hks::GarbageCollector gc; };
 struct lua_State { char pad[0x10]; HksGlobalX* m_global; };
 namespace hks {
-struct StructInst { char pad[0x10]; };
+class StructInst;
 void hkbInternal_hks_GarbageCollector_writeBarrier(GarbageCollector* gc, StructInst* self, const HksObject* obj);
 void hkbInternal_hks_StructInst_setHksObjectPosOffset_1(StructInst* self, lua_State* s, unsigned int offset, const HksObject* obj)
 {
@@ -20245,9 +20178,7 @@ public:
 
 class GettableProfiler : public IProfiler {
 public:
-    struct NodeC {
-        uint64_t m_freq[14];
-    };
+    class NodeC;
     struct NodeB {
         NodeC* m_children[14];
         uint64_t m_mtFreq[14];
@@ -23245,21 +23176,8 @@ namespace hkbInternal
 {
 	namespace hks
 	{
-		// Header every chunk of the script heap starts with.
-		class GenericChunkHeader
-		{
-		public:
-			void* m_pChunk;      // +0x00
-		};
 
-		// An interned string: its length bits, a hash and the characters.
-		class InternString : public GenericChunkHeader
-		{
-		public:
-			unsigned long long m_lengthbits;   // +0x08
-			unsigned int       m_hash;         // +0x10
-			char               m_data[30];     // +0x14
-		};
+		class InternString;
 	}
 
 	// The value part of a script object: whichever of these the tag selects.
@@ -23967,10 +23885,6 @@ struct ChunkHeader  // src: PDB 1.10.155
     ChunkHeader* m_next;
 };
 
-struct Metatable  // src: PDB 1.10.155
-{
-};
-
 // Environment (hash) table owned by a closure; m_meta carries the prototype tag.
 struct HashTable : ChunkHeader  // src: PDB 1.10.155
 {
@@ -24033,9 +23947,7 @@ namespace hkbInternal
 namespace hks
 {
 
-struct VisitData_Header
-{
-};
+struct VisitData_Header;
 
 // The collector hands its remaining steps to the visitor; only what this check touches is
 // declared here.
@@ -24068,9 +23980,7 @@ namespace ns_hkbInternal_hks_GarbageCollector_checkLocalIncrement {
 namespace hkbInternal
 {
 
-struct VisitData_Header
-{
-};
+struct VisitData_Header;
 
 namespace hks
 {
@@ -25439,9 +25349,7 @@ namespace hkbInternal
 namespace hks
 {
 
-struct VisitData_Header
-{
-};
+struct VisitData_Header;
 
 // The collector hands its remaining steps to the visitor; only what this check touches is
 // declared here.

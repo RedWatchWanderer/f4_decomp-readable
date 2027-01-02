@@ -323,15 +323,6 @@ public:
 };
 
 
-class __declspec(align(16)) NiPoint4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
 struct UIShaderColors {
     NiRect<float> BackgroundQuad;
     NiColorA BackgroundColor;

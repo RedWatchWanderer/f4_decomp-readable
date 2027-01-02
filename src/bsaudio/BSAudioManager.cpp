@@ -1413,7 +1413,7 @@ void BSAudioManager::BSAudioManager_Play(uint32_t auiSoundID)
 namespace ns_BSAudioManager_PlayAfter {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-struct BSSoundMessage {};
+class BSSoundMessage;
 struct SoundMessageList {
     void PushBack(BSSoundMessage* cmd);
 };
@@ -3872,20 +3872,6 @@ struct SyncedPlaybackManager {
     uint32_t reserved;
 };
 
-// Stand-in for the object referenced by the field at offset 0x70 of Subject.
-// The call in the target uses vtable slot 8 (offset 0x40).  src: vtable layout
-struct BSISoundCategory {
-    virtual void slot0() = 0;
-    virtual void Matches() = 0;
-    virtual void GetCategoryVolume() = 0;
-    virtual void SetCategoryVolume() = 0;
-    virtual void GetCategoryFrequency() = 0;
-    virtual void SetCategoryFrequency() = 0;
-    virtual void GetCategoryAttenuation() = 0;
-    virtual void SetCategoryAttenuation() = 0;
-    virtual bool CategoryPaused() = 0;
-};
-
 // The second argument of the target.  vtable slot 14 (offset 0x70) is invoked.
 // src: call site / vtable layout
 struct BSGameSound {
@@ -5341,9 +5327,8 @@ int BSAudioManager_lambda_9a9c7dad_helper_func_cdecl(void* unused, Sound* apSnd)
 namespace ns_BSAudioManager_lambda_12d2e65b_operator_call {
 struct BSSoundMessage { char pad[0x38]; uint32_t uiID; };
 struct Inner { void* p; };
-struct Context { Inner* inner; };
 struct List { char data[8]; };
-struct BSGameSound { char data[8]; };
+class BSGameSound;
 
 bool BSGameSound_IsInCategory(BSGameSound* obj, Inner* inner, int flags);
 BSSoundMessage* BSAudioManager_GetFreeMessage(List* list, void* key);
@@ -14187,11 +14172,7 @@ DataOwner* BSTSmallArray_unsigned_int_2_scalar_deleting_dtor(DataOwner* object, 
 
 // @f4 0x141ae0a70
 namespace ns_AudioLoadForPlaybackTask_scalar_deleting_dtor {
-// A queued audio load task; only its vtable slot is touched here.  src: RTTI
-struct AudioLoadTask
-{
-    void* m_pVtable;  // +0x00
-};
+struct AudioLoadTask;
 
 extern "C" unsigned char AudioLoadTask_vftable[];   // ??_7AudioLoadTask@?A0xc58fb183@@6B@
 extern "C" volatile long AudioLoadTask_uiTaskCount;     // live task count

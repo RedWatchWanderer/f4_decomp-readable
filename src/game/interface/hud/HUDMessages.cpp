@@ -4418,10 +4418,7 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(BSTEventVa
 
 // @f4 0x140a42b70
 namespace ns_ShowHUDMessageEvent_dtor {
-struct ShowHUDMessageEvent {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct ShowHUDMessageEvent;
 
 void BSFixedString_dtor(ShowHUDMessageEvent* obj);
 

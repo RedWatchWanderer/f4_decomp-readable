@@ -1249,10 +1249,6 @@ extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apPro
 
 
 
-class EquippedItemData : public NiRefObject
-{
-};
-
 class TESForm;
 class TBO_InstanceData;
 class BGSObjectInstance
@@ -2548,17 +2544,6 @@ public:
     int GetNumberOfFollowers();
 };
 
-
-// TESPackage::Load restores the trailing fields individually.
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags; // inferred
-    char cPackType; // inferred
-    unsigned char cInterruptOverrideType; // meaning unknown
-    unsigned char ucMaxSpeed; // meaning unknown
-    unsigned short iFOBehaviorFlags; // meaning unknown
-    unsigned short iPackageSpecificFlags; // meaning unknown
-};
 
 class TESPackage : public TESForm
 {

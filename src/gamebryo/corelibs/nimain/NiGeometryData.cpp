@@ -712,10 +712,7 @@ void NiGeometryData::CreateTextures(bool bInitialize, unsigned short usSets) {
 
 // @f4 0x141baf2c0  gamebryo/corelibs/nimain/NiGeometryData.cpp:244
 namespace ns_NiGeometryData_AppendTextureSet {
-struct NiPoint2 {
-    float x;
-    float y;
-};
+class NiPoint2;
 
 struct NiGeometryData {
     uint8_t pad00[0x10];

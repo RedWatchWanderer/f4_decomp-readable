@@ -57,41 +57,6 @@ struct hkpConstraintAtom {
     HK_FORCE_INLINE hkpConstraintAtom(AtomType type) : m_type(type) {}
     hkEnum<AtomType, unsigned short> m_type;
 };
-struct __declspec(align(16)) hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpSetLocalTransformsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSFORMS) {}
-    hkTransformf m_transformA;       // +10
-    hkTransformf m_transformB;       // +50
-};
-struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpSetupStabilizationAtom() : hkpConstraintAtom(TYPE_SETUP_STABILIZATION)
-    {
-        m_enabled = false;
-        m_maxLinImpulse = HK_REAL_MAX;
-        m_maxAngImpulse = HK_REAL_MAX;
-        m_maxAngle = HK_REAL_HIGH;
-    }
-    hkBool m_enabled;                // +02
-    float m_maxLinImpulse;           // +04
-    float m_maxAngImpulse;           // +08
-    float m_maxAngle;                // +0C
-};
-struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpBallSocketConstraintAtom() : hkpConstraintAtom(TYPE_BALL_SOCKET)
-    {
-        m_solvingMethod = METHOD_OLD;
-        m_bodiesToNotify = 0;
-        m_velocityStabilizationFactor = 1.0f;
-        m_enableLinearImpulseLimit = false;
-        m_breachImpulse = HK_REAL_MAX;
-        m_inertiaStabilizationFactor = 0.0f;
-    }
-    hkEnum<SolvingMethod, unsigned char> m_solvingMethod;   // +02
-    unsigned char m_bodiesToNotify;                         // +03
-    hkUFloat8 m_velocityStabilizationFactor;                // +04
-    hkBool m_enableLinearImpulseLimit;                      // +05
-    float m_breachImpulse;                                  // +08
-    float m_inertiaStabilizationFactor;                     // +0C
-};
 
 class hkpParametricCurve;
 
@@ -236,41 +201,6 @@ struct hkpConstraintAtom {
     };
     HK_FORCE_INLINE hkpConstraintAtom(AtomType type) : m_type(type) {}
     hkEnum<AtomType, unsigned short> m_type;
-};
-struct __declspec(align(16)) hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpSetLocalTransformsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSFORMS) {}
-    hkTransformf m_transformA;       // +10
-    hkTransformf m_transformB;       // +50
-};
-struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpSetupStabilizationAtom() : hkpConstraintAtom(TYPE_SETUP_STABILIZATION)
-    {
-        m_enabled = false;
-        m_maxLinImpulse = HK_REAL_MAX;
-        m_maxAngImpulse = HK_REAL_MAX;
-        m_maxAngle = HK_REAL_HIGH;
-    }
-    hkBool m_enabled;                // +02
-    float m_maxLinImpulse;           // +04
-    float m_maxAngImpulse;           // +08
-    float m_maxAngle;                // +0C
-};
-struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
-    HK_FORCE_INLINE hkpBallSocketConstraintAtom() : hkpConstraintAtom(TYPE_BALL_SOCKET)
-    {
-        m_solvingMethod = METHOD_OLD;
-        m_bodiesToNotify = 0;
-        m_velocityStabilizationFactor = 1.0f;
-        m_enableLinearImpulseLimit = false;
-        m_breachImpulse = HK_REAL_MAX;
-        m_inertiaStabilizationFactor = 0.0f;
-    }
-    hkEnum<SolvingMethod, unsigned char> m_solvingMethod;   // +02
-    unsigned char m_bodiesToNotify;                         // +03
-    hkUFloat8 m_velocityStabilizationFactor;                // +04
-    hkBool m_enableLinearImpulseLimit;                      // +05
-    float m_breachImpulse;                                  // +08
-    float m_inertiaStabilizationFactor;                     // +0C
 };
 
 // A curve a constrained point can follow.  src: modding community (Buffout 4 PDB)

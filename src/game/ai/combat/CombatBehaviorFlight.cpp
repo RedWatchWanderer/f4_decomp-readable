@@ -1973,12 +1973,6 @@ public:
     T bits;
 };
 
-class CombatPathUtilities {
-public:
-    static CombatPath* CreateLandingPath(Actor* actor, TESObjectREFR* perch, LANDING_TYPE type,
-                                         CombatFlagsT<int64_t> flags);
-};
-
 extern const BSFixedString FixedStrings_strPerchFireNode;
 
 void* AllocateDefaultAlignedBytes(size_t size);
@@ -2613,9 +2607,6 @@ void* CombatBehaviorTree_AddValueNode_Actor_ActorState(void* apThis)
 
 // @f4 0x141155400  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_Actor_ActorState {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -2825,24 +2816,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -3326,24 +3300,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -10874,14 +10831,6 @@ class CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer
 public:
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI

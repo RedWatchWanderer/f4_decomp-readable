@@ -464,10 +464,6 @@ namespace ns_BSPlatform_BSCreationClubManager_GetWalletBalanceAsync {
 // src: PC_PDB_2019 0x1425c4820
 #define _VARIADIC_MAX 10
 
-namespace bnet_std {
-struct void_t {};
-}
-
 namespace bnet {
 
 enum BNetError : unsigned long long { BNET_OK = 0 };
@@ -1879,10 +1875,6 @@ namespace ns_BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListA
 // src: PC_PDB_2019 0x1425c7040
 #define _VARIADIC_MAX 10
 
-namespace bnet_std {
-struct void_t {};
-}
-
 namespace bnet {
 
 enum BNetError : unsigned long long { BNET_OK = 0 };
@@ -2042,15 +2034,7 @@ public:
   static void SubmitRequestForLogging(uint64_t auiId, const char* apName);
 };
 
-class BSBNetAccountManager {
-public:
-  bool IsLoggedIn(bool abRefresh) const;
-  void* GetAccount() const { return pAccount; }
-
-  void* pUnk00;    // 0x00
-  void* pUnk08;    // 0x08
-  void* pAccount;  // 0x10
-};
+class BSBNetAccountManager;
 
 class BSCreationClubManager {
 public:

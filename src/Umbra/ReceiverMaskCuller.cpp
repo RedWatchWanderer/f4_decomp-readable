@@ -17,30 +17,6 @@ void UmbraMatrix4x4SetIdentity(float* m);
 
 namespace Umbra
 {
-class Vector3
-{
- public:
-    Vector3() : x(0.0f), y(0.0f), z(0.0f)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
-class Vector4
-{
- public:
-    Vector4() : x(0.0f), y(0.0f), z(0.0f), w(0.0f)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 class Matrix4x4
 {
@@ -101,30 +77,6 @@ void UmbraMatrix4x4SetIdentity(float* m);
 
 namespace Umbra
 {
-class Vector3
-{
- public:
-    Vector3() : x(0.0f), y(0.0f), z(0.0f)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
-class Vector4
-{
- public:
-    Vector4() : x(0.0f), y(0.0f), z(0.0f), w(0.0f)
-    {
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 class Matrix4x4
 {

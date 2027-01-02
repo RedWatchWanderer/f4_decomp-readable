@@ -3351,11 +3351,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -6607,12 +6602,7 @@ BSPointerHandle __fastcall CreateHandle(Explosion* apPtr) {
 namespace ns_BSTBTreePolicy_DeleteNode_hknpBodyId {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
+struct Node;
 
 struct BSTBTreePolicy {
     uint64_t pScrapHeap;

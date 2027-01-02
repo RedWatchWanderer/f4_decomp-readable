@@ -2840,10 +2840,6 @@ public:
         char               Data[1];
     };
 
-    struct NoCaseHashFunctor
-    {
-    };
-
     DataDesc* pData;
 
     static unsigned __int64 BernsteinHashFunctionCIS(const void* text, unsigned __int64 length, unsigned __int64 seed);
@@ -3061,9 +3057,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -3072,9 +3065,6 @@ template<int size>
 struct AtomicOpsRaw : public AtomicOpsRawBase { };
 template<class T>
 class AtomicValueBase
-{
-};
-class Lock
 {
 };
 }
@@ -3116,12 +3106,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3167,13 +3152,7 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -3220,9 +3199,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -3379,9 +3356,6 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace GFx {
-class FileTypeConstants
-{
-};
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
@@ -3430,12 +3404,6 @@ public:
     inline ConstIterator   End() const          { return mHash.End();   }
 };
 }
-namespace Scaleform {
-namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
-}}
 namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
@@ -3876,12 +3844,6 @@ public:
     static uint64_t __cdecl BernsteinHashFunction(const void* pdataIn, uint64_t size, uint64_t seed);
     static uint64_t __cdecl BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
 
-    struct NoCaseHashFunctor {
-        __forceinline uint64_t operator()(const String& s) const {
-            StringDataDesc* d = s.GetData();
-            return String::BernsteinHashFunctionCIS(d->Data, d->Size & 0x7fffffffffffffffULL, 5381);
-        }
-    };
 };
 
 class StringLH : public String {};
@@ -4013,11 +3975,6 @@ public:
             pObject->Release();
         }
     }
-};
-
-class RefCountNTSImpl {
-public:
-    void Release() const;
 };
 
 namespace GFx {

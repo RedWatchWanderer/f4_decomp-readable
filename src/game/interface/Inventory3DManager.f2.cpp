@@ -868,16 +868,6 @@ class TESBoundObject;
 namespace BGSCreatedObjectManager { struct BSTCreatedObjectSmartPointerPolicy; }
 template<class T, class Policy> struct BSTSmartPointer { T* ptr; };
 
-struct BaseLoadedInventoryModel {
-    BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> spItemBase;
-    TESBoundObject* pModelObj;
-    NiPointer<NiAVObject> spModel;
-    NiPoint2 PanMinima, PanMaxima;
-    float fInitialDistance, fBoundRadius, HorizontalBound;
-    float VerticalBound, VerticalBoundOffset;
-};
-
-
 struct ScreenHeightEval {
     NiPoint3& testPt;
     LoadedInventoryModel& rmodel;

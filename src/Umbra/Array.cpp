@@ -1211,11 +1211,6 @@ public:
         int axis;
         float position;
     };
-    struct Node
-    {
-        unsigned int left;
-        unsigned int right;
-    };
 };
 
 class OutOfMemoryException
@@ -2868,11 +2863,6 @@ public:
         int axis;
         float position;
     };
-    struct Node
-    {
-        unsigned int left;
-        unsigned int right;
-    };
 };
 
 class OutOfMemoryException
@@ -3736,11 +3726,6 @@ public:
     {
         int axis;
         float position;
-    };
-    struct Node
-    {
-        unsigned int left;
-        unsigned int right;
     };
 };
 

@@ -781,11 +781,7 @@ public:
 
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue) throw();
 template <class K, class V> class ObstacleTable {
-  struct Entry {
-    K key;
-    V value;
-    Entry *next;
-  };
+  struct Entry;
   char policy[12];
   unsigned capacity;
   unsigned freeCount, freeOffset;
@@ -2513,15 +2509,9 @@ extern "C" __declspec(dllimport) int memcpy_s(void* apDestination, size_t auiDes
                                               const void* apSource, size_t auiCount);
 
 
-struct hknpBSWorld
-{
-    unsigned char pad00[0x01];
-};
+class hknpBSWorld;
 
-struct hknpWorld
-{
-    unsigned char pad00[0x01];
-};
+class hknpWorld;
 
 struct BSTScatterTableEntry  // one node of the manager's pointer set  // src: PDB 1.10.155
 {
@@ -2836,9 +2826,7 @@ namespace ns_NavMeshObstacleManager_CheckTasks {
 extern uint8_t ValidateTask;
 void BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult(ScatterTable* table, const void* callback);
 
-struct TES {
-    uint64_t unk00;
-};
+class TES;
 
 struct TESWorldSpace;
 struct NavMeshArray;
@@ -3495,13 +3483,6 @@ public:
     BSScrapArray_TESObjectCELL_ptr allocator;
     BSTArrayBase base;
 };
-
-// A NiPoint3 padded to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class NiPoint3A : public NiPoint3 {
-public:
-    float w;
-};
-
 
 // An obstacle on the navmeshes; only the fields up to the bounds.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {

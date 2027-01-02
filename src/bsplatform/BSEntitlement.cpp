@@ -6745,10 +6745,7 @@ void std_vector_Xlen_JsonSubString()
 
 // @f4 0x142630950
 namespace ns_std_vector_erase_FixedString_64 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -7452,10 +7449,7 @@ void std_vector_Xlen_FixedString_32()
 
 // @f4 0x142632c60
 namespace ns_std_vector_erase_FixedString_32 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -8353,10 +8347,7 @@ void std_vector_Xlen_FixedString_128()
 
 // @f4 0x1426369c0
 namespace ns_std_vector_erase_FixedString_128 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 

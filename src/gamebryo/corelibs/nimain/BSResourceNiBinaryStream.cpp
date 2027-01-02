@@ -411,9 +411,7 @@ struct Stream {
     unsigned char uiFlags;
 };
 
-struct BufferType {
-    ErrorCode writeAt(const void* apBuffer, unsigned __int64 uiStreamPos, unsigned __int64 auiBytes, unsigned __int64& uiwrite);
-};
+struct BufferType;
 
 struct BSResourceNiBinaryStream {
     unsigned char base[0x10];

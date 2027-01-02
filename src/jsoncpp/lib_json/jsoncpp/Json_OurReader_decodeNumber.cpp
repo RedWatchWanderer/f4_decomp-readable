@@ -28,14 +28,7 @@ namespace Json
     class Value
     {
     public:
-        class CommentInfo
-        {
-        public:
-            CommentInfo();
-            ~CommentInfo();
-
-            char* comment_;
-        };
+        struct CommentInfo;
 
         class ObjectValues
         {

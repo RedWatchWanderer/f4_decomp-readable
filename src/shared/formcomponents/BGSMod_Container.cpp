@@ -885,11 +885,7 @@ namespace BGSMod
 {
 namespace Property
 {
-class BridgeI
-{
-public:
-    virtual void Unk00() = 0;
-};
+class BridgeI;
 
 class Mod
 {

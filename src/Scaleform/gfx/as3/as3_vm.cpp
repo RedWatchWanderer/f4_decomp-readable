@@ -965,7 +965,7 @@ void* Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape(Scaleform_Rende
 namespace ns_Scaleform_GFx_AS3_Destruct_Scaleform_GFx_AS3_Value {
 // src: PC_PDB_2019 0x142051de0
 
-struct Manager { void** vtable; };
+struct Manager;
 extern Manager* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
@@ -1032,7 +1032,7 @@ template <> void Destruct<Value>(char* addr)
 namespace ns_Scaleform_Destruct_Scaleform_GFx_AS3_Value {
 // src: PC_PDB_2019 0x142051e40
 
-struct Manager { void** vtable; };
+struct Manager;
 extern Manager* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
@@ -5212,8 +5212,8 @@ private:
 };
 
 namespace GFx { namespace AS3 {
-class GASRefCountBase {};
-class WeakProxy {};
+class GASRefCountBase;
+class WeakProxy;
 }}
 
 typedef GFx::AS3::GASRefCountBase* KeyT;
@@ -6622,8 +6622,8 @@ private:
 };
 
 namespace GFx { namespace AS3 {
-class GASRefCountBase {};
-class WeakProxy {};
+class GASRefCountBase;
+class WeakProxy;
 }}
 
 typedef GFx::AS3::GASRefCountBase* KeyT;
@@ -6919,26 +6919,11 @@ void Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_6(Scaleform_HashSetBase*
 namespace ns_Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_9 {
 // src: Scaleform SF_Hash.h (HashSetBase::add, HashsetCachedEntry, HashNode::NodeRef) -- reasoned from the code shape
 
-struct ASStringNode {
-    const char* pData;
-    void* pManager;
-    void* pNextAlloc;
-    uint32_t RefCount;          // +0x18
-
-    void AddRef() { ++RefCount; }
-};
-
 struct Scaleform_GFx_AS3_Instances_fl_Namespace {
     uint8_t unk00[0x20];
     uint32_t RefCount;          // +0x20
 
     void AddRef() { RefCount = (RefCount + 1) & 0x8FBFFFFF; }
-};
-
-struct ASString {
-    ASStringNode* pNode;
-
-    ASString(const ASString& src) : pNode(src.pNode) { pNode->AddRef(); }
 };
 
 struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace {
@@ -8045,12 +8030,6 @@ struct GlobalObjectScript {
     uint32_t RefCount;          // +0x20
 
     void AddRef() { RefCount = (RefCount + 1) & 0x8FBFFFFF; }
-};
-
-struct ASString {
-    ASStringNode* pNode;
-
-    ASString(const ASString& src) : pNode(src.pNode) { pNode->AddRef(); }
 };
 
 struct Scaleform_GFx_AS3_SPtr {
@@ -14713,14 +14692,6 @@ namespace Scaleform
         class ASMovieRootBase;
         class MovieDefImpl;
 
-        class ResourceId
-        {
-        public:
-            ResourceId(const ResourceId& src) : Id(src.Id) {}
-
-            unsigned long Id;
-        };
-
         class DisplayObject
         {
         public:
@@ -17667,12 +17638,7 @@ layout::Slots_Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_AS3_All(layout::Slots_Pair
 namespace ns_Scaleform_GFx_AS3_Slots_Pair_ctor_SlotInfo {
 extern "C" void Scaleform_GFx_AS3_SlotInfo_ctor_AS3_All(void* self);
 
-struct Pair {
-    void* Key;
-    void* Prev;
-    void* ptr10;
-    uint64_t Value_pNs;
-};
+struct Pair;
 
 extern "C" Pair* Scaleform_GFx_AS3_Slots_Pair_ctor_SlotInfo(Pair* self, void* _1, layout::Ptr_ASStringNode* _2)
 {
@@ -17998,10 +17964,7 @@ namespace ns_Scaleform_GFx_AS3_ReadArgs_ctor {
 // src: PDB 1.10.155 (class, struct, union, member, method names, layouts and template arguments of the stand-in types)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (class)
-    class MemoryHeap
-    {
-    };
+    class MemoryHeap;
 
     // src: PDB 1.10.155 (member)
     struct ArrayDefaultPolicy
@@ -18670,7 +18633,7 @@ namespace ns_Scaleform_GFx_AS3_TR_ReadMn_ctor {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 class VMFile { public: uint8_t pad[0x28]; void* f28; };
-namespace Abc { class File {}; }
+namespace Abc { class File; }
 class Multiname { public: uint8_t pad[16]; };
 namespace TR { class StackReader {}; }
 void Scaleform_GFx_AS3_Multiname_ctor_VMFile(Multiname* self, VMFile& f, const Abc::File& a);
@@ -18685,7 +18648,7 @@ struct VMAbcFile : VMFile
     uint8_t pad[0x68];
     void* File;                 // 0x98
 };
-struct State { uint8_t pad[0x38]; uint8_t f38[8]; };
+struct State;
 
 struct ReadMn : TR::StackReader
 {
@@ -18786,7 +18749,7 @@ namespace ns_Scaleform_GFx_AS3_TR_ReadMnObject_ctor {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 class VMFile { public: uint8_t pad[0x28]; void* f28; };
-namespace Abc { class File {}; }
+namespace Abc { class File; }
 class Multiname { public: uint8_t pad[16]; };
 namespace TR { class StackReader {}; }
 void Scaleform_GFx_AS3_Multiname_ctor_VMFile(Multiname* self, VMFile& f, const Abc::File& a);

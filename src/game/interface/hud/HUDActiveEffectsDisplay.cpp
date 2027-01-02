@@ -1821,13 +1821,6 @@ struct StringNode
     long             RefCount; // +0x08
 };
 
-class MemberValue
-{
-public:
-    Scaleform::String* Key;       // +0x00
-    Scaleform::GFx::Value mValue; // +0x08
-};
-
 } // namespace GFx
 } // namespace Scaleform
 

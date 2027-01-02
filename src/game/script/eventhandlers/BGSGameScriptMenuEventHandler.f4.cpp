@@ -187,11 +187,7 @@ protected:
 template <class K, class V>
 class BSTHashMap {
 public:
-    struct Entry {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
     static bool IsEndOrValid(const Entry* p, const Entry* e) { return p >= e || p->pNext != 0; }
     unsigned int size() const { return uiCapacity - uiFree; }
 

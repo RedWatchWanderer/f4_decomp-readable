@@ -1392,10 +1392,6 @@ void BSCompoundFrustum::MakeIntoIntersection()
 
 // @f4 0x141cf24c0  bsmain/BSCompoundFrustum.cpp:713
 namespace ns_BSCompoundFrustum_BuildForPortal {
-struct NiPlane {
-  NiPoint3 normal;
-  float constant;
-};
 struct NiFrustumPlanes {
   NiPlane m_akCullingPlanes[6];
   unsigned m_uiActivePlanes;

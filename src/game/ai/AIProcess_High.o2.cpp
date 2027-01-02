@@ -1007,12 +1007,6 @@ int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 namespace ns_AIProcessPriv_FindDoorsToSendYellAlarm {
 struct TESBoundObject;
 
-struct TESBoundObject
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
-};
-
 unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*, unsigned __int64, unsigned int);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(unsigned __int64, void*);
 

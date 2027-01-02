@@ -9233,20 +9233,6 @@ template void BSGraphics::RenderTargetManager::AcquireTarget<BSGraphics::CubeMap
 namespace ns_BSGraphics_RenderTargetManager_AcquireTarget_DepthStencilTargetProperties {
 namespace BSGraphics
 {
-struct RenderTargetProperties
-{
-    unsigned int uiWidth;
-    unsigned int uiHeight;
-    int eFormat;
-    unsigned int uiMultiSample;
-    bool bCopyable;
-    bool bSupportUnorderedAccess;
-    bool bAllowMipGeneration;
-    bool bForceLinear;
-    int iMipLevel;
-    unsigned int uiTextureTarget;
-    bool bEnableFastClear;
-};
 
 // src: PC_PDB_2019 for the name; only its size (0x18) matters here, as the stride to the handle list.
 struct DepthStencilTargetProperties
@@ -12460,10 +12446,7 @@ struct Inner {
     uint64_t slots[64];
 };
 
-struct Context {
-    uint8_t pad0[0x1b70];
-    Inner inner;
-};
+struct Context;
 
 extern Context* BSGraphics_pDefaultContext;
 extern __declspec(thread) Context* BSGraphics_pCurContext;

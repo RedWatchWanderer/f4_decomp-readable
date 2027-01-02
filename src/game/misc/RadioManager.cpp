@@ -11589,50 +11589,9 @@ namespace
 {
     struct TransmitterData;
 
-    struct TransmitterData
-    {
-        TransmitterData() : frequency(0.0f), registrationCount(0), detected(false) {}
+    struct TransmitterData;
 
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        // Member names inferred from registration, unregistration and detection.
-        BSTHashMap<unsigned, SceneChannel*> channels;
-        BSPointerHandle<TESObjectREFR> transmitter;
-        BSPointerHandle<TESObjectREFR> source;
-        float frequency;
-        uint16_t registrationCount;
-        bool detected;
-    };
-
-    struct SceneChannel
-    {
-        SceneChannel() : uiChannelID(0xffffffff), fVolume(0.0f), bActive(false) {}
-
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        // Member names inferred from the constructor's defaults.
-        BSTHashMap<unsigned, TransmitterData*> transmitters;
-        BSPointerHandle<TESObjectREFR> scene;
-        unsigned int uiChannelID;
-        float fVolume;
-        bool bActive;
-    };
-
-    struct RepeaterData
-    {
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        BSTHashMap<unsigned, RepeaterData*> repeaters;
-    };
+    struct RepeaterData;
 
     struct ReceiverData
     {
@@ -11785,40 +11744,7 @@ namespace
 {
     struct TransmitterData;
 
-    struct TransmitterData
-    {
-        TransmitterData() : frequency(0.0f), registrationCount(0), detected(false) {}
-
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        // Member names inferred from registration, unregistration and detection.
-        BSTHashMap<unsigned, SceneChannel*> channels;
-        BSPointerHandle<TESObjectREFR> transmitter;
-        BSPointerHandle<TESObjectREFR> source;
-        float frequency;
-        uint16_t registrationCount;
-        bool detected;
-    };
-
-    struct SceneChannel
-    {
-        SceneChannel() : uiChannelID(0xffffffff), fVolume(0.0f), bActive(false) {}
-
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        // Member names inferred from the constructor's defaults.
-        BSTHashMap<unsigned, TransmitterData*> transmitters;
-        BSPointerHandle<TESObjectREFR> scene;
-        unsigned int uiChannelID;
-        float fVolume;
-        bool bActive;
-    };
+    struct TransmitterData;
 
     struct RepeaterData
     {
@@ -11955,23 +11881,7 @@ namespace
 {
     struct TransmitterData;
 
-    struct TransmitterData
-    {
-        TransmitterData() : frequency(0.0f), registrationCount(0), detected(false) {}
-
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
-
-        // Member names inferred from registration, unregistration and detection.
-        BSTHashMap<unsigned, SceneChannel*> channels;
-        BSPointerHandle<TESObjectREFR> transmitter;
-        BSPointerHandle<TESObjectREFR> source;
-        float frequency;
-        uint16_t registrationCount;
-        bool detected;
-    };
+    struct TransmitterData;
 
     struct SceneChannel
     {

@@ -1125,11 +1125,6 @@ private:
     SPtr<InstanceTraits::Traits> ITraits;
 };
 
-// src: PDB 1.10.155 (class, base)
-class ClassClass : public Traits
-{
-};
-
 namespace fl
 {
 // src: PDB 1.10.155 (classes, base)

@@ -1280,14 +1280,6 @@ void hkArrayUtil::destruct<hknpConstraintCinfo>(hknpConstraintCinfo* elements, i
 
 // @f4 0x14005d760  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpMaterial {
-// A plain pointer to a constant string; its destructor lives in another unit.
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_pString;           // 0x00
-};
 
 
 namespace hkTrait {
@@ -1503,17 +1495,6 @@ struct hkVector4f {
 struct hkQuaternionf {
     hkVector4f m_vec;
 };
-// A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkRotationf {
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation and a translation.  src: modding community (Buffout 4 PDB)
-struct hkTransformf {
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -1562,10 +1543,6 @@ hknpBodyCinfo::hknpBodyCinfo(const hknpBodyCinfo& other) :
 
 // @f4 0x14005de80  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.h:30
 namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hknpPhysicsSystemData
 {
@@ -2615,13 +2592,6 @@ namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree(void* object, unsigned int size);
-};
 
 struct ThreadData
 {

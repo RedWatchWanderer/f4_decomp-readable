@@ -5615,13 +5615,6 @@ namespace detail
 
 const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& text);
 
-// An entry whose localised name sits at 0x08.
-struct Entry
-{
-    void*                                  unk00;
-    detail::BSFixedString<char, true>*     unused;
-};
-
 // An array: data, then a 32-bit count at 0x10.
 template <class T> struct Array
 {

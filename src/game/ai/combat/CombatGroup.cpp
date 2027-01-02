@@ -2838,13 +2838,6 @@ private:
     float fTimeStamp;
 };
 
-class CombatActor {
-    BSPointerHandle<Actor> actorHandle;
-    float damagePerSecond;
-    float combatStrength;
-    int flags;
-};
-
 class CombatTarget : public CombatActor {
 public:
     DetectionLevels DetectionLevel;
@@ -8020,10 +8013,7 @@ typedef uint64_t code_t(...);
 struct Object;
 struct CombatHandlePtr_Actor;
 
-struct Object
-{
-    void* clusterHeadingVector; // +0x0
-};
+struct Object;
 
 struct CombatHandlePtr_Actor
 {

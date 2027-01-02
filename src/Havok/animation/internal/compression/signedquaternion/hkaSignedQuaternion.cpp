@@ -511,7 +511,7 @@ void hkaSignedQuaternion_handleEndianSignedQuaternion40(unsigned char* dataInOut
 // @f4 0x141fbfe10  Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion.cpp:1298
 // src: PC_PDB_2019 0x141fbfe10
 
-struct Data { uint8_t bytes[6]; };
+struct Data;
 
 void hkaSignedQuaternion_handleEndianSignedQuaternion48(Data* p) {
     uint8_t* q = (uint8_t*)p;

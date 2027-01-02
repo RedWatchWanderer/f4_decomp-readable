@@ -483,16 +483,6 @@ public:
 };
 
 // src: PDB 1.10.155
-class hkCommand
-{
-public:
-    unsigned short m_sizePaddedTo16;
-    unsigned char m_filterBits;
-    unsigned char m_primaryType;
-    unsigned short m_secondaryType;
-};
-
-// src: PDB 1.10.155
 struct hknpEvent : public hkCommand
 {
     const hknpBinaryBodyEvent& asBinaryBodyEvent() const { return *reinterpret_cast<const hknpBinaryBodyEvent*>(this); }
@@ -2385,10 +2375,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_bhkPhysicsSystem(BSTBTreePolicy* pool, voi
 namespace ns_BSTBTreePolicy_IterateNode_bhkPhysicsSystem {
 int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(void* a, void* b);
 
-struct Node {
-    void* Entries[6];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(Node* apNode, void** arFunctor)
 {

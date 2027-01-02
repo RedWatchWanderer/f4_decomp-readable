@@ -308,18 +308,7 @@ public:
         ~Node();
     };
     struct SampleInfo;
-    struct ThreadDrawInput {
-        int m_frameStart;
-        int m_numFrames;
-        int m_heightPerThread;
-        int m_gapBetweenThreads;
-        int m_gapBetweenFrames;
-        int m_outputPixelWidth;
-        float m_limitFrameTime;
-        float m_limitStartTime;
-        hkBool m_warnAboutMissingTimers;
-        hkMonitorStreamColorTable* m_colorTable;
-    };
+    struct ThreadDrawInput;
 
     Node* makeStatisticsTreeForMultipleFrames(int numThreads, hkBool reportPerFrame);
     static void writeStatisticsDetailsToTga(const hkArrayBase<Node*>& nodes, const ThreadDrawInput& input,
@@ -403,27 +392,7 @@ class hkMonitorStream
 		};
 };
 
-// Havok 2014.1 hkMonitorStreamAnalyzer.h
-struct hkMonitorStreamFrameInfo
-{
-	hkStringPtr m_heading;
-	hkInt32 m_indexOfTimer0;
-	hkInt32 m_indexOfTimer1;
-
-	enum AbsoluteTimeCounter
-	{
-		ABSOLUTE_TIME_TIMER_0 = 0,
-		ABSOLUTE_TIME_TIMER_1 = 1,
-		ABSOLUTE_TIME_NOT_TIMED = -1
-	};
-
-	hkEnum<AbsoluteTimeCounter,hkUint32> m_absoluteTimeCounter;
-	hkReal m_timerFactor0;
-	hkReal m_timerFactor1;
-	int m_threadId;
-	int m_frameStreamStart;
-	int m_frameStreamEnd;
-};
+struct hkMonitorStreamFrameInfo;
 
 class hkMonitorStreamAnalyzer
 {
@@ -729,19 +698,7 @@ public:
 class hkMonitorStreamAnalyzer
 {
 public:
-    struct Node
-    {
-        float m_value[12];
-        unsigned int m_count[12];
-        hkArray<Node*, hkContainerHeapAllocator> m_children;
-        double m_absoluteStartTime;
-        Node* m_parent;
-        const char* m_name;
-        unsigned int m_userFlags;
-        unsigned int m_totalCallCountForChildren;
-        unsigned short m_type;
-        unsigned short m_flags;
-    };
+    struct Node;
 
     struct CombinedThreadSummaryOptions
     {

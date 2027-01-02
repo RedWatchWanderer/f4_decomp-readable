@@ -3672,13 +3672,7 @@ bool TESRace_CalcFacialBoneTransform(TESRace* manager, void* arResult, const uin
 namespace ns_TESRace_GetOwnerMorphGroupForPreset {
 namespace BGSCharacterMorph
 {
-    struct Group
-    {
-        BSFixedString Name;   // 0x00
-        char PresetsA[0x18];  // 0x08
-        char SlidersA[0x18];  // 0x20
-        unsigned short usPresetMaskID;  // 0x38
-    };
+    struct Group;
 }
 
 // The closure of the lambda the original passes to ForEach: [&auiPresetID, &pret]
@@ -3989,7 +3983,7 @@ extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_
 struct BSFixedString { uint64_t pData; };
 
 namespace BGSCharacterMorph {
-    struct BONE_MODIFIER_MIN_MAX { float fMinY; float fMinZ; float fMaxY; float fMaxZ; };
+    struct BONE_MODIFIER_MIN_MAX;
 }
 
 
@@ -8925,11 +8919,6 @@ void* EquipSlotData_ctor(void* apArg1, void* apEquipSlot, void* arEquipSlotNode)
 // @f4 0x14060c450  shared/tesforms/character/TESRace.h:1134
 namespace ns_TESRace_FaceRelatedData_ctor {
 struct FaceRelatedData;
-
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct FaceRelatedData
 {

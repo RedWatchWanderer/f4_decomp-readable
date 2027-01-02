@@ -15,11 +15,7 @@ namespace ns_Rumble_AutoRumblePause_ctor {
 extern "C" int32_t AutoRumblePauseObjCount;
 extern "C" void XInputSetState_2(void* a, void* b);
 
-// src: reasoned name
-struct AutoRumblePause
-{
-    uint8_t m_auGap00[8];
-};
+struct AutoRumblePause;
 
 // A one-word state block passed to the initialiser.  src: reasoned name
 struct State
@@ -189,11 +185,7 @@ void XInput_StopVibration()
 }   // namespace ns_Rumble_PauseRumble
 
 // @f4 0x141b268f0  bsdevices/bsrumble_xinput.cpp:31
-// The object reached through the lookup.
-struct Object
-{
-    void** vtable;            // 0x00
-};
+struct Object;
 
 extern "C" uint32_t uiLeftMotorMax;
 extern "C" uint32_t uiRightMotorMax;

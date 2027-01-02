@@ -385,9 +385,7 @@ namespace BSContainer
 }
 
 
-struct SoundIDReleaseFunc
-{
-};
+struct SoundIDReleaseFunc;
 
 extern "C" void BSSoundHandle_Stop(BSSoundHandle* handle);
 

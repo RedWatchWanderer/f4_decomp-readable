@@ -2606,10 +2606,7 @@ BShkbUtils_SavedDirectAtModifierData_ctor::BShkbUtils_SavedDirectAtModifierData_
 namespace ns_BShkbUtils_SavedHavokQsTransformData_ctor {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, unsigned long long size, const void* source, unsigned long long count);
 
-// src: reasoned; a 48-byte value block
-struct Block {
-    char data[48];
-};
+struct Block;
 
 // src: CRT import (memcpy_s); copies the block (a copy constructor) and returns the destination. Name unknown.
 Block* BShkbUtils_SavedHavokQsTransformData_ctor(Block* destination, const Block* arTransform)
@@ -2623,10 +2620,7 @@ Block* BShkbUtils_SavedHavokQsTransformData_ctor(Block* destination, const Block
 namespace ns_BShkbUtils_SavedHavokQuaternionData_ctor {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, unsigned long long size, const void* source, unsigned long long count);
 
-// src: reasoned; a 16-byte value block
-struct Block {
-    char data[16];
-};
+struct Block;
 
 // src: CRT import (memcpy_s); copies the block (a copy constructor) and returns the destination. Name unknown.
 Block* BShkbUtils_SavedHavokQuaternionData_ctor(Block* destination, const Block* arQuaternion)

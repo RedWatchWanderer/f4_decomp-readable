@@ -1349,29 +1349,6 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63e00  game/ai/animation/ActorAnimationChannels.cpp:732
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_GetCurrentMovementDelta {
-// src: PC_PDB_2019 (IAnimationGraphManagerHolder: the bool graph variable getter is slot 17)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual void unresolved_vfunc_8();
-    virtual void unresolved_vfunc_9();
-    virtual void unresolved_vfunc_10();
-    virtual void unresolved_vfunc_11();
-    virtual void unresolved_vfunc_12();
-    virtual void unresolved_vfunc_13();
-    virtual void unresolved_vfunc_14();
-    virtual void unresolved_vfunc_15();
-    virtual void unresolved_vfunc_16();
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool& arOut) const;   // slot 17 (+0x88)
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: the bases before its IAnimationGraphManagerHolder, 0x48 bytes)
 class TESObjectREFRHead

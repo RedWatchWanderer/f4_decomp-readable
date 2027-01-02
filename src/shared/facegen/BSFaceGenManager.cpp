@@ -1059,11 +1059,6 @@ struct UpdateVisitor {
 
 void BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* apRoot, UpdateVisitor& arVisitor);
 
-struct BSFaceGenPendingHeadData {
-    uint8_t unk00[0x83];
-    bool bCustomizationPending;
-};
-
 class BSFaceGenManager {
 public:
     struct PendingCustomizationData {

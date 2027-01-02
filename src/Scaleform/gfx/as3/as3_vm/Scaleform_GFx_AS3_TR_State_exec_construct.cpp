@@ -828,23 +828,7 @@ void Value::ReleaseWeakRef()
 
 namespace Abc
 {
-// src: PDB 1.10.155 (struct, member kind, GetType, the Type enumerators)
-struct TraitInfo
-{
-    enum Type
-    {
-        tSlot = 0,
-        tMethod = 1,
-        tGetter = 2,
-        tSetter = 3,
-        tClass = 4,
-        tFunction = 5,
-        tConst = 6
-    };
-
-    unsigned char kind;
-    unsigned char unknown001[0x2f];
-};
+class TraitInfo;
 }
 
 // src: PDB 1.10.155 (class, the bit fields and members, the binding-type enumerators, IsClass, GetDataType)

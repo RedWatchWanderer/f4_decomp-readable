@@ -3086,7 +3086,7 @@ int Find_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSMod_Attachment_Mod_Power
 namespace ns_BGSInventoryList_ForEach_lambda_6fac978e {
 
 
-struct TESBoundObject {};
+class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* object;
     void* spStackData;

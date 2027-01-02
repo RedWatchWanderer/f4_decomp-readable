@@ -27,10 +27,7 @@ struct hkpSolverElemTemp
 
 namespace hkBlockStreamBase
 {
-	struct Block
-	{
-		char m_gap0;
-	};
+	struct Block;
 
 	class Range
 	{

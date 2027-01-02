@@ -158,14 +158,7 @@ public:
 // IAnimationGraphManagerHolder::SetGraphVariable, int value form (not bound in the symbol map)
 bool IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* apHolder, const BSFixedString& arName, int aiValue);
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -713,13 +706,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-
-// src: PC_PDB_2019 IMovementState
-class IMovementState {
-public:
-    virtual ~IMovementState();
 };
 
 

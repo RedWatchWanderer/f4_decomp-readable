@@ -859,12 +859,7 @@ class BGSSaveFormBuffer;
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(void* self, uint32_t count);
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_e5e79c06(void* self, void* out);
 
-struct CombatInventoryItemDataMap {
-    uint8_t unk00[8];
-    uint32_t unk08;
-    uint32_t Map_uiSize;
-    uint32_t Map_uiFree;
-};
+class CombatInventoryItemDataMap;
 
 extern "C" void CombatInventoryItemDataMap_SaveGame(CombatInventoryItemDataMap* self, void* apSaveGameBuffer)
 {
@@ -1757,12 +1752,6 @@ class CombatInventory;
 extern "C" void* CombatInventory_FindCurrentMaximumRangeItem(void* arg1, int32_t arg2);
 
 // src: reasoned name
-struct Object
-{
-    void** m_pVtable;  // 0x00
-};
-
-// src: reasoned name
 
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
@@ -2551,15 +2540,6 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
 // @f4 0x141041930  game/ai/combat/CombatInventory.cpp:702
 namespace ns_CombatInventory_AddInventoryItem {
 class TESFileArray;
-struct TESForm
-{
-    const void* const* vtable;  // 00
-    TESFileArray* SourceFiles;  // 08
-    uint32_t iFormFlags;  // 10
-    uint32_t iFormID;  // 14
-    uint16_t sInGameFormFlags;  // 18
-    uint8_t cFormType;  // 1A
-};
 
 struct BGSInventoryItem
 {
@@ -3721,9 +3701,7 @@ struct Vtbl {
     bool (*GetResource)(void* self, void* a, void* b);
 };
 
-struct CombatInventoryItem {
-    void* vtbl;
-};
+class CombatInventoryItem;
 
 struct CombatInventoryItemResource {
     void* pActorValue;
@@ -9768,11 +9746,7 @@ extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, const BST
                               void* apData, unsigned int auiCapacity, unsigned int auiIndex,
                               unsigned int auiItemSize);
 
-class CombatInventoryItem
-{
-public:
-    uint8_t unk000[0x38];
-};
+class CombatInventoryItem;
 
 class CombatSortedInventoryItemArray
 {

@@ -30,7 +30,7 @@ struct hkMonitorStream {
 };
 
 class hkbNode;
-class hkbEventPayload : public hkReferencedObject {};
+class hkbEventPayload;
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
   virtual int getExternal(int) const;
@@ -40,7 +40,7 @@ struct hkbEvent {
   hkbEventPayload *m_payload;
   hkbNode *m_sender;
 };
-class hkbEventQueue {};
+class hkbEventQueue;
 class hkbBehaviorGraph {
 public:
   char m_graphData[240];

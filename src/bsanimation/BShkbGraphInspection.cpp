@@ -488,16 +488,9 @@ bool BShkbUtils_GraphInspection(const Query* arConfig, WorldObject* arCharacter,
 
 // @f4 0x14172b210  bsanimation/BShkbGraphInspection.cpp:67
 namespace ns_FindClipInStateMachine {
-struct hkbGenerator
-{
-    char data[8];
-};
+class hkbGenerator;
 
-class hkbNode
-{
-public:
-    char data[8];
-};
+class hkbNode;
 
 struct hkbBehaviorGraph;
 

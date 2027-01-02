@@ -2139,10 +2139,7 @@ enum BNetError : uint64_t {
     BNET_ERROR_NONE = 0
 };
 
-class HttpResponseInfo {
-public:
-    uint64_t pad;
-};
+class HttpResponseInfo;
 
 class UgcCategory {
 public:
@@ -5160,20 +5157,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 

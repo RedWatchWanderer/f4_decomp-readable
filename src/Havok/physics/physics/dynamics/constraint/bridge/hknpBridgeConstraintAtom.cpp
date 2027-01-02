@@ -278,11 +278,7 @@ namespace ns_hknpMalleableConstraintData_getRuntimeInfo {
 class hkpConstraintData
 {
 public:
-    struct RuntimeInfo
-    {
-        int m_sizeOfExternalRuntime;  // 0x00
-        int m_numSolverResults;       // 0x04
-    };
+    struct RuntimeInfo;
 
     virtual void V00();
     virtual void V01();
@@ -486,13 +482,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

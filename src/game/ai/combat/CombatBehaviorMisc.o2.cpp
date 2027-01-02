@@ -6295,10 +6295,7 @@ void CombatPathT::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x141182910  game/ai/combat/combatpathingrequestgeneric.inl:62
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindValidLocation {
-struct Object
-{
-    void* unk00;
-};
+struct Object;
 
 void CombatPathingRequest_SaveGame(Object* self);
 void CombatPathingGoalPolicyFindValidLocation_SaveGame(void* self, void* arg);

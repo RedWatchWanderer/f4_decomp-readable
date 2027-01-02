@@ -8848,11 +8848,6 @@ struct Object;
 struct BGSEquipIndex;
 struct TBO_InstanceData;
 
-struct Object
-{
-    int m0;
-};
-
 struct BGSEquipIndex
 {
     int uiIndex;

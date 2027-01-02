@@ -507,9 +507,6 @@ protected:
 public:
      virtual ~RefCountNTSImplCore();
 };
-class RefCountImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 public:
@@ -697,9 +694,7 @@ enum GStatRenderer
 }
 namespace Scaleform { namespace Render {
 typedef void* SortKeyData;
-struct SortKeyInterface
-{
-};
+struct SortKeyInterface;
 class SortKey
 {
 protected:

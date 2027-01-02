@@ -963,21 +963,6 @@ public:
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -2208,21 +2193,6 @@ public:
 	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
 	hknpThreadSafetyCheck m_threadSafetyCheck;
 };
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
-};
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -3090,15 +3060,6 @@ public:
 	unsigned __int64 m_userData;
 	hkRefCountedProperties* m_properties;
 	unsigned char pad_0028[0x8];
-};
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpBodyQualityIdBaseDiscriminant
-{
 };
 struct hknpMotionPropertiesIdBaseDiscriminant
 {
@@ -4366,11 +4327,7 @@ float hkQuaternionf::getAngle() const {
 // @f4 0x1414b8cb0  Havok/physics/physics/dynamics/world/hknpWorld.inl:364
 namespace ns_hknpWorld_getBodyQualityLibrary {
 
-class hknpBodyQualityLibrary
-{
-public:
-    unsigned char m_pad_0000[544];
-};
+class hknpBodyQualityLibrary;
 
 class hknpWorld
 {
@@ -4642,25 +4599,7 @@ namespace ns_hknpDeactivationManager_markIslandForActivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
 class hkCriticalSection
 {
@@ -4993,25 +4932,7 @@ namespace ns_hknpDeactivationManager_setBodyDeactivation {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
 class hkCriticalSection
 {

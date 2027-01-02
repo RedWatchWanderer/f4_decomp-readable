@@ -126,14 +126,7 @@ namespace Json
 
         typedef std::map<CZString, Value> ObjectValues;
 
-        class CommentInfo
-        {
-        public:
-            CommentInfo();
-            ~CommentInfo();
-
-            char* comment_;
-        };
+        struct CommentInfo;
 
         Value(ValueType type = nullValue)
         {

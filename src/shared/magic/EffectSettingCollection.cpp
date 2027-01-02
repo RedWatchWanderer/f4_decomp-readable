@@ -14,6 +14,7 @@
 #include "shared/EffectSetting.h"
 #include "types/TESFullName.h"
 #include "enums/EffectArchetypes.h"
+#include "layout/EffectSetting.h"
 
 // @f4 0x140072120  shared/magic/EffectSettingCollection.cpp:153
 namespace ns_EffectSettingCollection_GetEffectSettings_uint {
@@ -276,7 +277,7 @@ void EffectSettingCollection_DisableEffect(const char* apEffectID)
 {
     EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(apEffectID);
     if (peffect)
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(peffect) + 0x70) |= 0x1000000;
+        reinterpret_cast<layout::EffectSetting*>(peffect)->data.iFlags |= 0x1000000;
 }
 }   // namespace ns_EffectSettingCollection_DisableEffect
 
@@ -288,7 +289,7 @@ void EffectSettingCollection_EnableEffect(const char* name)
 {
     EffectSetting* peffect = EffectSettingCollection_GetEffectSetting(name);
     if (peffect)
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(peffect) + 0x70) &= ~0x1000000u;
+        reinterpret_cast<layout::EffectSetting*>(peffect)->data.iFlags &= ~0x1000000u;
 }
 
 // @f4 0x140072810  shared/magic/EffectSettingCollection.cpp:198

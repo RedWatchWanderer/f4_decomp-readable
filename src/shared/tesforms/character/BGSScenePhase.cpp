@@ -126,10 +126,7 @@ BGSScenePhase::BGSScenePhase()
 
 // @f4 0x14059ed90  shared/tesforms/character/BGSScenePhase.cpp:115
 namespace ns_BGSScenePhase_dtor {
-struct BGSScenePhase {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+class BGSScenePhase;
 
 void TESCondition_dtor(BGSScenePhase* obj);
 

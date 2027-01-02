@@ -388,19 +388,6 @@ public:
 hkDataArray hkDataArray_Value::asArray() const { return m_impl->asArray(m_index); }
 hkDataObject hkDataArray_Value::asObject() const { return m_impl->asObject(m_index); }
 
-class hkDataObject_Value {
-public:
-    hkTypeManager::Type* getType() const;
-    hkDataArray asArray() const { return m_impl->asArray(m_handle); }
-    const char* asString() const { return m_impl->asString(m_handle); }
-    hkInt64 asInt() const { return m_impl->asInt(m_handle); }
-    hkDataObject asObject() const { return m_impl->asObject(m_handle); }
-    hkReal asReal() const { return m_impl->asReal(m_handle); }
-
-    hkDataObjectImpl* m_impl;
-    hkDataMemberHandle m_handle;
-};
-
 namespace {
 
 // Whether a member's value differs from its default and so is written to the XML tagfile.

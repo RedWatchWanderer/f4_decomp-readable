@@ -845,10 +845,6 @@ template BSContainer::ForEachResult BSTArray<BSTTuple<BGSKeyword*, uint32_t>, BS
 
 // @f4 0x140047ef0  shared/tesforms/character/BGSKeyword.h:463
 namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_930cf47e {
-struct Source
-{
-    void* first;
-};
 
 struct Context
 {

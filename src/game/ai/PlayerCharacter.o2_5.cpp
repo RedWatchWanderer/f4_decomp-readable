@@ -2203,10 +2203,7 @@ void PlayerCharacter::FilterDampenedOutput(const MovementData&, MovementData& ar
 namespace ns_PlayerCharacter_ForceWalkBeforeRun {
 extern "C" bool Actor_UseScreenSpaceMovement(void* self);
 
-struct PlayerCharacter {
-    void* vtable;
-    uint8_t unk08[0x468];
-};
+class PlayerCharacter;
 
 struct Vtbl {
     void* unk00[0x8e];
@@ -10012,7 +10009,6 @@ unsigned int FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lam
 // @f4 0x140ecdba0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_247a5d98 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
 class MagicItem {public:const IKeywordFormBase& Keywords()const{return *reinterpret_cast<const IKeywordFormBase*>(reinterpret_cast<const char*>(this)+128);}};
 class ActiveEffect {public:
  MagicItem* Spell()const{return *reinterpret_cast<MagicItem*const*>(reinterpret_cast<const char*>(this)+72);}
@@ -10211,11 +10207,6 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
 
 // @f4 0x140ecdf80  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c {
-struct TESBoundObject
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct BGSInventoryItem
 {
@@ -10807,18 +10798,7 @@ class TESBoundObject;
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
 public:
-    class Stack {
-    public:
-        enum {
-            kFlag_EquippedMask = 7
-        };
-
-        uint8_t unk00[0x10];
-        Stack* spNextStack;
-        ExtraDataList* spExtra;
-        unsigned int uiCount;
-        uint8_t cFlags;
-    };
+    class Stack;
 
     unsigned int SumStackCounts() const;
 

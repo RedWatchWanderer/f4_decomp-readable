@@ -26,7 +26,7 @@ history under their own names.
 - All original parameters for about 3,400 more functions, with their original types, and the original result type for about 4,900 (most of them return nothing).
 - Shared classes: about 18,000 member functions of template classes (`BSTArray`, `BSTHashMap`, `BSTObjectArena`, `hkArray`, `BSTEventSource`, the script thunks of
   Scaleform) now come from one definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about
-  650,000 lines less.
+  650,000 lines less. About 11,700 more copies, of classes that a file only points at, are gone too or are just declared (another 70,000 lines less).
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
   One function is left that still differs.
@@ -49,9 +49,9 @@ made wrong on purpose, AI reviewers judged without knowing which: they found 55 
 they found all 26 and called none of ours wrong. For 120 member names placed with the help of IDA (30 exchanged on purpose) they found 27 of the 30 and called none of the
 other 90 wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
-**What is still rough.** Most files still have their own copies of many types they use, and many functions still use raw offsets.
-Some files also have their own copy of a small helper function that is not in the list in `build/units/`, and the comparison does not look at such copies. In 250 random files,
-64 of the 297 copies we could check differ from the game's function. They are to be replaced by the checked ones.
+**What is still rough.** Most files still have their own copies of many types they use (about 327,000 copies in all), and many functions still use raw offsets.
+Some files also have their own copy of a small helper function that is not in the list in `build/units/`, and the comparison does not look at such copies. Of the 17,580
+copies we could check, 3,441 differ from the game's function. They are being replaced by the checked ones.
 In two functions of the Umbra library, some branches never run on PC and leave no code; what stands inside them is an assumption, and the comments there say so.
 
 The rest of this page comes from the main project.

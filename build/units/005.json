@@ -11304,7 +11304,7 @@
 "?BSUntypedPointerHandle_21_5_hNull@ns_ActivateHandler_HandleLoopingActivate@@3IA":"0x1438cce04",
 "?ButtonEvent_Init@ns_AttackBlockHandler_CheckForDualAttackInput@@YAXPEAVButtonEvent@1@HHHMM@Z":"0x141b2d050",
 "?CanEnterIronSights@PlayerCharacter@ns_AttackBlockHandler_HandleLeftAttackEvent@@QEAA_NXZ":"0x140efc560",
-"?CanStrafe@IMovementState@ns_PlayerControls_CalculateCameraLockedMovement@@QEBA_NXZ":"0x1424cba60",
+"?CanStrafe@IMovementState@@QEBA_NXZ":"0x1424cba60",
 "?CastSpell@AttackBlockHandler@ns_AttackBlockHandler_HandleMagicEvent@@IEAAXPEAVActorMagicCaster@2@_N@Z":"0x140f48870",
 "?ChangeGunState@Actor@ns_AttackBlockHandler_HandleLeftAttackEvent@@QEAA_NW4GUN_STATE@2@@Z":"0x140e05100",
 "?DEG_180_PlayerControls@ns_PlayerControls_CalculateCameraLockedMovement@@3MB":"0x145ad4274",
@@ -18631,7 +18631,7 @@
 },
 {
 "address":"0x140ebc080",
-"symbol":"?PlayerCharacter_ProcessEvent_MenuOpenCloseEvent@ns_PlayerCharacter_ProcessEvent_MenuOpenCloseEvent@@YAHPEAUPlayerCharacter@1@PEAUMenuOpenCloseEvent@1@@Z",
+"symbol":"?PlayerCharacter_ProcessEvent_MenuOpenCloseEvent@ns_PlayerCharacter_ProcessEvent_MenuOpenCloseEvent@@YAHPEAVPlayerCharacter@1@PEAUMenuOpenCloseEvent@1@@Z",
 "size":169
 },
 {
@@ -22239,7 +22239,7 @@
 "?GetTeleportRotation@DoorTeleportData@ns_PlayerCharacter_GoToInteriorPrison@@QEAAAEBVNiPoint3@@XZ":"0x1400dffa0",
 "?GetTeleportWorldSpace@DoorTeleportData@ns_PlayerCharacter_GoToInteriorPrison@@QEAAPEAVTESWorldSpace@2@XZ":"0x1400e00d0",
 "?GetTopicInfoForPlayerGreeting@TESObjectREFR@ns_PlayerCharacter_UpdatePlayerActions@@QEAAPEAVTESTopicInfo@2@XZ":"0x1403ee9f0",
-"?GetWeaponEquipIndex@Actor@ns_PerkUtilities_CreateGrenadeTrajectory@@QEBA?AVBGSEquipIndex@2@AEBV?$BGSObjectInstanceT@VTESObjectWEAP@ns_PerkUtilities_CreateGrenadeTrajectory@@@2@@Z":"0x140dffdd0",
+"?GetWeaponEquipIndex@Actor@ns_PerkUtilities_CreateGrenadeTrajectory@@QEBA?AVBGSEquipIndex@@AEBV?$BGSObjectInstanceT@VTESObjectWEAP@ns_PerkUtilities_CreateGrenadeTrajectory@@@2@@Z":"0x140dffdd0",
 "?GetWorldspace@TESObjectREFR@ns_PlayerCharacter_GetCanTravelToDestByFlyingMount@@QEAAPEAVTESWorldSpace@2@XZ":"0x14040f290",
 "?GetWorldspace@TESObjectREFR@ns_PlayerCharacter_RefreshMapMarkerArray@@QEAAPEAVTESWorldSpace@2@XZ":"0x14040f290",
 "?HandleEntryPoint@BGSEntryPoint@ns_PlayerCharacter_InitLoadGame@@SA_NW4ENTRY_POINT@12@PEAVActor@2@ZZ":"0x140560d00",
@@ -34927,7 +34927,7 @@
 },
 {
 "address":"0x140ed0d70",
-"symbol":"?ForwardValue@@YAXPEAUAIProcess@@PEAX@Z",
+"symbol":"?ForwardValue@@YAXPEAVAIProcess@@PEAX@Z",
 "size":36
 },
 {
@@ -46381,8 +46381,8 @@
 "?CreateHandle@?$BSPointerHandleManagerInterface@VActor@ns_ProcessLists_IsCrimeinGlobalCrimeList@@VHandleManager@@@ns_ProcessLists_IsCrimeinGlobalCrimeList@@SA?AV?$BSPointerHandle@VActor@ns_ProcessLists_IsCrimeinGlobalCrimeList@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@PEAVActor@2@@Z":"0x1400229c0",
 "?Crime_ctor_AlarmPackage@Crime@ns_ProcessLists_LoadGame@@QEAAPEAV12@XZ":"0x140f4ff40",
 "?Crime_dtor@Crime@ns_ProcessLists_RemoveCrimeFactionCrime@@QEAAXXZ":"0x140f501a0",
-"?Crime_dtor@ns_ProcessLists_dtor@@YAXPEAUCrime@1@@Z":"0x140f501a0",
 "?Crime_dtor@ns_ProcessLists_dtor@@YAXPEAUProcessItem_Crime_dtor@1@@Z":"0x140f501a0",
+"?Crime_dtor@ns_ProcessLists_dtor@@YAXPEAVCrime@1@@Z":"0x140f501a0",
 "?DEG_15_PlayerRegionState@ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PlayerRegionState@@3MA":"0x145ac8de4",
 "?DEG_15_ProcessLists@ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_ProcessLists@@3MA":"0x145ac8eb4",
 "?DEG_15_ProcessLists@ns_init_DEG_15_ProcessLists@@3MA":"0x145ac8eb4",
@@ -132278,7 +132278,7 @@
 "??0Member_BSFixedStringCS_ctor_2@ns_QuickContainerStateData_ctor_HUDQuickContainerDataModel_2@@QEAA@AEBU01@@Z":"0x141b42770",
 "??0Member_BSFixedString_ctor_2@ns_QuickContainerStateData_ctor_HUDQuickContainerDataModel_2@@QEAA@AEBU01@@Z":"0x141b41d70",
 "??0QuickContainerStateData@ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_HUDQuickContainer@@QEAA@AEBU01@@Z":"0x140a8f960",
-"??0QuickContainerStateData@ns_QuickContainerStateData_ctor_HUDQuickContainerDataModel@@QEAA@XZ":"0x140a8f8d0",
+"??0QuickContainerStateData@ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_HUDQuickContainer@@QEAA@XZ":"0x140a8f8d0",
 "??1?$BSTArray@V?$unique_ptr@VBSGFxFunctionBase@@U?$default_delete@VBSGFxFunctionBase@@@std@ns_HUDQuickContainer_dtor@@@std@ns_HUDQuickContainer_dtor@@VBSTArrayHeapAllocator@@@ns_HUDQuickContainer_dtor@@QEAA@XZ":"0x140a41b80",
 "??1?$BSTArray@V?$unique_ptr@VBSGFxFunctionBase@ns_HUDQuickContainer_dtor@@U?$default_delete@VBSGFxFunctionBase@ns_HUDQuickContainer_dtor@@@std@2@@std@ns_HUDQuickContainer_dtor@@VBSTArrayHeapAllocator@@@ns_HUDQuickContainer_dtor@@QEAA@XZ":"0x140a41b80",
 "??1?$BSTValueEventSink@VQuickContainerStateEvent@ns_HUDQuickContainer_dtor@@@ns_HUDQuickContainer_dtor@@UEAA@XZ":"0x140a8cca0",
@@ -145786,7 +145786,7 @@
 "?BSTSingletonSDMBase_pinstanceS_PipboyManager@@3PEAVTestedGlobal@@EA":"0x1459d9dd0",
 "?BSTSingletonSDMBase_pinstanceS_PipboyManager@ns_HUDRolloverModel_lambda_93f6bb60_helper_func_cdecl@@3PEAVTestedGlobal@1@EA":"0x1459d9dd0",
 "?BSTSingletonSDMBase_pinstanceS_PipboyManager@ns_HUDRolloverModel_lambda_93f6bb60_operator_call@@3PEAVTestedGlobal@1@EA":"0x1459d9dd0",
-"?BSTSingletonSDMBase_pinstanceS_PipboyManager@ns_HUDRolloverModel_lambda_f9cf8c49_operator_call@@3PEAUPipboyManager@1@EA":"0x1459d9dd0",
+"?BSTSingletonSDMBase_pinstanceS_PipboyManager@ns_HUDRolloverModel_lambda_f9cf8c49_operator_call@@3PEAVPipboyManager@1@EA":"0x1459d9dd0",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent@ns_BSTValueEventSink_AutoLoadDoorRolloverEvent_ctor@@3PAEA":"0x1458e3cd0",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CompanionMenuEnabled@ns_BSTValueEventSink_CompanionMenuEnabled_ctor@@3PADA":"0x145a60080",
 "?BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDCommmandModeEvent@@3PAEA":"0x145a668f0",
@@ -146026,7 +146026,7 @@
 "?PipboyManager_QPipboyActive@@YA_NPEAVTestedGlobal@@@Z":"0x140c1ffd0",
 "?PipboyManager_QPipboyActive@ns_HUDRolloverModel_lambda_93f6bb60_helper_func_cdecl@@YA_NPEAVTestedGlobal@1@@Z":"0x140c1ffd0",
 "?PipboyManager_QPipboyActive@ns_HUDRolloverModel_lambda_93f6bb60_operator_call@@YA_NPEAVTestedGlobal@1@@Z":"0x140c1ffd0",
-"?PipboyManager_QPipboyActive@ns_HUDRolloverModel_lambda_f9cf8c49_operator_call@@YA_NPEAUPipboyManager@1@@Z":"0x140c1ffd0",
+"?PipboyManager_QPipboyActive@ns_HUDRolloverModel_lambda_f9cf8c49_operator_call@@YA_NPEAVPipboyManager@1@@Z":"0x140c1ffd0",
 "?PlayerCanCommandHealTarget@ActorUtils@ns_HUDRolloverModel_lambda_ffd5fc98_operator_call@@YA_NAEBVActor@@@Z":"0x140ca55d0",
 "?PlayerCharacter_CanActivateAtADistance@ns_HUDRolloverModel_lambda_b156a8d1_operator_call@@YAXPEAVTaskManager@1@PEAVTaskLookupValue@1@@Z":"0x140eba720",
 "?PlayerCharacter_CanActivateAtADistance@ns_HUDRolloverModel_lambda_f36bc0b5_operator_call@@YA_NPEAUItemList@1@PEAUItem@1@@Z":"0x140eba720",
@@ -166414,7 +166414,6 @@
 "?GetOwner@ExtraDataList@ns_BGSInventoryItem_ForEachStack_lambda_d7954a8b@@QEBAPEAVTESForm@2@XZ":"0x14008afa0",
 "?GetOwner@ExtraDataList@ns_BarterMenu_lambda_d7954a8b_operator_call@@QEBAPEAVTESForm@2@XZ":"0x14008afa0",
 "?GetOwner@ExtraDataList@ns_nsBarterMenu_ValidFunc_operator_call@@QEBAPEAVTESForm@2@XZ":"0x14008afa0",
-"?GetOwner@ExtraDataList@ns_nsBarterMenu_ValidFunc_operator_call@@QEBAPEAVTESForm@@XZ":"0x14008afa0",
 "?GetPlayerOwnsItem@ContainerMenuBase@ns_BarterMenu_lambda_f3ce9742_operator_call@@KA_NAEBVBGSInventoryItem@2@@Z":"0x140b0ba00",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@ns_BarterMenu_UpdateList@@SA_NAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@2@@Z":"0x140023740",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@ns_BarterMenu_UpdateList@@@ns_BarterMenu_UpdateList@@SA_NAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@2@@Z":"0x140023740",
@@ -193443,7 +193442,7 @@
 },
 {
 "address":"0x141270710",
-"symbol":"?IsComponentFavorite@FavoritesManager@ns_FavoritesManager_IsComponentFavorite@@QEBA_NPEBUTESBoundObject@2@@Z",
+"symbol":"?IsComponentFavorite@FavoritesManager@ns_FavoritesManager_IsComponentFavorite@@QEBA_NPEBVTESBoundObject@2@@Z",
 "size":140
 },
 {
@@ -195047,7 +195046,7 @@
 "??2@YAPEAX_K@Z":"0x1400030d0",
 "??3@YAXPEAX@Z":"0x140003110",
 "??4?$NiPointer@VQueuedFile@ns_FavoritesManager_QueueBufferedGeometry@@@ns_FavoritesManager_QueueBufferedGeometry@@QEAAAEAV01@PEAVQueuedFile@1@@Z":"0x1400d4500",
-"??Rlambda_eaef85d283fa556c9c45e047921135dd@ns_FavoritesMenu_PopulateFavorites@@QEBAHPEAUPipboyObject@1@@Z":"0x1412725e0",
+"??Rlambda_eaef85d283fa556c9c45e047921135dd@ns_FavoritesMenu_PopulateFavorites@@QEBAHPEAVPipboyObject@1@@Z":"0x1412725e0",
 "??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@ns_FavoritesManager_PreloadFavoritesGeometry@@@ns_FavoritesManager_PreloadFavoritesGeometry@@6B@":"0x142c4ff50",
 "??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@ns_FavoritesManager_QueueBufferedGeometry@@@ns_FavoritesManager_QueueBufferedGeometry@@6B@":"0x142c4ff50",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
@@ -197366,7 +197365,7 @@
 "symbols":{
 "??0BSFixedString@@QEAA@PEBD@Z":"0x141b41d40",
 "??0BSFixedString@ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Add@@QEAA@AEBV01@@Z":"0x141b41d70",
-"??1BSFixedString@ns_HolotapeDataManager_Revert@@QEAA@XZ":"0x141b41e60",
+"??1BSFixedString@@QEAA@XZ":"0x141b41e60",
 "??2@YAPEAX_K@Z":"0x1400030d0",
 "??3@YAXPEAX@Z":"0x140003110",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
@@ -213250,8 +213249,8 @@
 "?SetFacialBoneRegionValue@BGSChargenUtils@ns_LooksMenu_Call@@QEAAXIW4Axis@BGSCharacterMorph@2@M@Z":"0x140cae010",
 "?SetFacialMorphPresetValue@BGSChargenUtils@ns_LooksMenu_Call@@QEAAXIIM@Z":"0x140caed00",
 "?SetFeatureMode@LooksInputRepeatHandler@ns_LooksMenu_Call@@QEAAX_N@Z":"0x140b3c230",
+"?SetGraphVariable@IAnimationGraphManagerHolder@@QEAA_NAEBVBSFixedString@@M@Z":"0x14081d410",
 "?SetGraphVariable@IAnimationGraphManagerHolder@ns_LooksMenu_Call@@QEAA_NAEBVBSFixedString@@M@Z":"0x14081d410",
-"?SetGraphVariable@IAnimationGraphManagerHolder@ns_LooksMenu_HandleEvent_ThumbstickEvent@@QEAA_NAEBVBSFixedString@@M@Z":"0x14081d410",
 "?SetHairColor@BGSChargenUtils@ns_LooksMenu_AdvanceMovie@@QEAAXI@Z":"0x140cad540",
 "?SetHairColor@BGSChargenUtils@ns_LooksMenu_Call@@QEAAXI@Z":"0x140cad540",
 "?SetMember@ObjectInterface@Value@GFx@Scaleform@ns_LooksMenu_AddControl@@QEAA_NPEAXPEBDAEBV2345@_N@Z":"0x1420d05e0",

@@ -538,11 +538,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1414b2500, 0x1414b2640
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpEventHandlerInput;
 struct hknpEvent;

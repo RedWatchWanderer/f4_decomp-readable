@@ -420,30 +420,8 @@ public:
     virtual ~hknpRefWorldCinfo();
     hknpWorldCinfo m_info;
 };
-class hknpMotion
-{
-public:
-    hkVector4f m_centerOfMassAndMassFactor;
-    hkQuaternionf m_orientation;
-    hkHalf m_inverseInertia[4];
-    hknpBodyId m_firstAttachedBodyId;
-    hkHandle<unsigned int,2147483647,hknpSolverIdDiscriminant> m_solverId;
-    hkHalf m_linearVelocityCage[3];
-    hkHalf m_integrationFactor;
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkHalf m_maxLinearAccelerationDistancePerStep;
-    hkHalf m_maxRotationToPreventTunneling;
-    unsigned char m_cellIndex;
-    unsigned char m_spaceSplitterWeight;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-    hkVector4f m_previousStepLinearVelocity;
-    hkVector4f m_previousStepAngularVelocity;
-};
-class hkBlockStreamAllocator : public hkReferencedObject
-{
-public:
-};
+class hknpMotion;
+class hkBlockStreamAllocator;
 template<> struct hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>
 {
     hkArray<hkFreeListArrayElement<hknpMaterial>,hkContainerHeapAllocator> m_elements;
@@ -588,19 +566,6 @@ public:
     struct PropertyBuffer;
     struct ScheduledBodyChange;
     enum ScheduledBodyFlagsEnum {};
-    struct PropertyBuffer
-    {
-        int m_bufferSize;
-        int m_propertySize;
-        hkBitField m_occupancy;
-        void* m_properties;
-    };
-    struct ScheduledBodyChange
-    {
-        hknpBodyId m_bodyId;
-        hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum,unsigned short> m_scheduledBodyFlags;
-        unsigned int m_pendingAddIndex;
-    };
     hknpWorld* m_world;
     hknpMotionManager* m_motionManager;
     hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;
@@ -636,10 +601,6 @@ class hknpMotionManager
 {
 public:
     struct CellData;
-    struct CellData
-    {
-        hkArray<hknpMotionId,hkContainerHeapAllocator> m_solverIdToMotionId;
-    };
     hknpBodyManager* m_bodyManager;
     hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
     hkBool m_motionBufferIsUserOwned;
@@ -1507,11 +1468,6 @@ hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* name)
 // @f4 0x141f93c30  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.cpp:84
 namespace ns_hknpPhysicsSceneData_getBodyCinfo {
 class hknpPhysicsSceneData;
-struct hknpBodyCinfo
-{
-    uint8_t unk00[0x40];
-    void* data;
-};
 
 struct hknpPhysicsSystemData
 {
@@ -1855,13 +1811,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

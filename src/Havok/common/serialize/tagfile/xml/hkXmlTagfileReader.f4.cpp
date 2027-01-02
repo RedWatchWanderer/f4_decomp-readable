@@ -337,7 +337,7 @@ struct hkSubString {
 
 class hkTypeManager {
 public:
-    struct Type {};
+    struct Type;
     Type* makeArray(Type* t);
     Type* makeTuple(Type* t, int count);
 };
@@ -1068,15 +1068,6 @@ typedef hkTypeManager::Type* hkDataObject_Type;
 class hkDataObject_Value;
 class hkDataArray_Value;
 
-struct hkDataClass_MemberInfo
-{
-    hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_valuePtr(0) {}
-    const char* m_name;
-    const hkDataClassImpl* m_owner;
-    hkTypeManager::Type* m_type;
-    const void* m_valuePtr;
-};
-
 // src: Havok 2014.1.0 Common/Serialize/Data/hkDataObjectImpl.h
 class hkDataRefCounted
 {
@@ -1137,24 +1128,7 @@ public:
     virtual void setObject(int index, hkDataObjectImpl* val) = 0;
 };
 
-class hkDataClassImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataClass_MemberInfo MemberInfo;
-
-    virtual const hkDataWorld* getWorld() const = 0;
-    virtual const char* getName() const = 0;
-    virtual int getVersion() const = 0;
-    virtual hkDataClassImpl* getParent() const = 0;
-    virtual hkBool isSuperClass(const hkDataClassImpl* k) const = 0;
-    virtual int getNumDeclaredMembers() const = 0;
-    virtual void getDeclaredMemberInfo(int i, MemberInfo& info) const = 0;
-    virtual int getDeclaredMemberIndexByName(const char* name) const = 0;
-    virtual int getNumMembers() const = 0;
-    virtual void getMemberInfo(int i, MemberInfo& info) const = 0;
-    virtual int getMemberIndexByName(const char* name) const = 0;
-    virtual void getAllMemberInfo(hkArrayBase<MemberInfo>& infos) const = 0;
-};
+class hkDataClassImpl;
 
 // src: Havok 2013.2 Common/Serialize/Data/hkDataObject.h
 class hkDataObject_Value

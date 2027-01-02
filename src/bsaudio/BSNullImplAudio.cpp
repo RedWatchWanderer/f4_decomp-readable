@@ -116,16 +116,8 @@ protected:
 
 namespace BSResource
 {
-    struct FileID
-    {
-        unsigned int uiFile;
-        unsigned int uiExt;
-    };
 
-    struct ID : FileID
-    {
-        unsigned int uiDir;
-    };
+    struct ID;
 }
 
 

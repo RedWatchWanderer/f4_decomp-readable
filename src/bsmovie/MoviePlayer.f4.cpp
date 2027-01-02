@@ -36,12 +36,7 @@ private:
 class BINKTEXTURESET;
 class Movie {
 public:
-    struct PlaybackSettings {
-        unsigned int PreferredAudioTrack;
-        const char* pFilename;
-        const char* pSuffix;
-        unsigned char Options;
-    };
+    struct PlaybackSettings;
 
     Movie()
         : pBink(nullptr), pTextureSet(nullptr), pAudioBuffer(nullptr), PreferredAudioTrack(1),
@@ -108,12 +103,7 @@ class BINK;
 class BINKTEXTURESET;
 class Movie {
 public:
-    struct PlaybackSettings {
-        unsigned int PreferredAudioTrack;
-        const char* pFilename;
-        const char* pSuffix;
-        unsigned char Options;
-    };
+    struct PlaybackSettings;
     virtual ~Movie();
     bool Play(const PlaybackSettings&);
     Movie() : pBink(0), pTextureSet(0), unk18(0), PreferredAudioTrack(1), fScale(1.0f),

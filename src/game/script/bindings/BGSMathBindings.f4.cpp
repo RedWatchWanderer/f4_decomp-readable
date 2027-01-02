@@ -212,12 +212,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -659,12 +653,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

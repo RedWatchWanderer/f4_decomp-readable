@@ -118,18 +118,11 @@ namespace Scaleform { namespace HeapPT {
 template<class T, UPInt N> class HeapHeader
 {
 };
-struct HeapHeader1
-{
-};
 }}
 namespace Scaleform {
 namespace HeapPT {
-struct BinLNode
-{
-};
-struct BinTNode : BinLNode
-{
-};
+struct BinLNode;
+struct BinTNode;
 struct ListBin
 {
     enum { BinSize = 8*sizeof(UPInt) };

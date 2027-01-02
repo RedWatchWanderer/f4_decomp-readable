@@ -272,10 +272,9 @@ void Scaleform_Render_D3D1x_ShaderManager_ctor(void* self, void* owner);
 
 namespace Scaleform {
 namespace Render {
-class ThreadCommandQueue {};
+class ThreadCommandQueue;
 namespace D3D1x {
 struct PoolOwner {};
-struct VertexFormat {};
 struct ShaderPair { uint64_t words[5]; };
 }
 }
@@ -2307,11 +2306,6 @@ void Scaleform_Render_D3D1x_FenceWrapper_dtor(FenceWrapper* apArg1)
 
 // @f4 0x142147e50
 namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_dtor {
-struct IUnknown {
-    virtual void QueryInterface();
-    virtual void AddRef();
-    virtual void Release();
-};
 
 struct FenceWrapperList {
     const void* vtable;
@@ -5159,18 +5153,7 @@ struct ManagerVtable {
     GetViewFn CreateRenderTargetView;
 };
 
-struct ID3D11Device {
-    virtual void LocalUnk00();
-    virtual void LocalUnk08();
-    virtual void LocalUnk10();
-    virtual void LocalUnk18();
-    virtual void LocalUnk20();
-    virtual void LocalUnk28();
-    virtual void LocalUnk30();
-    virtual void LocalUnk38();
-    virtual void LocalUnk40();
-    virtual int LocalGetView(void* resource, uint32_t index, ID3D11View** view);
-};
+struct ID3D11Device;
 
 typedef RenderBuffer* (*CreateRenderTargetFn)(RenderBufferManager*, Object*, uint32_t, uint32_t, Texture*);
 typedef RenderBuffer* (*CreateDepthBufferFn)(RenderBufferManager*, Object*, bool);
@@ -8990,13 +8973,7 @@ enum FenceType
 {
 };
 
-class FenceFrame
-{
-public:
-    uint8_t unknown000[0x20];
-    void* unknown020;
-    void* unknown028;
-};
+class FenceFrame;
 
 namespace D3D1x {
 
@@ -13677,15 +13654,7 @@ class Scaleform::Render::HAL * Scaleform::Render::HAL::getThis()
 namespace ns_Scaleform_Render_ShaderHAL_initHAL {
 namespace Scaleform { namespace Render {
 
-struct HALInitParams
-{
-    void* pMemoryManager;
-    unsigned int ConfigFlags;
-    void* RenderThreadId;
-    void* pTextureManager;
-    void* pRenderBufferManager;
-    unsigned int RenderQueueSize;
-};
+struct HALInitParams;
 
 struct VertexFormat;
 

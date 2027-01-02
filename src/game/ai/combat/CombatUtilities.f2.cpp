@@ -2387,12 +2387,7 @@ namespace ns_CombatUtilities_CalculateItemAccurateRange {
 extern "C" void CombatUtilities_CalculateItemRanges(void* self, void* a, void* out);
 extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a, void* b);
 
-struct Actor {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-    uint8_t unk1b[0x2cf - 0x1b];
-    uint8_t unk2cf;
-};
+class Actor;
 
 extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, void* apTarget, void** b)
 {

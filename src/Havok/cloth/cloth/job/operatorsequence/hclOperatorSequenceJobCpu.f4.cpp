@@ -210,10 +210,7 @@ public:
         SPU_QUIT_ELF
     };
 
-    struct JobQueueEntry : hkJob
-    {
-        uint8_t m_data[256 - sizeof(hkJob)];
-    };
+    struct JobQueueEntry;
 
     JobStatus finishAddAndGetNextJob(hkJobType oldJobType, JobPriority priority, JobQueueEntry& jobInOut, WaitStatus waitStatus);
     JobStatus finishJobAndGetNextJob(const JobQueueEntry* oldJob, JobQueueEntry& jobOut, WaitStatus waitStatus);

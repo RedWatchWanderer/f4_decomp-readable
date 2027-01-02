@@ -198,9 +198,6 @@ enum CONDITION_PARAM_TYPE {
 class TESFile;
 
 
-class MagicItem : public TESForm {
-};
-
 // src: modding community
 class BSFixedString {
 public:

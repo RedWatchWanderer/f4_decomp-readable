@@ -203,20 +203,6 @@ class hkRefCountedProperties;
 struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 // havok/source/common/base/types/properties/hkrefcountedproperties.h:19  (size 0x10)
-class hkRefCountedProperties
-{
-public:
-    struct Entry;
-    hkArray<hkRefCountedProperties::Entry,hkContainerHeapAllocator> m_entries;   // 0x0
-};
-// havok/source/physics/physics/dynamics/motion/hknpmotionid.h:17  (size 0x1)
-struct hknpMotionIdBaseDiscriminant
-{
-};
-// havok/source/physics/physics/dynamics/body/hknpbodyqualityid.h:17  (size 0x1)
-struct hknpBodyQualityIdBaseDiscriminant
-{
-};
 
 void setBodyToMotionTranslation(hknpBody* __restrict self, hkVector4f const & offset)
 {
@@ -309,15 +295,6 @@ template<class T0> class hkBlockStream : public hkBlockStreamBase::Stream
 {
 public:
 	class Writer;
-};
-struct hknpMotionIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-struct hknpMotionPropertiesIdBaseDiscriminant
-{
 };
 extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 void hknpBody::updateComCenteredBoundingRadius(hknpMotion const & motion)

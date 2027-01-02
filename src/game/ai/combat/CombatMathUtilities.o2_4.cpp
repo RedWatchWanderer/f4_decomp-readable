@@ -1808,12 +1808,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -1830,13 +1824,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -7196,12 +7183,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -7218,13 +7199,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -7264,14 +7238,7 @@ template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_
 template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
 }  // namespace
 
-class Parallelogram {
-public:
-    LineSegment Segment;
-    NiPoint3 Vector;
-
-    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Vector(arTrans) {}
-};
+class Parallelogram;
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
 float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);
@@ -7511,12 +7478,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -7533,13 +7494,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -7579,14 +7533,7 @@ template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_
 template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
 }  // namespace
 
-class Parallelogram {
-public:
-    LineSegment Segment;
-    NiPoint3 Vector;
-
-    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Vector(arTrans) {}
-};
+class Parallelogram;
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
 float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);
@@ -8730,12 +8677,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -8752,13 +8693,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -8798,14 +8732,7 @@ template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_
 template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
 }  // namespace
 
-class Parallelogram {
-public:
-    LineSegment Segment;
-    NiPoint3 Vector;
-
-    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Vector(arTrans) {}
-};
+class Parallelogram;
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
 float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);
@@ -9466,12 +9393,6 @@ public:
     float fRadius;
 };
 
-class AABB : public ShapeT<AABB> {
-public:
-    NiPoint3 Min;
-    NiPoint3 Max;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     LineSegment Segment;
@@ -9488,13 +9409,6 @@ public:
     float fAngleCos;
     float fAngleSin;
     float fLength;
-};
-
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
 };
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
@@ -9534,14 +9448,7 @@ template <> struct SweptTypeID<SweptShape<Cone> > { static __forceinline uint32_
 template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t Get() { return CombatMathUtilities_ShapeT_uiShapeType_Box; } };
 }  // namespace
 
-class Parallelogram {
-public:
-    LineSegment Segment;
-    NiPoint3 Vector;
-
-    Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Vector(arTrans) {}
-};
+class Parallelogram;
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
 float CalculateDistanceSquared(const LineSegment& arSeg, const NiPoint3& arPt);

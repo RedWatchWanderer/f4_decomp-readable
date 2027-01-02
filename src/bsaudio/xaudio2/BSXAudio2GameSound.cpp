@@ -63,8 +63,7 @@ struct MemoryContextScope {
 };
 
 namespace BSResource {
-    struct FileID { uint32_t uiFile; uint32_t uiExt; };
-    struct ID : FileID { uint32_t uiDir; };
+    struct ID;
 }
 
 #pragma pack(push, 1)

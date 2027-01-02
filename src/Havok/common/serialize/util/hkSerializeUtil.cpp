@@ -545,12 +545,7 @@ struct FormatDetails
     hkArray<unsigned short> m_truePredicates;
 };
 
-struct ErrorDetails
-{
-    int id;
-    int m_reserved;
-    hkStringPtr defaultMessage;
-};
+struct ErrorDetails;
 
 void hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(hkStreamReader* apStream, FormatDetails* apDetails, ErrorDetails* apError);
 
@@ -1952,7 +1947,7 @@ struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigne
 extern ArrayAllocator hkContainerTempAllocator_s_alloc;
 struct hkArray_char_hkContainerTempAllocator {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerTempAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct PeekStreamReader{void* vtable;unsigned short field08,size;unsigned field0c;void* m_underlyingStream;hkArray_char_hkContainerTempAllocator m_peekBuffer;void* field28;PeekStreamReader* PeekStreamReader_scalar_deleting_dtor(unsigned);};PeekStreamReader* PeekStreamReader::PeekStreamReader_scalar_deleting_dtor(unsigned flags){m_peekBuffer.release(1);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct PeekStreamReader{void* vtable;unsigned short field08,size;unsigned field0c;void* m_underlyingStream;hkArray_char_hkContainerTempAllocator m_peekBuffer;void* field28;PeekStreamReader* PeekStreamReader_scalar_deleting_dtor(unsigned);};PeekStreamReader* PeekStreamReader::PeekStreamReader_scalar_deleting_dtor(unsigned flags){m_peekBuffer.release(1);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_PeekStreamReader_scalar_deleting_dtor
 
 // @f4 0x141503df0

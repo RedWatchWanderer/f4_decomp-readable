@@ -643,12 +643,6 @@ struct NiBound
 extern "C" void NiBound_Update_BSGeometry(NiBound& self, const NiBound& local, const NiTransform& transform);
 extern "C" void NiBound_Merge(NiBound& self, const NiBound* other);
 
-struct NiAVObject
-{
-    uint8_t pad[0x70];
-    NiTransform m_kWorld;
-};
-
 struct WorldData
 {
     uint8_t pad[0xc0];

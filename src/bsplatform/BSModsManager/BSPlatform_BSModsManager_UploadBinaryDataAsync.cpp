@@ -13,10 +13,6 @@ inline void operator delete[](void* apMemory) {
   MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
-namespace bnet_std {
-struct void_t {};
-}
-
 namespace bnet {
 
 enum BNetError : unsigned long long { BNET_OK = 0 };

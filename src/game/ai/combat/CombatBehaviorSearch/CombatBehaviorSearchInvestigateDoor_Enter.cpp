@@ -119,14 +119,7 @@ class MagicTarget
 public:
     struct AddTargetData;
     struct SpellDispelData;
-    // game/magic/magictarget.h:348  (size 0x20)
-    struct SpellDispelData
-    {
-        const MagicItem* pSpell;   // 0x0
-        BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > hCaster;   // 0x8
-        BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> spActiveEffect;   // 0x10
-        MagicTarget::SpellDispelData* pNext;   // 0x18
-    };
+    struct SpellDispelData;
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~MagicTarget();   // slot 0 (+0x0)
     virtual bool AddTarget(MagicTarget::AddTargetData & arData);   // slot 1 (+0x8)

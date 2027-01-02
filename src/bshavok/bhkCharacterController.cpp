@@ -1384,11 +1384,7 @@ namespace ns_bhkCharacterController_SetPosition_NiPoint3A {
 extern __m128 vBS2HkScaleSC_bhkCharacterController;   // vBS2HkScaleSC
 extern __m128 DirectX_g_XMMask3;
 
-class NiPoint3A : public NiPoint3
-{
-public:
-    float w;
-};
+class NiPoint3A;
 
 class hkVector4f
 {
@@ -2589,9 +2585,6 @@ namespace ns_bhkCharacterController_MoveImmobile {
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 
-struct NiPoint3A {
-    float x, y, z, alignment;
-};
 struct MoveData {
     NiPoint3A Angle, Displacement;
     float fTime, fCurrMoveSpeed;
@@ -4503,11 +4496,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -6617,14 +6605,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -6651,28 +6631,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -6703,14 +6661,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -6737,28 +6687,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -6813,14 +6741,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -6847,28 +6767,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -7353,14 +7251,6 @@ class hkReferencedObject : public hkBaseObject
 public:
     uint16_t m_referenceCount;
     uint16_t m_memSizeAndFlags;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
 };
 
 struct hkMemoryRouter {

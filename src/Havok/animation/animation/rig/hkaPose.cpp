@@ -9,11 +9,7 @@
 
 // @f4 0x1418bc810  Havok/animation/animation/rig/hkaPose.cpp:23
 namespace ns_hkaPose_ctor_hkArrayBase {
-class hkaSkeleton
-{
-public:
-    unsigned char m_pad_0000[136];
-};
+class hkaSkeleton;
 
 
 template <class T>

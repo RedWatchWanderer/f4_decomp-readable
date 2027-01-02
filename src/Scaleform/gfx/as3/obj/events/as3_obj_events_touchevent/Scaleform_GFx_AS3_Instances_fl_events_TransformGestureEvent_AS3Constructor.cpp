@@ -186,9 +186,7 @@ namespace Scaleform
                 {
                     class Object;
 
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -275,15 +273,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;

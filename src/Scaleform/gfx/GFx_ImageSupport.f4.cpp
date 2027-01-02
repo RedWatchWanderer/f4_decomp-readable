@@ -53,12 +53,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -93,9 +87,6 @@ template<class T, class B = T> class List
 }
 namespace Scaleform {
 class SysAllocBase
-{
-};
-class SysAlloc : public SysAllocBase
 {
 };
 class SysAllocPaged : public SysAllocBase
@@ -145,7 +136,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

@@ -1544,7 +1544,7 @@ struct FreeBlock {
     FreeBlock* pLeft; // here a list link: prev
     FreeBlock* pRight; // here a list link: next
 };
-struct BlockHeader { unsigned __int64 uiSize; };
+struct BlockHeader;
 class Store {
 public:
     char pad0[56];

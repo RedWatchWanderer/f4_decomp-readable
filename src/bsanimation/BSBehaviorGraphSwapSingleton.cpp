@@ -972,9 +972,7 @@ struct SwapEntry
     uint8_t pad42[6];
 };
 
-struct BShkbAnimationGraph
-{
-};
+class BShkbAnimationGraph;
 
 struct SwapArray : BSTArray<SwapEntry, BSTArrayHeapAllocator>
 {

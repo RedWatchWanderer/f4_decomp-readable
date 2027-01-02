@@ -522,10 +522,6 @@ struct ScrapPtrArray : BSScrapArrayAllocator {
     BSTArrayBase entries;
 };
 
-struct Item {
-    char pad[1];
-};
-
 struct CombatBehaviorController {
     char pad00[0x60];
     CombatBehaviorThread* pDefaultThread;               // 0x60

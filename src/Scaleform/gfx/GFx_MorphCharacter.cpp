@@ -370,10 +370,7 @@ struct ShapeBaseCharacterDef;
 struct GFxObjectInterface;
 struct MemoryHeap;
 
-struct ConstShapeWithStyles
-{
-    void* vfptr;
-};
+struct ConstShapeWithStyles;
 
 struct ShapeBaseCharacterDef
 {

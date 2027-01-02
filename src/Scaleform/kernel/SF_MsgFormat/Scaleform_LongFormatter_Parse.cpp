@@ -161,11 +161,7 @@ public:
     virtual ~FmtResource() {};
 
 public:
-    struct TAttrs
-    {
-        unsigned Num;
-        UPInt*   Attrs;
-    };
+    struct TAttrs;
 
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;

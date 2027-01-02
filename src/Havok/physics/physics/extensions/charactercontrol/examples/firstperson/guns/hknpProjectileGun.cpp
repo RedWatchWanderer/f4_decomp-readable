@@ -533,9 +533,7 @@ namespace ns_hknpProjectileGun_onUpdate {
 // The projectile gun is a subclass of hknpFirstPersonGun; only the three
 // per-frame projectile passes are performed here.
 
-class hknpWorld {
-    unsigned __int64 m_unk00;
-};
+class hknpWorld;
 
 
 class hknpProjectileGun {

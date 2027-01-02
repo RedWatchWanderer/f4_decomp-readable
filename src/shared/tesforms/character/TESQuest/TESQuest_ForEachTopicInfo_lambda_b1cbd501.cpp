@@ -85,11 +85,7 @@ struct BranchTopicInfoVisitor;
 // src: RTTI, fields reasoned from scatter table allocation and traversal
 template <class Key, class Value>
 class BSTScatterTableBase {
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* next;
-    };
+    struct Entry;
 
     uint32_t capacity;
     uint32_t freeEntries;

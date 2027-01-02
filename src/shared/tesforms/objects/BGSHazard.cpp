@@ -416,11 +416,7 @@ struct TESModel
 };
 
 
-// src: PDB 1.10.155
-struct Items
-{
-    char reserved00[0x10];
-};
+struct Items;
 
 // src: PDB 1.10.155
 struct AutoScrapBuffer

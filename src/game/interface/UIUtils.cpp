@@ -3009,15 +3009,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* list,
 namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af {
 namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-class ExtraDataList {
-public:
- void GetUniqueID(unsigned short&,unsigned int&)const;
- BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESBoundObject:public TESForm {};
-class BGSNote:public TESBoundObject {};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {

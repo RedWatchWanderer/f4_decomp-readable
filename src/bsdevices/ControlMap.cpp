@@ -197,15 +197,7 @@ bool ControlMap::ControlMap_RemapButton(Source* aEventID, uint32_t pass, int aiB
 
 // @f4 0x141b28080  bsdevices/ControlMap.cpp:494
 namespace ns_ControlMap_LoadRemappingsFromFile {
-struct UserEventMapping
-{
-    BSFixedString EventID;             // +0x00
-    int iInputKey;                     // +0x08
-    unsigned __int8 byIndexInContext;  // +0x0C
-    bool bRemappable;                  // +0x0D
-    bool bLinked;                      // +0x0E
-    int eUserEventGroupFlag;           // +0x10
-};
+struct UserEventMapping;
 
 // BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator>: the allocator block first, then the element count.
 struct UserEventMappingArray : BSTArrayHeapAllocator, BSTArrayBase

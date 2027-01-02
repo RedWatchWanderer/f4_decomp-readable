@@ -874,12 +874,7 @@ namespace Scaleform
     {
         class MeshBase;
 
-        struct VertexFormat
-        {
-            unsigned Size;
-            void* pElements;
-            void* pSysFormat;
-        };
+        struct VertexFormat;
 
         // src: PDB 1.10.155 (enum)
         enum FenceType
@@ -938,14 +933,7 @@ namespace Scaleform
                 Mesh_Destroyed = 2
             };
 
-            // src: PDB 1.10.155 (struct)
-            struct MeshBaseContent
-            {
-                void* pData;
-                unsigned __int64 Size;
-                unsigned __int64 StrideSize;
-                unsigned HashKey;
-            };
+            struct MeshBaseContent;
 
             unsigned char unknownField010[0x40];
             Fence* GPUFence;                            // +0x50

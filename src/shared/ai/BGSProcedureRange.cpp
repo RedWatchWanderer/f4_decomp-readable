@@ -595,14 +595,6 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 
 // @f4 0x1400151e0  shared/ai/BGSProcedureRange.cpp:542
 namespace ns_BGSProcedureRange_UpdateStartIdlingCooldown {
-struct IMovementState {
-    virtual void Slot0();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual float DoGetMovementSpeed();
-};
 
 struct Actor;
 typedef bool (*ObjectPredicate)(Actor*);
@@ -1041,16 +1033,6 @@ public:
 };
 
 class NiNode;
-
-class BSHandleRefObject
-{
-public:
-    virtual void Unused();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
 
 class MovementParameters
 {

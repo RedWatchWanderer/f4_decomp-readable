@@ -87,11 +87,7 @@ namespace Scaleform
 {
 namespace MsgFormat
 {
-class Sink
-{
-public:
-    uint8_t data[0x18];
-};
+class Sink;
 
 class MsgFormat
 {
@@ -129,12 +125,7 @@ namespace Scaleform {
 
 class MsgFormat {
 public:
-    class Sink {
-    public:
-        int Type;
-        char* pBuffer;
-        uint64_t BufferSize;
-    };
+    class Sink;
 
     MsgFormat(const Sink& sink) throw();
     virtual ~MsgFormat() throw();
@@ -170,9 +161,7 @@ template uint64_t Format<double>(const MsgFormat::Sink& result, const char* fmt,
 namespace ns_Scaleform_operator_shl_uint {
 namespace Scaleform {
 
-struct StringBuffer {
-    uint8_t data[0x20];
-};
+class StringBuffer;
 
 struct LongFormatter {
     uint8_t data[0x60];
@@ -261,9 +250,7 @@ extern "C" void Scaleform_Formatter_dtor(void* formatter);
 namespace Scaleform
 {
 
-class StringBuffer
-{
-};
+class StringBuffer;
 
 struct StringResult
 {
@@ -307,17 +294,7 @@ namespace Scaleform
 
 class MemoryHeap;
 
-class StringBuffer
-{
- public:
-    char* pData;
-    unsigned __int64 Size;
-    unsigned __int64 BufferSize;
-    unsigned __int64 GrowSize;
-    bool LengthIsSize;
-    unsigned char pad29[7];
-    MemoryHeap* pHeap;
-};
+class StringBuffer;
 
 class Formatter
 {
@@ -358,21 +335,7 @@ StringBuffer& operator<<(StringBuffer& sb, __int64 v)
 namespace ns_Scaleform_operator_shl_uint64 {
 namespace Scaleform {
 
-class StringBuffer {
-public:
-    void AppendString(const char* text, long long length);
-};
-
-class Formatter {
-public:
-    virtual ~Formatter();
-};
-
-class LongFormatter : public Formatter {
-public:
-    LongFormatter(unsigned long long value);
-    void Convert();
-};
+class StringBuffer;
 
 StringBuffer& operator<<(StringBuffer& sb, unsigned long long v);
 

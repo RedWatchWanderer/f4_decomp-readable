@@ -123,9 +123,6 @@ public:
 class CombatPathingGoalPolicy {
 public: CombatNavmeshSearch* pSearch;CombatPathingGoalPolicy():pSearch(0) {} void Setup(CombatNavmeshSearch* search) { pSearch=search; }
 };
-class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
-public: NiPoint3 Location;float fMinDistance;CombatPathingGoalPolicyRetreat():Location(NiPoint3_ZERO),fMinDistance(0) {}
-};
 class CombatPathingSearchPolicy { public: CombatNavmeshSearch* pSearch;CombatPathingSearchPolicy():pSearch(0) {} };
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
 public:
@@ -137,7 +134,6 @@ public:
 class BSNavmesh;
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
-class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
 class CombatAimController;class Actor;
 template<class T>class NiPointer {public:T* pObject;NiPointer():pObject(0){}};
 class CombatRange {public:float fMinRange,fMaxRange;CombatRange():fMinRange(0),fMaxRange(0){}};

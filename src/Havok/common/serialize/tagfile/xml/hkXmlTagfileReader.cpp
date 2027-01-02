@@ -935,11 +935,7 @@ public:
     hkXmlStreamParser::Token m_token;   // 0xb0
 };
 
-// Havok/common/base/system/io/reader/hkstreamreader.h:20  (size 0x10)
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
+class hkStreamReader;
 
 // src: Havok 2013.2 Common/Serialize/TypeManager/hkTypeManager.h
 class hkTypeManager
@@ -969,16 +965,6 @@ struct hkDataClass_MemberInfo
     const hkDataClassImpl* m_owner;
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
-};
-
-// src: Havok 2013.2 Common/Serialize/Data/hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
 };
 
 class hkDataClassImpl : public hkDataRefCounted

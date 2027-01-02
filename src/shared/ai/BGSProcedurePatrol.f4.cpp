@@ -1624,16 +1624,6 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
 namespace ns_BGSProcedurePatrol_StartUsingQueuedBuiltPath {
 class HandleManager;
 
-// Reference-counted base of the game's objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
 // Base of the objects held by BSTSmartPointer.
 class BSIntrusiveRefCounted {
 public:
@@ -1731,13 +1721,7 @@ public:
     void SetTarget(Actor* apActor, BSPointerHandle<TESObjectREFR> ahTarget);
 };
 
-class BSPathingSolution : public BSIntrusiveRefCounted {};
 class PathingRequest : public BSPathingRequest {};
-
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetGoal : public IMovementInterface {
 public:

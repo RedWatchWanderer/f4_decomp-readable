@@ -229,12 +229,6 @@ public:
     bool UserEngaged;                 // +E4
 };
 
-// A form's name.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    const char* fullName;
-};
 // The game's audio.  src: PC_PDB_2019 (namespace name)
 namespace BGSAudio {
     // BGSAudio::QMasterSoundCategory  // src: PC_PDB_2019 0x14082fc20

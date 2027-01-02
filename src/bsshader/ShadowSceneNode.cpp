@@ -342,10 +342,7 @@ void ShadowSceneNode::AddDecal(BSDeferredDecal::BSDFDecal* apDecal)
 namespace ns_ShadowSceneNode_RemoveDecal {
 extern void (*imp_Sleep)(unsigned long);
 
-struct BSDFDecal
-{
-    void* unk00;
-};
+struct BSDFDecal;
 
 struct BSNonReentrantSpinLock
 {

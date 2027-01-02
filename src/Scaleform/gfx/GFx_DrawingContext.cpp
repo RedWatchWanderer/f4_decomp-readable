@@ -1001,7 +1001,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1024,9 +1024,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Scaleform_RefCountImpl_Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -1205,11 +1202,6 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy>
 public:
     typedef ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> >     BaseType;
     ArrayDH(MemoryHeap* heap) : BaseType(heap) {}
-};
-}
-namespace Scaleform {
-class String
-{
 };
 }
 namespace Scaleform {
@@ -1639,11 +1631,11 @@ namespace ns_Scaleform_GFx_DrawingContext_EndFill {
 // Minimal stand-in for the DrawingContext layout (pack.json pdb.types).
 namespace Scaleform {
 namespace Render {
-struct TreeContainer {};
+class TreeContainer;
 struct ContextImpl {
-    struct Context {};
+    class Context;
 };
-struct ImageCreator {};
+struct ImageCreator;
 struct FillStyleType { unsigned char reserved[16]; };
 struct StrokeStyleType { unsigned char reserved[40]; };
 struct ShapePosInfo { unsigned char reserved[56]; };

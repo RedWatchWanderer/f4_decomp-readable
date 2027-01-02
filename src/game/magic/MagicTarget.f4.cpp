@@ -391,14 +391,6 @@ struct Unknown_Functor {
 class MagicTarget;
 class MagicItem;
 
-// ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
-struct ActiveEffectReferenceEffectController {
-    void* vtable;
-    ActiveEffect* pEffect;
-    void* unk10;
-    void* unk18;
-};
-
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)
 class TESBoundObject;
 class ActiveEffect {

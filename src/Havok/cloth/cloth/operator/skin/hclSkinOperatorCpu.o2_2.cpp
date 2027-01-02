@@ -37,12 +37,6 @@ struct DualQuaternion
 	hkVector4f m_dual;
 };
 
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
-};
-
 class FloatSkinOutput
 {
 public:
@@ -52,12 +46,6 @@ public:
 		_mm_store_sd(reinterpret_cast<double*>(p), _mm_castps_pd(v.m_quad));
 		_mm_store_ss(p + 2, _mm_movehl_ps(v.m_quad, v.m_quad));
 	}
-};
-
-class EmptySkinInputOutput
-{
-public:
-	static __forceinline void store(void* __restrict, const hkVector4f&) {}
 };
 
 class DualQuaternionSkinning
@@ -263,12 +251,6 @@ public:
 	};
 };
 
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
-};
-
 class FloatSkinOutput
 {
 public:
@@ -278,12 +260,6 @@ public:
 		_mm_store_sd(reinterpret_cast<double*>(p), _mm_castps_pd(v.m_quad));
 		_mm_store_ss(p + 2, _mm_movehl_ps(v.m_quad, v.m_quad));
 	}
-};
-
-class EmptySkinInputOutput
-{
-public:
-	static __forceinline void store(void* __restrict, const hkVector4f&) {}
 };
 
 class LinearBlendSkinning
@@ -519,12 +495,6 @@ public:
 		hkUint8 m_boneIndex;
 		hkUint8 m_weight;
 	};
-};
-
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
 };
 
 class FloatSkinOutput
@@ -801,12 +771,6 @@ struct DualQuaternion
 	hkVector4f m_dual;
 };
 
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
-};
-
 class FloatSkinOutput
 {
 public:
@@ -1004,12 +968,6 @@ public:
 		hkUint8 m_boneIndex;
 		hkUint8 m_weight;
 	};
-};
-
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
 };
 
 class FloatSkinOutput
@@ -1272,12 +1230,6 @@ struct DualQuaternion
 	hkVector4f m_dual;
 };
 
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
-};
-
 class FloatSkinOutput
 {
 public:
@@ -1471,12 +1423,6 @@ public:
 		hkUint8 m_boneIndex;
 		hkUint8 m_weight;
 	};
-};
-
-class SimdSkinOutput
-{
-public:
-	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
 };
 
 class FloatSkinOutput
@@ -1749,12 +1695,6 @@ public:
 	static __forceinline void store(void* __restrict out, const hkVector4f v) { *static_cast<hkVector4f*>(out) = v; }
 };
 
-class EmptySkinInputOutput
-{
-public:
-	static __forceinline void store(void* __restrict, const hkVector4f&) {}
-};
-
 class DualQuaternionSkinning
 {
 public:
@@ -1954,12 +1894,6 @@ class SimdSkinOutput
 {
 public:
 	static __forceinline void store(void* __restrict out, const hkVector4f& v) { *static_cast<hkVector4f*>(out) = v; }
-};
-
-class EmptySkinInputOutput
-{
-public:
-	static __forceinline void store(void* __restrict, const hkVector4f&) {}
 };
 
 class LinearBlendSkinning
@@ -3104,12 +3038,6 @@ public:
 	}
 };
 
-class EmptySkinInputOutput
-{
-public:
-	static __forceinline void store(void* __restrict, const hkVector4f&) {}
-};
-
 class DualQuaternionSkinning
 {
 public:
@@ -3336,12 +3264,6 @@ public:
 		_mm_store_sd(reinterpret_cast<double*>(p), _mm_castps_pd(v.m_quad));
 		_mm_store_ss(p + 2, _mm_movehl_ps(v.m_quad, v.m_quad));
 	}
-};
-
-class EmptySkinInputOutput
-{
-public:
-	static __forceinline void store(void* __restrict, const hkVector4f&) {}
 };
 
 class LinearBlendSkinning

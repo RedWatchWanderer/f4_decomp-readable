@@ -54,19 +54,6 @@ struct hkFreeListArray
 		__forceinline INDEX_TYPE getMaxIndex() const;
 		__forceinline	const VALUE_TYPE& getAtWithCache(INDEX_TYPE index) const;
 		__forceinline const hkArray<VALUE_TYPE>& getStorage() const;
-		class Iterator
-		{
-			public:
-				 __forceinline void* __cdecl operator new(hk_size_t nbytes) { ; void* obj = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(ThisType::Iterator)); ; return obj; } __forceinline void __cdecl operator delete(void* p, hk_size_t nbytes) { if (p) { ; ; hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(ThisType::Iterator)); } } __forceinline void* __cdecl operator new(hk_size_t n, void* p){ ; return p; } __forceinline void* __cdecl operator new[](hk_size_t, void* p){ return p; } __forceinline void __cdecl operator delete(void*, void*) { } __forceinline void __cdecl operator delete[](void*, void*) { }  class MustEndWithSemiColon;
-				__forceinline Iterator( const ThisType& freeListArray );
-				__forceinline void next();
-				__forceinline bool isValid() const;
-				__forceinline INDEX_TYPE getIndex() const;
-				__forceinline const VALUE_TYPE& getValue() const;
-			protected:
-				const ThisType& m_freeListArray;
-				int m_index;
-		};
 	private:
 		typedef hkFreeListArrayElement<VALUE_TYPE> ElementAsPod;
 		class OperationsImplementIsEmpty
@@ -119,23 +106,7 @@ namespace hkcdPlanarGeometryPrimitives
 				PAYLOAD_MASK		= ~BLOCK_FLAGS_MASK,
 			};
 		protected:
-			struct Block
-			{
-				__forceinline void setAllocated();
-				__forceinline int isAllocated() const;
-				__forceinline void setFree();
-				__forceinline int isFree() const;
-				__forceinline void setSize(int size);
-				__forceinline hkUint32 getSize() const;
-				__forceinline hkUint32 getPrevBlockAddress() const;
-				__forceinline void setPrevBlockAddress(hkUint32 prevAddr);
-				__forceinline hkUint32 getNextBlockAddress() const;
-				__forceinline void setNextBlockAddress(hkUint32 nextAddr);
-				hkUint32 m_prevBlockAddr;
-				hkUint32 m_nextBlockAddr;
-				hkUint32 m_size;
-				hkUint32 m_endTerminator;
-			};
+			struct Block;
 		public:
 			__forceinline Collection() {}
 			Collection(class hkFinishLoadedObjectFlag flag)
@@ -281,23 +252,7 @@ typedef struct _RTL_CRITICAL_SECTION {
     void* LockSemaphore;
     unsigned long SpinCount;
 } CRITICAL_SECTION, *LPCRITICAL_SECTION, *PCRITICAL_SECTION;
-class  hkCriticalSection
-{
-	public:
-		 __forceinline void* __cdecl operator new(hk_size_t nbytes) { ; void* obj = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hkCriticalSection)); ; return obj; } __forceinline void __cdecl operator delete(void* p, hk_size_t nbytes) { if (p) { ; ; hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkCriticalSection)); } } __forceinline void* __cdecl operator new(hk_size_t n, void* p){ ; return p; } __forceinline void* __cdecl operator new[](hk_size_t, void* p){ return p; } __forceinline void __cdecl operator delete(void*, void*) { } __forceinline void __cdecl operator delete[](void*, void*) { }  class MustEndWithSemiColon;
-		hkCriticalSection( int spinCount = 0);
-		inline ~hkCriticalSection();
-		void enter();
-		void leave();
-		static inline void __cdecl setTimersEnabled();
-		static inline void __cdecl setTimersDisabled();
-		static __forceinline hkUint32 __cdecl atomicExchangeAdd(hkUint32* var, int value);
-		static hkUint32 waitForValueEqual( hkUint32* var, hkUint32 value );
-		static hkUint32 waitForValueNotEqual( hkUint32* var, hkUint32 value );
-		static hkUint16 waitForValueNotEqual( hkUint16* var, hkUint16 value );
-	public:
-		CRITICAL_SECTION  m_section;
-};
+class hkCriticalSection;
 class  hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
 	public:
@@ -596,32 +551,8 @@ class  hkcdPlanarSolid : public hkcdPlanarEntity
 			hkUint32 m_data;
 			hkUint32 m_typeAndFlags;
 		};
-		struct ArraySlot
-		{
-			 __forceinline void* __cdecl operator new(hk_size_t nbytes) { ; void* obj = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hkcdPlanarSolid::ArraySlot)); ; return obj; } __forceinline void __cdecl operator delete(void* p, hk_size_t nbytes) { if (p) { ; ; hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkcdPlanarSolid::ArraySlot)); } } __forceinline void* __cdecl operator new(hk_size_t n, void* p){ ; return p; } __forceinline void* __cdecl operator new[](hk_size_t, void* p){ return p; } __forceinline void __cdecl operator delete(void*, void*) { } __forceinline void __cdecl operator delete[](void*, void*) { }  class MustEndWithSemiColon;
-			hkBool::CompileTimeTrueType operator== (const hkTrait::TypeIsPod&) const;
-			__forceinline ArraySlot() {}
-			hkUint32 m_offset;
-			hkUint32 m_size;
-		};
 		struct ArrayIdDiscriminant {}; typedef hkHandle<hkUint32, 0xFFFFFFFFU, ArrayIdDiscriminant> ArrayId;
-		struct ArrayMgr : public hkcdPlanarGeometryPrimitives::Collection<hkcdPlanarGeometryPrimitives::FLIPPED_PLANE_BIT>
-		{
-		public:
-			 __forceinline void* __cdecl operator new(hk_size_t nbytes) { ; hkReferencedObject* b = static_cast<hkReferencedObject*>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));; ; return b; } __forceinline void __cdecl operator delete(void* p, hk_size_t nbytes) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); ; hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags()); } __forceinline void* __cdecl operator new(hk_size_t, void* p) { return p; } __forceinline void* __cdecl operator new[](hk_size_t, void* p){ __debugbreak();; return p; } __forceinline void __cdecl operator delete(void*, void*) { } __forceinline void __cdecl operator delete[](void*, void*) { __debugbreak();; }  class MustEndWithSemiColon;
-		public:
-			__forceinline ArrayMgr();
-		public:
-			__forceinline ArrayId allocArraySlot();
-			__forceinline ArraySlot& getArraySlot(ArrayId aid);
-			__forceinline PolygonId getPolygonId(ArrayId aid, int k);
-			__forceinline void allocArrayStorage(ArrayId arraySlot, const PolygonId* __restrict srcPolyIds, int numPolygons);
-			__forceinline void allocArrayStorage(ArrayId arraySlot, const hkArray<PolygonId>& srcPolyIds);
-			__forceinline void freeArray(ArrayId arraySlot);
-			__forceinline void reset();
-		protected:
-			hkFreeListArray<ArraySlot, ArrayId, 128> m_arrays;
-		};
+		struct ArrayMgr;
 	public:
 		hkcdPlanarSolid(const PlanesCollection* planesCollection, int initialNodeCapacity = 0, hkcdPlanarEntityDebugger* debugger = 0);
 		hkcdPlanarSolid(NodeStorage* nodeStorage, NodeId rootNodeId, const PlanesCollection* planesCollection, hkcdPlanarEntityDebugger* debugger = 0);

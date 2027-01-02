@@ -164,18 +164,6 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
 // @f4 0x141aeeec0  bsaudio/BSGameSound.cpp:367
 namespace ns_BSGameSound_UpdateFrequencyModifier {
 
-struct Source {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual float GetLimit();      // 0x20 slot below
-};
-
 struct Actor {
   virtual void v0();
   virtual void GetFormComponentType();

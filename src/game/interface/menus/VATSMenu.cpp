@@ -3699,12 +3699,6 @@ public:
     BGSObjectInstanceT() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
 
-class BGSEquipIndex {
-public:
-    BGSEquipIndex() : uiIndex(0xffffffff) {}
-    unsigned uiIndex;
-};
-
 class Actor : public TESObjectREFR {
 public:
     BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) const throw();
@@ -7421,10 +7415,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance((TESForm*)apObject, apInstanceData) {}
-};
-class BGSEquipIndex {
-public:
-        unsigned uiIndex;
 };
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {

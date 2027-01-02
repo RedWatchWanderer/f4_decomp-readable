@@ -84,10 +84,6 @@ struct hkcdStaticMeshTreeBase
     };
 };
 
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
-};
-
 namespace hknpCompressedMeshShapeInternals
 {
     // Private stand-in: only the collector pointer (+0x120) is read here.

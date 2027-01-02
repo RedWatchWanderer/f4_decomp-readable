@@ -98,11 +98,6 @@ bool NiBlendTransformInterpolator_IsEqual()
 
 // @f4 0x141c24760  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:307
 namespace ns_NiBlendTransformInterpolator_CreateObject {
-class NiBlendInterpolator
-{
-public:
-    virtual void vm00();
-};
 
 class NiBlendTransformInterpolator
 {

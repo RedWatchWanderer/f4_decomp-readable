@@ -3108,8 +3108,7 @@ public:
     BGSInventoryList* pInventoryList;
 };
 
-class TESBoundObject {
-};
+class TESBoundObject;
 
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
@@ -5708,10 +5707,7 @@ struct Inventory
     uint8_t lock78;
 };
 
-struct InstanceData
-{
-    void* m0;
-};
+struct InstanceData;
 
 struct EquipSlot
 {
@@ -6323,15 +6319,6 @@ int PowerArmor_lambda_cbfb5b95_operator_call(void** self, void* arItem) {
 
 // @f4 0x1409d65a0  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PowerArmor_lambda_4115239c_operator_call {
-struct TESBoundObject
-{
-    const void* dispatch;
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct BGSInventoryItem_Stack
 {
@@ -7702,10 +7689,6 @@ class BGSSoundTagComponent : public BaseFormComponent
 public:
 };
 
-class TESObject : public TESForm
-{
-};
-
 class TESBoundObject : public TESObject
 {
 public:
@@ -7725,12 +7708,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;
 };
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString FullName;
-};
 
 class TESRaceForm : public BaseFormComponent
 {
@@ -10479,12 +10456,6 @@ template BSContainer::ForEachResult NiNode::ForEachChild<CullFormGeometryFunctor
 
 // @f4 0x1409d9360  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_4115239c {
-struct TESBoundObject
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-    uint8_t pad1b[5];
-};
 
 struct Stack
 {

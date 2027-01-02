@@ -2066,11 +2066,7 @@ struct CombatCoverSearch
 };
 
 
-struct CombatPathingSearchArea
-{
-    int8_t pad0[16];
-    unsigned char m10;
-};
+class CombatPathingSearchArea;
 
 struct CombatPathingRequest
 {
@@ -10937,9 +10933,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatEnterCoverPathController {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatEnterCoverPathController[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00

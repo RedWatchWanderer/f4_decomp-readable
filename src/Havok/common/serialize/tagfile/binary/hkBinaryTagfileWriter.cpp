@@ -159,14 +159,6 @@ void Writer_MemberWriteFlags_dtor(ByteBuffer* buffer)
 
 // @f4 0x1417e8d30  Havok/common/serialize/tagfile/binary/hkBinaryTagfileWriter.cpp:125
 namespace ns_Writer_dtor {
-struct Allocator
-{
-    virtual void vf0() {}
-    virtual void vf1() {}
-    virtual void vf2() {}
-    virtual void vf3() {}
-    virtual void Free(void*, int) {}
-};
 
 extern "C" void* hkContainerTempAllocator_s_alloc;
 extern "C" void* hkContainerHeapAllocator_s_alloc;
@@ -553,11 +545,7 @@ template hkDataObject*& hkArrayBase<hkDataObject*>::_expandOne(hkMemoryAllocator
 // @f4 0x1417e9320  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_Writer_ObjectDetails_expandOne {
 // src: PC_PDB_2019 0x1417e9320
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -598,11 +586,7 @@ template class hkArrayBase<Unnamed>;
 // @f4 0x1417e9370  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_Writer_TodoItem_expandOne {
 // src: PC_PDB_2019 0x1417e9370
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -1675,12 +1659,7 @@ public:
     unsigned char Data[8];
 };
 
-// What a failed insert reports.
-class hkResult
-{
-public:
-    int m_enum;          // 0x00
-};
+struct hkResult;
 
 extern MapGlobal hkContainerHeapAllocator_s_alloc;
 

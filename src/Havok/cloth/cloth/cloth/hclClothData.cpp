@@ -53,7 +53,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern void* hclClothData_vftable[];extern void* hkBaseObject_vftable[];
 struct Heap;struct HeapVtable{void* v0;void* v1;void* getClassType;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
-struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};
 struct hkReferencedObject {virtual void Delete(unsigned);virtual void v1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
 inline void Reset(hkReferencedObject*& p){if(p)p->Drop();p=0;}
 struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];Pool* pool;};

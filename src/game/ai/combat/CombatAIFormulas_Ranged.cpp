@@ -512,7 +512,6 @@ class BSPointerHandle : public Handle
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -613,20 +612,6 @@ public:
 
 
 
-
-class TESModel : public BaseFormComponent
-{
-public:
-    const char* cModel;         // 0x08 a BSFixedString in the game
-    void* pTexturesA;           // 0x10
-    void* pMaterialsA;          // 0x18
-    uint32_t* pAddonsA;         // 0x20
-    uint8_t uiNumTextures;      // 0x28
-    uint8_t uiNumTexturesSRGB;  // 0x29
-    uint8_t uiNumAddons;        // 0x2A
-    uint8_t NumMaterials;       // 0x2B
-    uint8_t cFlags;             // 0x2C
-};
 
 // Race record data; only the flags word is named (name is a guess).
 struct RACE_DATA

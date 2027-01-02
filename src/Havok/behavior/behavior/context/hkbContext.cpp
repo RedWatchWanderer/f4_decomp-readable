@@ -483,7 +483,7 @@ public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
 
-class hkbNode {};
+class hkbNode;
 
 class hkbEventBase {
 public:

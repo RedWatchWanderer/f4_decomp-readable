@@ -695,9 +695,7 @@ struct hkSimdFloat32
     __m128 m_value;
 };
 
-class hkMassProperties
-{
-};
+struct hkMassProperties;
 
 
 extern "C" void hkInertiaTensorComputer_computeConvexHullMassProperties(hkResult* result, const float** vertices, float scale, hkMassProperties* mass);

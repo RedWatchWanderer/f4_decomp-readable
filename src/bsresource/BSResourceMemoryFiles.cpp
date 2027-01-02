@@ -1745,13 +1745,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSResource_MemoryFileBuffer_Rel
 namespace ns_BSTHashMapBase_RemoveAt_MemoryFileBuffer {
 namespace BSResource {
 
-// src: PC_PDB_2019 (BSResource::ID)
-class ID {
-public:
-    uint32_t uiFile;    // +0x00
-    uint32_t uiExt;     // +0x04
-    unsigned int uiDir;   // +0x08
-};
+struct ID;
 
 }
 

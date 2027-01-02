@@ -110,12 +110,7 @@ namespace UserEvents {
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-// Lists and loads saved games.  src: PC_PDB_2019 (class name)
-class UISaveLoadManager {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void Shutdown();
-};
+class UISaveLoadManager;
 // The save/load manager.  src: PC_PDB_2019 (UISaveLoadManager* pinstanceS)
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 

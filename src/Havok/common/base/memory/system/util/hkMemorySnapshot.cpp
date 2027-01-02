@@ -476,7 +476,7 @@ struct hkStackTracer { class CallTree { public: char pad[0x20]; int insertCallSt
 class hkMemorySnapshot {
 public:
     struct Allocation { unsigned long long m_start; unsigned long long size; int m_traceId; int pad; };
-    struct Provider { char pad[0x20]; };
+    struct Provider;
     hkMemoryAllocator* m_mem;
     Allocation* m_allocations_m_data; int m_allocations_m_size; int m_allocations_m_capacityAndFlags;
     Provider* m_providers_m_data; int m_providers_m_size; int m_providers_m_capacityAndFlags;

@@ -673,7 +673,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -786,9 +786,7 @@ class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -1946,12 +1944,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2137,9 +2130,7 @@ class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -2313,9 +2304,6 @@ private:
 };
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -2374,22 +2362,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2452,9 +2425,7 @@ class MeshKeySetHandle
     AtomicPtr<MeshKeyManager> pManager;
     MeshKeySet* pKeySet;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {

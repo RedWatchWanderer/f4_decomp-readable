@@ -218,7 +218,7 @@ public:
 
 int hknpDefaultCompressedMeshShapeCinfo::getNumConvexShapes() const
 {
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x48);
+    return reinterpret_cast<const fields::hknpDefaultCompressedMeshShapeCinfo*>(this)->m_numConvexShapes;
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumConvexShapes
 

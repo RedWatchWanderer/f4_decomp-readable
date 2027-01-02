@@ -1224,10 +1224,6 @@ void* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyIn
 
 // @f4 0x1411a8200
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicySearch {
-struct CombatPathingGoalPolicySearch
-{
-	char pSearch[0x8];
-};
 
 struct Object
 {
@@ -1251,10 +1247,6 @@ Object* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicy
 
 // @f4 0x1411a8270
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicySearchWander {
-struct CombatPathingGoalPolicySearchWander
-{
-	char pSearch[0x8];
-};
 
 struct Object
 {
@@ -4320,11 +4312,7 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchInvestigateFromCove
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearchLocation {
 
 
-// One search-location entry pushed on the behavior stack (144 bytes).
-// src: PDB 1.10.155
-struct CombatBehaviorSearchLocation {
-    char pad00[0x90];
-};
+class CombatBehaviorSearchLocation;
 
 // CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation,
 // CombatSearchLocation::PRIORITY>: the tree node owns a copy of the

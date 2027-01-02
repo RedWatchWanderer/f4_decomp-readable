@@ -3273,7 +3273,7 @@ struct BGSComponent {
   char pad[0x68 - 0x18];
   TESFullName fullName;
 };
-struct FavoritesManager {};
+class FavoritesManager;
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue);
@@ -4304,9 +4304,7 @@ struct PipboyArray : PipboyValue {
     PipboyPrimitiveUInt32** Elements_pBuffer;
 };
 
-struct PipboyObject {
-    uint64_t unk00;
-};
+class PipboyObject;
 
 namespace InventoryUserUIUtils {
     uint32_t GetNumDamagePositions();

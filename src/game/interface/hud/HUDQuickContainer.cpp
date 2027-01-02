@@ -2877,10 +2877,7 @@ extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(void* self);
 
-struct QuickContainerStateData {
-    virtual ~QuickContainerStateData();
-    void operator delete(void* ptr);
-};
+struct QuickContainerStateData;
 
 extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStateData* self, uint32_t flags)
 {

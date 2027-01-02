@@ -1324,11 +1324,7 @@ struct RefB {
     volatile long refCount;
 };
 
-struct Entry {
-    RefA* first;
-    RefB* second;
-    uint8_t tail[0x10];
-};
+struct Entry;
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };

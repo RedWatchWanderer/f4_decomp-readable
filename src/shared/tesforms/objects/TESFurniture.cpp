@@ -4519,10 +4519,6 @@ void* BGSMod_Property_Bridge_Entry_QDisplayNameGS(BGSMod_Property_Bridge_TESFurn
 
 // @f4 0x14031a140  shared/tesforms/objects/BGSMod_Bridge.h:287
 namespace ns_BGSMod_Property_Bridge_Entry_QDisplayScale {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x8.  src: reasoned name
 struct Part {

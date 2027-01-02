@@ -4590,9 +4590,7 @@ private:
 
 class TESWorldSpace {
 public:
-	struct OFFSET_DATA {
-		uint8_t _opaque[1];
-	};
+	struct OFFSET_DATA;
 
 protected:
 	OFFSET_DATA* GetOffsetData(TESFile* apFile);

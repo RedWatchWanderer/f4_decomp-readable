@@ -55,7 +55,7 @@ public:
     }
   }
 };
-class PipboyObject : public PipboyValue {};
+class PipboyObject;
 class PipboyArray : public PipboyValue {
 public:
   BSTArrayHeapAllocator elements;

@@ -282,11 +282,6 @@ struct TESCustomPackageData;
 class IProcedureTreeItem;
 struct BGSPackageDataNameMap;
 
-struct BGSPackageDataList
-{
-	char data[0x18];
-};
-
 struct TESCustomPackageData
 {
 	void** pVtable;
@@ -764,13 +759,6 @@ public:
     void SetProcedure(IProcedure* apProcedure);
 };
 
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
-};
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -975,13 +963,6 @@ class BGSProcedureTreeProcedure : public IProcedureTreeItem
 {
 public:
     void SetProcedure(IProcedure* apProcedure);
-};
-
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
 };
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
@@ -1794,14 +1775,6 @@ class PackageDataTarget : public PackageDataTargetBase, public IPackageData
 public:
     uint8_t pad10[0x18 - 0x10];
     PackageTarget* pTarget;             // 18
-};
-
-// src: PC_PDB_2019 (PACKAGE_DATA)
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;                // 00
-    char cPackType;                     // 04
-    uint8_t pad05[0x10 - 0x05];
 };
 
 // src: PC_PDB_2019 (TESPackage)

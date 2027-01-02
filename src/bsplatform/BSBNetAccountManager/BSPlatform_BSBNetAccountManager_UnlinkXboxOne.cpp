@@ -13,11 +13,6 @@ namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSBNetAccountInfo;
-class BSUserContent {
-public:
-    enum AbuseType { kAbuse_Default = 0 };
-    void Clear();
-};
 
 typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 } // namespace BSPlatform

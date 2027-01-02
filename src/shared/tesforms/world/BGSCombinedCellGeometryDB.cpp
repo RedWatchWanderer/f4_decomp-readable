@@ -5338,7 +5338,6 @@ template<class T,unsigned int N,unsigned int Flag>class ObjMultiProdCons:public 
 }
 namespace BSResource {
 class Location;
-struct EntryDBBaseUtil {Location* pRootLocation;unsigned int ResourcePriorityBase;bool bAllowDeadLoadSkipping;EntryDBBaseUtil():pRootLocation(0),ResourcePriorityBase(8),bAllowDeadLoadSkipping(false){}};
 template<class T>class EntryDB;
 template<class T,class DB>struct EntryDBTraits {struct CArgs {typename T::ArgsType UserArgs;BSFixedString NameText;CArgs():UserArgs(),NameText(){}};};
 template<class T,class Args>class Entry;
@@ -5733,11 +5732,7 @@ extern "C" void BSThread_SetThreadPriority(void* self, uint32_t a);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Unpacker;
 extern "C" void* BGSCombinedCellGeometryDB_Unpacker_Thread_vftable;
 
-struct Unpacker {
-    uint8_t unk00[8];
-    uint8_t unk08[0x78];
-    uint8_t unk80[0x58];
-};
+struct Unpacker;
 
 extern "C" Unpacker* BGSCombinedCellGeometryDB_Unpacker_ctor(Unpacker* self)
 {
@@ -6860,10 +6855,7 @@ namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BGSCombinedCellGeometry
 // addr: 0x140365700
 // src: reasoned name
 
-// src: reasoned name
-struct Item {
-    char unknown000[1];
-};
+struct Item;
 
 // One slot of the deferred ring.  src: reasoned name
 struct RingSlot {
@@ -9122,10 +9114,7 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* a_semaphor
 // BGSCombinedCellGeometryDB_Unpacker_AddTask: blocking push. Waits on the free-slot semaphore until the queue accepts
 // a_item, then signals the item semaphore once.
 
-struct PreloadRequest
-{
-    void* unk00;
-};
+struct PreloadRequest;
 
 class RequestQueue
 {
@@ -16311,9 +16300,7 @@ namespace ns_BSResource_RHandleType_Release_Data {
 // addr: 0x14036e5b0
 // src: reasoned
 
-struct Entry {
-    uint8_t pad[0x30];
-};
+struct Entry;
 
 struct EntryQueue {
     uint8_t pad[0x18];

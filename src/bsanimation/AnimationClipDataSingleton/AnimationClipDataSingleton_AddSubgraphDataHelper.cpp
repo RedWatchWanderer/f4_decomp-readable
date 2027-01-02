@@ -382,12 +382,7 @@ struct SubgraphClipData
 
 
 
-// src: PDB 1.10.155 (struct _FILETIME, dwLowDateTime and dwHighDateTime at their offsets; the size, 0x8)
-struct _FILETIME
-{
-    unsigned long dwLowDateTime;    // 00
-    unsigned long dwHighDateTime;   // 04
-};
+struct _FILETIME;
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits; the size, 0x1)
 template <class TSDMInstance, class TSDMOp>

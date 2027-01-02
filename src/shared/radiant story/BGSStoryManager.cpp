@@ -478,13 +478,6 @@ namespace BSCRC32
 
 
 
-class BGSStoryManagerTreeForm : public TESForm
-{
-    unsigned int uiLastVisitorID;
-};
-
-
-
 class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode
 {
 public:

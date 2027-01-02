@@ -756,12 +756,6 @@ extern void ScrapHeap_Deallocate(void* heap, void* instruction);
 extern void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(void* functor);
 extern void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(void* table);
 
-struct InstructionFunctor {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-};
-
 struct ScatterTable {
     uint32_t unk00;
     uint32_t uiSize;

@@ -45,6 +45,7 @@ void BSFixedString_ctor_char(__int64, const char*);
 
 void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
 {
+    ButtonEvent* pButtonEvent = (ButtonEvent*)apEvent;
     unsigned int v1006;
     __int64 v1009;
     __int64 v1043;
@@ -80,8 +81,8 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
         }
         v1043 = (__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
         if (*(__int64*)((char*)(v1043)) == *(__int64*)UserEvents_QTogglePOV_TogglePOVStr) {
-            if ((float)0 == *(float*)((char*)(apEvent) + 56)) {
-                if (!((float)0 > *(float*)((char*)(apEvent) + 60))) {
+            if ((float)0 == pButtonEvent->fValue) {
+                if (!((float)0 > pButtonEvent->fHeldDownSecs)) {
                     player = (__int64)(pPlayer);
                     v1055 = false;
                     v1056 = false;
@@ -93,7 +94,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             }
         }
     }
-    if (*(unsigned char*)((char*)(self) + 536) != (unsigned char)0) {
+    if (((fields::DialogueCameraState*)self)->bPlayerControlsReenabled != (unsigned char)0) {
         v1072 = (unsigned int)(*(int*)UserEvents_QForward_local_static_guard);
         t15 = (unsigned char)((unsigned char)(v1072) & (unsigned char)1);
         if (t15 == (unsigned char)0) {
@@ -107,15 +108,15 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
         if (*(__int64*)((char*)(v1109)) != v1118) {
             back = UserEvents_QBack(v1118);
             v1139 = (__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
-            v1148 = *(__int64*)((char*)(back));
+            v1148 = (__int64)((BSFixedString*)back)->pData;
             if (*(__int64*)((char*)(v1139)) != v1148) {
                 strafeLeft = UserEvents_QStrafeLeft(v1148);
                 v1169 = (__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
-                v1178 = *(__int64*)((char*)(strafeLeft));
+                v1178 = (__int64)((BSFixedString*)strafeLeft)->pData;
                 if (*(__int64*)((char*)(v1169)) != v1178) {
                     strafeRight = UserEvents_QStrafeRight(v1178);
                     v1199 = (__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
-                    v1208 = *(__int64*)((char*)(strafeRight));
+                    v1208 = (__int64)((BSFixedString*)strafeRight)->pData;
                     if (*(__int64*)((char*)(v1199)) != v1208) goto LocalL;
                 }
             }

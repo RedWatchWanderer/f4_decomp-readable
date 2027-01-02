@@ -266,7 +266,7 @@ struct ResourceDataNode
 
 class DataAllocator
 {
-    struct Block { Block* pNext; };
+    struct Block;
 
     unsigned char* pCurrent;
     unsigned __int64 BytesLeft;
@@ -2637,20 +2637,7 @@ struct LoadStates
     uint64_t pAS2Support;
 };
 
-struct SWFProcessInfo
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t unk50[0x280];
-};
+struct SWFProcessInfo;
 
 struct LoadTaskData
 {
@@ -3015,12 +3002,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
 template <class C>
 class Ptr
 {
@@ -3110,18 +3091,6 @@ struct AllocatorLH
         for (UPInt i = 0; i < count; ++i, --p)
             p->~T();
     }
-};
-
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
 };
 
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
@@ -3616,7 +3585,7 @@ namespace ns_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData {
 extern "C" int atexit(void (*func)());
 
 namespace Scaleform {
-namespace Render { class ImageBase {}; class ImageSource : public ImageBase {}; }
+namespace Render { class ImageBase {}; class ImageSource; }
 namespace GFx {
 
 class ResourceData
@@ -4218,12 +4187,7 @@ namespace ns_Scaleform_GFx_LoadProcess_ReadRgbaTag {
 
 namespace Scaleform { namespace Render {
 
-// A packed 32-bit color: either raw or as byte channels.
-class Color
-{
-public:
-    unsigned long Raw;      // 0x00
-};
+class Color;
 
 }} // Scaleform::Render
 
@@ -4299,26 +4263,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

@@ -517,12 +517,6 @@ public:
     CombatBlackboard* pCombatBlackboard;      // 0x58
 };
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
-};
-
 class TESBoundObject;
 
 class TESObjectREFR

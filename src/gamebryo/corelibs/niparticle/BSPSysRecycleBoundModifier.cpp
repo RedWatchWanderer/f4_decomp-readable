@@ -150,11 +150,6 @@ struct BSPSysRecycleBoundModifier;
 class NiStream;
 
 
-struct NiPoint3
-{
-	char data[0xc];
-};
-
 struct BSPSysRecycleBoundModifier
 {
 	char pad00[0x30];

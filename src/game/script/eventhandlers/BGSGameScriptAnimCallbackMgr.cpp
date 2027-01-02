@@ -4491,15 +4491,7 @@ namespace ns_GameScript_Internal_AnimationEventCallback_ctor_BGSGameScriptAnimCa
 // The fixed-string copy constructor.  src: RTTI (BSFixedString)
 extern "C" void BSFixedString_ctor_2(void* pDest, const void* pSource);
 
-// The record built by the constructor.  src: reasoned name
-struct AnimationEventCallback {
-    uint32_t uiRefCount;     // +0x00
-    uint32_t m_pad04;
-    void* pTargetObj;        // +0x08
-    uint32_t uiSenderFormID;     // +0x10
-    uint32_t m_pad14;
-    uint8_t sEventName[8];    // +0x18
-};
+struct AnimationEventCallback;
 
 // Constructs a record from an id and a name.  src: reasoned name
 AnimationEventCallback* GameScript_Internal_AnimationEventCallback_ctor_BGSGameScriptAnimCallbackMgr(AnimationEventCallback* self, uint32_t auiSenderFormID, const void* asEventName)
@@ -5540,10 +5532,7 @@ namespace GameScript
 {
 namespace Internal
 {
-struct LatentAnimationCallback
-{
-    bool Save(BSStorage& storage) const;
-};
+class LatentAnimationCallback;
 }
 }
 

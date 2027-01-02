@@ -419,7 +419,6 @@ bool BSScript_StackFrame_InitFrame(StackFrame &frame, const ScriptPtr<IFunction>
 namespace ns_BSScript_Stack_ctor {
 // plain data here: this function runs the constructors or destructors itself
 struct BSTArrayBase { uint32_t size; };
-class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // src: PC_PDB_2019 0x142703960 (BSScript/BSScriptStack.cpp)
 // BSScript::Stack::Stack: an empty script stack with its page policy, profiler, id, type, completion callback and the
 // object to unbind when it finishes.

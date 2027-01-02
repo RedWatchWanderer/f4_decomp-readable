@@ -329,9 +329,10 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
     self->vtable = NiPSysBombModifier_vftable;
     self->m_pkBombObj = NULL;
     float* position = &self->positionX;
+    NiPoint3* pPoint3 = (NiPoint3*)position;
     position[0] = NiPoint3_UNIT_X[0];
-    position[1] = NiPoint3_UNIT_X[1];
-    position[2] = NiPoint3_UNIT_X[2];
+    pPoint3->y = NiPoint3_UNIT_X[1];
+    pPoint3->z = NiPoint3_UNIT_X[2];
     self->m_fDecay = 0.0f;
     self->m_fDeltaV = 0.0f;
     self->m_eDecayType = 0;

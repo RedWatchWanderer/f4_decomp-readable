@@ -174,12 +174,7 @@ class TESObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x48];
-};
+class TESBoundObject;
 // src: PDB 1.10.155 (bases, virtual slots 74 to 140 with their parameters (overload pairs in descending slot order),
 // GetObjectReference, the member it reads; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -332,10 +327,6 @@ namespace BSModelDB
     {
         typedef NiPointer<NiNode> DataType;
 
-        struct ArgsType
-        {
-            unsigned char unknown000[0xc];
-        };
     };
 }
 

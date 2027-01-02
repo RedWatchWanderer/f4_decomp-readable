@@ -1356,12 +1356,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
 template <class C>
 class Ptr
 {
@@ -1451,18 +1445,6 @@ struct AllocatorLH
         for (UPInt i = 0; i < count; ++i, --p)
             p->~T();
     }
-};
-
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
 };
 
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
@@ -1878,7 +1860,7 @@ protected:
 
 namespace D3D1x {
 
-struct TextureFormat : public Render::TextureFormat {};
+struct TextureFormat;
 
 class Texture : public Render::Texture
 {
@@ -2237,15 +2219,11 @@ namespace ns_Scaleform_Render_D3D1x_Texture_GetTextureFormat {
 namespace Scaleform {
 namespace Render {
 
-struct TextureFormat {
-    int Format;
-};
+struct TextureFormat;
 
 namespace D3D1x {
 
-struct TextureFormat : public Scaleform::Render::TextureFormat {
-    int D3DFormat;
-};
+struct TextureFormat;
 
 class Texture {
 public:
@@ -2685,26 +2663,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -2899,11 +2858,6 @@ namespace Scaleform
 
 // @f4 0x142144980  Scaleform/render/d3d1x/D3D1x_Texture.cpp:350
 namespace ns_Scaleform_Render_D3D1x_Texture_ReleaseHWTextures {
-struct IUnknown {
-    virtual long QueryInterface(const void*, void**) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
 struct ID3D11Resource : IUnknown {};
 struct ID3D11View : IUnknown {};
 extern void Scaleform_ArrayDataBase_Reserve_ID3D11Resource(void*, const void*, size_t);
@@ -3211,26 +3165,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

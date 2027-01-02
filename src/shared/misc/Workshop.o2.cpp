@@ -1796,15 +1796,7 @@ struct hknpRayCastQuery : public hknpCollisionQuery
 	hkcdRay m_ray;
 	hkFlags<hkcdRayQueryFlags::Enum,unsigned int> m_flags;
 };
-class hknpCollisionFilter : public hkReferencedObject
-{
-public:
-	enum Type {};
-	hkEnum<hknpCollisionFilter::Type,unsigned char> m_type;
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
+class hknpCollisionFilter;
 // src: PC_PDB_2019 0x140237980
 
 hknpRayCastQuery::hknpRayCastQuery(hkVector4f const & start, hkVector4f const & end)
@@ -8156,13 +8148,6 @@ struct hknpWorkshopCastCollector
     void* vtable;
 };
 
-struct hkMemoryAllocator
-{
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
-
 struct ThreadData
 {
     void* unk00;
@@ -9115,11 +9100,6 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
 
 // @f4 0x140240a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSConnectPoint {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 struct Entry {
     volatile long references;       // 0x00

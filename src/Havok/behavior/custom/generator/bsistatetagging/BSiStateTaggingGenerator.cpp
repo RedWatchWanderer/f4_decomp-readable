@@ -608,10 +608,6 @@ void* hkbBehaviorGraph_getSyncInfo_0() { return *(void**)((char*)hkbBehaviorGrap
 
 // @f4 0x14171cb80  Havok/behavior/behavior/generator/hkbGenerator.h:37
 namespace ns_hkbGenerator_ctor_BSiStateTaggingGenerator {
-struct hkbGeneratorPartitionInfo
-{
-	char data[0x28];
-};
 
 struct hkbGenerator
 {
@@ -658,10 +654,6 @@ hkbGenerator* hkbGenerator_ctor_hkFinishLoadedObjectFlag(hkbGenerator* apThis)
 
 // @f4 0x14171cbf0  Havok/behavior/behavior/generator/hkbGenerator.h:32
 namespace ns_hkbGenerator_ctor_hkbNodeType {
-struct hkbGeneratorPartitionInfo
-{
-	char data[0x28];
-};
 
 struct hkbGenerator
 {

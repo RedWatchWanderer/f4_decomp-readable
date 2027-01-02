@@ -3773,12 +3773,6 @@ namespace ns_Sky_RemoveSkyStaticReference {
 // Removes the first entry whose id matches the given one from the owner's entry list, moving the last entry
 // into the gap.
 
-struct Entry
-{
-    uint32_t id;
-    uint32_t value;
-};
-
 struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };

@@ -23,11 +23,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -65,17 +60,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -204,9 +192,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -548,12 +534,6 @@ public:
         void                operator++();
         GlyphEntry&         GetGlyph() const ;
     };
-    struct LineData32
-    {
-    };
-    struct LineData8
-    {
-    };
     class Line
     {
     public:
@@ -604,9 +584,7 @@ public:
     class DocumentListener : public RefCountBaseNTS<DocumentListener, StatRender_Text_Mem>
     {
     };
-    struct ImageSubstitutor : public NewOverrideBase<StatRender_Text_Mem>
-    {
-    };
+    struct ImageSubstitutor;
 public:
     const TextFormat*          GetDefaultTextFormat() const { return pDocument->GetDefaultTextFormat(); }
     const RectF& GetTextRect() const { return mLineBuffer.Geom.VisibleRect; }
@@ -917,11 +895,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -959,17 +932,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1173,9 +1136,7 @@ namespace Scaleform {
 namespace Render {
 namespace Text {
 template <typename T> T PixelsToFixp(T x) { return T((x) * T(20.)); }
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
+struct ImageDesc;
 template <typename T>
 struct CachedPrimValue
 {
@@ -1215,18 +1176,6 @@ struct TextFilter : public RefCountBaseNTS<TextFilter, StatRender_Text_Mem>
     BlurFilterParams ShadowParams;
     unsigned         ShadowFlags;
     float            ShadowAngle, ShadowDistance;
-};
-}}}
-namespace Scaleform { namespace Render {
-class TextLayout : public RefCountBase<TextLayout, StatRender_Text_Mem>
-{
-};
-}}
-namespace Scaleform {
-namespace Render {
-namespace Text {
-struct HighlightInfo : public NewOverrideBase<StatRender_Text_Mem>
-{
 };
 }}}
 namespace Scaleform {
@@ -1322,9 +1271,7 @@ public:
         TAS_Mask  = 0x3,
         TAS_Shift = 4
     };
-    struct ImageSubstitutor : public NewOverrideBase<StatRender_Text_Mem>
-    {
-    };
+    struct ImageSubstitutor;
 public:
     bool IsAutoSizeX() const{ return (Flags & Flags_AutoSizeX); }
     bool IsWordWrap() const { return (Flags & Flags_WordWrap) != 0 ; }

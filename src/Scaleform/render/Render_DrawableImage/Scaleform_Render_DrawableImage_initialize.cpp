@@ -15,35 +15,10 @@ typedef unsigned __int64    UInt64;
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
-namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-        UByte   Blue;
-        UByte   Green;
-        UByte   Red;
-        UByte   Alpha;
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-    inline Color(const Color &c)                                              { SetColor(c); }
-    inline void            SetColor(const Color &c)                            { Raw = c.Raw; }
-    inline void            SetAlpha(UByte a)       { Channels.Alpha = a; }
-};
-}}
 namespace Scaleform {
 struct AtomicOpsRawBase
 {
     struct ReleaseSync {  };
-};
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
 };
 struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
 {
@@ -98,15 +73,6 @@ public:
     inline void DoLock()    { ::EnterCriticalSection(&cs); }
     inline void Unlock()    { ::LeaveCriticalSection(&cs); }
 public:
-    class Locker
-    {
-    public:
-        Lock *pLock;
-        inline Locker(Lock *plock)
-        { pLock = plock; pLock->DoLock(); }
-        inline ~Locker()
-        { pLock->Unlock();  }
-    };
 };
 }
 namespace Scaleform {
@@ -167,23 +133,11 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
 class MemoryManager;
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -213,9 +167,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base

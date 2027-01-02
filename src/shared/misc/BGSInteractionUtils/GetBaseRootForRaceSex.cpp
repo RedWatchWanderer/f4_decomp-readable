@@ -42,9 +42,7 @@ struct TESRace
 };
 
 
-struct BGSBehaviorRootData
-{
-};
+struct BGSBehaviorRootData;
 
 struct BSScrapRootArray : BSScrapArrayAllocator, BSTArrayBase
 {

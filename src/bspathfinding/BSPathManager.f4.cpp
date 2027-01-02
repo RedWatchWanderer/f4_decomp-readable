@@ -897,13 +897,7 @@ enum RAYCAST_REQUEST_TYPE
     RAYCAST_REQUEST_TYPE_0 = 0
 };
 
-struct BSRayCastPathRequest
-{
-    RAYCAST_REQUEST_TYPE eType;
-    uint8_t unknown004[4];
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spInitialPathRequest;
-    uint8_t unknown018[0x70];
-};
+struct BSRayCastPathRequest;
 
 struct BSRayCastPath
 {
@@ -1864,10 +1858,7 @@ public:
 namespace BSJobs {
 class JobListLocal;
 
-class JobList {
-public:
-    JobListLocal* pJob;
-};
+class JobList;
 }
 
 // Q14: stand-ins for the three lambdas this function passes to BSTHashMap::ForEach, and for the scatter table whose

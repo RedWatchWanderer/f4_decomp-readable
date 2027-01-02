@@ -340,20 +340,14 @@ public:
     unsigned int data2[12];
 };
 
-class ForEachSpellVisitor {
-public:
-    void** m_vtable;
-};
+class ForEachSpellVisitor;
 
 class MagicTarget {
 public:
     char pad00[0x110];
 };
 
-class CombatController {
-public:
-    char data[8];
-};
+class CombatController;
 
 // The functor that applies a permanent magic effect to a magic caster.
 class CastPermanentMagicFunctor {
@@ -861,9 +855,7 @@ extern "C" float MagicUtilities_GetCooldownTimer(void* self);
 extern "C" void Actor_AddCastPower_float(void* self, void* other, float value);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-struct SpellItem {
-    void* vtable;
-};
+class SpellItem;
 
 extern "C" void Actor_AddCastPower_Actor_Magic(Actor* self, SpellItem* apPower)
 {
@@ -1020,125 +1012,6 @@ class EffectItem {
 public:
     // src: PC_PDB_2019 0x14006d2f0
     uint32_t GetHostileFlag() const;
-};
-
-// The spell or other magic item an active effect comes from.  src: reasoned name
-class MagicItem {
-public:
-    virtual void Unk_00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void IsBoundAnimObject();
-    virtual void GetWaterType();
-    virtual void IsAutoCalc();
-    virtual void SetAutoCalc();
-    virtual void Unk_4E();
-    virtual void UnClone3D();
-    virtual void IsMarker();
-    virtual void IsOcclusionMarker();
-    virtual void Unk_52();
-    virtual void IncRef();
-    virtual void DecRef();
-    virtual void LoadGraphics();
-    virtual void CreateInstanceData();
-    virtual void GetBaseInstanceData();
-    virtual void GetAttachedMarkersVisible();
-    virtual void SetAttachedMarkersVisible();
-    virtual void QSupportsCountPerInstance();
-    virtual void SetObjectVoiceType();
-    virtual void GetObjectVoiceType();
-    virtual void GetSoundForTag();
-    virtual void Unk_5E();
-    virtual void Unk_5F();
-    virtual void GetActivateText();
-    virtual void CalculateDoFavor();
-    virtual void HandleRemoveItemFromContainer();
-    virtual void OnRemove3D();
-    virtual void OnCheckModels();
-    virtual void OnCopyReference();
-    virtual void OnFinishScale();
-    virtual int GetSpellType();
-    virtual void SetCastingType();
-    virtual void GetCastingType();
-    virtual void SetDelivery();
-    virtual void GetDelivery();
-    virtual void IsValidDelivery();
-    virtual void GetFixedCastDuration();
-    virtual void GetRange();
-    virtual void IgnoreResistance();
-    virtual void IgnoreLOS();
-    virtual bool IsFood();
 };
 
 // src: PC_PDB_2019 (class name)
@@ -2659,11 +2532,10 @@ struct ActorVTable {
     MagicCaster* (*GetMagicCaster)(Actor* self, int type);
 };
 
-struct MagicCaster {};
+class MagicCaster;
 struct MagicItem {};
-struct SpellItem : MagicItem {};
-struct TESBoundObject : TESForm {};
-struct ExtraAliasInstanceArray {};
+class TESBoundObject;
+class ExtraAliasInstanceArray;
 struct EnchantmentArray {};
 
 struct SpellData {
@@ -2908,42 +2780,6 @@ class BSFixedString;
 template <class T> class NiPointer;
 template <class T> class BSStringT;
 enum COMMAND_REFUSAL_TYPE : int;
-class TESObject : public TESForm {
-public:
-  virtual bool IsBoundAnimObject();
-  virtual TESWaterForm *GetWaterType() const;
-  virtual bool IsAutoCalc() const;
-  virtual void SetAutoCalc(bool);
-  virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
-  virtual void UnClone3D(TESObjectREFR *a_requester);
-  virtual bool IsMarker();
-  virtual bool IsOcclusionMarker();
-  virtual bool ReplaceModel();
-  virtual unsigned IncRef();
-  virtual unsigned DecRef();
-  virtual NiAVObject *LoadGraphics(TESObjectREFR *a_ref);
-};
-class TESBoundObject : public TESObject {
-public:
-  virtual TBO_InstanceData *CreateInstanceData(const TBO_InstanceData *) const;
-  virtual const TBO_InstanceData *GetBaseInstanceData() const;
-  virtual bool GetAttachedMarkersVisible(NiAVObject *) const;
-  virtual void SetAttachedMarkersVisible(NiAVObject *, bool) const;
-  virtual bool QSupportsCountPerInstance() const;
-  virtual void SetObjectVoiceType(BGSVoiceType *);
-  virtual BGSVoiceType *GetObjectVoiceType() const;
-  virtual BGSSoundDescriptorForm *GetSoundForTag(const BSFixedString &a_tag) const;
-  virtual void Clone3D(TESObjectREFR *a_requester, NiPointer<NiAVObject> &a_obj3D);
-  virtual bool ReplaceModel(const char *a_filename);
-  virtual bool GetActivateText(TESObjectREFR *a_itemActivated, BSStringT<char> &a_resultString);
-  virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *a_actor, bool a_owned, TESObjectREFR *,
-                                                float a_moralityMult) const;
-  virtual void HandleRemoveItemFromContainer(TESObjectREFR *);
-  virtual void OnRemove3D(NiAVObject *);
-  virtual void OnCheckModels();
-  virtual void OnCopyReference();
-  virtual void OnFinishScale();
-};
 class MagicItem : public TESBoundObject {
 public:
   virtual int GetSpellType() const;
@@ -5805,9 +5641,9 @@ void AIProcess_ForEachEquippedItem_lambda_f9a0de36(void* process, unsigned char 
 void BGSInventoryList_SetCachedWeightDirty(void* inventory);
 bool ActorState_SetWeaponMagicDrawn(void* state, bool drawn);
 
-struct MagicCaster {};
-struct BGSInventoryList {};
-struct AIProcess {};
+class MagicCaster;
+class BGSInventoryList;
+class AIProcess;
 struct IAnimationGraphManagerHolder {};
 
 struct Actor {
@@ -6506,120 +6342,6 @@ namespace MagicSystem {
 enum CastingType { kConstantEffect };
 enum Delivery { kSelf };
 }
-
-// src: RTTI, with casting and delivery slots inferred from the worn enchantment checks.
-class MagicItem {
-public:
-    // The primary virtual table includes inherited entries.
-    virtual void UnmappedVirtual00();
-    virtual void UnmappedVirtual01();
-    virtual void UnmappedVirtual02();
-    virtual void UnmappedVirtual03();
-    virtual void UnmappedVirtual04();
-    virtual void UnmappedVirtual05();
-    virtual void UnmappedVirtual06();
-    virtual void UnmappedVirtual07();
-    virtual void UnmappedVirtual08();
-    virtual void UnmappedVirtual09();
-    virtual void UnmappedVirtual0A();
-    virtual void UnmappedVirtual0B();
-    virtual void UnmappedVirtual0C();
-    virtual void UnmappedVirtual0D();
-    virtual void UnmappedVirtual0E();
-    virtual void UnmappedVirtual0F();
-    virtual void UnmappedVirtual10();
-    virtual void UnmappedVirtual11();
-    virtual void UnmappedVirtual12();
-    virtual void UnmappedVirtual13();
-    virtual void UnmappedVirtual14();
-    virtual void UnmappedVirtual15();
-    virtual void UnmappedVirtual16();
-    virtual void UnmappedVirtual17();
-    virtual void UnmappedVirtual18();
-    virtual void UnmappedVirtual19();
-    virtual void UnmappedVirtual1A();
-    virtual void UnmappedVirtual1B();
-    virtual void UnmappedVirtual1C();
-    virtual void UnmappedVirtual1D();
-    virtual void UnmappedVirtual1E();
-    virtual void UnmappedVirtual1F();
-    virtual void UnmappedVirtual20();
-    virtual void UnmappedVirtual21();
-    virtual void UnmappedVirtual22();
-    virtual void UnmappedVirtual23();
-    virtual void UnmappedVirtual24();
-    virtual void UnmappedVirtual25();
-    virtual void UnmappedVirtual26();
-    virtual void UnmappedVirtual27();
-    virtual void UnmappedVirtual28();
-    virtual void UnmappedVirtual29();
-    virtual void UnmappedVirtual2A();
-    virtual void UnmappedVirtual2B();
-    virtual void UnmappedVirtual2C();
-    virtual void UnmappedVirtual2D();
-    virtual void UnmappedVirtual2E();
-    virtual void UnmappedVirtual2F();
-    virtual void UnmappedVirtual30();
-    virtual void UnmappedVirtual31();
-    virtual void UnmappedVirtual32();
-    virtual void UnmappedVirtual33();
-    virtual void UnmappedVirtual34();
-    virtual void UnmappedVirtual35();
-    virtual void UnmappedVirtual36();
-    virtual void UnmappedVirtual37();
-    virtual void UnmappedVirtual38();
-    virtual void UnmappedVirtual39();
-    virtual void UnmappedVirtual3A();
-    virtual void UnmappedVirtual3B();
-    virtual void UnmappedVirtual3C();
-    virtual void UnmappedVirtual3D();
-    virtual void UnmappedVirtual3E();
-    virtual void UnmappedVirtual3F();
-    virtual void UnmappedVirtual40();
-    virtual void UnmappedVirtual41();
-    virtual void UnmappedVirtual42();
-    virtual void UnmappedVirtual43();
-    virtual void UnmappedVirtual44();
-    virtual void UnmappedVirtual45();
-    virtual void UnmappedVirtual46();
-    virtual void UnmappedVirtual47();
-    virtual void UnmappedVirtual48();
-    virtual void UnmappedVirtual49();
-    virtual void UnmappedVirtual4A();
-    virtual void UnmappedVirtual4B();
-    virtual void UnmappedVirtual4C();
-    virtual void UnmappedVirtual4D();
-    virtual void UnmappedVirtual4E();
-    virtual void UnmappedVirtual4F();
-    virtual void UnmappedVirtual50();
-    virtual void UnmappedVirtual51();
-    virtual void UnmappedVirtual52();
-    virtual void UnmappedVirtual53();
-    virtual void UnmappedVirtual54();
-    virtual void UnmappedVirtual55();
-    virtual void UnmappedVirtual56();
-    virtual void UnmappedVirtual57();
-    virtual void UnmappedVirtual58();
-    virtual void UnmappedVirtual59();
-    virtual void UnmappedVirtual5A();
-    virtual void UnmappedVirtual5B();
-    virtual void UnmappedVirtual5C();
-    virtual void UnmappedVirtual5D();
-    virtual void UnmappedVirtual5E();
-    virtual void UnmappedVirtual5F();
-    virtual void UnmappedVirtual60();
-    virtual void UnmappedVirtual61();
-    virtual void UnmappedVirtual62();
-    virtual void UnmappedVirtual63();
-    virtual void UnmappedVirtual64();
-    virtual void UnmappedVirtual65();
-    virtual void UnmappedVirtual66();
-    virtual void UnmappedVirtual67();
-    virtual void UnmappedVirtual68();
-    virtual MagicSystem::CastingType GetCastingType() const;
-    virtual void SetDelivery(MagicSystem::Delivery delivery);
-    virtual MagicSystem::Delivery GetDelivery() const;
-};
 
 // src: RTTI.
 class EnchantmentItem : public MagicItem {};
@@ -8831,11 +8553,7 @@ namespace BSContainer
     };
 }
 
-class EnchantmentItem
-{
-public:
-    void** vtable;
-};
+class EnchantmentItem;
 
 extern void MagicItem_Preload(EnchantmentItem* item);
 
@@ -9295,12 +9013,7 @@ namespace BSContainer
     };
 }
 
-class MagicItem
-{
-public:
-    void Unload(bool abUnload);
-    void** vtable;
-};
+class MagicItem;
 
 extern void MagicItem_Unload(MagicItem* item, bool abUnload);
 
@@ -9373,23 +9086,11 @@ namespace BSContainer
     };
 }
 
-class EnchantmentItem
-{
-public:
-    void** vtable;
-};
+class EnchantmentItem;
 
-class MagicCaster
-{
-public:
-    void** vtable;
-};
+class MagicCaster;
 
-class TESBoundObject
-{
-public:
-    void* data;
-};
+class TESBoundObject;
 
 typedef MagicCaster* (*MagicCasterVFunc)(MagicCaster*, int);
 
@@ -10768,11 +10469,6 @@ int CastPermanentMagicFunctor_operator_call(void* a, void* b);
 struct Node;
 
 class TESFileArray;
-struct SpellItem {
-    void* unk00;
-    TESFileArray* SourceFiles;
-    void* unk10;
-};
 
 struct SpellData {
     SpellItem** pSpellsA;

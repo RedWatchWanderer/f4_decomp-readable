@@ -483,11 +483,6 @@ bool BGSInventoryItem_Stack::HaveEquivalentStackData(
 
 // @f4 0x1401a5980  shared/misc/BGSInventoryItem.cpp:575
 namespace ns_BGSInventoryItem_Stack_HasKeyword {
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
 class BGSInventoryItem {
 public:
@@ -1328,13 +1323,6 @@ bool BGSInventoryItem::IsQuestObject(unsigned int auiStackID) const
 
 // @f4 0x1401a63e0  shared/misc/BGSInventoryItem.cpp:271
 namespace ns_BGSInventoryItem_CanBePickedUp {
-
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct Stack
 {
@@ -3037,11 +3025,7 @@ struct BGSInventoryItem
     void Enchant(EnchantmentItem* apEnch) const;
 };
 
-struct Item
-{
-    void* pObject;
-    BGSInventoryItem::StackPointer spStackData;
-};
+struct Item;
 
 struct BSTSmartPointer_BGSInventoryItem_Stack
 {

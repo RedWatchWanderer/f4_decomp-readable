@@ -656,12 +656,7 @@ namespace ns_TESLeveledList_GetMultCalc {
 
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 FormComponents.h and TESForms.h.
-class TESGlobal
-{
-public:
-    unsigned char unknown000[0x30];
-    float value;
-};
+class TESGlobal;
 
 // src: RTTI (TESLeveledList); the target is its GetMultCalc (src: CommonLibF4 FormComponents.h, slot 08).
 class TESLeveledList

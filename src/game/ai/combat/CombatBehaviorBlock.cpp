@@ -371,18 +371,6 @@ struct CombatBlackboard
 class CombatBehaviorThread
 {
 public:
-    class ObjectPtr
-    {
-    public:
-        template <class T>
-        T* Get() const
-        {
-            return (T*)(pThread->Stack.pBuffer + pThread->StackFrameArray.GetData()[uiStackIndex].second);
-        }
-
-        CombatBehaviorThread* pThread;  // 0x00
-        uint32_t uiStackIndex;               // 0x08
-    };
 
     void SetFailed(bool abFailed);
     void Ascend();
@@ -1162,9 +1150,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextBlock(void* apThis)
 
 // @f4 0x1410f46f0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextBlock {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -4076,14 +4061,6 @@ public:
     void AITimer_SaveGame(BGSSaveGameBuffer* buffer);
 
     uint8_t data[0x8];  // src: reasoned (the gap to the next field)
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI

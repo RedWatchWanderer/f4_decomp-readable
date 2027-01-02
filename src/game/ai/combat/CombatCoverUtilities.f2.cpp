@@ -1127,11 +1127,7 @@ public:
     T* pPtr;
 };
 
-class BSNavmeshInfo
-{
-public:
-    bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& arNavmesh) const throw();
-};
+class BSNavmeshInfo;
 
 struct BSNavmeshEdgeHandle
 {

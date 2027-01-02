@@ -504,11 +504,6 @@ struct Settings {
     uint8_t flag;
 };
 
-struct Manager {
-    uint8_t pad0[0x18];
-    void* inner;
-};
-
 extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* p);
 void Scaleform_Render_ContextImpl_RTHandle_dtor(void* p);

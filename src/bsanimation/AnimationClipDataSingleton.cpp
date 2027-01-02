@@ -2180,9 +2180,7 @@ public:
     unsigned int uiSize;
 };
 
-struct SlerpCalculationPolicy
-{
-};
+struct SlerpCalculationPolicy;
 
 // src: PC_PDB_2019 0x1416131d0
 void BSLinearInterpolate(const BSTInterpolatorData<NiQuaternion>& arData, float afTime, NiQuaternion& arOutData, const SlerpCalculationPolicy& arFunctor)

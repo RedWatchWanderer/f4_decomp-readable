@@ -398,12 +398,7 @@ struct Cursor;
 } // namespace BSResource
 namespace BSModelDB {
 struct DBTraits {
-  struct ArgsType {
-    int eLODFadeMult;
-    unsigned uiLoadLevel;
-    unsigned char flags;
-    void *spOwner;
-  };
+  struct ArgsType;
 };
 } // namespace BSModelDB
 using namespace BSResource;
@@ -1030,10 +1025,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

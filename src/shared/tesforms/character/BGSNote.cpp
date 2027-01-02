@@ -86,17 +86,7 @@ extern "C" uint8_t BGSNote_vftable_TESIcon[];
 extern "C" uint8_t BGSNote_vftable_BGSPickupPutdownSounds[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
-struct BGSNote {
-    uint8_t unk00[0x68];
-    uint8_t unk68[0x10];
-    uint8_t unk78[0x10];
-    uint8_t unk88[0x30];
-    uint8_t unk_b8[0x8];
-    uint8_t unk_c0[0x8];
-    uint8_t unk_c8[0x10];
-    uint8_t unk_d8[0x18];
-    uint8_t unk_f0[0x8];
-};
+class BGSNote;
 
 extern "C" void BGSNote_dtor(BGSNote* self)
 {

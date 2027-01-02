@@ -278,9 +278,7 @@ struct OwnerPtr
 
 namespace bnet
 {
-class User
-{
-};
+class User;
 class HttpResponseInfo
 {
 };

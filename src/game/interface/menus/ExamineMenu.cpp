@@ -3337,7 +3337,7 @@ extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, G
 
 
 // A mod record.  src: PC_PDB_2019 0x140b24e70
-struct Mod {};
+struct Mod;
 
 // The form being inspected.  src: PC_PDB_2019 0x140b24e70
 struct TESForm {
@@ -4823,9 +4823,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-// The capture names and the item type are inferred from the form ID comparison.
-class TESBoundObject : public TESForm {};
-
 class BGSInventoryItem {
 public:
     TESBoundObject* pObject;
@@ -5017,10 +5014,7 @@ public:
     char pad_0000[0x28];
 };
 
-struct Record
-{
-    char bytes[0x28];
-};
+struct Record;
 
 void ClearEmbeddedList(Record* apRecord);
 
@@ -14385,7 +14379,7 @@ void CheckItemSelectListFunc::CheckItemSelectListFunc_Visit(const MovieEvent*, c
 namespace ns_ComponentCountVerifyFunc_Visit {
 struct Movie;
 struct Value;
-struct ObjectInterface { void* methods; Movie* movie; };
+struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);

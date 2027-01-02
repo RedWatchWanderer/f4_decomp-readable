@@ -1489,7 +1489,7 @@ bool SpellItem_IsTwoHanded(char* self)
 namespace ns_SpellItem_InitFromChunk {
 class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
-struct TESFile { char pad[0x108]; };
+class TESFile;
 
 void SpellItem_InitFromChunk(SpellItem* a, TESFile* apFile)
 {

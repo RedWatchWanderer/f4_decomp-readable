@@ -1704,9 +1704,6 @@ void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorFunc2(void* apThis)
 
 // @f4 0x1411909c0  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_ActorState {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -4461,10 +4458,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextRangedMovement(voi
 
 // @f4 0x141192e40
 namespace ns_CombatBehaviorTreeNodeObject2_dtor_CombatBehaviorChangeResourcePriority {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void CombatBehaviorTreeNode_dtor(Object* obj);
@@ -7730,14 +7724,6 @@ class CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer
 public:
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI

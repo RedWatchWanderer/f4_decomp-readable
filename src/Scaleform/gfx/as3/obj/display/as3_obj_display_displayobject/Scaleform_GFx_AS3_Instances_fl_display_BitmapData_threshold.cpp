@@ -18,9 +18,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -70,12 +67,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -222,9 +214,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -417,10 +406,6 @@ enum BuiltinType
     AS3Builtin_change,
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
-};
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
 };
 }}}
 namespace Scaleform
@@ -724,18 +709,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class SlotInfo
-{
-};
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 enum BuiltinTraitsType
@@ -789,9 +762,7 @@ public:
     }
     VM& GetVM() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;

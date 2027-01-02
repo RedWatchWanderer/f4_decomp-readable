@@ -1317,7 +1317,7 @@ public:
     bool HasWater() const { return ((sCellFlags >> 1) & 1) != 0; }
 };
 struct GridCell { TESObjectCELL* pCell; };
-class GridCellArray {};
+class GridCellArray;
 
 extern GridCell* GridCellArray_Get(GridCellArray const* self, unsigned int aiX, unsigned int aiY);
 extern unsigned uGridsToLoad_uValue_str;
@@ -1509,20 +1509,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-
-class TESForm : public BaseFormComponent
-{
-    TESFile** sourceFiles;  // src: modding community
-    unsigned int formFlags;  // src: modding community
-    unsigned int formID;  // src: modding community
-    unsigned short inGameFormFlags;  // src: modding community
-    unsigned char formType;  // src: modding community
-};
-
-class TESFullName : public BaseFormComponent
-{
-    const char* fullName;  // src: modding community
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -2539,7 +2525,7 @@ public:
     bool testFlag() const { return ((sCellFlags >> 1) & 1) != 0; }
 };
 struct GridCell { TESObjectCELL* pCell; };
-class GridCellArray {};
+class GridCellArray;
 class TESWaterSystem;
 class TESWorldSpace;
 
@@ -2823,7 +2809,7 @@ namespace ns_TES_ShowLoadingMenu {
 extern __declspec(thread) unsigned int etMemContextS;
 
 struct BGSLocation;
-struct BSFixedString { char data[16]; };
+class BSFixedString;
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_UPDATE = 0, UI_MESSAGE_TYPE_SHOW = 1 };
 struct LoadingStatusChanged_Event { unsigned char bisLoading; };
 
@@ -2979,10 +2965,7 @@ public:
 class NiNode : public NiAVObject {
 };
 
-struct SetCullMarkersMultiBoundFunctor {
-    TESObjectCELL* pCell;  // 0x00
-    bool abDohide;         // 0x08
-};
+struct SetCullMarkersMultiBoundFunctor;
 
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -3258,10 +3241,7 @@ namespace ns_TES_SortExteriorBuffer {
 // src: PC_PDB_2019 0x1400fb9d0
 // TES::SortExteriorBuffer: compacts the exterior cell buffer around the queued grid centre.
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
+class TESObjectCELL;
 extern "C" void TESObjectCELL_GetDataXandY(TESObjectCELL* apCell, int& aiX, int& aiY);
 
 extern "C" int iExteriorBufferSize_uValue_str;
@@ -5493,10 +5473,7 @@ extern "C" void NiAVObject_Update(void* self, void* req);
 extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(void* self, int flag);
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(void* self);
 
-struct NiNode {
-    uint8_t unk00[0x28];
-    NiNode* m_pkParent;
-};
+class NiNode;
 
 struct NiUpdateData {
     float fTime;
@@ -5612,10 +5589,6 @@ struct TES {
 void** GridCellArray_Get(void* grid, uint32_t x, uint32_t y);
 void* TESObjectCELL_GetLand(void* obj);
 void TESObjectLAND_InitDistantTextureBlending(void* obj);
-
-struct Node {
-    uint8_t pad[1];
-};
 
 struct TESObjectLAND {
     uint8_t pad0[0x40];
@@ -6675,11 +6648,7 @@ struct TESObjectCELL
     uint8_t bAutoWaterLoaded;                     // 45
 };
 
-// The world space the cell lives in: only the field this function reads.
-struct TESWorldSpace
-{
-    void* vtable;                      // 00
-};
+class TESWorldSpace;
 
 // The object that loads cells into the loaded grid.
 struct TES
@@ -9636,18 +9605,6 @@ public:
 };
 
 class TESFileArray;
-struct TESForm {
-    virtual ~TESForm();
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-};
-
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -10788,7 +10745,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOf
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10813,7 +10770,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOf
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10838,7 +10795,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectO
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10863,7 +10820,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectO
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10888,7 +10845,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_Col
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);
@@ -10913,7 +10870,7 @@ namespace ns_TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_Fin
 // src: reasoned name
 
 struct LocalA { float* rAABBMin; float* rAABBMax; void** rFunc; };
-struct TESObjectCELL { char pad[0x50]; };
+class TESObjectCELL;
 struct NiPoint3 { float x, y; };
 extern float CELL_WIDTH_FLOAT;
 extern void TESObjectCELL_GetWorldXandY(TESObjectCELL*, float*, float*);

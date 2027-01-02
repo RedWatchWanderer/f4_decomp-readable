@@ -1670,7 +1670,6 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
 
 // @f4 0x141d6e780  bshavok/bhkWorld.cpp:1652
 namespace ns_bhkWorld_SethkOrigin {
-struct hkVector4f { char pad00[0x10]; };   // the members used here
 
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpWorld_shiftBroadPhase(__int64, __int64, __int64, int);
@@ -3422,12 +3421,6 @@ namespace ns_bhkWorld_CreatePhysicsSystemInstance {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-
-struct hkMemoryAllocator
-{
-    virtual void Release();
-    virtual void* blockAlloc(size_t bytes);
-};
 
 struct ThreadData
 {
@@ -6106,21 +6099,6 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_d08994a9 {
 struct NiAVObject;
 struct NiNode;
 
-// Reference-counted base: the count follows the vtable and slot 1 frees the object.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
-
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : NiRefObject
 {
@@ -8216,10 +8194,7 @@ public:
 class hclWorld
 {
 public:
-    struct Options
-    {
-        hkBool m_onTheFlyNotifications;
-    };
+    struct Options;
 
     hclWorld(const Options& options) throw();
     virtual ~hclWorld();

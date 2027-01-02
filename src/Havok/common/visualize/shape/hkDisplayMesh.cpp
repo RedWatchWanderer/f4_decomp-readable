@@ -286,11 +286,6 @@ struct hkBool {
     uint8_t m_bool;
 };
 
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void* blockAlloc(int type);
-};
-
 struct ThreadContext {
     uint64_t m_data;
     uint64_t unk08;

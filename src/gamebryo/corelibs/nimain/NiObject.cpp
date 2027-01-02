@@ -931,11 +931,7 @@ OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* 
 namespace ns_NiPointer_NiObject_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

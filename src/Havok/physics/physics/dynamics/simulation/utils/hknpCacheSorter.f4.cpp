@@ -56,11 +56,7 @@ public:
 class hkBlockStreamBase
 {
 public:
-    struct Block
-    {
-        hkUint64 m_header;
-        int m_numElementsAndBytes;
-    };
+    struct Block;
 
     class Writer;
 

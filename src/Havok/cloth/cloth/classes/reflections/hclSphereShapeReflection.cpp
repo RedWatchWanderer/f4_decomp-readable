@@ -351,10 +351,7 @@ struct hkSphere
     __m128 m_quad;
 };
 
-struct hclShapeBufferStorage
-{
-    char m_storage[512];
-};
+struct hclShapeBufferStorage;
 
 struct hclSphereShape
 {

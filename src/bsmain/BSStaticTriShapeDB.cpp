@@ -1894,22 +1894,6 @@ public:
 } // namespace BSResource
 
 namespace BGSCombinedCellGeometryDB {
-class CDXInfoKey {
-public:
-    uint64_t HighBits;
-    uint64_t LowBits;
-
-    __forceinline const CDXInfoKey& GetKey() const { return *this; }
-    __forceinline bool operator==(const CDXInfoKey& o) const {
-        return HighBits == o.HighBits && LowBits == o.LowBits;
-    }
-    __forceinline bool operator<(const CDXInfoKey& o) const {
-        return HighBits < o.HighBits || (HighBits == o.HighBits && LowBits < o.LowBits);
-    }
-    __forceinline bool operator>(const CDXInfoKey& o) const {
-        return HighBits > o.HighBits || (HighBits == o.HighBits && LowBits > o.LowBits);
-    }
-};
 namespace CDX { class Pager; }
 } // namespace BGSCombinedCellGeometryDB
 
@@ -1949,23 +1933,9 @@ struct Entry {
 };
 }
 
-class MasterTexture {
-public:
-    struct IDToVirtualEntry {
-        BSResource::ID ID;
-        uint32_t uiVirtualIndex;
-
-        __forceinline const BSResource::ID& GetKey() const { return ID; }
-    };
-};
+class MasterTexture;
 
 } // namespace BSTextureArray
-
-namespace BSGraphics {
-struct TextureHeader {
-    uint64_t ui64;
-};
-}
 
 namespace BSTextureStreamer {
 class Pager;
@@ -2396,9 +2366,7 @@ struct BSTBTreePolicy_Node {
     unsigned int uiUsedEntries;
 };
 
-struct ClearFunctor {
-    uint8_t dummy;
-};
+struct ClearFunctor;
 
 struct BSTBTreePolicy : public BSTObjectArenaHeapAlloc {
     BSTBTreePolicy_Node* pRoot;
@@ -2722,10 +2690,7 @@ struct Target {
     uint64_t unk20;
 };
 
-struct Source {
-    uint64_t rdr;
-    uint64_t args;
-};
+struct Source;
 
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_3a6af36d(void* self, Target** arHandle, Source* arCreate)
 {
@@ -2846,10 +2811,7 @@ struct Target {
     uint64_t unk20;
 };
 
-struct Source {
-    uint64_t rdr;
-    uint64_t args;
-};
+struct Source;
 
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_d71cde2b(void* self, Target** arHandle, Source* arCreate)
 {
@@ -9769,22 +9731,6 @@ public:
 } // namespace BSResource
 
 namespace BGSCombinedCellGeometryDB {
-class CDXInfoKey {
-public:
-    uint64_t HighBits;
-    uint64_t LowBits;
-
-    __forceinline const CDXInfoKey& GetKey() const { return *this; }
-    __forceinline bool operator==(const CDXInfoKey& o) const {
-        return HighBits == o.HighBits && LowBits == o.LowBits;
-    }
-    __forceinline bool operator<(const CDXInfoKey& o) const {
-        return HighBits < o.HighBits || (HighBits == o.HighBits && LowBits < o.LowBits);
-    }
-    __forceinline bool operator>(const CDXInfoKey& o) const {
-        return HighBits > o.HighBits || (HighBits == o.HighBits && LowBits > o.LowBits);
-    }
-};
 namespace CDX { class Pager; }
 } // namespace BGSCombinedCellGeometryDB
 
@@ -9824,23 +9770,9 @@ struct Entry {
 };
 }
 
-class MasterTexture {
-public:
-    struct IDToVirtualEntry {
-        BSResource::ID ID;
-        uint32_t uiVirtualIndex;
-
-        __forceinline const BSResource::ID& GetKey() const { return ID; }
-    };
-};
+class MasterTexture;
 
 } // namespace BSTextureArray
-
-namespace BSGraphics {
-struct TextureHeader {
-    uint64_t ui64;
-};
-}
 
 namespace BSTextureStreamer {
 class Pager;
@@ -10061,10 +9993,7 @@ HashKey** BSResource_REntryCache_Search_BSStaticTriShapeDB(BSResource_REntryCach
 namespace ns_BSStaticTriShapeDB_Builder_BTEntry_Set {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct DataList {
-    uint64_t pList;
-    uint32_t Count;
-};
+struct DataList;
 
 extern "C" void BSStaticTriShapeDB_Builder_BTEntry_Set(void* self, const void* aKey, DataList* aValue)
 {

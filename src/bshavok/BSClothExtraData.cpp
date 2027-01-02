@@ -1404,10 +1404,7 @@ void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
 namespace ns_BSTBTreePolicy_IterateNode_hkRefPtr {
 int BSClothExtraData_lambda_85e82267_operator_call(void* a, void* b);
 
-struct Node {
-    void* Entries[6];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
 {

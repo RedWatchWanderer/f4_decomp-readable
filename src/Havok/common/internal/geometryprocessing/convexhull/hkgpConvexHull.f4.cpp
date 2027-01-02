@@ -470,7 +470,6 @@ public:
       int m_index;
     } m_plane;
   };
-  struct PositionAsTransform {};
   template <class Transform>
   void buildBevelPlanes(float maxCosAngle,
                         hkArray<hkVector4f> &bevelPlanes) const;

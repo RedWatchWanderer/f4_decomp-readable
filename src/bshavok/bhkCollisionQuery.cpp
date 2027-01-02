@@ -1004,9 +1004,7 @@ namespace ns_InitializeCollisionFilter {
 // src: PC_PDB_2019 0x141dbf680
 class hkMemoryAllocator {};
 
-struct hknpCollisionFilter {
-    void* vtable;
-};
+class hknpCollisionFilter;
 
 struct ReadAccessScope {
     hknpThreadSafetyCheck* pCheck;
@@ -1029,12 +1027,6 @@ struct hknpBSWorld {
 struct bhkWorld {
     uint64_t reserved0[0x60 / 8];
     hknpBSWorld* spWorldNP;
-};
-
-struct hknpQueryFilterData {
-    uint32_t m_filterInfo;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
 };
 
 struct hknpCollisionQuery {
@@ -2695,10 +2687,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
-
-struct hknpCollisionResult {
-    uint8_t unk00[32];
-};
 
 struct hknpFixedClosestHitCollector {
     const void* const* vtable;

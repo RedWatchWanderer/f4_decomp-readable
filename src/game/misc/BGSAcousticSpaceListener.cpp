@@ -206,7 +206,7 @@ void BGSAcousticSpaceListener_EnableDelayedRemoval(bool abValue)
 namespace ns_BGSAcousticSpaceListener_ContactEvent {
 // src: PC_PDB_2019 0x140d121b0
 
-class hknpBSWorld {};
+class hknpBSWorld;
 struct hknpBodyId {
     uint32_t m_value;
 };

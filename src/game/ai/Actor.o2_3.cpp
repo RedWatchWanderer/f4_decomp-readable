@@ -7520,9 +7520,7 @@ struct BSPointerHandleSmartPointer {
     Actor* m_pObject;
 };
 
-struct Handle {
-    uint32_t iBits;
-};
+struct Handle;
 
 extern "C" void __fastcall BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(Handle* handle, BSPointerHandleSmartPointer* out);
 ActorKnowledge* AIProcess_GetActorKnowledge(Manager* manager, uint64_t key);

@@ -69,15 +69,6 @@ public:
     unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
-class BSStreamHeader {
-public:
-    unsigned int uiVersion;
-    char pAuthor[64];
-    char pProcessScript[64];
-    char pExportScript[64];
-    char pMaxFilePath[260];
-};
-
 class NiObjectGroup;
 class NiSearchPath;
 

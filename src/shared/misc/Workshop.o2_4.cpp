@@ -7426,10 +7426,7 @@ ForEachResult GridConnectionChecker::Workshop_lambda_929d9fe2_operator_call(cons
 
 // @f4 0x140203b40  shared/misc/Workshop.cpp:3880
 namespace ns_Workshop_lambda_da5f5823_operator_call {
-struct Node {
-    uint64_t Entries[6];
-    Node* children[1];
-};
+struct Node;
 
 struct Root {
     uint8_t pad0[0x10];
@@ -8124,15 +8121,6 @@ struct TESObjectCELL;
 struct ActorValueSink;
 
 class TESFileArray;
-struct TESBoundObject
-{
-    const void* vtable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct SinkStorage
 {
@@ -8210,12 +8198,6 @@ void TerminalUtils_UnlinkFromTerminal(void* arTerminalLink)
 
 // @f4 0x140204b30  shared/misc/Workshop.cpp:4353
 namespace ns_Workshop_lambda_f54552cd_operator_call {
-
-struct TESBoundObject
-{
-    char pad00[0x1A];
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR
 {
@@ -9127,11 +9109,6 @@ unsigned int GetBuildCount(const WorkshopMenuNode &arNode, unsigned int &arStore
 
 // @f4 0x140206e10  shared/misc/Workshop.cpp:9732
 namespace ns_Workshop_CollectLinkedWorkshopContainers {
-struct TESBoundObject
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR
 {
@@ -10109,14 +10086,7 @@ struct TESWorldSpace;
 
 namespace Workshop
 {
-struct ContextData
-{
-    NiPoint3 LookPos;
-    NiPoint3 LookDir;
-    float fZAngle;
-    TESObjectCELL* pParentCell;
-    TESWorldSpace* pWorldSpace;
-};
+struct ContextData;
 
 void SetAdjustmentMode(ContextData const& arContext, bool abUseAdjust);
 void UpdatePlacementItemTransl(NiPoint3 const& arTransl, ContextData const& arContext);

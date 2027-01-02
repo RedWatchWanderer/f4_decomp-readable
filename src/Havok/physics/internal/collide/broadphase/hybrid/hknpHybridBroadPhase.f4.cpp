@@ -106,17 +106,6 @@ struct hkContainerHeapAllocator {
 };
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // src: PC_PDB_2019 (bound name)
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    // src: PC_PDB_2019 (bound name)
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
 // Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
 class hkLifoAllocator : public hkMemoryAllocator {
 protected:
@@ -300,9 +289,6 @@ struct hknpConstraintIdDiscriminant;
 struct hknpBodyIdDiscriminant;
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-// src: modding community (Havok headers)
-struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
 
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
@@ -356,24 +342,6 @@ public:
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
 };
 
 // An enum kept in a smaller integer.  src: modding community (Havok headers)
@@ -570,11 +538,6 @@ public:
   int m_initialCapacity;
 };
 
-struct __declspec(align(16)) hkAabb16 {
-  unsigned short m_min[3], m_key, m_max[3], m_key1;
-
-  unsigned getKey() const { return (unsigned(m_key1) << 16) | m_key; }
-};
 struct hknpBodyId {
   unsigned m_value;
   explicit hknpBodyId(unsigned v) : m_value(v) {}
@@ -1224,20 +1187,7 @@ class hknpBroadPhaseConfig : public hkReferencedObject
 {
 public:
 };
-class hknpHybridBroadPhaseTaskContext
-{
-public:
-    hknpSimulationContext* m_simulationContext;   // 0x0
-    hknpHybridBroadPhase* m_broadPhase;   // 0x8
-    hknpBody* m_bodies;   // 0x10
-    const hkAabb16* m_previousAabbs;   // 0x18
-    hknpBodyManager* m_bodyManager;   // 0x20
-    hknpHBPUpdateDirtyBodiesTask* m_updateDirtyBodiesTask;   // 0x28
-    hknpHBPUpdateTreeTask* m_updateTreeTaskPool[8];   // 0x30
-    hknpHBPTreeVsTreeTask* m_treeVsTreeTaskPool[16];   // 0x70
-    hknpHBPFinishUpdateTask* m_finishUpdateTask;   // 0xf0
-    hkBlockStream<hknpBodyIdPair>* m_newPairsStream;   // 0xf8
-};
+class hknpHybridBroadPhaseTaskContext;
 namespace hkBlockStreamBase {
     class Stream
     {
@@ -1333,18 +1283,6 @@ public:
     hkBlockStreamBase::LinkedRange m_currentGridEntryRange;   // 0x3b0
     int m_currentGridEntryDebug;   // 0x3d0
     unsigned char pad_03d4[0xc];
-};
-class hknpSimulationContext
-{
-public:
-    hkTaskGraph* m_taskGraph;   // 0x0
-    int m_numCpuThreads;   // 0x8
-    int m_numSpuThreads;   // 0xc
-    hknpSimulationThreadContext m_threadContexts[12];   // 0x10
-    hknpCommandGrid m_commandGrid;   // 0x2e90
-    hkBlockStream<hkCommand> m_deferredCommandStream;   // 0x2ea0
-    hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;   // 0x2fa0
-    unsigned char pad_2fa8[0x8];
 };
 // src: PC_PDB_2019 havok/source/physics/physics/dynamics/body/hknpbodyid.h:18
 struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
@@ -3332,12 +3270,6 @@ struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, struct hknpMotionIdBaseDisc
 struct hknpMaterialId : hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant> {};
 struct hknpBodyQualityId : hkHandle<hkUint8, 0xff, struct hknpBodyQualityIdBaseDiscriminant> {};
 struct hknpCollisionFlags : hkFlags<void, int> {};
-
-struct hkAabb16
-{
-    hkUint16 m_min[3], m_key;
-    hkUint16 m_max[3], m_key1;
-};
 
 class hknpBody
 {

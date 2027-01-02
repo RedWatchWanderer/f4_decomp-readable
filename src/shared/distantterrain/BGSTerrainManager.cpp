@@ -449,11 +449,6 @@ struct BSCullingProcess
 	char pad20[0x180];
 };
 
-struct NiFrustum
-{
-	char data[0x8];
-};
-
 struct NiCamera
 {
 	char pad00[0x160];

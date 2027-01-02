@@ -86,32 +86,6 @@ struct BSActiveGraphIfInactiveEvent;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 
-// src: PDB 1.10.155 (class, the nested stack data class)
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
-
-
-// src: PDB 1.10.155 (struct, the flag field)
-struct REFR_LOCK
-{
-    unsigned char cBaseLevel;       // 00
-    uint8_t unknown001[0x7];
-    class TESKey* pKey;             // 08
-    char cFlags;                    // 10
-    uint8_t unknown011[0x7];
-};
-
-
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
-
 class TBO_InstanceData;
 
 

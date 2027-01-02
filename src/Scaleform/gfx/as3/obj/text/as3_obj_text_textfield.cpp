@@ -4027,14 +4027,6 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-// The result of a value conversion.  src: modding community (Buffout 4 PDB)
-class CheckResult {
-public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
-
-    bool result;
-};
-
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -4087,14 +4079,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -4308,14 +4293,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -4497,14 +4475,7 @@ public:
     VU value;
 };
 
-// The ActionScript 3 virtual machine.  src: RTTI
-class VM {
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t pad000[0xA8];
-    bool HandleException;  // src: reasoned (tested before the call)
-};
+class VM;
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
 class TypeInfo;
@@ -6951,7 +6922,7 @@ struct ParagraphFormat
     int32_t RefCount;  // 0x08
 };
 struct Scaleform_ConstPtr_Scaleform_Render_Text_ParagraphFormat { ParagraphFormat* pObject; };
-struct Manager { void** vtbl; };
+struct Manager;
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
@@ -7056,10 +7027,6 @@ namespace Scaleform
             UPInt Size;
             int RefCount;
             char Data[1];
-        };
-
-        struct NoCaseHashFunctor
-        {
         };
 
         ~String() { GetData()->Release(); }
@@ -12818,30 +12785,6 @@ private:
 
 namespace GFx
 {
-namespace Text
-{
-struct StyleManagerBase
-{
-    const void* const* baseState;
-};
-
-struct StyleKey
-{
-    int kind;
-    char keyState[4];
-    char name[8];
-    char keyTail[8];
-};
-
-struct StyleManager
-{
-    StyleManagerBase base;
-    void* styles;
-    StyleKey tempKey;
-    int state;
-    char managerTail[4];
-};
-}
 
 namespace AS3
 {
@@ -13881,11 +13824,6 @@ struct Style {
     uint8_t unk149;
 };
 
-struct Source {
-    uint8_t unk00[0xe0];
-    Style* unkE0;
-};
-
 struct Node {
     uint8_t unk00[0xe0];
     Style* unkE0;
@@ -13989,9 +13927,6 @@ public:
 }
 
 namespace GFx {
-struct ASStringNode {
-    const char* pData;
-};
 
 class ASString {
     ASStringNode* pNode;

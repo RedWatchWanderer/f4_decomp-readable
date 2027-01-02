@@ -1624,7 +1624,6 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterato
 // @f4 0x140273c50  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 struct std__Tree_node_std_pair_char_double_void_ptr{std__Tree_node_std_pair_char_double_void_ptr* _Left;std__Tree_node_std_pair_char_double_void_ptr* _Parent;std__Tree_node_std_pair_char_double_void_ptr* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{
@@ -1938,7 +1937,6 @@ namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer_2 {
 extern void (*std_Alloc_destroy_Fn_data)(void*);
 
 inline void FreeTreeMemory(void* p){if(std_Alloc_destroy_Fn_data)std_Alloc_destroy_Fn_data(p);else free(p);}
-struct String {union {wchar_t buffer[8];wchar_t* pointer;};size_t size,capacity;};
 struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr {std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *_Left,*_Parent,*_Right;char _Color,_Isnil;unsigned short field1a;unsigned int field1c;};
 
 template<class T> inline void SwapValue(T& a,T& b){T t=a;a=b;b=t;}

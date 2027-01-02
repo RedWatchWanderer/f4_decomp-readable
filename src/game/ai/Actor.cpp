@@ -1479,15 +1479,6 @@ struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
     static void Unlock(BSReadWriteLock& lock) { lock.UnlockWrite(); }
 };
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char type);
-
-    class BSExtraData* pHead; // src: reasoned name based on the list.
-    class BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
-
 class ExtraDataList {
 public:
     bool GetSound(BSSoundHandle& handle) const;
@@ -5417,13 +5408,6 @@ namespace ns_Actor_DoesFloat {
 
 
 // Private stand-ins until include/ has the types.
-
-// src: CommonLibF4 TESRace.h (RACE_DATA)
-struct RACE_DATA
-{
-    unsigned char unknown000[0x58];
-    uint32_t uiFlags2;   // 058
-};
 
 // src: RTTI (TESRace), data after CommonLibF4 TESRace.h
 class TESRace
@@ -10316,7 +10300,7 @@ extern "C" void Actor_GetLinearVelocity(Actor* self, void* arVelocity)
 
 // @f4 0x140d779b0  game/ai/Actor.cpp:27941
 namespace ns_Actor_RemoveWeapon {
-struct Object {};
+struct Object;
 struct TESAudioAcousticSpaceAutoLocker
 {
     uint64_t unk00;
@@ -25485,10 +25469,7 @@ float Actor_GetRunSpeed(ProbeOwner* owner)
 
 // @f4 0x140d97b30  game/ai/Actor.cpp:5085
 namespace ns_Actor_GetWalkSpeed {
-struct Actor {
-    uint8_t unk00[0x128];
-    void* unk128;
-};
+class Actor;
 
 extern "C" float Actor_GetWalkSpeed(Actor* self)
 {
@@ -28018,56 +27999,6 @@ namespace BGSBodyPartDefs {
 enum LIMB_ENUM { LIMB_DUMMY };
 }
 
-class NiAVObject {
-public:
-    virtual void v0();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void v3();
-    virtual void v4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(bool abFlag);
-};
-
 class NiNode : public NiAVObject {
 };
 
@@ -28756,9 +28687,6 @@ enum FIGHT_REACTION {
   FIGHT_REACTION_ALLY,
   FIGHT_REACTION_FRIEND
 };
-class TESFullName : public BaseFormComponent {
-  BGSLocalizedString strFullName;
-};
 class TESReactionForm : public BaseFormComponent {
 public:
   FIGHT_REACTION GetFactionCombatRelation(TESForm *) throw();
@@ -29000,12 +28928,6 @@ struct Singleton
 };
 
 Singleton* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-
-struct CachedValues
-{
-    char unk00[0x2c];
-    uint32_t iFlags;   // 2c
-};
 
 struct AIProcess
 {

@@ -224,13 +224,7 @@ public:
     struct PropertyBuffer;
     struct ScheduledBodyChange;
     enum ScheduledBodyFlagsEnum {};   // enumerators are not in the PDB facts
-    struct PropertyBuffer
-    {
-        int m_bufferSize;
-        int m_propertySize;
-        hkBitField m_occupancy;
-        void* m_properties;
-    };
+    struct PropertyBuffer;
     struct ScheduledBodyChange
     {
         hknpBodyId m_bodyId;
@@ -324,13 +318,7 @@ class hknpShapeManager
 {
 public:
     struct MutableShapeInfo;
-    struct MutableShapeInfo
-    {
-        hknpShapeManager* m_shapeManager;
-        const hknpShape* m_shape;
-        hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodyIds;
-        hkFlags<hknpShapeSignals::MutationFlagsEnum,unsigned char> m_mutations;
-    };
+    struct MutableShapeInfo;
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
     hkBool m_isAnyShapeMutated;
@@ -732,37 +720,9 @@ template<> class hknpGrid<hkBlockStreamBase::Range>
 public:
     hkArray<hkBlockStreamBase::Range,hkContainerHeapAllocator> m_entries;
 };
-// Havok/physics/physics/dynamics/world/cachemanager/hknpcollisioncachemanager.h:18  (size 0xc40)
-class hknpCollisionCacheManager
-{
-public:
-    hknpCollisionCacheStream m_cacheStream;
-    hknpCollisionCacheStream m_childCacheStream;
-    hknpCollisionCacheStream m_mergeCacheStream;
-    hknpCollisionCacheStream m_mergeChildCacheStream;
-    hknpCollisionCacheStream m_newCacheStream;
-    hknpCollisionCacheStream m_newChildCacheStream;
-    hknpCollisionCacheStream m_inactiveCacheStream;
-    hknpCollisionCacheStream m_inactiveChildCacheStream;
-    hknpCollisionCacheStream m_newUserCacheStream;
-    hknpCollisionCacheStream m_newUserChildCacheStream;
-    hknpCollisionCacheStream m_crossGridCacheStream;
-    hknpCollisionCacheStream m_crossGridChildCacheStream;
-    hkArray<hknpBodyIdPair,hkContainerHeapAllocator> m_forcedNewBodyPairs;
-    hknpGrid<hkBlockStreamBase::Range> m_cacheGrid;
-    hknpGrid<hkBlockStreamBase::Range> m_mergeCacheGrid;
-    hknpGrid<hkBlockStreamBase::Range> m_inactiveCacheGrid;
-};
+class hknpCollisionCacheManager;
 namespace hkBlockStreamBase {
-    struct Block
-    {
-        unsigned int m_numElementsAndBytesUsed;
-        int m_blockIndexInStream;
-        hkBlockStreamBase::Block* m_next;
-        hkBlockStreamAllocator* m_allocator;
-        hkBlockStreamBase::Stream* m_blockStream;
-        unsigned char m_data[4064];
-    };
+    struct Block;
 }
 class hknpSolverVelocity
 {
@@ -781,26 +741,7 @@ public:
     hknpMotionPropertiesId m_motionPropertiesId;
     hkHalf m_angularSpeedLimit;
 };
-class hknpDeactivationManager
-{
-public:
-    hknpWorld* m_world;
-    hkArray<hknpDeactivationState,hkContainerHeapAllocator> m_deactivationStates;
-    hkArray<hknpDeactivatedIsland *,hkContainerHeapAllocator> m_deactivatedIslands;
-    hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>,hkContainerHeapAllocator> m_freeIslandIds;
-    hkPointerMap<unsigned __int64,int,hkContainerHeapAllocator> m_bodyLinks;
-    hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesMarkedForDeactivation;
-    hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>,hkContainerHeapAllocator> m_islandsMarkedForActivation;
-    hkArray<hknpDeactivatedIsland *,hkContainerHeapAllocator> m_newlyDeactivatedIslands;
-    hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>,hkContainerHeapAllocator> m_inactiveIslands;
-    int m_totalGarbage;
-    int m_garbageIterator;
-    int m_garbageIteratorEnd;
-    int m_largeIslandSize;
-    hkArray<hknpBodyId,hkContainerHeapAllocator> m_newActivatedBodyIds;
-    hkArray<hknpBodyIdPair,hkContainerHeapAllocator> m_activatedBodyPairsWithoutCache;
-    hkArray<hknpCollisionCacheRange,hkContainerHeapAllocator> m_newActivatedCacheRanges;
-};
+class hknpDeactivationManager;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;
@@ -1050,13 +991,7 @@ public:
     hknpSolverData* m_solverData;
     hknpSimulationThreadContext* m_simulationThreadContext;
 };
-// Havok/physics/physics/dynamics/world/hknpworld.cpp:166  (size 0x20)
-class hknpPostCollideTask : public hkTask
-{
-public:
-    const hknpWorld* m_world;
-    hknpSolverData* m_solverData;
-};
+class hknpPostCollideTask;
 // Havok/physics/physics/dynamics/world/hknpworld.cpp:189  (size 0x20)
 class hknpPostSolveTask : public hkTask
 {

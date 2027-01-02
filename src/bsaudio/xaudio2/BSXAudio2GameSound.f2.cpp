@@ -513,25 +513,6 @@ extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (the
 // verified form of 0x141c95bc0 and 0x1400fccb0)
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-    {
-        Enter(memContext, overridable, apFile, aiLine);
-    }
-    ~AutoMemContext() { Leave(); }
-
-    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
-    {
-        iOldMemContext = etMemContextS;
-        etMemContextS = memContext;
-    }
-    void Leave() { etMemContextS = iOldMemContext; }
-
-private:
-    MEM_CONTEXT iOldMemContext;
-};
 
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter): the count is the object's reference-counted base
@@ -590,15 +571,6 @@ struct tWAVEFORMATEX
     unsigned short wBitsPerSample;
     unsigned short cbSize;
 };
-
-struct _GUID
-{
-    unsigned int Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
-
 
 // src: PDB 1.10.155 (struct XMA2WAVEFORMATEX: the members at their offsets and the size, 0x34)
 struct XMA2WAVEFORMATEX
@@ -710,17 +682,7 @@ public:
 class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc>
 {
 public:
-    struct StreamPacket : public BSIntrusiveRefCounted
-    {
-        unsigned int uiPlaybackBufferUtilization; // 04
-        unsigned int uiDataOffset;                // 08
-        unsigned int uiFlags;                     // 0c
-        unsigned int uiReleasesQueued;            // 10
-        unsigned int uiSubmitOrdinal;             // 14
-        unsigned int pDPDSPackets[70];            // 18
-        unsigned char pPlaybackBuffer[65536];     // 130
-        unsigned char unknown10130[0x28];         // 10130 (the packet aligned buffer)
-    };
+    struct StreamPacket;
 
     virtual ~BSXAudio2DataSrc();
     virtual unsigned int GetStorageSize() const;

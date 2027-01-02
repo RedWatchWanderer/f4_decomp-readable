@@ -158,11 +158,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -200,12 +195,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -261,11 +251,6 @@ class ArrayLH_POD : public ArrayBase<ArrayData<T, AllocatorLH_POD<T, SID>, SizeP
 };
 template<class T, int SID=Stat_Default_Mem, class SizePolicy=ArrayDefaultPolicy>
 class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> >
-{
-};
-}
-namespace Scaleform {
-class StringDataPtr
 {
 };
 }
@@ -393,9 +378,6 @@ struct ASStringNodeHolder
 {
 };
 class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
 {
 };
 }}
@@ -2807,9 +2789,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -2855,12 +2834,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3020,13 +2994,7 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -3095,9 +3063,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+struct ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -3185,9 +3151,7 @@ namespace InstanceTraits
 {
     class Traits;
 }
-struct ThunkInfo
-{
-};
+struct ThunkInfo;
 class Value
 {
 public:
@@ -3356,21 +3320,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class SlotInfo
-{
-};
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Object : public GASRefCountBase
@@ -3384,9 +3333,7 @@ public:
     };
     typedef HashLH<DynAttrsKey, Value, DynAttrsKey::HashFunctor> DynAttrsType;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -3395,15 +3342,9 @@ private:
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class ASStringNodePtrHashFunc
-{
-};
 class Slots
 {
 private:
-    struct Pair
-    {
-    };
 };
 class Traits : public GASRefCountBase, public Slots
 {
@@ -5305,9 +5246,7 @@ namespace Scaleform
             {
                 namespace fl
                 {
-                    class Namespace
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -8303,7 +8242,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_GetAttributes() {
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_GetChildIndex {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-struct CheckResult { bool Result; };
+class CheckResult;
 
 namespace Instances { namespace fl {
 
@@ -10474,9 +10413,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -10522,12 +10458,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -10775,13 +10709,7 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -10846,18 +10774,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -11061,71 +10978,32 @@ class RefCountCollector : public RefCountBase<RefCountCollector<Stat>, Stat>
 {
 };
 typedef RefCountBaseGC<Mem_Stat> GASRefCountBaseType;
-class GASRefCountBase : public GASRefCountBaseType
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class TraitInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class Object : public GASRefCountBase
-{
-};
-class Class : public Object
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Slots
+class Object;
+class Class;
+}}}
+namespace Scaleform { namespace GFx { namespace AS3
 {
-};
-class Traits : public GASRefCountBase, public Slots
-{
-};
+class Traits;
 namespace ClassTraits
 {
-    class Traits : public AS3::Traits
-    {
-    };
+    class Traits;
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 namespace InstanceTraits
 {
-    class Traits : public AS3::Traits
-    {
-    };
-    class CTraits : public Traits
-    {
-    };
+    class Traits;
 }
-class Instance : public AS3::Object
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 namespace InstanceTraits { namespace fl
 {
-    class Object : public CTraits
-    {
-    };
+    class Object;
 }}
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -11493,9 +11371,7 @@ struct Object
     StringNode* node;
 };
 
-struct StringManager
-{
-};
+struct StringManager;
 
 struct Scaleform_GFx_AS3_StringManager
 {
@@ -11521,9 +11397,7 @@ struct QName
     Scaleform_GFx_AS3_Traits* pTraits;
 };
 
-struct Value
-{
-};
+struct Value;
 
 
 // src: PC_PDB_2019 0x142193320
@@ -12545,9 +12419,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -12593,22 +12464,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -12845,9 +12701,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+struct ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -12932,10 +12786,6 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
 }}}
 namespace Scaleform
 {
@@ -12977,9 +12827,6 @@ namespace Abc
         NS_PackageInternal
     };
     typedef SInt32 SInd;
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -13016,9 +12863,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+struct ThunkInfo;
 class Value
 {
 public:
@@ -13080,11 +12925,6 @@ private:
     {
         Object* VObj;
         const Traits* pTraits;
-    };
-    struct VStruct
-    {
-        V1U _1;
-        V2U _2;
     };
 };
 template <int Stat> class RefCountCollector;
@@ -14320,11 +14160,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -14362,27 +14197,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-public:
-    enum MemReportType
-    {
-        MemReportBrief,
-        MemReportFull,
-        MemReportFileSummary,
-        MemReportHeapDetailed
-    };
-public:
-    void  MemReport(class StringBuffer& buffer, MemReportType detailed, bool xmlFormat = false);
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -14535,9 +14350,6 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -14600,18 +14412,14 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+struct ASStringNode;
 struct ASStringNodeHolder
 {
 };
 class ASConstString : protected ASStringNodeHolder
 {
 };
-class ASString : public ASConstString
-{
-};
+class ASString;
 template<class Builtin_Type, unsigned Builtin_Count>
 class ASStringBuiltinManagerT
 {
@@ -16995,9 +16803,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Value {
-    unsigned long Flags;
-};
+class Value;
 
 class CheckResult {
 public:
@@ -17027,12 +16833,7 @@ CheckResult XML::InsertChildAt(unsigned __int64 pos, Value const& child) {
 
 // @f4 0x142196310  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4305
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_InsertChildBefore {
-struct Value
-{
-    unsigned long m_flags;  // 0x00
-    void* m_bonus;          // 0x08
-    void* m_value;          // 0x10
-};
+struct Value;
 
 struct ScaleformCheckResult
 {
@@ -17713,10 +17514,7 @@ double Scaleform_GFx_AS3_Instances_fl_Date_LocalTime(int64_t self)
 
 // @f4 0x142196a50  Scaleform/gfx/GFx_ASString.h:508
 namespace ns_Scaleform_GFx_ASString_LocaleCompare_CaseCheck {
-struct ASString
-{
-    void* pNode;
-};
+struct ASString;
 
 int Scaleform_GFx_ASConstString_GetLength(ASString* source);
 void Scaleform_GFx_ASConstString_LocaleCompare_CaseCheck(void* self, void* arg, int value, uint8_t flag);
@@ -18146,11 +17944,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -18188,12 +17981,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -18297,18 +18085,6 @@ class HashLH
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -18367,18 +18143,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
-{
-};
 }}
 namespace Scaleform
 {
@@ -18397,9 +18161,6 @@ struct ThunkInfo;
 namespace Abc
 {
     typedef SInt32 SInd;
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform {
@@ -18441,25 +18202,6 @@ namespace InstanceTraits
 {
     class Traits;
 }
-class Value
-{
-private:
-    union V1U
-    {
-        bool VBool;
-        SInt32 VInt;
-        UInt32 VUInt;
-        ASStringNode* VStr;
-        Object* VObj;
-        Class* VClass;
-        Instances::Function* VFunct;
-        const ThunkInfo* VThunk;
-        Instances::ThunkFunction* VThunkFunct;
-        Instances::fl::Namespace* VNs;
-        InstanceTraits::Traits* ITr;
-        ClassTraits::Traits* CTr;
-    };
-};
 template <int Stat> class RefCountCollector;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -18472,24 +18214,9 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class SlotInfo
-{
-};
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Object : public GASRefCountBase
-{
-};
-class Class : public Object
 {
 };
 }}}
@@ -18909,15 +18636,6 @@ public:
 
 private:
     T* pV;
-};
-
-class String
-{
-public:
-    __declspec(nothrow) String();
-
-private:
-    void* pNode;
 };
 
 namespace GFx
@@ -20287,12 +20005,7 @@ public:
 
 namespace GFx {
 
-class ASConstString {
-    char m_data[8];
-};
-
-class ASString : public ASConstString {
-};
+class ASString;
 
 namespace AS3 {
 
@@ -20306,11 +20019,7 @@ enum NamespaceKind {
 };
 }
 
-class Value {
-    unsigned long Flags;
-    char m_bonus[8];
-    char m_value[16];
-};
+class Value;
 
 namespace Instances {
 namespace fl {
@@ -21070,11 +20779,7 @@ public:
 
 extern const char Scaleform_GFx_AS3_Instances_fl_XML_vftable[];
 
-class Value
-{
-public:
-    void Pick(Object* obj);
-};
+class Value;
 
 namespace InstanceTraits {
 namespace fl {
@@ -21427,10 +21132,7 @@ struct Scaleform_GFx_AS3_Classes_Function {
     void* pTraits;
 };
 
-struct Source {
-    char unk00[0xd8];
-    void* unkD8;
-};
+struct Source;
 
 struct Result {
     void* vtable;
@@ -21517,17 +21219,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -21630,18 +21322,6 @@ class HashLH
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -21700,18 +21380,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
-{
-};
 }}
 namespace Scaleform
 {
@@ -21727,18 +21395,9 @@ namespace ClassTraits
     class Traits;
 }
 struct ThunkInfo;
-struct ClassInfo
-{
-};
 namespace Abc
 {
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform {
@@ -21780,9 +21439,6 @@ namespace InstanceTraits
 {
     class Traits;
 }
-class Value
-{
-};
 template <int Stat> class RefCountCollector;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -21795,24 +21451,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
-}}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-class SlotInfo
-{
-};
-}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class Object : public GASRefCountBase
@@ -21821,21 +21459,6 @@ class Object : public GASRefCountBase
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class Slots
-{
-};
-class Traits : public GASRefCountBase, public Slots
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
-namespace InstanceTraits
-{
-    class Traits : public AS3::Traits
-    {
-    };
-}
 class Instance : public AS3::Object
 {
 };
@@ -23343,15 +22966,8 @@ namespace AS3
 {
 namespace Instances
 {
-class FunctionBase
-{
-public:
-    unsigned char m_pad_0000[0x20];         // +0x00
-};
 
-class Function : public FunctionBase
-{
-};
+class Function;
 }
 
 class Value
@@ -23413,11 +23029,7 @@ namespace AS3
 {
 namespace Instances
 {
-class FunctionBase
-{
-public:
-    unsigned char m_pad_0000[0x20];         // +0x00
-};
+class FunctionBase;
 
 }
 
@@ -23533,19 +23145,8 @@ namespace AS3
 {
 namespace Instances
 {
-class FunctionBase
-{
-public:
-    unsigned char m_pad_0000[0x20];         // +0x00
-};
 
-class Function : public FunctionBase
-{
-};
-
-class ThunkFunction : public FunctionBase
-{
-};
+class ThunkFunction;
 }
 
 class Value
@@ -23616,10 +23217,7 @@ public:
     unsigned long long unk38;
 };
 
-class FunctionBase : public fl_Object {
-public:
-    void* Prototype;
-};
+class FunctionBase;
 
 } // namespace Instances
 
@@ -23671,10 +23269,7 @@ public:
     unsigned long long unk38;
 };
 
-class FunctionBase : public fl_Object {
-public:
-    void* Prototype;
-};
+class FunctionBase;
 
 } // namespace Instances
 
@@ -24184,12 +23779,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
 };
 
 template <class C>

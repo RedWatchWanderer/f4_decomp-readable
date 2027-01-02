@@ -340,16 +340,6 @@ public:
 struct PathFollowerStateUpdateData;
 class BSPathingSolution;
 
-struct IMovementState {
-    virtual void Vfn00();
-    virtual void Vfn01();
-    virtual void Vfn02();
-    virtual void Vfn03();
-    virtual void Vfn04();
-    virtual float DoGetMovementSpeed() const;
-    bool CanMoveVertical() const;
-};
-
 class BSPathingSolution {
 public:
     bool ComputeLocationFromParameter(float afParameter, NiPoint3A& arLocation) const;
@@ -2771,11 +2761,6 @@ extern float real_40a00000;
 
 struct MovementHandlerUpdateDataSmallDelta;
 
-struct MovementHandlerOutputDataSmallDelta
-{
-    unsigned int MovementRotation_x;                             // +0x00
-};
-
 struct MovementHandlerAgentUpdateDataSmallDelta
 {
     MovementHandlerUpdateDataSmallDelta& rUpdateData;       // +0x00
@@ -3020,9 +3005,6 @@ void MovementAgentPathFollowerStandard::MovementAgentPathFollowerStandard_StartR
 
 // @f4 0x142507da0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1036
 namespace ns_MovementAgentPathFollowerStandard_StartMovingTowardsIdlePoint {
-struct Block {
-    uint8_t unk00[0x40];
-};
 
 class IPathFollowerState;
 struct MovementAgentPathFollowerStandard {

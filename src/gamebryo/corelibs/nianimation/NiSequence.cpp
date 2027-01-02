@@ -698,11 +698,7 @@ OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef**
 namespace ns_NiPointer_NiTransformController_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

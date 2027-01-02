@@ -134,11 +134,7 @@ namespace StreamContactSolver
         void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
     };
 
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-    };
+    struct Stats;
 
     template <int SINGLE_BODY>
     inline hkSimdFloat32 calcNormalVelDiff(const hkVector4f& normal, const JacAngular* aj, const hkVector4f& linVelA, const hkVector4f& angVelA, const hkVector4f& linVelB, const hkVector4f& angVelB)

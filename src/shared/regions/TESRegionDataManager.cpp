@@ -89,9 +89,7 @@ public:
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
 
-class TESRegionDataObjects : public TESRegionData
-{
-};
+class TESRegionDataObjects;
 
 class TESRegionDataManager
 {
@@ -340,9 +338,7 @@ public:
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
 
-class TESRegionDataObjects : public TESRegionData
-{
-};
+class TESRegionDataObjects;
 
 // stand-in: BSSimpleList<TESRegionData*>
 class TESRegionDataList

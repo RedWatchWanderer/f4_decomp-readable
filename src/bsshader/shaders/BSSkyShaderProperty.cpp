@@ -12,10 +12,7 @@
 namespace ns_BSSkyShaderProperty_CreateClone {
 class NiCloningProcess;
 
-// src: RTTI (.?AVBSSkyShaderProperty@@); the fields this function copies
-struct BSSkyShaderProperty {
-    uint8_t unk00[8];
-};
+class BSSkyShaderProperty;
 
 BSSkyShaderProperty* BSSkyShaderProperty_ctor(void* memory);   // the constructor; returns the object
 void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderProperty* clone, NiCloningProcess& process);  // copies the members

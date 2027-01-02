@@ -91,12 +91,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
 struct AllocInfo
@@ -108,12 +103,8 @@ namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
-    struct HeapDesc
-    {
-    };
-    struct LimitHandler
-    {
-    };
+    struct HeapDesc;
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -140,7 +131,7 @@ public:
     static void* __stdcall Alloc(UPInt size, const AllocInfo& info)                ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -352,9 +343,6 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
@@ -515,9 +503,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -564,9 +550,6 @@ public:
             return &E(index).Value;
         return 0;
     }
-    struct Iterator : public ConstIterator
-    {
-    };
 private:
     template<class K>
     SPInt findIndexAlt(const K& key) const
@@ -705,16 +688,12 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -875,12 +854,6 @@ namespace GFx {
 namespace Scaleform {
 namespace GFx {
 class   TaskManager;
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
-class FileOpenerBase : public State
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -898,24 +871,6 @@ namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
 {
-};
-}}
-namespace Scaleform {
-namespace GFx {
-struct TagInfo
-{
-};
-}}
-namespace Scaleform { namespace GFx {
-class Task : public RefCountBase<Task, Stat_Default_Mem>
-{
-public:
-    enum TaskType
-    {
-        Type_Computation    = 0x00010000,
-        Type_IO             = 0x00020000,
-        Type_Mask           = 0x00FF0000,
-    };
 };
 }}
 namespace Scaleform {
@@ -942,9 +897,6 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
     public LogBase<StateBagImpl>
 {
 };
-class LoaderTask : public Task
-{
-};
 class LoaderImpl : public RefCountBase<LoaderImpl, Stat_Default_Mem>, public StateBag, public LogBase<LoaderImpl>
 {
 };
@@ -963,11 +915,6 @@ class Context
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-class StateData
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 class MovieDef : public Resource, public StateBag
@@ -990,9 +937,7 @@ struct FrameBindData
 };
 class DataAllocator
 {
-    struct Block
-    {
-    };
+    struct Block;
     UByte*          pCurrent;
     UPInt           BytesLeft;
     Block*          pAllocations;

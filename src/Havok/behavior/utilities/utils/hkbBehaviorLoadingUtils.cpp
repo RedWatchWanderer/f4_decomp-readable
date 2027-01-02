@@ -12,9 +12,7 @@ class hkStringMap
 {
 };
 
-class hkaSkeleton : public hkReferencedObject
-{
-};
+class hkaSkeleton;
 
 class hkaAnimation : public hkReferencedObject
 {

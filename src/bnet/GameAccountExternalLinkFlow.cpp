@@ -51,16 +51,7 @@ public:
     const void *observerMethods;
     char observerState[0x58];
 };
-struct ExternalAuthInfo {
-    virtual ~ExternalAuthInfo();
-    unsigned provider;
-    char *begin, *end, *capacityEnd;
-    size_t length;
-    char inlineText[1024];
-};
-struct SteamExternalAuthInfo : ExternalAuthInfo {
-    SteamExternalAuthInfo(const SteamExternalAuthInfo &);
-};
+struct SteamExternalAuthInfo;
 extern unsigned bnet_GlobalInfo_GetLanguage(Session *);
 class GameAccountExternalLinkFlow : public bnet_AuthenticationFlow_ctor_ {
 public:

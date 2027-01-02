@@ -120,16 +120,6 @@ public:
     virtual bool TryAcquireCommit();
     virtual bool TryAcquireCancel();
 
-    // Locker class: used for automatic locking of a mutex
-    class Locker
-    {
-    public:
-        Mutex* pMutex;
-        Locker(Mutex* pmutex)
-            { pMutex = pmutex; pMutex->DoLock(); }
-        ~Locker()
-            { pMutex->Unlock(); }
-    };
 };
 
 // src: PC_PDB_2019 0x14203f400

@@ -425,11 +425,6 @@ class TESQuest {
   public:
     ObjectRefHandle GetAliasedRef(unsigned int aiAliasID) const;
 };
-struct DIALOGUE_DATA {
-    char cFlags;
-    char type;
-    unsigned short iSubtype;
-};
 class TESTopic : public TESForm {
   public:
     char pad_0020[0x10];

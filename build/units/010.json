@@ -16268,7 +16268,7 @@
 },
 {
 "address":"0x141e202f0",
-"symbol":"??0hclOperatorSequenceJob@ns_hclOperatorSequenceJob_ctor@@QEAA@AEBUhclOperatorExecutionData@1@@Z",
+"symbol":"??0hclOperatorSequenceJob@ns_hclOperatorSequenceJob_ctor@@QEAA@AEBVhclOperatorExecutionData@1@@Z",
 "size":101
 },
 {
@@ -84472,7 +84472,7 @@
 },
 {
 "address":"0x141766e60",
-"symbol":"?hkInertiaTensorComputer_computeVertexHullVolumeMassProperties@ns_hkInertiaTensorComputer_computeVertexHullVolumeMassProperties@@YAAEAUhkResult@1@AEAU21@PEBMHHMAEAVhkMassProperties@1@@Z",
+"symbol":"?hkInertiaTensorComputer_computeVertexHullVolumeMassProperties@ns_hkInertiaTensorComputer_computeVertexHullVolumeMassProperties@@YAAEAUhkResult@1@AEAU21@PEBMHHMAEAUhkMassProperties@1@@Z",
 "size":130
 },
 {
@@ -88902,7 +88902,7 @@
 },
 {
 "address":"0x1420031f0",
-"symbol":"?hkMeshVertexBufferUtil_bufferIsSkinnable@ns_hkMeshVertexBufferUtil_bufferIsSkinnable@@YA_NPEAUhkMeshVertexBuffer@1@@Z",
+"symbol":"?hkMeshVertexBufferUtil_bufferIsSkinnable@ns_hkMeshVertexBufferUtil_bufferIsSkinnable@@YA_NPEAVhkMeshVertexBuffer@1@@Z",
 "size":142
 },
 {

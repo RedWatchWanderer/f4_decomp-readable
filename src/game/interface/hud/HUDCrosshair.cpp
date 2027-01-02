@@ -1260,11 +1260,6 @@ struct Memberb0
 };
 
 
-struct BSGFxShaderFXTarget
-{
-	char data[0xb0];
-};
-
 struct Member2c0
 {
 	char data[0x8];

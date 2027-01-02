@@ -2114,12 +2114,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 
 namespace BGSSynchronizedAnimationManager
 {
-    struct SceneEventData
-    {
-        NiTransform Offset;                 // 00
-        unsigned int uiLinkCRC;             // 40
-        BSFixedString BehaviorGraphName;    // 48
-    };
+    struct SceneEventData;
 }
 
 // The scene event data of one synchronized graph, by event name.
@@ -3411,14 +3406,6 @@ void BSCRC32_GenerateCRC(uint32_t& auiCRC, const void* apData, uint32_t auiSize,
 namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
-
-struct SceneEventData {
-    uint64_t unk00;
-    uint64_t data[8];
-    uint32_t hashOrId;
-    uint32_t unk4C;
-    uint64_t unk50;
-};
 
 struct SceneEventEntry {
     uint64_t key;

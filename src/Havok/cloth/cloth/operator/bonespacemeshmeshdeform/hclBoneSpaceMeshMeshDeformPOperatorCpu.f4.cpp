@@ -16,16 +16,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -153,16 +144,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -290,16 +272,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];
@@ -427,16 +400,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    uint64_t field_30;
-    uint64_t field_38;
-};
+struct Element;
 
 struct hclBuffer {
     uint8_t pad[0x30];

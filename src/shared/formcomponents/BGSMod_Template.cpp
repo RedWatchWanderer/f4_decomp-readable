@@ -1652,11 +1652,7 @@ namespace BGSMod {
 
 class Container {
 public:
-    struct Data {
-        uint64_t field00;
-        uint64_t field08;
-        uint64_t field10;
-    };
+    struct Data;
 
     Container()
         : pData(0)
@@ -1673,17 +1669,7 @@ class Items;
 
 class Item : public TESFullName, public Container {
 public:
-    struct Data : public Container::Data {
-        BGSKeyword** pNameKeywordA;
-        unsigned short usLevelMin;
-        unsigned short usLevelMax;
-        unsigned short usParent;
-        unsigned char cTierStartLevel;
-        unsigned char cAltLevelsPerTier;
-        unsigned char cKeywords;
-        bool bDefault;
-        bool bFullNameEditorOnly;
-    };
+    struct Data;
 
     Item(Data& arData);
     void Set(Data& arData);

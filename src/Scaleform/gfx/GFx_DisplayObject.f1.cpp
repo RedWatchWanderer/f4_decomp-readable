@@ -187,11 +187,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -237,17 +232,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -267,9 +252,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -373,9 +355,6 @@ class   AcquireInterface
 {
 };
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
-class Event : public Waitable, public AcquireInterface
 {
 };
 }
@@ -509,9 +488,6 @@ class ResourceId
 {
 };
 class FileTypeConstants
-{
-};
-class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
 }}
@@ -958,11 +934,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -1013,17 +984,10 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1100,9 +1064,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -1383,20 +1344,6 @@ enum StatMovieView
       StatMV_Tessellate_Cnt
 };
 }}
-namespace Scaleform { namespace GFx {
-struct ASStringNode
-{
-};
-struct ASStringNodeHolder
-{
-};
-class ASConstString : protected ASStringNodeHolder
-{
-};
-class ASString : public ASConstString
-{
-};
-}}
 namespace Scaleform { namespace Render {
 template <typename T> T TwipsToPixels(T x) ;
 template <typename T> T PixelsToTwips(T x) { return T((x) * T(20.)); }
@@ -1511,9 +1458,6 @@ class Entry
 class EntryData
 {
 };
-struct EntryPageBase : public ListNode<EntryPageBase>
-{
-};
 class Context
 {
 public:
@@ -1562,9 +1506,7 @@ class Value : public ListNode<Value>
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 typedef Render::DisplayHandle<Render::TreeRoot> MovieDisplayHandle;
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -1591,9 +1533,7 @@ public:
         Align_BottomRight
     };
 };
-class ExternalLibPtr
-{
-};
+class ExternalLibPtr;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1609,9 +1549,6 @@ public:
 }}
 namespace Scaleform {
 namespace GFx {
-class AvmDisplayObjBase
-{
-};
 class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
                           public LogBase<DisplayObjectBase>
 {
@@ -1649,14 +1586,6 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
 }}
 namespace Scaleform { namespace GFx {
 class InteractiveObject : public DisplayObject
-{
-};
-class AvmInteractiveObjBase : public AvmDisplayObjBase
-{
-};
-}}
-namespace Scaleform { namespace GFx {
-class DisplayList : public NewOverrideBase<StatMV_MovieClip_Mem>
 {
 };
 }}
@@ -2816,11 +2745,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -2858,17 +2782,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2906,9 +2820,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -3073,9 +2984,6 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
 }
 namespace Scaleform { namespace Render {
     template <typename T>
@@ -3188,11 +3096,6 @@ class InteractiveObject;
 }}
 namespace Scaleform { namespace Render {
 template <typename T> T PixelsToTwips(T x) { return T((x) * T(20.)); }
-}}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -3620,11 +3523,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -3670,17 +3568,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3720,9 +3608,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -3852,14 +3737,6 @@ enum GStatRenderer
         StatRender_MatrixPool_Mem,
         StatRender_Text_Mem,
         StatRender_Font_Mem
-};
-}
-namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
 };
 }
 namespace Scaleform {
@@ -4023,16 +3900,10 @@ namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class FileTypeConstants
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
 struct  TagInfo;
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 template<class Derived>
@@ -4055,9 +3926,6 @@ class Entry
 {
 };
 class EntryData
-{
-};
-struct EntryPageBase : public ListNode<EntryPageBase>
 {
 };
 class Context
@@ -4203,11 +4071,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -4253,17 +4116,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4307,9 +4160,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -4451,9 +4301,6 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -4586,11 +4433,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
-}}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -4970,11 +4812,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -5012,17 +4849,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5062,9 +4889,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -5205,14 +5029,6 @@ public:
     __declspec(align(16)) float M[Rows][4];
 };
 }}
-namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
-}
 namespace Scaleform {
 namespace GFx {
     class LoadProcess;
@@ -5367,16 +5183,10 @@ namespace Scaleform { namespace GFx {
 class ResourceId
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
 struct  TagInfo;
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 template<class Derived>
@@ -5398,9 +5208,6 @@ class Entry
 {
 };
 class EntryData
-{
-};
-struct EntryPageBase : public ListNode<EntryPageBase>
 {
 };
 class Context
@@ -5795,11 +5602,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -5837,17 +5639,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5867,9 +5659,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -5996,9 +5785,6 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -6119,9 +5905,6 @@ class ResourceId
 {
 };
 class FileTypeConstants
-{
-};
-class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
 }}
@@ -6592,11 +6375,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -6634,17 +6412,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -6664,9 +6432,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -6904,9 +6669,6 @@ class FileTypeConstants
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 };
@@ -6934,9 +6696,6 @@ class Entry
 {
 };
 class EntryData
-{
-};
-class EntryRef
 {
 };
 struct EntryPageBase : public ListNode<EntryPageBase>
@@ -7442,11 +7201,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -7484,17 +7238,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -7532,9 +7276,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -7602,9 +7343,6 @@ class   AcquireInterface
 {
 };
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
-class Event : public Waitable, public AcquireInterface
 {
 };
 }
@@ -7809,12 +7547,6 @@ class FileTypeConstants
 {
 };
 }}
-namespace Scaleform {
-namespace GFx {
-class StateBag : public FileTypeConstants
-{
-};
-}}
 namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
@@ -7947,11 +7679,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -8002,17 +7729,10 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -8089,9 +7809,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -8394,9 +8111,6 @@ class ResourceId
 class FileTypeConstants
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -8404,9 +8118,6 @@ class MovieDefImpl;
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:

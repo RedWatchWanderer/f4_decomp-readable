@@ -379,7 +379,7 @@ private:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -393,9 +393,6 @@ protected:
     int    RefCount;
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -529,9 +526,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -542,15 +537,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -675,9 +666,7 @@ class MappedTextureBase : public NewOverrideBase<StatRender_TextureManager_Mem>
     friend class Texture;
 };
 class Image;
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -791,16 +780,6 @@ private:
     UInt64      FinalizedFrameId;
 };
 }}}
-namespace Scaleform { namespace Render {
-class StateData
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class RenderBuffer : public NewOverrideBase<StatRender_TextureManager_Mem>, public RefCountVImpl
-{
-};
-}}
 namespace Scaleform { namespace Render {
 class DrawableImageContext : public RefCountBase<DrawableImageContext, Stat_Default_Mem>,
                              public ContextCaptureNotify
@@ -1579,9 +1558,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -1781,11 +1758,6 @@ namespace ContextImpl {
     using ContextImpl::Context;
     using ContextImpl::ContextCaptureNotify;
 
-class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
-{
-public:
-    virtual void Execute() = 0;
-};
 class ThreadCommandQueue;
 class DICommandQueue;
 
@@ -2142,10 +2114,6 @@ struct DICommandImpl : public B
 {
     DICommandImpl(DrawableImage* image) : B(image) { }
     virtual unsigned GetSize() const { return sizeof(D); }
-};
-struct DIQueuePage : public ListNode<DIQueuePage>, public NewOverrideBase<Stat_Default_Mem>
-{
-    enum { BufferSize = 512 - 16 };
 };
 class DICommandSet;
 class DICommandQueue  : public RefCountBase<DICommandQueue, Stat_Default_Mem>,
@@ -2700,9 +2668,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -2735,11 +2701,6 @@ namespace ContextImpl {
     using ContextImpl::Context;
     using ContextImpl::ContextCaptureNotify;
 
-class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
-{
-public:
-    virtual void Execute() = 0;
-};
 class ThreadCommandQueue;
 class DICommandQueue;
 
@@ -3075,10 +3036,6 @@ struct DICommandImpl : public B
 {
     DICommandImpl(DrawableImage* image) : B(image) { }
     virtual unsigned GetSize() const { return sizeof(D); }
-};
-struct DIQueuePage : public ListNode<DIQueuePage>, public NewOverrideBase<Stat_Default_Mem>
-{
-    enum { BufferSize = 512 - 16 };
 };
 class DICommandSet;
 class DICommandQueue  : public RefCountBase<DICommandQueue, Stat_Default_Mem>,
@@ -3636,12 +3593,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -3723,22 +3674,10 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3753,9 +3692,6 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -3764,9 +3700,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -3921,9 +3854,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -3934,15 +3865,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -4066,9 +3993,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 public:
@@ -4210,11 +4135,6 @@ private:
 };
 }}}
 namespace Scaleform { namespace Render {
-class StateData
-{
-};
-}}
-namespace Scaleform { namespace Render {
 class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
 {
 };
@@ -4354,23 +4274,6 @@ struct DICommand_Histogram : public DICommandImpl<DICommand_Histogram>
     }
     virtual DICommandType GetType() const ;
     virtual unsigned GetCPUCaps() const ;
-};
-}}
-namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
-class MeshProvider
-{
-};
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
 };
 }}
 namespace Scaleform { namespace Render {
@@ -5218,12 +5121,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -5308,22 +5205,10 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5338,9 +5223,6 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -5349,9 +5231,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -5516,9 +5395,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -5529,15 +5406,11 @@ class Mutex : public Waitable, public AcquireInterface
 class WaitCondition
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 enum ImageTarget
@@ -5661,9 +5534,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -5934,18 +5805,6 @@ struct DICommand_SetPixels : public DICommandImpl<DICommand_SetPixels>
     }
     virtual DICommandType GetType() const ;
     virtual unsigned GetCPUCaps() const ;
-};
-}}
-namespace Scaleform { namespace Render {
-struct MeshStagingNode : public ListNode<MeshStagingNode>
-{
-};
-class MeshProvider
-{
-};
-class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Default_Mem>,
-    public MeshProvider
-{
 };
 }}
 namespace Scaleform { namespace Render {

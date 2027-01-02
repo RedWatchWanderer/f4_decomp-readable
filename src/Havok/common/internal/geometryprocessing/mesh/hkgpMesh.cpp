@@ -2327,16 +2327,7 @@ namespace ns_hkgpMesh_createTriangle {
 class hkgpMesh;
 struct Payload;
 
-struct Vertex {
-    float x;
-    float y;
-    float z;
-    float unk0c;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1c;
-};
+struct Vertex;
 
 struct Triangle {
     uint64_t m_next;
@@ -4703,12 +4694,7 @@ public:
     virtual void bufFree(void* block, uint32_t size);
 };
 
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
+struct Item;
 
 struct ItemList {
     Item* data;
@@ -5508,13 +5494,7 @@ struct hkcdDynamicTree_CodecRawUlong
     hkUlong m_children[2];
 };
 
-struct Object
-{
-    void* m_storage[3];
-    unsigned int m_numLeaves;
-    unsigned int m_path;
-    hkUlong m_root;
-};
+struct Object;
 
 struct Stack;
 
@@ -6857,11 +6837,6 @@ namespace hkcdDynamicTree
 {
 	struct AnisotropicMetric
 	{
-		struct MetricData
-		{
-			hkVector4f m_center;
-			hkVector4f m_extent;
-		};
 	};
 
 	template <typename T>
@@ -6965,9 +6940,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 namespace hkcdStaticTree
@@ -7084,7 +7056,6 @@ namespace hkcdStaticTree
 		}
 	};
 
-	class DefaultTreeStorage6 : public Tree<DynamicStorage6> {};
 }
 
 template <typename T>
@@ -7173,18 +7144,8 @@ static __forceinline hkBool32 hkcdIntersectRayAabb(
 class hkcdAabbTreeQueries
 {
 public:
-	class RaycastCollector
-	{
-	public:
-		virtual ~RaycastCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, hkSimdFloat32& fractionInOut) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class RaycastCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -7558,10 +7519,6 @@ namespace hkcdDynamicTree
 		Index m_firstFree;
 	};
 
-	struct DynamicStorage32 : public DynamicStorage<Codec32>
-	{
-	};
-
 	// Node of the pointer-sized dynamic tree (64 bytes): pointer-sized node indices.
 	struct CodecPtr
 	{
@@ -7640,9 +7597,6 @@ namespace hkcdDynamicTree
 		Index m_root;
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 namespace hkcdTreeQueriesStacks
@@ -7664,19 +7618,6 @@ namespace hkcdTreeQueriesStacks
 		hkLocalArray<T> m_stack;
 	};
 }
-
-struct hkcdAabbTreeQueries
-{
-	class ClosestPointCollector
-	{
-		public:
-
-			virtual ~ClosestPointCollector() {}
-
-			virtual hkSimdReal processLeaf(hkUint32 leafKey, const hkAabb& leafAabb, hkVector4Parameter point, hkVector4& closestPointOut, hkSimdRealParameter maxDistanceSquared) = 0;
-	};
-
-};
 
 struct hkgpMeshBase
 {
@@ -9588,13 +9529,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -11436,12 +11370,6 @@ public:
     virtual void bufFree(void* block, uint32_t size);
 };
 
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-
 struct hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator {
     ItemList* m_data;   // 0x00
     uint32_t m_size;              // 0x08
@@ -11486,14 +11414,6 @@ public:
     virtual void bufAlloc();
     virtual void bufFree(void* block, uint32_t size);
 };
-
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
 
 struct hkArrayBase {
     ItemList* m_data;   // 0x00
@@ -11540,15 +11460,6 @@ public:
     virtual void bufFree(void* block, uint32_t size);
 };
 
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-
 struct hkArrayBase_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator {
     ItemList* m_data;   // 0x00
     uint32_t m_size;              // 0x08
@@ -11593,12 +11504,6 @@ public:
     virtual void bufAlloc();
     virtual void bufFree(void* block, uint32_t size);
 };
-
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
 
 struct hkArrayBase {
     ItemList* m_data;   // 0x00

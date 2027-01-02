@@ -29,10 +29,6 @@ extern "C" hclConstraintSet* hclConstraintSet_ctor_hclConstraintSetType(hclConst
 
 // @f4 0x141f782c0  Havok/cloth/cloth/constraint/hclConstraintSet.cpp:19
 namespace ns_hclConstraintSet_dtor {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclConstraintSet
 {

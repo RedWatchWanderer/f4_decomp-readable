@@ -83,7 +83,7 @@ public:
 
 class IVirtualMachine {};
 namespace Internal {
-class VirtualMachine : public IVirtualMachine {};
+class VirtualMachine;
 class VDescTable {
     BSTTuple<BSFixedString, TypeInfo>* entries;
     unsigned short parameterCount;

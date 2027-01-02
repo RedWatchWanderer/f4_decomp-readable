@@ -79,9 +79,7 @@ public:
     uint8_t pad00[0x100];
 };
 
-class hkbBehaviorGraph : public hkbGenerator
-{
-};
+class hkbBehaviorGraph;
 
 template <class T> struct BSTScrapSet { struct Entry; };
 

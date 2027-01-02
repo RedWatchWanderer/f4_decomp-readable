@@ -71,14 +71,6 @@ struct BaseComponent {
     const hclVectorBuffer& m_vectorBuffer;
 };
 
-struct SIMDComponent : public BaseComponent {
-    __forceinline void copy(uint16_t vertexIndex, const hkVector4f& v) const {
-        char* p = m_vectorBuffer.m_bufferStart;
-        size_t off = static_cast<size_t>(vertexIndex) * m_vectorBuffer.m_stride;
-        *reinterpret_cast<__m128*>(p + off) = _mm_load_ps(reinterpret_cast<const float*>(&v));
-    }
-};
-
 struct FloatComponent : public BaseComponent {
     __forceinline void copy(uint16_t vertexIndex, const hkVector4f& v) const {
         char* dst = m_vectorBuffer.m_bufferStart + vertexIndex * m_vectorBuffer.m_stride;
@@ -94,44 +86,13 @@ struct PackedBlockData {
     explicit PackedBlockData(const void* b) : m_currentPacked(static_cast<const hkPackedVector3*>(b)) {}
 };
 
-struct UnpackedBlockData {
-    const hkVector4f* m_currentUnpacked;
-    explicit UnpackedBlockData(const void* b) : m_currentUnpacked(static_cast<const hkVector4f*>(b)) {}
-};
-
 }  // namespace hclNSObjectSpaceDeformer
 
 class hclObjectSpaceDeformer {
 public:
-    struct LocalBlockP {
-        hkPackedVector3 m_localPosition[16];
-    };
     struct LocalBlockPN {
         hkPackedVector3 m_localPosition[16];
         hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
-    struct LocalBlockUnpackedPN {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-    };
-    struct LocalBlockUnpackedPNT {
-        hkVector4f m_localPosition[16];
-        hkVector4f m_localNormal[16];
-        hkVector4f m_localTangent[16];
     };
     struct LocalBlockUnpackedPNTB {
         hkVector4f m_localPosition[16];
@@ -255,14 +216,6 @@ struct BaseComponent {
     const hclVectorBuffer& m_vectorBuffer;
 };
 
-struct SIMDComponent : public BaseComponent {
-    __forceinline void copy(uint16_t vertexIndex, const hkVector4f& v) const {
-        char* p = m_vectorBuffer.m_bufferStart;
-        size_t off = static_cast<size_t>(vertexIndex) * m_vectorBuffer.m_stride;
-        *reinterpret_cast<__m128*>(p + off) = _mm_load_ps(reinterpret_cast<const float*>(&v));
-    }
-};
-
 struct FloatComponent : public BaseComponent {
     __forceinline void copy(uint16_t vertexIndex, const hkVector4f& v) const {
         char* dst = m_vectorBuffer.m_bufferStart + vertexIndex * m_vectorBuffer.m_stride;
@@ -273,11 +226,6 @@ struct FloatComponent : public BaseComponent {
 
 struct IgnoreComponent {};
 
-struct PackedBlockData {
-    const hkPackedVector3* m_currentPacked;
-    explicit PackedBlockData(const void* b) : m_currentPacked(static_cast<const hkPackedVector3*>(b)) {}
-};
-
 struct UnpackedBlockData {
     const hkVector4f* m_currentUnpacked;
     explicit UnpackedBlockData(const void* b) : m_currentUnpacked(static_cast<const hkVector4f*>(b)) {}
@@ -287,27 +235,6 @@ struct UnpackedBlockData {
 
 class hclObjectSpaceDeformer {
 public:
-    struct LocalBlockP {
-        hkPackedVector3 m_localPosition[16];
-    };
-    struct LocalBlockPN {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-    };
-    struct LocalBlockPNT {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-    };
-    struct LocalBlockPNTB {
-        hkPackedVector3 m_localPosition[16];
-        hkPackedVector3 m_localNormal[16];
-        hkPackedVector3 m_localTangent[16];
-        hkPackedVector3 m_localBiTangent[16];
-    };
-    struct LocalBlockUnpackedP {
-        hkVector4f m_localPosition[16];
-    };
     struct LocalBlockUnpackedPN {
         hkVector4f m_localPosition[16];
         hkVector4f m_localNormal[16];

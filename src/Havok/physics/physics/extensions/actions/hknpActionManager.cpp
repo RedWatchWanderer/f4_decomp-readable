@@ -564,9 +564,7 @@ void hknpActionManagerEx_onPreCollide(hknpActionManager* manager, void*, const h
 
 // @f4 0x1414d58b0  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:158
 namespace ns_hknpActionManagerEx_onBodyDestroyed {
-struct hknpWorld
-{
-};
+class hknpWorld;
 
 
 struct hknpAction
@@ -1081,10 +1079,7 @@ void ResetHavokReferenceSlot(hkReferencedObject*& slot)
 
 // @f4 0x1414d6320
 namespace ns_hknpActionManager_Signals_dtor {
-struct Signals {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Signals;
 
 void hkSignal_destroy(Signals* obj);
 

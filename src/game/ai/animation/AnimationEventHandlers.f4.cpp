@@ -1834,9 +1834,7 @@ public:
     hknpBSWorld* GetWorld();
 };
 
-class bhkCharacterController : public bhkNPCollisionObject
-{
-};
+class bhkCharacterController;
 
 class hknpBSWorld
 {
@@ -1928,12 +1926,6 @@ struct GetRagdollPhysicsWorldFunctor
     bhkWorld* pWorld;
     bhkWorld* pRagdollWorld;
     bool bHasRagdoll;
-};
-
-struct ResetRagdollFunctor
-{
-    ResetRagdollFunctor() : bUnk00(false) {}
-    bool bUnk00;
 };
 
 struct HasRagdollFunctor
@@ -2917,12 +2909,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 template <class T, class Owner>
 class NiTFlags

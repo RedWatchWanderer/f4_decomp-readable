@@ -420,18 +420,6 @@ public:
     uint8_t unknown000[0x60];
 };
 
-// src: PDB 1.10.155 (member Context at 0x2a0, member iFlags at 0x300, GetRadius, the size, 0x450)
-class bhkCharacterController
-{
-public:
-    float GetRadius() const;
-
-    uint8_t unknown000[0x2a0];
-    hknpCharacterContext Context;
-    unsigned int iFlags;  // 300
-    uint8_t unknown304[0x14c];
-};
-
 // src: PDB 1.10.155 (struct PACKAGE_DATA, members; the size, 0xc)
 struct PACKAGE_DATA
 {

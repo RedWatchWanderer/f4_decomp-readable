@@ -89,14 +89,10 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -139,9 +135,7 @@ public:
     {
         HeapDesc        Desc;
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -195,7 +189,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -226,9 +220,6 @@ class RefCountImpl : public RefCountImplCore
 public:
      void    AddRef();
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -381,18 +372,14 @@ class   AcquireInterface
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 };
-class Event : public Waitable, public AcquireInterface
-{
-};
+class Event;
 typedef void* ThreadId;
 }
 namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;

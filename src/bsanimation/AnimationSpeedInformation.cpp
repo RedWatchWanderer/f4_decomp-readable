@@ -364,15 +364,9 @@ float AnimationSpeedContour::CompareSpeedToContour(
 
 // @f4 0x1416eb7d0  bsanimation/AnimationSpeedInformation.cpp:292
 namespace ns_AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection {
-struct RequestedSpeed
-{
-    float fRequestedSpeed;
-};
+struct RequestedSpeed;
 
-struct GraphSpeedInput
-{
-    float fGraphSpeedInput;
-};
+struct GraphSpeedInput;
 
 enum AnimationSpeedInformationTypes_GraphSpeedInputResponse
 {

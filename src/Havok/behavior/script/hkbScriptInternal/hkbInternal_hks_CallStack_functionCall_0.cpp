@@ -8,10 +8,7 @@ struct HksObject
     uint64_t v;
 };
 
-struct hksInstruction
-{
-    uint32_t code;
-};
+struct hksInstruction;
 
 struct lua_State;
 

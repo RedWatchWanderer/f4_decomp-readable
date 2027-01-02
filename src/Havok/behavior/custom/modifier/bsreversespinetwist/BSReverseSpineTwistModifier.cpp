@@ -105,11 +105,6 @@ struct Member58_Object
 	char data[0x78];
 };
 
-struct BSSpringState
-{
-	char data[0x18];
-};
-
 struct BSReverseSpineTwistModifier
 {
 	void** pVtable;

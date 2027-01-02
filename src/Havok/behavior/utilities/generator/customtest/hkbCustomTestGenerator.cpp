@@ -196,7 +196,6 @@ void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTes
 
 // @f4 0x141f4b2b0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:167
 namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor {
-struct hkStringPtr { char pad00[0x8]; };   // the members used here
 struct hkbCustomTestGeneratorAnnotatedTypes   // the members used here
 {
     char pad00[0x5c0];
@@ -987,14 +986,6 @@ uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f4c030)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -1399,13 +1390,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2286,7 +2270,6 @@ void* hkbCustomTestGeneratorHiddenTypes_operator_assign(hkbCustomTestGeneratorHi
 namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_assign {
 class hkaSkeleton;
 struct hkBool { char m_bool; };   // the members used here
-struct hkStringPtr { char pad00[0x8]; };   // the members used here
 struct hkbCustomTestGeneratorSimpleTypes   // the members used here
 {
     char pad00[0x88];
@@ -2381,7 +2364,6 @@ namespace ns_hkbGenerator_operator_assign {
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
 struct hkEnum_hkbNodeType_unsigned_char { unsigned char m_storage; };   // the members used here
-struct hkStringPtr { char pad00[0x8]; };   // the members used here
 struct hkbGeneratorPartitionInfo   // the members used here
 {
     unsigned int m_boneMask[8];   // 0x00
@@ -3237,14 +3219,6 @@ void hkArrayBase::clear() {
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f4fc90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -3687,9 +3661,7 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    void* vtbl;
-};
+class hkMemoryAllocator;
 
 extern "C" void hkArrayUtil_reserve(hkResult* outRes, hkMemoryAllocator& alloc, void* arr, int32_t numElem, int32_t sizeElem);
 
@@ -3808,9 +3780,7 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    void* vtbl;
-};
+class hkMemoryAllocator;
 
 extern "C" void hkArrayUtil_reserve(hkResult* outRes, hkMemoryAllocator& alloc, void* arr, int32_t numElem, int32_t sizeElem);
 

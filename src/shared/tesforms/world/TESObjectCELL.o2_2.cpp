@@ -222,20 +222,8 @@ struct hknpCollisionQuery
 	hknpQueryFilterData m_filterData;
 	unsigned char m_levelOfDetail;
 };
-struct hknpPointQuery : public hknpCollisionQuery
-{
-	hkVector4f m_point;
-	hkPadSpu<float> m_maxDistance;
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-class hknpCollisionQueryCollector : public hkBaseObject
-{
-public:
-	int m_hints;
-	hkSimdFloat32 m_earlyOutThreshold;
-};
+struct hknpPointQuery;
+class hknpCollisionQueryCollector;
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 struct hknpShapeQueryInfo
 {

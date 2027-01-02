@@ -638,9 +638,7 @@ struct TESWeather {
     uint8_t weatherFlags;
 };
 
-struct TESRegion {
-    uint64_t unk00;
-};
+class TESRegion;
 
 struct TESRegionListNode {
     TESRegion* region;
@@ -2435,15 +2433,6 @@ enum ForEachResult {
     FER_CONTINUE = 1
 };
 }
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
 
 template <class T>
 class NiPointer {

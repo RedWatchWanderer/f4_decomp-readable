@@ -70,7 +70,7 @@ public:
   char m_runtimeData[191];
   hkbNode *getNodeTemplate(const hkbNode *) const;
 };
-class hkbEventPayload : public hkReferencedObject {};
+class hkbEventPayload;
 class hkbEvent {
 public:
   int m_id;
@@ -82,10 +82,7 @@ public:
   int m_id;
   hkbEventPayload *m_payload;
 };
-class hkbEventQueue {
-public:
-  void enqueue(const hkbEvent &);
-};
+class hkbEventQueue;
 extern void hkQueue_hkbEvent_enqueue(void *, const hkbEvent &);
 class hkbFootIkDriver;
 struct LegArray {
@@ -418,13 +415,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

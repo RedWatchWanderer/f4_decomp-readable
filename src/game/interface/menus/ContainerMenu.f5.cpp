@@ -701,10 +701,6 @@ public:
 };
 
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESFullName : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESRaceForm : public BaseFormComponent
@@ -755,12 +751,6 @@ class TESDescription : public BaseFormComponent
 };
 
 
-
-// src: PDB 1.10.155 (class, base)
-class TESIcon : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESValueForm : public BaseFormComponent

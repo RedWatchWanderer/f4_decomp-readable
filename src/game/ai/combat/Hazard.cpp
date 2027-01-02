@@ -1111,9 +1111,7 @@ struct BGSSaveFormBuffer : BGSSaveGameBuffer {
     TESForm* pForm;
 };
 
-struct BGSSaveLoadFormHeader {
-    uint8_t data[16];
-};
+struct BGSSaveLoadFormHeader;
 
 struct TESObjectREFR {
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);

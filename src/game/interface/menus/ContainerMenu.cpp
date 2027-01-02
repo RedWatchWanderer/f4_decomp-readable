@@ -2081,12 +2081,6 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_ddaa98aa(Owner* owne
 namespace ns_BGSListForm_ForEachInList_lambda_d94bfea7 {
 
 
-struct IKeywordFormBase // src: PDB 1.10.155
-{
-  virtual ~IKeywordFormBase();
-  virtual bool HasKeyword(const BGSKeyword *keyword, const TBO_InstanceData *instance);
-};
-
 struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
 {
   BGSKeyword **pKeywordsA; // 0x10

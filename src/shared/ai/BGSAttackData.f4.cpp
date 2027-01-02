@@ -391,22 +391,6 @@ public:
     TESRace* pDefaultDataRace;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
-
-
-class TESSpellList : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
-
-
-
-
 class BGSAttackDataForm : public BaseFormComponent
 {
 public:

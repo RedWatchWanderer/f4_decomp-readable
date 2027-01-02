@@ -2604,9 +2604,7 @@ void* BGSWaterCollisionManager_AutoWater_scalar_deleting_dtor(void* apArg1, int 
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor {
 // Forward declarations
 
-struct BGSWaterUpdateI { // src: PDB 1.10.155
-    // BSIntrusiveRefCounted base (vtable pointer at offset 0)
-};
+struct BGSWaterUpdateI;
 
 void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterUpdateI *this_ptr);
 
@@ -2950,13 +2948,7 @@ struct hknpBodyId
     uint32_t m_value;
 };
 
-struct ActionArray
-{
-    void* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiEffectiveSize;
-    uint32_t uiCount;
-};
+struct ActionArray;
 
 struct BSTSmallArray
 {

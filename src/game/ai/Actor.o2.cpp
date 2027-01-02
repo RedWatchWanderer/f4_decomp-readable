@@ -2636,7 +2636,7 @@ struct Request {
     DetectionState* GetResult(int index);
 };
 
-class ActorKnowledge {};
+class ActorKnowledge;
 class Actor;
 
 class AIProcess {
@@ -8577,11 +8577,6 @@ bool Actor::IsBeingRiddenBy(Actor* apActor) const
 // @f4 0x140db5e40  game/ai/Actor.cpp:33703
 namespace ns_Actor_MoveMountToMarker {
 struct TESObjectREFR;
-
-struct NiPoint3A
-{
-	char data[0x8];
-};
 
 struct TESObjectREFR
 {

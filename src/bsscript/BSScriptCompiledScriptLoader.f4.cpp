@@ -902,13 +902,7 @@ namespace BSScript
 {
 class CompiledScriptLoader;
 
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-    virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
-};
+class ICachedErrorMessage;
 
 class ErrorLogger
 {

@@ -1289,10 +1289,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct AccumulateSceneFunctor
-{
-    char Renderer[8];
-};
+struct AccumulateSceneFunctor;
 
 class TESObjectCELL
 {
@@ -1350,10 +1347,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct BuildOverlayFunctor
-{
-    char pparent[8];
-};
+class BuildOverlayFunctor;
 
 class TESObjectCELL
 {

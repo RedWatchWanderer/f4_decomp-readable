@@ -33,9 +33,7 @@ struct NiAVObject {
     NiAVObjectVtable* vtable;
 };
 
-struct NiNode {
-    NiAVObjectVtable* vtable;
-};
+class NiNode;
 
 
 struct TESObjectREFR;

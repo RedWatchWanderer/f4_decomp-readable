@@ -1813,18 +1813,6 @@ public:
 
 
 class BGSParticleObjectCloneTask;
-class BSTempEffectParticle : public BSTempEffect {
-public:
-    NiPointer<NiAVObject> spParticleObject;
-    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
-    void* ModelHandle;
-    NiPointer<NiNode> spParentNode;
-    NiMatrix3 Rotation;
-    NiPoint3 Position;
-    float fScale;
-    unsigned uiFlags;
-    NiPointer<NiAVObject> spFollowObject;
-};
 
 extern "C" char BSTempEffectScreenSpaceDecal_ms_RTTI[];   // the RTTI object of the decal temp effect
 
@@ -1932,12 +1920,6 @@ class BGSImpactData;
 class BGSDecalEmitter;
 class BGSParticleObjectCloneTask;
 
-
-
-
-
-class NiNode : public NiAVObject {
-};
 
 
 
@@ -2333,18 +2315,6 @@ public:
 
 
 class BGSParticleObjectCloneTask;
-class BSTempEffectParticle : public BSTempEffect {
-public:
-    NiPointer<NiAVObject> spParticleObject;
-    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
-    void* ModelHandle;
-    NiPointer<NiNode> spParentNode;
-    NiMatrix3 Rotation;
-    NiPoint3 Position;
-    float fScale;
-    unsigned uiFlags;
-    NiPointer<NiAVObject> spFollowObject;
-};
 
 extern "C" char BSTempEffectScreenSpaceDecal_ms_RTTI[];   // the RTTI object of the decal temp effect
 

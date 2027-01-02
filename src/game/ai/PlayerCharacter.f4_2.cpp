@@ -677,17 +677,7 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
-
-
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 enum ENUM_FORM_ID
 {
     CellFormType = 0x3F,   // value names reasoned: TESObjectCELL and TESWorldSpace form types
@@ -792,13 +782,6 @@ class TESWorldSpace;
 class NiCamera;
 class NiObjectNET;
 class NiNode;
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

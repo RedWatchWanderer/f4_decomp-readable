@@ -594,13 +594,6 @@ bool TESObjectREFR::ActorUtils_HasRepairKits()
 namespace ns_ActorUtils_HasHealObject {
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class TESForm
 {
 public:
@@ -747,13 +740,6 @@ namespace ns_ActorUtils_IsIncorrectHealObject {
 
 class TESBoundObject;
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
 
 class TESObjectREFR
 {
@@ -1210,12 +1196,6 @@ namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
 
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
-};
 
 enum ArchetypePendingChangeType : unsigned char {};
 

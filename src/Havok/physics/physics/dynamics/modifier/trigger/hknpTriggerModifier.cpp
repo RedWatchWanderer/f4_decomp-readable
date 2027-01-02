@@ -721,12 +721,6 @@ namespace ns_hknpTriggerModifier_postContactSolve {
 struct hknpContactJacobian;
 
 
-struct hknpBodyIdBaseDiscriminant {};
-
-
-struct hknpMaterialIdBaseDiscriminant {};
-
-
 class hkCommand
 {
 public:
@@ -792,28 +786,6 @@ struct hknpTriggerEvent : public hkCommand
 
 
 
-
-namespace hkcdGsk {
-    struct Cache
-    {
-        unsigned char m_vtx0;
-        unsigned char m_vtx1;
-        unsigned char m_vtx2;
-        unsigned char m_vtx3;
-        unsigned char m_dimAb;
-    };
-}
-
-
-
-
-struct hknpInplaceTriangleShape
-{
-    __m128 m_vec00; __m128 m_vec01; __m128 m_vec02; __m128 m_vec03;
-    __m128 m_vec04; __m128 m_vec05; __m128 m_vec06; __m128 m_vec07;
-    __m128 m_vec08; __m128 m_vec09; __m128 m_vec10; __m128 m_vec11;
-    __m128 m_vec12; __m128 m_vec13; __m128 m_vec14;
-};
 
 struct hkBlockStreamCommandPlaceholder
 {

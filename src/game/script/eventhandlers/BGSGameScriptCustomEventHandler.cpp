@@ -1137,10 +1137,7 @@ public:
 namespace BSScript {
 class Object;
 class IVirtualMachine;
-class IVMSaveLoadInterface {
-public:
-  virtual ~IVMSaveLoadInterface();
-};
+class IVMSaveLoadInterface;
 } // namespace BSScript
 
 namespace BSContainer {
@@ -1438,7 +1435,7 @@ namespace BSScript {
 
 struct Object {};
 struct ObjectTypeInfo {};
-struct IVirtualMachine {};
+class IVirtualMachine;
 
 template <class T>
 struct SmartPtr {
@@ -4251,7 +4248,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 
 // @f4 0x141317ad0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCustomEventHandler {
-struct Object { uint64_t unk00; };
+struct Object;
 extern "C" void BSScript_Object_IncRef(Object* obj);
 
 struct BSTSmartPointer_BSScript_Object {

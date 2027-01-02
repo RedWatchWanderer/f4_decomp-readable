@@ -92,7 +92,7 @@ public:
     }
 };
 
-struct MemAddressStub {};
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 
 class RefCountImplCore

@@ -1173,10 +1173,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-struct TargetEntry {
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > handle;
-    char pad[0xd0 - 4];
-};
+class TargetEntry;
 
 struct TargetArray {
     char pad0[8];
@@ -1554,8 +1551,7 @@ unsigned int CombatManager_lambda_0170166f_operator_call(Object* apThis, unsigne
 
 // @f4 0x141087420  game/ai/combat/CombatManager.cpp:643
 namespace ns_CalculatePlayerCombatStrength {
-class CombatGroup {
-};
+class CombatGroup;
 
 struct MemberStrengthCapture {
     const bool& rbDetectedOnly;

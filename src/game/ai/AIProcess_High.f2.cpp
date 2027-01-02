@@ -1034,12 +1034,6 @@ namespace ns_CheckShouldHelp {
 class Actor;
 
 
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
-
 class AIProcess
 {
 public:
@@ -1432,13 +1426,6 @@ class BGSInventoryList;
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
-};
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
 };
 
 class TESObjectREFR : public TESForm,

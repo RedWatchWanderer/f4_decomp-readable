@@ -298,9 +298,7 @@ namespace ns_BGSProcedureTravel_InitExecState {
 extern "C" void* BGSProcedureBase_AllocateLocation(void* a, void* b, void* c, void* d);
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* a, uint32_t b, void* c);
 
-struct BGSProcedureTravel {
-    uint8_t unk00[8];
-};
+class BGSProcedureTravel;
 
 struct Sub {
     uint8_t unk00[8];
@@ -473,7 +471,7 @@ struct Actor
     virtual void LoadGame(); virtual bool InitLoadGame();
 };
 
-struct Target { int pad; };
+struct Target;
 
 struct BGSProcessParams
 {
@@ -998,11 +996,6 @@ public:
 };
 
 
-
-
-class TESBoundObject : public TESForm
-{
-};
 
 
 // src: PC_PDB_2019 (BGSProcedureTravelExecState)

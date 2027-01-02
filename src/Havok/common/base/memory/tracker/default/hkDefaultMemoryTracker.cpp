@@ -241,15 +241,7 @@ public:
 class hkMemoryTracker
 {
 public:
-    // src: PC_PDB_2019
-    struct TypeDefinition
-    {
-        const char* m_typeName;      // 00
-        const char* m_library;       // 08
-        unsigned short m_size;       // 10
-        unsigned char m_alignment;   // 12
-        unsigned char m_type;        // 13
-    };
+    struct TypeDefinition;
 };
 
 // src: PC_PDB_2019 (reduced to the fields used here)
@@ -522,10 +514,7 @@ struct hkCachedHashMap
     uint32_t m_hashMod;
 };
 
-struct Manager
-{
-    void** vtable;
-};
+struct Manager;
 
 extern Manager* hkDefaultMemoryTrackerAllocator_s_allocator;
 

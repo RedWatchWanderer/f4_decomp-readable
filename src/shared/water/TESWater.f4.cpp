@@ -746,14 +746,6 @@ public:
     BGSTerrainManager* GetTerrainManager(bool bCreate);   // map 0x140493070
 };
 
-// src: reasoned layout (the water object's scene node at 0x20)
-class TESWaterObject
-{
-public:
-    char pad_000[0x20];
-    NiPointer<NiAVObject> spWaterObject;   // 0x20
-};
-
 // src: PC_PDB_2019 (TESWaterSystem layout: WaterObjects at 0x18, pCustomWorldSpace at 0xa0, bWaterVisible at 0xb2)
 class TESWaterSystem
 {

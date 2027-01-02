@@ -1748,10 +1748,6 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 
 // @f4 0x140728300  shared/ai/PackageLocation.cpp:865
 namespace ns_PackageLocation_IsRefAtLocationTrigger {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct Actor {
     uint8_t unk00[0xe0];

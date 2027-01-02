@@ -51,18 +51,6 @@ namespace BSResource {
     enum ErrorCode {};
     struct Info;
 
-    // src: PC_PDB_2019 BSResource::StreamBase (size 0x10, vtable pointer at 0x0)
-    class StreamBase {
-    public:
-        virtual ~StreamBase();
-        virtual ErrorCode DoOpen() = 0;   // src: reasoned (pure slot 1, pure in the exe vftable; name a guess)
-        virtual void DoClose() = 0;       // src: reasoned (pure slot 2, pure in the exe vftable; name a guess)
-        virtual unsigned __int64 DoGetKey() const;   // src: map (exe vftable slot 3)
-        virtual ErrorCode DoGetInfo(Info& arInfo);   // src: map (exe vftable slot 4)
-        unsigned int uiTotalSize;   // 0x08
-        unsigned int uiFlags;       // 0x0c
-    };
-
     class Stream;
 
     struct FileID {

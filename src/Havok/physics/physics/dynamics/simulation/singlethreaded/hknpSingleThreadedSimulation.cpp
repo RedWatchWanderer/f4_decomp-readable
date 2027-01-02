@@ -246,13 +246,6 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hknpDeactivationStepInfo_dtor(void* object);
 
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* object, uint32_t size);
-};
-
 struct ThreadData
 {
     uint64_t unk00;

@@ -1039,10 +1039,6 @@ NiTexture* BSWaterShaderMaterial::QNormalTexture01() {
 }
 
 // @f4 0x1428325b0  bsshader/shaders/BSWaterShaderProperty.h:131
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x162.  src: reasoned name
 struct Part {

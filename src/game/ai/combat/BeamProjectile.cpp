@@ -740,26 +740,6 @@ struct Pad64 {
     uint64_t u7;
 };
 
-class Projectile {
-public:
-    virtual ~Projectile();
-
-    Pad64 unk08;
-    Pad64 unk48;
-    Pad64 unk88;
-    Pad64 unkc8;
-    Pad64 unk108;
-    Pad64 unk148;
-    Pad64 unk188;
-    Pad64 unk1c8;
-    Pad64 unk208;
-    uint64_t pAmmoSource;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t uiFlags;
-    uint64_t unk268;
-};
-
 class BeamProjectile : public Projectile, public BSTEventSink<BSProceduralGeomEvent> {
 };
 
@@ -1395,6 +1375,8 @@ uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
 uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
 {
+    ProjectileLaunchData* pThis = reinterpret_cast<ProjectileLaunchData*>(self);
+    ProjectileLaunchData* pProjectileLaunchData = reinterpret_cast<ProjectileLaunchData*>(arg2);
     *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arg2);
     *reinterpret_cast<uint32_t*>((self + 0x30) - 0x2c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
     *reinterpret_cast<uint32_t*>((self + 0x30) - 0x28) = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
@@ -1406,41 +1388,41 @@ uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
     *reinterpret_cast<uint64_t*>((self + 0x30) - 0x8) = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x8);
     BGSObjectInstance_ctor((self + 0x30), (arg2 + 0x30));
     *reinterpret_cast<uint64_t*>(self + 0x40) = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
+    pThis->EquipIndex.uiIndex = pProjectileLaunchData->EquipIndex.uiIndex;
     *reinterpret_cast<uint32_t*>(self + 0x4c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
     *reinterpret_cast<uint32_t*>(self + 0x50) = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
     *reinterpret_cast<uint32_t*>(self + 0x54) = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
     *reinterpret_cast<uint64_t*>(self + 0x58) = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
     *reinterpret_cast<uint64_t*>(self + 0x60) = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(self + 0x68) = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uint64_t>(pProjectileLaunchData->pSpell);
     *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(arg2 + 0x70);
     *reinterpret_cast<uint64_t*>(self + 0x78) = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
-    *reinterpret_cast<uint32_t*>(self + 0x80) = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
+    pThis->iArea = pProjectileLaunchData->iArea;
     *reinterpret_cast<uint32_t*>(self + 0x84) = *reinterpret_cast<const uint32_t*>(arg2 + 0x84);
     *reinterpret_cast<uint32_t*>(self + 0x88) = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
     *reinterpret_cast<uint32_t*>(self + 0x8c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
     *reinterpret_cast<uint32_t*>(self + 0x90) = *reinterpret_cast<const uint32_t*>(arg2 + 0x90);
-    const uint8_t alwaysHit = *reinterpret_cast<const uint8_t*>(arg2 + 0x94);
+    const uint8_t alwaysHit = pProjectileLaunchData->bAlwaysHit;
     *reinterpret_cast<uint8_t*>(self + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(alwaysHit));
-    const uint8_t noDamageOutsideCombat = *reinterpret_cast<const uint8_t*>(arg2 + 0x95);
+    const uint8_t noDamageOutsideCombat = pProjectileLaunchData->bNoDamageOutsideCombat;
     *reinterpret_cast<uint8_t*>(self + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(noDamageOutsideCombat));
-    const uint8_t autoAim = *reinterpret_cast<const uint8_t*>(arg2 + 0x96);
+    const uint8_t autoAim = pProjectileLaunchData->bAutoAim;
     *reinterpret_cast<uint8_t*>(self + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(autoAim));
-    const uint8_t useOrigin = *reinterpret_cast<const uint8_t*>(arg2 + 0x97);
+    const uint8_t useOrigin = pProjectileLaunchData->bUseOrigin;
     *reinterpret_cast<uint8_t*>(self + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(useOrigin));
-    const uint8_t deferInitialization = *reinterpret_cast<const uint8_t*>(arg2 + 0x98);
+    const uint8_t deferInitialization = pProjectileLaunchData->bDeferInitialization;
     *reinterpret_cast<uint8_t*>(self + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(deferInitialization));
-    const uint8_t tracer = *reinterpret_cast<const uint8_t*>(arg2 + 0x99);
+    const uint8_t tracer = pProjectileLaunchData->bTracer;
     *reinterpret_cast<uint8_t*>(self + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(tracer));
-    const uint8_t forceConeOfFire = *reinterpret_cast<const uint8_t*>(arg2 + 0x9a);
+    const uint8_t forceConeOfFire = pProjectileLaunchData->bForceConeOfFire;
     *reinterpret_cast<uint8_t*>(self + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(forceConeOfFire));
-    const uint8_t intentionalMiss = *reinterpret_cast<const uint8_t*>(arg2 + 0x9b);
+    const uint8_t intentionalMiss = pProjectileLaunchData->bIntentionalMiss;
     *reinterpret_cast<uint8_t*>(self + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(intentionalMiss));
-    const uint8_t allow3D = *reinterpret_cast<const uint8_t*>(arg2 + 0x9c);
+    const uint8_t allow3D = pProjectileLaunchData->bAllow3D;
     *reinterpret_cast<uint8_t*>(self + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(allow3D));
-    const uint8_t penetrates = *reinterpret_cast<const uint8_t*>(arg2 + 0x9d);
+    const uint8_t penetrates = pProjectileLaunchData->bPenetrates;
     *reinterpret_cast<uint8_t*>(self + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(penetrates));
-    const uint8_t ignoreNearCollisions = *reinterpret_cast<const uint8_t*>(arg2 + 0x9e);
+    const uint8_t ignoreNearCollisions = pProjectileLaunchData->bIgnoreNearCollisions;
     *reinterpret_cast<uint8_t*>(self + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(ignoreNearCollisions));
     return self;
 }
@@ -1529,26 +1511,6 @@ struct Pad64 {
     uint64_t u5;
     uint64_t u6;
     uint64_t u7;
-};
-
-class Projectile {
-public:
-    virtual ~Projectile();
-
-    Pad64 unk08;
-    Pad64 unk48;
-    Pad64 unk88;
-    Pad64 unkc8;
-    Pad64 unk108;
-    Pad64 unk148;
-    Pad64 unk188;
-    Pad64 unk1c8;
-    Pad64 unk208;
-    uint64_t pAmmoSource;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t uiFlags;
-    uint64_t unk268;
 };
 
 class BeamProjectile : public Projectile, public BSTEventSink<BSProceduralGeomEvent> {

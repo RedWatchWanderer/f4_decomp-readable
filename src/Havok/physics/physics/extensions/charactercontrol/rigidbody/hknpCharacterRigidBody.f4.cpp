@@ -29,15 +29,7 @@
 
 // @f4 0x141a71380  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:98
 namespace ns_hknpCharacterRigidBody_ctor {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int) = 0;
-    virtual void blockFree(void*, int) = 0;
-    virtual void* bufAlloc(int&) = 0;
-    virtual void bufFree(void*, int) = 0;
-};
+class hkMemoryAllocator;
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -471,9 +463,6 @@ public:
 	hkVector4f m_acceleration;
 	float m_maxForce;
 	hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator> m_manifold;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {

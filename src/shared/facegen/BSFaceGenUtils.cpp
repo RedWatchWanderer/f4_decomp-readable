@@ -366,9 +366,7 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFaceGenDB_TRI_Demand(void* self, void* a, void* b);
 
-struct BSFaceGenModelMeshData {
-    uint8_t unk00[0x18];
-};
+class BSFaceGenModelMeshData;
 
 
 struct BSFaceGenDB_TRI_DBTraits_ArgsType {
@@ -1038,9 +1036,7 @@ namespace BGSCharacterTint {
 struct Entry;
 }
 
-struct Entry {
-    uint8_t data[1];
-};
+struct Entry;
 
 struct BSTArray_BGSCharacterTint_Entry_ptr {
     Entry** pBuffer;
@@ -2067,9 +2063,7 @@ namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor {
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
-struct Actor {
-    void** vtable;
-};
+class Actor;
 
 struct BSFaceGenUtils_RemoveHeadPartFromNodeFunctor {
     void* pNPC;
@@ -6713,22 +6707,6 @@ class BSGeometry : public NiAVObject {};
 
 extern const NiRTTI BSFaceGenNiNode_ms_RTTI;  // src: RTTI for BSFaceGenNiNode
 
-
-class TESForm : public BaseFormComponent
-{
-    unsigned char formFields[0x18];
-};
-
-class TESFullName : public BaseFormComponent
-{
-    const char* fullName;
-};
-
-class TESModel : public BaseFormComponent
-{
-    BSFixedString model;
-    unsigned char modelData[0x20];
-};
 
 class TESModelTri : public TESModel {};
 

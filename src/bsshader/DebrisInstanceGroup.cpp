@@ -454,11 +454,7 @@ extern "C" void* NVFlex_DebrisInstanceGroupPass_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct DebrisInstanceData {
-    void* vtable;
-    volatile long m_uiRefCount;
-    uint32_t unk0c;
-};
+struct DebrisInstanceData;
 
 struct DebrisInstanceGroupPass {
     void* vtable;

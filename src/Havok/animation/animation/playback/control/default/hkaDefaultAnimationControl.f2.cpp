@@ -136,37 +136,6 @@ class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
 enum hkbNodeType {};
 
-class hkbBindable : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
-    hkArray<hkbBindable*, hkContainerHeapAllocator> m_cachedBindables;
-    hkBool m_areBindablesCached;
-    hkBool m_hasEnableChanged;
-};
-
-class hkbNode : public hkbBindable
-{
-public:
-    enum CloneState {};
-
-    hkUlong m_userData;
-    hkStringPtr m_name;
-    hkUint16 m_id;
-    hkEnum<CloneState, hkInt8> m_cloneState;
-    hkEnum<hkbNodeType, hkUint8> m_type;
-    hkbNodeInfo* m_nodeInfo;
-};
-
-
-class hkbGenerator : public hkbNode
-{
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;
-    hkbGeneratorSyncInfo* m_syncInfo;
-    char m_pad[4]; // the Havok header's own member
-};
-
 class hkbClipTriggerArray;
 class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData;

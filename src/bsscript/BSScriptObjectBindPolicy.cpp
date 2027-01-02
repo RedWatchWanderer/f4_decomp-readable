@@ -2340,10 +2340,7 @@ void Element64Vector::std_vector_clear_32_0()
 
 // @f4 0x14268a380
 namespace ns_std_vector_erase_32_0 {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -3002,9 +2999,7 @@ struct Item
 	}
 };
 
-struct Allocator
-{
-};
+struct Allocator;
 
 void std_vector_Destroy_Fulfillment(Allocator* a_alloc, Item* first, Item* last)
 {
@@ -6620,13 +6615,6 @@ enum LoggerSeverity {
 
 class BdkMemoryLogT;
 
-// The library's logger.
-class Logger {
-public:
-    template <class T>
-    static void Log(LoggerSeverity aeSeverity, const char* apCategory, ...);
-};
-
 }  // namespace bnet
 
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
@@ -7385,10 +7373,7 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(ItemPoo
 
 // @f4 0x14269c4b0
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_erase {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -9217,13 +9202,6 @@ enum LoggerSeverity {
 };
 
 class BdkMemoryLogT;
-
-// The library's logger.
-class Logger {
-public:
-    template <class T>
-    static void Log(LoggerSeverity aeSeverity, const char* apCategory, ...);
-};
 
 }  // namespace bnet
 
@@ -11237,9 +11215,7 @@ Record::Record(Record&& a_other) :
 {
 }
 
-struct Allocator
-{
-};
+struct Allocator;
 
 extern void std_Wrap_alloc_destroy_MediaLink(Allocator* a_alloc, Record* a_record);
 
@@ -12130,12 +12106,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -12180,12 +12151,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -12230,12 +12196,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -12305,12 +12266,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator

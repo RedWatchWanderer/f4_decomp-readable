@@ -4037,10 +4037,7 @@ namespace ns_TrianglePathSegment_dtor {
 void BSScrapArrayAllocator_Deallocate(void*);
 void BSTArrayBase_dtor(void*);
 
-struct MovementMessage {
-    void** vtbl;
-    uint32_t uiRefCount;
-};
+class MovementMessage;
 
 struct Arr {
     uint64_t header;

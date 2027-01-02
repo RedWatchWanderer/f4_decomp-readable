@@ -54,9 +54,6 @@ namespace ns_bnet_UgcReleaseNote_operator_assign {
 // followed by two DynFixedString members.
 
 namespace std {
-struct __declspec(dllimport) _Container_base0 {
-    void _Orphan_all();
-};
 
 template <class T, class Alloc>
 class vector {

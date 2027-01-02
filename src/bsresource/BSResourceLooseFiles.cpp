@@ -2578,12 +2578,7 @@ uint32_t LooseFileStream::DoOpen()
 
 // @f4 0x141b86250  bsresource/BSResourceLooseFiles.cpp:636
 namespace ns_BSResource_LooseFileAsyncStream_DoPrefetchAt {
-// The base object with the byte flag at .tls+0x9d8.  src: reasoned name
-struct LooseFileAsyncStream {
-    char pad00[0x30];  // +0x000
-    char sub30[0x70];  // +0x030
-    char fieldA0[1];   // +0x0a0
-};
+struct LooseFileAsyncStream;
 
 // Runs the base read on the stream's sub-object.  src: reasoned name
 extern "C" bool BSSystemFileStreamer_RequestAt(void* self, void* destination, void* argument1,

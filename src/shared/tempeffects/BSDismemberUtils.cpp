@@ -3147,9 +3147,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96ea360c {
 extern "C" void BSDismember_CalculateBoneOriginOffset_BSGeometry(void* a, void* g);
 
 struct NiNode;
-struct BSGeometry {
-
-};
+class BSGeometry;
 struct NiAVObject {
     virtual void v0();
     virtual void DeleteThis();

@@ -2804,11 +2804,6 @@ void CombatPathT_SaveGame_CombatPathingGoalPolicyFindCover_CombatPathDestination
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindCover {
 struct Object;
 
-struct CombatPathingSearchPolicyStandard
-{
-	char pSearch[0x8];
-};
-
 struct Object
 {
 	char pad00[0x170];

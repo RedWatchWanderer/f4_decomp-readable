@@ -609,12 +609,7 @@ class BSTScatterTableKernel
 {
 public:
     struct NoOpPreviousValueFunctor {};
-    struct Entry
-    {
-        BSTTuple<TESQuest*, unsigned __int64> key;
-        BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* value;
-        Entry* next;
-    };
+    struct Entry;
     bool SetAt(Entry* table, unsigned int hash, const BSTTuple<TESQuest*, unsigned __int64>& key, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* const& value, NoOpPreviousValueFunctor& functor);
     void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective();
 
@@ -1001,13 +996,6 @@ public:
 
 
 
-struct QUEST_DATA {
-    float fQuestDelayTime;  // meaning unknown
-    uint16_t usFlags;  // meaning unknown
-    uint8_t ucPriority;  // meaning unknown
-    uint8_t ucQuestType;  // meaning unknown
-};
-
 class TESGlobal;
 template <class T, int N> class BSTSmallArray;
 
@@ -1045,12 +1033,6 @@ extern BSTTuple<TESQuest*, unsigned __int64> PipboyQuestData_MiscQuestKeySC;
 struct PipboyValueChangedEvent;
 namespace PlayerCharacterQuestEvent { struct Event; }
 namespace TESQuestEvent { struct Event; }
-
-class BSCriticalSection {
-public:
-    RTL_CRITICAL_SECTION uiUnknown00;  // meaning unknown
-};
-
 
 class PipboyQuestData : public PipboyDataGroup,
                         public BSTEventSink<PlayerCharacterQuestEvent::Event>,

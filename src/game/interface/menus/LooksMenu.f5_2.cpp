@@ -765,15 +765,6 @@ class MouseMoveEvent : public IDEvent
     unsigned char unknown038[0x8];
 };
 
-// src: PDB 1.10.155 (class, the input processing, member)
-class BSInputEventReceiver
-{
-protected:
-    virtual void PerformInputProcessing(const InputEvent*) = 0;
-
-    unsigned int uiCurrInputTimeCount;
-};
-
 class KinectEvent;
 class DeviceConnectEvent;
 class ThumbstickEvent;

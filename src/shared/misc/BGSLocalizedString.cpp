@@ -2091,12 +2091,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_StringFileInfo(void* apArg1, int
 
 // @f4 0x1401b6980
 namespace ns_PersistentStringInfo_scalar_deleting_dtor {
-// The object being destroyed.
-struct PersistentStringInfo
-{
-    unsigned char pad[0x30];
-    unsigned char FilePath[8];    // 0x30
-};
+struct PersistentStringInfo;
 
 extern "C" void BSFixedString_dtor(void* string);
 extern "C" void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void* field);

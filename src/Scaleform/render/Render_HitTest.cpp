@@ -480,9 +480,6 @@ namespace Scaleform { namespace Alg {
 template <typename T> inline void Swap(T &a, T &b)
     {  T temp(a); a = b; b = temp; }
 }}
-namespace Scaleform {
-struct MemAddressStub { };
-}
 namespace Scaleform { namespace Render {
 namespace Math2D
 {
@@ -789,14 +786,6 @@ struct ListNode
 {
 };
 }
-namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
-}
 namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
@@ -843,11 +832,6 @@ inline CoordType LinePointDistanceAbs(CoordType x1, CoordType y1,
 }
 }}}
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-}
-namespace Scaleform {
 template<int SID = Stat_Default_Mem>
 class AllocatorBaseLH
 {
@@ -862,9 +846,7 @@ class ConstructorMov
 };
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:

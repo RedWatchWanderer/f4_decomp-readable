@@ -1983,9 +1983,7 @@ int ResetParticleSystems(Self* apGeom)
 
 // @f4 0x1401d0700  shared/misc/GlobalFunc.cpp:1496
 namespace ns_GlobalFunc_lambda_fd467079_operator_call {
-struct Value {
-    uint64_t data[24];
-};
+struct Value;
 
 struct Reader {
     uint64_t data[24];

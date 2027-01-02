@@ -336,15 +336,6 @@ namespace ns_BGSAIWorldLocationRefRadius_Clone {
 
 extern __declspec(thread) int etMemContextS;
 
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
-
-
-
 struct BGSAIWorldLocationRefRadius;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** out) throw();

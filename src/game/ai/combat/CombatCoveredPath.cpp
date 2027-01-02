@@ -134,6 +134,9 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSFixedString.h"
+#include "layout/CombatCoverLocation.h"
+#include "layout/CombatPath.h"
+#include "layout/CombatSuppressiveFireBehavior.h"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -663,25 +666,6 @@ void CombatCoveredPath_SetSpeed_CombatPath(CombatCoveredPath* object, uint32_t a
 
 // @f4 0x1408ab720  game/ai/combat/CombatCoveredPath.cpp:618
 namespace ns_CombatCoveredPath_SetSpeed_float {
-// src: reasoned name. The listener told about changes (virtual slots 13 and 14).
-class CombatPath {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-    virtual void GetObjectType();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void Update();
-    virtual void Queue();
-    virtual void Start();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void GetPathDistance();
-    virtual void CheckFinalPathSegment();
-    virtual void CalculatePathLocation();
-    virtual void SetSpeed(float value);    // 0D (reasoned name)
-    virtual void SetState(uint32_t state);  // 0E (reasoned name)
-};
 
 // src: PDB 1.10.155 (name). An object with a listener at +0x48.
 struct CombatCoveredPath {
@@ -965,7 +949,11 @@ struct Actor
 
 struct CombatCoveredPath
 {
-    char pad0[0x48];
+    char pad0[0x10];
+    unsigned int hActor; // +0x10
+    char pad14[0x24];
+    unsigned int Flags; // +0x38
+    char pad3C[0xc];
     __int64 spCoveredPath; // +0x48
     __int64 spCoverLocation; // +0x50
     __int64 spCoverSearchResult; // +0x58
@@ -1079,7 +1067,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
         }
         ((CombatCoveredPath*)self)->spCoveredPath = combatObjectSaveLoadManager;
         if (oldCoveredPath != (__int64)0) {
-            t8 = (__int64)&*(int*)((char*)(oldCoveredPath) + 8);
+            t8 = (__int64)&((layout::CombatPath*)oldCoveredPath)->m_uiRefCount;
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == 0) {
                 ((NiRefObject*)(oldCoveredPath))->DeleteThis();
@@ -1096,7 +1084,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
         }
         ((CombatCoveredPath*)self)->spCoverLocation = combatObjectSaveLoadManager2;
         if (oldCoverLocation != (__int64)0) {
-            t20 = (__int64)&*(int*)((char*)(oldCoverLocation) + 8);
+            t20 = (__int64)&((layout::CombatCoverLocation*)oldCoverLocation)->m_uiRefCount;
             t22 = (int)_InterlockedDecrement((long*)(t20));
             if (t22 == 0) {
                 ((vc1*)(oldCoverLocation))->DeleteThis();
@@ -1147,7 +1135,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
         }
         ((CombatCoveredPath*)self)->spSuppressiveFireBehavior = combatObjectSharedSaveLoadManager;
         if (oldSuppressiveFireBehavior != (__int64)0) {
-            t56 = (__int64)&*(int*)((char*)(oldSuppressiveFireBehavior) + 8);
+            t56 = (__int64)&((layout::CombatSuppressiveFireBehavior*)oldSuppressiveFireBehavior)->m_uiRefCount;
             t58 = (int)_InterlockedDecrement((long*)(t56));
             if (t58 == 0) {
                 ((vc4*)(oldSuppressiveFireBehavior))->DeleteThis();
@@ -1159,7 +1147,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
 
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + (__int64)64, (int)(4), (int)(4));
-    v1197 = *(unsigned int*)((char*)(self) + 16);
+    v1197 = ((CombatCoveredPath*)self)->hActor;
     v1198 = (__int64)&spactor;
     v1199 = (__int64)&v_lh0;
     v_lh0 = (int)(v1197);
@@ -1169,7 +1157,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     if (v1213 != (__int64)0) {
         if (reinterpret_cast<Actor*>(v1213)->pCombatController != (__int64)0) {
             if (((CombatCoveredPath*)self)->spCoverLocation != (__int64)0) {
-                flags = *(unsigned int*)((char*)(self) + 56);
+                flags = ((CombatCoveredPath*)self)->Flags;
                 unsigned int v1214b = flags >> 13;
                 t72 = (unsigned char)((unsigned char)(v1214b) & (unsigned char)1);
                 if (t72 != (unsigned char)0) {
@@ -2105,10 +2093,11 @@ void BGSLoadGameBuffer_LoadDataEndian(void* dest, const void* src, uint32_t size
 
 void CombatCoveredPathParameters_LoadGame(const uint32_t* src, BGSLoadGameBuffer* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &src[0], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &src[1], 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &src[2], 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &src[3], 4, 4);
+    CombatCoveredPathParameters* pThis = (CombatCoveredPathParameters*)src;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint32_t*)&pThis->fAdvanceDistance, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint32_t*)&pThis->fStopDistance, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (uint32_t*)&pThis->fActorHeading, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &pThis->uiCoverKey, 4, 4);
 }
 }   // namespace ns_CombatCoveredPathParameters_LoadGame
 
@@ -2179,7 +2168,7 @@ void CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer,
     uint64_t stream;
     CombatPathRequest_CombatPathingRequestCovered_LoadGame(self, apLoadGameBuffer, arg3, arg4);
     const uint64_t callResult241 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t oldCoverSearch = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t oldCoverSearch = reinterpret_cast<CombatPathRequestCovered*>(self)->spCoverSearch;
     if (oldCoverSearch != callResult241) {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
@@ -4339,18 +4328,6 @@ struct CombatPath
 	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered* vtbl;
 };
 
-struct CombatGroup
-{
-	uint8_t pad00[0x30];
-	uint32_t MemberArray_iSize; // 0x30
-};
-
-struct CombatController
-{
-	uint8_t pad00[0x40];
-	CombatGroup* pCombatGroup; // 0x40
-};
-
 bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered flags);
 bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathRequestCovered flags);
 bool TESObjectREFR_IsCellAttached(Actor* source);
@@ -6273,12 +6250,6 @@ struct CombatPathFollowGoalData {
     void* data[13];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
-};
-
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
@@ -6339,36 +6310,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -6496,12 +6437,6 @@ struct CombatPathFollowGoalData {
     void* data[13];
 };
 
-// src: RTTI (CombatPathingGoalPolicyFollow)
-class CombatPathingGoalPolicyFollow {
-public:
-    CombatPathFollowGoalData follow;
-};
-
 // src: RTTI (goal policies whose request copy is not inlined)
 class CombatPathingGoalPolicyReturnToCombatArea;
 class CombatPathingGoalPolicyInvestigateLocation;
@@ -6563,36 +6498,6 @@ public:
 struct CombatPathGoalList {
     CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
     void* data[3];
-};
-
-// src: RTTI (CombatPathRequestWeightedMultiGoal)
-class CombatPathRequestWeightedMultiGoal {
-public:
-    CombatPathSmartPointer request;
-    CombatPathGoalList goals;
-};
-
-// src: RTTI (CombatPathDestinationLocations): copied by its copy constructor
-class CombatPathDestinationLocations {
-public:
-    void* data[3];
-    CombatPathDestinationLocations(const CombatPathDestinationLocations& other) { BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationRefs {
-public:
-    virtual ~CombatPathDestinationRefs();
-    void* data[9];
-    CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
-};
-
-// src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
-class __declspec(novtable) CombatPathDestinationFollowActor {
-public:
-    virtual ~CombatPathDestinationFollowActor();
-    void* data[8];
-    CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -7450,7 +7355,8 @@ void CombatPathingRequestCovered::CombatPathingRequestCovered_dtor()
 namespace ns_CombatSuppressiveFireRequest_dtor {
 struct CombatSuppressiveFireRequest
 {
-    char pad0[0x10];
+    void* SuppressorArray_pBuffer; // +0x0
+    char pad8[0x8];
     unsigned int SuppressorArray_iSize; // +0x10
 };
 
@@ -7472,7 +7378,7 @@ uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
             reinterpret_cast<NiRefObject*>(oldBehavior)->DeleteThis();
         }
     }
-    const uint64_t suppressorArrayBuffer = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t suppressorArrayBuffer = reinterpret_cast<uint64_t>(reinterpret_cast<CombatSuppressiveFireRequest*>(self)->SuppressorArray_pBuffer);
     if (suppressorArrayBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
         reinterpret_cast<CombatSuppressiveFireRequest*>(self)->SuppressorArray_iSize = 0;
@@ -8530,10 +8436,7 @@ struct ScrapArrayParts {
     BSTArrayBase base;  // 18
 };
 
-// src: reasoned name. One 0x28-byte item of the array.
-struct CombatNavmeshSearchNode {
-    char unk[0x28];
-};
+class CombatNavmeshSearchNode;
 
 void BSTArray_ConstructItems_CombatNavmeshSearchNode_BSScrapArrayAllocator(ScrapArrayParts* array, uint32_t index, uint32_t count, const CombatNavmeshSearchNode& value);  // constructs items
 

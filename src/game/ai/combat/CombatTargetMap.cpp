@@ -12288,11 +12288,6 @@ void CombatPath::CombatPathT_SaveGame_CombatPath_CombatPathingGoalPolicyFindTarg
 namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFindTargetLocation {
 struct Object;
 
-struct CombatPathingSearchPolicyStandard
-{
-	char pSearch[0x8];
-};
-
 struct Object
 {
 	char pad00[0x190];

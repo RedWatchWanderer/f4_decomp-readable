@@ -142,18 +142,6 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
 // @f4 0x14093f130  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2 {
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
 struct Point {
     NiPoint3 pt;
     NiPoint3 Support(const NiPoint3&) const { return pt; }
@@ -329,11 +317,6 @@ struct AABB {
     }
 };
 
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
     NiPoint3 m_Point;
@@ -393,21 +376,9 @@ public:
     float fLength;
 };
 
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-};
+class Cone;
 
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
-};
+class HalfSpace;
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
 public:
@@ -501,23 +472,6 @@ struct NiPoint3 {
     }
 };
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -559,23 +513,6 @@ struct NiPoint3 {
         s += x * o.x;
         return s + z * o.z;
     }
-};
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const NiPoint3& dir);
@@ -621,23 +558,6 @@ struct NiPoint3 {
     }
 };
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -679,23 +599,6 @@ struct NiPoint3 {
         s += x * o.x;
         return s + z * o.z;
     }
-};
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
 struct CombatMathUtilities_Point {
@@ -752,11 +655,6 @@ struct AABB {
     }
 };
 
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
     NiPoint3 m_Point;
@@ -784,23 +682,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 // @f4 0x140940240  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2 {
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -824,23 +705,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 
 // @f4 0x140940370  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2 {
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
@@ -866,23 +730,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 // @f4 0x1409404a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2 {
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -906,23 +753,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 
 // @f4 0x1409405d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2 {
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
@@ -962,18 +792,6 @@ struct NiPoint3 {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
-    }
-};
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
     }
 };
 

@@ -5876,10 +5876,7 @@ struct BSIntrusiveRefCounted {
 
 template <class T, class Allocator, unsigned int PageCapacity>
 class __declspec(align(16)) BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageCapacity];
-        Page* next;
-    };
+    struct Page;
 
     Page* head;
     Page** tailLink;

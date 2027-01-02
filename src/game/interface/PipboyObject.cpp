@@ -1589,11 +1589,7 @@ public:
 
 template <class Key, class Value>
 struct BSTHashMap {
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* next;
-    };
+    struct Entry;
 
     uintptr_t traitsState;
     unsigned reserved;

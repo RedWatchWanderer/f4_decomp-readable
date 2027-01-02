@@ -282,14 +282,7 @@ struct TexMetadata {
   int dimension;
 };
 
-struct Image {
-  size_t width;
-  size_t height;
-  DXGI_FORMAT format;
-  size_t rowPitch;
-  size_t slicePitch;
-  uint8_t* pixels;
-};
+struct Image;
 
 class ScratchImage {
 public:

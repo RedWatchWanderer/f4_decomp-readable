@@ -135,43 +135,9 @@ public:
 	hkBool m_allBonesKeyframed;
 	hkBool m_lastDriveHadPoweredRagdoll;
 };
-class hkbCharacter : public hkReferencedObject
-{
-public:
-	hkArray<hkbCharacter *,hkContainerHeapAllocator> m_nearbyCharacters;
-	unsigned __int64 m_userData;
-	short m_currentLod;
-	short m_numTracksInLod;
-	hkbGeneratorOutput* m_generatorOutput;
-	hkStringPtr m_name;
-	hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
-	hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
-	hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;
-	hkRefPtr<hkbFootIkDriver> m_footIkDriver;
-	hkRefPtr<hkbHandIkDriver> m_handIkDriver;
-	hkRefPtr<hkbDockingDriver> m_dockingDriver;
-	hkRefPtr<hkReferencedObject> m_aiControlDriver;
-	hkRefPtr<hkbCharacterSetup> m_setup;
-	hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
-	hkRefPtr<hkbProjectData> m_projectData;
-	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-	hkbSpatialQueryInterface* m_spatialQueryInterface;
-	hkbWorld* m_world;
-	hkArray<hkaBoneAttachment *,hkContainerHeapAllocator> m_boneAttachments;
-	hkbEventQueue* m_eventQueue;
-	void* m_characterLuaState;
-	hkbProjectAssetManager* m_assetManager;
-	int m_capabilities;
-	int m_effectiveCapabilities;
-};
-class hkbRagdollInterface : public hkReferencedObject
-{
-public:
-};
-class hkbRagdollController : public hkReferencedObject
-{
-public:
-};
+class hkbCharacter;
+class hkbRagdollInterface;
+class hkbRagdollController;
 hkbRagdollDriver::hkbRagdollDriver(hkbCharacter * owner, bool autoAddRemoveRagdoll) throw()
     : hkReferencedObject(),
       m_ragdollBlendOutTime(0.0f),
@@ -1193,12 +1159,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void* blockAlloc(unsigned int size);
-};
-
 struct ThreadContext {
     char unk00[0x58];
     hkMemoryAllocator* allocator;  // 58
@@ -1333,13 +1293,6 @@ namespace ns_hkDeallocateChunk_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* block, unsigned int size);
-};
 
 struct ThreadContext {
     char unk00[0x58];

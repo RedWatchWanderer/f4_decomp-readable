@@ -1289,10 +1289,7 @@ int BSTArray_ForEach_lambda_b3fdab52(BSTArray* list, void* functor)
 
 // @f4 0x140c03510  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_2a8c18b8 {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1340,10 +1337,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
 
 // @f4 0x140c03590  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_b032e544 {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1391,10 +1385,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
 
 // @f4 0x140c03610  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_e7c2bb6b {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1442,10 +1433,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
 
 // @f4 0x140c03690  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_e850dae1 {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {

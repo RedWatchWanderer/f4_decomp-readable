@@ -4347,10 +4347,6 @@ extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(voi
 
 // @f4 0x140ce2a00  game/savegame/BGSSaveLoadGame.cpp:1200
 namespace ns_LoadReconstructedFormFunctor_operator_call {
-struct Target
-{
-    virtual void v0();
-};
 
 struct Handler
 {

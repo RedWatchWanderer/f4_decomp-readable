@@ -419,7 +419,6 @@ struct TextureSetMethods {
     const char* (*getPath)(const BSTextureSet*, uint32_t);
 };
 struct BSTextureSet { TextureSetMethods* methods; };
-struct NiColor { float r, g, b; };
 struct BSLightingShaderMaterial {
     unsigned char materialBase[0x38];
     NiColor kSpecularColor;
@@ -507,25 +506,6 @@ void* BSLightingShaderMaterialBase_GetDefault()
 
 // @f4 0x1428266e0  bsshader/shaders/BSLightingShaderMaterial.cpp:827
 namespace ns_BSLightingShaderMaterialBase_ClearTextures {
-// One reference-counted object: vtable at +0x00 (slot 1 is DeleteThis), refcount at +0x08.
-class NiRefObject {
-public:
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount() {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;  // +0x08
-};
 
 // Owns one reference to a RefObject; assigning null releases the old object.
 template <class T>

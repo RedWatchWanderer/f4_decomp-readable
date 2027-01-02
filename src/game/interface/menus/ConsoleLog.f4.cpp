@@ -26,12 +26,6 @@ public:
 
 enum UI_MESSAGE_TYPE { UI_MESSAGE_UPDATE = 0 };
 
-class UIMessage {
-public:
-  virtual ~UIMessage();
-  void *menu;
-  UI_MESSAGE_TYPE type;
-};
 class ConsoleData : public IUIMessageData {
 public:
   int eDataType;
