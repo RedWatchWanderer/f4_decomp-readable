@@ -232,16 +232,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<Count * size
 {
 };
 
-class MultiActivateUseRolloverEvent
-{
-public:
-    enum ValueType
-    {
-        kSingle = 0,
-        kPair = 1
-    };
-};
-
 template <class T>
 struct BSTOptional
 {
