@@ -85,7 +85,7 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_hkFinishLoadedObjectFlag(BSRan
 
     self->m_userData |= 2;
     self->m_pVTable = BSRandomAlarmModifier_vftable;
-    self->m_secondsRemaining = 0;
+    self->m_secondsRemaining = 0.0f;
 
     if (flag.m_finishing)
         self->m_type = 0x82;
@@ -213,13 +213,13 @@ struct BSRandomAlarmModifier
     char pad38[0x50 - 0x38];
     unsigned char m_enable;            // +0x50
     char pad51[0x58 - 0x51];
-    int m_alarmTimeSecondsMin;                       // +0x58
-    int m_alarmTimeSecondsMax;                       // +0x5C
+    float m_alarmTimeSecondsMin;                       // +0x58
+    float m_alarmTimeSecondsMax;                       // +0x5C
     int m_i60;                       // +0x60
     hkbEventPayload* m_p68;                // +0x68
     unsigned char m_resetAlarm;            // +0x70
     char pad71[0x74 - 0x71];
-    int m_secondsRemaining;                       // +0x74
+    float m_secondsRemaining;                       // +0x74
 };
 
 // Copies the modifier.

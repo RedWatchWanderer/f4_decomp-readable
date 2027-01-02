@@ -71,6 +71,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/CombatNavmeshSearchNode.h"
 #include "types/MovementActorAvoidanceParameters.h"
+#include "enums/ACTOR_STANCE.h"
 
 // @f4 0x14101f520  game/ai/combat/CombatCoverUtilities.h:762
 namespace ns_CombatCoverSearchDebugData_GetObjectType {
@@ -620,7 +621,7 @@ int CombatCoverData_QCoverType(CombatCoverData* value)
 
 // @f4 0x141020780  game/ai/combat/CombatCoverUtilities.h:512
 namespace ns_CombatCoverLocation_QCoverType {
-enum COVER_TYPE { COVER_NONE = 0, COVER_LEDGE = 1, COVER_B = 2, COVER_C = 3, COVER_D = 4 };
+enum COVER_TYPE { COVER_NONE = 0, COVER_LEDGE = 1, COVER_CROUCH = 2, COVER_VERY_LOW = 3, COVER_LOW = 4 };
 
 struct CombatFlagsT
 {
@@ -653,8 +654,8 @@ COVER_TYPE CombatCoverLocation::QCoverType() const
     if (Flags.IsSet(1))
         return COVER_LEDGE;
     if (QLeanCover())
-        return COVER_C;
-    return QBlindCover() ? COVER_B : COVER_D;
+        return COVER_VERY_LOW;
+    return QBlindCover() ? COVER_CROUCH : COVER_LOW;
 }
 }   // namespace ns_CombatCoverLocation_QCoverType
 
@@ -692,10 +693,10 @@ struct MovementState {
 // The position to use for the current state.
 const NiPoint3* MovementState::CombatCoverLocation_QCurrentCoverLocation() const {
     switch (eActorStance) {
-    case 2:
-    case 3:
-    case 4:
-    case 5:
+    case STANCE_COVER_VERY_LOW:
+    case STANCE_COVER_LOW:
+    case STANCE_COVER_MID:
+    case STANCE_COVER_HIGH:
         return &AttackLocation;
     default:
         return &CoverLocation;

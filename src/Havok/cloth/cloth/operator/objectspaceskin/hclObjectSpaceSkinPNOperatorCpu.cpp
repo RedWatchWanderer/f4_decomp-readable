@@ -173,8 +173,6 @@ public:
                     hclBuffer const& bufferOut) const;
 };
 
-class hclBuffer;
-
 // src: PC_PDB_2019 0x141e895c0
 void hclObjectSpaceSkinPNOperator::executeCpu(
     hclTransformSet const& transformSetIn, hclBuffer const& bufferOut) const

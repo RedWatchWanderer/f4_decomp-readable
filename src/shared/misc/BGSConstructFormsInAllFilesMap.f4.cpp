@@ -2149,8 +2149,6 @@ public:
     NiPoint3 location;
 };
 
-class TESWorldSpace;
-
 class TESObjectCELL : public TESForm {
 public:
     int GetDataX() const;

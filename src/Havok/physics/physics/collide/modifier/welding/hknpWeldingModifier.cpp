@@ -538,7 +538,6 @@ template<class T0> class hknpGrid
 public:
     hkArray<T0,hkContainerHeapAllocator> m_entries;   // 0x0
 };
-class hknpSpaceSplitter;
 
 struct hkTimerEntry
 {

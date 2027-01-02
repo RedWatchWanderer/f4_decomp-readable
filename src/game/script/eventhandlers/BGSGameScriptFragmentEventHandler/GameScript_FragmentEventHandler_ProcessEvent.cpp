@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/MEM_CONTEXT.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 namespace REFREventCallbacks {
@@ -24,7 +25,6 @@ class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnMenuItemRunEventC;
 extern __declspec(thread) unsigned etMemContextS;
-enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
@@ -194,7 +194,7 @@ public:
 BSEventNotifyControl FragmentEventHandler::ProcessEvent(
     const TerminalMenuItemRunEvent &aEvt,
     BSTEventSource<TerminalMenuItemRunEvent> *) throw() {
-  AutoMemContext current(kScript, true, 0, 0);
+  AutoMemContext current(MC_VM_SYSTEM, true, 0, 0);
   BSFixedString objName, funcName;
   BSFixedString_ctor(&objName);
   BSFixedString_ctor(&funcName);

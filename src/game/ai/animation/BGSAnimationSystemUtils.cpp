@@ -579,7 +579,7 @@ public:
     void Deallocate(void *) const throw();
 };
 // src: reasoned 0x140f91b80
-enum IO_TASK_PRIORITY { IO_DUMMY };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 template <class T> class BSScrapArray;
 template <int N, class T> class BSTSmallArrayX;
 template <class T, int N> class BSTSmallArray;
@@ -3959,7 +3959,7 @@ public:
   bool AddSubGraphIdleManagerRoot(const BSFixedString &, bool,
                                   const SubgraphIdentifier &) throw();
 };
-enum IO_TASK_PRIORITY { priorityNormal };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 class BSBehaviorGraphSwapSingleton {
 public:
   bool InitializeSubGraph(BShkbAnimationGraph &, const BSFixedString &,

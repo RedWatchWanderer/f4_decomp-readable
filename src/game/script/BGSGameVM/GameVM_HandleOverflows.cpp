@@ -60,9 +60,9 @@ namespace BSScript {
     class ErrorLogger {
     public:
         enum Severity {
-            Info = 0,
-            Warning = 1,
-            Error = 2
+            ERR_INFO = 0,
+            ERR_WARNING = 1,
+            ERR_ERROR = 2
         };
 
         template <class T>
@@ -170,11 +170,11 @@ void GameVM::HandleOverflows() {
     if (bissueWarning) {
         const char* sstacks = bRunning ? (bSuspended ? "running and suspended" : "running") : "suspended";
         if (!bSuspended && !bRunning) {
-            kLogger.PostError("Out of stack memory, dumping stacks:", BSScript::ErrorLogger::Error);
+            kLogger.PostError("Out of stack memory, dumping stacks:", BSScript::ErrorLogger::ERR_ERROR);
         } else {
             HandleOverflowsMsgFn msgFn(sstacks);
             BSScript::Internal::CachedErrorMessageImpl<HandleOverflowsMsgFn> msg(msgFn);
-            kLogger.PostCachedError(msg, BSScript::ErrorLogger::Info);
+            kLogger.PostCachedError(msg, BSScript::ErrorLogger::ERR_INFO);
         }
         DumpRunningStacksToLog();
     }

@@ -479,8 +479,8 @@ namespace BSResource
     {
         enum RequestAction
         {
-            kAction_None = 0,
-            kAction_Queue = 1
+            RA_NONE = 0,
+            RA_LOAD = 1
         };
 
         ErrorCode RequestEntryAction(EntryBase* apEntry, RequestAction& arAction, unsigned int auiPriority) const;
@@ -679,9 +679,9 @@ namespace BSMaterialDB
         HandleEntry pendingEntry;
         HandleEntry readyEntry;
 
-        BSResource::EntryDBBaseUtil::RequestAction action = BSResource::EntryDBBaseUtil::kAction_None;
+        BSResource::EntryDBBaseUtil::RequestAction action = BSResource::EntryDBBaseUtil::RA_NONE;
         BSResource::ErrorCode err = pDB->entryDB.RequestEntryAction(pEntry, action, uiPriority);
-        if (action == BSResource::EntryDBBaseUtil::kAction_Queue)
+        if (action == BSResource::EntryDBBaseUtil::RA_LOAD)
             err = pDB->entryDB.QueueToStreamer(nullptr, pEntry, uiPriority, args);
 
         if (err == BSResource::kError_Busy)

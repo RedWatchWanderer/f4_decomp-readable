@@ -144,8 +144,6 @@ struct hkClassNameRegistry {
     virtual hkClass* getClassByName(void* arg);
 };
 
-class hkClass;
-
 struct hkMemoryAllocator {
     virtual void unk00();
     virtual void* blockAlloc(uint32_t key);

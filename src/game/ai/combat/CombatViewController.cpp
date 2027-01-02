@@ -479,7 +479,7 @@ class CombatController;
 struct CombatViewControllerGlance
 {
     char pad00[0x20];           // 0x00
-    CombatController* owner;                // 0x20  pCombatController
+    CombatController* pCombatController;                // 0x20  pCombatController
     char pad28[4];              // 0x28
     uint32_t Flags;             // 0x2c  Flags.Flags
     char pad30[4];              // 0x30
@@ -500,7 +500,7 @@ void CombatViewControllerGlance::Update()
         if (elapsed >= Timer_fTargetTime)
         {
             Flags |= 2;
-            CombatController_RemoveCombatObject(owner, this);
+            CombatController_RemoveCombatObject(pCombatController, this);
         }
         else
         {

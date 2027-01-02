@@ -134,8 +134,8 @@ public:
     };
     enum CoordinateType
     {
-        WORLD = 0,
-        LOCAL = 1,
+        MODEL_COORDINATES = 0,
+        WORLD_COORDINATES = 1,
     };
 
     // The records collected so far.  src: PDB 1.10.155

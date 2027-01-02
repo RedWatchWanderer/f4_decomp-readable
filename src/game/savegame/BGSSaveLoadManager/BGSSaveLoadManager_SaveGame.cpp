@@ -14,6 +14,7 @@
 #include "shared/BSTHashMapTraits.h"
 #include "shared/BSTScatterTableTraits.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "enums/SaveLoadMessageType.h"
 
 extern unsigned BSFixedString_QLength(const BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
@@ -37,7 +38,6 @@ public:
     static BSSaveDataSystemUtility& QInstance();
 };
 
-enum SaveLoadMessageType { SaveAttempted = 3, SavingDisallowed = 6 };
 
 class SaveLoadMessageTypeEvent {
 public:
@@ -133,7 +133,7 @@ public:
 
     void SendSaveLoadMessageEvent(SaveLoadMessageType message);
 
-    enum SAVEFILE_TYPE { DefaultBuffer, LargeBuffer };
+    enum SAVEFILE_TYPE { SAVEFILE_SCREENSHOT, SAVEFILE_LOAD };
     BGSSaveLoadFile* OpenSaveFile(const char* name, bool write, SAVEFILE_TYPE type, int device);
 
     bool SaveGame(const char*, int, unsigned, bool);
@@ -142,7 +142,7 @@ public:
 inline BGSSaveLoadFile* BGSSaveLoadManager::OpenSaveFile(const char* name, bool write, SAVEFILE_TYPE type, int device) {
     char path[260];
     GetFullPath(name, path, write);
-    unsigned bufferSize = type == LargeBuffer ? 0x200000 : 0x10000;
+    unsigned bufferSize = type == SAVEFILE_LOAD ? 0x200000 : 0x10000;
     if (write && _access(path, 0) != -1)
         DeleteFileA(path);
     BGSSaveLoadFile* file = BGSSaveLoadFile::CreateFileA(path, write, bufferSize);
@@ -164,7 +164,7 @@ bool BGSSaveLoadManager::SaveGame(const char* apFileName, int aiDeviceID, unsign
             GenerateSaveFileName(pgeneratedFileName, false, SAVEFILE_USER);
             apFileName = pgeneratedFileName;
         }
-        BGSSaveLoadFile* pfile = pSaveLoadFile ? pSaveLoadFile : OpenSaveFile(apFileName, true, DefaultBuffer, aiDeviceID);
+        BGSSaveLoadFile* pfile = pSaveLoadFile ? pSaveLoadFile : OpenSaveFile(apFileName, true, SAVEFILE_SCREENSHOT, aiDeviceID);
         if (SaveGameOnMemory(pfile, aiDeviceID, auiOutputStats, abCompress)) {
             if (pfile != pSaveLoadFile)
                 CloseSaveFile(pfile, true);
@@ -179,9 +179,9 @@ bool BGSSaveLoadManager::SaveGame(const char* apFileName, int aiDeviceID, unsign
                 ChangeDisplayPlayerID(QCurrentPlayerID());
             bHasSaveData = true;
         }
-        SendSaveLoadMessageEvent(SaveAttempted);
+        SendSaveLoadMessageEvent(EndSaveGame);
     } else if ((!apFileName || _strnicmp(apFileName, "Autosave", 8)) && !(uiQueuedTasks & 2)) {
-        SendSaveLoadMessageEvent(SavingDisallowed);
+        SendSaveLoadMessageEvent(CantSaveNow);
     }
     return saved;
 }

@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "NewOverloads.h"
 #include "Setting.h"
+#include "ACTOR_VALUE_MODIFIER.h"
 
 class ActorValueInfo;
 class TESObjectBOOK;
@@ -45,10 +46,6 @@ class SpellItem : public TESBoundObject, public TESFullName
 {
 };
 
-enum ACTOR_VALUE_MODIFIER
-{
-    ACTOR_VALUE_MODIFIER_PERMANENT = 0
-};
 
 class ActorValueOwner
 {
@@ -89,7 +86,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        ENTRY_POINT_MOD_BOOK_ACTOR_VALUE_BONUS = 5
+        ADJUST_BOOK_ACTOR_VALUE_BONUS = 5
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
@@ -175,8 +172,8 @@ bool TESObjectBOOK::Read(TESObjectREFR* apActionRef)
             if (TeachesSkill() && pinfo)
             {
                 float fdelta = 1.0f;
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_BOOK_ACTOR_VALUE_BONUS, pPlayer, &fdelta);
-                pPlayer->ModActorValue(ACTOR_VALUE_MODIFIER_PERMANENT, *pinfo, fdelta);
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ADJUST_BOOK_ACTOR_VALUE_BONUS, pPlayer, &fdelta);
+                pPlayer->ModActorValue(AVM_PERMANENT, *pinfo, fdelta);
                 SetDoesNotTeach();
                 AddChange(0x20);
                 btaught = true;

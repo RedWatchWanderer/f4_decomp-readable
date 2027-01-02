@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140411c00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -208,14 +209,6 @@ public:
 
 // src: PDB 1.10.155 (class, the nested class Stack and its members, the members, the size, 0x10)
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
-}
 
 bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiStackID);
 
@@ -568,10 +561,10 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
             InstanceDataGatherer kGatherer = { &kDataList };
             rItem.ForEachStack(kGatherer);
 
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::FER_CONTINUE; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::Continue; ++i)
                 eResult = kFunctor(rItem, BGSObjectInstance(rItem.pObject, kDataList.pData[i]));
-            if (eResult != BSContainer::FER_CONTINUE)
+            if (eResult != BSContainer::Continue)
                 break;
         }
     }

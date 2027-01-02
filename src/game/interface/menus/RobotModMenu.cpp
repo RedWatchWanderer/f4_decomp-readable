@@ -4440,8 +4440,6 @@ struct SegmentedArray;
 struct Arena;
 struct Node;
 
-struct Mod;
-
 struct Keyword
 {
     uint8_t pad0[0xc0];

@@ -31,6 +31,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "BSFixedString.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
 
 // src: PC_PDB_2019 0x140d70ba0 (function name, the parameters abFlag, abForceGreet and apTopicInfo, the locals spfurniture and spmount)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -823,8 +824,6 @@ struct PACKAGE_DATA
     unsigned short iPackageSpecificFlags;
 };
 
-class TESPackage;
-
 // src: PDB 1.10.155 (class, GetTESPackage; the size, 0x30)
 class ActorPackage
 {
@@ -867,8 +866,6 @@ public:
     uint8_t unknown048[0xe8 - 0x48];
 };
 
-class CombatController;
-
 // src: PDB 1.10.155 (class, base TESForm; the size, 0x68)
 class TESBoundObject : public TESForm
 {
@@ -894,11 +891,6 @@ enum DIALOGUE_SUBTYPE
     DST_MISC_GREETING = 0x76
 };
 
-// src: PDB 1.10.155 (enumeration ACTOR_ACTION_TYPE, the enumerator the code passes)
-enum ACTOR_ACTION_TYPE
-{
-    ACTOR_ACTION_OUTSIDE_DIALOGUE = 2
-};
 
 class BGSDialogueBranch;
 class BGSKeyword;

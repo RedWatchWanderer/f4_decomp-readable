@@ -1,12 +1,10 @@
 // Functions of bnet/TwitchConverter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426c4e50
 namespace bnet {
 class ElementNode;
-enum BNetError : unsigned __int64 {
-    BNET_OK = 0
-};
 }
 
 struct JsonStringView {
@@ -82,7 +80,7 @@ public:
 
 // src: PDB 1.10.155 0x1426c4e50
 TwitchAccountPtr bnet::TwitchConverter::CreateTwitchAccountData(const ElementNode& json, BNetError& errorCode, ErrorMessage& error) {
-    errorCode = BNET_OK;
+    errorCode = Success;
 
     const ElementNode* accountJson;
     if (bnet_ElementNode_GetNode(&json, "account", &accountJson) != 0) {

@@ -2735,7 +2735,7 @@ namespace BSScript {
 class TypeInfo {
 public:
     // The raw type codes.  src: reasoned (int 3 and bool 5, read from the code)
-    enum RawType { kNone = 0, kObject = 1, kString = 2, kInt = 3, kFloat = 4, kBool = 5 };
+    enum RawType { NONE = 0, OBJECT = 1, STRING = 2, INT = 3, FLOAT = 4, BOOL = 5 };
 
     // BSScript::TypeInfo::GetRawType  // src: modding community (Buffout 4 PDB)
     RawType BSScript_TypeInfo_GetRawType() const;
@@ -2770,7 +2770,7 @@ template <>
 bool TypeTraits<bool>::ExtractFromVariable(Variable& akVar, IVirtualMachine& vm)
 {
     bool result = false;
-    if (akVar.VarType.BSScript_TypeInfo_GetRawType() == TypeInfo::kBool) {
+    if (akVar.VarType.BSScript_TypeInfo_GetRawType() == TypeInfo::BOOL) {
         result = akVar.uiValue.p != 0;
     }
     return result;

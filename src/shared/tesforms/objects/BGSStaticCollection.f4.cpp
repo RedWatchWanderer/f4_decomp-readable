@@ -548,7 +548,7 @@ namespace ns_BGSStaticCollection_Build3D {
 // src: PC_PDB_2019 0x1402fe090 (function name, parameters, locals and the layouts of BGSStaticCollection and BSFadeNode)
 
 class NiNode;
-enum COL_LAYER { COL_LAYER_UNIDENTIFIED = 0 };
+enum COL_LAYER { L_UNIDENTIFIED = 0 };
 
 namespace BSContainer
 {

@@ -99,12 +99,6 @@ public:
 #include "OBJ_REFR.h"
 #include <intrin.h>
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
-};
 
 enum ACTOR_LIFE_STATE
 {
@@ -837,6 +831,7 @@ public:
 #include "Setting.h"
 #include <DirectXMath.h>
 #include "types/hknpCollisionQueryType.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // src: PDB 1.10.155 (the collision layers this function names)
 enum COL_LAYER
@@ -987,12 +982,12 @@ class bhkPickData
 public:
     enum COLLECTOR_TYPE
     {
-        COLLECTOR_ALL_HITS = 0,
-        COLLECTOR_CLOSEST = 3
+        ALL_HIT = 0,
+        INVALID = 3
     };
 
     bhkPickData(CFilter aFilter, const NiPoint3A& arFrom, const NiPoint3A& arTo)
-        : CustomCollideLayers(0), pnpCollector(0), eCollectorType(COLLECTOR_CLOSEST), IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false)
+        : CustomCollideLayers(0), pnpCollector(0), eCollectorType(INVALID), IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false)
     {
         npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.uiFilter;
         SetStartEnd(arFrom, arTo);
@@ -1207,7 +1202,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
             pd.npCastQuery.m_flags = 4;
             hknpAllHitsCollector collector;
             pd.pnpCollector = &collector;
-            pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
+            pd.eCollectorType = bhkPickData::ALL_HIT;
             if (eFXColliderLayer == MAXLAYERSIZE)
             {
                 // Q14: the filter singleton read before the name is built

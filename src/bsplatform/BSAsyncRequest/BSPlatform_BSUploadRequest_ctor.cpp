@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "enums/BSPlatform_BNetResult.h"
 
 extern const unsigned char BSPlatform_BSAsyncRequestBase_vftable[];
 extern const unsigned char BSPlatform_BSAsyncRequest_vftable[];
@@ -7,9 +8,6 @@ extern const unsigned char BSPlatform_BSUploadRequest_vftable[];
 extern "C" void bnet_AsyncOperationProxy_ctor(void* aDest, void* aSrc);
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks(void);
 
-namespace BSPlatform {
-enum BNetResult { eNone };
-}
 
 struct AsyncRequest;
 

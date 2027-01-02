@@ -1608,8 +1608,8 @@ struct TextureHeader {
     uint16_t width;
     uint8_t mipCount;
     uint8_t format;
-    uint8_t flagsLo;
-    uint8_t flagsHi;
+    uint8_t uiFlags;
+    uint8_t uiTilemode;
 };
 void GetMipSizes(uint32_t* sizes, const TextureHeader& header);
 }
@@ -1628,8 +1628,8 @@ void BSGraphics::UnregisterD3DTexture(ID3D11Texture2D* apTexture)
     header.height = (uint16_t)desc.Height;
     uint8_t mipCount = (uint8_t)desc.MipLevels;
     header.mipCount = mipCount;
-    header.flagsLo = 0;
-    header.flagsHi = 0;
+    header.uiFlags = 0;
+    header.uiTilemode = 0;
     header.format = (uint8_t)desc.Format;
     uint32_t uimipSizes[20];
     GetMipSizes(uimipSizes, header);
@@ -1714,7 +1714,6 @@ struct Renderer {
   void Unlock();
 };
 } // namespace BSGraphics
-class BSD3DResourceCreator;
 struct RendererData {
   void *pShadowState;
   BSD3DResourceCreator *D3DResourceCreator;

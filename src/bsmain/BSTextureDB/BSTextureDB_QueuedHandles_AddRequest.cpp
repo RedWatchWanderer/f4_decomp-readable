@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/BSResource_ErrorCode.h"
 
 namespace BSResource {
 struct ID {
@@ -11,7 +12,6 @@ namespace SDirectory2 {
 class Cursor;
 }
 using SDirectory2::Cursor;
-enum ErrorCode { Success, NotFound, Busy = 6 };
 struct EntryBase;
 } // namespace BSResource
 using namespace BSResource;
@@ -158,7 +158,7 @@ static __forceinline ErrorCode requestEntry(const ID &arID, Handle &handle,
                                             const TextureArgs &args,
                                             unsigned requestPriority,
                                             bool abAllowSearch) {
-  ErrorCode result = NotFound;
+  ErrorCode result = EC_NOT_EXIST;
   EntryDBBase &db = BSTSingletonSDMBase_pinstanceS_BSTextureDB->base;
   EntryBase *entry;
   if (abAllowSearch)
@@ -181,7 +181,7 @@ static __forceinline ErrorCode requestEntry(const ID &arID, Handle &handle,
     handle.reset(entry);
     if (action == QueueToStreamer)
       result = BSResource_EntryDBBase_QueueToStreamer_BSTextureDB(db.utility, 0, entry, requestPriority, args);
-    if (result == Busy)
+    if (result == EC_BUSY)
       BSResource_IEntryDB_QRequestQueuedCB_instance();
   }
   return result;
@@ -194,7 +194,7 @@ void QueuedHandles::AddRequest(const ID &arID, bool abAllowSearch,
   Handle handle;
   ErrorCode result = BSTextureDB_StreamerRequest_ID(handle, arID, abIsSRGB, auiLoadLevel,
                                    priority, aAllowDegrade);
-  if (result == NotFound) {
+  if (result == EC_NOT_EXIST) {
     TextureArgs args;
     unsigned extension = arID.uiExt;
     // The singleton owns these IDs independently of the request arguments.
@@ -209,10 +209,10 @@ void QueuedHandles::AddRequest(const ID &arID, bool abAllowSearch,
     result = requestEntry(arID, handle, args, priority, abAllowSearch);
   }
   switch (result) {
-  case Success:
+  case EC_NONE:
     Add(static_cast<Handle &&>(handle), false, BSFixedString());
     break;
-  case Busy:
+  case EC_BUSY:
     Add(static_cast<Handle &&>(handle), true, BSFixedString());
     break;
   }

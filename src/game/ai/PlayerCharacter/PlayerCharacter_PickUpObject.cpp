@@ -10,6 +10,7 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/EXTRA_FLAGS_ENUM.h"
 #include "enums/OBJECT_ACTION.h"
+#include "enums/AQUIRE_TYPE.h"
 class ExtraDataList;
 class TESObjectCELL;
 class TESNPC : public TESForm {};
@@ -156,7 +157,6 @@ public:
         }
     }
 };
-enum AQUIRE_TYPE { kSteal = 1, kPickup = 4 };
 namespace ItemSteal {
 struct Event {
     int uiNumStolen;
@@ -277,13 +277,13 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
             else if (spContainerOwner.ptr)
                 Actor_StealAlarm(this, spContainerOwner.ptr, &objInstance, aiCount, 0, pownership, true);
             ExtraDataList_SetOwnership(apObjREFR->spExtraList.pPtr, pownership, false);
-            PlayerCharacter_AddPlayerAddItemEvent(this, object, pownership, 0, kSteal);
+            PlayerCharacter_AddPlayerAddItemEvent(this, object, pownership, 0, AQUIRE_TYPE_STEAL);
             ItemSteal::Event event = {aiCount};
             BSTEventSource_ItemSteal_Event_Notify(&ItemSteal_QEventSource(), event);
         } else {
             ExtraDataList_RemoveOwnership(apObjREFR->spExtraList.pPtr);
             unsigned value = TESValueForm_GetFormValue(object, 0);
-            BGSAddToPlayerInventoryEvent event(0, TESObjectREFR_GetCurrentLocation(this), 0, object, kPickup, value);
+            BGSAddToPlayerInventoryEvent event(0, TESObjectREFR_GetCurrentLocation(this), 0, object, AQUIRE_TYPE_PICKUP, value);
             BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSAddToPlayerInventoryEvent_uiIndex, &event);
         }
         bool bfeatureditem = apObjREFR->HasKeyword(FeaturedItem_DO_pForm, 0);

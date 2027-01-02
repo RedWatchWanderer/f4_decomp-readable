@@ -3116,8 +3116,6 @@ struct Lookup50 {
     uint8_t flags58;
 };
 
-class BGSLightingTemplate;
-
 float BGSLightingTemplate_GetDataFogFarPlane(BGSLightingTemplate* obj);
 
 // Returns the lookup value; when the entry is flagged, the alternate
@@ -19015,8 +19013,6 @@ struct NiTimeController {
     uint8_t unk00[0x90];
     struct NiAVObject* targetObject;
 };
-
-class NiObjectNET;
 
 struct CollisionObject {
     uint8_t unk00[0x20];

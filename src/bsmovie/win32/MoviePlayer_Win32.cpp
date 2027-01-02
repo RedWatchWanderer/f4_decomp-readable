@@ -244,7 +244,7 @@ public:
     BinkData* pBink;             // +0x08
     BINKTEXTURESET* pTextureSet;     // +0x10
     char m_pad18[0x0c];
-    float m_fScale;                    // +0x24
+    float fScale;                    // +0x24
     float fXCoordOffset;                  // +0x28
     float fYCoordOffset;                  // +0x2c
     int ePlayingState;                  // +0x30
@@ -258,16 +258,16 @@ bool Movie::LoadBink(PlaybackSettings const& arSettings)
             return false;
     }
 
-    this->m_fScale = pMoviePlayer->CalculateScale(
+    this->fScale = pMoviePlayer->CalculateScale(
         this->pBink->Width, this->pBink->Height, arSettings.m_bFullscreen);
     this->fXCoordOffset = pMoviePlayer->CalculateXOffset(
-        this->m_fScale, this->pBink->Width, arSettings.m_bFullscreen);
+        this->fScale, this->pBink->Width, arSettings.m_bFullscreen);
     this->fYCoordOffset = pMoviePlayer->CalculateYOffset(
-        this->m_fScale, this->pBink->Height, arSettings.m_bFullscreen);
+        this->fScale, this->pBink->Height, arSettings.m_bFullscreen);
 
     this->pTextureSet = Open_RAD_3D_image_pow2(
         this->pBink->Width, this->pBink->Height, 4, 0x100,
-        this->m_fScale, this->fXCoordOffset, this->fYCoordOffset);
+        this->fScale, this->fXCoordOffset, this->fYCoordOffset);
 
     if (this->pTextureSet == 0)
     {

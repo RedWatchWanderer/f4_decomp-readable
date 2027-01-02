@@ -8,6 +8,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <intrin.h>
 #include <new>
+#include "enums/BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x142799b60 (function name, parameter and local names)
 
@@ -20,14 +21,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-namespace BSContainer
-{
-    enum ForEachResult : int
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
 
 struct MemoryContextScope
 {
@@ -366,7 +359,7 @@ bool BSScript::LinkerProcessor::Process(const BSFixedString& asName)
         FSIter kend(!pToCheck->size ? 0 : static_cast<BSFixedString*>(pToCheck->data) + pToCheck->size);
         for (; kit != kend; ++kit)
         {
-            if (kfunctor(*kit) != BSContainer::kContinue)
+            if (kfunctor(*kit) != BSContainer::Continue)
                 break;
         }
     }

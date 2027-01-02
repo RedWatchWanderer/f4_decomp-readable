@@ -1538,7 +1538,7 @@ public:
     struct TriggerShape {
         hknpBodyId m_bodyId;
         hkUint32 m_shapeKey;
-        hkBool m_seen;  // src: reasoned
+        hkBool m_isOverlapping;  // src: reasoned
         bool operator==(const TriggerShape& o) const
         {
             return m_bodyId.m_serialAndIndex == o.m_bodyId.m_serialAndIndex && m_shapeKey == o.m_shapeKey;
@@ -1565,20 +1565,20 @@ public:
 void hknpCharacterProxyInternals::updateOverlappingTriggers(const hkLocalArray<hknpCharacterProxy::TriggerShape>& triggersSeen)
 {
     for (int i = 0; i < m_overlappingTriggers.getSize(); i++)
-        m_overlappingTriggers[i].m_seen = false;
+        m_overlappingTriggers[i].m_isOverlapping = false;
 
     for (int i = 0; i < triggersSeen.getSize(); i++) {
         const TriggerShape& t = triggersSeen[i];
         int idx = m_overlappingTriggers.indexOf(t);
         if (idx == -1) {
-            if (t.m_seen) {
+            if (t.m_isOverlapping) {
                 fireTriggerVolumeInteraction(t.m_bodyId, t.m_shapeKey, hknpTriggerEvent::STATUS_ENTERED);
                 m_overlappingTriggers.pushBack(t);
                 continue;
             }
             fireTriggerVolumeInteraction(t.m_bodyId, t.m_shapeKey, hknpTriggerEvent::STATUS_ENTERED);
-        } else if (t.m_seen) {
-            m_overlappingTriggers[idx].m_seen = true;
+        } else if (t.m_isOverlapping) {
+            m_overlappingTriggers[idx].m_isOverlapping = true;
             continue;
         } else {
             m_overlappingTriggers.removeAt(idx);
@@ -1588,7 +1588,7 @@ void hknpCharacterProxyInternals::updateOverlappingTriggers(const hkLocalArray<h
 
     for (int i = m_overlappingTriggers.getSize() - 1; i >= 0; i--) {
         const TriggerShape& ts = m_overlappingTriggers[i];
-        if (!ts.m_seen) {
+        if (!ts.m_isOverlapping) {
             fireTriggerVolumeInteraction(ts.m_bodyId, ts.m_shapeKey, hknpTriggerEvent::STATUS_EXITED);
             m_overlappingTriggers.removeAt(i);
         }
@@ -1611,7 +1611,7 @@ struct hknpCharacterProxy
     {
         int m_bodyId;
         int m_shapeKey;
-        hkBool m_seenThisStep;
+        hkBool m_isOverlapping;
 
         bool operator==(const TriggerShape& o) const { return m_bodyId == o.m_bodyId && m_shapeKey == o.m_shapeKey; }
     };
@@ -1655,7 +1655,7 @@ struct hknpCharacterProxyInternals
 void hknpCharacterProxyInternals::updateTriggersSeen(const QueryCollector* collector, float maxFraction, hkLocalArray<hknpCharacterProxy::TriggerShape>& triggersSeen)
 {
     for (int i = 0; i < triggersSeen.getSize(); i++) {
-        triggersSeen[i].m_seenThisStep = false;
+        triggersSeen[i].m_isOverlapping = false;
     }
 
     for (int i = 0; i < collector->m_triggerHits.getSize(); i++) {
@@ -1663,7 +1663,7 @@ void hknpCharacterProxyInternals::updateTriggersSeen(const QueryCollector* colle
         if (hit.m_fraction <= maxFraction) {
             int index = triggersSeen.indexOf(hit.m_trigger);
             if (index != -1) {
-                triggersSeen[index].m_seenThisStep = true;
+                triggersSeen[index].m_isOverlapping = true;
             } else {
                 triggersSeen.pushBack(hit.m_trigger);
             }

@@ -421,8 +421,8 @@ struct TESTrapHitEvent : public TESTriggerEvent
 {
     enum TrapHitEventType
     {
-        kStart = 0,
-        kStop = 1
+        TRAP_HIT_START = 0,
+        TRAP_HIT_END = 1
     };
 
     TrapHitEventType eEventType;    // +0x10
@@ -648,14 +648,14 @@ BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(const TESTrapHi
         uint64_t hobjHandle = rHandlePolicy.GetHandleForObject(arEvt.spTriggerRef->cFormType, arEvt.spTriggerRef);
         switch (arEvt.eEventType)
         {
-        case TESTrapHitEvent::kStart:
+        case TESTrapHitEvent::TRAP_HIT_START:
             {
                 TrapHitStartLambda kSendArgs(this, arEvt);
                 ScrapFilterFunction kNoFilter;
                 rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnTrapHitStartEventC, kSendArgs, kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
             }
             break;
-        case TESTrapHitEvent::kStop:
+        case TESTrapHitEvent::TRAP_HIT_END:
             {
                 ScrapFilterFunction kNoFilter;
                 rGameVM.SendEventToObjectAndRelated(hobjHandle, sOnTrapHitStopEventC, SingleObjectRefrHandleArgument(arEvt.spActionRef, *pVM.pObject), kNoFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor>());

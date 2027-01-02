@@ -20906,8 +20906,6 @@ public:
 class TESBoundObject;
 
 
-class TESBoundObject;
-
 class TESForm
 {
 public:
@@ -21351,8 +21349,6 @@ public:
 
 class TESBoundObject;
 
-
-class TESBoundObject;
 
 class TESForm
 {

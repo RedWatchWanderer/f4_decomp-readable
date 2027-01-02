@@ -1563,7 +1563,6 @@ void* NavMeshSearchFitSphere_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_NavMeshSearchFitSphere_scalar_deleting_dtor
 
 // @f4 0x140787b70  bscore/BSTArray.inl:584
-struct BSFastNavmeshTriLocation;
 template unsigned int BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::Add(AStarNode<BSFastNavmeshTriLocation, void*>* const&);
 
 // @f4 0x140787bf0  bscore/BSTArray.inl:584
@@ -1600,7 +1599,6 @@ uint32_t BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(Array* arra
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add
 
 // @f4 0x140787f80  bscore/BSTArray.inl:731
-struct BSFastNavmeshTriLocation;
 template unsigned int BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::AddUninitialized();
 
 // @f4 0x140787fc0  bscore/BSTArray.inl:731
@@ -1651,7 +1649,6 @@ AStarNode_BSFastNavmeshTriLocation_void_ptr* BSTObjectArena_Allocate_NavMeshSear
 }   // namespace ns_BSTObjectArena_Allocate_NavMeshSearchFitSphere_2
 
 // @f4 0x140788460  bscore/BSTArray.inl:1188
-struct BSFastNavmeshTriLocation;
 template void BSTArray<AStarNode<BSFastNavmeshTriLocation, void*>*, BSTSmallArrayHeapAllocator<24>>::Clear(bool);
 
 // @f4 0x1407884a0  bscore/BSTArray.inl:1188

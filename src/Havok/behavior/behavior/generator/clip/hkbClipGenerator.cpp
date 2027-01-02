@@ -1185,7 +1185,6 @@ public:
     hkBool m_hasOutputBinding;   // 0x24
     hkBool m_initializedOffsets;   // 0x25
 };
-struct hkbNodeInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -1229,7 +1228,6 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-class hkbGeneratorSyncInfo;
 class hkbClipTriggerArray : public hkReferencedObject
 {
 public:
@@ -1249,7 +1247,6 @@ public:
     hkBool m_acyclic;   // 0x19
     hkBool m_isAnnotation;   // 0x1a
 };
-class hkSemaphore;
 class hkaAnimatedReferenceFrame : public hkReferencedObject
 {
 public:
@@ -1310,8 +1307,6 @@ public:
     hkArray<short,hkContainerHeapAllocator> m_partitionIndices;   // 0x40
     hkEnum<hkaAnimationBinding::BlendHint,signed char> m_blendHint;   // 0x50
 };
-class hkaAnimationControlListener;
-class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData : public hkReferencedObject
 {
 public:

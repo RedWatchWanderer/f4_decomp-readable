@@ -1801,8 +1801,6 @@ struct BGSBaseAlias
     uint8_t flags;
 };
 
-class TESQuest;
-
 struct BGSScene
 {
     uint8_t pad0[0xa8];

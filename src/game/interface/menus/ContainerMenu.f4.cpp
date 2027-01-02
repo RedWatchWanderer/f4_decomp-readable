@@ -364,8 +364,8 @@ struct ContainerMenu {
     uint8_t unk5C[0x11c];
     BSGFxShaderFXTarget* pContainerList_mc__Myptr;
     uint8_t unk180[0x260];
-    ItemSet playerItems;
-    ItemSet containerItems;
+    ItemSet PartialPlayerUpdateList;
+    ItemSet PartialContainerUpdateList;
     uint32_t eMode;
     uint8_t unk414[0x14];
     BSPointerHandle_TESObjectREFR hContainerRef;
@@ -597,10 +597,10 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             if (value == hPlayer.iBits || value == menu->hContainerRef.iBits) {
                 void* item = data->item;
                 if (item) {
-                    if (value == hPlayer.iBits && !Contains(&menu->playerItems, item))
-                        Insert(&menu->playerItems, item);
-                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->containerItems, item))
-                        Insert(&menu->containerItems, item);
+                    if (value == hPlayer.iBits && !Contains(&menu->PartialPlayerUpdateList, item))
+                        Insert(&menu->PartialPlayerUpdateList, item);
+                    else if (value == menu->hContainerRef.iBits && !Contains(&menu->PartialContainerUpdateList, item))
+                        Insert(&menu->PartialContainerUpdateList, item);
                 } else {
                     SetVisible(menu, value == menu->hContainerRef.iBits);
                     menu->MenuObj.Invoke("InvalidateLists", 0, 0, 0);

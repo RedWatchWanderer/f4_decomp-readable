@@ -33,6 +33,7 @@ class TESBoundObject;
 // src: PC_PDB_2019 class layouts and virtual calls through the primary bases.
 
 #include "BSHandleRefObject.h"
+#include "enums/BSVisit_BSVisitControl.h"
 
 
 class TESBoundObject : public TESForm
@@ -333,10 +334,6 @@ class BSUtilities
 
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    kVisitContinue
-};
 BSVisitControl TraverseScenegraphAVObjects(NiAVObject* pkObject, void* kFunctor);
 } // namespace BSVisit
 

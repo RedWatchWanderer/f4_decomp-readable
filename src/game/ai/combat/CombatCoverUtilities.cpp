@@ -8974,7 +8974,7 @@ public:
     virtual bool DoWriteNumericID(uint32_t value) throw();
 };
 
-// Writes the id of the entry's target (zero when it has none) and then its count.
+// Writes the id of the navmesh (zero when there is none) and then the number of the triangle.
 bool BSPathingStreamWrite_Write_BSNavmeshTriHandle(BSPathingStreamWrite* writer, const BSNavmeshTriHandle* arVal)
 {
     BSNavmeshInfo* target = arVal->pNavMeshInfo;

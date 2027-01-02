@@ -732,9 +732,9 @@ public:
 	RefArray lMultiBoundRoomList;
 	RefArray m_kAlwaysRenderChildren;
 	NiRefObject* spPortalNodeRoot;
-	RefArray array78;
-	RefArray array90;
-	RefArray arrayA8;
+	RefArray kAttachAlwaysRenderQueue;
+	RefArray kDetachAlwaysRenderQueue;
+	RefArray kUnboundNodes;
 	uint32_t uiWorldID;
 };
 
@@ -750,9 +750,9 @@ BSPortalGraph::~BSPortalGraph() throw()
 		ReleaseRef(ref);
 	}
 	uiWorldID = 0;
-	BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&arrayA8);
-	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&array90);
-	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&array78);
+	BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_dtor(&kUnboundNodes);
+	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&kDetachAlwaysRenderQueue);
+	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&kAttachAlwaysRenderQueue);
 	ReleaseRef(spPortalNodeRoot);
 	BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&m_kAlwaysRenderChildren);
 	BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(&lMultiBoundRoomList);

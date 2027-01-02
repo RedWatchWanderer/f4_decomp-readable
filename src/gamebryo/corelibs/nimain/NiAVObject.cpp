@@ -914,7 +914,7 @@ struct NiAVObject
     typedef void (*UpdateTransformMethod)(NiAVObject*, NiUpdateData&);
     typedef void (*UpdateBoundsMethod)(NiAVObject*);
     const void* const* methods;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     const void* name;
     NiTimeController* controllers;
     NiExtraDataContainer* extraData;

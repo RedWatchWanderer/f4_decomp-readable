@@ -2050,7 +2050,6 @@ namespace hkBlockStreamBase {
 		int m_numElements;
 	};
 }
-class hknpDeactivationManager;
 struct hknpIslandIdDiscriminant
 {
 };
@@ -4362,8 +4361,6 @@ public:
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
 };
-
-class hknpSolverData;
 
 class hknpWorld
 {
@@ -9313,8 +9310,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery;
-
 // src: PDB 1.10.155 (struct hknpShapeCastQuery: base hknpCollisionQuery, m_shape 0x20, m_ray 0x30, m_accuracy 0x60, m_startTolerance 0x64, m_hitTolerance 0x68 and m_body 0x70, the size 0x80, the gaps named by their offset)
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -13078,14 +13073,14 @@ struct PostSolveSignal
 struct hknpWorldSignals
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
-	Member18_Object k18;
-	Member20_Object k20;
-	Member28_Object k28;
+	Member8_Object m_worldShifted;
+	Member10_Object m_bodyBufferFull;
+	Member18_Object m_bodyBufferChanged;
+	Member20_Object m_bodyCreated;
+	Member28_Object m_bodyAdded;
 	BodyRemovedSignal m_bodyRemoved;
-	Member38_Object k38;
-	Member40_Object k40;
+	Member38_Object m_bodyDestroyed;
+	Member40_Object m_motionBufferFull;
 	MotionBufferChangedSignal m_motionBufferChanged;
 	MotionCreatedSignal m_motionCreated;
 	MotionDestroyedSignal m_motionDestroyed;
@@ -13132,14 +13127,14 @@ void hknpWorldSignals_dtor(hknpWorldSignals* apThis)
 	hkSignal_destroy(&apThis->m_motionDestroyed);
 	hkSignal_destroy(&apThis->m_motionCreated);
 	hkSignal_destroy(&apThis->m_motionBufferChanged);
-	hkSignal_destroy(&apThis->k40);
-	hkSignal_destroy(&apThis->k38);
+	hkSignal_destroy(&apThis->m_motionBufferFull);
+	hkSignal_destroy(&apThis->m_bodyDestroyed);
 	hkSignal_destroy(&apThis->m_bodyRemoved);
-	hkSignal_destroy(&apThis->k28);
-	hkSignal_destroy(&apThis->k20);
-	hkSignal_destroy(&apThis->k18);
-	hkSignal_destroy(&apThis->k10);
-	hkSignal_destroy(&apThis->k8);
+	hkSignal_destroy(&apThis->m_bodyAdded);
+	hkSignal_destroy(&apThis->m_bodyCreated);
+	hkSignal_destroy(&apThis->m_bodyBufferChanged);
+	hkSignal_destroy(&apThis->m_bodyBufferFull);
+	hkSignal_destroy(&apThis->m_worldShifted);
 	hkSignal_destroy(apThis);
 }
 }   // namespace ns_hknpWorldSignals_dtor

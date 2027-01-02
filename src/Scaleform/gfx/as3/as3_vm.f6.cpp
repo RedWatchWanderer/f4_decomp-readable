@@ -1190,8 +1190,6 @@ namespace Scaleform
             virtual void UpdateVariable() = 0;
         };
 
-        class AvmDisplayObjContainerBase;
-
         namespace AS3
         {
             template <int Id>
@@ -2196,8 +2194,6 @@ namespace Scaleform
             virtual bool UpdateTextFromVariable() = 0;
             virtual void UpdateVariable() = 0;
         };
-
-        class AvmDisplayObjContainerBase;
 
         namespace AS3
         {

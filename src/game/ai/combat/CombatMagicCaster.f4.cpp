@@ -1296,8 +1296,6 @@ public:
     BSTArrayBase base;
 };
 
-class CombatBehaviorThread;
-
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 

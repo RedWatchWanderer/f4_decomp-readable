@@ -18,6 +18,8 @@
 #include <xmmintrin.h>
 #include "shared/HandleManager.h"
 #include "ENUM_FORM_ID.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/MEM_CONTEXT.h"
 
 class Actor;
 class AIProcess;
@@ -974,7 +976,6 @@ public:
     void QueueAddFollower(ActorHandle ahLeader, ActorHandle ahFollower, float afRadius);
 };
 
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
 enum DIALOGUE_SUBTYPE { DST_MISC_TIME_TO_GO = 0x56 };
 class BGSStoryTeller;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;                // BGSStoryTeller::pInstanceS
@@ -985,7 +986,6 @@ public:
     TESTopicInfo* GetRunningQuestTopicInfo(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget, TESTopic* apTopic, BGSDialogueBranch* apBranch, BGSKeyword* apKeyword);
 };
 
-enum MEM_CONTEXT { MC_PATHING = 0x4a };              // the memory context of path requests
 
 // Puts the thread's allocations into a memory context for a scope
 struct AutoMemContext
@@ -1199,7 +1199,7 @@ namespace
     void BuildPathRequest(Actor& arActor, Actor* apTarget, const NiPoint3A& arLocation, const NiPoint3A& arToTarget, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace,
         float afRadius, bool abFaceTarget, bool abFacePoint, bool abUseHeading, PathingRequestPtr& arspRequest)
     {
-        AutoMemContext memContext(MC_PATHING);
+        AutoMemContext memContext(MC_NM_PATH);
         arspRequest = new PathingRequest;
         // aim a little in front of the point, on the actor's side
         NiPoint3A kOffset = -arToTarget;
@@ -1854,7 +1854,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
 
                         bool bPathing;
                         {
-                            AutoMemContext memContext(MC_PATHING);
+                            AutoMemContext memContext(MC_NM_PATH);
                             ClearTargetNotFollowingPathData();
                             PathingRequestPtr sppathRequest;
                             BuildPathRequest(*ractor, pTargetMover, theirGoal, meToTarget, ptargetCell, ptargetWorld,
@@ -1887,7 +1887,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
                 // not beside a leader: a path to the target itself
                 if (!BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse) && BGSAIOperationsMeter::QInstance()->CheckAndLogPermissionForPathing())
                 {
-                    AutoMemContext memContext(MC_PATHING);
+                    AutoMemContext memContext(MC_NM_PATH);
                     PathingRequestPtr sprequest(new PathingRequest);
                     ractor->BuildRequest(sprequest, targetloc, sptarget->GetParentCell(), sptarget->GetWorldSpace(), fRadius, 0, false);
                     if (pTargetMover)
@@ -2005,7 +2005,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         if (bWarnToLeave && pPlayer->QWarnToLeave() && spTargetActor && ractor->IsPathingComplete()
             && (spTargetActor != pPlayer || ractor->RequestLOS(pPlayer, DETECTION_PRIORITY_NORMAL)))
         {
-            TESTopicInfo* ptopicinfo = BGSStoryTeller::QInstance()->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_TIME_TO_GO, ractor, spTargetActor, 0, 0, 0);
+            TESTopicInfo* ptopicinfo = BGSStoryTeller::QInstance()->GetRunningQuestTopicInfo(DT_MISCELLANEOUS, DST_MISC_TIME_TO_GO, ractor, spTargetActor, 0, 0, 0);
             ractor->hGreetTarget = GetHandle(spTargetActor);
             if ((ptopicinfo || pproc->GetGreetingFlag()) && !BSRandom::Int(0, 4))
             {

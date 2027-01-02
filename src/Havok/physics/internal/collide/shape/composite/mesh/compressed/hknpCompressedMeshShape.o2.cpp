@@ -3626,14 +3626,12 @@ struct hknpCollisionQueryContext
 	hknpTriangleShape* m_targetTriangle;
 	unsigned int m_externallyAllocatedTriangles;
 };
-class hknpShapeTagCodec;
 struct hknpCollisionQuery
 {
 	hkPadSpu<hknpCollisionFilter *> m_filter;
 	hknpQueryFilterData m_filterData;
 	unsigned char m_levelOfDetail;
 };
-struct hknpShapeCastQuery;
 struct hknpShapeQueryInfo
 {
 	hkPadSpu<hknpBody const *> m_body;
@@ -3648,7 +3646,6 @@ struct hknpShapeQueryInfo
 	hkVector4f m_shapeScale;
 	hkVector4f m_shapeScaleOffset;
 };
-class hknpCollisionQueryCollector;
 inline void hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>::Decoder::initialize(const hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int,unsigned __int64,11,21>,hknpCompressedMeshShapeTreeDataRun>* mesh)
 {
     m_mesh = mesh;

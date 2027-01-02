@@ -313,7 +313,7 @@ struct BSRayCastPathRequest {
     void* spInitialPathRequest;
     BSPathingLocation StartLocation;
     BSPathingLocation GoalLocation;
-    HeapArray PathNodeArray;
+    HeapArray Edges;
 };
 
 extern "C" int BSPathManager_QInstance_local_static_guard;
@@ -395,8 +395,8 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         rayCastRequest.spInitialPathRequest = 0;
         BSPathingLocation_ctor(&rayCastRequest.StartLocation);
         BSPathingLocation_ctor(&rayCastRequest.GoalLocation);
-        BSTArrayHeapAllocator_ctor(&rayCastRequest.PathNodeArray);
-        BSTArrayBase_ctor(&rayCastRequest.PathNodeArray.size);
+        BSTArrayHeapAllocator_ctor(&rayCastRequest.Edges);
+        BSTArrayBase_ctor(&rayCastRequest.Edges.size);
         BSPathingLocation_operator_assign(&rayCastRequest.StartLocation, (void*)&arStart);
         BSPathingLocation_operator_assign(&rayCastRequest.GoalLocation, (void*)&arEnd);
         void* req = this->spRequest;
@@ -416,13 +416,13 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
             }
         }
         CombatRayCastPath_BuildPath_BSRayCastPathRequest(this, &rayCastRequest);
-        if (rayCastRequest.PathNodeArray.data != 0)
+        if (rayCastRequest.Edges.data != 0)
         {
-            BSTArrayHeapAllocator_Deallocate(&rayCastRequest.PathNodeArray);
-            rayCastRequest.PathNodeArray.size = 0;
+            BSTArrayHeapAllocator_Deallocate(&rayCastRequest.Edges);
+            rayCastRequest.Edges.size = 0;
         }
-        BSTArrayBase_dtor(&rayCastRequest.PathNodeArray.size);
-        BSTArrayHeapAllocator_dtor(&rayCastRequest.PathNodeArray);
+        BSTArrayBase_dtor(&rayCastRequest.Edges.size);
+        BSTArrayHeapAllocator_dtor(&rayCastRequest.Edges);
         BSPathingLocation_dtor(&rayCastRequest.GoalLocation);
         BSPathingLocation_dtor(&rayCastRequest.StartLocation);
         BSPathingRequest* lastPtr = (BSPathingRequest*)rayCastRequest.spInitialPathRequest;
@@ -3149,7 +3149,7 @@ struct CombatPathBuilderOpen
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    CombatRayCastPath sub;
+    CombatRayCastPath RayCastPath;
     void ValidateStart(void* arg);
 };
 
@@ -3193,7 +3193,7 @@ void CombatPathBuilderOpen::ValidateStart(void* arg)
 
         if (CombatPathBuilder_FindCloseEdges(this, &field18, fCombatPathingStartRayCastPathDistance_uValue_str, &edgeArray))
         {
-            bool ok = CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation(&sub, &field18, &edgeArray);
+            bool ok = CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation(&RayCastPath, &field18, &edgeArray);
             eState = ok ? 1 : 3;
         }
         else
@@ -3210,7 +3210,7 @@ void CombatPathBuilderOpen::ValidateStart(void* arg)
         return;
     }
 
-    if (!CombatRayCastPath_GetResult(&sub, &field18))
+    if (!CombatRayCastPath_GetResult(&RayCastPath, &field18))
         eState = 5;
 }
 }   // namespace ns_CombatPathBuilderOpen_ValidateStart
@@ -4374,7 +4374,7 @@ struct BSFastNavmeshEdgeHandle;
 
 // The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1
+    EIT_INVALID = -1
 };
 
 // A navmesh of one cell.  src: RTTI
@@ -4483,7 +4483,7 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
             if (!bres) {
                 break;
             }
-            if (edgeType != EDGE_EXTRA_INFO_NONE) {
+            if (edgeType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);
@@ -6425,7 +6425,7 @@ public:
     BSPathingLocation StartLocation;
     BSPathingLocation EndLocation;
     int32_t eResult;
-    PathNodeArray PathNodes;
+    PathNodeArray PathNodeArray;
 };
 
 // src: PC_PDB_2019 0x1411ea940
@@ -6434,7 +6434,7 @@ CombatRayCastPath::CombatRayCastPath()
     , StartLocation()
     , EndLocation()
     , eResult(1)
-    , PathNodes() {
+    , PathNodeArray() {
 }
 }   // namespace ns_CombatRayCastPath_ctor
 

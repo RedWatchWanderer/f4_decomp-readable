@@ -803,9 +803,9 @@ namespace VelocityObstacle
     // src: PC_PDB_2019 (VelocityObstacle::MovingSphere, 28 bytes: a sphere and its Velocity)
     struct MovingSphere
     {
-        MovingSphere(NiPoint3 aPosition, float afRadius, NiPoint3 aVelocity) : Position(aPosition), fRadius(afRadius), Velocity(aVelocity) {}
+        MovingSphere(NiPoint3 aPosition, float afRadius, NiPoint3 aVelocity) : Center(aPosition), fRadius(afRadius), Velocity(aVelocity) {}
 
-        NiPoint3 Position;   // 0x00
+        NiPoint3 Center;   // 0x00
         float fRadius;       // 0x0c
         NiPoint3 Velocity;   // 0x10
     };
@@ -827,7 +827,7 @@ namespace VelocityObstacle
         // src: PC_PDB_2019 0x1425642a0
         bool BuildVOForMovingSphere(const MovingSphere& arMyData, const MovingSphere& arTargetData, ObstacleMovingSphere& arOutObstacle)
         {
-            ObstacleMovingSphere kVO(arTargetData.Position, arTargetData.fRadius, arTargetData.Velocity);
+            ObstacleMovingSphere kVO(arTargetData.Center, arTargetData.fRadius, arTargetData.Velocity);
             kVO.SphereData.fRadius += arMyData.fRadius;
             arOutObstacle = kVO;
             return true;

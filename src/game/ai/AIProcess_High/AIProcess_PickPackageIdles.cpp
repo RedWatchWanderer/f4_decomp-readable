@@ -35,8 +35,8 @@ class BGSIdleCollection
 public:
     enum PICK_TYPE
     {
-        kPickRandom = 0,
-        kPickSequential = 1,
+        RANDOM = 0,
+        SEQUENCE = 1,
     };
 
     PICK_TYPE GetPickType();                                                                                        // 0x140140520
@@ -151,7 +151,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
 
             switch (etype)
             {
-            case BGSIdleCollection::kPickSequential:
+            case BGSIdleCollection::SEQUENCE:
             {
                 if (this_->pMiddleHigh->iPackageIdleNumber == -1 || this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)icount)
                     this_->pMiddleHigh->iPackageIdleNumber = 0;
@@ -168,7 +168,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                 this_->pMiddleHigh->fPackageIdleTimer = -1.0f;
                 break;
             }
-            case BGSIdleCollection::kPickRandom:
+            case BGSIdleCollection::RANDOM:
             {
                 this_->pMiddleHigh->pCurrentIdle = pPrevIdle;
                 if (pPrevIdle == nullptr)

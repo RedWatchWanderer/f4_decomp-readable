@@ -50,6 +50,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTScatterTable.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1406a93d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageData_lambda_3917b636_operator_call {
@@ -1182,7 +1183,7 @@ public:
 // src: PC_PDB_2019 0x1406a9e80
 void BGSPackageDataLocation::InternalLoad(TESFile* apFile)
 {
-    if (apFile->GetTESChunk() == CHUNK_PLDT) {
+    if (apFile->GetTESChunk() == PLDT_ID) {
         PACK_LOC_FILE PLData = { 0, 0 };
         apFile->GetChunkData(&PLData, 16);
         apFile->NextChunk();

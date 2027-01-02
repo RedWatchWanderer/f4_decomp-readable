@@ -161,7 +161,7 @@ float MagicItem_GetRange()
 namespace ns_MagicItem_CanBeTrap {
 
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
-namespace MagicSystem { enum Delivery { kSelf = 0, kTouch = 1, kAimed = 2, kTargetActor = 3, kTargetLocation = 4 }; }
+namespace MagicSystem { enum Delivery { SELF = 0, TOUCH = 1, AIMED = 2, TARGET_ACTOR = 3, TARGET_LOCATION = 4 }; }
 
 class __declspec(novtable) MagicItemTraversalFunctor {
 public:
@@ -217,7 +217,7 @@ public:
 bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
     bool result = false;
     if (GetSpellType() == 0) {
-        FindNonExcludedDeliveryFunctor findNonTouchRange(MagicSystem::kTouch);
+        FindNonExcludedDeliveryFunctor findNonTouchRange(MagicSystem::TOUCH);
         Traverse(findNonTouchRange);
         result = findNonTouchRange.r.uiIndex >= 0xFFFFFFFFu;
     }

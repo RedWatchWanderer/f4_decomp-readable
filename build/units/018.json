@@ -109595,8 +109595,8 @@
 "?pPlayer@ns_TESObjectDOOR_HandleOpenStart@@3_KA":"0x145aa4388",
 "?pPlayer@ns_TESObjectDOOR_HandlePlayerTeleport@@3PEAVPlayerCharacter@1@EA":"0x145aa4388",
 "?pSaveLoadGame@ns_TESObjectDOOR_ReleaseTransitionCell@@3PEAUGlobalState@1@EA":"0x145a73360",
-"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UAutoLoadDoorRolloverEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UAutoLoadDoorRolloverEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UAutoLoadDoorRolloverEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@EA":"0x1458e3c58",
-"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UClearQuickContainerEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UClearQuickContainerEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UClearQuickContainerEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@EA":"0x1458e3c50",
+"?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UAutoLoadDoorRolloverEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UAutoLoadDoorRolloverEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@@@@@@CAAEAPEAV?$EventSource@UAutoLoadDoorRolloverEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent@@XZ@4PEAV345@EA":"0x1458e3c58",
+"?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UClearQuickContainerEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UClearQuickContainerEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@@@@@@CAAEAPEAV?$EventSource@UClearQuickContainerEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent@@XZ@4PEAV345@EA":"0x1458e3c50",
 "?sArmorAddOnFactory@ns_init_sArmorAddOnFactory@@3PEAXEA":"0x1436e4040",
 "?sArmorFactory@ns_init_sArmorFactory@@3V?$ConcreteBoundObjectFormFactory@VTESObjectARMO@ns_init_sArmorFactory@@$0BN@$00$00@1@A":"0x1436e42a0",
 "?sArmorFactory_pBridge@ns_init_sArmorFactory@@3PEAXEA":"0x1436e42b0",
@@ -128972,7 +128972,7 @@
 },
 {
 "address":"0x140379b50",
-"symbol":"?RemoveReference@LoadedReferenceMap@ns_LoadedReferenceMap_RemoveReference@@QEAA_NPEAVTESObjectREFR@2@@Z",
+"symbol":"?RemoveReference@LoadedReferenceMap@ns_LoadedReferenceMap_RemoveReference@@QEAA_NPEAVTESObjectREFR@@@Z",
 "size":208
 },
 {
@@ -129019,12 +129019,10 @@
 "?BGSObjectInstance_ctor@@YAXPEAXPEBUObjectRecord@@@Z":"0x1402f7bf0",
 "?BGSObjectInstance_ctor@ns_BSTArray_ConstructItems_FindObjectIterator@@YAXPEAXPEBUObjectRecord@1@@Z":"0x1402f7bf0",
 "?BSCRC32_GenerateCRC_2@ns_LoadedReferenceMap_RemoveReference@@YAXPEAXHH@Z":"0x141b107a0",
-"?BSReadWriteLock_LockForRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAUBSReadWriteLock@1@@Z":"0x141b10930",
 "?BSReadWriteLock_LockForRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAULock@1@@Z":"0x141b10930",
-"?BSReadWriteLock_LockForWrite@ns_LoadedReferenceMap_RemoveReference@@YAXPEAX@Z":"0x141b109b0",
-"?BSReadWriteLock_UnlockRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAUBSReadWriteLock@1@@Z":"0x141b10bf0",
+"?BSReadWriteLock_LockForRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAVBSReadWriteLock@@@Z":"0x141b10930",
 "?BSReadWriteLock_UnlockRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAULock@1@@Z":"0x141b10bf0",
-"?BSReadWriteLock_UnlockWrite@ns_LoadedReferenceMap_RemoveReference@@YAXPEAX@Z":"0x141b10c00",
+"?BSReadWriteLock_UnlockRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAVBSReadWriteLock@@@Z":"0x141b10bf0",
 "?BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable@ns_BSTArray_Add_FindObjectIterator@@3PAPEBXA":"0x142c49db8",
 "?BSTArrayBase_IAllocatorFunctor_vftable@ns_BSTArray_Add_FindObjectIterator@@3PAPEBXA":"0x142c496c8",
 "?BSTArray_ForEach_FindObjectIterator@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAUInner@1@PEAX@Z":"0x14037b710",
@@ -179127,7 +179125,7 @@
 },
 {
 "address":"0x14044f400",
-"symbol":"?BSTSmartPointer_operator_assign_REFREventCallbacks@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UIEventCallback@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUIEventCallback@@@Z",
 "size":59
 },
 {
@@ -198076,6 +198074,7 @@
 "??1BGSWaterUpdateI@BGSWaterCollisionManager@ns_BGSWaterCollisionManager_bhkWaterfall_dtor@@UEAA@XZ":"0x1407d78d0",
 "??1Setting@@UEAA@XZ":"0x141c91ef0",
 "??2@YAPEAX_K@Z":"0x1400030d0",
+"??3@YAXPEAX@Z":"0x140003110",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "??_7?$SettingT@VINIPrefSettingCollection@@@@6B@":"0x142c556f0",
 "??_7?$SettingT@VINISettingCollection@@@@6B@":"0x142c4a930",

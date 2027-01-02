@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include "NiAVObject.h"
 #include "types/BSAudioCallbacks.h"
+#include "enums/MEM_CONTEXT.h"
+#include "enums/SOUND_MSG.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -47,7 +49,6 @@ inline void BSSpinLock::Lock(const char *) {
   }
 }
 
-enum MEM_CONTEXT { MC_AUDIO_INIT = 46 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern BSSpinLock MessageSpinLock;
 
@@ -86,7 +87,6 @@ public:
       m_pObject->IncRefCount();
   }
 };
-enum SOUND_MSG { InitializePlatform = 1 };
 class BSSoundMessage {
 public:
   float vector3[3];
@@ -219,7 +219,7 @@ protected:
                                               const NiPoint3 &arVector = NiPoint3::ZERO) {
     BSSoundMessage *msg;
     {
-      AutoMemContext messageContext(MC_AUDIO_INIT);
+      AutoMemContext messageContext(MC_AUDIO_SYSTEM);
       BSAutoLock<BSSpinLock> lock(MessageSpinLock);
       msg = pFreeMessages->Pop();
     }
@@ -231,7 +231,7 @@ protected:
 
 // src: PC_PDB_2019 0x141ac9c60
 void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
-  AutoMemContext context(MC_AUDIO_INIT);
+  AutoMemContext context(MC_AUDIO_SYSTEM);
   bool bNullImpl = true;
   BSAudio *pAudio = 0;
   AudioCallbacks = arAudioInitializer.AudioCallbacks;
@@ -267,7 +267,7 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
   BSSemaphore platformInitSema;
   {
     BSAutoLock<BSSpinLock> lock(MessageSpinLock);
-    BSSoundMessage *msg = AcquireMessage(InitializePlatform, 0, 0, &platformInitSema);
+    BSSoundMessage *msg = AcquireMessage(MINITIALIZE_PLATFORM, 0, 0, &platformInitSema);
     pMessages[iMessageListIndex]->AddTail(msg);
   }
   platformInitSema.Wait();

@@ -81,7 +81,7 @@ struct ConditionCheckParams {
     TESObjectREFR* pSubject;
     TESObjectREFR* pTarget;
     const TESForm* pForm;
-    BGSStoryEvent* pStoryEvent;  // 18
+    BGSStoryEvent* pScopeEvent;  // 18
     Actor* pScopeActor;
     BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
@@ -273,7 +273,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
     }
     if (eret == 2) {
         ConditionCheckParams_ctor_TESForm(&paramdata, pPlayer, pPlayer, 0);
-        paramdata.pStoryEvent = pEvent;
+        paramdata.pScopeEvent = pEvent;
         bool done = false;
         uint32_t maxActive = node->maxActive;
         if (maxActive && node->GetQuestsStarted() >= maxActive) {

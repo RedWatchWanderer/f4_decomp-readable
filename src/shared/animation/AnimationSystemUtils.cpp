@@ -2657,12 +2657,12 @@ public:
     BSTFormArray unk40;
     uint64_t unk58;
     uint64_t pObjectList;
-    BSTFormArray formArrays[159];
+    BSTFormArray pFormArrayA[159];
 };
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType)
 {
-    BSTFormArray& forms = formArrays[aeType];
+    BSTFormArray& forms = pFormArrayA[aeType];
     for (TESForm* pform : forms) {
         if (pform) {
             WeaponUtils_FillWeaponAnimationTimes(pform);

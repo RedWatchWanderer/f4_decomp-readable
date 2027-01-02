@@ -185,7 +185,7 @@ class Object {
 
 class Stack : public BSIntrusiveRefCounted {
   public:
-    enum StackType { Normal, PropertyInit, Init };
+    enum StackType { TYPE_NORMAL, TYPE_PROPERTY_INIT, TYPE_INIT_EVENT };
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
     ~Stack();
     // The final stack release calls the memory manager directly.
@@ -208,7 +208,7 @@ namespace Internal {
 // Construction writes only the derived vtable.
 class __declspec(novtable) IFuncCallQuery : public BSIntrusiveRefCounted {
   public:
-    enum CallType { kMethod = 0, kStatic = 1 };
+    enum CallType { METHOD = 0, STATIC = 1 };
     virtual ~IFuncCallQuery();
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
     IFuncCallQuery() { uiRefCount = 0; }
@@ -278,10 +278,10 @@ void VirtualMachine::CallOnInit(const BSTSmartPointer<Object> &apSelf) {
         BSScrapArray<Variable> akArgs;
         Variable kvarSelf = TypeTraits<BSTSmartPointer<Object>>::CreateVarFromValue(apSelf, *this);
         RawFuncCallQuery *prawQueryInfo =
-            new RawFuncCallQuery(IFuncCallQuery::kMethod, pobjType, sOnInitEventNameC, kvarSelf, akArgs);
+            new RawFuncCallQuery(IFuncCallQuery::METHOD, pobjType, sOnInitEventNameC, kvarSelf, akArgs);
         BSTSmartPointer<IFuncCallQuery> spQuery(prawQueryInfo);
         Stack *newStack = 0;
-        BSScript_Internal_VirtualMachine_CreateStack(this, Stack::Init, BSTSmartPointer<IStackCallbackFunctor>(), BSTSmartPointer<Object>(), newStack);
+        BSScript_Internal_VirtualMachine_CreateStack(this, Stack::TYPE_INIT_EVENT, BSTSmartPointer<IStackCallbackFunctor>(), BSTSmartPointer<Object>(), newStack);
         // Queue and cleanup share the cached stack. Final destruction reads the owning slot after the decrement.
         struct PendingStack {
             Stack *stack;

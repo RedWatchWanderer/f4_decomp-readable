@@ -227,7 +227,7 @@ enum RAYCASTPATH_RESULT { RCP_NONE, RCP_SUCCESS, RCP_FAILED };
 
 
 class BSPathBuilder : public IPathBuilder {
-  enum ADD_NODES_FROM_NAVMESH_RESULT { ADD_NODES_SUCCESS, ADD_NODES_INCOMPLETE, ADD_NODES_FAILED };
+  enum ADD_NODES_FROM_NAVMESH_RESULT { ADD_NODES_FROM_NAVMESH_RESULT_OK, ADD_NODES_FROM_NAVMESH_RESULT_INCOMPLETE, ADD_NODES_FROM_NAVMESH_RESULT_FAILED };
 
   bool BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualNodeIndex, unsigned int aiLastVirtualNodeIndex);
 
@@ -340,7 +340,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
   ScopedPathingLocation endLocation(endNodes[endNodes.size - 1].Location);
   switch (AddNodesFromNavMesh(startLocation, endLocation, aiFirstVirtualNodeIndex, aiLastVirtualNodeIndex,
                               allLoadedMeshesMap)) {
-  case ADD_NODES_SUCCESS: {
+  case ADD_NODES_FROM_NAVMESH_RESULT_OK: {
     if (endNodes.size) {
       for (int i = endNodes.size - 2; i >= 0; --i)
         BSTArray_BSPathingNode_BSTArrayHeapAllocator_Add(&spSolution->CurrentPathingNodes, endNodes[i]);
@@ -360,10 +360,10 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
     spSolution->bIncompletePath = incomplete;
     return !bIncompletePath && spSolution->CurrentPathingNodes.size > 1;
   }
-  case ADD_NODES_INCOMPLETE:
+  case ADD_NODES_FROM_NAVMESH_RESULT_INCOMPLETE:
     spSolution->bIncompletePath = spSolution->CurrentPathingNodes.size > 1;
     break;
-  case ADD_NODES_FAILED:
+  case ADD_NODES_FROM_NAVMESH_RESULT_FAILED:
     if (fDistance >= 512.0f || !spRequest->GetLargeCreature()) {
       spSolution->bIncompletePath = false;
       return false;

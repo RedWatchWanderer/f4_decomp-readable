@@ -71,8 +71,6 @@ public:
     int32_t iRefCount;
 };
 
-class TESBoundObject;
-
 class BGSInventoryItem {
 public:
     class Stack : public BSIntrusiveRefCounted {

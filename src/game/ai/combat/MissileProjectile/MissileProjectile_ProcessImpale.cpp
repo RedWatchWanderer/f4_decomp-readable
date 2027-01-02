@@ -19,6 +19,7 @@
 #include "AIProcess.h"
 #include "shared/HandleManager.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "enums/ImpactResult.h"
 
 class NiNode;
 class NiTimeController;
@@ -36,14 +37,6 @@ enum LIMB_ENUM
     LIMB_NONE = -1
 };
 
-enum ImpactResult
-{
-    IMPACT_RESULT_NONE,
-    IMPACT_RESULT_DESTROY,
-    IMPACT_RESULT_BOUNCE,
-    IMPACT_RESULT_IMPALE,
-    IMPACT_RESULT_STICK
-};
 
 struct hknpMotionPropertiesId { enum Preset { PRESET_KEYFRAMED = 2 }; };
 
@@ -489,7 +482,7 @@ void MissileProjectile::ProcessImpale()
     }
     else
     {
-        eImpactResult = IMPACT_RESULT_STICK;
+        eImpactResult = IR_STICK;
         ProcessStick();
     }
 }

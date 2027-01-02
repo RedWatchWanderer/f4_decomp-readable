@@ -514,19 +514,19 @@ public:
     enum KeywordType
     {
         NO_TYPE = 0,
-        KT_COUNT = 19
+        TYPE_COUNT = 19
     };
 
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* keyword, KeywordType type);
 };
 
-extern BSTArray<BGSKeyword*> BGSKeyword_pTypedKeywordsA[BGSKeyword::KT_COUNT];
+extern BSTArray<BGSKeyword*> BGSKeyword_pTypedKeywordsA[BGSKeyword::TYPE_COUNT];
 
 // src: PC_PDB_2019 0x140568ff0
 unsigned short BGSKeyword::GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType)
 {
     unsigned short index = 0xFFFF;
-    if (aeType > NO_TYPE && aeType < KT_COUNT) {
+    if (aeType > NO_TYPE && aeType < TYPE_COUNT) {
         uint32_t found = BGSKeyword_pTypedKeywordsA[aeType].GetItemIndex(apKeyword);
         if (found != (uint32_t)-1 && found < 0xFFFF) {
             index = (unsigned short)found;

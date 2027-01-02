@@ -91,7 +91,7 @@ public:
   char pad34[0x9c];
   TESForm *pForm;
   char padd8[0x14];
-  unsigned uniqueID;
+  unsigned uiUniqueIndex;
 };
 } // namespace nsInventory3DManager
 typedef nsInventory3DManager::NewInventoryMenuItemLoadTask LoadTask;
@@ -253,7 +253,7 @@ struct SameTask {
   bool operator()(const LoadEntry &entry) const {
     LoadTask *a = entry.first.ptr;
     LoadTask *b = it->first.ptr;
-    return a->pForm == b->pForm && a->uniqueID == b->uniqueID;
+    return a->pForm == b->pForm && a->uiUniqueIndex == b->uiUniqueIndex;
   }
 };
 template <class Array, class Pred>
@@ -347,7 +347,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
          ++j) {
       if (spLoadTaskA[j].first->pForm->iFormID ==
               DisplayItemModelsA[uiIndex].first.pForm->iFormID &&
-          spLoadTaskA[j].first->uniqueID ==
+          spLoadTaskA[j].first->uiUniqueIndex ==
               DisplayItemModelsA[uiIndex].first.uiUniqueID) {
         loadIndex = j;
         DisplayItemModelsA[uiIndex].first.usRow =

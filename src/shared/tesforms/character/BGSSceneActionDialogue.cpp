@@ -370,7 +370,7 @@ public:
     TESTopic* pTopic;                                             // 0x20
     float fMaxLoopTime;                                              // 0x28
     float fMinLoopTime;                                                // 0x2c
-    BSTArray<unsigned int, BSTArrayHeapAllocator> headTracks;         // 0x30
+    BSTArray<unsigned int, BSTArrayHeapAllocator> iHeadTrackTargetA;         // 0x30
     float fCurrentLoopTimer;                                           // 0x48
     uint32_t trackFlags;                                              // 0x4c
     BGSKeyword* pAnimFaceArchType;                                               // 0x50
@@ -382,7 +382,7 @@ void BGSSceneActionDialogue::BGSSceneActionDialogue_Copy(BGSSceneActionDialogue*
 {
     BGSSceneAction::Copy(apCopy);
     this->pTopic = apCopy->pTopic;
-    BSTArray<unsigned int, BSTArrayHeapAllocator>* tracks = &this->headTracks;
+    BSTArray<unsigned int, BSTArrayHeapAllocator>* tracks = &this->iHeadTrackTargetA;
     if (tracks->data != 0) {
         tracks->Deallocate();
         tracks->size = 0;

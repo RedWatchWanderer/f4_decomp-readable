@@ -1054,8 +1054,8 @@ class BSBatchRenderer
 public:
 	enum GEOMETRY_GROUP_ENUM
 	{
-		GEOMETRY_GROUP_OPAQUE = 0,
-		GEOMETRY_GROUP_ALPHA  = 1,
+		GG_LODLAND = 0,
+		GG_LODOBJECTS  = 1,
 	};
 
 	void RegisterPassGeometryGroup(BSRenderPass* apPass, GEOMETRY_GROUP_ENUM aeGroup, bool abAttrGroup);
@@ -1141,10 +1141,10 @@ bool BSShaderAccumulator::RegisterObject_LODOnly(BSShaderAccumulator* apAccumula
 			switch (ppass->geometryGroup)
 			{
 			case 7:
-				eGroup = BSBatchRenderer::GEOMETRY_GROUP_OPAQUE;
+				eGroup = BSBatchRenderer::GG_LODLAND;
 				break;
 			case 8:
-				eGroup = BSBatchRenderer::GEOMETRY_GROUP_ALPHA;
+				eGroup = BSBatchRenderer::GG_LODOBJECTS;
 				break;
 			default:
 				goto next;

@@ -30,7 +30,7 @@ struct hknpCharacterState
 {
 	enum hknpCharacterStateType
 	{
-		HKNP_CHARACTER_STATE_5 = 5
+		HK_CHARACTER_USER_STATE_0 = 5
 	};
 };
 
@@ -440,7 +440,7 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 		arCharCon.GetTransformImpl(curTransf);
 		hkVector4f castDir;
 		castDir.setRotatedDir(curTransf.getRotation(), hkVector4f::getConstant<HK_QUADREAL_0010>());
-		float fCastLength = (arCharCon.Context.getState() == hknpCharacterState::HKNP_CHARACTER_STATE_5) ? -0.3f : -2.5f;
+		float fCastLength = (arCharCon.Context.getState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0) ? -0.3f : -2.5f;
 		hkVector4f end;
 		end.setAddMul(start, castDir, fCastLength);
 		pickRes.npCastQuery.setStartEnd(start, end);

@@ -499,7 +499,7 @@ public:
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
-enum FLY_STATE { FLY_STATE_0 };
+enum FLY_STATE { FLY_STATE_NONE };
 
 class ActorState {
 public:
@@ -789,7 +789,7 @@ void CombatBehaviorTreeMovement_Initialize(CombatBehaviorTree* tree) {
                             TreeBuilder("Movement Repeat", CreateObject<CombatBehaviorRepeat>()).CombatBehaviorTree_TreeBuilder_operator_index(
                                 TreeBuilder("!Movement Selector", CreateHeld1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>(0.25f)).CombatBehaviorTree_TreeBuilder_operator_index(
                                     CreateValueNode<IdleTrackTarget, unsigned int, NotActor>("Cannot Move ", NotActorCall(&Actor::CanMove), CreateHeld1<IdleTrackTarget, float>(10000.0f)).CombatBehaviorTree_TreeBuilder_operator_comma(
-                                        CreateValueNode<TreeNode, unsigned int, FlightTest>("Flight Link", ActorOrFlyStateNot(&Actor::CanFly, &ActorState::ActorState_GetFlyState, FLY_STATE_0), CombatBehaviorTree_CreateLink("Flight"))).CombatBehaviorTree_TreeBuilder_operator_comma(
+                                        CreateValueNode<TreeNode, unsigned int, FlightTest>("Flight Link", ActorOrFlyStateNot(&Actor::CanFly, &ActorState::ActorState_GetFlyState, FLY_STATE_NONE), CombatBehaviorTree_CreateLink("Flight"))).CombatBehaviorTree_TreeBuilder_operator_comma(
                                         CreateValueNode<TreeNode, unsigned int, AttackerBool>("Find Valid Location Link", AttackerTest(HasInvalidLocation), CombatBehaviorTree_CreateLink("FindValidLocation"))).CombatBehaviorTree_TreeBuilder_operator_comma(
                                         CreateValueNode<TreeNode, unsigned int, NotController>("Return to Combat Area Link", NotControllerCall(&CombatController::CheckCombatArea), CombatBehaviorTree_CreateLink("ReturnToCombatArea"))).CombatBehaviorTree_TreeBuilder_operator_comma(
                                         CreateValueNode<TreeNode, unsigned int, FleeTest>("Flee Link", StateOrActor(&CombatState::CheckShouldFlee, &Actor::Actor_IsInBleedout), CombatBehaviorTree_CreateLink("Flee"))).CombatBehaviorTree_TreeBuilder_operator_comma(

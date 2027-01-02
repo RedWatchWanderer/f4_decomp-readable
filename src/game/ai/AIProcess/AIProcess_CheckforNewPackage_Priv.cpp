@@ -14,7 +14,7 @@ class TESPackage;
 extern float Calendar_GetHour(Calendar const *self);
 extern bool Actor_IsAlarmed(Actor *self);
 extern class TESPackage *AIProcess_GetCommandPackage(AIProcess const *self);
-enum PROCEDURE { kProcedure55 = 55 };
+enum PROCEDURE { PROCEDURE_DONE = 55 };
 extern PROCEDURE AIProcess_GetProcedureThatIsRunning(AIProcess const *self);
 extern bool TESPackage_GetUnlockDoorsAtEnd(TESPackage *self);
 extern bool AIProcess_SetCurrentPackageFromSchedule(AIProcess *self, class Actor *apActor);
@@ -186,7 +186,7 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
       ((*reinterpret_cast<ActorMethods **>(apActor))->GetCurrentScene(apActor) || (old && old->type == 28)))
     changed = false;
   else if (AIProcess_GetCommandPackage(process) && old == AIProcess_GetCommandPackage(process) &&
-           !(process->ucLowProcessFlags & 2) && AIProcess_GetProcedureThatIsRunning(process) != kProcedure55)
+           !(process->ucLowProcessFlags & 2) && AIProcess_GetProcedureThatIsRunning(process) != PROCEDURE_DONE)
     changed = false;
   else {
     if (process->CurrentPackage.pPackage)
@@ -204,7 +204,7 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
         changed = false;
         bool timedType = false;
         bool canAdvance = (apActor->pCurrentProcess->ucLowProcessFlags & 2) ||
-                          procedure(process, old) == kProcedure55;
+                          procedure(process, old) == PROCEDURE_DONE;
         if (!canAdvance) {
           switch (old->type) {
           case 3:
@@ -237,7 +237,7 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
       } else if (old->testFlag(2) &&
                  (!TESForm_IsCreated(old) || Actor_GetMoving(apActor))) {
         if ((apActor->pCurrentProcess->ucLowProcessFlags & 2) ||
-            procedure(process, old) == kProcedure55) {
+            procedure(process, old) == PROCEDURE_DONE) {
           rememberRunOnce(apActor, old);
           changed = true;
         } else {
@@ -246,8 +246,8 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
           goto finish;
         }
       } else if (old->testFlag(1) && !(apActor->m_uFlags[2] & 1)) {
-        if (old->atLocation(apActor) || procedure(process, old) == kProcedure55) {
-          if (procedure(process, old) == kProcedure55)
+        if (old->atLocation(apActor) || procedure(process, old) == PROCEDURE_DONE) {
+          if (procedure(process, old) == PROCEDURE_DONE)
             rememberRunOnce(apActor, old);
           changed = true;
         }

@@ -377,8 +377,8 @@ public:
 
     enum MARKER_SCOPE
     {
-        MARKER_SCOPE_LOCAL,
-        MARKER_SCOPE_WORLD
+        MS_WORLD,
+        MS_LOCAL
     };
 };
 

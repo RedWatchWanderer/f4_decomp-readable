@@ -4748,7 +4748,7 @@ class BGSHeadPart : public TESForm
 public:
     enum HeadPartType
     {
-        HPT_MISC = 0
+        HeadPartMisc = 0
     };
 
     static bool GetMustHeadPartBeUnique(HeadPartType aeType);
@@ -7301,7 +7301,7 @@ class BGSPropertySheet
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 	public:
-		enum AVType { AVTYPE_ALL = 0xa };
+		enum AVType { TYPE_COUNT = 0xa };
 
 
 		ActorValueInfo* pInfoA[0x87];                              // 000
@@ -7360,7 +7360,7 @@ void ActorValue_ForEachActorValue_lambda_883289dd( const ResetRacePropertyFuncto
 		for ( ActorValueInfo** p = pBegin; p != pEnd; ++p )
 		{
 			ActorValueInfo* pInfo = *p;
-			if ( pInfo && ( aeType == ActorValue::AVTYPE_ALL || pInfo->eAVType == aeType ) && ( (uint8_t)( pInfo->uFlags >> 1 ) & 1 ) == 0 )
+			if ( pInfo && ( aeType == ActorValue::TYPE_COUNT || pInfo->eAVType == aeType ) && ( (uint8_t)( pInfo->uFlags >> 1 ) & 1 ) == 0 )
 			{
 				arFunctor( pInfo );
 			}
@@ -8989,7 +8989,7 @@ namespace BGSCharacterTint {
 namespace BGSHeadPart {
     // BGSHeadPart::HeadPartType
     enum HeadPartType {
-        kHeadPartType_Invalid = 0xa
+        HeadPartCount = 0xa
     };
 }
 
@@ -9082,7 +9082,7 @@ public:
 // src: PC_PDB_2019 0x14060c4c0
 FacialBoneRegion::FacialBoneRegion(unsigned int auiID)
     : AssociatedTintSlot(BGSCharacterTint::kEntrySlot_Invalid)
-    , eAssociatedHeadPartType(BGSHeadPart::kHeadPartType_Invalid)
+    , eAssociatedHeadPartType(BGSHeadPart::HeadPartCount)
     , uiID(auiID)
 {
 }

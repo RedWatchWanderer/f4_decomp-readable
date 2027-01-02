@@ -170,7 +170,7 @@ struct PathingRequestLOS
     uint64_t unk130;
     uint64_t unk138;
     BSPathingLOSGridMap* spLOSGridMap;
-    SubObject subObject;
+    SubObject IgnoreLocations;
     float fIgnoreLocationRadius;
     FloatGroup floatGroup;
 };
@@ -195,7 +195,7 @@ void PathingRequestLOS_CopyTo(PathingRequestLOS* source, PathingRequestLOS* apDe
             previous->unk00(1);
     }
 
-    BSTArray_CopyTo_NiPoint3(&source->subObject, &apDest->subObject);
+    BSTArray_CopyTo_NiPoint3(&source->IgnoreLocations, &apDest->IgnoreLocations);
 
     apDest->fIgnoreLocationRadius = source->fIgnoreLocationRadius;
 

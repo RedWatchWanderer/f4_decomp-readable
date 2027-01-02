@@ -1934,8 +1934,8 @@ namespace ns_TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1944,7 +1944,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1977,7 +1977,7 @@ struct RevertGlobalsFunctor {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
         map->BGSConstructFormsInAllFilesMap_AddForm(form, 0);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     BGSConstructFormsInAllFilesMap* map;
@@ -2000,7 +2000,7 @@ template <>
 void TESDataHandler::TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor<RevertGlobalsFunctor>(ENUM_FORM_ID type, RevertGlobalsFunctor& functor)
 {
     for (TESForm*& form : pFormArrayA[type]) {
-        if (form && functor(form) == BSContainer::kStop) {
+        if (form && functor(form) == BSContainer::Stop) {
             break;
         }
     }

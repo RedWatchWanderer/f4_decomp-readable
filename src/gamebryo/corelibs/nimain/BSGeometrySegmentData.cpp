@@ -94,8 +94,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -208,8 +208,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -277,7 +277,7 @@ struct FindDisabledSegmentFunctor
     {
         if (arName == BSGeometrySegmentFlagData_SegmentBoneDisabledC)
             rbResult = false;
-        return rbResult ? BSContainer::kContinue : BSContainer::kStop;
+        return rbResult ? BSContainer::Continue : BSContainer::Stop;
     }
     bool& rbResult;
 };
@@ -3746,8 +3746,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -3860,8 +3860,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -3938,7 +3938,7 @@ struct FindDisabledSegmentFunctor
     {
         if (arName == BSGeometrySegmentFlagData_SegmentBoneDisabledC)
             rbResult = false;
-        return rbResult ? BSContainer::kContinue : BSContainer::kStop;
+        return rbResult ? BSContainer::Continue : BSContainer::Stop;
     }
     bool& rbResult;
 };

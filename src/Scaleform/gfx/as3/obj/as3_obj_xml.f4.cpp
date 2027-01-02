@@ -2646,8 +2646,6 @@ public:
     virtual Traits* GetITraitsXML() const;
 };
 
-class Traits;
-
 class Class
 {
 public:
@@ -17631,8 +17629,6 @@ public:
     uint64_t DynAttrs1;
 };
 
-class Class;
-
 namespace Abc {
 class HasTraits {
 public:
@@ -22030,8 +22026,6 @@ namespace Scaleform
                 virtual ClassTraitsXMLList& GetClassTraitsXMLList() const;
                 InstanceTraits::Traits& GetITraitsXMLList() const { return GetClassTraitsXMLList().GetInstanceTraits(); }
             };
-
-            class VM;
 
             // stand-in: traits keep the VM pointer at 0x80
             class Traits

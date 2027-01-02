@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
 #include "types/LOADED_REF_DATA.h"
+#include "enums/ITEM_REMOVE_REASON.h"
 
 class TESBoundObject : public TESForm {};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
@@ -79,7 +80,6 @@ struct StackIndices : StackIndexAllocator, BSTArrayBase {
     }
   }
 };
-enum ITEM_REMOVE_REASON { RemoveNone, DropInWorld = 3, MoveToContainer = 4 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:
@@ -188,9 +188,9 @@ bool TESObjectREFR::RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR
       return false;
 
     RemoveItemData data(apRemoveRef->data.pObjectReference, 1,
-                        apAddToCont     ? MoveToContainer
-                        : abDropInWorld ? DropInWorld
-                                        : RemoveNone,
+                        apAddToCont     ? IRR_STORE_IN_CONTAINER
+                        : abDropInWorld ? IRR_DROPPING
+                                        : IRR_NONE,
                         findRef.uiStackID, apAddToCont, 0, 0);
     RemoveItem(data);
     return true;

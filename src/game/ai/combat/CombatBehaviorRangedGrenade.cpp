@@ -4607,8 +4607,6 @@ public:
     uint32_t eState;
 };
 
-class CombatBehaviorTreeNode;
-
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase {

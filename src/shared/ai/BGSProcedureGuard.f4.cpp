@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "TESForm.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1406e2450  shared/ai/BGSProcedureGuard.cpp:483
 class Actor;
@@ -161,10 +162,6 @@ enum PACK_TARG_TYPE
     PTT_LINKEDREF = 3
 };
 
-enum PACKAGE_OBJECT_TYPE
-{
-    kObjectTypeNone
-};
 
 class PackageTarget
 {
@@ -315,7 +312,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
         const PACK_TARG_TYPE etype = pmodifiedSuspicion->GetTargType();
         if (etype == PTT_NONE ||
             (etype == PTT_OBJECT && !PackageTarget_GetTargObject(pSuspiciousOf)) ||
-            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
+            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == POTYPE_NONE) ||
             (etype == PTT_LINKEDREF && !HasLinkedTarget(&arContext.rParams.rActor, pSuspiciousOf))) {
             pmodifiedSuspicion = nullptr;
         }

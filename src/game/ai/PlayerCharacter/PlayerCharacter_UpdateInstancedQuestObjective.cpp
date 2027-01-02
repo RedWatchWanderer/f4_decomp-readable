@@ -11,6 +11,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/TESQuestTarget.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -25,9 +26,6 @@ public:
     uint32_t previous;
 };
 
-namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
-}
 
 extern SettingT<INISettingCollection> iMaxQuestObjectives;
 
@@ -187,12 +185,12 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const char* pPos = pCurrHeadPos;
         const Page* pPage = pHead;
         const char* pPageEnd = pPage->data + sizeof(pPage->data);
         uint32_t uiCount = Size;
-        while (uiCount-- && eResult == BSContainer::kContinue) {
+        while (uiCount-- && eResult == BSContainer::Continue) {
             eResult = arFunctor(*reinterpret_cast<const T*>(pPos));
             pPos += sizeof(T);
             if (pPos >= pPageEnd) {
@@ -598,9 +596,9 @@ void PlayerCharacter::UpdateInstancedQuestObjective(BGSQuestObjective* apObj, un
                                 bcontinue = false;
                                 uiinsertionIdx = uicurIndex;
                             }
-                            return BSContainer::kStop;
+                            return BSContainer::Stop;
                         }
-                        return BSContainer::kContinue;
+                        return BSContainer::Continue;
                     };
                     newGuyORBlock.ForEach(functor);
                 }

@@ -118,7 +118,7 @@ unsigned UnsignedInt(unsigned);
 }
 class BGSEntryPoint {
 public:
-  enum ENTRY_POINT { kModAddictionChance = 11 };
+  enum ENTRY_POINT { MODIFY_ADDICTION_CHANCE = 11 };
   static bool HandleEntryPoint(ENTRY_POINT, Actor *, ...);
 };
 extern int BSsprintf(char *, size_t, const char *, ...);
@@ -139,7 +139,7 @@ bool MagicTarget::CheckAddiction(AlchemyItem *apSpell) throw() {
     faddictionChance = (fusageMonitor - fAddictionUsageMonitorThreshold_uValue_str) * 0.01f;
   }
   BGSObjectInstance spellInstance(apSpell, 0);
-  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModAddictionChance, pactor,
+  BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MODIFY_ADDICTION_CHANCE, pactor,
                                   &spellInstance, &faddictionChance);
   int idieRoll = BSRandom::UnsignedInt(~0u) % 100;
   if (faddictionChance * 100.0f <= idieRoll) {

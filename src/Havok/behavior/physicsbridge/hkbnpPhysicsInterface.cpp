@@ -440,7 +440,6 @@ public:
 struct PropertyBuffer;
 struct ScheduledBodyChange;
 enum ScheduledBodyFlagsEnum {};
-struct PropertyBuffer;
 struct ScheduledBodyChange
 {
 hknpBodyId m_bodyId;
@@ -503,7 +502,6 @@ template<class T0> struct hkSignal1 : public hkSignal
 class hknpShapeManager
 {
 public:
-struct MutableShapeInfo;
 struct MutableShapeInfo;
 hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
@@ -803,7 +801,6 @@ class hkBlockStreamAllocator : public hkReferencedObject
 {
 public:
 };
-class hknpSpaceSplitter;
 namespace hkBlockStreamBase {
 class Range
 {
@@ -823,14 +820,9 @@ template<class T0> class hknpGrid
 public:
 hkArray<T0,hkContainerHeapAllocator> m_entries;
 };
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
 namespace hkBlockStreamBase {
 struct Block;
 }
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity
 {
 public:
@@ -848,7 +840,6 @@ hknpMotionId m_originalMotionId;
 hknpMotionPropertiesId m_motionPropertiesId;
 hkHalf m_angularSpeedLimit;
 };
-class hknpDeactivationManager;
 struct hknpBodyCinfo
 {
 const hknpShape* m_shape;
@@ -1010,7 +1001,6 @@ hkArray<hknpSolverData::ThreadData,hkContainerHeapAllocator> m_threadData;
 hknpSimulationContext* m_simulationContext;
 unsigned char pad_0158[0x8];
 };
-class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
@@ -1139,7 +1129,6 @@ public:
 enum Type {};
 hkEnum<hknpShapeTagCodec::Type,unsigned char> m_type;
 };
-class hknpNullShapeTagCodec;
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
@@ -1185,8 +1174,6 @@ class hkTask : public hkReferencedObject
 {
 public:
 };
-class hknpPostCollideTask;
-class hknpPostSolveTask;
 class hkCommand
 {
 public:
@@ -1196,8 +1183,6 @@ unsigned char m_filterBits;
 hkEnum<hkCommand::PrimaryType,unsigned char> m_primaryType;
 unsigned short m_secondaryType;
 };
-class hknpSimulationContext;
-class hknpActionManager;
 class hknpBroadPhaseConfig : public hkReferencedObject
 {
 public:
@@ -1208,7 +1193,6 @@ public:
 enum Type {};
 hkEnum<hknpCollisionFilter::Type,unsigned char> m_type;
 };
-struct _RTL_CRITICAL_SECTION_DEBUG;
 template<class T0> struct hkMinHeapDefaultOperations
 {
 };
@@ -1310,14 +1294,10 @@ struct hknpSolverIdDiscriminant
 struct hknpImmediateConstraintIdDiscriminant
 {
 };
-struct hkpConstraintAtom;
 class hkLocalFrame : public hkReferencedObject
 {
 public:
 };
-class hkRefCountedProperties;
-class hknpSurfaceVelocity;
-class hkThreadLocalBlockStreamAllocator;
 template<class T0> struct hkbnpRefCountedId : public hkReferencedObject
 {
 T0 m_id;

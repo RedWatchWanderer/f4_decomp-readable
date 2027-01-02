@@ -8829,8 +8829,6 @@ public:
     };
 };
 
-class hkDataWorldDict;
-
 class hkDataClassDict
 {
 public:

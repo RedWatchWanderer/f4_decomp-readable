@@ -169,7 +169,7 @@ namespace hkbInternal
             {
             public:
                 int m_breakList;
-                int m_hasUpvalue;
+                int m_hasUpvals;
                 int m_isBreakable;
                 unsigned short m_numActVars;
             };
@@ -199,7 +199,7 @@ namespace hkbInternal
             int upval = 0;
             while (i.get() && !i.get()->m_isBreakable)
             {
-                upval |= i.get()->m_hasUpvalue;
+                upval |= i.get()->m_hasUpvals;
                 i.prev();
             }
             BlockState* bl = i.get();

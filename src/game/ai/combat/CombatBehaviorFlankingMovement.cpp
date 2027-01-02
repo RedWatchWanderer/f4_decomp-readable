@@ -5241,8 +5241,6 @@ struct CombatPathingRequest
     virtual bool SetupSearch(void*);
 };
 
-class CombatNavmeshSearch;
-
 struct Object
 {
     void* vftable;

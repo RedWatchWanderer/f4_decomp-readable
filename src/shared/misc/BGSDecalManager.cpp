@@ -200,7 +200,7 @@ struct BGSDecalManager {
     uint32_t uiSkinnedDecalsThisFrame;
     uint32_t uiDecalCount;
     uint32_t uiSkinnedDecalCount;
-    BSTCommonStaticMessageQueue pendingSkinnedDecals;
+    BSTCommonStaticMessageQueue PendingSkinnedDecalAttachQueue;
     DecalArray unk2180;
     DecalArray unk2198;
     uint32_t uiDecalNodeARemoveIter;
@@ -220,7 +220,7 @@ BGSDecalManager* BGSDecalManager::BGSDecalManager_ctor() {
     uiSkinnedDecalsThisFrame = 0;
     uiDecalCount = 0;
     uiSkinnedDecalCount = 0;
-    pendingSkinnedDecals.Construct();
+    PendingSkinnedDecalAttachQueue.Construct();
     unk2180.Construct();
     unk2198.Construct();
     uiDecalNodeARemoveIter = 0;

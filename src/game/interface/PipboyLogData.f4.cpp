@@ -235,7 +235,7 @@ public:
 	void* rThrottleManager;
 	void* rRootValue;
 	void* unk98;
-	PipboyArray* pStatCategories;
+	PipboyArray* rStatTypeArray;
 	StatObjectMap kStatObjects;
 };
 
@@ -243,7 +243,7 @@ BSContainer::ForEachResult PipboyLogData::PopulateStatsVisitor::Visit(const BSFi
 {
 	if (IsStatCategory(aeType))
 	{
-		PipboyObject* pCategory = static_cast<PipboyObject*>(rLogData.pStatCategories->ppElements[GetStatCategoryIndex(aeType)]);
+		PipboyObject* pCategory = static_cast<PipboyObject*>(rLogData.rStatTypeArray->ppElements[GetStatCategoryIndex(aeType)]);
 		PipboyObject* pStatInfo = &pCategory->GetMember<PipboyArray>(PipboyLogData_StatArrayKeySC)->CreateElement<PipboyObject>();
 		PipboyObject& statInfo = *pStatInfo;
 		statInfo.CreateMember(PipboyLogData_StatNameKeySC, BSFixedStringCS(arDisplayName.QString()));

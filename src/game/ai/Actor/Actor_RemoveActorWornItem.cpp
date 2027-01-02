@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "shared/BGSEquipIndex.h"
 #include "ActorState.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 class Actor;
 class AIProcess;
@@ -418,12 +419,6 @@ protected:
     AIProcess* pCurrentProcess;
 };
 
-// src: reasoned name from the model update calls.
-enum RESET_3D_FLAGS {
-    kResetModel = 0x01,
-    kResetEquipment = 0x10,
-    kResetDismemberment = 0x800
-};
 
 class AIProcess {
 public:
@@ -564,10 +559,10 @@ void Actor::RemoveActorWornItem(const InventoryInterface::Handle& arhItem, int a
                         const ExtraDismemberedLimbs* pdismemberedlimbsExtra =
                             static_cast<const ExtraDismemberedLimbs*>(GetDismemberedLimbsExtraData(extraList));
                         if (pdismemberedlimbsExtra && pdismemberedlimbsExtra->limbs.size > 0)
-                            pprocess->Set3DUpdateFlag(kResetDismemberment);
+                            pprocess->Set3DUpdateFlag(RESET_DISMEMBERMENT);
                     }
-                    pprocess->Set3DUpdateFlag(kResetModel);
-                    pprocess->Set3DUpdateFlag(kResetEquipment);
+                    pprocess->Set3DUpdateFlag(RESET_MODEL);
+                    pprocess->Set3DUpdateFlag(RESET_SCALE);
                     break;
                 case kLight:
                     RemoveTorch(aEquipIndex);

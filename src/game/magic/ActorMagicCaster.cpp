@@ -3510,13 +3510,13 @@ bool ActorMagicCaster::GetCastingString(BSFixedString& arCastingString)
 {
     switch (eCastingSource)
     {
-    case 0:
+    case MagicSystem::LEFT_HAND:
         arCastingString = FixedStrings_strMagicLeft;
         return true;
-    case 1:
+    case MagicSystem::RIGHT_HAND:
         arCastingString = FixedStrings_strMagicRight;
         return true;
-    case 2:
+    case MagicSystem::OTHER:
         arCastingString = FixedStrings_strMagicOther;
         return true;
     }

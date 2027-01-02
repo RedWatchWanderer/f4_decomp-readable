@@ -158,7 +158,6 @@ struct NodeBehaviorPair {
   hkbBehaviorGraph *m_behavior;
 };
 
-class hkbNode;
 struct hkbNodeInfo {
   hkbNode *m_nodeTemplate;
 };

@@ -77,7 +77,7 @@ struct BGSTerminal {
 
 class TerminalMenu {
 public:
-    enum Element { ELEMENT_MENU_LIST = 4 };
+    enum Element { TME_MENUITEM_LIST = 4 };
     struct ListItem;
 
     char base[0x20];
@@ -188,9 +188,9 @@ void TerminalMenu::PopulateList()
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         SetDisplayImage(BSFixedString_QEmptyString_empty);
-        gfxMenuElements[ELEMENT_MENU_LIST].SetMember("selectedIndex", Scaleform::GFx::Value(-1));
+        gfxMenuElements[TME_MENUITEM_LIST].SetMember("selectedIndex", Scaleform::GFx::Value(-1));
         Scaleform::GFx::Value entryList;
-        gfxMenuElements[ELEMENT_MENU_LIST].GetMember("entryList", &entryList);
+        gfxMenuElements[TME_MENUITEM_LIST].GetMember("entryList", &entryList);
         entryList.RemoveElements(0);
         MenuItemList.clear();
 
@@ -215,8 +215,8 @@ void TerminalMenu::PopulateList()
             }
         }
 
-        gfxMenuElements[ELEMENT_MENU_LIST].Invoke("InvalidateData");
-        SetElementVisibility(ELEMENT_MENU_LIST, true);
+        gfxMenuElements[TME_MENUITEM_LIST].Invoke("InvalidateData");
+        SetElementVisibility(TME_MENUITEM_LIST, true);
         MenuObj.Invoke("StartTimer");
     }
 }

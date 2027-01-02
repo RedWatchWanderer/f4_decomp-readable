@@ -18,7 +18,7 @@
 struct ActionQueue;
 class ActionInput {
 public:
-    enum ACTIONPRIORITY { Normal = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
     struct Data {
         union {
             float fData;
@@ -177,7 +177,7 @@ bool PlayFurnitureAnimation(AIProcess& arProcess, Actor& arActor, const TESObjec
                             const NiPoint3& arEntryPoint, float afEntryHeading, const TESIdleForm* apFurnitureIdle,
                             const SubgraphIdentifier& arSubGraphID) {
     BGSDefaultObjectManager& defaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-    TESActionData actionData(ActionInput::Normal, &arActor, defaults.pObjectArray[138],
+    TESActionData actionData(ActionInput::AP_TRY, &arActor, defaults.pObjectArray[138],
                              0, ActionInput::Data(0.f));
     bool btweenerSetup = false;
     if (apFurnitureIdle) {

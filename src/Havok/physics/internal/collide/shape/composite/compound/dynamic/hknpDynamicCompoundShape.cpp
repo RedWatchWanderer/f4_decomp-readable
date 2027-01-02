@@ -1193,7 +1193,6 @@ protected:
 public:
     hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
-class hkRefCountedProperties;
 struct hknpShapeInstanceIdDiscriminant
 {
 };
@@ -18462,7 +18461,6 @@ public:
   __declspec(align(16)) hkArray<hknpShapeInstance> m_instances;
 };
 class hknpDynamicCompoundShape : public hknpCompoundShape {};
-struct hknpShapeKeyMask;
 struct hknpDynamicCompoundShapeInternals;
 template <class Internals> class hknpCompoundShapeInternals {
 public:
@@ -18995,7 +18993,6 @@ public:
   __declspec(align(16)) hkArray<hknpShapeInstance> m_instances;
 };
 class hknpDynamicCompoundShape : public hknpCompoundShape {};
-struct hknpShapeKeyMask;
 struct hknpDynamicCompoundShapeInternals;
 template <class Internals> class hknpCompoundShapeInternals {
 public:

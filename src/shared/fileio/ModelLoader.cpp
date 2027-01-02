@@ -12663,8 +12663,6 @@ inline void* LocalMemoryManager::Alloc(unsigned char size, unsigned char align)
     return MemoryManager_Instance_cbuffer_address.Allocate(size, align, true);
 }
 
-struct SysAllocMalloc;
-
 void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc* self, void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align)
 {
     if (newSize == oldSize)

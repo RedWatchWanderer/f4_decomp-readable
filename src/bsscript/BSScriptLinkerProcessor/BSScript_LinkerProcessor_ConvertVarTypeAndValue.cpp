@@ -145,12 +145,12 @@ namespace BSScript
         public:
             enum Type
             {
-                kNone = 0,
-                kIdentifier = 1,
-                kString = 2,
-                kInt = 3,
-                kFloat = 4,
-                kBool = 5
+                None = 0,
+                Var = 1,
+                StringLit = 2,
+                IntLit = 3,
+                FloatLit = 4,
+                BoolLit = 5
             };
 
             void GetStringLiteral(BSFixedString& arValue) const;
@@ -261,9 +261,9 @@ bool BSScript::LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aTyp
 
     switch (aValue.kType)
     {
-    case ByteCode::Argument::kNone:
+    case ByteCode::Argument::None:
         break;
-    case ByteCode::Argument::kString:
+    case ByteCode::Argument::StringLit:
         {
             BSFixedString stringValue;
             aValue.GetStringLiteral(stringValue);
@@ -272,21 +272,21 @@ bool BSScript::LinkerProcessor::ConvertVarTypeAndValue(const BSFixedString& aTyp
             arConvertedValue = static_cast<Variable&&>(kValue);
         }
         break;
-    case ByteCode::Argument::kInt:
+    case ByteCode::Argument::IntLit:
         {
             int intValue = 0;
             aValue.GetIntLiteral(intValue);
             arConvertedValue = Variable(TypeInfo(TypeInfo::INT), intValue);
         }
         break;
-    case ByteCode::Argument::kFloat:
+    case ByteCode::Argument::FloatLit:
         {
             float floatValue = 0.0f;
             aValue.GetFloatLiteral(floatValue);
             arConvertedValue = Variable(TypeInfo(TypeInfo::FLOAT), floatValue);
         }
         break;
-    case ByteCode::Argument::kBool:
+    case ByteCode::Argument::BoolLit:
         {
             bool boolValue = false;
             aValue.GetBoolLiteral(boolValue);

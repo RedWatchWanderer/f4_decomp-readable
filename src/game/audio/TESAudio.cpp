@@ -12377,7 +12377,7 @@ bool NonDialogSubCategory_GetBlockSpeedChange()
 
 // @f4 0x140c9b840  game/audio/TESAudio.cpp:285
 namespace ns_NonDialogSubCategory_GetCategoryAttenuation {
-namespace BSISoundCategoryUtils { enum FadeType { kFadeCount = 6 }; }
+namespace BSISoundCategoryUtils { enum FadeType { EnumCount = 6 }; }
 
 class BSISoundCategory
 {
@@ -12443,11 +12443,11 @@ public:
 unsigned short NonDialogSubCategory::GetCategoryAttenuation(BSISoundCategoryUtils::FadeType aeType) const
 {
     unsigned int uiTotal = 0;
-    if (aeType < BSISoundCategoryUtils::kFadeCount)
+    if (aeType < BSISoundCategoryUtils::EnumCount)
     {
         uiTotal = usAttenuation[static_cast<unsigned int>(aeType)];
     }
-    else if (aeType == BSISoundCategoryUtils::kFadeCount)
+    else if (aeType == BSISoundCategoryUtils::EnumCount)
     {
         if (bFade0 || bFade2 || bFade1 || bFade3)
         {

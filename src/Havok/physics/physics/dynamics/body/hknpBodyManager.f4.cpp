@@ -164,7 +164,6 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer;
 	struct ScheduledBodyChange
 	{
 		hknpBodyId m_bodyId;
@@ -267,7 +266,6 @@ template<> struct hkSignal1<unsigned char> : public hkSignal
 class hknpShapeManager
 {
 public:
-	struct MutableShapeInfo;
 	struct MutableShapeInfo;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
@@ -600,7 +598,6 @@ public:
 	hkpConstraintRuntime* m_runtime;
 	unsigned __int64 m_userData;
 };
-class hknpSpaceSplitter;
 namespace hkBlockStreamBase {
 	class Range
 	{
@@ -620,14 +617,9 @@ template<> class hknpGrid<hkBlockStreamBase::Range>
 public:
 	hkArray<hkBlockStreamBase::Range,hkContainerHeapAllocator> m_entries;
 };
-class hknpCollisionCacheManager;
-class hknpCollisionDispatcher;
-class hknpCollisionQueryDispatcherBase;
 namespace hkBlockStreamBase {
 	struct Block;
 }
-class hknpContactConstraintSolver;
-class hknpConstraintAtomSolver;
 class hknpSolverVelocity
 {
 public:
@@ -645,7 +637,6 @@ public:
 	hknpMotionPropertiesId m_motionPropertiesId;
 	hkHalf m_angularSpeedLimit;
 };
-class hknpDeactivationManager;
 struct hknpBodyCinfo
 {
 	const hknpShape* m_shape;
@@ -778,7 +769,6 @@ public:
 	hknpSimulationContext* m_simulationContext;
 	unsigned char pad_0158[0x8];
 };
-class hkPrimaryCommandDispatcher;
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
 public:
@@ -921,7 +911,6 @@ public:
 	enum Type {};
 	hkEnum<hknpShapeTagCodec::Type,unsigned char> m_type;
 };
-class hknpNullShapeTagCodec;
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
@@ -946,18 +935,14 @@ public:
 	hknpSolverData* m_solverData;
 	hknpSimulationThreadContext* m_simulationThreadContext;
 };
-class hknpPostCollideTask;
-class hknpPostSolveTask;
 template<> class hknpGrid<hkBlockStreamBase::LinkedRange>
 {
 public:
 	hkArray<hkBlockStreamBase::LinkedRange,hkContainerHeapAllocator> m_entries;
 };
-class hknpSimulationContext;
 template<> struct hkSignal1<hknpAction *> : public hkSignal
 {
 };
-class hknpActionManager;
 class hknpBroadPhaseConfig : public hkReferencedObject
 {
 public:

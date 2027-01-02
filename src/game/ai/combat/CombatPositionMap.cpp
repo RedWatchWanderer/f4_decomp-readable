@@ -388,7 +388,7 @@ public:
     enum POSITION {
         PRIMARY = 0,
         SECONDARY = 1,
-        POS_COUNT = 2
+        POSITION_COUNT = 2
     };
 
     class Key {
@@ -1480,8 +1480,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_CombatPositionMap {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1490,7 +1490,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1553,8 +1553,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CombatPositionMap<Work
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->key, entry->Value);
         do {
             ++entry;

@@ -4162,13 +4162,13 @@ class TypeInfo
 public:
     enum RawType
     {
-        kNone
+        NONE
     };
 
     TypeInfo()
     {
         uiRaw = 0;
-        eRawType = kNone;
+        eRawType = NONE;
     }
 
     union

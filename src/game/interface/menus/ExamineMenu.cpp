@@ -7023,7 +7023,7 @@ namespace BSContainer {
 
 // The kinds of forms.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
 enum ENUM_FORM_ID {
-    kMISC = 0x23,
+    MISC_ID = 0x23,
 };
 
 // A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
@@ -7190,7 +7190,7 @@ struct _lambda_18a51ba4d60e1b4678f8a22f326531a1_ {
         unsigned int rank = 0;
         GetRankFunctor getRank = { rank };
         item.ForEachStack(getRank);
-        return item.pObject->formType == kMISC && static_cast<TESObjectMISC*>(item.pObject)->IsLooseMod() &&
+        return item.pObject->formType == MISC_ID && static_cast<TESObjectMISC*>(item.pObject)->IsLooseMod() &&
                choice.mod == static_cast<TESObjectMISC*>(item.pObject)->GetDefaultMod() &&
                (menu->QIgnoreRank() || choice.rank == rank);
     }

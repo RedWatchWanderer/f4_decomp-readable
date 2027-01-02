@@ -1489,7 +1489,7 @@ public:
         BUILDING = 1,    // src: PDB 1.10.155
         FOLLOWING = 2,
         QUEUED = 7,
-        DONE = 8,        // src: reasoned (the finished state's enumerator is unnamed in the PDB facts)
+        BUILT = 8,        // src: reasoned (the finished state's enumerator is unnamed in the PDB facts)
         REQUEUING = 9
     };
 
@@ -2694,8 +2694,6 @@ struct CombatPathController : CombatObject
 	virtual void Fail(CombatPath*);
 	virtual void Shutdown(CombatPath*);
 };
-
-class CombatEventSource;
 
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(CombatPath::Handle*, NiPointer<Actor>*);
 extern "C" bool CombatEventSource_NotifyInternal_CombatPathStateChangeEvent(CombatEventSource*, const CombatPathStateChangeEvent&);
@@ -4408,7 +4406,7 @@ inline void GetRef(uint32_t handle, TESObjectREFR*& outRef) {
 class CombatPathDestinationRef {
 public:
     virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
-    BGSWorldLocation location;
+    BGSWorldLocation Destination;
     float fRadius;
     uint32_t pad24;
     uint32_t hRef;
@@ -4420,7 +4418,7 @@ public:
 // src: PC_PDB_2019 0x1411ddaf0
 void CombatPathDestinationRef::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
 
-    BGSWorldLocation_SaveGame(&location, apSaveGameBuffer);
+    BGSWorldLocation_SaveGame(&Destination, apSaveGameBuffer);
     apSaveGameBuffer->SaveFloat(fRadius);
     {
         __declspec(align(16)) TESObjectREFR* refPtr = 0;

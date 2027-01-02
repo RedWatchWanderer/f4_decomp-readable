@@ -580,8 +580,6 @@ struct Object;
 struct BSTBTreePolicy;
 struct Object3;
 
-struct Object;
-
 struct BSTBTreePolicy
 {
     uint32_t uiActiveEntry;

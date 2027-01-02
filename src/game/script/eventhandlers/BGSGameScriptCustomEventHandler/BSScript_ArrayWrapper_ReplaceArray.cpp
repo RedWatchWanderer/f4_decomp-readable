@@ -15,15 +15,15 @@ namespace BSScript {
 // src: reasoned (Papyrus raw types: 6 = var, array types are 10 above their element type)
 class TypeInfo {
 public:
-    enum RawType { kNone = 0, kVar = 6, kArrayStart = 10, kObjectArray = 11, kVarArray = 16, kArrayEnd = 18 };   // src: reasoned
+    enum RawType { NONE = 0, VAR = 6, ARRAY_TYPE_START = 10, ARRAY_OBJECT = 11, ARRAY_VAR = 16, ARRAY_TYPE_MAX = 18 };   // src: reasoned
     TypeInfo(RawType aType) { data = 0; rawType = aType; }   // src: reasoned (the game zeroes the whole word, then stores the raw type)
-    bool IsPrimitiveArray() const { return uint32_t(rawType - kObjectArray) <= uint32_t(kVarArray - kObjectArray); }   // src: reasoned
+    bool IsPrimitiveArray() const { return uint32_t(rawType - ARRAY_OBJECT) <= uint32_t(ARRAY_VAR - ARRAY_OBJECT); }   // src: reasoned
     void SetArray(bool abArray)   // src: reasoned
     {
         if (abArray && !IsPrimitiveArray()) {
-            if (rawType < kArrayEnd) {
+            if (rawType < ARRAY_TYPE_MAX) {
                 if (!IsPrimitiveArray())
-                    rawType = RawType(rawType + kArrayStart);
+                    rawType = RawType(rawType + ARRAY_TYPE_START);
             } else if (!(data & 1)) {
                 data |= 1;
             }
@@ -40,7 +40,7 @@ class Array;
 class Variable {
 public:
     Variable(const TypeInfo& aType) : VarType(aType) { uiValue = 0; }   // src: reasoned
-    Variable(const Variable& aRhs) : VarType(TypeInfo::kNone) { uiValue = 0; Assign(aRhs); }   // src: reasoned (empty, then Assign)
+    Variable(const Variable& aRhs) : VarType(TypeInfo::NONE) { uiValue = 0; Assign(aRhs); }   // src: reasoned (empty, then Assign)
     ~Variable() { Cleanup(); }
     Variable& operator=(Variable&& aRhs)   // src: reasoned (move by swap; the old value dies with the temporary)
     {
@@ -116,7 +116,7 @@ public:
 template <>
 inline TypeInfo TypeTraits<Variable>::QTypeInfo(IVirtualMachine&)
 {
-    return TypeInfo(TypeInfo::kVar);
+    return TypeInfo(TypeInfo::VAR);
 }
 
 template <>

@@ -7708,7 +7708,7 @@ struct ExtraLock
     const void* vtable;
 
     ExtraLock* next;
-    uint16_t linkFlags;
+    uint16_t usFlags;
     uint8_t type;
     REFR_LOCK* lock;
 };
@@ -7720,7 +7720,7 @@ ExtraLock* ExtraLock_ctor_ExtraDataList(ExtraLock* extra)
     extra->type = 0x2a;
     extra->vtable = ExtraLock_vftable;
     extra->next = 0;
-    extra->linkFlags = 0;
+    extra->usFlags = 0;
 
     void* memory = MemoryManager::Instance().Allocate(sizeof(REFR_LOCK), 0, false);
     if (memory)

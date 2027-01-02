@@ -1699,7 +1699,7 @@ public:
 
     uint32_t m_uiRefCount;
     CombatInventoryItemMagic* spMagicItem_m_pObject;
-    Actor* actor;
+    Actor* pMagic;
 
     bool CheckAlreadyCast(void* context);
 };
@@ -1709,7 +1709,7 @@ bool CombatMagicCaster::CheckAlreadyCast(void* apCombatController)
 {
     CombatHandlePtr_Actor sptarget(GetTarget(apCombatController));
     TESObjectREFR* held = sptarget.spObject.m_pObject;
-    bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, actor);
+    bool result = CombatMagicCaster_CheckAlreadyCast_Actor(sptarget.pObject, pMagic);
     if (held)
         held->DecRefCount();
     return result;
@@ -2827,7 +2827,7 @@ struct CombatMagicCasterRestore
     virtual void Pad0();
     char pad08[8];
     CombatInventoryItemMagic* spMagicItem;       // 0x10
-    Actor* actor;         // 0x18
+    Actor* pMagic;         // 0x18
     uint32_t fCastStartTimeStamp;                 // 0x20
     float fTotalMagnitude;                  // 0x24
 
@@ -2841,7 +2841,7 @@ void CombatMagicCasterRestore::CombatMagicCasterRestore_NotifyStartCast(void* ap
     union { float f; uint32_t u; } start;
     start.f = AITimer_fTimer;
     fCastStartTimeStamp = start.u;
-    if (actor->GetCastingType() != 2)
+    if (pMagic->GetCastingType() != 2)
     {
         fTotalMagnitude = spMagicItem->fMagnitude + fTotalMagnitude;
         CombatMagicCasterRestore_CheckTotalMagnitude(this, apCombatController, 0.0f);
@@ -3779,8 +3779,6 @@ struct MagicItemVtbl
     unsigned char pad00[0x358];                      // 0x00
     int(__fastcall *GetDelivery)(const MagicItem *);  // 0x358
 };
-
-class MagicItem;
 
 // src: reasoned
 struct InventoryItemMagicVtbl

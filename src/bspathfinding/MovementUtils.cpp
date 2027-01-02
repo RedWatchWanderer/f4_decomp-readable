@@ -621,7 +621,7 @@ namespace ns_MovementUtils_DenormalizeSpeedForDirection {
 // src: PC_PDB_2019 0x1424eb190
 
 namespace Movement {
-enum SPEED_DIRECTION { SD_LEFT = 0, RIGHT = 1, FORWARD = 2, BACK = 3, SD_ROTATE = 4 };
+enum SPEED_DIRECTION { LEFT = 0, RIGHT = 1, FORWARD = 2, BACK = 3, ROTATIONS = 4 };
 
 // The maximum speeds per direction: a 0 entry, walk, run and sprint.
 struct MaxSpeeds {

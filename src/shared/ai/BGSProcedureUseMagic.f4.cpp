@@ -1057,7 +1057,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    enum ForEachResult { Stop, Continue };
 }
 
 // Name is a guess: the inner lambda's closure type; BGSProcedureUseMagic_lambda_3dd6173c_operator_call is its operator().
@@ -1072,7 +1072,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? BGSProcedureUseMagic_lambda_3dd6173c_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? BGSProcedureUseMagic_lambda_3dd6173c_operator_call(visitor, ref) : BSContainer::Continue;
     }
 };
 
@@ -1140,8 +1140,8 @@ public:
     {
         Iterator it(*this);
         const Entry* end = pTable ? pTable + this->uiSize : 0;
-        BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (; it.current != end && result == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
 };

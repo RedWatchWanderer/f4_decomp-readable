@@ -95,7 +95,7 @@ namespace ns_CExpression_InfixToPostfix {
 enum EXPRESSION_OPERATORS {
   EXP_LEFTPAREN, EXP_RIGHTPAREN, EXP_AND, EXP_OR, EXP_LESSEQUAL, EXP_LESS, EXP_GREATEREQUAL,
   EXP_GREATER, EXP_EQUAL, EXP_NOTEQUAL, EXP_SUBTRACT, EXP_ADD, EXP_MULTIPLY, EXP_DIVIDE, EXP_MODULUS, EXP_UNARYMINUS,
-  Operand
+  EXP_COUNT
 };
 
 struct ExpressionOperator {
@@ -152,12 +152,12 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
   unsigned count;
   do {
     char token[64];
-    EXPRESSION_OPERATORS eNewOperator = Operand;
+    EXPRESSION_OPERATORS eNewOperator = EXP_COUNT;
     count = CExpression_GetNextToken(this, &ifptr, token, eNewOperator, false, 0);
     EXPRESSION_OPERATORS current;
     if (count) {
       current = eNewOperator;
-      if (current < Operand) {
+      if (current < EXP_COUNT) {
         switch (current) {
         case EXP_LEFTPAREN:
           if (m_charStack.full()) {
@@ -218,7 +218,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
     } else {
       current = eNewOperator;
     }
-    if (current == Operand)
+    if (current == EXP_COUNT)
       bPrevWasValue = true;
     else if (current >= EXP_AND && current <= EXP_UNARYMINUS)
       bPrevWasValue = false;

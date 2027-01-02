@@ -700,9 +700,9 @@ namespace ns_BGSLoadedReferenceCollection_RemoveReference {
 // The form-type discriminator carried by a form at offset 0x1a.
 enum ENUM_FORM_ID : int
 {
-    kFormType_Door = 0x20,
-    kFormType_MovableStatic = 0x26,
-    kFormType_Activator = 0x41,
+    DOOR_ID = 0x20,
+    MSTT_ID = 0x26,
+    ACHR_ID = 0x41,
 };
 
 class TESObjectREFR;
@@ -780,7 +780,7 @@ void BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_RemoveReference(
     if (LoadedReferenceMap* prefMap = BGSLoadedReferenceCollection_GetFormTypeMap(this, eformType))
         LoadedReferenceMap_RemoveReference(prefMap, apRef);
 
-    if (eformType == kFormType_Door)
+    if (eformType == DOOR_ID)
     {
         if (TESObjectREFR_GetTeleport(apRef))
             LoadedReferenceMap_RemoveReference(&TeleportDoorMap, apRef);
@@ -791,7 +791,7 @@ void BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_RemoveReference(
     }
 
     if (apRef->base.HasAttraction() &&
-        !(apRef->base.formType == kFormType_Activator ? apRef : nullptr))
+        !(apRef->base.formType == ACHR_ID ? apRef : nullptr))
         LoadedReferenceMap_RemoveReference(&AttractionMap, apRef);
 
     if (apRef->data.pObjectReference->vtable->isHeadtrackTarget(apRef->data.pObjectReference))

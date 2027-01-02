@@ -8245,8 +8245,6 @@ struct Entry {
 };
 }
 
-class MasterTexture;
-
 } // namespace BSTextureArray
 
 namespace BSTextureStreamer {

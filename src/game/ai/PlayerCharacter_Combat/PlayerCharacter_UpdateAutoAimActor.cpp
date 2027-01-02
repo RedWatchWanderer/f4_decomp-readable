@@ -34,6 +34,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 class Actor;
 class TESAmmo;
@@ -383,10 +384,10 @@ class bhkPickData
 public:
     enum COLLECTOR_TYPE
     {
-        COLLECTOR_CLOSEST = 1, COLLECTOR_UNKNOWN3 = 3
+        CLOSEST_HIT = 1, INVALID = 3
     };
 
-    bhkPickData() : CustomCollideLayers(0), pnpCollector(0), eCollectorType(COLLECTOR_UNKNOWN3),
+    bhkPickData() : CustomCollideLayers(0), pnpCollector(0), eCollectorType(INVALID),
         IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false) {}
 
     float GetHitFraction() const;
@@ -767,7 +768,6 @@ public:
 };
 
 enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_VERY_HIGH = 5 };
 
 class Actor : public TESObjectREFR
 {
@@ -1600,7 +1600,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
                         && !(npcMinY.y == -1.0f && npcMaxY.y == 1.0f)
                         && !(npcMinY.y < fScreenMin && npcMaxY.y < fScreenMin)
                         && !(npcMinY.y > fScreenMax && npcMaxY.y > fScreenMax)
-                        && (pPlayer->RequestLOS(sptestActor, DETECTION_PRIORITY_VERY_HIGH) || afMaxDistanceOverride > 0.0f)
+                        && (pPlayer->RequestLOS(sptestActor, DETECTION_PRIORITY_CRITICAL) || afMaxDistanceOverride > 0.0f)
                         && (sptestActor->GetHostileToActor(pPlayer) || CanActivateAtADistance(sptestActor)
                             || BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker) == sptestActor->GetHandle()
                             || (bSpecialProjectile && !sptestActor->QFlag26())))
@@ -1627,7 +1627,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     SpecificItemCollector collector(pbestActor);
     if (pbestActor)
     {
-        pickData.eCollectorType = bhkPickData::COLLECTOR_CLOSEST;
+        pickData.eCollectorType = bhkPickData::CLOSEST_HIT;
         pickData.pnpCollector = &collector;
     }
 

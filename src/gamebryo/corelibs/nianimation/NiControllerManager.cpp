@@ -2824,7 +2824,6 @@ struct SequenceVTable {
     void* reserved[40];
     bool (*Deactivate)(NiControllerSequence*, float, bool);
 };
-class NiControllerSequence;
 
 namespace BSCRC32
 {

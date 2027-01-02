@@ -468,7 +468,6 @@ public:
     virtual void setRigidBodyTransformImpl(hkReferencedObject* rigidBody, const hkQsTransformf& transform) const = 0;
     virtual void getRigidBodyTransformImpl(hkReferencedObject* rigidBody, hkQsTransformf& transform) const = 0;
 };
-class hkbCharacterSetup;
 struct hkbSceneCharacters
 {
 	struct SceneCharacterInfo;

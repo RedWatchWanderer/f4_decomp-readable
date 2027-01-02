@@ -422,8 +422,6 @@ struct TESPackage {
     int32_t ePROCEDURE_TYPE;          // 0xc0
 };
 
-class ActorPackageData;
-
 struct ActorPackage {
     BSSpinLock PackageLock;           // 0x00
     TESPackage* pPackage;             // 0x08

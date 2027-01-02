@@ -772,7 +772,7 @@ protected:
 
 // Which part of an actor base a template form supplies.
 enum TEMPLATE_USE_FLAG {
-    TEMPLATE_USE_FLAG_COUNT = 13
+    TU_COUNT = 13
 };
 
 class TESLevItem;
@@ -796,7 +796,7 @@ private:
 // first use and released again once every slot is empty.
 void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEMPLATE_USE_FLAG aeFlag)
 {
-    if (aeFlag >= TEMPLATE_USE_FLAG_COUNT)
+    if (aeFlag >= TU_COUNT)
         return;
 
     if (apTemplate != nullptr)
@@ -804,8 +804,8 @@ void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEM
         if (ppTemplateFormA == nullptr)
         {
             ppTemplateFormA = (TESForm**)LocalMemoryManager::GetSingleton().Allocate(
-                sizeof(TESForm*) * TEMPLATE_USE_FLAG_COUNT, 0, false);
-            memset(ppTemplateFormA, 0, sizeof(TESForm*) * TEMPLATE_USE_FLAG_COUNT);
+                sizeof(TESForm*) * TU_COUNT, 0, false);
+            memset(ppTemplateFormA, 0, sizeof(TESForm*) * TU_COUNT);
         }
         ppTemplateFormA[aeFlag] = apTemplate;
         return;
@@ -816,7 +816,7 @@ void TESActorBaseData::TESActorBaseData_SetTemplateForm(TESForm* apTemplate, TEM
 
     ppTemplateFormA[aeFlag] = nullptr;
     bool bkeep = false;
-    for (uint32_t i = 0; i < TEMPLATE_USE_FLAG_COUNT && !bkeep; ++i)
+    for (uint32_t i = 0; i < TU_COUNT && !bkeep; ++i)
         bkeep = (ppTemplateFormA[i] != nullptr);
     if (bkeep)
         return;

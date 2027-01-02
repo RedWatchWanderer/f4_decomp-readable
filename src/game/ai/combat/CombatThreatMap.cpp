@@ -3042,18 +3042,18 @@ public:
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(const ActorHandle& arhActor) const
     {
-        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+        return hOwner != arhActor && (!hTarget.iBits || hTarget == arhActor);
     }
 
     bool CheckCollision(const CombatMathUtilities::Shape& arShape, float afStartTime, float afEndTime) const;
 
     char cData08[0x34 - 0x8];
-    float fPriority;          // 0x34
+    float fDamage;          // 0x34
     char cData38[0x48 - 0x38];
     float fStartTime;         // 0x48
     float fEndTime;           // 0x4c
     char cData50[0x54 - 0x50];
-    ActorHandle hAttacker;    // 0x54
+    ActorHandle hOwner;    // 0x54
     ActorHandle hTarget;      // 0x58
 };
 
@@ -3109,7 +3109,7 @@ struct ThreatPriorityCompare
 {
     int operator()(const NiPointer<CombatThreat>& arspA, const NiPointer<CombatThreat>& arspB) const
     {
-        return !(arspA->fPriority <= arspB->fPriority) ? -1 : 1;
+        return !(arspA->fDamage <= arspB->fDamage) ? -1 : 1;
     }
 };
 
@@ -3200,16 +3200,16 @@ public:
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(ActorHandle arhActor) const
     {
-        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+        return hOwner != arhActor && (!hTarget.iBits || hTarget == arhActor);
     }
 
     char cData00[0x34];
-    float fPriority;          // 0x34
+    float fDamage;          // 0x34
     char cData38[0x48 - 0x38];
     float fStartTime;         // 0x48
     float fEndTime;           // 0x4c
     char cData50[0x54 - 0x50];
-    ActorHandle hAttacker;    // 0x54
+    ActorHandle hOwner;    // 0x54
     ActorHandle hTarget;      // 0x58
 };
 
@@ -3265,7 +3265,7 @@ struct ThreatPriorityCompare
 {
     int operator()(const NiPointer<CombatThreat>& arspA, const NiPointer<CombatThreat>& arspB) const
     {
-        return !(arspA->fPriority <= arspB->fPriority) ? -1 : 1;
+        return !(arspA->fDamage <= arspB->fDamage) ? -1 : 1;
     }
 };
 
@@ -3476,20 +3476,20 @@ public:
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(ActorHandle arhActor) const
     {
-        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+        return hOwner != arhActor && (!hTarget.iBits || hTarget == arhActor);
     }
 
     char cData08[0x18 - 0x8];
-    NiPoint3 kPosition;    // 0x18
+    NiPoint3 ThreatLocation;    // 0x18
     char cData24[0x30 - 0x24];
     float fRadius;         // 0x30
     char cData34[0x48 - 0x34];
     float fStartTime;      // 0x48
     float fEndTime;        // 0x4c
     char cData50[0x54 - 0x50];
-    ActorHandle hAttacker; // 0x54
+    ActorHandle hOwner; // 0x54
     ActorHandle hTarget;   // 0x58
-    NiPoint3 kVelocity;    // 0x5c
+    NiPoint3 CachedLinearVelocity;    // 0x5c
 };
 
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;   // first-use guard of the class type below
@@ -3559,7 +3559,7 @@ BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(u
             && pThreat->fEndTime - AITimer_fTimer >= fCombatThreatSetupPathStartTime.uValue.f)
         {
             BSPathingAvoidNode kNode;
-            kNode.SetSphere(fCombatThreatSetupPathAnticipateTime.uValue.f * pThreat->kVelocity + pThreat->kPosition, arspThreat->fRadius);
+            kNode.SetSphere(fCombatThreatSetupPathAnticipateTime.uValue.f * pThreat->CachedLinearVelocity + pThreat->ThreatLocation, arspThreat->fRadius);
             kNode.fCost = fCombatThreatSetupPathAvoidNodeCost.uValue.f;
             pRequest->AddAvoidNode(kNode);
         }

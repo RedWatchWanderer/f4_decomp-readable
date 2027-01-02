@@ -35,6 +35,7 @@
 #include "types/EVENT_COLLECT_FILTER.h"
 #include "shared/NiQuaternion.h"
 #include "shared/SubgraphIdentifier.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 
 class BSPathingSpace : public BSIntrusiveRefCounted
@@ -286,28 +287,17 @@ inline float FlightACos(float fValue)
     return 3.1415927f;
 }
 
-class BGSAnimationSubGraphDataSingleton
-{
-  public:
-    enum Role { SGR_MT = 0 };
-};
-
-namespace AnimationSystemUtils
-{
-    struct UtilsClipData
-    {
-        ~UtilsClipData();
+class BGSAnimationSubGraphDataSingleton {
+  public: enum Role { SGR_MT = 0 }; };
+namespace AnimationSystemUtils { struct UtilsClipData { ~UtilsClipData();
 
         const void* pClipData;          // 0x00, a ClipGeneratorData
         const void* pAnimData;          // 0x08, a BoundAnimationData
         float fPlaybackSpeed;           // 0x10
         float fMotionWeight;            // 0x14
-        float fCurrentTime;             // 0x18
-    };
+        float fCurrentTime;             // 0x18 };
 
-    bool GetAnimationEndpoint(float afScale, const BSScrapArray<UtilsClipData>& arClipData, NiPoint3& arTranslation, NiQuaternion& arRotation, float& arDuration);
-}
-
+    bool GetAnimationEndpoint(float afScale, const BSScrapArray<UtilsClipData>& arClipData, NiPoint3& arTranslation, NiQuaternion& arRotation, float& arDuration); }
 namespace InteractionUtils
 {
     struct InteractionData
@@ -425,10 +415,6 @@ public:
     BSTArray<BSPathingGoal, BSTArrayHeapAllocator> GoalsA;
 };
 
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_ACTION_HOVER = 0x4f
-};
 
 namespace PathBuilderFlight
 {
@@ -717,7 +703,7 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
         if (apTarget)
             InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, *apTarget, 0, actionIdlesA);
         else
-            InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, (const IKeywordFormBase*)0, 0, actionIdlesA);
+            InteractionUtils::CollectInteractionData(*pActor->pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, (const IKeywordFormBase*) 0, 0, actionIdlesA);
     }
     for (unsigned int i = 0; i < actionIdlesA.QSize(); ++i)
     {
@@ -755,7 +741,7 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
         aspRequest->Goal.fNormalizedSpeedAtGoal = 0.0f;
 
         BSScrapArray<ActionInfo> actionInfoA(8);
-        CollectActionInfo(DEFAULT_OBJECT_ACTION_HOVER, spref, actionInfoA, 0);
+        CollectActionInfo(DO_ACTION_HOVER_START, spref, actionInfoA, 0);
 
         bool bHasGoals = aspRequest->GoalsA.QSize() != 0;
         unsigned int uiGoalCount = bHasGoals ? aspRequest->GoalsA.QSize() : 1;

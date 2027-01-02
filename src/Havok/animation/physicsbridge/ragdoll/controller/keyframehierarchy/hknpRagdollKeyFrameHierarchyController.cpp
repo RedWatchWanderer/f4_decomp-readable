@@ -403,7 +403,7 @@ public:
     uint64_t unk38;                                                  // src: reasoned name
     uint64_t m_controlDatas_m_data;                                                  // src: reasoned name
     uint64_t unk48;                                                  // src: reasoned name
-    hknpRagdollKeyFrameHierarchyUtility::RagdollControl m_control;   // src: reasoned name
+    hknpRagdollKeyFrameHierarchyUtility::RagdollControl m_ragdollControl;   // src: reasoned name
     hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem> m_buffer; // src: PDB 1.10.155 (name)
     hkArray<int> m_latestOutput;                                       // src: PDB 1.10.155 (name)
 };
@@ -411,13 +411,13 @@ public:
 // src: PC_PDB_2019 0x141a76b90
 void hknpRagdollKeyFrameHierarchyController::init(hknpRagdoll* ragdoll, hknpWorld* world, bool initializeBuffers)
 {
-    m_control.m_ragdoll = ragdoll;
-    m_control.m_world = world;
+    m_ragdollControl.m_ragdoll = ragdoll;
+    m_ragdollControl.m_world = world;
     if (initializeBuffers)
     {
         m_buffer.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
-        m_control.m_workElems = m_buffer.begin();
-        hknpRagdollKeyFrameHierarchyUtility::initialize(m_control, m_buffer.begin());
+        m_ragdollControl.m_workElems = m_buffer.begin();
+        hknpRagdollKeyFrameHierarchyUtility::initialize(m_ragdollControl, m_buffer.begin());
 
         m_latestOutput.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
         for (int i = 0; i < m_latestOutput.getSize(); i++)

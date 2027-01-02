@@ -187,7 +187,6 @@ template<> class hkBlockStream<hknpBodyIdPair> : public hkBlockStreamBase::Strea
 {
 public:
 	class Writer;
-	class Writer;
 };
 class hknpHybridBroadPhase : public hknpBroadPhase
 {
@@ -207,7 +206,6 @@ public:
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
-	class Writer;
 	class Writer;
 };
 namespace hkBlockStreamBase {
@@ -944,7 +942,6 @@ class hknpBroadPhaseConfig : public hkReferencedObject
 public:
     // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hknpBroadPhaseConfig member (folded code or pure virtual)
 };
-class hknpHybridBroadPhaseTaskContext;
 namespace hkBlockStreamBase {
     // havok/source/common/base/container/blockstream/hkblockstreambasestream.h:28  (size 0x100)
     class Stream

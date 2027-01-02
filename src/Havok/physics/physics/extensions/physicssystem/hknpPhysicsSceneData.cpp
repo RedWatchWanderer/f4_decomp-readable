@@ -420,8 +420,6 @@ public:
     virtual ~hknpRefWorldCinfo();
     hknpWorldCinfo m_info;
 };
-class hknpMotion;
-class hkBlockStreamAllocator;
 template<> struct hkFreeListArray<hknpMaterial,hknpMaterialId,8,hknpMaterial::FreeListArrayOperations>
 {
     hkArray<hkFreeListArrayElement<hknpMaterial>,hkContainerHeapAllocator> m_elements;

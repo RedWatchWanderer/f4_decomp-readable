@@ -595,7 +595,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        AVT_ALL = 10,
+        TYPE_COUNT = 10,
     };
 
     template <class F>
@@ -626,7 +626,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eAVType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::TYPE_COUNT || apInfo->eAVType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }
@@ -679,7 +679,7 @@ const ActorValueInfo* ActorValue::RemapActorValueIndex(int aiOldActorValue)
     if (aiOldActorValue >= 0)
     {
         const RemapActorValueFunctor func = { presult, aiOldActorValue };
-        ForEachActorValue(func, AVT_ALL);
+        ForEachActorValue(func, TYPE_COUNT);
     }
     return presult;
 }
@@ -2620,7 +2620,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        AVT_ALL = 10,
+        TYPE_COUNT = 10,
     };
 
     ActorValueInfo* pNamed[0x87];
@@ -2664,7 +2664,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::TYPE_COUNT || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }
@@ -2782,7 +2782,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        AVT_ALL = 10,
+        TYPE_COUNT = 10,
     };
 
 
@@ -2810,7 +2810,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::TYPE_COUNT || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }
@@ -3009,7 +3009,6 @@ template std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,s
 
 // @f4 0x1406a11c0  VC/functional:516
 class Actor;
-class ActorValueInfo;
 template std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1406a1210  VC/functional:637
@@ -3716,8 +3715,6 @@ void ActorValueCallbackImpl::_Delete_this(bool _Deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Actor
 
 // @f4 0x1406a1af0  VC/functional:239
-class ActorValueOwner;
-class ActorValueInfo;
 template float std::_Func_impl<std::_Callable_fun<float (*const)(ActorValueOwner const *,ActorValueInfo const &),0>,std::allocator<std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(const ActorValueOwner *&&, const ActorValueInfo &);
 
 // @f4 0x1406a1b00  VC/functional:239
@@ -3759,13 +3756,9 @@ void* std_Func_impl_Get_Actor(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_Actor
 
 // @f4 0x1406a1ba0  VC/functional:516
-class ActorValueOwner;
-class ActorValueInfo;
 template bool std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1406a1bb0  VC/functional:516
-class Actor;
-class ActorValueInfo;
 template bool std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1406a1bc0  VC/functional:239
@@ -3879,13 +3872,9 @@ void* std_Func_impl_Target_type_Actor()
 }
 
 // @f4 0x1406a1da0  VC/functional:516
-class ActorValueOwner;
-class ActorValueInfo;
 template void std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1406a1dd0  VC/functional:516
-class Actor;
-class ActorValueInfo;
 template void std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1406a1e00  VC/xmemory0:590

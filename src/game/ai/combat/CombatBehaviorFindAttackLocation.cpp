@@ -6990,7 +6990,6 @@ CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
 // @f4 0x141111140  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode {
 struct SoundManager;
-struct SoundSource;
 
 struct NiPoint3
 {
@@ -7008,25 +7007,25 @@ struct NiPoint3
 
 struct CombatNavmeshSearchNode
 {
-    SoundSource* pNavMesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     uint32_t positionFlags;
-    NiPoint3 position;
+    NiPoint3 Location;
     uint32_t playbackContext;
     uint32_t fDistance;
     uint16_t usUserData;
     uint8_t ucGoalIndex;
     uint8_t Flags;
 
-    void CopyFrom(const CombatNavmeshSearchNode& settings)
+    void CopyFrom(const CombatNavmeshSearchNode& other)
     {
-        pNavMesh = settings.pNavMesh;
-        usTriangle = settings.usTriangle;
-        position.CopyFrom(settings.position);
-        fDistance = settings.fDistance;
-        usUserData = settings.usUserData;
-        ucGoalIndex = settings.ucGoalIndex;
-        Flags = settings.Flags;
+        pNavMesh = other.pNavMesh;
+        usTriangle = other.usTriangle;
+        Location.CopyFrom(other.Location);
+        fDistance = other.fDistance;
+        usUserData = other.usUserData;
+        ucGoalIndex = other.ucGoalIndex;
+        Flags = other.Flags;
     }
 };
 

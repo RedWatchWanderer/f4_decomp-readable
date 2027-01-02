@@ -253,7 +253,7 @@ public:
     TESObjectREFR* spTargetRef;
     BGSAction* action;
     unsigned ePriority;
-    BGSEquipIndex equipIndex;
+    BGSEquipIndex ActionData;
     char outputData[0x38 - 0x28];
     int iResult;
     char tailData[96 - 0x3c];
@@ -325,7 +325,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(37)) {
-                BGSEquipIndex equipIndex = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.ActionData;
                 BGSObjectInstanceT_TESObjectWEAP selection;
                 TESObjectWEAP* pweap = Actor_GetCurrentWeapon(pactor, &selection, equipIndex)->pObject;
                 selection.Release();
@@ -336,7 +336,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     bretVal = false;
                 }
             } else if (arData.IsDefaultAction(41)) {
-                BGSEquipIndex equipIndex = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.ActionData;
                 BGSObjectInstanceT_TESObjectWEAP selection;
                 TESObjectWEAP* pweap = Actor_GetCurrentWeapon(pactor, &selection, equipIndex)->pObject;
                 selection.Release();
@@ -348,7 +348,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
                     }
                 }
             } else if (arData.IsDefaultAction(117) || arData.IsDefaultAction(120) || arData.IsDefaultAction(118) || arData.IsDefaultAction(119)) {
-                BGSEquipIndex equipIndex = arData.equipIndex;
+                BGSEquipIndex equipIndex = arData.ActionData;
                 BGSObjectInstanceT_TESObjectWEAP selection;
                 Actor_GetCurrentWeapon(pactor, &selection, equipIndex);
                 TESAmmo* pammo = Actor_GetCurrentAmmo(pactor, equipIndex);

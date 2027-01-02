@@ -13808,7 +13808,7 @@ public:
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 public:
-    enum AVType { CONDITION = 5, kAllTypes = 10 };
+    enum AVType { CONDITION = 5, TYPE_COUNT = 10 };
     template <class F> static void ForEachActorValue(const F& arFunctor, AVType aeType);
 
     // Partial layout: one ActorValueInfo* per named actor value, then unnamed fields up to the array.
@@ -14123,7 +14123,7 @@ void ActorValue::ForEachActorValue<lambda_52269e97c076955c498720647ab1a299>(cons
         for (auto it = forms.begin(), end = forms.end(); it != end; ++it)
         {
             ActorValueInfo* info = static_cast<ActorValueInfo*>(*it);
-            if (info && (aeType == kAllTypes || info->eAVType == aeType) &&
+            if (info && (aeType == TYPE_COUNT || info->eAVType == aeType) &&
                 !info->HasFlag(1))
                 arFunctor(*info);
         }

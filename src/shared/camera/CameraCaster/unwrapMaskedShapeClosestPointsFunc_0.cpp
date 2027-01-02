@@ -103,7 +103,7 @@ struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
-namespace hknpCollisionQueryType { enum Enum { QUERY_GET_CLOSEST_POINTS = 4 }; }
+namespace hknpCollisionQueryType { enum Enum { GET_CLOSEST_POINTS = 4 }; }
 
 struct hknpMaterialId
 {
@@ -258,7 +258,7 @@ __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatche
         shapeInputB.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
         shapeInputB.m_shape = targetShape;
 
-        if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_GET_CLOSEST_POINTS,
+        if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::GET_CLOSEST_POINTS,
                                                 !queryAndTargetSwapped, shapeInputA, shapeInputB))
         {
             return;

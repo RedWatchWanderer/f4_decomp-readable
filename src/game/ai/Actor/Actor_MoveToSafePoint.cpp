@@ -21,6 +21,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/IAITarget.h"
 #include "types/IVisitProcedures.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity
 
@@ -275,7 +276,6 @@ public:
     unsigned char GetFlag9() const { return (unsigned char)(Data_iFlags >> 9) & 1; }
 };
 
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
 
 class PackageLocation
 {
@@ -1022,7 +1022,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     if (ppack->GetLocationReference(this)->data.pObjectReference->IsHeadingMarker())
                         bBlocked = true;
                 }
-                if (!bBlocked && ppack->pPackLoc->GetLocType() == PACK_LOC_TYPE_3 && ppack->GetLocationRadius(this) == 0)
+                if (!bBlocked && ppack->pPackLoc->GetLocType() == PLT_EDITORLOC && ppack->GetLocationRadius(this) == 0)
                     bBlocked = true;
             }
         }

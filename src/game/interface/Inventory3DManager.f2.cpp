@@ -634,7 +634,7 @@ struct LoadedInventoryModel {
   float PanMinima[2], PanMaxima[2];
   float fInitialDistance;
   char modelData[0x40 - 0x2c];
-  BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor> Interpolator;
+  BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor> LocationRotationInterp;
 };
 extern float fInventory3DTransitionTime_uValue_str;
 
@@ -655,7 +655,7 @@ void Inventory3DManager::StartItemInterpolation(LoadedInventoryModel &arModel, R
     finish.Position.y = -finish.Position.y;
   if (NiQuaternion::Dot(start.Rotation, finish.Rotation) < 0.0f)
     finish.Rotation = -finish.Rotation;
-  arModel.Interpolator.StartInterpolation(start, finish, fInventory3DTransitionTime_uValue_str, 0.0f);
+  arModel.LocationRotationInterp.StartInterpolation(start, finish, fInventory3DTransitionTime_uValue_str, 0.0f);
 }
 }   // namespace ns_Inventory3DManager_StartItemInterpolation
 

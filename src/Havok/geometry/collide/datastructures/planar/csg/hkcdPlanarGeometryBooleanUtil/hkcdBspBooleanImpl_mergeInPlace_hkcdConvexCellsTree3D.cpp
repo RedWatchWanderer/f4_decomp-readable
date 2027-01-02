@@ -300,7 +300,6 @@ public:
     hkRefPtr<hkcdPlanarGeometry> m_cells;   // 0x18
     hkRefPtr<hkcdPlanarGeometry> m_mesh;   // 0x20
 };
-class hkcdConvexCellsTree2D;
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {

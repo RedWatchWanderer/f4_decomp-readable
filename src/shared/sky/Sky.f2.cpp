@@ -169,7 +169,7 @@ public:
         DAY = 1,
         SUNSET = 2,
         NIGHT = 3,
-        CT_EARLY_SUNRISE = 4,
+        EARLY_SUNRISE = 4,
         LATE_SUNRISE = 5,
         EARLY_SUNSET = 6,
         LATE_SUNSET = 7,
@@ -466,7 +466,7 @@ public:
         SM_INTERIOR,
         SM_SKYDOME_ONLY,
         SM_FULL,
-        SKY_MODE_WORLD_MAP
+        SM_COUNT
     };
 
     virtual ~Sky();
@@ -549,7 +549,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
     }
 
     const bool bgoingToFullOrSkydome = aeNewMode == SM_SKYDOME_ONLY || aeNewMode == SM_FULL;
-    if ((eMode == SM_NONE || eMode == SM_INTERIOR || eMode == SKY_MODE_WORLD_MAP) && bgoingToFullOrSkydome) {
+    if ((eMode == SM_NONE || eMode == SM_INTERIOR || eMode == SM_COUNT) && bgoingToFullOrSkydome) {
         ReloadAllTextures();
         if (pClouds) {
             pClouds->bForceUpdate = true;
@@ -557,7 +557,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
         if (pSun && pSun->spSunBaseNode) {
             pSun->spSunBaseNode->SetAppCulled(aeNewMode == SM_SKYDOME_ONLY);
         }
-    } else if ((eMode == SM_SKYDOME_ONLY || eMode == SM_FULL || eMode == SKY_MODE_WORLD_MAP) &&
+    } else if ((eMode == SM_SKYDOME_ONLY || eMode == SM_FULL || eMode == SM_COUNT) &&
                (aeNewMode == SM_NONE || aeNewMode == SM_INTERIOR)) {
         eMode = aeNewMode;
         if (pPrecip) {
@@ -2874,7 +2874,7 @@ public:
 		DAY = 1,
 		SUNSET = 2,
 		NIGHT = 3,
-		kTime4 = 4,
+		EARLY_SUNRISE = 4,
 		LATE_SUNRISE = 5,
 		EARLY_SUNSET = 6,
 		LATE_SUNSET = 7
@@ -2891,10 +2891,10 @@ void GetTimes(float afGameHour, TESWeather::ColorTime& aeTime1, TESWeather::Colo
 		float first = quarter + afSunriseBegin;
 		if (afGameHour < first) {
 			aeTime1 = TESWeather::NIGHT;
-			aeTime2 = TESWeather::kTime4;
+			aeTime2 = TESWeather::EARLY_SUNRISE;
 			afWeight1 = (first - afGameHour) / quarter;
 		} else if (afGameHour < mid) {
-			aeTime1 = TESWeather::kTime4;
+			aeTime1 = TESWeather::EARLY_SUNRISE;
 			aeTime2 = TESWeather::SUNRISE;
 			afWeight1 = (mid - afGameHour) / quarter;
 		} else if (afGameHour < third) {

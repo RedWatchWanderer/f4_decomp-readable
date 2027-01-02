@@ -5953,7 +5953,7 @@ class ActorValue : public BSTSingletonImplicit<ActorValue> {
 public:
     enum AVType {
         CONDITION = 5,
-        kAll = 10
+        TYPE_COUNT = 10
     };
 
     // ForEachActorValue<lambda> (its lambda type name cannot be written in source)
@@ -6019,7 +6019,7 @@ struct FilteredActorValueVisitor {
     FilteredActorValueVisitor(const ClearDamageLambda& arFunctor, ActorValue::AVType aeType) : rFunctor(arFunctor), eType(aeType) {}
     __forceinline BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if ((eType == ActorValue::kAll || apInfo->eAVType == (uint32_t)eType) && !apInfo->GetIsHidden())
+        if ((eType == ActorValue::TYPE_COUNT || apInfo->eAVType == (uint32_t)eType) && !apInfo->GetIsHidden())
             return rFunctor.Workshop_lambda_4ff8b408_operator_call(apInfo);
         return BSContainer::Continue;
     }

@@ -935,8 +935,6 @@ public:
     hkXmlStreamParser::Token m_token;   // 0xb0
 };
 
-class hkStreamReader;
-
 // src: Havok 2013.2 Common/Serialize/TypeManager/hkTypeManager.h
 class hkTypeManager
 {

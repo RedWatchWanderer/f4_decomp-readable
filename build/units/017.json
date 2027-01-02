@@ -95809,7 +95809,7 @@
 },
 {
 "address":"0x140789ef0",
-"symbol":"?BSTSmartPointer_operator_assign_NavMeshSearchFlee@SmartPointer@@QEAAPEAU1@AEBU1@@Z",
+"symbol":"??4?$BSTSmartPointer@URefCounted@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {

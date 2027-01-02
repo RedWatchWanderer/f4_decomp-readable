@@ -1,6 +1,7 @@
 #include "BSSpinLock.h"
 #include "shared/BSTValueEvent.h"
 #include "BSTEventSink.h"
+#include "enums/UserEvents_INPUT_CONTEXT_ID.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -22,9 +23,6 @@ public:
     void* data;
 };
 
-namespace UserEvents {
-enum INPUT_CONTEXT_ID { kInputContextNone = 0 };
-}
 
 class ShowRolloverParameters {
 public:

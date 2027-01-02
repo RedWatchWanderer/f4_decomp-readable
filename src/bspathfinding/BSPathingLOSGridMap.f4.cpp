@@ -1254,7 +1254,7 @@ public:
     virtual void Write(BSPathingStreamWrite& stream) const;
 
     bool bAllSeen;
-    SeenTriangleArray seenTriangles;
+    SeenTriangleArray SeenTriangleList;
     BSNavmeshInfo* pNavMeshInfo;
     uint32_t iNavMeshGridCellIndex;
 };
@@ -1290,7 +1290,7 @@ struct LOSGridCellCopy
 int BSPathingLOSGridMap_lambda_cf1976af_operator_call(const LOSGridCellCopy* copier, BSPathingLOSGridCell* apLOSGridCell)
 {
     BSPathingLOSGridCell* cell = new BSPathingLOSGridCell;
-    BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(&apLOSGridCell->seenTriangles, &cell->seenTriangles);
+    BSTArray_char_BSTArrayHeapAllocator_CopyTo_char_BSTArrayHeapAllocator(&apLOSGridCell->SeenTriangleList, &cell->SeenTriangleList);
     cell->bAllSeen = apLOSGridCell->bAllSeen;
     cell->pNavMeshInfo = apLOSGridCell->pNavMeshInfo;
     cell->iNavMeshGridCellIndex = apLOSGridCell->iNavMeshGridCellIndex;

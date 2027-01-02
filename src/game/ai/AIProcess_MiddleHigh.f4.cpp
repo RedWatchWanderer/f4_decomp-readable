@@ -4223,8 +4223,6 @@ public:
 
 class TBO_InstanceData;
 
-class TBO_InstanceData;
-
 // src: PDB 1.10.155 (class, base, virtual slots 0 to 73, members, GetFormType and its return, the size, 0x20)
 class TESForm
 {
@@ -4610,8 +4608,6 @@ public:
     TESRace* pRace;
 };
 
-class TESObjectCELL;
-
 // src: PDB 1.10.155 (members, the size, 0xc)
 struct PACKAGE_DATA
 {
@@ -4622,8 +4618,6 @@ struct PACKAGE_DATA
     unsigned short iFOBehaviorFlags;
     unsigned short iPackageSpecificFlags;
 };
-
-class TESPackage;
 
 
 class MiddleLowProcessData;
@@ -7774,8 +7768,6 @@ public:
     bool GetOffLimits();
 };
 
-class TESWorldSpace;
-
 // src: PDB 1.10.155 (class, SetPCAnEnemy)
 class TESFaction
 {
@@ -8130,7 +8122,7 @@ public:
 
 enum PACKAGE_OBJECT_TYPE
 {
-    PACKAGE_OBJECT_TYPE_NONE = 0,
+    POTYPE_NONE = 0,
 };
 
 enum PACK_TARG_TYPE
@@ -8205,7 +8197,7 @@ bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
     if (ptarg)
     {
         const PACK_TARG_TYPE etype = ptarg->GetTargType();
-        PACKAGE_OBJECT_TYPE aeUseItemIgnored = PACKAGE_OBJECT_TYPE_NONE;
+        PACKAGE_OBJECT_TYPE aeUseItemIgnored = POTYPE_NONE;
         PACKAGE_OBJECT_TYPE& reFoundType = pMiddleHigh ? pMiddleHigh->eUseItem : aeUseItemIgnored;
         switch (etype)
         {
@@ -8216,11 +8208,11 @@ bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
             NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
             if (spref)
-                bResult = apActor->HasObjects(spref->pObjectReference, PACKAGE_OBJECT_TYPE_NONE, 1, spref->iFormID, reFoundType);
+                bResult = apActor->HasObjects(spref->pObjectReference, POTYPE_NONE, 1, spref->iFormID, reFoundType);
             break;
         }
         case PACK_TARG_TYPE_OBJECT:
-            bResult = apActor->HasObjects(PackageTarget_GetTargObject(ptarg), PACKAGE_OBJECT_TYPE_NONE, ainumb, 0, reFoundType);
+            bResult = apActor->HasObjects(PackageTarget_GetTargObject(ptarg), POTYPE_NONE, ainumb, 0, reFoundType);
             break;
         case PTT_TYPE:
             bResult = apActor->HasObjects(0, ptarg->GetTargObjectType(), ainumb, 0, reFoundType);

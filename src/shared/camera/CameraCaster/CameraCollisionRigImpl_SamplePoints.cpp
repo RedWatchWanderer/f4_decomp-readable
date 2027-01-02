@@ -155,7 +155,7 @@ class CameraCollisionRigImpl
 public:
     enum SAMPLE_STATE
     {
-        SAMPLE_STATE_NotSampling
+        SAMPLES_INVALID
     };
     enum
     {
@@ -178,7 +178,7 @@ public:
 // src: PC_PDB_2019 0x14082c4b0
 void CameraCollisionRigImpl::SamplePoints(const NiPoint3& arFrom, const NiPoint3& arTo)
 {
-    if (eSampleState != SAMPLE_STATE_NotSampling || !pQueryShape)
+    if (eSampleState != SAMPLES_INVALID || !pQueryShape)
         return;
 
     hkVector4f fromHk;

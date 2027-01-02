@@ -6169,8 +6169,6 @@ struct Entry {
 };
 }
 
-class MasterTexture;
-
 } // namespace BSTextureArray
 
 namespace BSTextureStreamer {
@@ -6648,8 +6646,6 @@ struct Entry {
     __forceinline const Info& GetKey() const { return Key; }
 };
 }
-
-class MasterTexture;
 
 } // namespace BSTextureArray
 
@@ -8462,8 +8458,6 @@ struct Entry {
     __forceinline const Info& GetKey() const { return Key; }
 };
 }
-
-class MasterTexture;
 
 } // namespace BSTextureArray
 

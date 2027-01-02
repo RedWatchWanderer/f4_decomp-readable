@@ -338,8 +338,6 @@ bool BGSDualCastData::Load(TESFile* apFile)
 namespace ns_BGSDualCastData_InitItemImpl {
 struct TESFile;
 
-class TESFile;
-
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char BGSProjectile_RTTI_Type_Descriptor[];
 extern unsigned char BGSExplosion_RTTI_Type_Descriptor[];

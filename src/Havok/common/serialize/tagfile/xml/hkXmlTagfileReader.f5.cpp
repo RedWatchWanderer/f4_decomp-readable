@@ -123,8 +123,6 @@ public:
     hkXmlStreamParser::Token m_token;
 };
 
-class hkStreamReader;
-
 // src: Havok 2014.1.0 Common/Serialize/TypeManager/hkTypeManager.h
 class hkTypeManager
 {
@@ -176,8 +174,6 @@ public:
     mutable hkUint32 m_memSizeAndExternalCount;
     mutable hkInt32 m_count;
 };
-
-class hkDataClassImpl;
 
 class hkDataObjectImpl : public hkDataRefCounted
 {

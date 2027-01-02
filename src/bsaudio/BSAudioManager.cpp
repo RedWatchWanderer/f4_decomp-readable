@@ -1627,8 +1627,8 @@ public:
 };
 
 enum SOUND_MSG {
-    SOUND_MSG_6 = 6,
-    SOUND_MSG_8 = 8
+    MMUTE = 6,
+    MPLAY = 8
 };
 
 class BSAudioManager {
@@ -1648,13 +1648,13 @@ public:
 void BSAudioManager::FadeInPlay(unsigned int auiID, unsigned short ausMilliseconds) {
     if (uiStateFlags & 1) {
         MessageSpinLock.Lock(nullptr);
-        BSSoundMessage* msg = AcquireMessage(SOUND_MSG_6, auiID, 0, nullptr, nullptr, *reinterpret_cast<const NiPoint3*>(&NiPoint3_ZERO));
+        BSSoundMessage* msg = AcquireMessage(MMUTE, auiID, 0, nullptr, nullptr, *reinterpret_cast<const NiPoint3*>(&NiPoint3_ZERO));
         pMessages[iMessageListIndex]->PushBack(reinterpret_cast<RenderCommand*>(msg));
         MessageSpinLock.Unlock();
     }
     if (uiStateFlags & 1) {
         MessageSpinLock.Lock(nullptr);
-        BSSoundMessage* msg = AcquireMessage(SOUND_MSG_8, auiID, 0, nullptr, nullptr, *reinterpret_cast<const NiPoint3*>(&NiPoint3_ZERO));
+        BSSoundMessage* msg = AcquireMessage(MPLAY, auiID, 0, nullptr, nullptr, *reinterpret_cast<const NiPoint3*>(&NiPoint3_ZERO));
         pMessages[iMessageListIndex]->PushBack(reinterpret_cast<RenderCommand*>(msg));
         MessageSpinLock.Unlock();
     }
@@ -7740,7 +7740,7 @@ public:
 };
 
 enum PROCESS_AUDIO_MESSAGE_RESULT {
-    PROCESS_AUDIO_MESSAGE_HANDLED = 1
+    PAMR_DEFERRED = 1
 };
 
 struct BSTScatterTableBase;
@@ -7813,7 +7813,7 @@ void BSTScatterTableBase::ForEachImpl(Visitor* aFunctor) const {
             SoundMessageRef msg = { aFunctor->__this->GetFreeMessage(*aFunctor->apMsg) };
             msg.ptr->uiID = soundID;
             PROCESS_AUDIO_MESSAGE_RESULT result = aFunctor->__this->ProcessMessage(msg.ptr);
-            if (result != PROCESS_AUDIO_MESSAGE_HANDLED) {
+            if (result != PAMR_DEFERRED) {
                 aFunctor->__this->FreeMessage(msg.ptr);
             }
         }

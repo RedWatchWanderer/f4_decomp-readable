@@ -6438,13 +6438,13 @@ namespace ns_TESQuest_GetAllMatchingInfos_DIALOGUE_TYPE {
 
 enum DIALOGUE_TYPE {
     DT_MISCELLANEOUS = 7,
-    kDialogueNone = 8
+    DIALOGUE_TYPE_COUNT = 8
 };
 
 enum DIALOGUE_SUBTYPE {
     DST_MISC_HELLO = 0x58,
     DST_MISC_IDLE = 0x68,
-    kDialogueSubtypeNone = 0x7D
+    DST_COUNT = 0x7D
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -6475,8 +6475,8 @@ public:
     class GetAllMatchingInfosFunctor {
     public:
         GetAllMatchingInfosFunctor()
-            : topic(nullptr), selectedTopic(nullptr), matchedTopic(false), type(kDialogueNone),
-              subtype(kDialogueSubtypeNone), keyword(nullptr), found(false) {}
+            : topic(nullptr), selectedTopic(nullptr), matchedTopic(false), type(DIALOGUE_TYPE_COUNT),
+              subtype(DST_COUNT), keyword(nullptr), found(false) {}
 
         BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>* infos;
         BSPointerHandle<TESObjectREFR> speaker;
@@ -16635,15 +16635,15 @@ class TESQuest {
 public:
     class ContainsDialogueOfSubtypeFunctor {
     public:
-        TESTopic* topic;  // src: reasoned name
+        TESTopic* pResult;  // src: reasoned name
         BGSDialogueBranch* branch;  // src: reasoned name
         uint32_t subtype;  // src: reasoned name
 
         bool operator()(TESTopic* aTopic)
         {
             if ((!branch || aTopic->ownerBranch == branch) && aTopic->subtype == subtype)
-                topic = aTopic;
-            return topic == 0;
+                pResult = aTopic;
+            return pResult == 0;
         }
     };
 

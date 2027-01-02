@@ -4967,7 +4967,7 @@ struct Projectile
     uint8_t unk248[0x18];
     union
     {
-        uint64_t flags260;
+        uint64_t uiFlags;
         ProjectileFlags flagBits260;
     };
 };
@@ -5065,7 +5065,7 @@ void Projectile::Do3DLoaded()
 
     Projectile_AttachLight(this);
 
-    if (!Bit64(this->flags260, 1))
+    if (!Bit64(this->uiFlags, 1))
     {
         TES_AttachModel(tes, this, this->pParentCell, 0, false, p3D);
         reinterpret_cast<VoidFn>(this->vtable[0x740 / 8])(this);
@@ -5079,7 +5079,7 @@ void Projectile::Do3DLoaded()
         MagicCaster* pcaster = Projectile_DetermineMagicCaster(this);
         if (pcaster)
         {
-            uint64_t casterFlags = this->flags260;
+            uint64_t casterFlags = this->uiFlags;
             uint8_t bit28 = static_cast<uint8_t>(casterFlags >> 0x1c);
             uint8_t bit29 = static_cast<uint8_t>(casterFlags >> 0x1d);
             if ((bit28 & 1) == 0 && (bit29 & 1) == 0)
@@ -5123,10 +5123,10 @@ void Projectile::Do3DLoaded()
     if (!bloadingSaveGame)
     {
         Projectile_TestProjectileInTriggerZone(this);
-        if (this->hShooter_iBits == hPlayer && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
+        if (this->hShooter_iBits == hPlayer && ((static_cast<uint8_t>(this->uiFlags >> 0x15) & 1) != 0))
             Projectile_AimProjectile(this);
         reinterpret_cast<VoidFn>(this->vtable[0x738 / 8])(this);
-        if (this->flags260 & 1)
+        if (this->uiFlags & 1)
             reinterpret_cast<VoidFn>(this->vtable[0x6d8 / 8])(this);
     }
 
@@ -5136,7 +5136,7 @@ void Projectile::Do3DLoaded()
         if (reinterpret_cast<BoolFn>(this->vtable[0x630 / 8])(this)
          || reinterpret_cast<BoolFn>(this->vtable[0x638 / 8])(this))
         {
-            if ((static_cast<uint8_t>(this->flags260 >> 0x16) & 1) == 0
+            if ((static_cast<uint8_t>(this->uiFlags >> 0x16) & 1) == 0
              || !reinterpret_cast<BoolFn>(this->vtable[0x6a8 / 8])(this))
             {
                 float fdistance = zero;

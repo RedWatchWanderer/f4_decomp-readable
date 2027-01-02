@@ -12,6 +12,7 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/PackageLocation.h"
 #include "enums/PTYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -84,14 +85,6 @@ public:
     void AddToProcedureIndexRunning(Actor* apActor, int aiIndex);                        // 0x140e2a800
 };
 
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REF = 0,
-    PACK_TARG_OBJECT = 1,
-    PACK_TARG_TYPE_ID = 2,
-    PACK_TARG_LINKED_REF = 3
-};
 
 class TESPackage;
 
@@ -161,12 +154,12 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
     spTarget = 0;
     switch (etype)
     {
-    case PACK_TARG_REF:
+    case PTT_REFERENCE:
         spTarget = ObjectRefSmartPointer(pPackTarg->GetTargReference());
         if (spTarget && IsDeleted(spTarget))
             spTarget = ObjectRefSmartPointer(spTarget->spExtraList.pPtr->GetContainerReferenceHandle());
         break;
-    case PACK_TARG_OBJECT:
+    case PTT_OBJECT:
         {
             EscortContext escortContext(apActor, abSkipExistingFollowers);
             TESBoundObject* pTargetObject = 0;
@@ -189,7 +182,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
             }
         }
         break;
-    case PACK_TARG_TYPE_ID:
+    case PTT_TYPE:
         {
             EscortContext escortContext(apActor, abSkipExistingFollowers);
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(apActor->pParentCell, apActor->data.Location, fTargetSearchRadius.uValue.f,
@@ -199,7 +192,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
             pTempTarget = 0;
         }
         break;
-    case PACK_TARG_LINKED_REF:
+    case PTT_LINKEDREF:
         {
             TESObjectREFR* pLinkedRef = TESObjectREFR_GetLinkedRef(apActor, 0);
             if (pLinkedRef)

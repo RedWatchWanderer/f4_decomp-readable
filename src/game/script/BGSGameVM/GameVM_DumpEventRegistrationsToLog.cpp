@@ -17,10 +17,10 @@ class ErrorLogger
 public:
     enum Severity
     {
-        kInfo = 0,
-        kWarning = 1,
-        kError = 2,
-        kFatal = 3
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2,
+        ERR_FATAL = 3
     };
 
 private:
@@ -202,7 +202,7 @@ void GameVM::DumpEventRegistrationsToLog(uint64_t aObject, const BSFixedString& 
 {
     const BSScript::IObjectHandlePolicy& rHandlePolicy = kHandlePolicy;
     if (aObject != rHandlePolicy.EmptyHandle() && pDebugInterface) {
-        kLogger.PostCachedError(EventRegistrationsMessage(EventRegistrationsMessageFunctor(aObject, aScriptName, this)), BSScript::ErrorLogger::kInfo);
+        kLogger.PostCachedError(EventRegistrationsMessage(EventRegistrationsMessageFunctor(aObject, aScriptName, this)), BSScript::ErrorLogger::ERR_INFO);
         pDebugInterface->DumpEventRelayInformationToLog("\t", aObject, aScriptName);
         BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, *pImpl);

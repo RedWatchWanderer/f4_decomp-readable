@@ -3617,7 +3617,6 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovemen
 // @f4 0x1408725e0  game/ai/combat/CombatBehavior.h:59
 
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
@@ -5269,7 +5268,7 @@ public:
     enum RESULT
     {
         NONE,
-        RESULT_GOAL,
+        GOAL,
         ALTERNATE_GOAL,
         POTENTIAL_GOAL,
         SPLIT,
@@ -5309,13 +5308,13 @@ public:
         if (pFlankTarget)
         {
             if (pFlankTarget->eState == ::CombatTargetLocationSearch::SUCCESS)
-                eResult = CombatPathingGoalPolicy::RESULT_GOAL;
+                eResult = CombatPathingGoalPolicy::GOAL;
         }
         else
         {
-            eResult = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? CombatPathingGoalPolicy::RESULT_GOAL : CombatPathingGoalPolicy::NONE;
+            eResult = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? CombatPathingGoalPolicy::GOAL : CombatPathingGoalPolicy::NONE;
         }
-        if (eResult == CombatPathingGoalPolicy::RESULT_GOAL)
+        if (eResult == CombatPathingGoalPolicy::GOAL)
             pFlankData->uiDirection = pSearch->pCurrentNode->NodeData.uiFlags & 0xf;
         return eResult;
     }
@@ -5349,7 +5348,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolic
     {
         pGoalNode = apNode;
     }
-    return eResult == CombatPathingGoalPolicy::RESULT_GOAL;
+    return eResult == CombatPathingGoalPolicy::GOAL;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyTunnel
 
@@ -5413,7 +5412,7 @@ public:
     enum RESULT
     {
         NONE,
-        RESULT_GOAL,
+        GOAL,
         ALTERNATE_GOAL,
         POTENTIAL_GOAL,
         SPLIT,
@@ -5453,13 +5452,13 @@ public:
         if (pFlankTarget)
         {
             if (pFlankTarget->eState == ::CombatTargetLocationSearch::SUCCESS)
-                eResult = CombatPathingGoalPolicy::RESULT_GOAL;
+                eResult = CombatPathingGoalPolicy::GOAL;
         }
         else
         {
-            eResult = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? CombatPathingGoalPolicy::RESULT_GOAL : CombatPathingGoalPolicy::NONE;
+            eResult = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? CombatPathingGoalPolicy::GOAL : CombatPathingGoalPolicy::NONE;
         }
-        if (eResult == CombatPathingGoalPolicy::RESULT_GOAL)
+        if (eResult == CombatPathingGoalPolicy::GOAL)
             pFlankData->uiDirection = pSearch->pCurrentNode->NodeData.uiFlags & 0xf;
         return eResult;
     }
@@ -5493,7 +5492,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolic
     {
         pGoalNode = apNode;
     }
-    return eResult == CombatPathingGoalPolicy::RESULT_GOAL;
+    return eResult == CombatPathingGoalPolicy::GOAL;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge
 

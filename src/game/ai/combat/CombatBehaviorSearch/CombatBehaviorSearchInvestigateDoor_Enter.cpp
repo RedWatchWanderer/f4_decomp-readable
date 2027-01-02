@@ -119,7 +119,6 @@ class MagicTarget
 public:
     struct AddTargetData;
     struct SpellDispelData;
-    struct SpellDispelData;
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~MagicTarget();   // slot 0 (+0x0)
     virtual bool AddTarget(MagicTarget::AddTargetData & arData);   // slot 1 (+0x8)

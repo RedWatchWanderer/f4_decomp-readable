@@ -1094,7 +1094,7 @@ struct AllocAddrNode
     AllocAddrNode* pPrev;
     AllocAddrNode* pNext;
     AllocAddrNode* AddrParent;      // not used here
-    AllocAddrNode* pAddrChild[2];
+    AllocAddrNode* AddrChild[2];
 };
 
 // Intrusive doubly linked list with an embedded root sentinel.  // src: reasoned
@@ -1151,7 +1151,7 @@ static void Scaleform_linearizeTree(AllocAddrNode* pNode, List<AllocAddrNode>* p
 {
     if (pNode != nullptr)
     {
-        Scaleform_linearizeTree(pNode->pAddrChild[0], pList);
+        Scaleform_linearizeTree(pNode->AddrChild[0], pList);
         switch ((uintptr_t)pNode & 15)
         {
             case 0: pList->PushBack(pNode); break;
@@ -1171,7 +1171,7 @@ static void Scaleform_linearizeTree(AllocAddrNode* pNode, List<AllocAddrNode>* p
             case 14: pList->PushBack(pNode); break;
             default: pList->PushBack(pNode); break;
         }
-        Scaleform_linearizeTree(pNode->pAddrChild[1], pList);
+        Scaleform_linearizeTree(pNode->AddrChild[1], pList);
     }
 }
 
@@ -1194,9 +1194,9 @@ void AllocAddr::destroyAll()
     AllocAddrNode* pRoot = AddrTree.Root;
     if (pRoot != nullptr)
     {
-        Scaleform_linearizeTree(pRoot->pAddrChild[0], &nodes);
+        Scaleform_linearizeTree(pRoot->AddrChild[0], &nodes);
         nodes.PushBack(pRoot);
-        Scaleform_linearizeTree(pRoot->pAddrChild[1], &nodes);
+        Scaleform_linearizeTree(pRoot->AddrChild[1], &nodes);
     }
     AddrTree.Root = nullptr;
     SizeTree.Root = nullptr;

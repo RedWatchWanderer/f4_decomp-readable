@@ -28,7 +28,7 @@ struct hknpBSMouseSpringAction : hknpAction {
 };
 class hknpWorld {
 public:
-  enum RebuildCachesMode { RebuildCaches, KeepCaches };
+  enum RebuildCachesMode { REBUILD_COLLISION_CACHES, KEEP_COLLISION_CACHES };
   void disableBodyFlags(hknpBodyId, hknpCollisionFlags, RebuildCachesMode) throw();
 };
 class hknpBSWorld : public hknpWorld {};
@@ -163,7 +163,7 @@ void PlayerCharacter::DestroyMouseSprings() {
         hknpBSWorld_activateBody(world, GrabSpringA[i]->m_bodyId);
         hknpBSMouseSpringAction *spring = GrabSpringA[i];
         hknpBSWorld_getActionManager(world)->removeAction(spring);
-        world->disableBodyFlags(GrabSpringA[i]->m_bodyId, 0x08000000, hknpWorld::KeepCaches);
+        world->disableBodyFlags(GrabSpringA[i]->m_bodyId, 0x08000000, hknpWorld::KEEP_COLLISION_CACHES);
       }
     }
   }

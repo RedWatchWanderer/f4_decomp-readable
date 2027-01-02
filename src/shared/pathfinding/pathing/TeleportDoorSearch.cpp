@@ -1775,8 +1775,6 @@ void* TeleportDoorSearch_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_TeleportDoorSearch_scalar_deleting_dtor
 
 // @f4 0x14077ec90  bscore/BSTArray.inl:584
-struct ParentSpaceNode;
-struct TeleportLink;
 template unsigned int BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::Add(AStarNode<ParentSpaceNode, TeleportLink>* const&);
 
 // @f4 0x14077ed90  bspathfinding/astarsearch.h:338
@@ -1848,7 +1846,7 @@ struct AStarSearch_ParentSpaceNode_TeleportLink_1 {
     AStarNode* pStartAStarNode;
 };
 
-enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_FAILED = 2 };
+enum CREATE_ASTARNODE_RESULT { ASTAR_CREATED_NEW_NODE = 0, ASTAR_OLD_COST_IS_BETTER = 2 };
 
 extern "C" CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(AStarSearch_ParentSpaceNode_TeleportLink_1*, unsigned long long, float, const CopyConstructNodeHelper&, AStarNode*&);
 extern "C" void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(void*, AStarNode*);
@@ -1861,7 +1859,7 @@ AStarNode* AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorS
     kHelper.rNodeData = aNodeData;
     AStarNode* pResult;
     switch (AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(self, aiKey, afCost, kHelper, pNode)) {
-    case CAR_CREATED:
+    case ASTAR_CREATED_NEW_NODE:
         pNode->fHeuristic = afHeuristic;
         AStarQueue_ParentSpaceNode_TeleportLink_AddNode(self->kQueue, pNode);
         pResult = pNode;
@@ -1884,8 +1882,6 @@ AStarNode* AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorS
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2
 
 // @f4 0x14077eec0  bscore/BSTArray.inl:731
-struct ParentSpaceNode;
-struct TeleportLink;
 template unsigned int BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::AddUninitialized();
 
 // @f4 0x14077ef00  bscore/bstbtree.h:151
@@ -1981,8 +1977,6 @@ AStarNode<ParentSpaceNode, TeleportLink>* AllocAStarNode(
 }   // namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch_2
 
 // @f4 0x14077f300  bscore/BSTArray.inl:1188
-struct ParentSpaceNode;
-struct TeleportLink;
 template void BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::Clear(bool);
 
 // @f4 0x14077f340  bscore/BSTArray.inl:1188

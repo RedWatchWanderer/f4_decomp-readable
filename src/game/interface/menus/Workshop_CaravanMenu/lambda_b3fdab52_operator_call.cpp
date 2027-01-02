@@ -20,6 +20,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BGSKeyword.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "IKeywordFormBase.h"
 
 // src: PC_PDB_2019 0x140c02260 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -42,8 +43,6 @@ struct PlayerCharacter
 extern PlayerCharacter* pPlayer;
 class BGSLocation;
 class TESObjectREFR;
-class ActorValueInfo;
-class TBO_InstanceData;
 struct BSActiveGraphIfInactiveEvent;
 
 namespace BGSInventoryListEvent
@@ -187,15 +186,6 @@ class BGSListForm : public TESForm
 {
 public:
     BSTArray<TESForm*, BSTArrayHeapAllocator> ArrayOfForms;  // 20
-};
-
-// src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in of
-// the shared IKeywordFormBase
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
 };
 
 // src: PC_PDB_2019 0x14040eff0 (GetCurrentLocation); src: PDB 1.10.155 (class and its bases in their order; the

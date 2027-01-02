@@ -340,7 +340,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl
@@ -736,7 +736,7 @@ void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, const char* format, ...)
 namespace ns_bnet_MakeCallback_BNetErrorResult {
 namespace bnet {
 
-enum BNetError { BNET_OK = 0 };
+enum BNetError { Success = 0 };
 struct EmptyStatus { uint64_t unk; };
 
 struct FixedString {
@@ -770,7 +770,7 @@ public:
     R m_data;
     uint64_t m_error;
     S m_status;
-    Callback() : m_operationId(~0ULL), m_dataSet(false), m_error(BNET_OK) {}
+    Callback() : m_operationId(~0ULL), m_dataSet(false), m_error(Success) {}
 };
 
 template <class C, class F>
@@ -862,7 +862,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl
@@ -2593,7 +2593,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579350  VC/functional:516
@@ -2602,7 +2601,6 @@ namespace BSPlatform {
     class BSEntitlement;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579380  VC/functional:516
@@ -2611,7 +2609,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793b0  VC/functional:516
@@ -2620,7 +2617,6 @@ namespace BSPlatform {
     class BSUserContent;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793e0  VC/functional:516
@@ -2725,7 +2721,6 @@ namespace BSPlatform {
     enum BNetResult : int;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579640  VC/functional:637
@@ -2734,7 +2729,6 @@ namespace BSPlatform {
     class BSEntitlement;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579690
@@ -5300,7 +5294,6 @@ namespace BSPlatform {
     enum BNetResult : int;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257be40  VC/functional:516
@@ -5342,7 +5335,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bea0  VC/functional:516
@@ -5351,7 +5343,6 @@ namespace BSPlatform {
     class BSEntitlement;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bed0  VC/functional:516
@@ -5360,7 +5351,6 @@ namespace BSPlatform {
     class BSLegalDocument;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf00  VC/functional:516
@@ -5369,7 +5359,6 @@ namespace BSPlatform {
     class BSUserContent;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf30  VC/functional:516

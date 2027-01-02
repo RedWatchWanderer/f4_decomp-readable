@@ -156,6 +156,7 @@ public:
 };
 
 #include "AIProcess.h"
+#include "enums/STAGGER_MAGNITUDE.h"
 bool AIProcess_GetDoNoDamage(const AIProcess*);
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -225,9 +226,9 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        kModifyArmorRating = 0x25,
-        kModifyPercentBlocked = 0x27,
-        kModifyReflectPercent = 0x50
+        MOD_TARGET_DAMAGE_RESISTANCE = 0x25,
+        MOD_PERCENTAGE_BLOCKED = 0x27,
+        MOD_REFLECT_DAMAGE_CHANCE = 0x50
     };
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* actor, ...);
 };
@@ -255,7 +256,6 @@ struct DamageImpactData
     unsigned char unknown000[0x40];
 };
 
-enum STAGGER_MAGNITUDE { kStaggerNone = 0 };
 
 class HitData
 {
@@ -291,7 +291,7 @@ public:
     unsigned char unknown0d0[0x10];
     enum Flag
     {
-        kFlagStrikeAngleBypass = 2,
+        HD_BLOCK_WITH_WEAPON = 2,
         kFlagIgnoreDamage = 14,
         kFlagBlockArg = 17
     };
@@ -333,7 +333,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
     {
         float armorRating = sptarget.get()->GetArmorRating();
         if (spaggressor.get() && Weapon.GetObject())
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyArmorRating, spaggressor.get(), &Weapon, &targetInstance, &armorRating);
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_TARGET_DAMAGE_RESISTANCE, spaggressor.get(), &Weapon, &targetInstance, &armorRating);
 
         float resistedAmount = CombatFormulas::CalcResistedPercentage(*ActorValue::QInstance().pDAMAGE_RESISTANCE, fPhysicalDamage, armorRating) * fPhysicalDamage;
         fPhysicalDamage = resistedAmount;
@@ -384,7 +384,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
                 bwithinStrikeAngle = CombatUtilities::IsTargetWithinStrikeAngle(sptarget.get(), spaggressor.get(), 0, fOne, 0, false);
         }
 
-        if (bBlocking && (IsFlagSet(kFlagStrikeAngleBypass) || bwithinStrikeAngle) && eStagger == kStaggerNone)
+        if (bBlocking && (IsFlagSet(HD_BLOCK_WITH_WEAPON) || bwithinStrikeAngle) && eStagger == STAGGER_NONE)
         {
             uiFlags |= 1;
 
@@ -419,7 +419,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
                 fPercentBlocked = CombatFormulas::CalcBlock(frating, sptarget.get()->GetActorValue(*skillInfo), sptarget.get()->GetActorValue(*modifierInfo), canBlock, bblockUsingHands, blockArg);
             }
 
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyPercentBlocked, sptarget.get(), &fPercentBlocked);
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_PERCENTAGE_BLOCKED, sptarget.get(), &fPercentBlocked);
 
             float clampedPercent = fPercentBlocked < fPlayerMaxBlockResistance_uValue_str * fPercentScale ? fPercentBlocked : fPlayerMaxBlockResistance_uValue_str * fPercentScale;
             fPercentBlocked = clampedPercent;
@@ -458,7 +458,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
         float value = owner.GetActorValue(*reflectInfo);
         float freflectPercent = value > fMaxValue ? fMaxValue : value;
         freflectPercent *= fPercentScale;
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModifyReflectPercent, spaggressor.get(), &Weapon, &targetInstance, &freflectPercent);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_REFLECT_DAMAGE_CHANCE, spaggressor.get(), &Weapon, &targetInstance, &freflectPercent);
         if (freflectPercent > 0.0f)
             fReflectedDamage = freflectPercent * fHealthDamage;
     }
@@ -484,7 +484,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
         fTargetedLimbDamage = 0.0f;
         fResistedPhysicalDamage = 0.0f;
         fResistedTypedDamage = 0.0f;
-        eStagger = kStaggerNone;
+        eStagger = STAGGER_NONE;
         uiFlags &= 0xfffffe07;
     }
 }

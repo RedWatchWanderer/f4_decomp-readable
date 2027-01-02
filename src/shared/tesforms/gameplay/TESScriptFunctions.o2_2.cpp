@@ -2239,7 +2239,6 @@ class BGSHeadPart;
 template void BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140516970  bscore/BSTArray.inl:1188
-class TESFaction;
 template void BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024>>::Clear(bool);
 
 // @f4 0x1405169b0  bscore/BSTArray.inl:1188
@@ -2674,7 +2673,6 @@ void* std_Func_impl_Get_lambda_fad6a62d(UnkObject* self) {
 }
 
 // @f4 0x1405174f0  VC/functional:515
-class BSFixedString;
 template bool std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140517500  VC/functional:239
@@ -2742,7 +2740,6 @@ void* std_Func_impl_Target_type_lambda_fad6a62d()
 }
 
 // @f4 0x140517590  VC/functional:515
-class BSFixedString;
 template void std::_Func_class<void,BSFixedString &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1405175c0  bscore/bstscrapstlallocator.h:105

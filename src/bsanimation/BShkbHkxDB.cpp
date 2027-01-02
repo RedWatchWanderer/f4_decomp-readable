@@ -4510,7 +4510,7 @@ enum ErrorCode { ERROR_OK = 0 };
 
 class EntryDBBaseUtil {
 public:
-    enum RequestAction { REQUEST_NONE = 0, REQUEST_ONE = 1 };
+    enum RequestAction { RA_NONE = 0, RA_LOAD = 1 };
 public:
     ErrorCode DemandEntryAction(char const*, EntryBase*, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>&, RequestAction&, bool) const throw();
     static void PostDemandEntryAction(EntryBase*) throw();
@@ -4538,10 +4538,10 @@ public:
 BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DemandEntry(char const* apNameText, MyEntry* apEntry, MyHandle& arResult, BShkbHkxDB::DBTraits::ArgsType const& arUserArgs, bool abSearchIfNoStream) throw()
 {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
-    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::REQUEST_NONE;
+    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::RA_NONE;
     BSResource::ErrorCode eresult = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)apNameText, apEntry, (void*)&spStream, (void*)&eaction, (int)abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BShkbHkxDB(&arResult, apEntry);
-    if (eaction == BSResource::EntryDBBaseUtil::REQUEST_ONE)
+    if (eaction == BSResource::EntryDBBaseUtil::RA_LOAD)
     {
         BSFixedString streamName;
         char const* pcurr = apNameText;

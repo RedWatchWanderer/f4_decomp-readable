@@ -16972,7 +16972,7 @@ namespace BSScript
 
         long uiRefCount;
         BSFixedString sName;                                // src: PDB 1.10.155 (name)
-        BSTSmartPointer<ObjectTypeInfo> spParentTypeInfo;   // name guessed
+        BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;   // name guessed
     };
 
     namespace Internal
@@ -17006,7 +17006,7 @@ namespace BSScript
                                                              const BSTSmartPointer<ObjectTypeInfo>& apObjType)
             {
                 BSTSmartPointer<ObjectTypeInfo> pparentType;
-                pparentType = apObjType->spParentTypeInfo;
+                pparentType = apObjType->pParentTypeInfo;
                 if (pparentType)
                 {
                     BSTSmartPointer<ScriptNode> pparentNode;

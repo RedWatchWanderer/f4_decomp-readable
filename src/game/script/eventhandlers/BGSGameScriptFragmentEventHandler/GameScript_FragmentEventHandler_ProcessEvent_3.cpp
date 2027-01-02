@@ -209,8 +209,8 @@ struct TESTopicInfoEvent
 {
     enum TopicInfoEventType
     {
-        kBegin = 0,
-        kEnd = 1
+        TOPIC_BEGIN = 0,
+        TOPIC_END = 1
     };
 
     NiPointer<TESObjectREFR> hSpeakerRef;                                       // +0x00
@@ -406,7 +406,7 @@ BSEventNotifyControl GameScript::FragmentEventHandler::ProcessEvent(const TESTop
     BSFixedString objectName;
     BSFixedString funcName;
     BSFixedString eventName;
-    if (aEvt.eType == TESTopicInfoEvent::kBegin)
+    if (aEvt.eType == TESTopicInfoEvent::TOPIC_BEGIN)
     {
         eventName = OnBeginEventC;
         rFragmentSystem.GetTopicInfoBeginFragment(aEvt.uiTopicInfoFormID, objectName, funcName);

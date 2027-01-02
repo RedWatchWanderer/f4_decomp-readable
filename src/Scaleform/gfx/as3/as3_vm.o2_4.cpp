@@ -4768,8 +4768,6 @@ namespace Scaleform
             {
             }
 
-            class Object;
-
             // src: PC_PDB_2019 0x1420a92b0 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source
             GlobalSlotIndex Traits::GetNextPropertyIndex(GlobalSlotIndex ind)
@@ -7595,7 +7593,7 @@ public:
     uint8_t pad40[0x2A];
     uint16_t Flags;
     uint8_t pad6C[1];
-    uint8_t Flags6D;
+    uint8_t AvmObjOffset;
     uint8_t pad6E[0x42];
 
     bool IsRootMovie() const
@@ -7658,7 +7656,7 @@ DisplayObjContainer* MovieRoot::GetRootMovie(DisplayObject* dobj) const
     if (!dobj)
         return pStage->pRoot;
 
-    DisplayObjContainer* root = Scaleform_GFx_AS3_AvmDisplayObj_GetRoot((DisplayObject*)((uint8_t*)dobj + (uint64_t)dobj->Flags6D * 4));
+    DisplayObjContainer* root = Scaleform_GFx_AS3_AvmDisplayObj_GetRoot((DisplayObject*)((uint8_t*)dobj + (uint64_t)dobj->AvmObjOffset * 4));
     if (!root)
         return pStage->pRoot;
 
@@ -8677,8 +8675,6 @@ namespace Scaleform
                 : Index(static_cast<__int64>(ind.Get()) - 1)
             {
             }
-
-            class Object;
 
             // src: PC_PDB_2019 0x1420ad240 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source

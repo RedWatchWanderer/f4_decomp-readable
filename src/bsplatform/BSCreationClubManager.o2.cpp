@@ -776,7 +776,6 @@ namespace BSPlatform {
     class BSCreation;
 }
 template<class T0, class T1> class BSTArray;
-class BSTArrayHeapAllocator;
 template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425d7cc0  VC/functional:516

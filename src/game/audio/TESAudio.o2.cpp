@@ -980,7 +980,6 @@ void BSStringT_char_128_FixedLengthMemoryManagementPol_SetMaxLength_Object::BSSt
 }
 
 // @f4 0x140c9fc30  bscore/BSTArray.inl:380
-class BGSMusicType;
 template bool BSTArray<BGSMusicType*, BSTSmallArrayHeapAllocator<16>>::SetSize(unsigned int);
 
 // @f4 0x140c9fe70  bscore/BSTArray.inl:1300

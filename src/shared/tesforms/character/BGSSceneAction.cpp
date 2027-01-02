@@ -28,6 +28,7 @@
 #include "shared/BGSSceneAction.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "NewOverloads.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x140597410  shared/tesforms/character/BGSSceneAction.cpp:29
 namespace ns_BGSSceneAction_CreateAction {
@@ -209,31 +210,31 @@ bool BGSSceneAction::Load(TESFile* apFile)
     while (!done && result) {
         apFile->NextChunk();
         switch (apFile->GetTESChunk()) {
-        case CHUNK_ENAM: {
+        case ENAM_ID: {
             uint32_t iphase;
             result = apFile->GetChunkData(&iphase, 4);
             iEndPhase = (uint16_t)iphase;
             done = true;
             break;
         }
-        case CHUNK_NAM0:
+        case NAM0_ID:
             break;
-        case CHUNK_ALID: {
+        case ALID_ID: {
             uint32_t iid;
             result = apFile->GetChunkData(&iid, 4);
             iActorID = iid;
             break;
         }
-        case CHUNK_FNAM:
+        case FNAM_ID:
             apFile->GetChunkData(&iFlags, 4);
             break;
-        case CHUNK_INAM: {
+        case INAM_ID: {
             uint32_t iuniqueIDTemp;
             result = apFile->GetChunkData(&iuniqueIDTemp, 4);
             m_index = iuniqueIDTemp;
             break;
         }
-        case CHUNK_SNAM: {
+        case SNAM_ID: {
             uint32_t iphase;
             result = apFile->GetChunkData(&iphase, 4);
             iStartPhase = (uint16_t)iphase;

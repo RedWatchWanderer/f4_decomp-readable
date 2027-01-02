@@ -6,7 +6,7 @@
 #include "SEX.h"
 #include "types/BaseExtraList.h"
 #include "types/TESContainer.h"
-enum IO_TASK_PRIORITY { Immediate = 0 };
+#include "enums/IO_TASK_PRIORITY.h"
 struct EngineAllocated {
 };
 class QueuedFile : public EngineAllocated {
@@ -171,8 +171,8 @@ namespace PowerArmor {
 void PreloadSwitchFromPowerArmor(Actor &arWearer, TESObjectREFR &arArmorFurniture) throw() {
     UnloadPowerArmorPreloadData(arWearer);
     ExtraPowerArmorPreload *pmodelExtra = new ExtraPowerArmorPreload();
-    pmodelExtra->spQueuedFile = new QueuedFile(Immediate, 0, true);
-    ModelQueue queuedModel(Immediate, pmodelExtra->spQueuedFile.ptr);
+    pmodelExtra->spQueuedFile = new QueuedFile(IO_TASK_PRIORITY_CRITICAL, 0, true);
+    ModelQueue queuedModel(IO_TASK_PRIORITY_CRITICAL, pmodelExtra->spQueuedFile.ptr);
     QueueAddonsFunctor queueAddonsFunctor(queuedModel, arWearer.GetSex(), &arWearer == TESObjectREFR_pPlayerRefr);
     if (TESObjectARMO *skin = arWearer.pRace->pFormSkin) {
         ItemArray<TESObjectARMO::ArmorAddon> *addons = &skin->ModelArray;

@@ -1179,9 +1179,9 @@ public:
 	uint32_t uiRefCount;
 	uint32_t eAction;
 	BSPointerHandle<TESObjectREFR> hTarget;
-	NiPointer<NiAVObject> spAimObj;
+	NiPointer<NiAVObject> spAimAtObj;
 	char pad18[0x108 - 0x18];
-	float fAPCost;
+	float fActionPointCost;
 	char pad10c[0x120 - 0x10c];
 	void SetupReload(BSPointerHandle<TESObjectREFR> ahTarget)
 	{
@@ -1207,9 +1207,9 @@ public:
 void VATS::SetupReloadCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& aspReloadCommand, BSPointerHandle<TESObjectREFR> ahTarget, const NiPointer<NiAVObject>& aspAimObj)
 {
 	aspReloadCommand->SetupReload(ahTarget);
-	aspReloadCommand->fAPCost = ActionPoints::GetActionPoints(ActionPoints::RELOAD, true, false);
+	aspReloadCommand->fActionPointCost = ActionPoints::GetActionPoints(ActionPoints::RELOAD, true, false);
 	aspReloadCommand->ucFlags |= 8;
-	aspReloadCommand->spAimObj = aspAimObj;
+	aspReloadCommand->spAimAtObj = aspAimObj;
 }
 }   // namespace ns_VATS_SetupReloadCommand
 
@@ -7748,7 +7748,7 @@ public:
     BGSCameraPath* pCameraPath;
     void* pCameraList;
     BGSCameraShot* pCamera;
-    ImageSpaceModifierInstanceForm* pImageSpaceInstance;
+    ImageSpaceModifierInstanceForm* pImagespaceMod;
 };
 
 // src: PC_PDB_2019 0x140feda10
@@ -7757,13 +7757,13 @@ void VATSCameraContext::StartCameraImagespaceMod()
     BGSCameraShot* shot = pCamera;
     if (shot) {
         struct ImodHolder { TESImageSpaceModifier* p; } imod = { shot->pFormImageSpaceModifying };
-        if (pImageSpaceInstance) {
+        if (pImagespaceMod) {
             float fStart = fVATSImageSpaceTransitionTime_uValue_str;
             NiAVObject* pTarget = shot->GetImagespaceTarget();
-            pImageSpaceInstance->StartTransition(imod.p, fStart, 1.0f, pTarget);
+            pImagespaceMod->StartTransition(imod.p, fStart, 1.0f, pTarget);
         } else {
             ImageSpaceModifierInstanceForm* inst = ImageSpaceModifierInstanceForm::Trigger(imod.p, 1.0f, shot->GetImagespaceTarget());
-            pImageSpaceInstance = inst;
+            pImagespaceMod = inst;
             if (inst) {
                 inst->flags |= 1;
             }

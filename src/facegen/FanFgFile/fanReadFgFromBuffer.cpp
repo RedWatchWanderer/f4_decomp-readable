@@ -1,6 +1,7 @@
 #include "NewOverloads.h"
 #include <string>
 #include <vector>
+#include "enums/FutErrorCodeE.h"
 
 template<class T> class FR2MatrixVTC {
 public:
@@ -28,14 +29,13 @@ struct FanFgFileDataS {
     std::vector<unsigned char> detailTexJpeg;
 };
 
-enum FutErrorCodeE { FutReadError = 1, FutInvalidId = 2 };
 extern void futSetLastError(FutErrorCodeE err, std::string txt);
 typedef std::vector<char>::const_iterator BufferIterator;
 // @f4-second-body 0x142931af0
 bool readBuffer(void* out, unsigned unitSize, unsigned numUnits,
                    BufferIterator& itr, BufferIterator eof) {
     if (static_cast<unsigned>(eof - itr) < unitSize * numUnits) {
-        futSetLastError(FutReadError, "string buffer");
+        futSetLastError(FUTERR_FILE_CORRUPT, "string buffer");
         return false;
     }
     char* dst = static_cast<char*>(out);
@@ -58,7 +58,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
     if (!readBuffer(fid.data(), 1, 8, itr, eof))
         return false;
     if (strcmp(fid.data(), "FRFG0001") != 0) {
-        futSetLastError(FutInvalidId, "string buffer");
+        futSetLastError(FUTERR_FILE_INCORRECT_TYPE, "string buffer");
         return false;
     }
 

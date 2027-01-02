@@ -91,9 +91,9 @@ class ErrorLogger {
     friend class Internal::CodeTasklet;
 public:
     enum Severity {
-        kSeverityInfo = 0,
-        kSeverityWarning = 1,
-        kSeverityError = 2
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2
     };
 
 private:
@@ -112,7 +112,7 @@ public:
         Var = 1,
         StringLit = 2,
         IntLit = 3,
-        kTypeBool = 4,
+        TYPE_BITS = 4,
         BoolLit = 5,
         LocalVar = 6,
         MemberVar = 7,
@@ -253,13 +253,13 @@ void BSScript::Internal::CodeTasklet::HandleArrayClearElements(BSBitReader& arAr
                 MemoryManager_Instance_cbuffer.Deallocate(parray, false);
             }
         } else {
-            FormatError(pStack, "Cannot clear a None array", ErrorLogger::kSeverityError, f.serrorText, sizeof(f.serrorText));
+            FormatError(pStack, "Cannot clear a None array", ErrorLogger::ERR_ERROR, f.serrorText, sizeof(f.serrorText));
             ErrorLogger& rLogger = rkErrorLogger;
             ::new (&f.kMsgNone) ICachedErrorMessage();
             f.kMsgNone.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
             f.kMsgNone.captured = f.serrorText;
             ::new (f.kMsgNone.textBuf) BSFixedString();
-            rLogger.PostCachedError(*reinterpret_cast<const ICachedErrorMessage*>(&f.kMsgNone), ErrorLogger::kSeverityError);
+            rLogger.PostCachedError(*reinterpret_cast<const ICachedErrorMessage*>(&f.kMsgNone), ErrorLogger::ERR_ERROR);
             reinterpret_cast<BSFixedString*>(f.kMsgNone.textBuf)->~BSFixedString();
             reinterpret_cast<ICachedErrorMessage*>(&f.kMsgNone)->ICachedErrorMessage::~ICachedErrorMessage();
         }
@@ -270,7 +270,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayClearElements(BSBitReader& arAr
         f.kMsgBad.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_vftable;
         f.kMsgBad.captured = &f.pCapBad;
         ::new (f.kMsgBad.textBuf) BSFixedString();
-        rLogger.PostCachedError(*reinterpret_cast<const ICachedErrorMessage*>(&f.kMsgBad), ErrorLogger::kSeverityError);
+        rLogger.PostCachedError(*reinterpret_cast<const ICachedErrorMessage*>(&f.kMsgBad), ErrorLogger::ERR_ERROR);
         reinterpret_cast<BSFixedString*>(f.kMsgBad.textBuf)->~BSFixedString();
         reinterpret_cast<ICachedErrorMessage*>(&f.kMsgBad)->ICachedErrorMessage::~ICachedErrorMessage();
     }

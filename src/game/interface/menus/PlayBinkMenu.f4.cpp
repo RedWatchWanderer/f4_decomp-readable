@@ -38,7 +38,7 @@ private:
 };
 
 enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_TYPE_SHOW = 1
+    UIMT_SHOW = 1
 };
 
 namespace nsPlayBinkMenu {
@@ -90,7 +90,7 @@ void nsPlayBinkMenu::PlayBink(const nsPlayBinkMenu::InitData& arInitData)
     ScopedMemContext kContext(0x42);
     std::unique_ptr<nsPlayBinkMenu::InitDataMessage> spdata(new nsPlayBinkMenu::InitDataMessage(arInitData));
     UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    pQueue->AddMessage(InterfaceStrings::QPlayBinkMenu(), UI_MESSAGE_TYPE_SHOW, spdata);
+    pQueue->AddMessage(InterfaceStrings::QPlayBinkMenu(), UIMT_SHOW, spdata);
 }
 }   // namespace ns_nsPlayBinkMenu_PlayBink
 
@@ -202,10 +202,10 @@ extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
 };
 class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
@@ -320,8 +320,8 @@ public:
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
+    UIMT_SHOW = 1,
+    UIMT_HIDE = 3,
 };
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -529,7 +529,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result;
     switch (arMessage.eType) {
-    case kMessage_Show: {
+    case UIMT_SHOW: {
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
         BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_PlayBinkMenu);
         if (static_cast<bool>((MenuInitData.DataFlags >> 2) & 1)) {
@@ -558,7 +558,7 @@ UI_MESSAGE_RESULTS PlayBinkMenu::ProcessMessage(UIMessage& arMessage)
         result = UIMR_HANDLED;
         break;
     }
-    case kMessage_Hide:
+    case UIMT_HIDE:
         pMoviePlayer->Stop();
         {
             BSTEventSink<BinkMovieStoppedPlayingEvent>* sink = this;

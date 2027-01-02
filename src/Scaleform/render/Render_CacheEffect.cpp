@@ -1746,8 +1746,6 @@ struct HMatrix
     void* pHandle;
 };
 
-struct SortKeyInterface;
-
 struct Object7
 {
     uint8_t pad0[0x8];

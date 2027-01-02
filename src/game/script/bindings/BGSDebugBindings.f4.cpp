@@ -3565,8 +3565,8 @@ class LatentPlayerMover : public BSTEventSink<BGSActorCellEvent>
 public:
     enum MOVE_TYPE
     {
-        kCell = 0,
-        kReference = 1
+        MT_COC = 0,
+        MT_MOVETO = 1
     };
 
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent& arEvt, BSTEventSource<BGSActorCellEvent>* apSrc);
@@ -3591,10 +3591,10 @@ void LatentPlayerMover::MovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMo
         pPlayer->kActorCellEventSource.RegisterSink(this);
         switch (aeMoveType)
         {
-        case kCell:
+        case MT_COC:
             pPlayer->CenterOnCell(astrDest.QString(), 0);
             break;
-        case kReference:
+        case MT_MOVETO:
         {
             TESForm* dest = TESForm::GetFormByEditorID(astrDest);
             TESObjectREFR* destRef = dest ? dest->IsReference() : 0;
@@ -3951,7 +3951,7 @@ class LatentPlayerMover
 public:
     enum MOVE_TYPE
     {
-        kMove_Cell = 0
+        MT_COC = 0
     };
 
     bool TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE aeMoveType, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);

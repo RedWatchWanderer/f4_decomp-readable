@@ -42,6 +42,8 @@
 #include "BSTEventSource.inl"
 #include "BSPointerHandle.h"
 #include "BSTScatterTable.h"
+#include "types/PipboyMapMenu.h"
+#include "types/PipboySubMenu.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace LocalMapCameraUpdate { struct Event; }
@@ -457,16 +459,12 @@ struct PipboyDataManagerLayout
 	PipboyMapDataLayout MapData;
 };
 
-// src: PDB 1.10.155
-class PipboyMapMenu
-{
-public:
-	bool CheckFastTravel(unsigned int auiMarkerId);
-};
+}   // namespace ns_PipboyMapMenu_CheckFastTravel
 
 // src: PC_PDB_2019 0x140b85e40
 bool PipboyMapMenu::CheckFastTravel(unsigned int auiMarkerId)
 {
+    using namespace ns_PipboyMapMenu_CheckFastTravel;
 	bool isTravelMarker = false;
 	BSTScatterTableBase_ForEachImpl_MapMarkerData(((PipboyDataManagerLayout *)BSTSingletonSDMBase_pinstanceS_PipboyDataManager)->MapData.TravelLocationsMarkers,
 		TravelMarkerFunctor(&auiMarkerId, &isTravelMarker));
@@ -484,7 +482,7 @@ bool PipboyMapMenu::CheckFastTravel(unsigned int auiMarkerId)
 
 	return false;
 }
-}   // namespace ns_PipboyMapMenu_CheckFastTravel
+
 
 // @f4 0x140b85f30  game/interface/menus/PipboyMapMenu.cpp:1037
 namespace ns_PipboyMapMenu_CheckPlayerMarker {
@@ -568,14 +566,6 @@ struct AllocContextGuard
     {
         etMemContextS = previous;
     }
-};
-
-class PipboySubMenu
-{
-public:
-    void* vftable;
-    uint64_t subMenuField08;
-    uint64_t subMenuField10;
 };
 
 class PipboyMapMenu : public PipboySubMenu
@@ -744,10 +734,6 @@ class Movie;
 }
 }
 
-struct MapMarker {
-    enum MARKER_SCOPE { MS_WORLD = 0, MS_LOCAL = 1 };
-};
-
 struct MarkerEntry {
     void* key;
     void* value;
@@ -853,7 +839,6 @@ struct MemoryContextScope
     uint32_t previous;
 };
 
-class NiTexture;
 
 class BSScaleformExternalTexture
 {
@@ -885,12 +870,6 @@ public:
 } }
 
 extern BSScaleformExternalTexture* nsPipboy_LocalMap_LocalMapTexture;
-
-class PipboySubMenu
-{
-public:
-    char pad[0x18];
-};
 
 class PipboyMapMenu : public PipboySubMenu
 {

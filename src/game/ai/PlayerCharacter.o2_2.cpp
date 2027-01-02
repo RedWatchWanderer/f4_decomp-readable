@@ -484,7 +484,6 @@ class ImageSpaceModifierInstanceForm;
 template void BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ee1a80  bscore/BSTArray.inl:1188
-class MagicItem;
 template void BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::Clear(bool);
 
 // @f4 0x140ee1ac0  bscore/BSTArray.inl:1188
@@ -1211,7 +1210,6 @@ class ImageSpaceModifierInstanceForm;
 template void BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140ee26b0  bscore/BSTArray.inl:1452
-class MagicItem;
 template void BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140ee26c0  bscore/BSTArray.inl:1452
@@ -2102,7 +2100,6 @@ namespace WeaponAttack { struct Event; }
 template void BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140ee4570  bscore/BSTArray.inl:1478
-class MagicItem;
 template void BSTArray<MagicItem*, BSTSmallArrayHeapAllocator<32>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140ee45b0  bscore/BSTArray.inl:1478

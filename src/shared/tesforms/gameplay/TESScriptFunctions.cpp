@@ -10311,7 +10311,6 @@ public:
   char voiceState[0x38c - 0x308];
   float fVoiceTimer;
 };
-class PlayerCharacter;
 class AIProcess {
 public:
   enum HEAD_TRACK_TYPE { ScriptTarget = 4 };

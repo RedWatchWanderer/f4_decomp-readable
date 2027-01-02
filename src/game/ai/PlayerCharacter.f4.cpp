@@ -5158,7 +5158,7 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(BSPointerHandle<TESObjectREFR>& 
 // src: PC_PDB_2019 (PLAYER_ACTION; only the count is used here)
 enum PLAYER_ACTION
 {
-    PLAYER_ACTION_COUNT = 15
+    PLAYER_ACTION_TOTAL = 15
 };
 
 // src: PC_PDB_2019 (PlayerCharacter, 3600 bytes: PlayerActionObjectsA at 0xa64, eMostRecentAction at 0xb18)
@@ -5176,7 +5176,7 @@ public:
     void RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apActObject);
 
     char cData00[0xa64];
-    PlayerActionObject PlayerActionObjectsA[PLAYER_ACTION_COUNT];   // 0xa64
+    PlayerActionObject PlayerActionObjectsA[PLAYER_ACTION_TOTAL];   // 0xa64
     PLAYER_ACTION eMostRecentAction;                                // 0xb18
 };
 
@@ -5184,9 +5184,9 @@ public:
 // src: PC_PDB_2019 0x140eb3540
 void PlayerCharacter::RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apActObject)
 {
-    PLAYER_ACTION eprev = PLAYER_ACTION_COUNT;
+    PLAYER_ACTION eprev = PLAYER_ACTION_TOTAL;
     PLAYER_ACTION ecurr = eMostRecentAction;
-    while (ecurr < PLAYER_ACTION_COUNT)
+    while (ecurr < PLAYER_ACTION_TOTAL)
     {
         PlayerActionObject& rAction = PlayerActionObjectsA[ecurr];
         if (ecurr == aeAction && (!apActObject || apActObject == GetSmartPointer(rAction.hRefObj)))
@@ -5197,7 +5197,7 @@ void PlayerCharacter::RemovePlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* 
                 PlayerActionObjectsA[eprev].eNext = rAction.eNext;
             ecurr = rAction.eNext;
             rAction.fTimer = -1.0f;
-            rAction.eNext = static_cast<PLAYER_ACTION>(PLAYER_ACTION_COUNT + 1);
+            rAction.eNext = static_cast<PLAYER_ACTION>(PLAYER_ACTION_TOTAL + 1);
         }
         else
         {

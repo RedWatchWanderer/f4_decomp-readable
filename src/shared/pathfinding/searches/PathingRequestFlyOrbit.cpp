@@ -28,7 +28,7 @@ public:
 class PathingRequestFlyOrbit : public PathingRequestFly {
 public:
     enum DIRECTION : int {
-        kDirection_Default = 0,
+        DIR_BEST_FIT = 0,
     };
 
     PathingRequestFlyOrbit();
@@ -40,7 +40,7 @@ public:
 PathingRequestFlyOrbit::PathingRequestFlyOrbit()
     : PathingRequestFly()
     , fRadius(0.0f)
-    , eDirection(kDirection_Default) {}
+    , eDirection(DIR_BEST_FIT) {}
 
 // @f4 0x140795a90  shared/pathfinding/searches/PathingRequestFlyOrbit.cpp:34
 namespace ns_PathingRequestFlyOrbit_ctor_float {
