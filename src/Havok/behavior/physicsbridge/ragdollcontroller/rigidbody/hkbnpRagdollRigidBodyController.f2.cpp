@@ -12,9 +12,9 @@ class hknpWorld;
 class hkaSkeleton : public hkReferencedObject
 {
 public:
-    hkStringPtr uiUnknown10;  // meaning unknown
-    hkArray<hkInt16> uiUnknown18;  // meaning unknown
-    hkArray<hkaBone> uiUnknown28;  // meaning unknown
+    hkStringPtr m_name;
+    hkArray<hkInt16> m_parentIndices;
+    hkArray<hkaBone> m_bones;
 };
 
 
@@ -62,8 +62,8 @@ namespace hknpRagdollKeyFrameHierarchyUtility
 // The source control records have a 64-byte stride.
 struct __declspec(align(16)) hkbRigidBodyRagdollControlData
 {
-    hknpRagdollKeyFrameHierarchyUtility::ControlData uiUnknown00;  // meaning unknown
-    hkReal uiUnknown30;  // meaning unknown
+    hknpRagdollKeyFrameHierarchyUtility::ControlData m_keyFrameControlData;
+    hkReal m_durationToBlend;
 };
 
 // src: PC_PDB_2019 layout
@@ -116,14 +116,14 @@ void hkbnpRagdollRigidBodyController::driveToPose(hkbRagdollControllerData const
 {
     if (deltaTime > 0.0f)
     {
-        const int numBones = m_controller->uiUnknown10->uiUnknown40->uiUnknown28.getSize();
+        const int numBones = m_controller->uiUnknown10->uiUnknown40->m_bones.getSize();
 
         hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData>& controlDatas = m_controller->m_controlDatas;
         controlDatas.clear();
         controlDatas.expandBy(data.m_numControlDatas);
         for (int i = 0; i < data.m_numControlDatas; i++)
         {
-            controlDatas[i] = data.m_rigidBodyControlData[i].uiUnknown00;
+            controlDatas[i] = data.m_rigidBodyControlData[i].m_keyFrameControlData;
         }
 
         m_controller->m_ragdollControl_m_boneIndexToDataIndexMap = data.m_boneIndexToDataIndex;

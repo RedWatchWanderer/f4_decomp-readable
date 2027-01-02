@@ -5,7 +5,7 @@
 // @f4 0x14171c4e0  Havok/behavior/custom/generator/bsistatetagging/BSiStateTaggingGenerator.cpp:36
 // src: PDB 1.10.155
 enum hkbNodeType {
-    HKB_NODE_TYPE_STATE_TAG = 0x14
+    HKB_NODE_TYPE_BS_ISTATE_TAGGING_GENERATOR = 0x14
 };
 
 // src: RTTI
@@ -15,7 +15,7 @@ public:
     hkbNode(hkbNodeType type);
 
     unsigned char reserved[0x28];   // 0x08
-    uint64_t flags;                 // 0x30
+    uint64_t m_userData;                 // 0x30
     unsigned char reserved2[0x18];  // 0x38
 };
 
@@ -26,7 +26,7 @@ class hkbGenerator : public hkbNode {
 public:
     hkbGenerator(hkbNodeType type) : hkbNode(type) {
         m_syncInfo = 0;
-        flags |= 1;
+        m_userData |= 1;
     }
 
     hkbGeneratorPartitionInfo m_partitionInfo;  // 0x50
@@ -44,7 +44,7 @@ public:
 };
 
 BSiStateTaggingGenerator::BSiStateTaggingGenerator()
-    : hkbGenerator(HKB_NODE_TYPE_STATE_TAG) {
+    : hkbGenerator(HKB_NODE_TYPE_BS_ISTATE_TAGGING_GENERATOR) {
     m_pDefaultGenerator = 0;
     stateB = 0;
 }

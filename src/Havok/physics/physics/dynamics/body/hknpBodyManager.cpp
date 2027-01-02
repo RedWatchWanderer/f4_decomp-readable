@@ -848,7 +848,7 @@ __forceinline int32_t CompareNames(const char* a, const char* b) {
 }
 
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint8_t flags;
     uint8_t unk41[0x4f];
 };
@@ -1094,7 +1094,7 @@ void hknpBodyManager::prefetchActiveBodies()
 // @f4 0x1416e4b80  Havok/physics/physics/dynamics/body/hknpBodyManager.cpp:433
 namespace ns_hknpBodyManager_rebuildActiveBodyArray {
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint8_t flags;
     uint8_t unk41[0x2b];
     int32_t m_broadPhaseId;
@@ -1135,7 +1135,7 @@ void hknpBodyManager::rebuildActiveBodyArray()
 namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap {
 struct hknpBody
 {
-    char pad00[0x40];
+    char m_transform[0x40];
     uint32_t m_flags;         // 0x40
     char pad44[0x24];
     int m_motionId;              // 0x68
@@ -1549,7 +1549,7 @@ namespace ns_hknpBodyManager_addSingleBodyToActiveGroup {
 
 struct hknpBody
 {
-    char pad00[0x40];
+    char m_transform[0x40];
     unsigned int m_flags;                                 // +0x40
     char pad44[0x24];
     int m_motionId;                                       // +0x68
@@ -1594,7 +1594,7 @@ void hknpBodyManager::addSingleBodyToActiveGroup(hknpBodyId bodyId)
 namespace ns_hknpBodyManager_addBodyGroupToActiveGroup {
 struct hknpBody
 {
-    char pad00[0x40];
+    char m_transform[0x40];
     uint32_t m_flags;             // 0x40
     char pad44[0x60 - 0x44];
     int32_t m_id;                 // 0x60
@@ -1672,7 +1672,7 @@ struct hknpBody
     uint64_t m_unk60;
     uint64_t m_unk68;
     uint64_t m_unk70;
-    int m_activeListIndex;
+    int m_indexIntoActiveListOrDeactivatedIslandId;
     hkUint32 m_unk7c;
     uint64_t m_motionToBodyRotation;
     uint64_t m_userData;
@@ -1709,17 +1709,17 @@ void hknpBodyManager::removeSingleBodyFromActiveList(hknpBodyId bodyId)
 {
     hknpBody& body = m_bodies[bodyId.value()];
     int lastIndex = m_activeBodyIds.getSize() - 1;
-    int activeIndex = body.m_activeListIndex;
+    int activeIndex = body.m_indexIntoActiveListOrDeactivatedIslandId;
     if (activeIndex < lastIndex)
     {
         hknpBodyId lastBodyId = m_activeBodyIds[lastIndex];
-        m_bodies[lastBodyId.value()].m_activeListIndex = activeIndex;
+        m_bodies[lastBodyId.value()].m_indexIntoActiveListOrDeactivatedIslandId = activeIndex;
         m_activeBodyIds[activeIndex] = lastBodyId;
     }
     m_activeBodyIds.popBack();
     body.m_flags &= ~8u;
     body.m_flags |= 0x1000u;
-    body.m_activeListIndex = 0x7fffffff;
+    body.m_indexIntoActiveListOrDeactivatedIslandId = 0x7fffffff;
     m_bodyIdToCellIndexMap[bodyId.value()] = 0xff;
 }
 }   // namespace ns_hknpBodyManager_removeSingleBodyFromActiveList
@@ -1737,7 +1737,7 @@ public:
         IS_SCHEDULED_FOR_ADD = 0x40000
     };
 
-    char m_unused[0x40];
+    char m_transform[0x40];
     hkFlags<FlagsEnum, unsigned int> m_flags;    // 40
     char m_unused2[0x4c];
 };

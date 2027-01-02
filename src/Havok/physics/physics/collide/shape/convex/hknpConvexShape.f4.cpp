@@ -43,7 +43,7 @@ public:
         hkUint16 m_key, m_flags;
     };
     hkArray<Entry> m_entries;
-    enum ReferenceCountHandling { INCREMENT = 0 };
+    enum ReferenceCountHandling { REFERENCE_COUNT_INCREMENT = 0 };
     hkRefCountedProperties();
     __forceinline void* operator new(hk_size_t size) {
         return hkMemoryRouter::getInstance().heap().blockAlloc(int(size));
@@ -53,7 +53,7 @@ public:
     }
     hkReferencedObject* accessProperty(hkUint16 key) const;
     __forceinline void addProperty(hkUint16 key,hkReferencedObject* obj) {
-        addPropertyInternal(key,obj,INCREMENT);
+        addPropertyInternal(key,obj,REFERENCE_COUNT_INCREMENT);
     }
 protected:
     void addPropertyInternal(hkUint16,hkReferencedObject*,ReferenceCountHandling);
@@ -65,7 +65,7 @@ public:
         Quality m_quality;
         float m_inertiaFactor, m_massOrNegativeDensity;
     };
-    enum FlagsEnum { CONVEX_FLAG = 1, SINGLE_VERTEX = 16 };
+    enum FlagsEnum { IS_CONVEX_SHAPE = 1, USE_SINGLE_POINT_MANIFOLD = 16 };
     hkFlags<FlagsEnum,hkUint16> m_flags;
     hkUint8 m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
@@ -73,7 +73,7 @@ public:
     hkRefCountedProperties* m_properties;
     hkUint64 pad28;
     __forceinline hknpShape(float radius) : m_properties(0) {
-        m_flags.setAll(CONVEX_FLAG);
+        m_flags.setAll(IS_CONVEX_SHAPE);
         m_numShapeKeyBits = 0;
         m_dispatchType = 1;
         m_convexRadius = radius;
@@ -202,7 +202,7 @@ hknpConvexShape* hknpConvexShape::createFromVertices(const hkStridedVertices& ve
     hknpConvexShape* shape = new (mem) hknpConvexShape(capacity,radius,config.m_sizeOfBaseClass);
     shape->setMemorySizeAndFlags(bytes);
     if (verticesIn.m_numVertices == 1)
-        shape->m_flags.orWith(SINGLE_VERTEX);
+        shape->m_flags.orWith(USE_SINGLE_POINT_MANIFOLD);
 
     hkcdVertex* vertices = shape->m_vertices.begin();
     const float* p = verticesIn.m_vertices;
@@ -336,7 +336,7 @@ class hkRefCountedProperties {
   hkArray<Entry> m_entries;
 
 public:
-  enum ReferenceCountHandling { INCREMENT_REFERENCE_COUNT };
+  enum ReferenceCountHandling { REFERENCE_COUNT_INCREMENT };
   hkRefCountedProperties();
   hkReferencedObject *accessProperty(unsigned short) const;
 
@@ -436,7 +436,7 @@ hknpConvexShape *hknpConvexShape::createFromIndexedVertices(
     if (!shape->m_properties)
       shape->m_properties = new hkRefCountedProperties;
     shape->m_properties->addPropertyInternal(
-        0xf100, property, hkRefCountedProperties::INCREMENT_REFERENCE_COUNT);
+        0xf100, property, hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
     if (!old)
       property->removeReference();
   }
@@ -459,7 +459,7 @@ struct hkCompressedMassProperties {
     void pack(const hkDiagonalizedMassProperties& massProperties);
 
     hkPackedVector3 m_centerOfMass;
-    hkPackedVector3 m_inertiaTensor;
+    hkPackedVector3 m_inertia;
     hkPackedUnitVector<4> m_majorAxisSpace;
     hkReal m_volume;
     hkReal m_mass;
@@ -477,7 +477,7 @@ struct hknpShapeMassProperties : hkReferencedObject {
 
     using hkReferencedObject::operator delete;
 
-    hkCompressedMassProperties m_massProperties;
+    hkCompressedMassProperties m_compressedMassProperties;
 };
 
 class hkRefCountedProperties
@@ -598,7 +598,7 @@ void hknpShape::setMassProperties(const MassConfig& massConfig)
         existing = static_cast<hknpShapeMassProperties*>(m_properties->accessProperty(massPropertiesKey));
     }
     hknpShapeMassProperties* property = existing ? existing : new hknpShapeMassProperties;
-    property->m_massProperties.pack(dmp);
+    property->m_compressedMassProperties.pack(dmp);
 
     if (!m_properties) {
         m_properties = new hkRefCountedProperties;
@@ -618,7 +618,7 @@ struct hkCompressedMassProperties {
     void pack(const hkDiagonalizedMassProperties& massProperties);
 
     hkPackedVector3 m_centerOfMass;
-    hkPackedVector3 m_inertiaTensor;
+    hkPackedVector3 m_inertia;
     hkPackedUnitVector<4> m_majorAxisSpace;
     float m_volume;
     float m_mass;
@@ -636,7 +636,7 @@ struct hknpShapeMassProperties : hkReferencedObject {
 
     using hkReferencedObject::operator delete;
 
-    hkCompressedMassProperties m_massProperties;
+    hkCompressedMassProperties m_compressedMassProperties;
 };
 
 class hkRefCountedProperties {
@@ -689,7 +689,7 @@ void hknpShape::setMassProperties(const hkDiagonalizedMassProperties& massProper
         existing = static_cast<hknpShapeMassProperties*>(m_properties->accessProperty(massPropertiesKey));
     }
     hknpShapeMassProperties* property = existing ? existing : new hknpShapeMassProperties;
-    property->m_massProperties.pack(massProperties);
+    property->m_compressedMassProperties.pack(massProperties);
 
     if (!m_properties) {
         m_properties = new hkRefCountedProperties;

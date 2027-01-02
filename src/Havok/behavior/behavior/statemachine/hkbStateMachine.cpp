@@ -2863,8 +2863,8 @@ class hkbStateMachine : public hkbGenerator
     int m_previousStateId;
     hkBool m_stateOrTransitionChanged;
     hkBool m_echoNextUpdate;
-    hkBool m_hasEventlessTransitions;
-    hkUint16 m_currentStateIndexAndOnEnterEventSent;
+    hkBool m_hasEventlessWildcardTransitions;
+    hkUint16 m_sCurrentStateIndexAndEntered;
 
     void removeTransitionsToState(int stateId);
 
@@ -2889,9 +2889,9 @@ void hkbStateMachine::removeState(int stateId)
 
     if (stateIndex < m_states.getSize()) {
         m_stateIdToIndexMap->insert(m_states[stateIndex]->m_stateId, stateIndex);
-        if (m_isActive && (m_currentStateIndexAndOnEnterEventSent >> CURRENT_STATE_INDEX_SHIFT) == m_states.getSize()) {
-            m_currentStateIndexAndOnEnterEventSent = static_cast<hkUint16>(
-                (m_currentStateIndexAndOnEnterEventSent & ON_ENTER_EVENT_SENT) | (stateIndex << CURRENT_STATE_INDEX_SHIFT));
+        if (m_isActive && (m_sCurrentStateIndexAndEntered >> CURRENT_STATE_INDEX_SHIFT) == m_states.getSize()) {
+            m_sCurrentStateIndexAndEntered = static_cast<hkUint16>(
+                (m_sCurrentStateIndexAndEntered & ON_ENTER_EVENT_SENT) | (stateIndex << CURRENT_STATE_INDEX_SHIFT));
         }
     }
 }
@@ -5172,7 +5172,7 @@ public:
     void* m_unk30;
     void* m_unk38;
     void* m_unk40;
-    hkbNodeInfo* m_unk48;
+    hkbNodeInfo* m_nodeInfo;
     void* m_unk50;
     void* m_unk58;
     void* m_unk60;
@@ -6971,7 +6971,7 @@ namespace ns_hkArrayBase_hkbEventProperty_clearAndDeallocate {
 class hkbEventProperty {
 public:
     uint8_t pad00[0x8];  // src: reasoned (the pointer's offset)
-    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+    hkRefPtr<hkReferencedObject> m_payload;  // src: reasoned (the one member with a destructor)
 };
 }   // namespace ns_hkArrayBase_hkbEventProperty_clearAndDeallocate
 template void hkArrayBase<ns_hkArrayBase_hkbEventProperty_clearAndDeallocate::hkbEventProperty>::_clearAndDeallocate(hkMemoryAllocator&);
@@ -7400,7 +7400,7 @@ public:
 class hkbEventProperty {
 public:
     uint8_t pad00[0x8];  // src: reasoned (the pointer's offset)
-    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+    hkRefPtr<hkReferencedObject> m_payload;  // src: reasoned (the one member with a destructor)
 };
 }   // namespace ns_hkArrayBase_hkbEventProperty_clear
 template void hkArrayBase<ns_hkArrayBase_hkbEventProperty_clear::hkbEventProperty>::clear();

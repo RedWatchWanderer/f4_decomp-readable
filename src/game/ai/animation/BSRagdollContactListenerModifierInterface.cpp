@@ -408,7 +408,7 @@ struct hknpCollisionFlags : public hkFlags<void, int>
 class hknpBody
 {
 public:
-    uint8_t unknown000[0x40];
+    uint8_t m_transform[0x40];
     hknpCollisionFlags m_flags;
     unsigned int m_collisionFilterInfo;
     uint8_t unknown048[0x90 - 0x48];
@@ -553,7 +553,7 @@ public:
 class hkBitField
 {
 public:
-    uint8_t unknown000[0x18];
+    uint8_t m_storage[0x18];
 };
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
@@ -852,7 +852,7 @@ class hknpBody
 public:
     unsigned int isValid() const { return m_flags.anyIsSet(3); }
 
-    uint8_t unknown000[0x40];
+    uint8_t m_transform[0x40];
     hknpCollisionFlags m_flags;
     unsigned int m_collisionFilterInfo;
     uint8_t unknown048[0x90 - 0x48];
@@ -1032,7 +1032,7 @@ struct hknpEventSignal : hkSignal
 
 struct hknpBody
 {
-    uint64_t unk00[8];
+    uint64_t m_transform[8];
     uint8_t m_flags;
     uint8_t unk41[0x4f];
 };

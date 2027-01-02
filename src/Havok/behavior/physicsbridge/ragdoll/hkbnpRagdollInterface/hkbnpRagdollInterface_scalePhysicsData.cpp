@@ -28,7 +28,7 @@ class hkRefCountedProperties {
     hkArray<Entry> m_entries;
 
   public:
-    enum ReferenceCountHandling { INCREMENT_REFERENCE_COUNT };
+    enum ReferenceCountHandling { REFERENCE_COUNT_INCREMENT };
     hkRefCountedProperties();
     hkReferencedObject *accessProperty(unsigned short) const;
 
@@ -103,7 +103,7 @@ class hknpShape : public hkReferencedObject {
         if (!m_properties)
             m_properties = new hkRefCountedProperties;
         m_properties->addPropertyInternal(0xf100, mass,
-                                          hkRefCountedProperties::INCREMENT_REFERENCE_COUNT);
+                                          hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
         if (!old)
             mass->removeReference();
     }
@@ -278,7 +278,7 @@ struct hknpMotionCinfo {
 
 class hkpConstraintData : public hkReferencedObject {
   public:
-    enum ConstraintType { LIMITED_HINGE = 2, RAGDOLL = 7, BREAKABLE = 12, FIXED = 23 };
+    enum ConstraintType { CONSTRAINT_TYPE_LIMITEDHINGE = 2, CONSTRAINT_TYPE_RAGDOLL = 7, CONSTRAINT_TYPE_BREAKABLE = 12, CONSTRAINT_TYPE_FIXED = 23 };
     virtual int getType() const;
     hkUint64 m_userData;
 };
@@ -482,7 +482,7 @@ void hkbnpRagdollInterface::scalePhysicsData(hknpPhysicsSystemData *data, hkReal
         while (more) {
             more = false;
             switch (constraint->getType()) {
-            case hkpConstraintData::BREAKABLE: {
+            case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE: {
                 hknpBreakableConstraintData *breakable =
                     static_cast<hknpBreakableConstraintData *>(constraint);
                 breakable->setBreakingThreshold((scale * scale * scale).getReal() *
@@ -491,20 +491,20 @@ void hkbnpRagdollInterface::scalePhysicsData(hknpPhysicsSystemData *data, hkReal
                 more = true;
                 break;
             }
-            case hkpConstraintData::LIMITED_HINGE: {
+            case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE: {
                 hkpLimitedHingeConstraintData *joint =
                     static_cast<hkpLimitedHingeConstraintData *>(constraint);
                 joint->getAtoms().m_transforms.getTransformA().getTranslation().mul(scale);
                 joint->getAtoms().m_transforms.getTransformB().getTranslation().mul(scale);
                 break;
             }
-            case hkpConstraintData::RAGDOLL: {
+            case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL: {
                 hkpRagdollConstraintData *joint = static_cast<hkpRagdollConstraintData *>(constraint);
                 joint->getAtoms().m_transforms.getTransformA().getTranslation().mul(scale);
                 joint->getAtoms().m_transforms.getTransformB().getTranslation().mul(scale);
                 break;
             }
-            case hkpConstraintData::FIXED: {
+            case hkpConstraintData::CONSTRAINT_TYPE_FIXED: {
                 hkpFixedConstraintData *joint = static_cast<hkpFixedConstraintData *>(constraint);
                 joint->getAtoms().m_transforms.getTransformA().getTranslation().mul(scale);
                 joint->getAtoms().m_transforms.getTransformB().getTranslation().mul(scale);

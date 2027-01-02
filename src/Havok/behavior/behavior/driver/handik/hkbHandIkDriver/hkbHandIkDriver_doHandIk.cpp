@@ -217,7 +217,7 @@ public:
     uint64_t unk88;
     uint64_t m_characterPropertyValues_m_pntr;
     uint64_t m_footIkDriverInfo_m_pntr;
-    const hkbHandIkDriverInfo* handIk;
+    const hkbHandIkDriverInfo* m_handIkDriverInfo;
 };
 class hkbCharacterSetup
 {
@@ -365,7 +365,7 @@ static_assert(sizeof(hkaPose) == 0x50, "Pose members");
 static_assert(offsetof(hkaSkeleton, m_floatSlots_m_size) == 0x60, "Skeleton float slot count");
 static_assert(offsetof(hkbHandIkControlData, m_fixUp) == 0x51, "Control fix-up flag");
 static_assert(offsetof(hkbHandIkDriverInfo::Hand, shoulder) == 0x48, "Hand bone indices");
-static_assert(offsetof(hkbCharacterData, handIk) == 0xa0, "Hand IK driver info");
+static_assert(offsetof(hkbCharacterData, m_handIkDriverInfo) == 0xa0, "Hand IK driver info");
 static_assert(offsetof(hkbCharacterSetup, data) == 0x40, "Character data");
 static_assert(offsetof(hkbCharacter, setup) == 0x78, "Character setup");
 static_assert(offsetof(hkbHandIkDriver::InternalHandData, handle) == 0x30, "Hand target handle");
@@ -395,7 +395,7 @@ static __forceinline void fadeValue(float target, float& current, float fadeIn, 
 void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& inOut,
     const CharacterOutputs& characterOutputs, float timestep, bool fixup)
 {
-    const hkbHandIkDriverInfo* info = context.m_character->setup->data->handIk;
+    const hkbHandIkDriverInfo* info = context.m_character->setup->data->m_handIkDriverInfo;
     if (info && inOut.m_tracks->enabled(8))
     {
     hkMonitorStream& monitorStream = *hkMonitorStream__m_instance.getData();

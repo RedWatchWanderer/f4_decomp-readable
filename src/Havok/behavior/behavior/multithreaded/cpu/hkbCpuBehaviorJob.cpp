@@ -234,7 +234,7 @@ public:
   char m_pad[0xc8];
   hkbBehaviorGraphData *m_data;
   char m_pad2[0x168 - 0xd0];
-  hkArray<void *> m_modifierInfoBuffers;
+  hkArray<void *> m_allPartitionMemory;
 };
 extern hkbNode *hkbBehaviorGraph_getNodeClone(const hkbBehaviorGraph *self, hkbNode *nodeTemplate) throw();
 extern int hkbBehaviorGraph_getNumAttributes(const hkbBehaviorGraph *self) throw();
@@ -310,7 +310,7 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
       nodeSetup.m_dataSizeBytes = numModifiers * sizeof(hkbModifierInfo);
       hkbModifierInfo *infos = static_cast<hkbModifierInfo *>(hkMemoryRouter_easyAlloc(hkMemoryRouter::getInstance().temp(), nodeSetup.m_dataSizeBytes));
       nodeSetup.m_data = infos;
-      pushBackPtr(data.m_behaviorGraph.m_modifierInfoBuffers, infos);
+      pushBackPtr(data.m_behaviorGraph.m_allPartitionMemory, infos);
       for (int i = 0; i < numModifiers; i++) {
         hkbModifier *modifier = modifiers[i];
         infos[i].m_modifier = modifier;

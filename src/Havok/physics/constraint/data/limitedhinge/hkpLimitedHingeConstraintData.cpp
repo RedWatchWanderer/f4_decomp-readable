@@ -755,8 +755,8 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     uint8_t   m_solvingMethod;
     uint8_t   m_bodiesToNotify;
     hkUFloat8 m_velocityStabilizationFactor;
-    uint8_t   m_pad5;
-    float     m_maxImpulse;
+    uint8_t   m_enableLinearImpulseLimit;
+    float     m_breachImpulse;
     float     m_inertiaStabilizationFactor;
     uint8_t   m_pad10[8];
 
@@ -766,7 +766,7 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
           m_bodiesToNotify(0)
     {
         m_velocityStabilizationFactor = 1.0f;
-        m_pad5 = 0;
+        m_enableLinearImpulseLimit = 0;
     }
 };
 
@@ -786,7 +786,7 @@ struct hkpLimitedHingeConstraintData {
 
 hkpLimitedHingeConstraintData::Atoms::Atoms()
 {
-    m_ballSocket.m_maxImpulse = 3.402820018375656e+38f;
+    m_ballSocket.m_breachImpulse = 3.402820018375656e+38f;
     m_ballSocket.m_inertiaStabilizationFactor = 0.0f;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_Atoms_ctor

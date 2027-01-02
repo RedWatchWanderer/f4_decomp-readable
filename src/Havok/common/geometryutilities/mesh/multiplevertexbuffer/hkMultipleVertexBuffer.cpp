@@ -60,7 +60,7 @@ struct Object2
 
 struct hkVertexFormat
 {
-    uint8_t pad0[0x100];
+    uint8_t m_elements[0x100];
     int m_numElements; // +0x100
 };
 
@@ -1085,14 +1085,14 @@ public:
 class hknpConstraintCinfo
 {
 public:
-	hkpConstraintData* m_pntr;
+	hkpConstraintData* m_constraintData;
 	char m_pad[16];
 
 	~hknpConstraintCinfo()
 	{
-		if (m_pntr != 0)
-			m_pntr->removeReference();
-		m_pntr = 0;
+		if (m_constraintData != 0)
+			m_constraintData->removeReference();
+		m_constraintData = 0;
 	}
 };
 

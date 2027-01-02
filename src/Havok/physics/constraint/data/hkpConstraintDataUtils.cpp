@@ -709,7 +709,7 @@ struct hkpConstraintAtom
         METHOD_OLD = 1,
     };
 
-    uint8_t unknown000[0x2];
+    uint8_t m_type[0x2];
 };
 
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
@@ -936,7 +936,7 @@ struct hkpConstraintAtom
         METHOD_OLD = 1,
     };
 
-    uint8_t unknown000[0x2];
+    uint8_t m_type[0x2];
 };
 
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
@@ -1159,7 +1159,7 @@ struct hkpConstraintAtom
         METHOD_OLD = 1,
     };
 
-    uint8_t unknown000[0x2];
+    uint8_t m_type[0x2];
 };
 
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
@@ -1377,13 +1377,13 @@ struct hkpConstraintAtom
 
 struct hkpSetLocalTransformsConstraintAtom : hkpConstraintAtom
 {
-    hkTransformf frameA;
+    hkTransformf m_transformA;
     hkTransformf frameB;
 };
 
 struct hkpSetLocalTranslationsConstraintAtom : hkpConstraintAtom
 {
-    hkVector4f pivotA;
+    hkVector4f m_translationA;
     hkVector4f pivotB;
 };
 
@@ -1554,67 +1554,67 @@ void getPivotTransform(const hkpConstraintData* data, int index, hkTransformf& p
     case hkpConstraintData::CONSTRAINT_TYPE_HINGE:
     {
         const hkpHingeConstraintData* source = static_cast<const hkpHingeConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_LIMITEDHINGE:
     {
         const hkpLimitedHingeConstraintData* source = static_cast<const hkpLimitedHingeConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_PRISMATIC:
     {
         const hkpPrismaticConstraintData* source = static_cast<const hkpPrismaticConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL:
     {
         const hkpRagdollConstraintData* source = static_cast<const hkpRagdollConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_WHEEL:
     {
         const hkpWheelConstraintData* source = static_cast<const hkpWheelConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_POINTTOPLANE:
     {
         const hkpPointToPlaneConstraintData* source = static_cast<const hkpPointToPlaneConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_FIXED:
     {
         const hkpFixedConstraintData* source = static_cast<const hkpFixedConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_DEFORMABLE_FIXED:
     {
         const hkpDeformableFixedConstraintData* source = static_cast<const hkpDeformableFixedConstraintData*>(data);
-        pivot = (&source->m_atoms.m_transforms.frameA)[index];
+        pivot = (&source->m_atoms.m_transforms.m_transformA)[index];
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_BALLANDSOCKET:
     {
         const hkpBallAndSocketConstraintData* source = static_cast<const hkpBallAndSocketConstraintData*>(data);
-        pivot.setTranslation((&source->m_atoms.pivotAtom.pivotA)[index]);
+        pivot.setTranslation((&source->m_atoms.pivotAtom.m_translationA)[index]);
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_STIFFSPRING:
     {
         const hkpStiffSpringConstraintData* source = static_cast<const hkpStiffSpringConstraintData*>(data);
-        pivot.setTranslation((&source->m_atoms.pivotAtom.pivotA)[index]);
+        pivot.setTranslation((&source->m_atoms.pivotAtom.m_translationA)[index]);
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_PULLEY:
     {
         const hkpPulleyConstraintData* source = static_cast<const hkpPulleyConstraintData*>(data);
-        pivot.setTranslation((&source->m_atoms.pivotAtom.pivotA)[index]);
+        pivot.setTranslation((&source->m_atoms.pivotAtom.m_translationA)[index]);
         break;
     }
     case hkpConstraintData::CONSTRAINT_TYPE_BREAKABLE:
@@ -2330,7 +2330,7 @@ struct Allocator;
 
 struct hkpPulleyConstraintData {
     char unk00[0x20];
-    char payload[0x70];
+    char m_atoms[0x70];
 };
 
 hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData(char* constraintIn)
@@ -2346,7 +2346,7 @@ hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintDat
     else
         node = 0;
 
-    hkString_memCpy(node->payload, constraintIn + 0x20, 0x70);
+    hkString_memCpy(node->m_atoms, constraintIn + 0x20, 0x70);
     return node;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData

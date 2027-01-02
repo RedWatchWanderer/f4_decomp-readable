@@ -383,7 +383,7 @@ struct hkMemoryAllocator;
 
 struct hkxAttribute
 {
-    uint8_t pad0[0x8];
+    uint8_t m_name[0x8];
     hkReferencedObject* m_value_m_pntr; // +0x8
 };
 

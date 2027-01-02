@@ -238,14 +238,14 @@ class hkaSkeleton;
 class hkaAnimation : public hkReferencedObject
 {
 public:
-    char m_pad[0x4];
+    char m_type[0x4];
     float m_duration;
 };
 
 class hkaAnimationBinding : public hkReferencedObject
 {
 public:
-    char m_pad0[0x8];
+    char m_originalSkeletonName[0x8];
     hkaAnimation* m_animation;
     hkArray<hkInt16> m_transformTrackToBoneIndices;
     hkArray<hkInt16> m_floatTrackToFloatSlotIndices;

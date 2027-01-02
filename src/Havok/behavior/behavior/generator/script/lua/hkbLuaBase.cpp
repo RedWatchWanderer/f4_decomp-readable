@@ -1965,7 +1965,7 @@ class hkbContext
 {
 public:
     char m_reserved0[0x10];
-    hkbContext* m_context;
+    hkbContext* m_behavior;
     char m_reserved1[0xe8];
     hkbSymbolIdMap* m_table;
 };

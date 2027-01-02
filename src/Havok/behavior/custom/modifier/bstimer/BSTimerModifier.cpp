@@ -25,7 +25,7 @@ public:
     virtual void getChildren();
 
     char m_nodeReserved0[0x28];       // 0x08
-    unsigned long long m_flags;       // 0x30
+    unsigned long long m_userData;       // 0x30
     char m_nodeReserved1[0x18];       // 0x38
     bool m_enabled;                   // 0x50
     char m_nodeReserved2[7];          // 0x51
@@ -62,7 +62,7 @@ BSTimerModifier::BSTimerModifier()
     m_alarmTimeSeconds = 0.0f;
     initEvent(m_alarmEvent);
     m_resetAlarm = false;
-    setFlags(m_flags);
+    setFlags(m_userData);
     m_secondsElapsed = 0.0f;
 }
 }   // namespace ns_BSTimerModifier_ctor
@@ -76,9 +76,9 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_30[0x30 - 0x08];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_userData;
     unsigned char m_padding38_43[0x43 - 0x38];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -104,10 +104,10 @@ public:
 BSTimerModifier::BSTimerModifier(hkFinishLoadedObjectFlag flag)
     : hkbModifier(flag)
 {
-    m_flags |= 2;
+    m_userData |= 2;
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x7b;
+        m_type = 0x7b;
     }
 }
 
