@@ -19,15 +19,15 @@ struct Form {
 };
 
 // The component for form types 0x1B, 0x24 and 0x2A, nothing for the others.
-Component* BGSNavmeshableObject_GetAsNavmeshableObject(Form* form)
+Component* BGSNavmeshableObject_GetAsNavmeshableObject(Form* apBoundObject)
 {
-    int type = form->formType;
+    int type = apBoundObject->formType;
     switch (type) {
     case 0x1B:
     case 0x2A:
-        return &form->component120;
+        return &apBoundObject->component120;
     case 0x24:
-        return &form->componentC8;
+        return &apBoundObject->componentC8;
     default:
         return nullptr;
     }
@@ -72,15 +72,15 @@ struct RefCounted
     long uiRefCount;
 };
 
-void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** source)
+void BGSNavmeshableObject_GetEmbeddedNavmesh(RefCounted** target, RefCounted** arspOutNavmesh)
 {
     RefCounted* current = *target;
-    RefCounted* other = *source;
+    RefCounted* other = *arspOutNavmesh;
     if (current == other)
         return;
     if (current != NULL)
         _InterlockedIncrement(&current->uiRefCount);
-    *source = current;
+    *arspOutNavmesh = current;
     if (other != NULL)
     {
         if (_InterlockedDecrement(&other->uiRefCount) == 0)

@@ -8,10 +8,10 @@
 
 void hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbDelayedModifier(void* apThis)
+void finishLoadedObjecthkbDelayedModifier(void* p)
 {
-	if (apThis)
-		hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de1870  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:125

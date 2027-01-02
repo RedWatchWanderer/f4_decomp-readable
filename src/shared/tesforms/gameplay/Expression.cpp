@@ -22,10 +22,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* Expression_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* Expression_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -39,16 +39,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool Expression_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool Expression_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::Expression_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::Expression_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -60,9 +60,9 @@ struct IntField
 };
 
 // Stores a new value in the field this object starts with.
-void CExpression_SetError(IntField* self, int value)
+void CExpression_SetError(IntField* self, int errorCode)
 {
-    self->m_ExpressionError = value;
+    self->m_ExpressionError = errorCode;
 }
 
 // @f4 0x1404c49f0  shared/tesforms/gameplay/expression.cpp:167
@@ -492,9 +492,9 @@ bool IsAFloat(char* apStr)
 
 // @f4 0x1404c5da0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* Expression_lambda_32e4c7b1_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Expression_lambda_32e4c7b1_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -504,10 +504,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Expression_lambda_32e4c7b1_operator_call(const uint32_t& key, void* const& item)
+bool Expression_lambda_32e4c7b1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }

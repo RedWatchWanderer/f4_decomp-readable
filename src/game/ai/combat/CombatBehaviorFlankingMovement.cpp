@@ -136,10 +136,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorFlankingMovement_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorFlankingMovement_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -153,25 +153,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorFlankingMovement_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1411170d0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorFlankingMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorFlankingMovement_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -5240,8 +5240,6 @@ struct CombatPathingRequest
     virtual void UpdateRequest();
     virtual bool SetupSearch(void*);
 };
-
-class CombatNavmeshSearch;
 
 struct Object
 {
@@ -12692,14 +12690,14 @@ void CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(void* obj
 
 // Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
 struct BehaviorTreeNode {
-    void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* thread);
+    void CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* apThread);
 };
 
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
 // forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* thread)
+void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorContextFlankingMovement(BehaviorThread* apThread)
 {
-    CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(thread->stack + thread->frameOffset);
+    CombatBehaviorContext_CombatBehaviorContextFlankingMovement_Abort(apThread->stack + apThread->frameOffset);
 }
 
 // @f4 0x141128e00  game/ai/combat/CombatBehaviorTreeNode.inl:48

@@ -583,13 +583,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -737,13 +737,13 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_ButtonHintBar_std_default_delete_ButtonHintBar_reset(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }
 

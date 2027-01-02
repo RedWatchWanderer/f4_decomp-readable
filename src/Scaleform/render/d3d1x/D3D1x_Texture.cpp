@@ -2274,9 +2274,9 @@ void* Scaleform_Render_DepthStencilSurface_GetTextureManager(DepthStencilSurface
 }   // namespace ns_Scaleform_Render_DepthStencilSurface_GetTextureManager
 
 // @f4 0x142143c40  Scaleform/render/d3d1x/D3D1x_Texture.h:97
-uint32_t * Scaleform_Render_D3D1x_Texture_GetTextureSize(int64_t argument1,uint32_t *argument2,uint32_t argument3)
+uint32_t * Scaleform_Render_D3D1x_Texture_GetTextureSize(int64_t argument1,uint32_t *argument2,uint32_t plane)
 {
-  uint32_t *value1 = (uint32_t *)((uint64_t)argument3 * 0x20 + *(int64_t *)(argument1 + 0x58));
+  uint32_t *value1 = (uint32_t *)((uint64_t)plane * 0x20 + *(int64_t *)(argument1 + 0x58));
   *argument2 = *value1;
   argument2[1] = value1[1];
   return argument2;
@@ -3644,7 +3644,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Update
 
 // @f4 0x142145500  Scaleform/render/Render_Image.h:949
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Texture_UpdateRenderTargetData()
 {
     return false;
@@ -3652,7 +3652,7 @@ bool Scaleform_Render_Texture_UpdateRenderTargetData()
 
 // @f4 0x142145510  Scaleform/render/Render_Image.h:950
 namespace ns_Scaleform_Render_Texture_UpdateStagingData {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Texture_UpdateStagingData()
 {
     return false;

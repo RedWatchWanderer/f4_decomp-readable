@@ -179,9 +179,9 @@ void* Scaleform_Timer_GetTimerOverride()
 // @f4 0x1421229b0  Scaleform/kernel/SF_Timer.cpp:360
 extern void* TimerOverrideInstance;
 
-void Scaleform_Timer_SetTimerOverride(void* apArg1)
+void Scaleform_Timer_SetTimerOverride(void* instance)
 {
-    TimerOverrideInstance = apArg1;
+    TimerOverrideInstance = instance;
 }
 
 // @f4 0x1421229c0  Scaleform/kernel/SF_Timer.h:83

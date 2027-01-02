@@ -1817,7 +1817,7 @@ protected:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x1417ddaa0
-    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL def)
+    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL val)
     {
         {
             int numElems = m_numElems & static_cast<int>(NUM_ELEMS_MASK);
@@ -1841,7 +1841,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }
@@ -2204,9 +2204,9 @@ struct QueryContext
 
 extern "C" int hkMapBase_findKey_hkDataObject_Handle_hkMapOperations(QueryContext* context, void* data);
 
-bool* hkMapBase_hasKey_hkDataObject_Handle(QueryContext* context, bool* output, const void* data)
+bool* hkMapBase_hasKey_hkDataObject_Handle(QueryContext* context, bool* output, const void* key)
 {
-    __m128 scratch = _mm_loadu_ps((const float*)data);
+    __m128 scratch = _mm_loadu_ps((const float*)key);
     int value = hkMapBase_findKey_hkDataObject_Handle_hkMapOperations(context, &scratch);
     *output = value <= context->m_hashMod;
     return output;
@@ -2674,12 +2674,12 @@ public:
 
     // Adds v to the front of the chain of k.
     // src: PC_PDB_2019 0x1417de7b0
-    hkBool32 insert(K k, const V& v)
+    hkBool32 insert(K k, const V& value)
     {
         int next = m_indexMap.getWithDefault(k, -1);
         int i = getFreeIndex();
         Value& slot = m_valueChain[i];
-        slot.value = v;
+        slot.value = value;
         slot.next = next;
         return m_indexMap.insert(k, i);
     }

@@ -91,11 +91,11 @@ static inline int32_t findIndex(Inner* inner, int32_t* Inner::*valuesField, int6
     return -1;
 }
 
-int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, int32_t value)
+int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, int32_t bodyId)
 {
     Inner* inner = container->inner;
     int32_t result = 0;
-    int32_t first = findIndex(inner, &Inner::firstValues, inner->firstCount, value);
+    int32_t first = findIndex(inner, &Inner::firstValues, inner->firstCount, bodyId);
     if (first == -1)
         result = -1;
     else
@@ -484,10 +484,10 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
 
-void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryArray* array, void* lock, const Object* entry)
+void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryArray* array, void* alloc, const Object* entry)
 {
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (LocalEntryArray*)array, 0x30);
+        hkArrayUtil_reserveMore(alloc, (LocalEntryArray*)array, 0x30);
 
     Object* slot = array->m_data + array->m_size;
     if (slot != 0)
@@ -507,7 +507,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -515,7 +515,7 @@ HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTab
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 4);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 4);
     }
     else
     {

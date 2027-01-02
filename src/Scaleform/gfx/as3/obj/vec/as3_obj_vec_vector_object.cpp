@@ -6806,13 +6806,13 @@ struct Object2
 
 void Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd(Object2*, int, void*, void*);
 
-void Scaleform_Alg_QuickSortSafe_CompareAsStringInd(Object2* apArg1, Scaleform_GFx_AS3_Impl_CompareAsStringInd* less)
+void Scaleform_Alg_QuickSortSafe_CompareAsStringInd(Object2* arr, Scaleform_GFx_AS3_Impl_CompareAsStringInd* less)
 {
     StackObj30 tmp;
-    void* value = apArg1->Data_Size;
+    void* value = arr->Data_Size;
     tmp.m0 = less->m0;
     tmp.UseLocale = less->UseLocale;
-    Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd(apArg1, 0, value, &tmp);
+    Scaleform_Alg_QuickSortSlicedSafe_CompareAsStringInd(arr, 0, value, &tmp);
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSafe_CompareAsStringInd
 
@@ -6874,7 +6874,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -6902,7 +6902,7 @@ void VectorBase<T>::Shift(R& result)
     if (Fixed)
     {
         VM& vm = *pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed && ValueA.Size)
     {
@@ -6974,7 +6974,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -7002,7 +7002,7 @@ void VectorBase<T>::Shift(R& result)
     if (Fixed)
     {
         VM& vm = *pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed && ValueA.Size)
     {
@@ -7075,7 +7075,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -7103,7 +7103,7 @@ void VectorBase<T>::Shift(R& result)
     if (Fixed)
     {
         VM& vm = *pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed && ValueA.Size)
     {
@@ -8192,7 +8192,7 @@ struct StackObj58
 
 void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 
-Scaleform_GFx_AS3_UnboxArgV2_long_long_long* Scaleform_GFx_AS3_UnboxArgV2_long_long_long_ctor(Scaleform_GFx_AS3_UnboxArgV2_long_long_long* apArg1, VM* vm, void* result, int apArg4, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
+Scaleform_GFx_AS3_UnboxArgV2_long_long_long* Scaleform_GFx_AS3_UnboxArgV2_long_long_long_ctor(Scaleform_GFx_AS3_UnboxArgV2_long_long_long* apArg1, VM* vm, void* result, int argc, Object6* argv, Scaleform_GFx_AS3_DefArgs2_long_long* da)
 {
     StackObj58 tmp;
     apArg1->Result = result;
@@ -8200,13 +8200,13 @@ Scaleform_GFx_AS3_UnboxArgV2_long_long_long* Scaleform_GFx_AS3_UnboxArgV2_long_l
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
     sub->m0 = da->_0;
-    if (apArg4 != 0)
+    if (argc != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
     }
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub2->m0 = da->_1;
-    if (vm->HandleException == 0 && (unsigned int)apArg4 > 1)
+    if (vm->HandleException == 0 && (unsigned int)argc > 1)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp, sub2);
     }
@@ -9031,11 +9031,11 @@ void Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(__int64, __int64, __int64, __
 void Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo(__int64, __int64, __int64);
 void Scaleform_GFx_AS3_Traits_AddSlot(__int64, __int64);
 
-__int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, __int64 value, __int64 value2, __int64 value3, __int64 value4, unsigned char flag, unsigned char flag2)
+__int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, __int64 value, __int64 value2, __int64 value3, __int64 value4, unsigned char isDynamic, unsigned char isFinal)
 {
     __int64 value6;
     __int64 value8;
-    Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(obj, value, value2, value3, value4, (unsigned char)(unsigned int)flag, (unsigned char)(unsigned int)flag2);
+    Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(obj, value, value2, value3, value4, (unsigned char)(unsigned int)isDynamic, (unsigned char)(unsigned int)isFinal);
     reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object*>(obj)->Flags |= (__int64)1;
     *(int*)(obj + 0x78) = 11;
     reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object*>(obj)->MemSize = 120;
@@ -14675,7 +14675,7 @@ public:
         ASString Message;
     };
 
-    __declspec(nothrow) void ThrowSecurityError(const Error& error);
+    __declspec(nothrow) void ThrowRangeError(const Error& error);
 };
 
 class ArrayBase
@@ -14692,7 +14692,7 @@ protected:
         if (Fixed)
         {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
     }
 };
@@ -14914,7 +14914,7 @@ public:
         ASString Message;
     };
 
-    __declspec(nothrow) void ThrowSecurityError(const Error& error);
+    __declspec(nothrow) void ThrowRangeError(const Error& error);
 };
 
 class ArrayBase
@@ -14931,7 +14931,7 @@ protected:
         if (Fixed)
         {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
     }
 };
@@ -15161,9 +15161,9 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_int::AS3concat(
 // @f4 0x1422bd3d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:233
 void Scaleform_GFx_AS3_VectorBase_Concat(void* pVectorBase, void* pResult, unsigned int argc, const void* argv, void* pSelf);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3concat(void* pThis, void* pResult, unsigned int argc, const void* argv)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3concat(void* pThis, void* result, unsigned int argc, const void* argv)
 {
-    Scaleform_GFx_AS3_VectorBase_Concat((char*)pThis + 0x40, pResult, argc, argv, pThis);
+    Scaleform_GFx_AS3_VectorBase_Concat((char*)pThis + 0x40, result, argc, argv, pThis);
 }
 
 // @f4 0x1422bd3f0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:232
@@ -15342,17 +15342,17 @@ void Vector_uint::AS3every(Object2* result, void* checker, void* thisObj)
 // @f4 0x1422bd500  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:238
 void Scaleform_GFx_AS3_VectorBase_Filter_Ptr(void* pVectorBase, void* pResult, unsigned int argc, const void* argv, void* pSelf);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3filter(void* pThis, void* pResult, unsigned int argc, const void* argv)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3filter(void* pThis, void* result, unsigned int checker, const void* thisObj)
 {
-    Scaleform_GFx_AS3_VectorBase_Filter_Ptr((char*)pThis + 0x40, pResult, argc, argv, pThis);
+    Scaleform_GFx_AS3_VectorBase_Filter_Ptr((char*)pThis + 0x40, result, checker, thisObj, pThis);
 }
 
 // @f4 0x1422bd520  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:238
 void Scaleform_GFx_AS3_VectorBase_Filter_double(void* pVectorBase, void* pResult, unsigned int argc, const void* argv, void* pSelf);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3filter(void* pThis, void* pResult, unsigned int argc, const void* argv)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3filter(void* pThis, void* result, unsigned int checker, const void* thisObj)
 {
-    Scaleform_GFx_AS3_VectorBase_Filter_double((char*)pThis + 0x40, pResult, argc, argv, pThis);
+    Scaleform_GFx_AS3_VectorBase_Filter_double((char*)pThis + 0x40, result, checker, thisObj, pThis);
 }
 
 // @f4 0x1422bd540  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:238
@@ -17202,9 +17202,9 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_AS3slice(void* pVector, Scale
 // @f4 0x1422be080  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:264
 void Scaleform_GFx_AS3_VectorBase_Slice_Vector_object(void* pVectorBase, void* pResult, unsigned int argc, const void* argv, void* pSelf);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3slice(void* pThis, void* pResult, unsigned int argc, const void* argv)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_AS3slice(void* pThis, void* result, unsigned int argc, const void* argv)
 {
-    Scaleform_GFx_AS3_VectorBase_Slice_Vector_object((char*)pThis + 0x40, pResult, argc, argv, pThis);
+    Scaleform_GFx_AS3_VectorBase_Slice_Vector_object((char*)pThis + 0x40, result, argc, argv, pThis);
 }
 
 // @f4 0x1422be0a0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:263
@@ -17536,17 +17536,17 @@ void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_AS3sort(Scaleform::GFx::AS3:
 // @f4 0x1422be200  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:275
 void Scaleform_GFx_AS3_VectorBase_Splice_Ptr(void* pVectorBase, void* pResult, unsigned int argc, const void* argv, void* pSelf);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3splice(void* pThis, void* pResult, unsigned int argc, const void* argv)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3splice(void* pThis, void* result, unsigned int argc, const void* argv)
 {
-    Scaleform_GFx_AS3_VectorBase_Splice_Ptr((char*)pThis + 0x40, pResult, argc, argv, pThis);
+    Scaleform_GFx_AS3_VectorBase_Splice_Ptr((char*)pThis + 0x40, result, argc, argv, pThis);
 }
 
 // @f4 0x1422be220  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:275
 void Scaleform_GFx_AS3_VectorBase_Splice_double(void* pVectorBase, void* pResult, unsigned int argc, const void* argv, void* pSelf);
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3splice(void* pThis, void* pResult, unsigned int argc, const void* argv)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_AS3splice(void* pThis, void* result, unsigned int argc, const void* argv)
 {
-    Scaleform_GFx_AS3_VectorBase_Splice_double((char*)pThis + 0x40, pResult, argc, argv, pThis);
+    Scaleform_GFx_AS3_VectorBase_Splice_double((char*)pThis + 0x40, result, argc, argv, pThis);
 }
 
 // @f4 0x1422be240  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:275
@@ -18441,7 +18441,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -18467,7 +18467,7 @@ void VectorBase<T>::Append(const VectorBase<T>& other)
     if (Fixed)
     {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed)
     {
@@ -18568,7 +18568,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -18594,7 +18594,7 @@ void VectorBase<T>::Append(const VectorBase<T>& other)
     if (Fixed)
     {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed)
     {
@@ -18705,9 +18705,9 @@ public:
     };
 
     const ClassTraits::Traits& GetClassTraits(const Value& value) const; // src: PC_PDB_2019 0x1420a3550
-    void ThrowSecurityError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d87c0
+    void ThrowRangeError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d87c0
     // Q14: The error is reported through the VM without unwinding.
-    void ThrowUninitializedError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d8800
+    void ThrowTypeError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d8800
 };
 
 // src: CheckResult is the return type of the ArrayBase validation methods.
@@ -18752,7 +18752,7 @@ inline bool ArrayBase::CanChangeLength() const
     if (Fixed)
     {
         VM& vm = VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::kVectorFixedError, vm));
+        vm.ThrowRangeError(VM::Error(VM::kVectorFixedError, vm));
     }
     return !Fixed;
 }
@@ -18765,7 +18765,7 @@ __forceinline bool ArrayBase::CheckArgumentTypes(unsigned int argc, const Value*
         if (!tr.IsParentTypeOf(VMRef.GetClassTraits(argv[index])))
         {
             VM& vm = VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::kCheckTypeFailedError, vm));
+            vm.ThrowTypeError(VM::Error(VM::kCheckTypeFailedError, vm));
             return false;
         }
     }
@@ -19304,7 +19304,7 @@ public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { Message->Release(); }
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
     Classes::fl_vec::Vector_uint& GetClassVectorUInt() const throw();
 
     char pad[0x1d8];
@@ -19349,13 +19349,13 @@ Class& Classes::fl_vec::VectorX::Scaleform_GFx_AS3_Classes_fl_vec_Vector_ApplyTy
 {
     if (argc != 1) {
         VM& vm = *((VMHolder*)this)->pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eWrongTypeArgCount, vm));
+        vm.ThrowTypeError(VM::Error(VM::eWrongTypeArgCount, vm));
         return *this;
     }
     const Value& arg = argv[0];
     if (!arg.IsObject() && !arg.IsNullOrUndefined()) {
         VM& vm = *((VMHolder*)this)->pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eTypeAppOfNonType, vm));
+        vm.ThrowTypeError(VM::Error(VM::eTypeAppOfNonType, vm));
         return *this;
     }
     Class* elem;
@@ -19540,7 +19540,7 @@ public:
         ASStringNode* Message;      // 0x08
     };
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
     const ClassTraits::Traits& GetClassTraits(const Value& v) const throw();
 };
 
@@ -19590,7 +19590,7 @@ CheckResult ArrayBase::CheckCorrectType(const Instances::fl::Array& arr, const C
         if (!tr.IsParentTypeOf(VMRef.GetClassTraits(v)))
         {
             VM& vm = VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::eVectorTypeError, vm));
+            vm.ThrowTypeError(VM::Error(VM::eVectorTypeError, vm));
             result = false;
             break;
         }

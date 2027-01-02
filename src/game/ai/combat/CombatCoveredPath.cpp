@@ -2948,8 +2948,8 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* pNavMesh, unsigned short usTriangle, int iEdgeIndex,
-                   NiPoint3* pVertex0, NiPoint3* pVertex1);
+void BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* pNavMesh, unsigned short ausTriIndex, int aiEdgeIndex,
+                   NiPoint3* apRetVert1, NiPoint3* apRetVert2);
 bool BSNavmeshMath_Find2DIntersection_NiPoint3(const NiPoint3* pEdge0, const NiPoint3* pEdge1, const NiPoint3* pQuery,
                    const NiPoint3* pVertices, NiPoint3* pIntersection);
 void CombatCoveredPath_lambda_b88b80e0_operator_call(void* pEdgeHandler, const BSFastNavmeshTriLocation* pEdge,
@@ -8201,7 +8201,7 @@ extern uint32_t CombatPathRequestCovered_GetClassType_local_static_guard;
 extern uint32_t CombatPathRequestCovered_GetClassType_uiclassType;
 }
 
-void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(uint8_t* obj, uint32_t id)
+void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone(uint8_t* obj, uint32_t auiType)
 {
     uint32_t val;
     if (!(CombatPathRequestCovered_GetClassType_local_static_guard & 1)) {
@@ -8211,7 +8211,7 @@ void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestCovered_CombatPathD
     } else {
         val = CombatPathRequestCovered_GetClassType_uiclassType;
     }
-    if (val == id && obj) {
+    if (val == auiType && obj) {
         return obj + 64;
     }
     return nullptr;
@@ -9155,12 +9155,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath
 
 // @f4 0x142bc59d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

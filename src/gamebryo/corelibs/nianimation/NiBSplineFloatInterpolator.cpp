@@ -350,10 +350,10 @@ uint32_t NiBSplineFloatInterpolator_GetDegree(void* self, uint16_t usChannel)
 
 // @f4 0x141c38a70  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:75
 
-bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* object, uint16_t index)
+bool NiBSplineFloatInterpolator_GetChannelPosed(NiBSplineFloatInterpolator* object, uint16_t usChannel)
 {
     uint16_t expectedIndex = 0;
-    if (expectedIndex == index)
+    if (expectedIndex == usChannel)
         return object->GetControlPointCount(expectedIndex) == expectedIndex;
     return false;
 }

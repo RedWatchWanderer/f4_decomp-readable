@@ -8,42 +8,8 @@
 SettingT<GameSettingCollection> fVATSAPCostStimpak("fVATSAPCostStimpak", 20.0f);
 
 // @f4 0x142a8c910  game/interface/menus/VATSMenu.cpp:194
-namespace ns_init_fVATSAPCostWeaponThrown {
-extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
-
-// Sets the thread's memory context for its lifetime and restores the previous one.
-struct MemoryContextScope
-{
-	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-	~MemoryContextScope() { etMemContextS = saved; }
-	uint32_t saved;
-};
-
-// src: RTTI (GameSettingCollection); Add is slot 1
-class GameSettingCollection
-{
-public:
-	virtual ~GameSettingCollection();
-	virtual void Add(void* setting);
-};
-
-extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the singleton
-extern unsigned char fVATSAPCostWeaponThrown[];         // the setting object
-void SettingT_GameSettingCollection_InitCollection();                          // creates the singleton on first use
-void DestroyGameSetting_fVATSAPCostWeaponThrown();
-int atexit_atonexit(void (*function)());         // atexit
-
-// src: STRING "fVATSAPCostWeaponThrown" (the key of the setting at fVATSAPCostWeaponThrown)
-void InitGameSetting_fVATSAPCostWeaponThrown()
-{
-	{
-		MemoryContextScope scope(0x63);
-		SettingT_GameSettingCollection_InitCollection();
-		SettingT_GameSettingCollection_pCollection->Add(fVATSAPCostWeaponThrown);
-	}
-	atexit_atonexit(DestroyGameSetting_fVATSAPCostWeaponThrown);
-}
-}   // namespace ns_init_fVATSAPCostWeaponThrown
+// @f4 0x142bd1480
+SettingT<GameSettingCollection> fVATSAPCostWeaponThrown("fVATSAPCostWeaponThrown", 30.0f);
 
 // @f4 0x142a8c980  game/interface/menus/VATSMenu.cpp:196
 // src: PC_PDB_2019 0x142a8c980: fVATSBackgroundRectScale. One definition, two functions: its dynamic initializer 0x142a8c980 and its atexit

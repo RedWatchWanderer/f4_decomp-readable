@@ -1719,14 +1719,14 @@ public:
   float fClamp;         // 0x80
   unsigned char pad84[4];
 
-  void SetDistances(float afNear, float afNearFar, float afNearScale, float afFarScale, float afFarNear,
-                    float afFar) throw() {
-    fStartDistance = afNear;
-    fEndDistance = afNearFar;
-    fPower = afNearScale;
-    fClamp = afFarScale;
-    fStartWaterDistance = afFarNear;
-    fEndWaterDistance = afFar;
+  void SetDistances(float afStartDistance, float afEndDistance, float afPower, float afClamp,
+                    float afStartWaterDistance, float afEndWaterDistance) throw() {
+    fStartDistance = afStartDistance;
+    fEndDistance = afEndDistance;
+    fPower = afPower;
+    fClamp = afClamp;
+    fStartWaterDistance = afStartWaterDistance;
+    fEndWaterDistance = afEndWaterDistance;
   }
 };
 

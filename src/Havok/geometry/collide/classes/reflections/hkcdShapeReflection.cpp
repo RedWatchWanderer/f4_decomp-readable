@@ -12,10 +12,10 @@
 
 void hkcdShape_ctor(void* apThis);
 
-void finishLoadedObjecthkcdShape(void* apThis)
+void finishLoadedObjecthkcdShape(void* p)
 {
-	if (apThis)
-		hkcdShape_ctor(apThis);
+	if (p)
+		hkcdShape_ctor(p);
 }
 
 // @f4 0x141de9fa0  Havok/geometry/collide/classes/reflections/hkcdShapeReflection.cpp:81

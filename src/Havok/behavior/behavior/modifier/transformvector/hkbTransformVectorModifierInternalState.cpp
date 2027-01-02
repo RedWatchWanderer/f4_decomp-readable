@@ -41,9 +41,9 @@ struct Dest
     __m128 value;
 };
 
-void hkbTransformVectorModifier_getInternalState(Source* src, Dest* dst)
+void hkbTransformVectorModifier_getInternalState(Source* src, Dest* internalStateOut)
 {
-    dst->value = src->m_vectorOut;
+    internalStateOut->value = src->m_vectorOut;
 }
 
 // @f4 0x141fd4500  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.cpp:28
@@ -53,9 +53,9 @@ struct Target
     __m128 m_vectorOut;
 };
 
-void hkbTransformVectorModifier_setInternalState(Target* target, const uint8_t* source)
+void hkbTransformVectorModifier_setInternalState(Target* target, const uint8_t* internalStateIn)
 {
-    target->m_vectorOut = *reinterpret_cast<const __m128*>(source + 0x10);
+    target->m_vectorOut = *reinterpret_cast<const __m128*>(internalStateIn + 0x10);
 }
 
 // @f4 0x141fd4510  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:26

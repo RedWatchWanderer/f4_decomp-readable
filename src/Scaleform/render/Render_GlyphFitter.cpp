@@ -681,7 +681,7 @@ void* Scaleform_Render_LinearHeap_Alloc(Heap* heap, size_t size);
 
 // A zero-filled byte buffer that only grows; its storage comes from a heap that is released as a whole.
 struct Scaleform_Render_ArrayUnsafe_unsigned_char {
-    void Scaleform_Render_ArrayUnsafe_unsigned_char_Resize(size_t newSize);
+    void Scaleform_Render_ArrayUnsafe_unsigned_char_Resize(size_t size);
 
     Heap* pHeap;
     size_t Size;
@@ -689,18 +689,18 @@ struct Scaleform_Render_ArrayUnsafe_unsigned_char {
 };
 
 // Sets the buffer's size. Growing allocates a new zeroed block and copies the old contents into it.
-void Scaleform_Render_ArrayUnsafe_unsigned_char::Scaleform_Render_ArrayUnsafe_unsigned_char_Resize(size_t newSize)
+void Scaleform_Render_ArrayUnsafe_unsigned_char::Scaleform_Render_ArrayUnsafe_unsigned_char_Resize(size_t size)
 {
-    if (newSize > Size) {
-        void* newData = Scaleform_Render_LinearHeap_Alloc(pHeap, newSize);
-        memset(newData, 0, newSize);
+    if (size > Size) {
+        void* newData = Scaleform_Render_LinearHeap_Alloc(pHeap, size);
+        memset(newData, 0, size);
         if (Array && Size) {
             memcpy(newData, Array, Size);
         }
         Array = newData;
-        Size = newSize;
+        Size = size;
     } else {
-        Size = newSize;
+        Size = size;
     }
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_unsigned_char_Resize

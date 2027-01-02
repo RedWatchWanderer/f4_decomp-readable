@@ -579,8 +579,6 @@ public:
     unsigned int uiFilter;
 };
 
-struct LOADED_REF_DATA;
-
 // src: PDB 1.10.155 (the instance data of a weapon, reference counted)
 class TBO_InstanceData : public BSIntrusiveRefCounted
 {
@@ -596,8 +594,6 @@ public:
     T0* pObject;
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
-
-class NiNode;
 
 // src: PDB 1.10.155 (the weapon form: the weapon type in its data)
 class TESObjectWEAP

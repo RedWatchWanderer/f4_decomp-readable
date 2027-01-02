@@ -354,20 +354,20 @@ bool BSPathingLocation_ResolveNavMeshInfo(const NiPoint3& point);
 bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const NiPoint3& point, BSTSmartPointer_BSNavmesh& source, uint16_t& index);
 
 struct BSPathing {
-    bool BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height);
+    bool BSPathing_GetNavMeshZForLocation(const NiPoint3& arLocation, float* arfRetHeight);
 };
 
-bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* arfRetHeight)
+bool BSPathing::BSPathing_GetNavMeshZForLocation(const NiPoint3& arLocation, float* arfRetHeight)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x47;
-    NiPoint3 location = position;
+    NiPoint3 location = arLocation;
     bool bret = false;
-    if (BSPathingLocation_ResolveNavMeshInfo(position)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(arLocation)) {
         BSTSmartPointer_BSNavmesh spmesh;
         spmesh.pPtr = 0;
         uint16_t index = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(position, spmesh, index) && spmesh.pPtr->BSNavmesh_ComputeTriangleZForLocation(index, location, arfRetHeight))
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(arLocation, spmesh, index) && spmesh.pPtr->BSNavmesh_ComputeTriangleZForLocation(index, location, arfRetHeight))
             bret = fabsf(*arfRetHeight - location.z) < 180.0f;
         BSNavmesh* current = spmesh.pPtr;
         if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
@@ -1041,7 +1041,7 @@ void BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(EdgeLocationScrapArray* ap
 void BSTArray_Insert_BSFastNavmeshEdgeLocation(EdgeLocationScrapArray* apArray, uint32_t auiIndex, BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, const NiPoint3* apPoint);
 
 // BSNavmesh::GetEdgeVertices  // src: PDB 1.10.155
-bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, NiPoint3* apEdgeVert0, NiPoint3* apEdgeVert1);
+bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* apMesh, unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3* apRetVert1, NiPoint3* apRetVert2);
 
 // BSNavmeshMath::ProjectPointOntoSegment  // src: PDB 1.10.155
 void BSNavmeshMath_ProjectPointOntoSegment(const NiPoint3* apCenter, const NiPoint3* apEdgeVert0, const NiPoint3* apEdgeVert1, NiPoint3* apProjectedPoint);

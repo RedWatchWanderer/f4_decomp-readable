@@ -1150,7 +1150,7 @@ struct BSNavmeshEdgeLocation {
 template void BSTArray<ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems::BSNavmeshEdgeLocation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1425579f0  bscore/BSTArray.inl:1040
-void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1158,13 +1158,13 @@ void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, 
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 40);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 40);
+        array->elements.size -= aiHowMany;
     }
 }
 

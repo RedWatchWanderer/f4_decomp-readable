@@ -1120,7 +1120,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-CombatTargetReservation::CombatTargetReservation(uint32_t targetHandle) : uiTargetID(targetHandle)
+CombatTargetReservation::CombatTargetReservation(uint32_t auiTargetID) : uiTargetID(auiTargetID)
 {
 }
 }   // namespace ns_CombatTargetReservation_ctor
@@ -1146,9 +1146,9 @@ struct KeyedList {
 };
 
 // Removes the entry for key; true when the list is then empty.
-bool CombatTargetReservation_UnreserveTarget(KeyedList* list, void* key) {
+bool CombatTargetReservation_UnreserveTarget(KeyedList* list, void* apTargetLocation) {
     for (uint32_t i = 0; i < list->ArcArray.iSize; ++i) {
-        if (list->ArcArray.pBuffer[i].pTargetLocation == key) {
+        if (list->ArcArray.pBuffer[i].pTargetLocation == apTargetLocation) {
             CombatTargetReservationUtilities_ClearReservation_BSTArray(&list->ArcArray, i);
             break;
         }
@@ -2558,21 +2558,21 @@ struct ArrayQuickSortFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<uint32_t, ArrayQuickSortFunctor<uint32_t>, BSTArrayHeapAllocator, uint32_t>(BSTArray<uint32_t, BSTArrayHeapAllocator>& array, uint32_t& key, ArrayQuickSortFunctor<uint32_t>& compare)
+uint32_t FindFirstGreaterEqualSorted<uint32_t, ArrayQuickSortFunctor<uint32_t>, BSTArrayHeapAllocator, uint32_t>(BSTArray<uint32_t, BSTArrayHeapAllocator>& arArray, uint32_t& arValue, ArrayQuickSortFunctor<uint32_t>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            uint32_t& item = static_cast<uint32_t*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            uint32_t& item = static_cast<uint32_t*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -2683,21 +2683,21 @@ struct FirstObjectSortingFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, uint32_t>, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>, BSScrapArrayAllocator, BSTTuple<float, uint32_t>>(BSTArray<BSTTuple<float, uint32_t>, BSScrapArrayAllocator>& array, BSTTuple<float, uint32_t>& key, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>& compare)
+uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, uint32_t>, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>, BSScrapArrayAllocator, BSTTuple<float, uint32_t>>(BSTArray<BSTTuple<float, uint32_t>, BSScrapArrayAllocator>& arArray, BSTTuple<float, uint32_t>& arValue, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BSTTuple<float, uint32_t>& item = static_cast<BSTTuple<float, uint32_t>*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BSTTuple<float, uint32_t>& item = static_cast<BSTTuple<float, uint32_t>*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -4225,7 +4225,6 @@ void BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_dtor(void* array) 
 }   // namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_dtor
 
 // @f4 0x14109a7f0  bscore/BSTScatterTable.h:1024
-class CombatTargetReservation;
 template BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14109a930
@@ -6899,7 +6898,6 @@ struct CombatTargetLocationAngle {
 template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatTargetLocationAngle::CombatTargetLocationAngle, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14109cf30  bscore/BSTScatterTable.h:1665
-class CombatTargetReservation;
 template BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14109d2e0  game/ai/combat/CombatTargetMap.h:40
@@ -7001,7 +6999,6 @@ template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::ConstructDefault
 template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x14109d5e0  bscore/BSTScatterTable.h:209
-class CombatTargetReservation;
 template void BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*, BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*, const unsigned int&, CombatTargetReservation* const&);
 
 // @f4 0x14109d8a0  bssystem/bstcreatefactory.h:110
@@ -7124,11 +7121,9 @@ CombatObjectBase* BSTDerivedCreator<CombatTargetLocationSearchResult, CombatObje
 }   // namespace ns_BSTDerivedCreator_Create_CombatTargetLocationSearchResult
 
 // @f4 0x14109e340  bscore/BSTScatterTable.h:1666
-class CombatTargetReservation;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14109e480  bscore/BSTScatterTable.h:211
-class CombatTargetReservation;
 template void BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*);
 
 // @f4 0x14109e490  bscore/BSTArray.inl:1452
@@ -7154,15 +7149,12 @@ template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::DestructItems(un
 template void BSTArray<CombatTargetLocationAngle, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14109e550  bscore/bsthashmap.h:211
-class CombatTargetReservation;
 template bool BSTHashMap<unsigned int, CombatTargetReservation*>::MapBase::GetAt(const unsigned int&, CombatTargetReservation*&) const;
 
 // @f4 0x14109e560  bscore/BSTScatterTable.h:301
-class CombatTargetReservation;
 template const BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x14109e5c0  bscore/BSTScatterTable.h:1133
-class CombatTargetReservation;
 template bool BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableBase::GetAtImpl(const unsigned int&, CombatTargetReservation*&) const;
 
 // @f4 0x14109eba0  game/ai/combat/CombatTargetMap.h:270
@@ -7231,19 +7223,15 @@ uint32_t CombatTargetLocationSearchResult_GetClassType() {
 }   // namespace ns_CombatTargetLocationSearchResult_GetClassType
 
 // @f4 0x14109edb0  bscore/BSTScatterTable.h:236
-class CombatTargetReservation;
 template BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*);
 
 // @f4 0x14109ff80  bscore/BSTScatterTable.h:217
-class CombatTargetReservation;
 template BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*, unsigned int);
 
 // @f4 0x14109ffa0  bscore/BSTScatterTable.h:215
-class CombatTargetReservation;
 template const BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*, unsigned int) const;
 
 // @f4 0x14109ffc0  bscore/BSTScatterTable.h:213
-class CombatTargetReservation;
 template unsigned int BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x14109ffd0  bscore/BSTArray.inl:1486
@@ -7664,15 +7652,12 @@ CombatTargetLocation* CombatTargetArc::QTargetLocation() {
 }   // namespace ns_CombatTargetArc_QTargetLocation
 
 // @f4 0x1410a0e20  bscore/BSTScatterTable.h:163
-class CombatTargetReservation;
 template BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry* BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1410a0e30  bscore/BSTScatterTable.h:1616
-class CombatTargetReservation;
 template CombatTargetReservation* const& BSTScatterTableDefaultKVStorage<unsigned int, CombatTargetReservation*>::QValue() const;
 
 // @f4 0x1410a0e40  bscore/BSTScatterTable.h:78
-class CombatTargetReservation;
 template CombatTargetReservation* const& BSTScatterTableEntry<unsigned int, CombatTargetReservation*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1410a0e50  game/ai/combat/CombatTargetMap.h:36
@@ -7690,7 +7675,6 @@ float CombatTargetLocationAngle_QWidth(C* self)
 }
 
 // @f4 0x1410a1030  bscore/BSTScatterTable.h:916
-class CombatTargetReservation;
 template void BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableBase::Rehash();
 
 // @f4 0x1410a1160  bscore/BSTArray.inl:1040
@@ -7700,15 +7684,12 @@ template void BSTArray<CombatTargetArc, BSScrapArrayAllocator>::Remove(unsigned 
 template void BSTArray<CombatTargetArc, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1410a1230  bscore/bsthashmap.h:238
-class CombatTargetReservation;
 template bool BSTHashMap<unsigned int, CombatTargetReservation*>::MapBase::Remove(const unsigned int&);
 
 // @f4 0x1410a1280  bscore/BSTScatterTable.h:691
-class CombatTargetReservation;
 template bool BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x1410a12a0  bscore/BSTScatterTable.h:1159
-class CombatTargetReservation;
 template bool BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x1410a1fb0  bscore/BSTArray.inl:451

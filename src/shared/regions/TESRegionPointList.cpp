@@ -417,7 +417,7 @@ namespace ns_TESRegionPointList_Validate {
 class TESRegionPoint {
 public:
     static bool LineSegmentsIntersect(const TESRegionPoint* apP1, const TESRegionPoint* apP2,
-                                      const TESRegionPoint* apP3, const TESRegionPoint* apP4);
+                                      const TESRegionPoint* apR1, const TESRegionPoint* apR2);
 };
 
 class TESRegionPointList : public BSSimpleList<TESRegionPoint*> {
@@ -539,8 +539,8 @@ namespace ns_TESRegionPointList_SelfIntersects {
 
 struct TESRegionPoint;
 
-bool TESRegionPoint_LineSegmentsIntersect(const TESRegionPoint* p1, const TESRegionPoint* p2,
-                   const TESRegionPoint* p3, const TESRegionPoint* p4);
+bool TESRegionPoint_LineSegmentsIntersect(const TESRegionPoint* apP1, const TESRegionPoint* apP2,
+                   const TESRegionPoint* apR1, const TESRegionPoint* apR2);
 
 typedef BSSimpleList<TESRegionPoint*> PointNode;
 

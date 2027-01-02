@@ -468,13 +468,13 @@ extern "C" void TESObjectREFR_AddLight(void* object);
 // src: reasoned name
 
 // src: reasoned name
-void TESObjectLIGH_HandleCloseStart(void* self, TESObjectREFR* object)
+void TESObjectLIGH_HandleCloseStart(void* self, TESObjectREFR* apItemActivated)
 {
-    if (!object)
+    if (!apItemActivated)
         return;
 
-    if (object->Get3D())
-        TESObjectREFR_AddLight(object);
+    if (apItemActivated->Get3D())
+        TESObjectREFR_AddLight(apItemActivated);
 }
 
 // @f4 0x140321510  shared/tesforms/objects/TESLight.cpp:851
@@ -623,7 +623,7 @@ struct Context;
 void BGSOpenCloseForm_HandleActivate(Actor* actor, Target* target);
 
 struct TESObjectLIGH {
-    bool TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
+    bool TESObjectLIGH_Activate(Actor* apItemActivated, Target* apActionRef, Context* apObjecttoGet, uint32_t aiCount);
     bool TESBoundObject_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
 
     uint8_t unk000[0x154];
@@ -633,12 +633,12 @@ struct TESObjectLIGH {
 };
 
 // Prepares the target and evaluates it when enabled.
-bool TESObjectLIGH::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
-    BGSOpenCloseForm_HandleActivate(actor, target);
+bool TESObjectLIGH::TESObjectLIGH_Activate(Actor* apItemActivated, Target* apActionRef, Context* apObjecttoGet, uint32_t aiCount) {
+    BGSOpenCloseForm_HandleActivate(apItemActivated, apActionRef);
     if (!IsEnabled()) {
         return false;
     }
-    return TESBoundObject_Activate(actor, target, context, flags);
+    return TESBoundObject_Activate(apItemActivated, apActionRef, apObjecttoGet, aiCount);
 }
 
 // @f4 0x140321d50  shared/tesforms/objects/TESLight.cpp:1340
@@ -901,10 +901,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESLight_lambda_34742e90_operator_call(const uint32_t& key, void* const& item)
+bool TESLight_lambda_34742e90_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1803,7 +1803,7 @@ struct NiPointLight
 	float f17c;
 	float f180;
 	float f184;
-    void SetAnimOffsets(float afArg1, float afArg2, float afArg3);
+    void SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2);
 };
 
 void NiPointLight::SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2)
@@ -2668,12 +2668,10 @@ void init_bhkConvert_vHk2BSScaleSC_TESLight()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLight
 
 // @f4 0x142b64310
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

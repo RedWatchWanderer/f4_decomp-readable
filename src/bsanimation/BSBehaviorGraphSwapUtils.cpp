@@ -383,10 +383,10 @@ bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const SubgraphHandle
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool BSBehaviorGraphSwapUtils_lambda_037d895b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -535,11 +535,11 @@ void BehaviorGraphSwapInstanceInitializationFunctor_operator_call(BehaviorGraphS
 }   // namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_operator_call
 
 // @f4 0x1416fd1e0  bsanimation/BSBehaviorGraphSwapUtils.cpp:36
-void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arContext, uint64_t arGenerator)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arGenerator + 0x43);
     if (value1 == 0x16) {
-        *reinterpret_cast<uint64_t*>(arg3 + 0x90) = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        *reinterpret_cast<uint64_t*>(arGenerator + 0x90) = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
     }
 }

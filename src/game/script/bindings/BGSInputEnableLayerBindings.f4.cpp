@@ -73,7 +73,7 @@ extern VirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace {
 // src: PC_PDB_2019 0x1413cfe20
-BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* virtualMachine, unsigned int auiStackID, void* scriptContext)
+BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void* scriptContext)
 {
     StackNameCapture capture = { auiStackID };
     StackNameFunctor name(capture);

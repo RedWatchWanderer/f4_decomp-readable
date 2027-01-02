@@ -475,7 +475,7 @@ namespace hkString {
     int strLen(char const * src);   // callee 0x1416549e0
     void memSet(void* dest, int c, int n);
 }
-extern "C" void padUp(hkStreamWriter* s, int align, char pad);   // padUp
+extern "C" void padUp(hkStreamWriter* w, int pad, char padData);   // padUp
 extern "C" void hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap(hkArray<hkRelocationInfo::Global,hkContainerHeapAllocator>* self, hkArray<hkRelocationInfo::Global,hkContainerHeapAllocator> & a);   // hkArray<Global>::swap
 extern "C" void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap(hkArray<hkRelocationInfo::Finish,hkContainerHeapAllocator>* self, hkArray<hkRelocationInfo::Finish,hkContainerHeapAllocator> & a);   // hkArray<Finish>::swap
 extern "C" void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(hkArray<hkRelocationInfo::Import,hkContainerHeapAllocator>* self, hkArray<hkRelocationInfo::Import,hkContainerHeapAllocator> & a);   // hkArray<Import>::swap
@@ -792,10 +792,10 @@ struct hkBinaryPackfileWriter::SaveContext
 };
 
 // src: PC_PDB_2019 0x1417e1560
-hkBinaryPackfileWriter::SaveContext::SaveContext(const Options& opts)
-	: options(opts),
-	  writer(opts.m_layout, nullptr, hkObjectCopier::FLAG_RESPECT_SERIALIZE_IGNORED),
-	  byteSwap(hkStructureLayout_HostLayoutRules.m_littleEndian != opts.m_layout.getRules().m_littleEndian)
+hkBinaryPackfileWriter::SaveContext::SaveContext(const Options& options)
+	: options(options),
+	  writer(options.m_layout, nullptr, hkObjectCopier::FLAG_RESPECT_SERIALIZE_IGNORED),
+	  byteSwap(hkStructureLayout_HostLayoutRules.m_littleEndian != options.m_layout.getRules().m_littleEndian)
 {
 }
 }   // namespace ns_hkBinaryPackfileWriter_SaveContext_ctor

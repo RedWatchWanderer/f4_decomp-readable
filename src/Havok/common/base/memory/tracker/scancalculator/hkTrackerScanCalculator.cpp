@@ -118,7 +118,7 @@ void hkTrackerScanSnapshot_operator_new(unsigned long long nbytes)
 
 // @f4 0x141ac15d0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:66
 namespace ns_hkTrackerLayoutBlock_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141ac15d0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -221,7 +221,7 @@ hkTrackerLayoutBlock* hkTrackerLayoutBlock_scalar_deleting_dtor(hkTrackerLayoutB
 
 // @f4 0x141ac16c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_void_clearAndDeallocate_hkTrackerScanCalculator {
-// addr: 0x141505ed0
+// addr: 0x141ac16c0
 // src: reasoned name
 
 class hkMemoryAllocator {

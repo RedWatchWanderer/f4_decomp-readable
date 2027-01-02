@@ -266,7 +266,7 @@ struct Object6
     int m_uiRefCount; // +0x8
 };
 
-unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Object3* apArg2, float apArg3, float apArg4, Object6* apArg5)
+unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Object3* apMod, float afTransitionTime, float afStrength, Object6* apTarget)
 {
     unsigned char value9;
     void* newLastTarget;
@@ -278,7 +278,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     void* oldTarget;
     if (apArg1->pImageSpaceMod == 0 || apArg1->pImageSpaceMod->Data_bAnimatable == 0)
     {
-        if (!(apArg2 != 0 && apArg2->Data_bAnimatable != 0))
+        if (!(apMod != 0 && apMod->Data_bAnimatable != 0))
         {
             goto L_41;
         }
@@ -306,24 +306,24 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
-                result = value4->DeleteThis(apArg2);
+                result = value4->DeleteThis(apMod);
             }
         }
     }
-    apArg1->fTransitionTime = apArg3;
-    (*&apArg1->fStrength) = apArg4;
+    apArg1->fTransitionTime = afTransitionTime;
+    (*&apArg1->fStrength) = afStrength;
     apArg1->fAge = 0;
-    (&apArg1->pImageSpaceMod)[0] = (Object2*)apArg2;
-    if ((void*)apArg1->spTarget != apArg5)
+    (&apArg1->pImageSpaceMod)[0] = (Object2*)apMod;
+    if ((void*)apArg1->spTarget != apTarget)
     {
         value7 = apArg1->spTarget;
-        if (apArg5 != 0)
+        if (apTarget != 0)
         {
             oldTarget = apArg1->spTarget;
-            _InterlockedIncrement((long*)&apArg5->m_uiRefCount);
+            _InterlockedIncrement((long*)&apTarget->m_uiRefCount);
             value7 = (Object4*)oldTarget;
         }
-        apArg1->spTarget = (Object4*)apArg5;
+        apArg1->spTarget = (Object4*)apTarget;
         if (value7 != 0)
         {
             if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
@@ -586,11 +586,11 @@ extern uint32_t CrossFadeLock;
 extern long CrossFadeLock_uiLockCount;
 }
 
-void ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(void* object)
+void ImageSpaceModifierInstanceForm_SetCrossFadeFromSaveGame(void* apCF)
 {
     BSSpinLock_Lock(&CrossFadeLock, 0);
     long count = CrossFadeLock_uiLockCount;
-    ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = object;
+    ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = apCF;
     long remaining = count - 1;
     if (remaining == 0)
     {
@@ -612,11 +612,11 @@ extern uint32_t CrossFadeLock;
 extern long CrossFadeLock_uiLockCount;
 }
 
-void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* object)
+void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* apCF)
 {
     BSSpinLock_Lock(&CrossFadeLock, 0);
     long count = CrossFadeLock_uiLockCount;
-    ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = object;
+    ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = apCF;
     long remaining = count - 1;
     if (remaining == 0)
     {

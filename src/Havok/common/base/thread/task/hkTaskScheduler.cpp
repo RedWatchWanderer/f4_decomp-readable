@@ -91,10 +91,10 @@ struct EntryTable {
     void** m_taskInfos_m_data;
 };
 
-void hkTaskScheduler_activateTask(EntryTable* table, uint16_t index, void* value)
+void hkTaskScheduler_activateTask(EntryTable* table, uint16_t taskId, void* task)
 {
-    uint64_t scaled = (uint64_t)index * 3;
-    table->m_taskInfos_m_data[scaled] = value;
+    uint64_t scaled = (uint64_t)taskId * 3;
+    table->m_taskInfos_m_data[scaled] = task;
 }
 
 // @f4 0x1418e5ae0  Havok/common/base/thread/task/hkTaskScheduler.cpp:286
@@ -520,7 +520,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418e6c40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418e6c40
 // src: reasoned name
 
 class hkMemoryAllocator {

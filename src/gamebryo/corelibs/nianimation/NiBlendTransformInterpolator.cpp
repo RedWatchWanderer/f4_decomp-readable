@@ -285,12 +285,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    bool NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* pkInterpolator);
 };
 
-bool Object::NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiBlendTransformInterpolator_InterpolatorIsCorrectType(Inner* pkInterpolator)
 {
-    return a_object->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 
 // @f4 0x141c24f60  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:307

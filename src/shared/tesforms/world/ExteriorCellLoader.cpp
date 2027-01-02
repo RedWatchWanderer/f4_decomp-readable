@@ -999,7 +999,7 @@ struct ExteriorCellLoader
     char lock[0x10];
     char map[0x20];
     void* QueuedCellMap_pTable;
-    void TryCancelInterior(unsigned int key);
+    void TryCancelInterior(unsigned int auiInteriorID);
 };
 
 void BSReadWriteLock_LockForWrite(void* lock);
@@ -1007,16 +1007,16 @@ void BSReadWriteLock_UnlockWrite(void* lock);
 void BSCRC32_GenerateCRC_2(unsigned int& out, unsigned int key, unsigned int extra);
 void BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(void* map, void* table, unsigned int hash, const unsigned int& key, Functor& f);
 
-void ExteriorCellLoader::TryCancelInterior(unsigned int key)
+void ExteriorCellLoader::TryCancelInterior(unsigned int auiInteriorID)
 {
-    unsigned int k = key;
+    unsigned int k = auiInteriorID;
     Map* m = (Map*)map;
     BSReadWriteLock_LockForWrite(this);
     unsigned int crc;
     Task* task = 0;
     BSCRC32_GenerateCRC_2(crc, k, 0);
     Functor f = { &task };
-    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(m, m->table, crc, key, f);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_CellLoaderTask_AlwaysMatchExtractValueFunctor(m, m->table, crc, auiInteriorID, f);
     if (task)
     {
         _InterlockedCompareExchange(&task->state, 6, 0);
@@ -1685,10 +1685,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool ExteriorCellLoader_lambda_f57a1424_operator_call(const uint32_t& key, void* const& item)
+bool ExteriorCellLoader_lambda_f57a1424_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -2594,14 +2594,14 @@ struct BSTScatterTableKernel {
     BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* pTerminator;
 
     // src: PC_PDB_2019 0x140394290
-    bool SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* entries, uint32_t hash, const ScatterKey& key, const ScatterVal& val, void* functor);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* entries, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* apTable, uint32_t auiHashValue, const ScatterKey& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* slot = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* slot = &apTable[(uiSize - 1) & auiHashValue];
         ScatterKey k = aKey;
         if (!slot->pNext) {
             new (slot) BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask(k, aValue, pTerminator);
@@ -2621,11 +2621,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_Ce
             if (found) {
                 inserted = true;
             } else {
-                BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* spare = BSTScatterTableKernel_GetNewEntry_CellLoaderTask(this, entries);
+                BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* spare = BSTScatterTableKernel_GetNewEntry_CellLoaderTask(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC_2(&homeHash, slot->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* home = &apTable[(uiSize - 1) & homeHash];
                     if (slot == home) {
                         new (spare) BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask(aKey, aValue, slot->pNext);
                         slot->pNext = spare;
@@ -2904,11 +2904,11 @@ struct RefObject
 };
 
 // Replaces the object a handle points at, keeping the reference counts right.
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoaderTask(RefObject*** handle, void* unusedTag, RefObject** source)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoaderTask(RefObject*** handle, void* unusedTag, RefObject** arValue)
 {
     RefObject** slot = *handle;
     RefObject* previous = *slot;
-    RefObject* incoming = *source;
+    RefObject* incoming = *arValue;
 
     if (previous != incoming)
     {
@@ -3533,12 +3533,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExteriorCellLoader()
 }
 
 // @f4 0x142b686a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

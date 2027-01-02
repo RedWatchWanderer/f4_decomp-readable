@@ -163,12 +163,12 @@ struct NiPathInterpolator {
   }
   void GetLoc(float, unsigned &, unsigned &, float &);
   void CalcRefFrame(unsigned, unsigned, float, NiMatrix3 &);
-  bool Update(float time, NiObjectNET* target, NiQuatTransform &out);
+  bool Update(float fTime, NiObjectNET* pkInterpTarget, NiQuatTransform &kValue);
 };
 // src: NiPathInterpolator RTTI, transform update virtual.
-bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
+bool NiPathInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget,
                                 NiQuatTransform &kValue) {
-  if (sampleTime == time) {
+  if (fTime == time) {
     if (position == NiInterpolator_INVALID_POINT3) {
       kValue.invalidate();
       return false;
@@ -186,7 +186,7 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
   unsigned char stride = percent->m_ucKeySize;
   if (!keys || !path || !path->m_pkKeys)
     return false;
-  float fPct = NiFloatKey_GenInterp(sampleTime, keys, type, uiNumPctKeys, lastIndex, stride);
+  float fPct = NiFloatKey_GenInterp(fTime, keys, type, uiNumPctKeys, lastIndex, stride);
   unsigned ui1, second;
   struct Sample {
     float fraction;
@@ -214,7 +214,7 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
   kValue.m_kTranslate = position;
   if (follow())
     kValue.m_kRotate = rotation;
-  lastUpdate = sampleTime;
+  lastUpdate = fTime;
   return true;
 }
 }   // namespace ns_NiPathInterpolator_Update_NiQuatTransform

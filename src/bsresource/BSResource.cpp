@@ -432,11 +432,11 @@ void** BSResource_SDirectory2_GetReader(TableOwner** outOwner);
 bool BSResource_SDirectory2_Retrieve_AsyncStream(void* item, TableOwner* owner, void* arg);
 void ClearTables(TableOwner* owner);
 
-int BSResource_GetAsyncStream(TableOwner* owner, void* arg)
+int BSResource_GetAsyncStream(TableOwner* arID, void* arpResult)
 {
     TableOwner* table;
     void** entry = BSResource_SDirectory2_GetReader(&table);
-    int found = !BSResource_SDirectory2_Retrieve_AsyncStream(*entry, owner, arg);
+    int found = !BSResource_SDirectory2_Retrieve_AsyncStream(*entry, arID, arpResult);
     ClearTables(table);
     return found;
 }
@@ -1303,9 +1303,9 @@ private:
 typedef BSFixedString SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template<> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
- const BSTArray<SearchKey, BSTArrayHeapAllocator>& arr, const SearchKey& key, const CompareKeys& cmp, bool& found) {
-    found = false;
-    return FindFirstGreaterEqualSortedImpl(arr, key, cmp, found);
+ const BSTArray<SearchKey, BSTArrayHeapAllocator>& arArray, const SearchKey& arValue, const CompareKeys& arFunctor, bool& arbFoundExact) {
+    arbFoundExact = false;
+    return FindFirstGreaterEqualSortedImpl(arArray, arValue, arFunctor, arbFoundExact);
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_BSFixedString_ArrayQuickSortFunctor_bool
 
@@ -1490,7 +1490,7 @@ bool IsInSortedArray<BSFixedString, BSTArrayHeapAllocator>(const BSTArray<BSFixe
 // @f4 0x141b7e5d0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0xc18);
@@ -1499,12 +1499,12 @@ void BSTScatterTableBase_KillTable_IEntryDB(void* self, VisitFn fn, bool resetCo
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0xc18) = nullptr;
         }
@@ -5031,13 +5031,13 @@ extern "C" void BSResource_RegisterFoundStreamTraverser_ProcessName(void* self, 
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer_cBuffer;
 }
@@ -5047,13 +5047,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer_cBuffer;
 }
@@ -5063,13 +5063,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_QBuffer_cBuffer;
 }
@@ -5079,13 +5079,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer_cBuffer;
 }
@@ -5095,13 +5095,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource
 namespace ns_BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer_cBuffer;
 }
@@ -5209,13 +5209,13 @@ void* BSTSingletonSDMBase_QInstance_GlobalPaths()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_DevNull {
 extern char BSTSingletonSDMBase_pinstanceS_DevNull;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_DevNull() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_DevNull() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_DevNull() const
 {
     return &BSTSingletonSDMBase_pinstanceS_DevNull;
 }
@@ -5225,13 +5225,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_DevNull
 namespace ns_BSTSingletonSDMBase_QInstancePtr_EventSources {
 extern char BSTSingletonSDMBase_pinstanceS_EventSources;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_EventSources() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_EventSources() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_EventSources() const
 {
     return &BSTSingletonSDMBase_pinstanceS_EventSources;
 }
@@ -5241,13 +5241,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_EventSo
 namespace ns_BSTSingletonSDMBase_QInstancePtr_ExtensionToDB {
 extern char BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_ExtensionToDB() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_ExtensionToDB() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_ExtensionToDB() const
 {
     return &BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 }
@@ -5257,13 +5257,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Extensi
 namespace ns_BSTSingletonSDMBase_QInstancePtr_GlobalLocations {
 extern char BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_GlobalLocations() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_GlobalLocations() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_GlobalLocations() const
 {
     return &BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 }
@@ -5273,13 +5273,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_GlobalL
 namespace ns_BSTSingletonSDMBase_QInstancePtr_GlobalPaths {
 extern char BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_GlobalPaths() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_GlobalPaths() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_GlobalPaths() const
 {
     return &BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 }
@@ -5297,13 +5297,13 @@ template const unsigned int& BSTScatterTableEntry<unsigned int, BSResource::IEnt
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_IEntryDB {
 extern char BSTScatterTableKernel_deadbeef_IEntryDB;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_IEntryDB() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_IEntryDB() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_IEntryDB() const
 {
     return &BSTScatterTableKernel_deadbeef_IEntryDB;
 }

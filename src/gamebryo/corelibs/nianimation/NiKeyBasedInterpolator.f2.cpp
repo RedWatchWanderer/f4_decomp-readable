@@ -109,13 +109,13 @@ public:
     }
 
 private:
-    virtual void GetActiveTimeRangeImpl(float& fBeginKeyTime, float& fEndKeyTime) const;
+    virtual void GetActiveTimeRangeImpl(float& arBegin, float& arEnd) const;
 };
 
 // src: PC_PDB_2019 0x141c2cd80
-void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& fBeginKeyTime, float& arEnd) const
+void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& arBegin, float& arEnd) const
 {
-    fBeginKeyTime = FLT_MAX;
+    arBegin = FLT_MAX;
     arEnd = -FLT_MAX;
     const unsigned short channelCount = GetKeyChannelCount();
     for (unsigned short currentChannel = 0; currentChannel < channelCount; currentChannel++) {
@@ -134,7 +134,7 @@ void NiKeyBasedInterpolator::GetActiveTimeRangeImpl(float& fBeginKeyTime, float&
                 }
             }
         }
-        fBeginKeyTime = channelBegin < fBeginKeyTime ? channelBegin : fBeginKeyTime;
+        arBegin = channelBegin < arBegin ? channelBegin : arBegin;
         arEnd = BSMAX(channelEnd, arEnd);
     }
 }

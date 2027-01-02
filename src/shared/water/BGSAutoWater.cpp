@@ -25,10 +25,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSAutoWater_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSAutoWater_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -48,10 +48,10 @@ struct Finder_BGSAutoWater_lambda_3763db3e_operator_call
     Handle_BGSAutoWater_lambda_3763db3e_operator_call** found;
 };
 
-bool BGSAutoWater_lambda_3763db3e_operator_call(Finder_BGSAutoWater_lambda_3763db3e_operator_call* f, Handle_BGSAutoWater_lambda_3763db3e_operator_call* h)
+bool BGSAutoWater_lambda_3763db3e_operator_call(Finder_BGSAutoWater_lambda_3763db3e_operator_call* f, Handle_BGSAutoWater_lambda_3763db3e_operator_call* arEntry)
 {
-    if ((BoolType)*h == (BoolType)*f->target)
-        *f->found = h;
+    if ((BoolType)*arEntry == (BoolType)*f->target)
+        *f->found = arEntry;
     return *f->found == 0;
 }
 
@@ -166,36 +166,36 @@ struct MeshMemoryScope {
     void restore() const { etMemContextS = previous; }
 };
 // src: reasoned from the water mesh fallback in the caller
-WaterMesh *BGSAutoWater_CreateQuad(float width, float height, unsigned repeats, bool useNormals, bool useColors) {
+WaterMesh *BGSAutoWater_CreateQuad(float afMeshSizeWidth, float afMeshSizeHeight, unsigned auiTile, bool abNormals, bool abColors) {
     MeshMemoryScope scope(0x22);
     MeshPoint positions[4];
-    positions[0].set(width * 0.5f, height * 0.5f, 0);
-    positions[1].set(width * -0.5f, height * 0.5f, 0);
-    positions[2].set(width * -0.5f, height * -0.5f, 0);
-    positions[3].set(width * 0.5f, height * -0.5f, 0);
+    positions[0].set(afMeshSizeWidth * 0.5f, afMeshSizeHeight * 0.5f, 0);
+    positions[1].set(afMeshSizeWidth * -0.5f, afMeshSizeHeight * 0.5f, 0);
+    positions[2].set(afMeshSizeWidth * -0.5f, afMeshSizeHeight * -0.5f, 0);
+    positions[3].set(afMeshSizeWidth * 0.5f, afMeshSizeHeight * -0.5f, 0);
     unsigned short indices[6] = {0, 1, 2, 0, 2, 3};
     if (!(S22_BGSAutoWater & 1)) {
         S22_BGSAutoWater |= 1;
         waterNormal.set(0, 0, 1);
     }
     MeshPoint normals[4];
-    if (useNormals) {
+    if (abNormals) {
         for (unsigned i = 0; i < 4; ++i)
             normals[i] = waterNormal;
     }
     MeshColor colors[4];
-    if (useColors) {
+    if (abColors) {
         for (unsigned i = 0; i < 4; ++i)
             colors[i] = MeshColor(1, 1, 1, 1);
     }
-    float scale = static_cast<float>(repeats);
+    float scale = static_cast<float>(auiTile);
     MeshUV uvs[4];
     uvs[0] = MeshUV(scale, 0);
     uvs[1] = MeshUV(0, 0);
     uvs[2] = MeshUV(0, scale);
     uvs[3] = MeshUV(scale, scale);
-    WaterMesh *mesh = BSGraphics_Utility_CreateTriShape(2, indices, 4, positions, uvs, 0, useNormals ? normals : 0, 0, 0,
-                                    useColors ? colors : 0, 0, 0, 0, 0, 0, false);
+    WaterMesh *mesh = BSGraphics_Utility_CreateTriShape(2, indices, 4, positions, uvs, 0, abNormals ? normals : 0, 0, 0,
+                                    abColors ? colors : 0, 0, 0, 0, 0, 0, false);
     scope.restore();
     return mesh;
 }
@@ -310,9 +310,9 @@ bool BGSAutoWater_lambda_be002b9e_helper_func_cdecl(RefTarget** aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSAutoWater_lambda_dc76ac0c_operator_call(void*, void** handle)
+bool BGSAutoWater_lambda_dc76ac0c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -996,7 +996,7 @@ void Anonymous_namespace_SubBoundArray::MoveItems(uint32_t aiDestIndex, uint32_t
 }   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1407d2f70  bscore/BSTArray.inl:1040
-void BSTArray_SubBound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+void BSTArray_SubBound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1004,13 +1004,13 @@ void BSTArray_SubBound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t firs
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
 
-    if (count == array->elements.size) {
+    if (aiHowMany == array->elements.size) {
         if (array->allocator.data)
             array->elements.size = 0;
     } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 16);
-        array->elements.size -= count;
+        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
+                                  array->elements.size - aiIndex - aiHowMany, 16);
+        array->elements.size -= aiHowMany;
     }
 }
 

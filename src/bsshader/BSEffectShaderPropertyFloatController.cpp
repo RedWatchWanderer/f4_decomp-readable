@@ -121,9 +121,9 @@ struct TargetObject {
     uint64_t unk_field_42;
 };
 
-void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, TargetObject* target) {
+void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, TargetObject* pkDest) {
     NiFloatInterpController_CopyMembers(self);
-    target->unk_field_50 = self->unk_field_50;
+    pkDest->unk_field_50 = self->unk_field_50;
 }
 
 // @f4 0x1428c5c30  bsshader/BSEffectShaderPropertyFloatController.cpp:44

@@ -42,10 +42,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSBodyPart_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSBodyPart_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -59,25 +59,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSBodyPart_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSBodyPart_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSBodyPart_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSBodyPart_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14055b830  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSBodyPart_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSBodyPart_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -239,10 +239,10 @@ struct PART_DATA {
     uint32_t fExplosionSpecialDebrisScale;
     unsigned char flags[13];
 
-    void PART_DATA_LoadFrom(ScrapStreamer* reader);
+    void PART_DATA_LoadFrom(ScrapStreamer* arStreamer);
 };
 
-void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
+void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* arStreamer) {
     uint32_t uiexplosionGenericDebris = 0;
     uint32_t uiexplosion = 0;
     uint32_t uidismemberGenericDebris = 0;
@@ -254,43 +254,43 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
     uint32_t extraID = 0;
     uint32_t uionCrippleExplosion = 0;
     uint32_t uionCrippleImpactDataSet = 0;
-    reader->ReadBytes(&fDamageMult, 4);
-    reader->ReadBytes(&uiexplosionGenericDebris, 4);
-    reader->ReadBytes(&uiexplosion, 4);
-    reader->ReadBytes(&fExplosionGenericDebrisScale, 4);
-    reader->ReadBytes(&uidismemberGenericDebris, 4);
-    reader->ReadBytes(&uidismemberExplosion, 4);
-    reader->ReadBytes(&fDismemberGenericDebrisScale, 4);
-    reader->ReadBytes(&attributes[0], 4);
-    reader->ReadBytes(&attributes[1], 4);
-    reader->ReadBytes(&attributes[2], 4);
-    reader->ReadBytes(&attributes[3], 4);
-    reader->ReadBytes(&attributes[4], 4);
-    reader->ReadBytes(&attributes[5], 4);
-    reader->ReadBytes(&uidismemberImpactDataSet, 4);
-    reader->ReadBytes(&uiexplosionImpactDataSet, 4);
-    reader->ReadBytes(&fExplosionSpecialDebrisScale, 4);
-    reader->ReadBytes(&flags[0], 1);
-    reader->ReadBytes(&flags[1], 1);
-    reader->ReadBytes(&flags[2], 1);
-    reader->ReadBytes(&uiactorValue, 4);
-    reader->ReadBytes(&flags[3], 1);
-    reader->ReadBytes(&flags[4], 1);
-    if (reader->usVersion >= 100)
-        reader->ReadBytes(&flags[5], 1);
-    reader->ReadBytes(&flags[6], 1);
-    reader->ReadBytes(&flags[8], 1);
-    reader->ReadBytes(&flags[9], 1);
-    reader->ReadBytes(&flags[11], 1);
-    reader->ReadBytes(&flags[12], 1);
-    if (reader->usVersion >= 95) {
-        reader->ReadBytes(&uiartObject, 4);
-        reader->ReadBytes(&extraID, 4);
-        reader->ReadBytes(&uionCrippleExplosion, 4);
-        reader->ReadBytes(&uionCrippleImpactDataSet, 4);
-        reader->ReadBytes(&fOnCrippleGenericDebrisScale, 4);
-        reader->ReadBytes(&flags[7], 1);
-        reader->ReadBytes(&flags[10], 1);
+    arStreamer->ReadBytes(&fDamageMult, 4);
+    arStreamer->ReadBytes(&uiexplosionGenericDebris, 4);
+    arStreamer->ReadBytes(&uiexplosion, 4);
+    arStreamer->ReadBytes(&fExplosionGenericDebrisScale, 4);
+    arStreamer->ReadBytes(&uidismemberGenericDebris, 4);
+    arStreamer->ReadBytes(&uidismemberExplosion, 4);
+    arStreamer->ReadBytes(&fDismemberGenericDebrisScale, 4);
+    arStreamer->ReadBytes(&attributes[0], 4);
+    arStreamer->ReadBytes(&attributes[1], 4);
+    arStreamer->ReadBytes(&attributes[2], 4);
+    arStreamer->ReadBytes(&attributes[3], 4);
+    arStreamer->ReadBytes(&attributes[4], 4);
+    arStreamer->ReadBytes(&attributes[5], 4);
+    arStreamer->ReadBytes(&uidismemberImpactDataSet, 4);
+    arStreamer->ReadBytes(&uiexplosionImpactDataSet, 4);
+    arStreamer->ReadBytes(&fExplosionSpecialDebrisScale, 4);
+    arStreamer->ReadBytes(&flags[0], 1);
+    arStreamer->ReadBytes(&flags[1], 1);
+    arStreamer->ReadBytes(&flags[2], 1);
+    arStreamer->ReadBytes(&uiactorValue, 4);
+    arStreamer->ReadBytes(&flags[3], 1);
+    arStreamer->ReadBytes(&flags[4], 1);
+    if (arStreamer->usVersion >= 100)
+        arStreamer->ReadBytes(&flags[5], 1);
+    arStreamer->ReadBytes(&flags[6], 1);
+    arStreamer->ReadBytes(&flags[8], 1);
+    arStreamer->ReadBytes(&flags[9], 1);
+    arStreamer->ReadBytes(&flags[11], 1);
+    arStreamer->ReadBytes(&flags[12], 1);
+    if (arStreamer->usVersion >= 95) {
+        arStreamer->ReadBytes(&uiartObject, 4);
+        arStreamer->ReadBytes(&extraID, 4);
+        arStreamer->ReadBytes(&uionCrippleExplosion, 4);
+        arStreamer->ReadBytes(&uionCrippleImpactDataSet, 4);
+        arStreamer->ReadBytes(&fOnCrippleGenericDebrisScale, 4);
+        arStreamer->ReadBytes(&flags[7], 1);
+        arStreamer->ReadBytes(&flags[10], 1);
     }
     headerForms[0] = uiexplosionGenericDebris;
     headerForms[1] = uiexplosion;
@@ -1151,9 +1151,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSBodyPart_lambda_f1331f31_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BGSBodyPart_lambda_f1331f31_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1317,7 +1317,7 @@ struct GuardedList
 
 struct LockedListOwner
 {
-    void ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* a_arg);
+    void ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* aVisitor);
 
     unsigned char pad000[0x118];
     GuardedList list;
@@ -1325,10 +1325,10 @@ struct LockedListOwner
     BSSpinLock MagicEffectsLock;
 };
 
-void LockedListOwner::ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* a_arg)
+void LockedListOwner::ProcessLists_ForEachMagicTempEffect_lambda_7b2d1e90(void* aVisitor)
 {
     ScopedSpinLock locker(&MagicEffectsLock);
-    list.BSTArray_ForEach_lambda_7b2d1e90(a_arg);
+    list.BSTArray_ForEach_lambda_7b2d1e90(aVisitor);
 }
 
 // @f4 0x14055df80  bsmain/bsnodevisitation.h:165
@@ -2162,12 +2162,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBodyPart()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSBodyPart
 
 // @f4 0x142b6d070
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

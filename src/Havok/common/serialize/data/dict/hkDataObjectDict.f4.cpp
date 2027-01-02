@@ -146,7 +146,6 @@ class hkTypeManager : public hkReferencedObject
 public:
     struct Type;
     enum SubType {};
-    struct Type;
     virtual ~hkTypeManager();   // slot 0 (+0x0)
     hkTypeManager::Type* addClass(const char* clsName);
     hkTypeManager::Type* m_homogenousClass;   // 0x10
@@ -640,8 +639,6 @@ public:
     hkMemoryAllocator* m_allocator;   // 0x18
     hkTypeManager m_typeManager;   // 0x20
 };
-class hkDataClassDict;
-class hkDataObjectDict;
 class hkDataClass
 {
 public:
@@ -764,7 +761,6 @@ class hkTypeManager : public hkReferencedObject
 public:
     struct Type;
     enum SubType {};   // enumerators are not in the PDB facts
-    struct Type;
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~hkTypeManager();   // slot 0 (+0x0)
     hkTypeManager::Type* m_homogenousClass;   // 0x10
@@ -1017,7 +1013,6 @@ class hkTypeManager : public hkReferencedObject
 public:
     struct Type;
     enum SubType {};   // enumerators are not in the PDB facts
-    struct Type;
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~hkTypeManager();   // slot 0 (+0x0)
     hkTypeManager::Type* m_homogenousClass;   // 0x10

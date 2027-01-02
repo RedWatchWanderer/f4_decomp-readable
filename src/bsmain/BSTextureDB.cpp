@@ -1079,11 +1079,11 @@ public:
 };
 
 // src: reasoned; releases the held reference (a smart-pointer reset) and returns false. Name unknown.
-bool BSTextureDB_GetTexture_BSFileEntry(void* unused, Counted** pointer)
+bool BSTextureDB_GetTexture_BSFileEntry(void* unused, Counted** arResult)
 {
-    Counted* object = *pointer;
+    Counted* object = *arResult;
     if (object) {
-        *pointer = 0;
+        *arResult = 0;
         if (_InterlockedDecrement(&object->refCount) == 0) {
             object->DeleteThis();
         }
@@ -1163,21 +1163,21 @@ void* BSFixedString_dtor(void*);
 NiTexture* NiTexture_Create(void*, int, unsigned char);
 void* BSTextureDB_SetTexture(void*);
 
-int BSTextureDB_CreateNullTexture(void* apNameText, NiPointer_NiTexture* apArg2)
+int BSTextureDB_CreateNullTexture(void* apNameText, NiPointer_NiTexture* arpTexture)
 {
     __int64 tmp;
     void* result = BSFixedString_ctor_char(&tmp + 1, apNameText);
     NiTexture* result2 = NiTexture_Create(result, 0, 1);
-    if (apArg2->m_pObject != (void*)result2)
+    if (arpTexture->m_pObject != (void*)result2)
     {
-        NiRefObject* ptmp = apArg2->m_pObject;
+        NiRefObject* ptmp = arpTexture->m_pObject;
         if (result2 != 0)
         {
-            void* value3 = apArg2->m_pObject;
+            void* value3 = arpTexture->m_pObject;
             _InterlockedIncrement((long*)&result2->m_uiRefCount);
             ptmp = (NiRefObject*)value3;
         }
-        apArg2->m_pObject = (NiRefObject*)result2;
+        arpTexture->m_pObject = (NiRefObject*)result2;
         if (ptmp != 0)
         {
             if (_InterlockedDecrement((long*)&ptmp->m_uiRefCount) == 0)
@@ -1187,9 +1187,9 @@ int BSTextureDB_CreateNullTexture(void* apNameText, NiPointer_NiTexture* apArg2)
         }
     }
     BSFixedString_dtor(&tmp + 1);
-    if (apArg2->m_pObject != 0)
+    if (arpTexture->m_pObject != 0)
     {
-        BSTextureDB_SetTexture(apArg2->m_pObject);
+        BSTextureDB_SetTexture(arpTexture->m_pObject);
         return BSResource::EC_NONE;
     }
     return BSResource::EC_NOT_EXIST;
@@ -2526,7 +2526,7 @@ unsigned int BSQueuedResourceCollection::BSQueuedResourceCollection_ProcessBusyH
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f {
 struct lambda_29a6501f { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x141c99050
 // src: reasoned name
 
 extern "C" {
@@ -3101,11 +3101,11 @@ BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_c
 // @f4 0x141c99aa0  bsmain/BSQueuedResourceCollection.h:104
 void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPointer_NiTexture(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_RHandleType_NiPointer_NiTexture(void** apThis, void** amHandle, void* amName)
 {
-	apThis[0] = *apOther;
-	*apOther = 0;
-	BSFixedString_ctor_3(apThis + 1, apArg);
+	apThis[0] = *amHandle;
+	*amHandle = 0;
+	BSFixedString_ctor_3(apThis + 1, amName);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }

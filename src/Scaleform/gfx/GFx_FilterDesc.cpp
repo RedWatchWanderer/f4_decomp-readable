@@ -8,15 +8,15 @@
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* sourceObject = source->object;
+    void* sourceObject = src->object;
     if (sourceObject)
         Scaleform_RefCountImpl_AddRef(sourceObject);
     void* destinationObject = destination->object;
     if (destinationObject)
         Scaleform_RefCountImpl_Release(destinationObject);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 

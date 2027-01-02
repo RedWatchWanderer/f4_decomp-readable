@@ -852,7 +852,7 @@ public:
 class Array_141c1cee0
 {
 public:
-    void NiMultiTargetTransformController_ReAllocateStorage(uint16_t newSize);
+    void NiMultiTargetTransformController_ReAllocateStorage(uint16_t usCount);
     void NiMultiTargetTransformController_AllocateStorage(uint16_t newSize);
 
     char pad00[0x48];
@@ -861,10 +861,10 @@ public:
     uint16_t capacity;              // 0x58
 };
 
-void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_t newSize)
+void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_t usCount)
 {
     uint16_t oldSize = capacity;
-    if (oldSize < newSize)
+    if (oldSize < usCount)
     {
         void** poldTargets = m_ppkTargets;
         if (m_pkBlendInterps)
@@ -877,7 +877,7 @@ void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_
         }
         m_pkBlendInterps = 0;
         m_ppkTargets = 0;
-        NiMultiTargetTransformController_AllocateStorage(newSize);
+        NiMultiTargetTransformController_AllocateStorage(usCount);
         memcpy(m_ppkTargets, poldTargets, (size_t)oldSize << 3);
         NiFree(poldTargets);
     }

@@ -66,10 +66,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedurePatrol_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedurePatrol_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -83,25 +83,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedurePatrol_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedurePatrol_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedurePatrol_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedurePatrol_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406ebef0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedurePatrol_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedurePatrol_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -290,11 +290,11 @@ public:
 };
 
 // Reports the reference the patrol is at; it counts as unusable when it is disabled.
-void BGSProcedurePatrol::InitActorLocation(BGSProcessContext* data, BGSVisitProceduresInitActorLocation* arVisitor) throw()
+void BGSProcedurePatrol::InitActorLocation(BGSProcessContext* arContext, BGSVisitProceduresInitActorLocation* arVisitor) throw()
 {
-    PatrolState* rexecState = data->rExecState;
+    PatrolState* rexecState = arContext->rExecState;
     if (!rexecState->target->PatrolActorPackageData_QHasPatrolPoints()) {
-        Prepare(data);
+        Prepare(arContext);
     }
     BSPointerHandle_TESObjectREFR handle = rexecState->target->PatrolActorPackageData_GetCurrentReference();
     TESObjectREFR* reference = Resolve(handle);
@@ -861,15 +861,15 @@ extern void Actor_BuildRequest_TESObjectCELL(Actor* actor, PathingRequestPtr* re
                           void* cell, void* world, float radius, void* avoid, bool flag);  // Actor::BuildRequest  // src: PDB 1.10.155
 extern bool TESObjectREFR_IsMarker(TESObjectREFR* refr);              // TESObjectREFR::IsMarker  // src: PDB 1.10.155
 
-void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol* self, const BGSProcessContext& context, TESObjectREFR* arRefrToPathToC,
-                   float patrolRadius, PathingRequestPtr* spRequest)
+void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol* self, const BGSProcessContext& arContextC, TESObjectREFR* arRefrToPathToC,
+                   float afPatrolPointRadiusC, PathingRequestPtr* aspRequest)
 {
     struct TagSave { int value; } savedTag;
     savedTag.value = etMemContextS;
     etMemContextS = 0x4a;
-    float fradius = patrolRadius;
-    Actor* ractor = context.rParams->rProcessingActor;
-    PathingRequestPtr* sp = spRequest;
+    float fradius = afPatrolPointRadiusC;
+    Actor* ractor = arContextC.rParams->rProcessingActor;
+    PathingRequestPtr* sp = aspRequest;
 
     unsigned flyState = (ractor->nFlyState >> 14) & 7;
     if (flyState != 0 && flyState != 5)
@@ -1650,26 +1650,26 @@ struct ProcedureState {
   bool flags[3];
 };
 
-void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFormBuffer *out, void *context) {
+void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFormBuffer *apSaveGameBuffer, void *apCustomData) {
   bool hasTarget = state->pUseIdleMarkerExecState != 0;
   bool hasDestination = state->pSitSleepExecState != 0;
-  out->SaveData(&state->fStandardPatrolPointRadius, sizeof(state->fStandardPatrolPointRadius));
-  state->pPatrolData->methods->SaveGame(state->pPatrolData, out);
-  out->SaveData(&hasTarget, sizeof(hasTarget));
+  apSaveGameBuffer->SaveData(&state->fStandardPatrolPointRadius, sizeof(state->fStandardPatrolPointRadius));
+  state->pPatrolData->methods->SaveGame(state->pPatrolData, apSaveGameBuffer);
+  apSaveGameBuffer->SaveData(&hasTarget, sizeof(hasTarget));
   if (state->pUseIdleMarkerExecState)
-    state->pUseIdleMarkerExecState->methods->saveState(state->pUseIdleMarkerExecState, out, context);
-  out->SaveData(&hasDestination, sizeof(hasDestination));
+    state->pUseIdleMarkerExecState->methods->saveState(state->pUseIdleMarkerExecState, apSaveGameBuffer, apCustomData);
+  apSaveGameBuffer->SaveData(&hasDestination, sizeof(hasDestination));
   if (hasDestination)
-    state->pSitSleepExecState->methods->saveState(state->pSitSleepExecState, out, context);
+    state->pSitSleepExecState->methods->saveState(state->pSitSleepExecState, apSaveGameBuffer, apCustomData);
   PathingStreamSaveGame stream;
-  PathingStreamSaveGame_ctor(&stream, out);
+  PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
   SavedPath *path = state->spPathRequest;
   if (path)
     _InterlockedIncrement(&path->uiRefCount);
   stream.methods->DoWritePathingRequest(&stream, &path);
-  out->SaveData(&state->flags[0], sizeof(bool));
-  out->SaveData(&state->flags[1], sizeof(bool));
-  out->SaveData(&state->flags[2], sizeof(bool));
+  apSaveGameBuffer->SaveData(&state->flags[0], sizeof(bool));
+  apSaveGameBuffer->SaveData(&state->flags[1], sizeof(bool));
+  apSaveGameBuffer->SaveData(&state->flags[2], sizeof(bool));
   {
     SavedPath *next = state->spNextPathRequest;
     SavedPath *old = path;
@@ -2119,11 +2119,11 @@ extern void* AutoRegisterFactory_vftable_BGSProcedurePatrol;
 FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
 
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePatrol(AutoRegisterFactory* object, void* manager) {
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedurePatrol(AutoRegisterFactory* object, void* aIdentifier) {
     object->vtable = &AutoRegisterFactory_vftable_BGSProcedurePatrol;
     AutoRegisterFactory* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
     return object;
 }
 
@@ -2729,9 +2729,9 @@ void BSTArray_BSPathingLocation_BSScrapArrayAllocator_DestructItems(BSTArray_BSP
 // @f4 0x1406f1fb0  shared/ai/BGSProcedure.h:354
 extern const BGSProcedureParamInfo kProcedurePatrolParamTypes[];
 
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedurePatrolParamTypes(const void*, uint32_t index)
+uint8_t BGSProcedureTyped_GetParamRequired_kProcedurePatrolParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedurePatrolParamTypes[index].type;
+    return kProcedurePatrolParamTypes[iparamIndex].type;
 }
 
 // @f4 0x1406f1fd0  bssystem/BSTSmartPointer.h:74

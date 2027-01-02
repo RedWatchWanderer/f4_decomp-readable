@@ -544,15 +544,15 @@ public:
     virtual void Unk003();
     virtual void Unk004();    virtual void OnEnabled(); // 0x28
 
-    void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool on);
+    void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool abDisabled);
 
     uint32_t uiRefCount;
     uint32_t uiFlags; // 0x0c
 };
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled_Object::BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool on)
+void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled_Object::BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(bool abDisabled)
 {
-    if (on)
+    if (abDisabled)
     {
         uiFlags |= 1;
         OnEnabled();
@@ -1694,12 +1694,12 @@ namespace ns_Find_BGSWaterCollisionManager_RefInWater_bool {
 template<class T> struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     T* items() const { return static_cast<T*>(data); }
 };
-uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue, uint32_t start,
+uint32_t Find_BGSWaterCollisionManager(PointerArray<void*>* arArray, const layout::BSPointerHandle_TESObjectREFR* arValue, uint32_t aiStartIndex,
     bool (*arFunctor)(void* item, uint32_t* arValue))
 {
     uint32_t isize = arArray->size;
     uint32_t iretIndex = 0xffffffff;
-    for (uint32_t i = start; i < isize && iretIndex == 0xffffffff; ++i)
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xffffffff; ++i)
     {
         uint32_t current = arValue->iBits;
         if (arFunctor(arArray->items()[i], &current))
@@ -3436,12 +3436,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSWaterCollisionManager
 
 // @f4 0x142bbf4e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

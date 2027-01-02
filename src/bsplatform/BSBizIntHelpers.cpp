@@ -741,9 +741,9 @@ void GenerateUuid(void* obj, bool value);
 void BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(void* obj, const char* format, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);
 }
 
-void GetPersistentUuid(void* obj)
+void GetPersistentUuid(void* asUuidStringOut)
 {
-    if (!BSSystemUtility_GetUserSignedIn(BSSystemUtility_QInstance(obj)))
+    if (!BSSystemUtility_GetUserSignedIn(BSSystemUtility_QInstance(asUuidStringOut)))
     {
         uPersistentUuidData0_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData0);
@@ -753,19 +753,19 @@ void GetPersistentUuid(void* obj)
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData2);
         uPersistentUuidData3_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData3);
-        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, "", 0);
+        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(asUuidStringOut, "", 0);
     }
 
     uint32_t formattedId = uPersistentUuidData0_uValue_str;
     if (formattedId == 0)
-        return GenerateUuid(obj, true);
+        return GenerateUuid(asUuidStringOut, true);
 
     uint32_t part7 = (uint16_t)uPersistentUuidData2_uValue_str;
     uint32_t part6 = uPersistentUuidData2_at_a;
     uint32_t part8 = uPersistentUuidData3_uValue_str;
     uint32_t part5 = (uint16_t)uPersistentUuidData1_uValue_str;
     uint32_t part4 = uPersistentUuidData1_at_a;
-    return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, "%08x-%04hx-%04hx-%04hx-%04hx%08x", formattedId, part4, part5, part6, part7, part8);
+    return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, "%08x-%04hx-%04hx-%04hx-%04hx%08x", formattedId, part4, part5, part6, part7, part8);
 }
 
 // @f4 0x1425b1600  bsplatform/BSBizIntHelpers.cpp:290

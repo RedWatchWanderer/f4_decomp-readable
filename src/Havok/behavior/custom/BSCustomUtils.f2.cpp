@@ -37,26 +37,26 @@ struct Object
 
 float fmodf_2(float, float);
 
-void BSCustomUtils_Wrap(Object* apArg1, float apArg2, float apArg3)
+void BSCustomUtils_Wrap(Object* arVal, float aMinC, float aMaxC)
 {
-    if (apArg2 <= apArg3)
+    if (aMinC <= aMaxC)
     {
         float value3;
-        if (apArg1->m0 > apArg3)
+        if (arVal->m0 > aMaxC)
         {
-            float result = fmodf_2(apArg1->m0 - apArg2, apArg3 - apArg2);
-            value3 = result + apArg2;
+            float result = fmodf_2(arVal->m0 - aMinC, aMaxC - aMinC);
+            value3 = result + aMinC;
         }
         else
         {
-            if (apArg1->m0 >= apArg2)
+            if (arVal->m0 >= aMinC)
             {
                 return;
             }
-            float result2 = fmodf_2(apArg1->m0 - apArg2, apArg3 - apArg2);
-            value3 = result2 + apArg3;
+            float result2 = fmodf_2(arVal->m0 - aMinC, aMaxC - aMinC);
+            value3 = result2 + aMaxC;
         }
-        apArg1->m0 = value3;
+        arVal->m0 = value3;
     }
 }
 
@@ -84,14 +84,14 @@ namespace ns_BSCustomUtils_ComputePitchOffsetBetweenVectors {
 extern "C" float atan2f(float y, float x);
 // src: PC_PDB_2019 0x142008cb0
 struct hkVector4f { float x, y, z; };
-float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f& self, const hkVector4f* arVectorTo)
+float BSCustomUtils_ComputePitchOffsetBetweenVectors(const hkVector4f& arVectorFrom, const hkVector4f* arVectorTo)
 {
     float len2 = arVectorTo->x * arVectorTo->x + arVectorTo->y * arVectorTo->y;
     __m128 sv = _mm_load_ss(&len2);
     sv = _mm_sqrt_ss(sv);
     float len = _mm_cvtss_f32(sv);
     float a = atan2f(arVectorTo->z, len);
-    float b = atan2f(self.z, len);
+    float b = atan2f(arVectorFrom.z, len);
     float d = a - b;
     if (d < -3.1415927f) d = 6.2831855f + d;
     if (d > 3.1415927f) d += -6.2831855f;

@@ -284,10 +284,10 @@ bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActor
 // @f4 0x1425627e0  bspathfinding/MovementActorAvoidanceParameters.cpp:91
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
-extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, uint32_t mode)
+extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, uint32_t aeType)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (mode <= 1) {
+    if (aeType <= 1) {
         uint32_t flags = *reinterpret_cast<uint32_t*>(p);
         void* data;
         if ((flags & 0x80000000U) != 0) {
@@ -301,7 +301,7 @@ extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* sel
         }
     }
     *reinterpret_cast<uint32_t*>(p + 0x18) &= 0xFFFFFFFCU;
-    *reinterpret_cast<uint32_t*>(p + 0x18) |= mode;
+    *reinterpret_cast<uint32_t*>(p + 0x18) |= aeType;
 }
 
 // @f4 0x142562830  bspathfinding/MovementActorAvoidanceParameters.cpp:109

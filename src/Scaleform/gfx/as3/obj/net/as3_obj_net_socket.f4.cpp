@@ -6103,8 +6103,6 @@ namespace Scaleform
                 VU value;
             };
 
-            class StringManager;
-
             // src: PDB 1.10.155 (class, member StringManagerRef, GetStringManager)
             class VM
             {
@@ -6676,12 +6674,12 @@ class Object : public RefCountBaseGC<328>
 
 }  // namespace fl
 
-namespace fl_display {
+namespace fl_net {
 
 class DisplayObject;
 class Loader;
 
-}  // namespace fl_display
+}  // namespace fl_net
 
 namespace fl_events {
 
@@ -6711,9 +6709,9 @@ public:
 
 }  // namespace fl_events
 
-namespace fl_display {
+namespace fl_net {
 
-class LoaderInfo : public fl_events::EventDispatcher
+class URLLoader : public fl_events::EventDispatcher
 {
 public:
 	void ExecuteOpenEvent();
@@ -6725,13 +6723,13 @@ private:
 
 	uint32_t BytesLoaded;                                  // 0x58
 	uint32_t BytesTotal;                                   // 0x5c
-	SPtr<fl_display::DisplayObject> Content;               // 0x60
-	SPtr<fl_display::Loader> pLoader;                      // 0x68
+	SPtr<fl_net::DisplayObject> Content;               // 0x60
+	SPtr<fl_net::Loader> pLoader;                      // 0x68
 	SPtr<VMAppDomain> AppDomain;                           // 0x70
 };
 
 // Reports the open event of the loaded content to its listeners.
-void LoaderInfo::ExecuteOpenEvent()  // src: PC_PDB_2019 0x1421c6f10
+void URLLoader::ExecuteOpenEvent()  // src: PC_PDB_2019 0x1421c6f10
 {
 	ASString evtName(pVM->pGlobalCtxt->pStringManager->pOpenEventName);
 	if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_HasEventHandler(this, evtName, false)) {
@@ -6741,7 +6739,7 @@ void LoaderInfo::ExecuteOpenEvent()  // src: PC_PDB_2019 0x1421c6f10
 	}
 }
 
-}  // namespace fl_display
+}  // namespace fl_net
 
 }  // namespace Instances
 

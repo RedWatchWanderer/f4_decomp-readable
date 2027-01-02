@@ -1454,12 +1454,12 @@ void* CombatMantlePathController_ctor(void* memory, CombatCoverLocation* object)
 void CombatPath_AddPathController(void* holder, void* created);
 void CombatPath_Fail(void* holder);
 
-void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
+void CombatPathUtilities::StartFollowingPath(Actor* apActor, CombatPath* apPath)
 {
-    if (CombatPathUtilities_GetChildPath(holder) != 0)
+    if (CombatPathUtilities_GetChildPath(apPath) != 0)
         return;
 
-    MatchList* list = holder->GetRequest();
+    MatchList* list = apPath->GetRequest();
     if (list == 0)
         return;
 
@@ -1476,11 +1476,11 @@ void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
         if (index + 1 == 0)
             return;
 
-        CombatCoverLocation* object = CombatCoverActorUtilities_GetCoverLocation(context);
+        CombatCoverLocation* object = CombatCoverActorUtilities_GetCoverLocation(apActor);
         if (object != 0)
             _InterlockedIncrement(&object->m_uiRefCount);
 
-        bool bCanMantle = CombatCoverActorUtilities_StartMantleAnimation(context, object);
+        bool bCanMantle = CombatCoverActorUtilities_StartMantleAnimation(apActor, object);
         if (bCanMantle)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1488,11 +1488,11 @@ void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
 
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
             created = memory ? CombatMantlePathController_ctor(memory, object) : 0;
-            CombatPath_AddPathController(holder, created);
+            CombatPath_AddPathController(apPath, created);
         }
         else
         {
-            CombatPath_Fail(holder);
+            CombatPath_Fail(apPath);
         }
 
         if (object != 0) {
@@ -1544,10 +1544,10 @@ struct Cls {
     uint32_t unk198;
 };
 
-extern "C" uint32_t CombatPathUtilities_GetGoalIndex(Cls* self)
+extern "C" uint32_t CombatPathUtilities_GetGoalIndex(Cls* apPath)
 {
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* prequest = reinterpret_cast<void*(*)(void*)>(vtbl[0x11])(self);
+    void** vtbl = *reinterpret_cast<void***>(apPath);
+    void* prequest = reinterpret_cast<void*(*)(void*)>(vtbl[0x11])(apPath);
     if (prequest != nullptr) {
         uint32_t eax = CombatPathingRequestMultiGoal_GetClassType_local_static_guard;
         uint32_t edi;
@@ -6064,19 +6064,19 @@ struct EntryArray
     uint32_t count;
 };
 
-uint32_t Find_lambda_a0445993(const EntryArray* array, const uint16_t& key, uint32_t start)
+uint32_t Find_lambda_a0445993(const EntryArray* arArray, const uint16_t& arValue, uint32_t aiStartIndex)
 {
     const uint32_t missing = uint32_t(-1);
-    const uint32_t isize = array->count;
+    const uint32_t isize = arArray->count;
     uint32_t result = missing;
-    uint32_t index = start;
+    uint32_t index = aiStartIndex;
     if (index < isize)
     {
         do
         {
             if (result != missing)
                 break;
-            if (array->entries[index].key == key)
+            if (arArray->entries[index].key == arValue)
                 result = index;
             ++index;
         } while (index < isize);

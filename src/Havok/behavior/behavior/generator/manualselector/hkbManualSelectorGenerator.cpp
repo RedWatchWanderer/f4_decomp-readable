@@ -448,11 +448,11 @@ void hkbManualSelectorGenerator::setInternalStateUser(
 // @f4 0x141eedcf0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:374
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
-void hkbManualSelectorGenerator_generate(void* unused1, void* unused2, void** slot, void* value)
+void hkbManualSelectorGenerator_generate(void* unused1, void* context, void** activeChildrenOutput, void* output)
 {
-    void* current = *slot;
-    if (value != current)
-        hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
+    void* current = *activeChildrenOutput;
+    if (output != current)
+        hkbGeneratorOutputUtils_copyGeneratorOutput(current, output);
 }
 
 // @f4 0x141eedd10  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGenerator.cpp:382
@@ -834,14 +834,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbManualSelectorGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbManualSelectorGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141eee0f0  Havok/common/base/container/array/hkarray.inl:583

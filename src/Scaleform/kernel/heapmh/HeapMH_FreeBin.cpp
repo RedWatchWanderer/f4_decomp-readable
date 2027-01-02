@@ -34,9 +34,9 @@ char* Scaleform_HeapMH_ListBinMH_ctor(char* self)
 
 // @f4 0x14241ccf0  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:80
 // src: PDB 1.10.155 name Scaleform::HeapMH::ListBinMH::GetAlignedPtr; description (ours): rounds up using the supplied alignment mask.
-unsigned __int64 Scaleform_HeapMH_ListBinMH_GetAlignedPtr(unsigned __int64 value, unsigned __int64 mask)
+unsigned __int64 Scaleform_HeapMH_ListBinMH_GetAlignedPtr(unsigned __int64 start, unsigned __int64 alignMask)
 {
-    return (value + mask) & ~mask;
+    return (start + alignMask) & ~alignMask;
 }
 
 // @f4 0x14241cd00  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:93
@@ -661,17 +661,17 @@ struct Object
 	unsigned __int64 Next;
 };
 
-void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 auiArg1)
+void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 next)
 {
 	apThis->Next &= 0xf;
-	apThis->Next |= auiArg1;
+	apThis->Next |= next;
 }
 
 // @f4 0x14241d380  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:95
 // Keep the low four bits of the word and merge in the supplied bits.
-void Scaleform_HeapMH_BinNodeMH_SetPrev(uint64_t* word, uint64_t bits)
+void Scaleform_HeapMH_BinNodeMH_SetPrev(uint64_t* word, uint64_t prev)
 {
-    *word = (*word & 0xF) | bits;
+    *word = (*word & 0xF) | prev;
 }
 
 // @f4 0x14241d390  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:95

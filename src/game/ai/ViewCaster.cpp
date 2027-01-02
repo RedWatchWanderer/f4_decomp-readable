@@ -2458,13 +2458,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOp
 extern "C" void* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(void*, void*);
 extern "C" void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(void*, void*);
 
-void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent(void* self) {
+void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent(void* apSink) {
     void* p = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
     if (!p) {
         p = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = p;
     }
-    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink((char*)p + 0x10, self);
+    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink((char*)p + 0x10, apSink);
 }
 
 // @f4 0x1409e2d40  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
@@ -3520,16 +3520,16 @@ void BSTOptional_ViewCasterUpdateData::BSTOptional_ViewCasterUpdateData_SetValue
 namespace ns_BSTOptional_NiPoint3_SetValue {
 struct BSTOptional_NiPoint3 { char pad00[0xc]; bool hasValue; };   // the members used here
 
-void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* val) {
+void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* arValue) {
     BSTOptional_NiPoint3* dst = self;
     if (self->hasValue) {
-        reinterpret_cast<float*>(dst)[0] = val->x;
-        reinterpret_cast<float*>(dst)[1] = val->y;
-        reinterpret_cast<float*>(dst)[2] = val->z;
+        reinterpret_cast<float*>(dst)[0] = arValue->x;
+        reinterpret_cast<float*>(dst)[1] = arValue->y;
+        reinterpret_cast<float*>(dst)[2] = arValue->z;
     } else {
-        reinterpret_cast<float*>(dst)[0] = val->x;
-        reinterpret_cast<float*>(dst)[1] = val->y;
-        reinterpret_cast<float*>(dst)[2] = val->z;
+        reinterpret_cast<float*>(dst)[0] = arValue->x;
+        reinterpret_cast<float*>(dst)[1] = arValue->y;
+        reinterpret_cast<float*>(dst)[2] = arValue->z;
         self->hasValue = true;
     }
 }
@@ -3553,9 +3553,9 @@ struct TargetStruct
     uint8_t hasValue;
 };
 
-extern "C" void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster_2(TargetStruct* self, uint32_t* src)
+extern "C" void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster_2(TargetStruct* self, uint32_t* arValue)
 {
-    uint32_t val = *src;
+    uint32_t val = *arValue;
     self->AlignedBuffer = val;
     if (self->hasValue == 0)
     {

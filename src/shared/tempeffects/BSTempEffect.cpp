@@ -385,7 +385,7 @@ void BSTempEffect::HandleDeferredDelete()
 }
 
 // @f4 0x14072e8a0  bsresource/BSResourceEntryDB.h:971
-void* BSTempEffect_lambda_36026d71_ctor(void** self, void* value) { *self = value; return self; }
+void* BSTempEffect_lambda_36026d71_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x14072e8b0  bsresource/BSResourceEntryDB.h:971
 void BSResource_EntryDBBase_ReleaseEntry_BGSTerrainVisibilityDataDB(void*);
@@ -396,7 +396,7 @@ void BSTempEffect_lambda_36026d71_operator_call(void* apArg1)
 }
 
 // @f4 0x14072e8c0  bsresource/BSResourceEntryDB.h:971
-void* BSTempEffect_lambda_d22cca8f_ctor(void** self, void* value) { *self = value; return self; }
+void* BSTempEffect_lambda_d22cca8f_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x14072e8d0  bsresource/BSResourceEntryDB.h:971
 void BSResource_EntryDBBase_ReleaseEntry_BSPrecomputedVisibility(void*);

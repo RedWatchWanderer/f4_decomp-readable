@@ -39,8 +39,6 @@ struct hknpVehicleSteering {
     virtual void deleteThisReferencedObject() = 0;
 };
 
-class hknpVehicleInstance;
-
 struct hknpVehicleDefaultSteering : hknpVehicleSteering {
     float m_maxSteeringAngle;
     float m_maxSpeedFullSteeringAngle;

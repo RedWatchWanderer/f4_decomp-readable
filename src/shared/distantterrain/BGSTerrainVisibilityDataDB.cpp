@@ -733,28 +733,28 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 // @f4 0x1407cc7c0  bscore/bstintrusiverbtree.h:45
 
 // In-order successor of a node in a tree whose parent pointer carries a tag bit.
-TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* node)
+TreeNode* BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(TreeNode* apNode)
 {
     TreeNode* result = 0;
-    if (node) {
-        if (node->right) {
-            TreeNode* right = node->right;
+    if (apNode) {
+        if (apNode->right) {
+            TreeNode* right = apNode->right;
             TreeNode* next = right->left;
             if (next) {
                 do {
-                    node = next;
+                    apNode = next;
                     next = next->left;
                 } while (next);
-                return node;
+                return apNode;
             }
             return right;
         }
-        TreeNode* pparent = (TreeNode*)(node->parentAndColor & ~(uintptr_t)1);
+        TreeNode* pparent = (TreeNode*)(apNode->parentAndColor & ~(uintptr_t)1);
         while (pparent && !result) {
-            if (pparent->left == node) {
+            if (pparent->left == apNode) {
                 result = pparent;
             } else {
-                node = pparent;
+                apNode = pparent;
                 pparent = (TreeNode*)(pparent->parentAndColor & ~(uintptr_t)1);
             }
         }
@@ -919,56 +919,56 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(TreeNode** arpTreeRoot, TreeNode** arpChild, TreeNode** arpParent)
 {
     bool done = false;
-    TreeNode* ptemp = (*parent)->left;
+    TreeNode* ptemp = (*arpParent)->left;
     if (ptemp->IsRed()) {
         ptemp->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        ptemp = (*parent)->left;
+        (*arpParent)->SetRed();
+        RotateRight(arpTreeRoot, *arpParent);
+        ptemp = (*arpParent)->left;
     }
     TreeNode* outer = ptemp->left;
     TreeNode* ptempChild0 = ptemp->right;
     if ((!ptempChild0 || ptempChild0->IsBlack()) && (!outer || outer->IsBlack())) {
         ptemp->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
+        *arpChild = *arpParent;
+        *arpParent = (*arpParent)->GetParent();
     } else {
         if (!outer || outer->IsBlack()) {
             ptempChild0->SetBlack();
             ptemp->SetRed();
-            BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(root, ptemp);
-            ptemp = (*parent)->left;
+            BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_LeftRight(arpTreeRoot, ptemp);
+            ptemp = (*arpParent)->left;
         }
-        ptemp->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
+        ptemp->SetColor((*arpParent)->IsBlack());
+        (*arpParent)->SetBlack();
         if (ptemp->left)
             ptemp->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(root, *parent);
+        BSTIntrusiveRBTree_Rotate_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB_64_RightLeft(arpTreeRoot, *arpParent);
         done = true;
     }
     return done;
 }
 
 // @f4 0x1407ccba0  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_right;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_right;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_right) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_right) {
         RbNode* y = n->m_right;
         RbNode* middle = y->m_left;
         unsigned __int64 parent = n->m_parentColor;
@@ -982,38 +982,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_left == n)
             ((RbNode*)parent)->m_left = y;
         else
             ((RbNode*)parent)->m_right = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_left;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_left;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_right;
-    l->m_right = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_right = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_left = lr;
+    apGrandparent->m_left = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_right == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_right == apGrandparent)
         ((RbNode*)parent2)->m_right = l;
     else
         ((RbNode*)parent2)->m_left = l;
@@ -1023,22 +1023,22 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 }
 
 // @f4 0x1407cccf0  bscore/bstintrusiverbtree.h:491
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
-    RbNode* puncle = node->m_left;
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleType_BGSTerrainVisibilityDataDB_2(RbTree* arpTreeRoot, RbNode** apNode, RbNode** apParent, RbNode* apGrandparent) {
+    RbNode* puncle = apGrandparent->m_left;
     if (puncle != 0 && (unsigned char)(puncle->m_colorByte ^ 1) & 1) {
-        (*b)->m_parentColor |= 1;
+        (*apParent)->m_parentColor |= 1;
         puncle->m_parentColor |= 1;
-        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
-        *b = grand;
+        RbNode* grand = (RbNode*)(apGrandparent->m_parentColor & ~(unsigned __int64)1);
+        *apParent = grand;
         if (grand == 0)
             return true;
-        *a = node;
-        node->m_parentColor &= ~(unsigned __int64)1;
-        return (*b)->m_color;
+        *apNode = apGrandparent;
+        apGrandparent->m_parentColor &= ~(unsigned __int64)1;
+        return (*apParent)->m_color;
     }
 
-    RbNode* n = *b;
-    if (*a == n->m_left) {
+    RbNode* n = *apParent;
+    if (*apNode == n->m_left) {
         RbNode* y = n->m_left;
         RbNode* middle = y->m_right;
         unsigned __int64 parent = n->m_parentColor;
@@ -1052,38 +1052,38 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
             middle->m_parentColor |= (unsigned __int64)n;
         }
         if (parent == 0)
-            self->m_root = y;
+            arpTreeRoot->m_root = y;
         else if (((RbNode*)parent)->m_right == n)
             ((RbNode*)parent)->m_right = y;
         else
             ((RbNode*)parent)->m_left = y;
         y->m_parentColor &= 1;
         y->m_parentColor |= parent;
-        RbNode* oldA = *a;
-        RbNode* oldB = *b;
-        *b = oldA;
-        *a = oldB;
+        RbNode* oldA = *apNode;
+        RbNode* oldB = *apParent;
+        *apParent = oldA;
+        *apNode = oldB;
     }
 
-    RbNode* top = *b;
+    RbNode* top = *apParent;
     top->m_parentColor |= 1;
-    unsigned __int64 parent2 = node->m_parentColor;
-    RbNode* l = node->m_right;
+    unsigned __int64 parent2 = apGrandparent->m_parentColor;
+    RbNode* l = apGrandparent->m_right;
     parent2 &= ~(unsigned __int64)1;
-    node->m_parentColor = parent2;
+    apGrandparent->m_parentColor = parent2;
     RbNode* lr = l->m_left;
-    l->m_left = node;
-    node->m_parentColor &= 1;
-    node->m_parentColor |= (unsigned __int64)l;
+    l->m_left = apGrandparent;
+    apGrandparent->m_parentColor &= 1;
+    apGrandparent->m_parentColor |= (unsigned __int64)l;
     parent2 &= ~(unsigned __int64)1;
-    node->m_right = lr;
+    apGrandparent->m_right = lr;
     if (lr != 0) {
         lr->m_parentColor &= 1;
-        lr->m_parentColor |= (unsigned __int64)node;
+        lr->m_parentColor |= (unsigned __int64)apGrandparent;
     }
     if (parent2 == 0)
-        self->m_root = l;
-    else if (((RbNode*)parent2)->m_left == node)
+        arpTreeRoot->m_root = l;
+    else if (((RbNode*)parent2)->m_left == apGrandparent)
         ((RbNode*)parent2)->m_left = l;
     else
         ((RbNode*)parent2)->m_right = l;
@@ -1103,25 +1103,25 @@ struct TaggedTreeNode {
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
+void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pnewRotationRoot = node->pRight;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(node->parentAndColor & ~colorMask);
+    TaggedTreeNode* pnewRotationRoot = apNode->pRight;
+    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->parentAndColor & ~colorMask);
     TaggedTreeNode* middle = pnewRotationRoot->pLeft;
 
-    pnewRotationRoot->pLeft = node;
-    node->parentAndColor &= colorMask;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
-    node->pRight = middle;
+    pnewRotationRoot->pLeft = apNode;
+    apNode->parentAndColor &= colorMask;
+    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    apNode->pRight = middle;
     if (middle) {
         middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(node);
+        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
-        root = pnewRotationRoot;
-    } else if (parent->pLeft == node) {
+        arpTreeRoot = pnewRotationRoot;
+    } else if (parent->pLeft == apNode) {
         parent->pLeft = pnewRotationRoot;
     } else {
         parent->pRight = pnewRotationRoot;
@@ -1188,9 +1188,9 @@ void* BSResource_StreamRequestGetStreamKey_BGSTerrainVisibilityData(BSResource_E
 
 // @f4 0x1407ccf40  VC/type_traits:1790
 // Returns the object it is given unchanged.
-void* std_move_BGSTerrainVisibilityData(void* self)
+void* std_move_BGSTerrainVisibilityData(void* _Arg)
 {
-    return self;
+    return _Arg;
 }
 
 // @f4 0x1407ccf50  bscore/BSTObjectArena.h:145
@@ -1447,7 +1447,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainVisibilityData(void* apAr
 
 // @f4 0x1407cd420  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_BGSTerrainVisibilityData {
-// addr: 0x14066f5a0
+// addr: 0x1407cd420
 // src: public symbol (BSResource::REntryCache constructor, DAP allocator, 64 buckets)
 
 void* BSResource_DAP_Allocate(uint32_t size);
@@ -2699,11 +2699,11 @@ extern "C" void* BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGS
 
 // Forwards to the sub-object at offset 0x100, after a helper call
 // resolves an extra operand; byte and stack arguments pass through.
-void* BSResource_EntryDB_DBTraits_Demand(void* a0, void* a1, void* a2, unsigned char a3, void* a4)
+void* BSResource_EntryDB_DBTraits_Demand(void* a0, void* apNameText, void* arResult, unsigned char abCreateIfNotExist, void* aArgs)
 {
     void* resolved[2];
-    return BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(static_cast<char*>(a0) + 0x100, a1,
-                 BSResource_ID_ctor_char_BSResourceID(&resolved[0]), a2, a3, a4);
+    return BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(static_cast<char*>(a0) + 0x100, apNameText,
+                 BSResource_ID_ctor_char_BSResourceID(&resolved[0]), arResult, abCreateIfNotExist, aArgs);
 }
 
 // @f4 0x1407ce730  bsresource/BSResourceEntryDB.h:914
@@ -2946,7 +2946,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_c93c53fb(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -2963,7 +2963,7 @@ bool BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB(Owner* owner, vo
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.pPtr);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSTerrainVisibilityDataDB

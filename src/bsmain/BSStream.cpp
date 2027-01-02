@@ -2043,18 +2043,18 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, void*, int, int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(void*, void*, int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_NiObjectNET(void*);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(BSTScatterTableBase* apArg1, Object* apArg2, void* aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(BSTScatterTableBase* apArg1, Object* aKey, void* aValue)
 {
     int tmp;
     char tmp2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, apArg2->m0, BSCRC32::FORCE_CASE_NONE, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, aKey->m0, BSCRC32::FORCE_CASE_NONE, 0);
     int value = tmp;
-    if ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->pTable, tmp, apArg2, aValue, &tmp2)) == 0)
+    if ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->pTable, tmp, aKey, aValue, &tmp2)) == 0)
     {
         do
         {
             BSTScatterTableBase_Rehash_NiObjectNET(apArg1);
-        } while ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->pTable, value, apArg2, aValue, &tmp2)) == 0);
+        } while ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->pTable, value, aKey, aValue, &tmp2)) == 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream_2

@@ -3188,8 +3188,8 @@ struct BSBTreeFile_BPTree {
     BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner)
-    : pFPol(owner), uiActive(0), uiDepth(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* apFPol)
+    : pFPol(apFPol), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
@@ -3421,7 +3421,7 @@ struct BSALoader {
   BSALoader *BSResource_Archive2_BSALoader_ctor(ArchiveStream **, bool);
   void BSArchiveHeader_ctor();
 };
-BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
+BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **arspStream,
                                                   bool abStringsOnly) {
   BSALoader *directory = this;
   directory->BSArchiveHeader_ctor();
@@ -3433,15 +3433,15 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
   directory->pFileStrings = 0;
   directory->pFileEntryA = 0;
   size_t nread = 0;
-  (*input)->methods->DoSeek(*input, 0, 0, &nread);
-  unsigned result = (*input)->read(directory, 36, nread);
+  (*arspStream)->methods->DoSeek(*arspStream, 0, 0, &nread);
+  unsigned result = (*arspStream)->read(directory, 36, nread);
   if (!result) {
     AutoScrapBuffer entryBuffer;
     entryBuffer.MemoryManager_AutoScrapBuffer_ctor_uint64(sizeof(DirectoryEntryTranslate) * directory->uiDirectories, 8);
-    result = (*input)->uiFlags & 1
+    result = (*arspStream)->uiFlags & 1
                  ? 8
-                 : (*input)->methods->read(
-                       *input, entryBuffer.pPtr,
+                 : (*arspStream)->methods->read(
+                       *arspStream, entryBuffer.pPtr,
                        sizeof(DirectoryEntryTranslate) * directory->uiDirectories, &nread);
     if (!result) {
       directory->pDirA = reinterpret_cast<DirectoryEntryTranslate *>(entryBuffer.pPtr);
@@ -3462,12 +3462,12 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
             directory->pFileStrings + directory->GetFileNamesLength();
       for (unsigned i = 0; i < directory->uiDirectories && !result; ++i) {
         unsigned char clength = 0;
-        result = (*input)->read(&clength, sizeof(clength), nread);
+        result = (*arspStream)->read(&clength, sizeof(clength), nread);
         if (!result) {
-          result = (*input)->read(folder, clength, nread);
+          result = (*arspStream)->read(folder, clength, nread);
           if (!result) {
             folder += clength;
-            ArchiveStream *stream = *input;
+            ArchiveStream *stream = *arspStream;
             if (abStringsOnly) {
               size_t span = 16ull * directory->pDirA[i].fileCount;
               result = stream->methods->DoSeek(stream, span, 1, &nread);
@@ -3480,9 +3480,9 @@ BSALoader *BSALoader::BSResource_Archive2_BSALoader_ctor(ArchiveStream **input,
         }
       }
       if (!result) {
-        result = (*input)->uiFlags & 1
+        result = (*arspStream)->uiFlags & 1
                      ? 8
-                     : (*input)->methods->read(*input, directory->pFileStrings,
+                     : (*arspStream)->methods->read(*arspStream, directory->pFileStrings,
                                                directory->GetFileNamesLength(),
                                                &nread);
         if (!result) {
@@ -8244,8 +8244,6 @@ struct Entry {
     __forceinline const Info& GetKey() const { return Key; }
 };
 }
-
-class MasterTexture;
 
 } // namespace BSTextureArray
 

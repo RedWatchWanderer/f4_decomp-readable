@@ -11,13 +11,13 @@
 namespace ns_hclCopyVerticesOperator_staticClass {
 extern char hclCopyVerticesOperatorClass;
 
-class BGSProcedureRangeExecState
+class hclCopyVerticesOperator
 {
 public:
     const void* hclCopyVerticesOperator_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclCopyVerticesOperator_staticClass() const
+const void* hclCopyVerticesOperator::hclCopyVerticesOperator_staticClass() const
 {
     return &hclCopyVerticesOperatorClass;
 }

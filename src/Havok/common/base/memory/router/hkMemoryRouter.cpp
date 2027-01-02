@@ -240,16 +240,16 @@ void* hkMemoryRouter_easyAlloc(hkMemoryAllocator& b, int nbytes)
 }   // namespace ns_hkMemoryRouter_easyAlloc
 
 // @f4 0x1414aea30  Havok/common/base/memory/router/hkMemoryRouter.cpp:82
-__int64 hkMemoryRouter_getEasyAllocSize(int a, int *p)
+__int64 hkMemoryRouter_getEasyAllocSize(int b, int *ptr)
 {
-    return p[-2];
+    return ptr[-2];
 }
 
 // @f4 0x1414aea40  Havok/common/base/memory/router/hkMemoryRouter.cpp:88
 // Returns the second argument shifted back by sixteen bytes.
-void* hkMemoryRouter_getEasyAllocStartAddress(void* unused, void* p)
+void* hkMemoryRouter_getEasyAllocStartAddress(void* b, void* ptr)
 {
-    return (char*)p - 16;
+    return (char*)ptr - 16;
 }
 
 // @f4 0x1414aea50  Havok/common/base/memory/router/hkMemoryRouter.cpp:94

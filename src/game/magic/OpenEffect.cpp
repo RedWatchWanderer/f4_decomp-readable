@@ -89,14 +89,14 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-void* OpenEffect_Instantiate(void* a, void* b, void* c) {
+void* OpenEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
     if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
+        ActiveEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = OpenEffect_vftable;
     } else {
         obj = 0;
@@ -282,9 +282,9 @@ bool OpenEffect_lambda_9ba729e1_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool OpenEffect_lambda_502f8341_operator_call(void*, void** handle)
+bool OpenEffect_lambda_502f8341_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -562,12 +562,12 @@ void init_bhkConvert_vHk2BSScaleSC_OpenEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_OpenEffect
 
 // @f4 0x142bd5a70
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

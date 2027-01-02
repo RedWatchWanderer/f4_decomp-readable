@@ -14,10 +14,10 @@
 
 void hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpDecoratorShape(void* apThis)
+void finishLoadedObjecthknpDecoratorShape(void* p)
 {
-	if (apThis)
-		hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpDecoratorShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141e05a80  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:76

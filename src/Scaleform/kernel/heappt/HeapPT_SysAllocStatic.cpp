@@ -222,13 +222,13 @@ void Scaleform_SysAllocStatic_Alloc(SysAllocStatic* apArg1, void* size, void* al
 
 // @f4 0x14203ac70  Scaleform/kernel/sf_sysalloc.h:186
 namespace ns_Scaleform_SysAllocPaged_AllocSysDirect {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// SysAllocPaged virtual slot 2: returns zero.
+class SysAllocPaged {
 public:
     virtual int Scaleform_SysAllocPaged_AllocSysDirect();
 };
 
-int BGSActionData::Scaleform_SysAllocPaged_AllocSysDirect() {
+int SysAllocPaged::Scaleform_SysAllocPaged_AllocSysDirect() {
     return 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_AllocSysDirect
@@ -297,7 +297,7 @@ bool SysAllocStatic::Free(void* ptr, UPInt size, UPInt alignment)
 }   // namespace ns_Scaleform_SysAllocStatic_Free
 
 // @f4 0x14203ad00  Scaleform/kernel/sf_sysalloc.h:187
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_SysAllocPaged_FreeSysDirect()
 {
     return false;
@@ -633,7 +633,7 @@ uint64_t Scaleform_SysAllocStatic_GetUsedSpace(SysAllocStatic* obj)
 }   // namespace ns_Scaleform_SysAllocStatic_GetUsedSpace
 
 // @f4 0x14203ae70  Scaleform/kernel/sf_sysalloc.h:180
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_SysAllocPaged_ReallocInPlace()
 {
     return false;

@@ -187,9 +187,9 @@ bool BSResourceReloadManager_lambda_5eb5ad75_helper_func_cdecl(void* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool BSResourceReloadManager_lambda_f54064c8_operator_call(void*, void** handle)
+bool BSResourceReloadManager_lambda_f54064c8_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 

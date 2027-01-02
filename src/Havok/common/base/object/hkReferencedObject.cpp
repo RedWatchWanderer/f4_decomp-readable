@@ -345,8 +345,8 @@ void* getVtablehkBaseObject()
 
 // @f4 0x1414ba390  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkReferencedObject: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_hkReferencedObject(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_hkReferencedObject(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x1414ba3a0  Havok/common/base/object/hkSingleton.h:61

@@ -1775,8 +1775,6 @@ void* TeleportDoorSearch_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_TeleportDoorSearch_scalar_deleting_dtor
 
 // @f4 0x14077ec90  bscore/BSTArray.inl:584
-struct ParentSpaceNode;
-struct TeleportLink;
 template unsigned int BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::Add(AStarNode<ParentSpaceNode, TeleportLink>* const&);
 
 // @f4 0x14077ed90  bspathfinding/astarsearch.h:338
@@ -1884,8 +1882,6 @@ AStarNode* AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorS
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorSearch_2
 
 // @f4 0x14077eec0  bscore/BSTArray.inl:731
-struct ParentSpaceNode;
-struct TeleportLink;
 template unsigned int BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::AddUninitialized();
 
 // @f4 0x14077ef00  bscore/bstbtree.h:151
@@ -1981,8 +1977,6 @@ AStarNode<ParentSpaceNode, TeleportLink>* AllocAStarNode(
 }   // namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_TeleportDoorSearch_2
 
 // @f4 0x14077f300  bscore/BSTArray.inl:1188
-struct ParentSpaceNode;
-struct TeleportLink;
 template void BSTArray<AStarNode<ParentSpaceNode, TeleportLink>*, BSTSmallArrayHeapAllocator<8>>::Clear(bool);
 
 // @f4 0x14077f340  bscore/BSTArray.inl:1188
@@ -2619,12 +2613,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch()
 
 // @f4 0x142bbe270
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportDoorSearch {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

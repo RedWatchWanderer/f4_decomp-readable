@@ -11,9 +11,9 @@
 // @f4 0x1413b8f20  game/script/bindings/BGSBGSTextureSetBindings.cpp:18
 // src: STRING "TextureSet" (the script object type name it passes); reasoned name. It forwards the type id 0x9 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSTextureSetTypeToScript(void** owner)
+void GameScript_BindBGSTextureSetTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x9, "TextureSet");
 }
 

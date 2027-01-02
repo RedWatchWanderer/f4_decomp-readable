@@ -9,10 +9,10 @@
 
 void hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbManualSelectorGenerator(void* apThis)
+void finishLoadedObjecthkbManualSelectorGenerator(void* p)
 {
-	if (apThis)
-		hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbManualSelectorGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5310  Havok/behavior/behavior/classes/reflections/hkbManualSelectorGeneratorReflection.cpp:160

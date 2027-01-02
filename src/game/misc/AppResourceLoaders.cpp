@@ -99,9 +99,9 @@ void AppResourceLoaders_KillSDM()
 
 // @f4 0x140d114c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* AppResourceLoaders_lambda_bbf72c11_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* AppResourceLoaders_lambda_bbf72c11_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

@@ -62,9 +62,9 @@ void BGSRetargetOnDeleteExtraData_SkipRetarget(BGSRetargetOnDeleteExtraData* sel
 
 // @f4 0x1400372a0  bsmain/BSQueuedResourceCollection.h:216
 // Copies one 32-bit value into another and hands back the destination.
-uint32_t* BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor(uint32_t* destination, const uint32_t* source)
+uint32_t* BGSRetargetOnDeleteExtraData_lambda_2e980f48_ctor(uint32_t* destination, const uint32_t* _AeNewPriority)
 {
-    *destination = *source;
+    *destination = *_AeNewPriority;
     return destination;
 }
 

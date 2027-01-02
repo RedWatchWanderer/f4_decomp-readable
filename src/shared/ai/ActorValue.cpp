@@ -48,10 +48,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ActorValue_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* ActorValue_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -65,25 +65,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ActorValue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool ActorValue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::ActorValue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::ActorValue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14069afa0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* ActorValue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ActorValue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1782,30 +1782,30 @@ struct ActorFlags
     uint32_t fDefaultValue;
 };
 
-bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
+bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* afBaseValue)
 {
-    *out = 0.0f;
+    *afBaseValue = 0.0f;
 
     uint32_t flags = actor->uFlags;
 
     if ((uint8_t)(flags >> 10) & 1)
     {
-        *out = 0.0f;
+        *afBaseValue = 0.0f;
         return true;
     }
     if ((uint8_t)(flags >> 11) & 1)
     {
-        *out = 1.0f;
+        *afBaseValue = 1.0f;
         return true;
     }
     if ((uint8_t)(flags >> 12) & 1)
     {
-        *out = 100.0f;
+        *afBaseValue = 100.0f;
         return true;
     }
     if ((uint8_t)(flags >> 13) & 1)
     {
-        *(uint32_t*)out = actor->fDefaultValue;
+        *(uint32_t*)afBaseValue = actor->fDefaultValue;
         return true;
     }
     return false;
@@ -1817,17 +1817,17 @@ class CallbackQueryArgument;
 class CallbackQueryContext;
 
 // description (ours): from evaluating the optional callback and writing its float result.
-bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
+bool ActorValueInfo_GetDerivedActorValue(CallbackQueryContext* context, CallbackQueryArgument* apActor, float* afValue)
 {
     bool evaluated = false;
-    *output = 0.0f;
+    *afValue = 0.0f;
     const void* const* target = reinterpret_cast<void* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x108);
     if (*target) {
         typedef std::function<float(CallbackQueryArgument*, CallbackQueryContext&)> Callback;
         const Callback& callback = *reinterpret_cast<const Callback*>(
             reinterpret_cast<const unsigned char*>(context) + 0xf0);
-        *output = callback(argument, *context);
+        *afValue = callback(apActor, *context);
         evaluated = true;
     }
     return evaluated;
@@ -2420,11 +2420,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ActorValueInfo(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_ActorValueInfo(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<ActorValueInfo*,ActorValueInfo*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -3009,7 +3009,6 @@ template std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,s
 
 // @f4 0x1406a11c0  VC/functional:516
 class Actor;
-class ActorValueInfo;
 template std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1406a1210  VC/functional:637
@@ -3048,22 +3047,22 @@ public:
     char _Space[0x18];
     FuncImpl* _Impl;           // 0x18
 
-    Function* std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(Function* other);
+    Function* std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(Function* _Right);
 };
 
-Function* Function::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(Function* other)
+Function* Function::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(Function* _Right)
 {
-    if (this != other)
+    if (this != _Right)
     {
         if (_Impl)
         {
             _Impl->Delete(_Impl != (FuncImpl*)this);
             _Impl = 0;
         }
-        FuncImpl* src = other->_Impl;
+        FuncImpl* src = _Right->_Impl;
         if (src == 0)
             _Impl = 0;
-        else if (src == (FuncImpl*)other)
+        else if (src == (FuncImpl*)_Right)
             _Impl = src->Copy(this);
         else
             _Impl = src->Copy(0);
@@ -3570,16 +3569,16 @@ struct Flags {
     char unknown000[0x16c];
     uint32_t uFlags;
 
-    void ActorValueInfo_SetFlag(uint32_t mask, bool on);
+    void ActorValueInfo_SetFlag(uint32_t aiFlag, bool abValue);
 };
 
 // Sets or clears the masked flags.
-void Flags::ActorValueInfo_SetFlag(uint32_t mask, bool on)
+void Flags::ActorValueInfo_SetFlag(uint32_t aiFlag, bool abValue)
 {
-    if (on)
-        uFlags |= mask;
+    if (abValue)
+        uFlags |= aiFlag;
     else
-        uFlags &= ~mask;
+        uFlags &= ~aiFlag;
 }
 
 // @f4 0x1406a18f0  shared/ai/ActorValue.h:467
@@ -3716,8 +3715,6 @@ void ActorValueCallbackImpl::_Delete_this(bool _Deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Actor
 
 // @f4 0x1406a1af0  VC/functional:239
-class ActorValueOwner;
-class ActorValueInfo;
 template float std::_Func_impl<std::_Callable_fun<float (*const)(ActorValueOwner const *,ActorValueInfo const &),0>,std::allocator<std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(const ActorValueOwner *&&, const ActorValueInfo &);
 
 // @f4 0x1406a1b00  VC/functional:239
@@ -3759,13 +3756,9 @@ void* std_Func_impl_Get_Actor(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_Actor
 
 // @f4 0x1406a1ba0  VC/functional:516
-class ActorValueOwner;
-class ActorValueInfo;
 template bool std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1406a1bb0  VC/functional:516
-class Actor;
-class ActorValueInfo;
 template bool std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1406a1bc0  VC/functional:239
@@ -3879,13 +3872,9 @@ void* std_Func_impl_Target_type_Actor()
 }
 
 // @f4 0x1406a1da0  VC/functional:516
-class ActorValueOwner;
-class ActorValueInfo;
 template void std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1406a1dd0  VC/functional:516
-class Actor;
-class ActorValueInfo;
 template void std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1406a1e00  VC/xmemory0:590
@@ -4073,12 +4062,12 @@ void init_bhkConvert_vHk2BSScaleSC_ActorValue()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorValue
 
 // @f4 0x142bb8090
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

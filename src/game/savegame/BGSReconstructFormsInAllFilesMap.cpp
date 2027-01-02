@@ -112,13 +112,13 @@ struct ConstructFormData { TESForm* pForm; unsigned lowFlags : 16; unsigned init
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData&); };
 // src: PC_PDB_2019 0x140cd7c10
-BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
-    TESObjectREFR* pref = data.pForm->methods->IsReference(data.pForm);
+BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& arFormData) {
+    TESObjectREFR* pref = arFormData.pForm->methods->IsReference(arFormData.pForm);
     if (pref) {
         Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
         if (pactor) {
             pSaveLoadGame->QueueInitPackageLocations(pactor);
-            if (data.initializeWorn && pactor->methods->getEquipment(pactor))
+            if (arFormData.initializeWorn && pactor->methods->getEquipment(pactor))
                 pactor->InitDefaultWorn(true, true);
         }
     }
@@ -409,12 +409,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSReconstructFormsInAllFilesMap()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSReconstructFormsInAllFilesMap
 
 // @f4 0x142bd7e10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -11,10 +11,10 @@
 
 void hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbGetUpModifier(void* apThis)
+void finishLoadedObjecthkbGetUpModifier(void* p)
 {
-	if (apThis)
-		hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbGetUpModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de4240  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierReflection.cpp:191

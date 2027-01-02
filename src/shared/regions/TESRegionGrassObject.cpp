@@ -120,10 +120,10 @@ extern "C" {
 extern void* TESRegionGrassObject_vftable[];
 }
 
-void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
+void* TESRegionGrassObject_Copy(RegionSource* source, void* apCopyInto)
 {
-    if (existing)
-        return existing;
+    if (apCopyInto)
+        return apCopyInto;
     GrassObject* obj = (GrassObject*)operator new(0x18);
     if (obj) {
         void* second = source->GetParentTexture();

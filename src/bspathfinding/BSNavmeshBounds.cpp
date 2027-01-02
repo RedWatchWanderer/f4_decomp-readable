@@ -1323,7 +1323,7 @@ public:
     uint8_t unk20[8];
     BSTArray<EditorNavMeshBoundsTriangle*> triangles;
 
-    bool CanMakeTriangle(NavMeshVertex* apV1, NavMeshVertex* apV2, NavMeshVertex* apV3, EditorNavMeshBounds* apBounds);
+    bool CanMakeTriangle(NavMeshVertex* apEdgeVert0, NavMeshVertex* apEdgeVert1, NavMeshVertex* apEdgeVert2, EditorNavMeshBounds* aOtherBounds);
 };
 
 bool EditorNavMeshBounds::CanMakeTriangle(NavMeshVertex* apEdgeVert0, NavMeshVertex* apEdgeVert1, NavMeshVertex* apEdgeVert2, EditorNavMeshBounds* aOtherBounds) {

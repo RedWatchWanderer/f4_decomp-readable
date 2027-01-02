@@ -94,11 +94,11 @@ struct Obj
 
 bool NiObject_IsEqual(Obj* self, Obj* other);
 
-bool NiBSplineBasisData_IsEqual(Obj* self, Obj* other)
+bool NiBSplineBasisData_IsEqual(Obj* self, Obj* pkObject)
 {
-	if (!NiObject_IsEqual(self, other))
+	if (!NiObject_IsEqual(self, pkObject))
 		return false;
-	return other->value == self->value;
+	return pkObject->value == self->value;
 }
 
 // @f4 0x141c34e30  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:60

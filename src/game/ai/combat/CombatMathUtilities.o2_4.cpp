@@ -11234,7 +11234,7 @@ template void BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<48>>::Remove(unsigne
 // Reference: saved FNV nicollisiontraversals.cpp InverseRotate; target additionally subtracts padded transform translation.
 struct Vector {float x,y,z;Vector(){}Vector(float a,float b,float c):x(a),y(b),z(c){}Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}};
 struct Transform {void* field0;void* field8;float m00,m10,m20,field1c,m01,m11,m21,field2c,m02,m12,m22,field3c;Vector Center;Vector CombatMathUtilities_Box_TransformPoint(const Vector&)const;};
-Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& input)const{float x=input.x-Center.x;float y=input.y-Center.y;float z=input.z-Center.z;Vector result;result.x=y*m10+m00*x+m20*z;result.y=x*m01+y*m11+m21*z;result.z=m02*x+m12*y+z*m22;return result;}
+Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& arPoint)const{float x=arPoint.x-Center.x;float y=arPoint.y-Center.y;float z=arPoint.z-Center.z;Vector result;result.x=y*m10+m00*x+m20*z;result.y=x*m01+y*m11+m21*z;result.z=m02*x+m12*y+z*m22;return result;}
 
 // @f4 0x1409b3980  game/ai/combat/CombatMathUtilities.h:287
 namespace ns_CombatMathUtilities_Box_TransformVector {

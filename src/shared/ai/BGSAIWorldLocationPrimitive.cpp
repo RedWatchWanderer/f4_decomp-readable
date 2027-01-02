@@ -652,9 +652,9 @@ extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* a_out, void* a_ref);
 
 // Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_TESObjectREFR* a_out)
+bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_TESObjectREFR* arhHandle)
 {
-    layout::BSPointerHandle_TESObjectREFR* dst = a_out;
+    layout::BSPointerHandle_TESObjectREFR* dst = arhHandle;
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* pform = (TESObjectREFR*)RTDynamicCast(
@@ -952,14 +952,14 @@ struct Holder3b0 {
     Big3b0* m_pObject;
 };
 
-Holder3b0* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(Holder3b0* self, Big3b0* obj)
+Holder3b0* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(Holder3b0* self, Big3b0* apObject)
 {
     Big3b0* old = self->m_pObject;
-    if (old == obj)
+    if (old == apObject)
         return self;
-    if (obj)
-        _InterlockedIncrement(&obj->ref.m_uiRefCount);
-    self->m_pObject = obj;
+    if (apObject)
+        _InterlockedIncrement(&apObject->ref.m_uiRefCount);
+    self->m_pObject = apObject;
     if (!old)
         return self;
     Ref3b0* r = &old->ref;
@@ -1667,9 +1667,9 @@ const void* BGSTypedItem<BGSAIWorldLocationPrimitive, BGSAIWorldLocation>::QType
 }   // namespace ns_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_QType
 
 // @f4 0x14000b080  gamebryo/corelibs/nimain/NiMatrix3.h:217
-void* NiMatrix3_QXMCol(__m128* src, void* dest, uint32_t idx)
+void* NiMatrix3_QXMCol(__m128* src, void* dest, uint32_t auiIndex)
 {
-    __m128 v = src[idx];
+    __m128 v = src[auiIndex];
     _mm_store_ps((float*)dest, v);
     return dest;
 }
@@ -1688,14 +1688,14 @@ struct RefObj_b0b0 {
     volatile long m_uiRefCount;
 };
 
-void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* obj)
+void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* apObject)
 {
-    if (!obj)
+    if (!apObject)
         return;
-    long n = _InterlockedExchangeAdd(&obj->m_uiRefCount, -1) - 1;
+    long n = _InterlockedExchangeAdd(&apObject->m_uiRefCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
-    obj->DeleteThis();
+    apObject->DeleteThis();
 }
 
 // @f4 0x14000b0e0  gamebryo/corelibs/nimain/nismartpointer.h:82
@@ -1710,11 +1710,11 @@ struct Holder_b0e0 {
     RefObj_b0e0 ref;
 };
 
-void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* holder)
+void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* apObject)
 {
-    if (!holder)
+    if (!apObject)
         return;
-    RefObj_b0e0* ref = &holder->ref;
+    RefObj_b0e0* ref = &apObject->ref;
     long n = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
@@ -1724,7 +1724,7 @@ void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* holder)
 // @f4 0x14000b110  bsmain/BSPointerHandle.h:203
 // BSUntypedPointerHandle_21_5_Set: OR two masks and store to the out dword.
 // src: reasoned â€” register operands show a plain int-or combine.
-void BSUntypedPointerHandle_21_5_Set(layout::BSUntypedPointerHandle* out, int a, int b) { out->iBits = a | b; }
+void BSUntypedPointerHandle_21_5_Set(layout::BSUntypedPointerHandle* out, int aiIndex, int aiAge) { out->iBits = aiIndex | aiAge; }
 
 // @f4 0x14000b120  bsmain/BSPointerHandle.h:196
 namespace ns_BSUntypedPointerHandle_21_5_SetBitwiseNull {
@@ -1771,9 +1771,9 @@ void NiTransform_SetTranslateScale(VectorHolder* holder, const __m128* aXM)
 
 // @f4 0x14000b170  gamebryo/corelibs/nimain/NiMatrix3.h:224
 // Stores the vector at index.
-void NiMatrix3_SetXMCol(__m128* vectors, uint32_t index, const __m128& value)
+void NiMatrix3_SetXMCol(__m128* vectors, uint32_t auiIndex, const __m128& arRow)
 {
-    vectors[index] = value;
+    vectors[auiIndex] = arRow;
 }
 
 // @f4 0x14000b180  gamebryo/corelibs/nimain/NiPoint4.h:87
@@ -1980,12 +1980,12 @@ struct CountedEntry {
     uint64_t field_8;
 };
 
-extern CountedEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Walks the table backwards from its end, releasing each object reference.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationPrimitive() {
     int index = 0x1fffff;
-    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         --cursor;
         NiRefObject* object = cursor->object;

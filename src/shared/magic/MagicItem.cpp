@@ -1754,13 +1754,13 @@ bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
 }
 
 // @f4 0x140078a30  shared/magic/MagicItem.cpp:676
-bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
+bool MagicItem_HasEffect_EffectArchetypes(void* self, int aeID) {
     uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
         void* e = (*(void** *)&((fields::MagicItem *)self)->listOfEffects_pBuffer)[i];
         if (e) {
             void* obj = *(void**)((char*)e + 0x10);
-            if (*(int*)((char*)obj + 0xd0) == id) return true;
+            if (*(int*)((char*)obj + 0xd0) == aeID) return true;
         }
     }
     return false;
@@ -2485,9 +2485,9 @@ void MagicItem_LoadChunkDataPostProcess()
 
 // @f4 0x1400794f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* MagicItem_lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* MagicItem_lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2691,7 +2691,7 @@ BSContainer::ForEachResult BSTArray<EffectItem*, BSTArrayHeapAllocator>::ForEach
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636 {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x1400799f0
 // src: reasoned name
 
 extern "C" {
@@ -3383,18 +3383,18 @@ struct CountedPointer
 {
     CountedObject* pPtr;
 
-    CountedPointer* BSTSmartPointer_operator_assign_QueuedFile(CountedObject* object);
+    CountedPointer* BSTSmartPointer_operator_assign_QueuedFile(CountedObject* apRhs);
 };
 
 // Points at object, adjusting both reference counts; returns this.
-CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(CountedObject* object)
+CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(CountedObject* apRhs)
 {
     CountedObject* old = pPtr;
-    if (object != old)
+    if (apRhs != old)
     {
-        if (object)
-            _InterlockedIncrement(&object->iRefCount);
-        pPtr = object;
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->iRefCount);
+        pPtr = apRhs;
         if (old && _InterlockedDecrement(&old->iRefCount) == 0)
             delete old;
     }
@@ -3414,14 +3414,14 @@ struct RefPointerSlot
     RefObject* pPtr;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerSlot* self, RefObject* next)
+RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerSlot* self, RefObject* apRhs)
 {
     RefObject* previous = self->pPtr;
-    if (next != previous)
+    if (apRhs != previous)
     {
-        if (next != NULL)
-            _InterlockedIncrement(&next->iRefCount);
-        self->pPtr = next;
+        if (apRhs != NULL)
+            _InterlockedIncrement(&apRhs->iRefCount);
+        self->pPtr = apRhs;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->iRefCount) == 0)
@@ -4190,9 +4190,9 @@ bool FindEqualsFunctor::MatchCondition(__int64 apItem)
 }   // namespace ns_FindEqualsFunctor_MatchCondition
 
 // @f4 0x14007b410  shared/magic/MagicItem.cpp:119
-bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
-    if (other) {
-        void* p = *&((fields::EffectItem *)other)->pEffectSetting;
+bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* apItem) {
+    if (apItem) {
+        void* p = *&((fields::EffectItem *)apItem)->pEffectSetting;
         int v;
         if (p) v = *(int*)((char*)p + 0xf4);
         else v = 5;
@@ -4434,10 +4434,10 @@ struct B5Obj {
     virtual void release(int arg);
 };
 
-void BSTSmartPointerGamebryoRefCount_Release(B5Obj* self)
+void BSTSmartPointerGamebryoRefCount_Release(B5Obj* apPtr)
 {
-    if (self && _InterlockedDecrement((long*)&self->iRefCount) == 0)
-        self->release(1);
+    if (apPtr && _InterlockedDecrement((long*)&apPtr->iRefCount) == 0)
+        apPtr->release(1);
 }
 
 // @f4 0x14007b5d0  bscore/BSTArray.inl:1146

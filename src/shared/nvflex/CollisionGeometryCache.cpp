@@ -793,15 +793,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {
@@ -1390,20 +1390,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_CollisionGeometryCache(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1420,11 +1420,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CollisionGeometryCache(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ShapeRef(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ShapeRef(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -1490,11 +1490,11 @@ inline BSTScatterTableEntry_hknpBodyId_unsigned_int* Find(BSTScatterTableKernel*
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_hknpBodyId_unsigned_int* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_hknpBodyId_unsigned_int* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_hknpBodyId_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_hknpBodyId_unsigned_int* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1505,11 +1505,11 @@ bool BSTScatterTableKernel_SetAt_hknpBodyId_NoOpPreviousValueFunctor(BSTScatterT
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_hknpBodyId_unsigned_int* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint(table, entries);
+                BSTScatterTableEntry_hknpBodyId_unsigned_int* freeEntry = BSTScatterTableKernel_GetNewEntry_hknpBodyId_uint(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_hknpBodyId_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_hknpBodyId_unsigned_int* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -2237,15 +2237,15 @@ void* std_forward_double_CollisionGeometryCache(void* _Arg) { return _Arg; }
 
 // @f4 0x140259940  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_std_List_node_std_pair_double_double_void(void* self) { return self; }
+void* std_forward_std_List_node_std_pair_double_double_void(void* _Arg) { return _Arg; }
 
 // @f4 0x140259950  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_std_Tree_node_std_pair_char_double_void(void* self) { return self; }
+void* std_forward_std_Tree_node_std_pair_char_double_void(void* _Arg) { return _Arg; }
 
 // @f4 0x140259960  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_std_Tree_node_std_pair_char_std_pair_long_double_void(void* self) { return self; }
+void* std_forward_std_Tree_node_std_pair_char_std_pair_long_double_void(void* _Arg) { return _Arg; }
 
 // @f4 0x140259970  VC/type_traits:1775
 namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache {
@@ -2256,20 +2256,20 @@ void *std_forward_std_pair_char_double_CollisionGeometryCache(void *_Arg)
 }   // namespace ns_std_forward_std_pair_char_double_CollisionGeometryCache
 
 // @f4 0x140259980  VC/type_traits:1775
-void *std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache(void *self)
+void *std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache(void *_Arg)
 {
-    return self;
+    return _Arg;
 }
 
 // @f4 0x140259990  VC/type_traits:1775
-void *std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache(void *self)
+void *std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache(void *_Arg)
 {
-    return self;
+    return _Arg;
 }
 
 // @f4 0x1402599a0  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_2(void* self) { return self; }
+void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_2(void* _Arg) { return _Arg; }
 
 // @f4 0x1402599b0  VC/type_traits:1775
 namespace ns_std_forward_char {
@@ -2279,15 +2279,15 @@ void* std_forward_char(void* _Arg) { return _Arg; }
 
 // @f4 0x1402599c0  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_long(void* self) { return self; }
+void* std_forward_long(void* _Arg) { return _Arg; }
 
 // @f4 0x1402599d0  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_double_CollisionGeometryCache_2(void* self) { return self; }
+void* std_forward_double_CollisionGeometryCache_2(void* _Arg) { return _Arg; }
 
 // @f4 0x1402599e0  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_std_pair_long_double(void* self) { return self; }
+void* std_forward_std_pair_long_double(void* _Arg) { return _Arg; }
 
 // @f4 0x1402599f0  VC/type_traits:1775
 namespace ns_std_forward_std_pair_double_double {
@@ -2297,15 +2297,15 @@ void* std_forward_std_pair_double_double(void* _Arg) { return _Arg; }
 
 // @f4 0x140259a00  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_std_pair_char_double_CollisionGeometryCache_2(void* self) { return self; }
+void* std_forward_std_pair_char_double_CollisionGeometryCache_2(void* _Arg) { return _Arg; }
 
 // @f4 0x140259a10  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2(void* self) { return self; }
+void* std_forward_std_pair_char_std_pair_long_double_CollisionGeometryCache_2(void* _Arg) { return _Arg; }
 
 // @f4 0x140259a20  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_3(void* self) { return self; }
+void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_3(void* _Arg) { return _Arg; }
 
 // @f4 0x140259a30  VC/type_traits:1775
 namespace ns_std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCache_4 {
@@ -2315,7 +2315,7 @@ void* std_forward_Tree_iterator_Tree_val_Tree_simple_types_CollisionGeometryCach
 
 // @f4 0x140259a40  VC/type_traits:1775
 // Returns the object itself.
-void* std_forward_bool(void* self) { return self; }
+void* std_forward_bool(void* _Arg) { return _Arg; }
 
 // @f4 0x140259a50  Havok/common/base/memory/router/hkMemoryRouter.h:372
 namespace ns_hkAllocateStack_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant {
@@ -3205,9 +3205,9 @@ TreeIterator& TreeIterator::operator--()
 
 // @f4 0x14025afa0  VC/xstddef:179
 // Comparator: true when the first 64-bit key is below the second (unsigned). The first argument is not read.
-bool std_less_char_operator_call(void* a_unused, const unsigned __int64& a_left, const unsigned __int64& a_right)
+bool std_less_char_operator_call(void* a_unused, const unsigned __int64& _Left, const unsigned __int64& _Right)
 {
-	return a_left < a_right;
+	return _Left < _Right;
 }
 
 // @f4 0x14025afb0  bscore/BSTScatterTable.h:128
@@ -4304,20 +4304,20 @@ inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatt
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_FlexTriangleMesh_NVFlex_CollisionGeometryCache_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;
@@ -4342,20 +4342,20 @@ namespace ns_BSTScatterTableKernel_SetAt_CollisionGeometryCache_2 {
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_CollisionGeometryCache_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_ShapeRef(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_ShapeRef(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4396,20 +4396,20 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_hknpBodyId_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* apTable, uint32_t auiHashValue, const SetEntry* apEntry)
 {
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+    SetEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
     if (!phead->next) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->next = table->chainEnd;
         --table->freeCount;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    SetEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    SetEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->next = phead->next;
@@ -4936,9 +4936,9 @@ extern "C" void std_Tree_Lrotate_long(std__Tree* self, std__Tree_node_std_pair_c
 }   // namespace ns_std_Tree_Lrotate_long
 
 // @f4 0x14025d230  VC/list:1156
-unsigned __int64* std_list_Make_iter(const void* context, unsigned __int64* destination, unsigned __int64 value)
+unsigned __int64* std_list_Make_iter(const void* context, unsigned __int64* destination, unsigned __int64 _Where)
 {
-    *destination = value;
+    *destination = _Where;
     return destination;
 }
 
@@ -5062,9 +5062,9 @@ uint64_t std_Tree_unchecked_const_iterator_Mynode_long(Owner* p) { return p->_Pt
 }   // namespace ns_std_Tree_unchecked_const_iterator_Mynode_long
 
 // @f4 0x14025d310  VC/list:546
-char* std_List_val_std_List_simple_types_std_pair_double_double_Myval(char* block)
+char* std_List_val_std_List_simple_types_std_pair_double_double_Myval(char* _Pnode)
 {
-    return block + 16;
+    return _Pnode + 16;
 }
 
 // @f4 0x14025d320  VC/xtree:607
@@ -5099,7 +5099,7 @@ void* std_Tree_val_Myval_char(UnkObject* _Pnode) {
 
 // @f4 0x14025d340  VC/list:536
 // Returns the object itself.
-void* std_List_val_std_List_simple_types_std_pair_double_double_Nextnode(void* self) { return self; }
+void* std_List_val_std_List_simple_types_std_pair_double_double_Nextnode(void* _Pnode) { return _Pnode; }
 
 // @f4 0x14025d350  VC/xtree:597
 namespace ns_std_Tree_val_std_Tree_simple_types_std_pair_char_double_Parent {

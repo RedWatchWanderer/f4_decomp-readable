@@ -79,10 +79,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorMelee_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorMelee_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -96,25 +96,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorMelee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool CombatBehaviorMelee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::CombatBehaviorMelee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::CombatBehaviorMelee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x141164730  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorMelee_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorMelee_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1323,12 +1323,12 @@ public:
     void* ptr3;
 };
 
-void* CombatBehaviorMelee_lambda_6c9e92a3_ctor(void* rcx, void* rdx, void* r8, void* r9)
+void* CombatBehaviorMelee_lambda_6c9e92a3_ctor(void* rcx, void* _Spattacker, void* _PcombatGroup, void* _This)
 {
     StandIn* obj = static_cast<StandIn*>(rcx);
-    obj->ptr1 = rdx;
-    obj->ptr2 = r8;
-    obj->ptr3 = r9;
+    obj->ptr1 = _Spattacker;
+    obj->ptr2 = _PcombatGroup;
+    obj->ptr3 = _This;
     return rcx;
 }
 
@@ -4714,11 +4714,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack(CombatPtr* arObjectPtr, void* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
-    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, owner->pPointer);
-    CombatBehaviorAttack_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, arObjectPtr->pPointer);
+    CombatBehaviorAttack_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack
@@ -5170,7 +5170,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_LoadGame(void*
 
 // @f4 0x14116c670  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee {
-// addr: 0x140886780
+// addr: 0x14116c670
 // src: reasoned name
 
 extern "C" {
@@ -5916,12 +5916,10 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMelee()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMelee
 
 // @f4 0x142beca70
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

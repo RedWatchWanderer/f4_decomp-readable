@@ -808,8 +808,8 @@ public:
     bool FindTangentOnPath(float parameter, NiPoint3& tangent) const;
     float FindMaximumSpeedAtParameter(float heading, float parameter, float distance, float acceleration,
                                       float maxTurnRate, float maxSpeed);
-    float FindMaximumSpeedAtDistanceAheadOfParameter(float parameter, float distance, float acceleration,
-                                                     float maxTurnRate, float maxSpeed);
+    float FindMaximumSpeedAtDistanceAheadOfParameter(float aParameterC, float aParameterDistanceC, float aCurrentRotSpeedC,
+                                                     float aRotationAccelerationC, float aMaxRotationSpeedC);
 
 
     bool FindPointOnPath(float parameter, float distance, bool forward, float& parameterOut,
@@ -837,16 +837,16 @@ private:
 };
 
 // src: PC_PDB_2019 0x14249f590
-float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float parameter, float aParameterDistanceC,
+float BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter(float aParameterC, float aParameterDistanceC,
                                                                    float aCurrentRotSpeedC, float aRotationAccelerationC,
                                                                    float aMaxRotationSpeedC)
 {
     float speed = FLT_MAX;
-    float fforwardParameter = parameter;
+    float fforwardParameter = aParameterC;
     NiPoint3A currentTangent;
     NiPoint3A pointUnused;
-    if (FindPointOnPath(parameter, aParameterDistanceC, true, fforwardParameter, pointUnused, 1.0f) &&
-        FindTangentOnPath(parameter, currentTangent) && !currentTangent.IsZeroXY()) {
+    if (FindPointOnPath(aParameterC, aParameterDistanceC, true, fforwardParameter, pointUnused, 1.0f) &&
+        FindTangentOnPath(aParameterC, currentTangent) && !currentTangent.IsZeroXY()) {
         speed = FindMaximumSpeedAtParameter(currentTangent.GetZAngleFromVector(), fforwardParameter, aParameterDistanceC, aCurrentRotSpeedC,
                                             aRotationAccelerationC, aMaxRotationSpeedC);
     }
@@ -944,14 +944,14 @@ struct BSPathingSolution
 typedef bool (*CurveTest)(void*, const NiPoint3&, const NiPoint3&, NiPoint3&, float&, float&);
 void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline*, CurveTest, void*, float, unsigned, float&, NiPoint3&, float&);
 
-void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path, CurveTest arFunctor, NiPoint3& arPoint, float start,
+void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path, CurveTest arFunctor, NiPoint3& arPoint, float afMinParameter,
                    float& arfReturnParameter, NiPoint3& arReturnPoint)
 {
     unsigned inodeCount = path->CurrentPathingNodes_iSize;
-    unsigned initial = static_cast<unsigned>(start);
+    unsigned initial = static_cast<unsigned>(afMinParameter);
     if (initial + 1 < inodeCount) {
         unsigned key = initial;
-        float fstartParam = start - static_cast<float>(key);
+        float fstartParam = afMinParameter - static_cast<float>(key);
         float fsmallestParameter = 0.0f;
         NiPoint3 bestPoint = NiPoint3_INFINITY_POINT3;
         float fminDistance = FLT_MAX;
@@ -1009,19 +1009,19 @@ extern void BSPathingSpline_Interpolate(const BSPathingSpline *, float, NiPoint3
 typedef bool (*CurveTest)(void *, const NiPoint3 &, const NiPoint3 &, NiPoint3 &, float &, float &);
 
 void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline *path, CurveTest arFunctor, void *arPoint, float afStartParam,
-                   unsigned segments, float &arfReturnParameter, NiPoint3 &arReturnPoint, float &arfReturnDistance) {
+                   unsigned auiSubdivisions, float &arfReturnParameter, NiPoint3 &arReturnPoint, float &arfReturnDistance) {
     float fsmallestParameter = -1.0f;
     float fsmallestDistance = FLT_MAX;
     NiPoint3 closestPoint = path->c0;
-    if (segments < 1) segments = 1;
-    else if (segments > 1000) segments = 1000;
-    float fparamIncrement = 1.0f / segments;
+    if (auiSubdivisions < 1) auiSubdivisions = 1;
+    else if (auiSubdivisions > 1000) auiSubdivisions = 1000;
+    float fparamIncrement = 1.0f / auiSubdivisions;
     unsigned first = static_cast<unsigned>(afStartParam / fparamIncrement);
     NiPoint3 lastPoint;
     BSPathingSpline_Interpolate(path, afStartParam, lastPoint);
     float fnextParam = (first + 1.0f) * fparamIncrement;
     float fdeltaParam = fnextParam - afStartParam;
-    for (unsigned i = first; i < segments; ++i) {
+    for (unsigned i = first; i < auiSubdivisions; ++i) {
         NiPoint3 newPoint;
         path->evaluate(fnextParam, newPoint);
         NiPoint3 pointOnSegment = lastPoint;

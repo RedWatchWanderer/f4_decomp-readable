@@ -19,11 +19,15 @@ class MenuModeChangeEvent;
 class MenuModeCounterChangedEvent;
 class MenuOpenCloseEvent;
 class TutorialEvent;
+class UIMessage;
 struct UIMenuEntry;
 
 class UI : public BSTSingletonSDM<UI,BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver, public BSTEventSource<MenuOpenCloseEvent>, public BSTEventSource<MenuModeChangeEvent>, public BSTEventSource<MenuModeCounterChangedEvent>, public BSTEventSource<TutorialEvent>
 {
 public:
+#if defined(UI_SPECIAL_MEMBERS)
+    UI();   // opt-in
+#endif
     virtual ~UI();
     void PreShutdown_ForceCloseAllMenus();
     bool QMenuMode() const;
@@ -43,7 +47,7 @@ public:
     void EndRender();
     void BeginMenuStateChange();
     void EndMenuStateChange();
-    void RegisterMenu(const char *, void *, void *);
+    void RegisterMenu(const char *, IMenu *(*)(const UIMessage &), void (*)());
     bool IsMenuRegistered(const BSFixedString &);
     void UpdateControllerType();
     void CloseAllMenus();

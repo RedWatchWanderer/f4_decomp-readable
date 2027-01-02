@@ -700,9 +700,9 @@ struct hkbParametricMotionGenerator
     void** m_generators_m_data;
 };
 
-void* hkbParametricMotionGenerator_getGenerator(hkbParametricMotionGenerator* holder, int index)
+void* hkbParametricMotionGenerator_getGenerator(hkbParametricMotionGenerator* holder, int generatorIdx)
 {
-    return holder->m_generators_m_data[index];
+    return holder->m_generators_m_data[generatorIdx];
 }
 
 // @f4 0x1419b1c60  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:334
@@ -1231,14 +1231,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbParametricMotionGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbParametricMotionGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419b26d0  Havok/common/base/container/array/hkarray.inl:583

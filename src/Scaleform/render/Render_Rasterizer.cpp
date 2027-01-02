@@ -552,23 +552,23 @@ struct Scaleform_Render_ArrayUnsafe
     size_t Size;
     Entry** Array;
 
-    void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize(size_t newSize);
+    void Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize(size_t size);
 };
 
-void Scaleform_Render_ArrayUnsafe::Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize(size_t newSize)
+void Scaleform_Render_ArrayUnsafe::Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize(size_t size)
 {
-    if (newSize > Size)
+    if (size > Size)
     {
-        const size_t bytes = newSize * sizeof(*Array);
+        const size_t bytes = size * sizeof(*Array);
         Entry** resized = static_cast<Entry**>(Scaleform_Render_LinearHeap_Alloc(pHeap, bytes));
         memset_2(resized, 0, bytes);
         if (Array && Size)
             memcpy_2(resized, Array, Size * sizeof(*Array));
         Array = resized;
-        Size = newSize;
+        Size = size;
         return;
     }
-    Size = newSize;
+    Size = size;
 }
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Scaleform_Render_Rasterizer_Cell_Resize
 

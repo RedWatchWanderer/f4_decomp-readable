@@ -164,7 +164,6 @@ class hknpUnaryAction : public hknpAction
 public:
 	hknpBodyId m_bodyId;
 };
-class hknpVehicleInstance;
 // ref: Havok vehicle default engine, the game's flow (hkpVehicleDefaultEngine::calcEngineInfo)
 
 void hknpVehicleDefaultEngine::calcEngineInfo(float deltaTime, hknpVehicleInstance const * vehicle, hknpVehicleDriverInput::FilteredDriverInputOutput const & filteredDriverInputInfo, hknpVehicleTransmission::TransmissionOutput const & transmissionInfo, hknpVehicleEngine::EngineOutput & engineOutput)

@@ -3856,7 +3856,7 @@ void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(Com
 // CombatPathRequestGeneric<...FindAttackLocation...> constructor.
 void CombatPathRequestGeneric_ctor_CombatBehaviorFindAttackLocation_3(void* request);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<...FindAttackLocation...>, CombatPathDestinationLocation> constructor.
+// Constructor.
 CombatPath* CombatPath::CombatPathT_ctor_CombatBehaviorFindAttackLocation_2()
 {
     CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this);
@@ -3906,7 +3906,7 @@ void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(LocalComba
 // CombatPathRequestGeneric<...> constructor.
 void CombatPathRequestGeneric_ctor_CombatBehaviorFindAttackLocation_3(void* request);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatPath>, ...FindAttackLocation..., CombatPathDestinationLocation> constructor.
+// Constructor.
 LocalCombatPath* LocalCombatPath::CombatPathT_ctor_CombatBehaviorFindAttackLocation_4()
 {
     CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(this);
@@ -6990,7 +6990,6 @@ CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
 // @f4 0x141111140  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatNavmeshSearchNode {
 struct SoundManager;
-struct SoundSource;
 
 struct NiPoint3
 {
@@ -7008,7 +7007,7 @@ struct NiPoint3
 
 struct CombatNavmeshSearchNode
 {
-    SoundSource* pNavMesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     uint32_t positionFlags;
     NiPoint3 Location;
@@ -7018,15 +7017,15 @@ struct CombatNavmeshSearchNode
     uint8_t ucGoalIndex;
     uint8_t Flags;
 
-    void CopyFrom(const CombatNavmeshSearchNode& settings)
+    void CopyFrom(const CombatNavmeshSearchNode& other)
     {
-        pNavMesh = settings.pNavMesh;
-        usTriangle = settings.usTriangle;
-        Location.CopyFrom(settings.Location);
-        fDistance = settings.fDistance;
-        usUserData = settings.usUserData;
-        ucGoalIndex = settings.ucGoalIndex;
-        Flags = settings.Flags;
+        pNavMesh = other.pNavMesh;
+        usTriangle = other.usTriangle;
+        Location.CopyFrom(other.Location);
+        fDistance = other.fDistance;
+        usUserData = other.usUserData;
+        ucGoalIndex = other.ucGoalIndex;
+        Flags = other.Flags;
     }
 };
 
@@ -8234,7 +8233,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardData(v
 
 // @f4 0x1411152b0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFindAttackLocation {
-// addr: 0x140886780
+// addr: 0x1411152b0
 // src: reasoned name
 
 extern "C" {

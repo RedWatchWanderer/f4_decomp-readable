@@ -946,7 +946,7 @@ struct CombatTargetSelectorFixed {
     CombatTargetSelectorFixed(void* o, void* arg3, int idx);
 };
 
-CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int idx)
+CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, void* apTarget, int aePriority)
 {
     int zero = 0;
     void** vt = &this->vftable;
@@ -957,7 +957,7 @@ CombatTargetSelectorFixed::CombatTargetSelectorFixed(void* apCombatController, v
     vt = &this->vftable;
     *vt = CombatTargetSelector_vftable;
     this->hTarget = zero;
-    this->ePriority = idx;
+    this->ePriority = aePriority;
     this->Flags = 1;
     CombatController_AddTargetSelector(this->pCombatController, this);
     int initialValue;
@@ -3148,12 +3148,10 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTargetSelector
 
 // @f4 0x142beadf0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

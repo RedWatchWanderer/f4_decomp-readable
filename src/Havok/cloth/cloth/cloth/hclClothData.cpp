@@ -120,15 +120,15 @@ struct hclClothData
     char pad[0x58];
     hclClothState** m_clothStateDatas_m_data;   // 0x58
     int m_clothStateDatas_m_size;                   // 0x60
-    int findClothState(void* ctx);
+    int findClothState(void* stateName);
 };
 
 int hkString_strCasecmp(void* ctx, uint64_t value);
 
-int hclClothData::findClothState(void* ctx)
+int hclClothData::findClothState(void* stateName)
 {
     for (int i = 0; i < m_clothStateDatas_m_size; ++i) {
-        if (!hkString_strCasecmp(ctx, m_clothStateDatas_m_data[i]->m_name & ~1ull))
+        if (!hkString_strCasecmp(stateName, m_clothStateDatas_m_data[i]->m_name & ~1ull))
             return i;
     }
     return -1;

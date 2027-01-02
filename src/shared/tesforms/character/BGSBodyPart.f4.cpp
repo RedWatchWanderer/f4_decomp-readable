@@ -161,7 +161,7 @@ extern BSFixedString FixedStrings_strHitReactionZChainTwist;
 
 struct BGSBodyPart
 {
-    bool BGSBodyPart_Load(TESFile* file);
+    bool BGSBodyPart_Load(TESFile* apFile);
 
     BSFixedString NodeName;      // +0x00
     BSFixedString TargetName;    // +0x08
@@ -182,184 +182,184 @@ struct BGSBodyPart
     uint64_t      pMeatCollarTextureSet;
 };
 
-bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
+bool BGSBodyPart::BGSBodyPart_Load(TESFile* apFile)
 {
-    if (!file)
+    if (!apFile)
         return false;
 
-    if (TESFile_GetTESChunk(file) == BPTN_ID)
+    if (TESFile_GetTESChunk(apFile) == BPTN_ID)
     {
-        BGSLocalizedString_LoadChunk(&PartName, file);
-        if (!TESFile_NextChunk(file))
+        BGSLocalizedString_LoadChunk(&PartName, apFile);
+        if (!TESFile_NextChunk(apFile))
             return false;
     }
-    if (TESFile_GetTESChunk(file) == PNAM_ID)
+    if (TESFile_GetTESChunk(apFile) == PNAM_ID)
     {
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             return false;
     }
-    if (TESFile_GetTESChunk(file) != BPNN_ID)
+    if (TESFile_GetTESChunk(apFile) != BPNN_ID)
         return false;
 
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
         char* cbuffer = buffer.pPtr;
-        TESFile_GetChunkData_char(file, cbuffer);
+        TESFile_GetChunkData_char(apFile, cbuffer);
         BSFixedString_operator_assign_2(&NodeName, BSFixedString(cbuffer));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
-    if (!TESFile_NextChunk(file))
+    if (!TESFile_NextChunk(apFile))
         return false;
-    if (TESFile_GetTESChunk(file) != BPNT_ID)
+    if (TESFile_GetTESChunk(apFile) != BPNT_ID)
         return false;
 
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
         char* cbuffer = buffer.pPtr;
-        TESFile_GetChunkData_char(file, cbuffer);
+        TESFile_GetChunkData_char(apFile, cbuffer);
         BSFixedString_operator_assign_2(&TargetName, BSFixedString(cbuffer));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
-    if (!TESFile_NextChunk(file))
+    if (!TESFile_NextChunk(apFile))
         return false;
-    if (TESFile_GetTESChunk(file) == BPNI_ID)
+    if (TESFile_GetTESChunk(apFile) == BPNI_ID)
     {
-        if (!TESFile_NextChunk(file))
+        if (!TESFile_NextChunk(apFile))
             return false;
     }
-    if (TESFile_GetTESChunk(file) != BPND_ID)
+    if (TESFile_GetTESChunk(apFile) != BPND_ID)
         return false;
 
-    if (file->m_currentform_sFormVersion < 0x4e)
+    if (apFile->m_currentform_sFormVersion < 0x4e)
     {
         OLD_PART_DATA koldData;
-        TESFile_GetChunkDataStructStream_OLD_PART_DATA(file, &koldData);
+        TESFile_GetChunkDataStructStream_OLD_PART_DATA(apFile, &koldData);
         OLD_PART_DATA_CopyTo(&koldData, Data);
     }
     else
     {
-        TESFile_GetChunkDataStructStream_PART_DATA(file, Data);
+        TESFile_GetChunkDataStructStream_PART_DATA(apFile, Data);
     }
 
-    if (!TESFile_NextChunk(file))
+    if (!TESFile_NextChunk(apFile))
         return false;
-    if (TESFile_GetTESChunk(file) != NAM1_ID)
+    if (TESFile_GetTESChunk(apFile) != NAM1_ID)
         return false;
 
-    if (file->m_actualChunkSize)
+    if (apFile->m_actualChunkSize)
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
         char* cbuffer = buffer.pPtr;
-        TESFile_GetChunkData_char(file, cbuffer);
+        TESFile_GetChunkData_char(apFile, cbuffer);
         ExplosionSpecialDebris.SetModel(cbuffer);
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
-    if (file->m_currentform_sFormVersion < 3)
+    if (apFile->m_currentform_sFormVersion < 3)
     {
-        if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM2_ID)
-            return file->m_currentform_sFormVersion < 2;
-        if (file->m_actualChunkSize)
+        if (!TESFile_NextChunk(apFile) || TESFile_GetTESChunk(apFile) != NAM2_ID)
+            return apFile->m_currentform_sFormVersion < 2;
+        if (apFile->m_actualChunkSize)
         {
             AutoScrapBuffer buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
-            TESFile_GetChunkData_char(file, buffer.pPtr);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+            TESFile_GetChunkData_char(apFile, buffer.pPtr);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
-        if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM3_ID)
-            return file->m_currentform_sFormVersion < 2;
-        if (file->m_actualChunkSize)
+        if (!TESFile_NextChunk(apFile) || TESFile_GetTESChunk(apFile) != NAM3_ID)
+            return apFile->m_currentform_sFormVersion < 2;
+        if (apFile->m_actualChunkSize)
         {
             AutoScrapBuffer buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
-            TESFile_GetChunkData_char(file, buffer.pPtr);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+            TESFile_GetChunkData_char(apFile, buffer.pPtr);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
     }
 
-    if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM4_ID)
-        return file->m_currentform_sFormVersion < 2;
+    if (!TESFile_NextChunk(apFile) || TESFile_GetTESChunk(apFile) != NAM4_ID)
+        return apFile->m_currentform_sFormVersion < 2;
 
-    if (file->m_actualChunkSize)
+    if (apFile->m_actualChunkSize)
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
         char* cbuffer = buffer.pPtr;
-        TESFile_GetChunkData_char(file, cbuffer);
+        TESFile_GetChunkData_char(apFile, cbuffer);
         BSFixedString_operator_assign_2(&GoreObjectName, BSFixedString(cbuffer));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
-    if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM5_ID)
+    if (!TESFile_NextChunk(apFile) || TESFile_GetTESChunk(apFile) != NAM5_ID)
         return true;
 
-    if (file->m_actualChunkSize != 0)
-        TESModel_LoadModelChildDataChunk(&ExplosionSpecialDebris, file);
+    if (apFile->m_actualChunkSize != 0)
+        TESModel_LoadModelChildDataChunk(&ExplosionSpecialDebris, apFile);
 
-    if (file->m_currentform_sFormVersion < 0x2a)
+    if (apFile->m_currentform_sFormVersion < 0x2a)
         return true;
 
     char cbuffer[0x104];
     char tempName[0x104];
 
-    if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == ENAM_ID)
+    if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == ENAM_ID)
     {
-        TESFile_GetChunkData_char(file, cbuffer);
+        TESFile_GetChunkData_char(apFile, cbuffer);
         BSFixedString_operator_assign_2(&unk18, BSFixedString(cbuffer));
     }
-    if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == FNAM_ID)
+    if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == FNAM_ID)
     {
-        TESFile_GetChunkData_char(file, cbuffer);
+        TESFile_GetChunkData_char(apFile, cbuffer);
         BSFixedString_operator_assign_2(&RuntimeHitReactionData_ChainEnd, BSFixedString(cbuffer));
     }
-    if (TESFile_NextChunk(file))
+    if (TESFile_NextChunk(apFile))
     {
-        if (TESFile_GetTESChunk(file) == BNAM_ID)
+        if (TESFile_GetTESChunk(apFile) == BNAM_ID)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_uint(file, &value, 4);
+            TESFile_GetChunkData_uint(apFile, &value, 4);
             pDismemberBlood = value;
-            TESFile_NextChunk(file);
+            TESFile_NextChunk(apFile);
         }
-        if (TESFile_GetTESChunk(file) == INAM_ID)
+        if (TESFile_GetTESChunk(apFile) == INAM_ID)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_uint(file, &value, 4);
+            TESFile_GetChunkData_uint(apFile, &value, 4);
             pBloodImpactMaterial = value;
-            TESFile_NextChunk(file);
+            TESFile_NextChunk(apFile);
         }
-        if (TESFile_GetTESChunk(file) == JNAM_ID)
+        if (TESFile_GetTESChunk(apFile) == JNAM_ID)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_uint(file, &value, 4);
+            TESFile_GetChunkData_uint(apFile, &value, 4);
             pOnCrippleBloodImpactMaterial = value;
-            TESFile_NextChunk(file);
+            TESFile_NextChunk(apFile);
         }
-        if (TESFile_GetTESChunk(file) == CNAM_ID)
+        if (TESFile_GetTESChunk(apFile) == CNAM_ID)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_uint(file, &value, 4);
+            TESFile_GetChunkData_uint(apFile, &value, 4);
             pMeatCapTextureSet = value;
-            TESFile_NextChunk(file);
+            TESFile_NextChunk(apFile);
         }
-        if (TESFile_GetTESChunk(file) == NAM2_ID)
+        if (TESFile_GetTESChunk(apFile) == NAM2_ID)
         {
             uint32_t value = 0;
-            TESFile_GetChunkData_uint(file, &value, 4);
+            TESFile_GetChunkData_uint(apFile, &value, 4);
             pMeatCollarTextureSet = value;
-            TESFile_NextChunk(file);
+            TESFile_NextChunk(apFile);
         }
     }
 
-    if (TESFile_GetTESChunk(file) != DNAM_ID)
+    if (TESFile_GetTESChunk(apFile) != DNAM_ID)
         return true;
 
-    TESFile_GetChunkData_char(file, cbuffer);
+    TESFile_GetChunkData_char(apFile, cbuffer);
     BSFixedString_operator_assign_2(&HitReactionVariablePrefix, BSFixedString(cbuffer));
     if (BSFixedString_QLength(&HitReactionVariablePrefix) != 0)
     {

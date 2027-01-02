@@ -157,16 +157,16 @@ struct Task
     void* pSourceNode;                    // 0x38
 };
 
-Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const Scaleform::Render::SortKey* ref)
+Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* node, const Scaleform::Render::SortKey* key)
 {
     self->pNextPattern = 0;
     self->pChain = 0;
     self->count = 0;
-    self->Key_pImpl = ref->pImpl;
-    self->Key_Data = ref->Data;
+    self->Key_pImpl = key->pImpl;
+    self->Key_Data = key->Data;
     self->Key_pImpl->AddRef(self->Key_Data);
     self->pBundle = 0;
-    self->pSourceNode = owner;
+    self->pSourceNode = node;
     self->Removed = false;
     return self;
 }
@@ -180,11 +180,11 @@ public:
 
 layout::Render_SortKey* Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(layout::Render_SortKey* self, layout::Render_SortKey* src)
 {
-    layout::Render_SortKeyInterface* value1 = src->pImpl;
-    self->pImpl = value1;
+    layout::Render_SortKeyInterface* impl = src->pImpl;
+    self->pImpl = impl;
     const uint64_t value3 = reinterpret_cast<uint64_t>(src->Data);
     self->Data = reinterpret_cast<void*>(value3);
-    reinterpret_cast<DispatchInterface_1a*>(value1)->AddRef(value3);
+    reinterpret_cast<DispatchInterface_1a*>(impl)->AddRef(value3);
     return self;
 }
 
@@ -791,18 +791,18 @@ struct DirtyList
     uint8_t unk00[0xb8];
     Scaleform::Render::TreeCacheNode* pUpdateList;
 
-    void Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* node, uint32_t changes);
+    void Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* pnode, uint32_t flags);
 };
 
 // Marks the node with the given change bits; the first time, it is also linked into the dirty list.
-void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* node, uint32_t changes)
+void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* pnode, uint32_t flags)
 {
-    if (!(node->UpdateFlags & 0x80000000)) {
-        changes |= 0x80000000;
-        node->pNextUpdate = pUpdateList;
-        pUpdateList = node;
+    if (!(pnode->UpdateFlags & 0x80000000)) {
+        flags |= 0x80000000;
+        pnode->pNextUpdate = pUpdateList;
+        pUpdateList = pnode;
     }
-    node->UpdateFlags |= changes;
+    pnode->UpdateFlags |= flags;
 }
 
 // @f4 0x14235f9d0  Scaleform/render/Render_Bundle.h:475
@@ -1503,21 +1503,21 @@ void Scaleform_Render_CacheEffectChain_UpdateEffects(void* self, Stream* stream,
 void Scaleform_Render_TreeCacheNode_updateEffectChain(Stream* stream, Scaleform::Render::BundleEntryRange* result);
 void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* result, uint16_t value);
 
-bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scaleform::Render::BundleEntryRange* result)
+bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scaleform::Render::BundleEntryRange* range)
 {
     uint16_t flags = stream->Flags;
     if ((flags & 3) != 1 && (flags & 0x40) == 0)
     {
-        result->end = 0;
-        result->begin = 0;
-        result->Length = 0;
+        range->end = 0;
+        range->begin = 0;
+        range->Length = 0;
         return false;
     }
 
     uint8_t* buffer = &stream->SorterShapeNode;
-    result->Length = 1;
-    result->end = buffer;
-    result->begin = buffer;
+    range->Length = 1;
+    range->end = buffer;
+    range->begin = buffer;
 
     void* unk38 = stream->Effects;
     stream->SorterShapeNode_Removed = 0;
@@ -1536,7 +1536,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scalefor
     if (mask != 0)
     {
         Scaleform_Render_CacheEffectChain_UpdateEffects(&stream->Effects, stream, mask);
-        Scaleform_Render_TreeCacheNode_updateEffectChain(stream, result);
+        Scaleform_Render_TreeCacheNode_updateEffectChain(stream, range);
         stream->UpdateFlags &= 0xff81ffff;
     }
     else if (unk38 != 0)
@@ -1545,7 +1545,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scalefor
         ((void (*)(void*))vtable[5])(unk38);
     }
 
-    Scaleform_Render_BundleEntryRange_StripChainsByDepth(result, stream->Depth);
+    Scaleform_Render_BundleEntryRange_StripChainsByDepth(range, stream->Depth);
     return true;
 }
 
@@ -1559,11 +1559,11 @@ struct PairAndCount
 };
 
 // Clears the record passed second; the first argument is not read.
-void Scaleform_Render_TreeCacheNode_GetPatternChain(void* a_unused, PairAndCount* a_record)
+void Scaleform_Render_TreeCacheNode_GetPatternChain(void* a_unused, PairAndCount* range)
 {
-	a_record->m_second = 0;
-	a_record->m_first = 0;
-	a_record->m_count = 0;
+	range->m_second = 0;
+	range->m_first = 0;
+	range->m_count = 0;
 }
 
 // @f4 0x142361250  Scaleform/render/Render_TreeCacheNode.cpp:80
@@ -2782,9 +2782,9 @@ bool SortKey::MatchSingleItemOverlap(SortKey* other)
 void Scaleform_Render_BundleEntryRangeMatcher_Match(void* first, void* second, const uint32_t* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Passes the value to 0x14081f940 by address.
-void Scaleform_Render_BundleEntryRangeMatcher_MergeMatchingChains(void* first, void* second, uint32_t value)
+void Scaleform_Render_BundleEntryRangeMatcher_MergeMatchingChains(void* first, void* other, uint32_t mergeDepth)
 {
-    Scaleform_Render_BundleEntryRangeMatcher_Match(first, second, &value);
+    Scaleform_Render_BundleEntryRangeMatcher_Match(first, other, &mergeDepth);
 }
 
 // @f4 0x142361f60  Scaleform/render/Render_TreeCacheNode.cpp:1284
@@ -3559,7 +3559,7 @@ __int64 printf_2(__int64, __int64, __int64, int);
 __int64 printf_2(__int64, __int64, int);
 __int64 printf_2(__int64, int, __int64, int);
 
-void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
+void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* pattern)
 {
     layout::Render_TreeCacheNode* sourceNode;
     __int64 ptr3;
@@ -3567,8 +3567,8 @@ void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
     __int64 ptr5;
     __int64 value2;
     layout::Render_TreeCacheNode* ptr6;
-    layout::Render_BundleEntry* ptr = obj->pFirst;
-    layout::Render_BundleEntry* value = obj->pLast;
+    layout::Render_BundleEntry* ptr = pattern->pFirst;
+    layout::Render_BundleEntry* value = pattern->pLast;
     unsigned int index = 0;
     if (ptr != 0) {
         do {
@@ -3590,7 +3590,7 @@ void Scaleform_Render_VerifyPattern(layout::Render_BundleEntryRange* obj)
                     ptr5 = ptr3 + 8;
                 } while (*(__int64*)(ptr3 + 8) != 0);
             }
-            if (ptr != obj->pLast) {
+            if (ptr != pattern->pLast) {
                 if (ptr->pNextPattern == 0) {
                     printf_2((__int64)"Frame %d: Null NextPattern after %p, count = %d\n", (int)(unsigned int)BundlePatternFrameId, reinterpret_cast<__int64>(ptr), (int)index);
                     ptr6 = sourceNode->pParent;
@@ -4737,9 +4737,9 @@ struct FlagsObject {
 };
 
 // Replaces the low flag bits while keeping the rest.
-void Scaleform_Render_TreeCacheNode_propagateMaskFlag(FlagsObject* self, uint16_t value)
+void Scaleform_Render_TreeCacheNode_propagateMaskFlag(FlagsObject* self, uint16_t partOfMask)
 {
-    self->Flags = (self->Flags & 0xffbf) | value;
+    self->Flags = (self->Flags & 0xffbf) | partOfMask;
 }
 
 // @f4 0x142364d20  Scaleform/render/Render_TreeCacheNode.cpp:1214

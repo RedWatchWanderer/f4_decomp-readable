@@ -48,10 +48,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* CombatBehaviorMagic_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* CombatBehaviorMagic_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -65,25 +65,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool CombatBehaviorMagic_lambda_3763db3e_operator_call(void **item);
+    bool CombatBehaviorMagic_lambda_3763db3e_operator_call(void **arEntry);
 };
 
-bool HolderStub::CombatBehaviorMagic_lambda_3763db3e_operator_call(void **item)
+bool HolderStub::CombatBehaviorMagic_lambda_3763db3e_operator_call(void **arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*arEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = item;
+        *this->slot = arEntry;
 
     return *this->slot == 0;
 }
 
 // @f4 0x14115e720  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* CombatBehaviorMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorMagic_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -2892,10 +2892,10 @@ void CombatBehaviorStack::Deallocate()
 int BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_e857d47e(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_5aee167e_lambda_a905c00a(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -5274,7 +5274,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_LoadGame(voi
 
 // @f4 0x141164230  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextMagic {
-// addr: 0x140886780
+// addr: 0x141164230
 // src: reasoned name
 
 extern "C" {
@@ -5948,12 +5948,12 @@ struct NiRefObject {
     long m_uiRefCount;
 };
 
-extern char BSTSingletonSDMBase_pinstanceS_Pathing;
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x2000000];
 
 // Walks the registration table backwards, releasing every live entry.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic() {
-    int i = 0x1fffff;
-    TableEntry* cursor = reinterpret_cast<TableEntry*>(&BSTSingletonSDMBase_pinstanceS_Pathing);
+    int i = (1 << 21) - 1;
+    TableEntry* cursor = reinterpret_cast<TableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + sizeof(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject));
     for (; i >= 0; --i) {
         TableEntry* entry = --cursor;
         NiRefObject* object = reinterpret_cast<NiRefObject*>(entry->obj);

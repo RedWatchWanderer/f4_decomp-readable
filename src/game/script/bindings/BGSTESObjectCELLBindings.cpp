@@ -139,8 +139,8 @@ struct VirtualObject {
   virtual bool RegisterObjectType(int value, const char *text);
 };
 
-void GameScript_BindTESObjectCELLTypeToScript(layout::BSTSmartPointer_IVirtualMachine* object) {
-  VirtualObject *nested = reinterpret_cast<VirtualObject*>(object->pPtr);
+void GameScript_BindTESObjectCELLTypeToScript(layout::BSTSmartPointer_IVirtualMachine* apVM) {
+  VirtualObject *nested = reinterpret_cast<VirtualObject*>(apVM->pPtr);
   nested->RegisterObjectType(0x3f, "Cell");
 }
 
@@ -592,20 +592,20 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+void BSScript_Internal_BindCObject_TESNPC_BGSTESObjectCELLBindings(PayloadLink** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
     int id = 0;
     ObjectTypeInfo* held = 0;
-    if ((*self)->payload) {
-        held = (*self)->payload;
+    if ((*apScriptObj)->payload) {
+        held = (*apScriptObj)->payload;
         _InterlockedIncrement(&held->references);
     }
 
     if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
         void* handle = akHandlePolicy->GetHandleForObject(0x2d, akCObj);
         if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, handle);
         }
     }
 
@@ -708,20 +708,20 @@ extern void BSScript_ObjectBindPolicy_BindObject(void* service, PayloadLink** ow
 
 // src: reasoned name. Resolves the payload held by the owner's link, validates it against
 // the owning object, and forwards the resolved handle to the service when it is accepted.
-void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(PayloadLink** self, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
+void BSScript_Internal_BindCObject_TESFaction_BGSTESObjectCELLBindings(PayloadLink** apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy,
                    IVirtualMachine* arVM)
 {
     int id = 0;
     ObjectTypeInfo* held = 0;
-    if ((*self)->payload) {
-        held = (*self)->payload;
+    if ((*apScriptObj)->payload) {
+        held = (*apScriptObj)->payload;
         _InterlockedIncrement(&held->references);
     }
 
     if (arVM->GetTypeIDForScriptObject(&held->sName, &id)) {
         void* handle = akHandlePolicy->GetHandleForObject(0xe, akCObj);
         if (akHandlePolicy->HandleIsType(id, handle) || handle == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), self, handle);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, handle);
         }
     }
 
@@ -2097,14 +2097,14 @@ bool NativeFunction6::BSScript_NativeFunction6_HasStub_TESObjectCELL()
 }   // namespace ns_BSScript_NativeFunction6_HasStub_TESObjectCELL
 
 // @f4 0x1413fa3a0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESObjectCELL_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESObjectCELL_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESObjectCELL_IsValid()
 {
     return vtable != 0;
 }

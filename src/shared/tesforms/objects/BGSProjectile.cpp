@@ -34,10 +34,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProjectile_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProjectile_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -51,25 +51,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProjectile_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProjectile_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1402f95e0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProjectile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProjectile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -193,10 +193,10 @@ struct BGSProjectileData {
     uint64_t stateForms[3];
     unsigned char ucTracerFrequency;
 
-    void BGSProjectileData_LoadFrom(ScrapStreamer* reader);
+    void BGSProjectileData_LoadFrom(ScrapStreamer* arStreamer);
 };
 
-void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* reader) {
+void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* arStreamer) {
     uint32_t headerFormID1 = 0;
     uint32_t uimuzzleFlashLight = 0;
     uint32_t uiexplosionType = 0;
@@ -208,31 +208,31 @@ void BGSProjectileData::BGSProjectileData_LoadFrom(ScrapStreamer* reader) {
     uint32_t uicollisionLayer = 0;
     uint32_t uivatsProjectile = 0;
 
-    reader->ReadBytes(&headerWords[0], 4);
-    reader->ReadBytes(&headerWords[1], 4);
-    reader->ReadBytes(&headerWords[2], 4);
-    reader->ReadBytes(&headerWords[3], 4);
-    reader->ReadBytes(&headerFormID1, 4);
-    reader->ReadBytes(&uimuzzleFlashLight, 4);
-    reader->ReadBytes(&typeWords[0], 4);
-    reader->ReadBytes(&typeWords[1], 4);
-    reader->ReadBytes(&uiexplosionType, 4);
-    reader->ReadBytes(&uiactiveSoundLoop, 4);
-    reader->ReadBytes(&attributeWords[0], 4);
-    reader->ReadBytes(&attributeWords[1], 4);
-    reader->ReadBytes(&attributeWords[2], 4);
-    reader->ReadBytes(&uicountdownSound, 4);
-    reader->ReadBytes(&uideactivateSound, 4);
-    reader->ReadBytes(&uidefaultWeaponSource, 4);
-    reader->ReadBytes(&stateWords[0], 4);
-    reader->ReadBytes(&stateWords[1], 4);
-    reader->ReadBytes(&stateWords[2], 4);
-    reader->ReadBytes(&stateWords[3], 4);
-    reader->ReadBytes(&uidecalData, 4);
-    reader->ReadBytes(&uicollisionLayer, 4);
-    reader->ReadBytes(&ucTracerFrequency, 1);
-    if (reader->usVersion >= 64)
-        reader->ReadBytes(&uivatsProjectile, 4);
+    arStreamer->ReadBytes(&headerWords[0], 4);
+    arStreamer->ReadBytes(&headerWords[1], 4);
+    arStreamer->ReadBytes(&headerWords[2], 4);
+    arStreamer->ReadBytes(&headerWords[3], 4);
+    arStreamer->ReadBytes(&headerFormID1, 4);
+    arStreamer->ReadBytes(&uimuzzleFlashLight, 4);
+    arStreamer->ReadBytes(&typeWords[0], 4);
+    arStreamer->ReadBytes(&typeWords[1], 4);
+    arStreamer->ReadBytes(&uiexplosionType, 4);
+    arStreamer->ReadBytes(&uiactiveSoundLoop, 4);
+    arStreamer->ReadBytes(&attributeWords[0], 4);
+    arStreamer->ReadBytes(&attributeWords[1], 4);
+    arStreamer->ReadBytes(&attributeWords[2], 4);
+    arStreamer->ReadBytes(&uicountdownSound, 4);
+    arStreamer->ReadBytes(&uideactivateSound, 4);
+    arStreamer->ReadBytes(&uidefaultWeaponSource, 4);
+    arStreamer->ReadBytes(&stateWords[0], 4);
+    arStreamer->ReadBytes(&stateWords[1], 4);
+    arStreamer->ReadBytes(&stateWords[2], 4);
+    arStreamer->ReadBytes(&stateWords[3], 4);
+    arStreamer->ReadBytes(&uidecalData, 4);
+    arStreamer->ReadBytes(&uicollisionLayer, 4);
+    arStreamer->ReadBytes(&ucTracerFrequency, 1);
+    if (arStreamer->usVersion >= 64)
+        arStreamer->ReadBytes(&uivatsProjectile, 4);
 
     headerForms[0] = headerFormID1;
     headerForms[1] = uimuzzleFlashLight;
@@ -1253,18 +1253,18 @@ bool BGSProjectile::CollidesWithSmallTransparentLayer() const {
 // Reasoned: sets or clears flag bits in the word at 0xc0.
 struct BGSProjectile_SetFlag_Object
 {
-    void BGSProjectile_SetFlag(uint32_t mask, bool on);
+    void BGSProjectile_SetFlag(uint32_t aeFlag, bool abValue);
 
     uint8_t  unk00[0xc0];
     uint32_t Data_iFlags; // 0xc0
 };
 
-void BGSProjectile_SetFlag_Object::BGSProjectile_SetFlag(uint32_t mask, bool on)
+void BGSProjectile_SetFlag_Object::BGSProjectile_SetFlag(uint32_t aeFlag, bool abValue)
 {
-    if (on)
-        Data_iFlags |= mask;
+    if (abValue)
+        Data_iFlags |= aeFlag;
     else
-        Data_iFlags &= ~mask;
+        Data_iFlags &= ~aeFlag;
 }
 
 // @f4 0x1402fac60  shared/tesforms/objects/BGSProjectile.cpp:695
@@ -1645,7 +1645,7 @@ uint32_t TES_GetLODMult(Node* node);
 void** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void* argument);
 void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* key, CallArg* arg);
 
-void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count, void* tag)
+void BGSProjectile_QueueModelsImpl(Node* object, void* arQueued, uint32_t aePriority, void* apParent)
 {
     Node* node = object;
     Node* previous = node - 1;
@@ -1656,19 +1656,19 @@ void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count,
     arg.reserved = 0;
     arg.flags = (arg.flags & 0xfd) | 0x3d;
 
-    void** manager = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(argument);
+    void** manager = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
     TESModelDB_TESQueuedHandles_AddRequest(*manager, key, &arg);
 
     arg.eLODFadeMult = 3;
     arg.reserved = 0;
     arg.flags = (arg.flags & 0xfd) | 0x3d;
 
-    manager = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(argument);
+    manager = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
     TESModelDB_TESQueuedHandles_AddRequest(*manager, node + 1, &arg);
 
     CallbackHost* host = node->unk40;
     if (host)
-        host->unkc0.QueueModelsImpl(argument, count, tag, 0);
+        host->unkc0.QueueModelsImpl(arQueued, aePriority, apParent, 0);
 }
 
 // @f4 0x1402fb340  bsmain/BSQueuedResourceCollection.h:216
@@ -2418,9 +2418,9 @@ int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 
 // @f4 0x1402fbbd0  game/ai/combat/Projectile.h:584
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
-bool Projectile_IsFlagSet(char* self, uint64_t mask)
+bool Projectile_IsFlagSet(char* self, uint64_t aeFlag)
 {
-    return (*&((fields::Projectile *)self)->uiFlags & mask) != 0;
+    return (*&((fields::Projectile *)self)->uiFlags & aeFlag) != 0;
 }
 
 // @f4 0x1402fbbe0  game/ai/combat/Projectile.h:543

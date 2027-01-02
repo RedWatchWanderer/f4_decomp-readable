@@ -981,12 +981,12 @@ struct StateSource
 };
 
 // Fills state from the source; pending is set when the two-bit mode in bits 2-3 is 1.
-void BSPathingRequest_GetSmoothingParameters(StateSource* source, SourceState* state)
+void BSPathingRequest_GetSmoothingParameters(StateSource* source, SourceState* arOutParams)
 {
-    state->fPreferredCostMultiplier = source->SearchParameters_fPreferredCostFactor;
-    state->spActorLockData = source->ActorAttributes_spLockData;
-    state->ucTraversalFlags = source->ActorAttributes_ucTraversalFlags;
-    state->IgnoreLocks = (source->ActorAttributes_uiData & 0xc) == 4;
+    arOutParams->fPreferredCostMultiplier = source->SearchParameters_fPreferredCostFactor;
+    arOutParams->spActorLockData = source->ActorAttributes_spLockData;
+    arOutParams->ucTraversalFlags = source->ActorAttributes_ucTraversalFlags;
+    arOutParams->IgnoreLocks = (source->ActorAttributes_uiData & 0xc) == 4;
 }
 
 // @f4 0x1424c2a60  bspathfinding/BSPathingRequest.cpp:380
@@ -1154,7 +1154,7 @@ bool BSPathingRequest_UpdateRequest(QuestPathingRequest* object)
 }
 
 // @f4 0x1424c2bf0  bspathfinding/BSPathingRequest.cpp:436
-void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* value) { *self = value; return self; }
+void* BSPathingRequest_lambda_6dea40eb_ctor(void** self, void* _AeType) { *self = _AeType; return self; }
 
 // @f4 0x1424c2c00  bspathfinding/BSPathingRequest.cpp:433
 // Stores into *abRemove whether the 32-bit id at +0x20 of the entry equals the id the key points to; always returns 1.
@@ -1484,13 +1484,13 @@ struct ValueRecord {
     uint8_t ucTraversalFlags;
 };
 
-ValueRecord* BSPathingActorAttributes_operator_assign(ValueRecord* dest, ValueRecord* src)
+ValueRecord* BSPathingActorAttributes_operator_assign(ValueRecord* dest, ValueRecord* arAttributes)
 {
-    dest->fRadius = src->fRadius;
-    dest->fHeight = src->fHeight;
-    dest->fFloatHeight = src->fFloatHeight;
+    dest->fRadius = arAttributes->fRadius;
+    dest->fHeight = arAttributes->fHeight;
+    dest->fFloatHeight = arAttributes->fFloatHeight;
 
-    SharedRefCount* incoming = *(SharedRefCount**)&src->unk10_pad;
+    SharedRefCount* incoming = *(SharedRefCount**)&arAttributes->unk10_pad;
     SharedRefCount* current = *(SharedRefCount**)&dest->unk10_pad;
     if (incoming != current) {
         if (incoming != 0) {
@@ -1504,8 +1504,8 @@ ValueRecord* BSPathingActorAttributes_operator_assign(ValueRecord* dest, ValueRe
         }
     }
 
-    dest->uiData = src->uiData;
-    dest->ucTraversalFlags = src->ucTraversalFlags;
+    dest->uiData = arAttributes->uiData;
+    dest->ucTraversalFlags = arAttributes->ucTraversalFlags;
     return dest;
 }
 
@@ -1891,10 +1891,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
 FactoryCreator* BSTFactoryManager_GetFactory_IMovementParameters(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_IMovementParameters(BSTSingletonImplicit_QInstance_IMovementParameters(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_IMovementParameters(BSTSingletonImplicit_QInstance_IMovementParameters(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;
@@ -2203,9 +2203,9 @@ void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
 }
 
 // src: PC_PDB_2019 0x1424c3e00
-bool LocalRead(BSStream* stream, BSTSmartPointer_IMovementParameters& aspRetObject) {
+bool LocalRead(BSStream* arStream, BSTSmartPointer_IMovementParameters& aspRetObject) {
     uint32_t typeId;
-    stream->ReadU32(typeId);
+    arStream->ReadU32(typeId);
     if (typeId != 0) {
         IMovementParameters* created = 0;
         FactoryManager& mgr = BSTSingletonImplicit_QInstance_IMovementParameters();
@@ -2216,7 +2216,7 @@ bool LocalRead(BSStream* stream, BSTSmartPointer_IMovementParameters& aspRetObje
             created = e->creator->Create();
         }
         aspRetObject.Assign(created);
-        aspRetObject.pPtr->Read(stream);
+        aspRetObject.pPtr->Read(arStream);
     } else {
         aspRetObject.Clear();
     }
@@ -2280,9 +2280,9 @@ struct Arr {
     BSTArrayBase base;
 };
 
-Item** BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* arr, Item** out, Item** pos) {
+Item** BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* arr, Item** out, Item** aWhere) {
     uint32_t size = arr->base.size;
-    intptr_t idx = *pos - arr->pBuffer;
+    intptr_t idx = *aWhere - arr->pBuffer;
     uint32_t moveCount = 1;
     if (size - (uint32_t)idx - 1 < moveCount) {
         moveCount = size - (uint32_t)idx - 1;

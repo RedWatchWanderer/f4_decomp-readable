@@ -30,10 +30,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSBGSRefAliasBindings_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSBGSRefAliasBindings_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -47,10 +47,10 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool BGSBGSRefAliasBindings_lambda_3763db3e_operator_call(void*** self, void** other)
+bool BGSBGSRefAliasBindings_lambda_3763db3e_operator_call(void*** self, void** arEntry)
 {
-    if (ToBool(other) == ToBool(self[0])) {
-        *self[1] = other;
+    if (ToBool(arEntry) == ToBool(self[0])) {
+        *self[1] = arEntry;
     }
     return *self[1] == 0;
 }
@@ -212,14 +212,14 @@ struct BGSRefAlias
 bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
 const uint32_t* TESQuest_GetAliasedRef(void* scene, uint32_t* out, int32_t index) throw();
 
-Refr* GameScript_mem_ReferenceAlias_GetReference(void* apVM, void* auiStackID, BGSRefAlias* context)
+Refr* GameScript_mem_ReferenceAlias_GetReference(void* apVM, void* auiStackID, BGSRefAlias* apSelf)
 {
     Refr* result = 0;
-    if (context->pOwningQuest)
+    if (apSelf->pOwningQuest)
     {
         uint32_t tmp;
         BSPointerHandleSmartPointer hobj;
-        const uint32_t* handle = TESQuest_GetAliasedRef(context->pOwningQuest, &tmp, context->uiAliasID);
+        const uint32_t* handle = TESQuest_GetAliasedRef(apSelf->pOwningQuest, &tmp, apSelf->uiAliasID);
         hobj.m_pObject = 0;
         ResolveHandle(handle, hobj);
         Refr* refr = hobj.m_pObject;
@@ -269,9 +269,9 @@ uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiSta
 // @f4 0x1413b1d50  game/script/bindings/BGSBGSRefAliasBindings.cpp:128
 // src: STRING "ReferenceAlias" (the script object type name it passes); reasoned name. It forwards the type id 0xA1 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSRefAliasTypeToScript(void** owner)
+void GameScript_BindBGSRefAliasTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0xA1, "ReferenceAlias");
 }
 
@@ -849,18 +849,18 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSBGSRefAliasBindings(BSTSmartPointer_BSScript_Object* apScriptObj, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->pPtr->pType) {
-        shared = wrapper->pPtr->pType;
+    if (apScriptObj->pPtr->pType) {
+        shared = apScriptObj->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), apScriptObj, item);
         }
     }
     if (shared) {
@@ -1130,14 +1130,14 @@ bool BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub(BSScript_Na
 }   // namespace ns_BSScript_NativeFunction1_BGSRefAlias_void_TESObjectREFR_HasStub
 
 // @f4 0x1413b2cb0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSRefAlias_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSRefAlias_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSRefAlias_IsValid()
 {
     return vtable != 0;
 }

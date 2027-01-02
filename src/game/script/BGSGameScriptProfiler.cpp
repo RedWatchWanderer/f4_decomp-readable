@@ -157,7 +157,7 @@ struct GameScript_Profiler {
 extern "C" void* __fastcall BSLog_ctor(void* mem, const char* name, const char* path, uint32_t a4, uint32_t a5, uint32_t a6);
 extern "C" void __fastcall BSLog_dtor(void* log);
 
-void __fastcall LocalTarget(GameScript_Profiler* self, uint8_t abProfile) {
+void __fastcall GameScript_Profiler_GlobalProfiling(GameScript_Profiler* self, uint8_t abProfile) {
     LockGuard guard(&self->kDataLock);
     if (abProfile) {
         if (!self->pGlobalProfilingLog) {

@@ -26036,8 +26036,6 @@ namespace Scaleform
                 AS3Builtin_valueOf = 25
             };
 
-            class StringManager;
-
             // src: PDB 1.10.155 (class, members StringManagerRef and PublicNamespace, GetStringManager,
             // GetPublicNamespace); the members between are gaps
             class VM
@@ -43295,8 +43293,6 @@ protected:
     unsigned char unknown018[0x10];
 };
 
-class MovieImpl;
-
 class InteractiveObject;
 class AvmDisplayObjBase;
 class EventId;
@@ -43597,8 +43593,6 @@ public:
     virtual void OnEventUnload() = 0;
     virtual bool OnUnloading(bool) = 0;
 };
-
-class AvmInteractiveObjBase;
 
 namespace AS3
 {
@@ -57080,8 +57074,6 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            struct ThunkInfo;
-
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
             class CheckResult
             {
@@ -59842,8 +59834,6 @@ namespace Scaleform
                 unsigned long Index;
             };
 
-            struct ThunkInfo;
-
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor)
             class CheckResult
             {
@@ -60431,8 +60421,6 @@ namespace Scaleform
                     MN_QName = 0
                 };
             }
-
-            class Multiname;
 
             // src: PDB 1.10.155 (class, the tagged slot pointer and slot index, This, the copy constructor from a
             // slot, the found test)
@@ -76268,7 +76256,6 @@ namespace Scaleform
                 mutable int RefCount;
                 GASRefCountBase* pObject;
             };
-            struct ThunkInfo;
 
             // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, the conversion to bool)
             class CheckResult
@@ -81542,8 +81529,6 @@ namespace Scaleform
                 Traits_QName = 12
             };
 
-            class Traits;
-
             // src: PDB 1.10.155 (class, base, member pTraits, GetTraits); the members after it are one gap
             class Object : public GASRefCountBase
             {
@@ -81590,8 +81575,6 @@ namespace Scaleform
             enum BuiltinType
             {
             };
-
-            class StringManager;
 
             struct TypeInfo;
 
@@ -149825,8 +149808,6 @@ public:
     ~ASString() { pNode->Release(); }
 };
 
-class ASStringManager;
-
 namespace AS3
 {
 class Object;
@@ -151037,7 +151018,7 @@ namespace ASUtils
 
 namespace NumberUtil
 {
-    double POSITIVE_INFINITY();
+    double NaN();
     double POSITIVE_ZERO();
     double StringToDouble(const char* str, unsigned long strLen, unsigned long* offset);
     double StringToInt(const char* str, unsigned long strLen, long radix, unsigned long* offset);
@@ -151376,7 +151357,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
         unsigned long ws = ASUtils::SkipWhiteSpace(tail);
         __int64 byteIdx = UTF8Util::GetByteIndex(ws, pstr + offset, len - offset);
         if (static_cast<unsigned long>(offset + byteIdx) < len)
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
         else
             result = d;
         return true;
@@ -151422,7 +151403,7 @@ inline CheckResult Value::Convert2NumberInline(Number& result) const
     switch (kind)
     {
     case kUndefined:
-        result = NumberUtil::POSITIVE_INFINITY();
+        result = NumberUtil::NaN();
         break;
     case kBoolean:
         result = value.VS._1.VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();

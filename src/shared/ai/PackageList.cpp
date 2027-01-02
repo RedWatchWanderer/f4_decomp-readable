@@ -656,8 +656,8 @@ void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed
 void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* context),
-                   void* context)
+void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
+                   void* apArg)
 {
     void* value = *item;
     if (value == 0) {
@@ -669,7 +669,7 @@ void BSSimpleList_TESPackage_AddHead(ValueChainNode* head, void** item, ValueCha
     }
     ValueChainNode* node;
     if (apAllocateFn != 0) {
-        node = apAllocateFn(head->value, context);
+        node = apAllocateFn(head->value, apArg);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

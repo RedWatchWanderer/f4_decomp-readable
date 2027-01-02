@@ -14,9 +14,9 @@ struct Holder {
 };
 
 // Reports entry 34 as "Light".  src: STRING "Light"
-void GameScript_BindTESObjectLIGHTypeToScript(Holder* holder)
+void GameScript_BindTESObjectLIGHTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(34, "Light");
+    apVM->pPtr->RegisterObjectType(34, "Light");
 }
 
 // @f4 0x142adba00  bsscript/bsscriptconstants.h:46

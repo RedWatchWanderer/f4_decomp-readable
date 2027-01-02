@@ -56,7 +56,7 @@ struct hkcdSimdTree : hkBaseObject
 	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 
 	template <typename QUERY>
-	void closestFromAabb(const hkAabb& aabb, const hkSimdFloat32& maxDistanceSquared, QUERY& query, unsigned int root) const;
+	void closestFromAabb(const hkAabb& aabb, const hkSimdFloat32& initialDistanceSquared, QUERY& query, unsigned int root) const;
 };
 
 namespace hkcdSimdTreeUtils
@@ -232,13 +232,13 @@ namespace hknpCompressedMeshShapeInternals
 template <>
 void hkcdSimdTree::closestFromAabb<hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled>(
 	const hkAabb& aabb,
-	const hkSimdFloat32& maxDistanceSquared,
+	const hkSimdFloat32& initialDistanceSquared,
 	hknpCompressedMeshShapeInternals::GetClosestPointsToConvexQueryUnscaled& query,
 	unsigned int root) const
 {
 	TransposedAabb aabbT(aabb);
 	hkVector4f distanceSquared;
-	distanceSquared.setAll(maxDistanceSquared);
+	distanceSquared.setAll(initialDistanceSquared);
 	hkUint32 buffer[UNARY_STACK_SIZE];
 	buffer[UNARY_STACK_SIZE - 1] = 0xcf213844u;
 	hkUint32* stack = buffer;

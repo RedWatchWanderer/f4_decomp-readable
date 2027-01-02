@@ -52,15 +52,15 @@ struct NodePool
     PoolNode Queue[0x3010];
     PoolRecord records[1];
 
-    PoolNode* BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node, PoolRecord* out);
+    PoolNode* BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* apReq, PoolRecord* arArgs);
 };
 
 // Copies the node's record to out, unlinks the node and returns the node that followed it.
-PoolNode* NodePool::BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node, PoolRecord* out)
+PoolNode* NodePool::BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* apReq, PoolRecord* arArgs)
 {
-    PoolNode* presult = node->next;
-    out->Assign(records[(uint32_t)(node - Queue)]);
-    node->next = 0;
+    PoolNode* presult = apReq->next;
+    arArgs->Assign(records[(uint32_t)(apReq - Queue)]);
+    apReq->next = 0;
     return presult;
 }
 
@@ -137,12 +137,12 @@ struct LockFreeQueue {
     uint64_t gap3_14;
     volatile long uiQueueAlloced;
 
-    void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item);
+    void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* apElement);
 };
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item) {
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* apElement) {
     unsigned int i;
     for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
         if (((uiQueueFetched ^ (i + 1)) & 0x3fff) == 0) {
@@ -151,7 +151,7 @@ void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* ite
             break;
         }
     }
-    QueueA[i & 0x3fff] = item;
+    QueueA[i & 0x3fff] = apElement;
     unsigned int j = uiQueueEnd;
     if (QueueA[j & 0x3fff]) {
         do {
@@ -264,14 +264,14 @@ void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* ap
 void BSResource_EntryBase_dtor(void* object);
 
 // Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy_BGSDistantTreeBlock(void* unused, void* object)
+void BSResource_REntryCache_Destroy_BGSDistantTreeBlock(void* unused, void* apEntry)
 {
-    if (object == nullptr)
+    if (apEntry == nullptr)
         return;
 
-    BSResource_EntryBase_dtor(object);
+    BSResource_EntryBase_dtor(apEntry);
 
-    operator delete(object);
+    operator delete(apEntry);
 }
 
 // @f4 0x1401099f0  bsresource/bsresourceentrycache.h:796
@@ -380,7 +380,7 @@ void BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(void* owner, const v
 void BSFixedString_dtor(uint64_t* scope);
 }
 
-void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(uint8_t* owner, const void* key)
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(uint8_t* owner, const void* apEntry)
 {
     struct {
         bool found;
@@ -389,8 +389,8 @@ void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(uint8_t* owner
 
     state.found = false;
     BSFixedString_ctor(&state.scope);
-    if (BSResource_Streamer_PopMatchingEntry_BSShaderData(owner + 0x100, key, &state.found)) {
-        BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(owner, key, &state.found, false);
+    if (BSResource_Streamer_PopMatchingEntry_BSShaderData(owner + 0x100, apEntry, &state.found)) {
+        BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(owner, apEntry, &state.found, false);
     }
     BSFixedString_dtor(&state.scope);
 }

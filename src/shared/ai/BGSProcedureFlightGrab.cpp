@@ -42,6 +42,9 @@
 #include "Actor.h"
 #include "BSTCreateFactory.h"
 #include "NewOverloads.h"
+#include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406d8760  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -51,10 +54,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureFlightGrab_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureFlightGrab_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -68,25 +71,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureFlightGrab_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureFlightGrab_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureFlightGrab_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureFlightGrab_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406d87c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureFlightGrab_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureFlightGrab_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -229,16 +232,16 @@ void* BGSProcedureFlightGrab_UpdateExecState(void*, BGSProcessContext*, BGSVisit
 void* TaskQueueInterface_QueueActorSetPosition(void*, void*, void*, void*, float, unsigned char, unsigned char);
 void* Actor_StartFlight(void*, int);
 
-void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* arContext, BGSVisitProceduresInitActorLocation* apArg3)
+void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* arContext, BGSVisitProceduresInitActorLocation* arVisitor)
 {
     NiPoint3 elevatedPos;
-    if (apArg3->bLookingForSafePos != 0)
+    if (arVisitor->bLookingForSafePos != 0)
     {
-        apArg3->bAllowMovingToSafePos = 0;
+        arVisitor->bAllowMovingToSafePos = 0;
         return;
     }
     Object3* rexecState = arContext->rExecState;
-    BGSProcedureFlightGrab_UpdateExecState(apArg1, arContext, apArg3);
+    BGSProcedureFlightGrab_UpdateExecState(apArg1, arContext, arVisitor);
     Object4* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&rexecState->m8, &tmp);
     unsigned __int64 value23 = (unsigned __int64)arContext;
@@ -947,7 +950,7 @@ void BGSProcedureFlightGrabExecState::InitLoadGame()
 }   // namespace ns_BGSProcedureFlightGrabExecState_InitLoadGame
 
 // @f4 0x1406d9880  game/ai/AIProcess.h:1380
-void* BGSProcedureFlightGrab_lambda_8e906526_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedureFlightGrab_lambda_8e906526_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1406d9890  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureFlightGrab_lambda_8e906526_operator_call {
@@ -1126,20 +1129,17 @@ int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, F
 
 // @f4 0x1406d9c30  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1147,20 +1147,17 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 
 // @f4 0x1406d9c70  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyAction(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1508,8 +1505,8 @@ extern "C" {
     extern void* kProcedureFlightGrabParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFlightGrabParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureFlightGrabParamTypes_0_pTypeCheck[index];
 }
 
@@ -1678,10 +1675,10 @@ void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool abAllowMo
 struct PathingRequestFlyAction {
     char m_pad[0x190];
     unsigned char bDisableCollisionChecks;
-    void SetDisableCollisionChecks(bool v);
+    void SetDisableCollisionChecks(bool abDisableCollisionChecks);
 };
 
-void PathingRequestFlyAction::SetDisableCollisionChecks(bool v) { bDisableCollisionChecks = v; }
+void PathingRequestFlyAction::SetDisableCollisionChecks(bool abDisableCollisionChecks) { bDisableCollisionChecks = abDisableCollisionChecks; }
 
 // @f4 0x1406da3a0  shared/pathfinding/searches/PathingRequestFly.h:100
 namespace ns_PathingRequestFly_SetRef {

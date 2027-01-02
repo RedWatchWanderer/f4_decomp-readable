@@ -5430,7 +5430,7 @@ void hkInplaceArray_float_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 
 // @f4 0x141f9b620  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141f9b620
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -5613,7 +5613,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -5621,7 +5621,7 @@ LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable*
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0xC0);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 0xC0);
     }
     else
     {

@@ -48,13 +48,13 @@ struct hclShape {
     uint32_t m_type_m_storage;
 };
 
-extern "C" hclShape* hclShape_ctor_hclShapeType(hclShape* self, uint32_t arg)
+extern "C" hclShape* hclShape_ctor_hclShapeType(hclShape* self, uint32_t type)
 {
     void* vt = &hclShape_vftable;
     self->m_memSizeAndRefCount = 0xffff0001U;
     self->vftable = vt;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->m_type_m_storage = arg;
+    self->m_type_m_storage = type;
     return self;
 }
 
@@ -236,12 +236,12 @@ struct hclPointContactPlanesShape
     __m128* m_contactPlanes;
 };
 
-void hclPointContactPlanesShape_getClosestPointVirtual(hclPointContactPlanesShape* table, const __m128* lhs, const __m128* addend, uint16_t index, __m128* outDelta, __m128* outTranslation, __m128* outBlend)
+void hclPointContactPlanesShape_getClosestPointVirtual(hclPointContactPlanesShape* table, const __m128* localPos, const __m128* particleRadius, uint16_t particleIndex, __m128* pointOnSurface, __m128* normal, __m128* signedDistance)
 {
-    __m128 selected = table->m_contactPlanes[index];
-    *outTranslation = selected;
+    __m128 selected = table->m_contactPlanes[particleIndex];
+    *normal = selected;
 
-    __m128 product = _mm_mul_ps(*lhs, selected);
+    __m128 product = _mm_mul_ps(*localPos, selected);
     __m128 swapped = _mm_unpackhi_ps(product, selected);
     product = _mm_shuffle_ps(product, swapped, 0xc4);
 
@@ -249,10 +249,10 @@ void hclPointContactPlanesShape_getClosestPointVirtual(hclPointContactPlanesShap
     half = _mm_add_ps(half, product);
     __m128 quarter = _mm_shuffle_ps(half, half, 0xb1);
     quarter = _mm_add_ps(quarter, half);
-    quarter = _mm_add_ps(quarter, *addend);
+    quarter = _mm_add_ps(quarter, *particleRadius);
 
-    *outBlend = quarter;
+    *signedDistance = quarter;
 
-    __m128 delta = _mm_sub_ps(*lhs, _mm_mul_ps(*outTranslation, quarter));
-    *outDelta = delta;
+    __m128 delta = _mm_sub_ps(*localPos, _mm_mul_ps(*normal, quarter));
+    *pointOnSurface = delta;
 }

@@ -172,5 +172,5 @@ public:
         ENTRY_POINT_COUNT,
     };
 
-    static bool HandleEntryPoint(int, Actor *, ...);
+    static bool HandleEntryPoint(ENTRY_POINT, Actor *, ...);
 };   // 0x1

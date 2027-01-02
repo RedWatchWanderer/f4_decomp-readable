@@ -126,19 +126,19 @@ public:
     };
 
     Type* replaceParent(Type* type, Type* newParent);
-    Type* replaceTerminal(Type* type, Type* newTerminal);
+    Type* replaceTerminal(Type* typeIn, Type* newTerminal);
 };
 
-hkTypeManager::Type* hkTypeManager::replaceTerminal(Type* type, Type* newTerminal)
+hkTypeManager::Type* hkTypeManager::replaceTerminal(Type* typeIn, Type* newTerminal)
 {
     hkInplaceArray<Type*, 16> path;
-    Type* cur = type;
+    Type* cur = typeIn;
     do {
         path.pushBack(cur);
         cur = cur->m_parent;
     } while (cur != 0);
     if (path[path.getSize() - 1] == newTerminal) {
-        return type;
+        return typeIn;
     }
     Type* result = newTerminal;
     for (int i = path.getSize() - 1; i >= 0; --i) {

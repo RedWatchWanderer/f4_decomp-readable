@@ -914,18 +914,18 @@ struct Result {
     uint32_t unk68;
 };
 
-extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* self)
+extern "C" uint32_t BGSOpenCloseForm_GetOpenState(TESObjectREFR* apRef)
 {
     uint32_t local = 0;
-    if (self != nullptr) {
-        if (BGSOpenCloseForm_IsOpenCloseForm(self->data.pObjectReference)) {
-            if (!GetQueuedState(self, &local)) {
+    if (apRef != nullptr) {
+        if (BGSOpenCloseForm_IsOpenCloseForm(apRef->data.pObjectReference)) {
+            if (!GetQueuedState(apRef, &local)) {
                 uint32_t ebp = 4;
-                bool b = TESObjectREFR_GetAction(self, ebp);
+                bool b = TESObjectREFR_GetAction(apRef, ebp);
                 uint32_t ebx = b ? 1 : 3;
 
-                Cls_vtbl* vtbl = *reinterpret_cast<Cls_vtbl**>(self);
-                void* r = vtbl->unk460(self);
+                Cls_vtbl* vtbl = *reinterpret_cast<Cls_vtbl**>(apRef);
+                void* r = vtbl->unk460(apRef);
                 void* pmanager = NiControllerManager_GetNiControllerManager(r);
                 if (pmanager != nullptr) {
                     Result* popenseq = static_cast<Result*>(NiControllerManager_GetSequenceByName(pmanager, &FixedStrings_strOpenString));

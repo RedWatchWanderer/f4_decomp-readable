@@ -137,7 +137,7 @@ hknpVehicleData* hknpVehicleData_ctor(hknpVehicleData* apArg1)
 
 // @f4 0x141e078c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141e078c0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -209,14 +209,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpVehicleData_operator_delete(GameObject* object, uint64_t index)
+void hknpVehicleData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141e07ac0
@@ -301,14 +301,14 @@ struct Buffer {
     int32_t count;
 };
 
-void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* alloc)
 {
     buffer->m_size = 0;
     int32_t count = buffer->count;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->data, bytes);
     }
     int32_t* countSlot = &buffer->count;
     void** dataSlot = &buffer->data;
@@ -318,7 +318,7 @@ void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer*
 
 // @f4 0x141e07bf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate {
-// addr: 0x1416dd8e0
+// addr: 0x141e07bf0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

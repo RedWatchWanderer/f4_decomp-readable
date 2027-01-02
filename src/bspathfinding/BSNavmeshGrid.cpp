@@ -532,12 +532,12 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
 
 // @f4 0x14250dda0  bscore/bstarrayalg.h:305
 // src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
-bool IsInArray_unsigned_short_ArrayEqualFunctor_unsigned_short(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool IsInArray_unsigned_short_ArrayEqualFunctor_unsigned_short(const BSTArrayHeapAllocator* arArray, const uint16_t* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint16_t* data = static_cast<const uint16_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+        const uint16_t* data = static_cast<const uint16_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -687,24 +687,24 @@ struct CellList
 
 // Records the cell at (x, y) in the list, if the coordinates are inside the grid.
 // src: PDB 1.10.155 (name)
-void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
+void AddTriangleArray(CellList* apReturnArray, Grid* arGrid, int col, int row)
 {
-    if (x < 0)
+    if (col < 0)
         return;
-    int width = grid->iGridSize;
-    if (x >= width)
+    int width = arGrid->iGridSize;
+    if (col >= width)
         return;
-    if (y < 0)
+    if (row < 0)
         return;
-    if (y >= width)
+    if (row >= width)
         return;
 
-    unsigned int cellIndex = (unsigned int)(y * width + x);
-    Cell* cell = &grid->GridData[cellIndex];
+    unsigned int cellIndex = (unsigned int)(row * width + col);
+    Cell* cell = &arGrid->GridData[cellIndex];
 
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&self->m_allocator);
-    uint32_t index = self->m_base.AddUninitialized(allocator, self->m_allocator.capacity, sizeof(Cell*));
-    Cell** slot = &((Cell**)self->m_allocator.data)[index];
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&apReturnArray->m_allocator);
+    uint32_t index = apReturnArray->m_base.AddUninitialized(allocator, apReturnArray->m_allocator.capacity, sizeof(Cell*));
+    Cell** slot = &((Cell**)apReturnArray->m_allocator.data)[index];
     if (slot)
         *slot = cell;
 }
@@ -742,11 +742,11 @@ struct Source {
     uint32_t iSize;
 };
 
-bool BSPathingStream_Trait_Write_ushort(Stream* stream, Source* source)
+bool BSPathingStream_Trait_Write_ushort(Stream* arStream, Source* arVal)
 {
-    uint32_t isize = source->iSize;
-    stream->vtbl->DoWrite(stream, isize);
+    uint32_t isize = arVal->iSize;
+    arStream->vtbl->DoWrite(arStream, isize);
     for (uint32_t i = 0; i < isize; i++)
-        stream->vtbl->unk30(stream, source->pBuffer[i]);
+        arStream->vtbl->unk30(arStream, arVal->pBuffer[i]);
     return true;
 }

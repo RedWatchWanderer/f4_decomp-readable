@@ -1073,7 +1073,6 @@ template unsigned int BSTScatterTableDefaultHashPolicy<BGSSoundCategory*>::Hash(
 void BSTScatterTableKernel_NoOpFunctor_BGSSoundCategory_float()
 {
 }
-template void BSTDefaultScatterTable<BGSSoundCategory*, float>::TableKernel::NoOpFunctor(BGSSoundCategory* const&, const float&);
 
 // @f4 0x1402da8a0  shared/tesforms/gameplay/BGSSoundCategorySnapshot.h:88
 // Reads the 32-bit value the argument points to.

@@ -10,10 +10,10 @@
 
 void hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbCharacterControllerModifier(void* apThis)
+void finishLoadedObjecthkbCharacterControllerModifier(void* p)
 {
-	if (apThis)
-		hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbCharacterControllerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de0a10  Havok/behavior/behavior/classes/reflections/hkbCharacterControllerModifierReflection.cpp:225

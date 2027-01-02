@@ -45,15 +45,15 @@ struct Fn
     void* _Manarg;                        // 0x08
 };
 
-void* std_operator_cast_char_std_char_traits_char_int64(void* self, Fn* fn)
+void* std_operator_cast_char_std_char_traits_char_int64(void* _Ostr, Fn* _Manip)
 {
     void* p;
-    if (self == NULL)
-        p = self;
+    if (_Ostr == NULL)
+        p = _Ostr;
     else
-        p = (char*)self + *(int*)(*(char**)self + 4);
-    fn->_Pfun(p, fn->_Manarg);
-    return self;
+        p = (char*)_Ostr + *(int*)(*(char**)_Ostr + 4);
+    _Manip->_Pfun(p, _Manip->_Manarg);
+    return _Ostr;
 }
 
 // @f4 0x141482850  VC/xtree:2233
@@ -71,10 +71,10 @@ struct PathKey {
 };
 
 // Whether two keys refer to the same node and id.
-bool std_operator_eq_Tmap_traits(const PathKey* key, const PathKey* other) {
-    if (key->_Mysize == other->_Mysize) {
-        PathHolder* otherHolder = other->_Myhead;
-        PathHolder* holder = key->_Myhead;
+bool std_operator_eq_Tmap_traits(const PathKey* _Left, const PathKey* _Right) {
+    if (_Left->_Mysize == _Right->_Mysize) {
+        PathHolder* otherHolder = _Right->_Myhead;
+        PathHolder* holder = _Left->_Myhead;
         if (std_Equal(holder->node, holder, otherHolder->node)) {
             return true;
         }
@@ -88,9 +88,9 @@ struct Key { char pad[0x10]; char second[8]; };
 bool Json_Value_CZString_operator_lt(const Key* a, const Key* b);
 bool Json_Value_operator_lt(const void* a, const void* b);
 
-bool std_operator_Json_Value_CZString_const_Json_Value(const Key* a, const Key* b)
+bool std_operator_Json_Value_CZString_const_Json_Value(const Key* _Left, const Key* _Right)
 {
-    if (Json_Value_CZString_operator_lt(a, b) || (!Json_Value_CZString_operator_lt(b, a) && Json_Value_operator_lt(a->second, b->second)))
+    if (Json_Value_CZString_operator_lt(_Left, _Right) || (!Json_Value_CZString_operator_lt(_Right, _Left) && Json_Value_operator_lt(_Left->second, _Right->second)))
         return true;
     return false;
 }
@@ -99,9 +99,9 @@ bool std_operator_Json_Value_CZString_const_Json_Value(const Key* a, const Key* 
 int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(void* a, void* b);
 
 // src: reasoned; true when std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string returns a negative value (a less-than comparison). Name unknown.
-bool std_operator_char_std_char_traits_char_std_allocator_char(void* a, void* b)
+bool std_operator_char_std_char_traits_char_std_allocator_char(void* _Left, void* _Right)
 {
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(a, b) < 0;
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_basic_string(_Left, _Right) < 0;
 }
 
 // @f4 0x141482b70  VC/xmemory0:22

@@ -384,33 +384,33 @@ uint32_t BSRandom_UnsignedInt_uint(int32_t range);  // a random number
 // src: reasoned name (rolls for two outcomes; the real name is not known yet).
 // Rolls 0-99 against the first chance (the flat sum, or the base scaled by skill per cent) and then the second
 // chance, both scaled; then lets the package's (or actor's) mode force the outcome (1: second, 2: first, 3: none).
-void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context, int32_t firstBase, int32_t secondBase, int32_t skill,
-                   bool flat, float scale, bool* second, bool* first)
+void CombatFormulas_CheckDismemberOrExplode(void* apAttacker, R09C0Context* arWeapon, int32_t aiExplodeChance, int32_t aiDismemberBonus, int32_t aiExplodeBonus,
+                   bool abExplodeChanceAbsolute, float afDismemberExplodeChanceMult, bool* abDismember, bool* abExplode)
 {
-    *second = false;
-    *first = false;
+    *abDismember = false;
+    *abExplode = false;
     const int idieRoll = BSRandom_UnsignedInt_uint(-1) % 100;
-    const int32_t iexplodeChance = flat ? skill + firstBase
-                                     : static_cast<int32_t>(static_cast<float>(skill + iCombatExplodePartChance_uValue_str) * (static_cast<float>(firstBase) * 0.01f));
-    if (static_cast<float>(idieRoll) < static_cast<float>(iexplodeChance) * scale) {
-        *first = true;
-    } else if (static_cast<float>(idieRoll) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
-        *second = true;
+    const int32_t iexplodeChance = abExplodeChanceAbsolute ? aiExplodeBonus + aiExplodeChance
+                                     : static_cast<int32_t>(static_cast<float>(aiExplodeBonus + iCombatExplodePartChance_uValue_str) * (static_cast<float>(aiExplodeChance) * 0.01f));
+    if (static_cast<float>(idieRoll) < static_cast<float>(iexplodeChance) * afDismemberExplodeChanceMult) {
+        *abExplode = true;
+    } else if (static_cast<float>(idieRoll) < static_cast<float>(iCombatDismemberPartChance_uValue_str + aiDismemberBonus) * afDismemberExplodeChanceMult) {
+        *abDismember = true;
     }
-    if (context->pObject && (*first || *second)) {
-        const int32_t mode = context->spInstanceData ? context->spInstanceData->mode : context->pObject->mode;
+    if (arWeapon->pObject && (*abExplode || *abDismember)) {
+        const int32_t mode = arWeapon->spInstanceData ? arWeapon->spInstanceData->mode : arWeapon->pObject->mode;
         switch (mode) {
         case 1:
-            *first = false;
-            *second = true;
+            *abExplode = false;
+            *abDismember = true;
             break;
         case 2:
-            *first = true;
-            *second = false;
+            *abExplode = true;
+            *abDismember = false;
             break;
         case 3:
-            *first = false;
-            *second = false;
+            *abExplode = false;
+            *abDismember = false;
             break;
         }
     }

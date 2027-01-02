@@ -693,9 +693,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Exit(void* owner, Comb
 // @f4 0x14112e720  game/ai/combat/CombatBehaviorTreeNode.inl:25
 extern void CombatBehaviorStack_Deallocate_CombatBehaviorDistract(void* value);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Exit(void*, void* value)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Exit(void*, void* apThread)
 {
-    CombatBehaviorStack_Deallocate_CombatBehaviorDistract(value);
+    CombatBehaviorStack_Deallocate_CombatBehaviorDistract(apThread);
 }
 
 // @f4 0x14112e730  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -740,15 +740,15 @@ struct ObjectList {
     uint32_t Stack_uiSize;  // +0xc
 };
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Exit(void*, ObjectList* list) {
-    RefObject** slot = reinterpret_cast<RefObject**>(list->Stack_pBuffer + (list->Stack_uiSize - 16));
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Exit(void*, ObjectList* apThread) {
+    RefObject** slot = reinterpret_cast<RefObject**>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 16));
     RefObject* second = slot[1];
     if (second)
         second->DecRef();
     RefObject* first = slot[0];
     if (first)
         first->DecRef();
-    list->Stack_uiSize -= 16;
+    apThread->Stack_uiSize -= 16;
 }
 
 // @f4 0x14112e7c0  game/ai/combat/CombatBehaviorTreeNode.inl:25
@@ -1950,7 +1950,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_LoadGame(void* s
 
 // @f4 0x141136580  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlankingMovement {
-// addr: 0x140886780
+// addr: 0x141136580
 // src: reasoned name
 
 extern "C" {
@@ -2280,9 +2280,9 @@ struct LookupSource
 void CombatBehaviorWatchTarget_SaveGame(void* element, void* arg);
 
 // Resolves the source's element and forwards it.
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_SaveGame(void* unused, LookupSource* source, void* arg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_SaveGame(void* unused, LookupSource* apThread, void* apSaveGameBuffer)
 {
-    CombatBehaviorWatchTarget_SaveGame(static_cast<char*>(source->Stack_pBuffer) + source->uiStackPosition, arg);
+    CombatBehaviorWatchTarget_SaveGame(static_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x141137fd0  game/ai/combat/CombatBlackboard.inl:623

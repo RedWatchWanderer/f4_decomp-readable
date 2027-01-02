@@ -120,22 +120,22 @@ struct Pathing {
 };
 extern Pathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& request, Solution* const& aspSolution) {
+bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& aspRequest, Solution* const& aspSolution) {
     bool result = false;
     Filter filter;
-    FindTriangleForLocationTraversableFilter_ctor(&filter, request->traversal, 0.0f, 64.0f);
-    if (request->start.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
+    FindTriangleForLocationTraversableFilter_ctor(&filter, aspRequest->traversal, 0.0f, 64.0f);
+    if (aspRequest->start.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
         BSTSmartPointer_BSNavmesh spstartNavMesh;
         unsigned short istartTri = 0xffff;
-        if (request->start.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spstartNavMesh, istartTri)) {
+        if (aspRequest->start.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spstartNavMesh, istartTri)) {
             TriLocation startNode;
             startNode.pNavMesh = spstartNavMesh.pPtr;
             startNode.usTriangle = istartTri;
-            NiPoint3 startLocation(request->start.position);
-            if (request->goal.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
+            NiPoint3 startLocation(aspRequest->start.position);
+            if (aspRequest->goal.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
                 BSTSmartPointer_BSNavmesh spgoalNavMesh;
                 unsigned short sgoalTri = 0xffff;
-                if (request->goal.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spgoalNavMesh, sgoalTri)) {
+                if (aspRequest->goal.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spgoalNavMesh, sgoalTri)) {
                     TriLocation goalNode;
                     goalNode.pNavMesh = spgoalNavMesh.pPtr;
                     goalNode.usTriangle = sgoalTri;
@@ -146,7 +146,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
                         BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetAllLoadedNavmeshes(loadedMeshes);
                         ScrapArray ignoreBadNodes;
                         Search straightLinePointSearch;
-                        NavMeshSearchSLPoint_ctor(&straightLinePointSearch, *request, loadedMeshes, ignoreBadNodes);
+                        NavMeshSearchSLPoint_ctor(&straightLinePointSearch, *aspRequest, loadedMeshes, ignoreBadNodes);
                         {
                             ScrapArray nodes;
                             nodes.Reserve(sizeof(TriLocation));
@@ -162,7 +162,7 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
                                 aspSolution->AddNode(startLocation, startNode.pNavMesh);
                                 aspSolution->AddNode(endLocation, endNode.pNavMesh);
                                 aspSolution->BSPathingSolution_SetLoadedVirtualNodeIndices(0, 1);
-                                result = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BSPathing_PiecewiseSmoothPath_BSPathfind(*request, *aspSolution, startLocation, endLocation, nodes, links);
+                                result = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BSPathing_PiecewiseSmoothPath_BSPathfind(*aspRequest, *aspSolution, startLocation, endLocation, nodes, links);
                             }
                             links.Clear();
                             nodes.Clear();

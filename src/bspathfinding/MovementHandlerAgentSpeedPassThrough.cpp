@@ -75,9 +75,9 @@ class MovementHandlerAgentSpeedPassThrough;
 
 // src: RTTI (slot 2 of MovementHandlerAgentSpeedPassThrough's vtable). Copies the
 // 32-bit value at +0x90 of the context's first record into +0x20 of its second record.
-void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** context)
+void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** arUpdateData)
 {
-    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rOutputDataSoFar) + 0x20) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rUpdateData) + 0x90);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(arUpdateData)->rOutputDataSoFar) + 0x20) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(arUpdateData)->rUpdateData) + 0x90);
 }
 
 // @f4 0x142547b70  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:73
@@ -100,14 +100,14 @@ void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPassThrough(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPassThrough(CreatorObject* object, void* arIdentifier, bool aucSaveType)
 {
     object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
     CreatorObject* self = object;
     FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, arIdentifier, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSpeedPassThrough;
-    MovementAgent_RegisterSaveType(flag, manager);
+    MovementAgent_RegisterSaveType(aucSaveType, arIdentifier);
     return object;
 }
 

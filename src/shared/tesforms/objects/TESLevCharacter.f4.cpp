@@ -106,16 +106,16 @@ struct TESLeveledList_AllocateNewLeveledListArray_Table
     uint8_t             unk20[9];
     uint8_t             ucBaseListCount; // 0x29
 
-    void TESLeveledList_AllocateNewLeveledListArray(uint8_t count);
+    void TESLeveledList_AllocateNewLeveledListArray(uint8_t auiCount);
 };
 
-void TESLeveledList_AllocateNewLeveledListArray_Table::TESLeveledList_AllocateNewLeveledListArray(uint8_t count)
+void TESLeveledList_AllocateNewLeveledListArray_Table::TESLeveledList_AllocateNewLeveledListArray(uint8_t auiCount)
 {
     if (!pLeveledListA)
     {
-        pLeveledListA = new TESLeveledList_AllocateNewLeveledListArray_Slot[count];
-        memset(pLeveledListA, 0, count * sizeof(TESLeveledList_AllocateNewLeveledListArray_Slot));
-        ucBaseListCount = count;
+        pLeveledListA = new TESLeveledList_AllocateNewLeveledListArray_Slot[auiCount];
+        memset(pLeveledListA, 0, auiCount * sizeof(TESLeveledList_AllocateNewLeveledListArray_Slot));
+        ucBaseListCount = auiCount;
     }
 }
 

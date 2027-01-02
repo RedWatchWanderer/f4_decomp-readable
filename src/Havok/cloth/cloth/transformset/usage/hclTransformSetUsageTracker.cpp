@@ -101,17 +101,17 @@ public:
     uint8_t        unk00[8];
     BitTableEntry* m_transformSetTransformUsage_m_data;   // +0x08
 
-    void hclTransformSetUsageTracker_flagTransformRead(int x, int bit, int y);
+    void hclTransformSetUsageTracker_flagTransformRead(int transformSetIndex, int transformIndex, int component);
 };
 
-void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bit, int y)
+void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int transformSetIndex, int transformIndex, int component)
 {
-    long long idx = (long long)y + 2 * (long long)x;
+    long long idx = (long long)component + 2 * (long long)transformSetIndex;
     BitTableEntry* e = &m_transformSetTransformUsage_m_data[idx];
-    long long word = (long long)bit >> 5;
-    uint32_t mask = 1u << (bit & 31);
+    long long word = (long long)transformIndex >> 5;
+    uint32_t mask = 1u << (transformIndex & 31);
     e->bitsA[word] |= mask;
-    if (!((e->bitsC[word] >> (bit & 31)) & 1)) {
+    if (!((e->bitsC[word] >> (transformIndex & 31)) & 1)) {
         e->bitsB[word] |= mask;
     }
 }
@@ -233,16 +233,16 @@ struct BitSetEntry
 
 struct BitSetGrid
 {
-    AnyResult hclTransformSetUsageTracker_isRead(int a_row, int a_column) const;
+    AnyResult hclTransformSetUsageTracker_isRead(int transformSetIndex, int component) const;
 
     void* m_clothData;
     BitSetEntry (*m_transformSetTransformUsage_m_data)[2];
 };
 
-AnyResult BitSetGrid::hclTransformSetUsageTracker_isRead(int a_row, int a_column) const
+AnyResult BitSetGrid::hclTransformSetUsageTracker_isRead(int transformSetIndex, int component) const
 {
     AnyResult result;
-    const BitSetEntry& entry = m_transformSetTransformUsage_m_data[a_row][a_column];
+    const BitSetEntry& entry = m_transformSetTransformUsage_m_data[transformSetIndex][component];
     for (int i = 0; i < entry.bitCount; ++i) {
         if ((entry.bits[i >> 5] >> (i & 0x1f)) & 1) {
             result.any = true;
@@ -549,9 +549,9 @@ template hkResult hkArrayBase<hclTransformSetUsageTracker::ComponentTransformTra
 void hkBitFieldBase_setSizeAndFill(void* array, int value, int count, int flags);
 
 // Sets up the object's three 0x18-byte arrays (hkBitFieldBase_setSizeAndFill) for `count` entries each.
-void hclTransformSetUsage_TransformTracker_setNumberOfTransforms(char* object, int count)
+void hclTransformSetUsage_TransformTracker_setNumberOfTransforms(char* object, int numTransforms)
 {
-    hkBitFieldBase_setSizeAndFill(object, 0, count, 0);
-    hkBitFieldBase_setSizeAndFill(object + 0x18, 0, count, 0);
-    hkBitFieldBase_setSizeAndFill(object + 0x30, 0, count, 0);
+    hkBitFieldBase_setSizeAndFill(object, 0, numTransforms, 0);
+    hkBitFieldBase_setSizeAndFill(object + 0x18, 0, numTransforms, 0);
+    hkBitFieldBase_setSizeAndFill(object + 0x30, 0, numTransforms, 0);
 }

@@ -211,10 +211,10 @@ public:
   virtual ~hkbGravityModifier();
   hkbGravityModifier(hkFinishLoadedObjectFlag f);
 };
-hkbGravityModifier::hkbGravityModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbGravityModifier::hkbGravityModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x67;
+  if (flag.m_finishing) m_flagByte = 0x67;
 }
 
 // @f4 0x141f50d00  Havok/behavior/utilities/modifier/gravity/hkbGravityModifier.h:22
@@ -222,14 +222,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbGravityModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbGravityModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f50d50

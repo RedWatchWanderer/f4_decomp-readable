@@ -2942,7 +2942,7 @@ uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_c
 
 // @f4 0x1424f19a0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_176 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -2952,7 +2952,7 @@ struct EventSink {
     EventSink* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_176(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_176(uint32_t flags)
 {
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -3080,7 +3080,7 @@ ActiveArbiterSmartPtr* MovementControllerAI_ActiveArbiterSmartPtr_scalar_deletin
 
 // @f4 0x1424f1c10
 namespace ns_BSPathingStreamSimpleBufferRead_scalar_deleting_dtor {
-// src: RTTI (BSPathingStreamRead, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSPathingStreamSimpleBufferRead, vtable slot 16 is its scalar deleting destructor)
 class BSPathingStreamRead
 {
 public:
@@ -3191,7 +3191,7 @@ MovementControllerAI* MovementControllerAI_scalar_deleting_dtor(MovementControll
 
 // @f4 0x1424f1d90
 namespace ns_MovementControllerNullDataTracker_scalar_deleting_dtor {
-// src: RTTI (IMovementControllerDataTracker, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (MovementControllerNullDataTracker, vtable slot 0 is its scalar deleting destructor)
 class IMovementControllerDataTracker
 {
 public:
@@ -3485,10 +3485,10 @@ struct PtrArray
     unsigned int count;       // 0x10
     RefObj** Data() { return (flags >> 31) ? &storage : (RefObj**)storage; }
     void BSTSmallArrayHeapAllocatorCore_Deallocate();
-    void BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage);
+    void BSTArray_Clear_ActiveAgentSmartPtr(bool abFreeMemory);
 };
 
-void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage)
+void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool abFreeMemory)
 {
     if (Data())
     {
@@ -3502,7 +3502,7 @@ void PtrArray::BSTArray_Clear_ActiveAgentSmartPtr(bool freeStorage)
             if (p && _InterlockedDecrement(&p->refCount) == 0)
                 p->DeleteThis(1);
         }
-        if (freeStorage) BSTSmallArrayHeapAllocatorCore_Deallocate();
+        if (abFreeMemory) BSTSmallArrayHeapAllocatorCore_Deallocate();
         count = 0;
     }
 }
@@ -3814,14 +3814,14 @@ struct RefObjectArray
     void* pScrapHeap;
     RefObjectPointer* items;  // 0x08
 
-    void BSTArray_DestructItems_MovementArbiter(uint32_t first, uint32_t count);
+    void BSTArray_DestructItems_MovementArbiter(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
 // Releases count elements starting at first.
-void RefObjectArray::BSTArray_DestructItems_MovementArbiter(uint32_t first, uint32_t count)
+void RefObjectArray::BSTArray_DestructItems_MovementArbiter(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefObjectPointer* item = &items[first];
-    for (uint32_t i = 0; i < count; ++i)
+    RefObjectPointer* item = &items[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
         item[i].~RefObjectPointer();
 }
 
@@ -3839,14 +3839,14 @@ struct HkArray
     uint32_t pad04;
     uint64_t slots[1];              // 0x08 (inline storage, or a pointer when the top bit of flags is clear)
 
-    void BSTArray_DestructItems_MovementControllerAI(uint32_t first, uint32_t count);
+    void BSTArray_DestructItems_MovementControllerAI(uint32_t aiStartIndex, uint32_t aiCount);
 };
 
-void HkArray::BSTArray_DestructItems_MovementControllerAI(uint32_t first, uint32_t count)
+void HkArray::BSTArray_DestructItems_MovementControllerAI(uint32_t aiStartIndex, uint32_t aiCount)
 {
     uint64_t* base = (flags & 0x80000000) ? slots : *(uint64_t**)&slots[0];
-    uint64_t* p = base + first;
-    for (uint32_t i = 0; i < count; ++i)
+    uint64_t* p = base + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         *p &= ~1ULL;
         HkObject* o = (HkObject*)*p;

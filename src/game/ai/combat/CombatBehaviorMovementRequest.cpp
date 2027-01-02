@@ -4132,11 +4132,11 @@ struct CombatPtr {
 
 // src: reasoned name (one instance of a guarded-call template). Takes the guard on the owner's target, makes the
 // call on the owner's object with the argument, then releases the guard.
-void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest(CombatPtr* owner, void* arEvent)
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest(CombatPtr* arObjectPtr, void* arEvent)
 {
     AutoSetCurrentCombatBehaviorThread setCurrentThread;
-    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, owner->pPointer);
-    CombatBehaviorWaitForMovementRequest_ProcessEvent(CombatPtr_GetObjectA(owner), arEvent);
+    AutoSetCurrentCombatBehaviorThread_ctor(&setCurrentThread, arObjectPtr->pPointer);
+    CombatBehaviorWaitForMovementRequest_ProcessEvent(CombatPtr_GetObjectA(arObjectPtr), arEvent);
     AutoSetCurrentCombatBehaviorThread_dtor(&setCurrentThread);
 }
 }   // namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest
@@ -4449,10 +4449,10 @@ void CombatBehaviorThread_Ascend(ThreadState* state);  // the second step
 
 // src: PDB 1.10.155 (name) (one instance of a template). Runs both steps on this thread's state object, the first with
 // the flag.
-void CombatBehaviorAccessors::Finish(bool flag)
+void CombatBehaviorAccessors::Finish(bool abFailed)
 {
     ThreadState* pthread = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(pthread, flag);
+    CombatBehaviorThread_SetFailed(pthread, abFailed);
     CombatBehaviorThread_Ascend(pthread);
 }
 
@@ -5640,12 +5640,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest()
 
 // @f4 0x142bc50d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -2201,9 +2201,9 @@ bool BSLightingShader_lambda_0b08dc26_operator_call(HandleOwner* owner, layout::
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLightingShader_lambda_1c0507eb_operator_call(void*, void** handle)
+bool BSLightingShader_lambda_1c0507eb_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

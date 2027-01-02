@@ -13,9 +13,9 @@ struct Holder {
 };
 
 // Reports entry 5 as "LocationRefType".  src: STRING "LocationRefType"
-void GameScript_BindBGSLocationRefTypeTypeToScript(Holder* holder)
+void GameScript_BindBGSLocationRefTypeTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(5, "LocationRefType");
+    apVM->pPtr->RegisterObjectType(5, "LocationRefType");
 }
 
 // @f4 0x142ad7010  bsscript/bsscriptconstants.h:46

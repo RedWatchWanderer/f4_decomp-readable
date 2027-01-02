@@ -449,10 +449,10 @@ struct EntryArray
 
 void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t itemSize);
 
-Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array, void* lock)
+Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array, void* alloc)
 {
     if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, array, 0x20);
+        hkArrayUtil_reserveMore(alloc, array, 0x20);
 
     return array->m_data + array->m_size++;
 }

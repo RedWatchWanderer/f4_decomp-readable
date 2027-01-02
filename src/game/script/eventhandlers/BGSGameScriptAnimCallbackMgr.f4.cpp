@@ -5254,12 +5254,12 @@ struct VisitorOwner {
 };
 
 // True when the owner's current object contains target.
-bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorOwner* owner, void* target) {
+bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorOwner* arRefrWithGraph, void* arpEventSourceA) {
     ObjectPointer object;
-    owner->source.GetAnimationGraphManagerImpl(object);
+    arRefrWithGraph->source.GetAnimationGraphManagerImpl(object);
     bool found = false;
     if (object) {
-        ContainsVisitor visitor = { target, found };
+        ContainsVisitor visitor = { arpEventSourceA, found };
         BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(object, &visitor);
         found = visitor.bSuccessful;
     }

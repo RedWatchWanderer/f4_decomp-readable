@@ -72,10 +72,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureFlee_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureFlee_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -89,25 +89,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureFlee_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406d3c70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureFlee_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureFlee_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -3132,7 +3132,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BGSProcedureFlee(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureFlee(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BGSProcedureFlee;
@@ -3615,8 +3615,8 @@ extern "C" {
     extern void* kProcedureFleeParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureFleeParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureFleeParamTypes_0_pTypeCheck[index];
 }
 
@@ -3785,10 +3785,10 @@ struct PathingRequestFlee
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlee_Release(PathingRequestFlee* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlee_Release(PathingRequestFlee* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 
 // @f4 0x1406d86b0  gamebryo/corelibs/nimain/nismartpointer.h:82
@@ -3903,9 +3903,9 @@ void UnknownFlagsOwner::BSPathingGoal_SetLocationUnused()
 }
 
 // @f4 0x1406d8730  shared/pathfinding/searches/PathingRequestFlee.h:63
-void PathingRequestFlee_SetMinFleeDistance(void* self, float value)
+void PathingRequestFlee_SetMinFleeDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x140) = afDistance;
 }
 
 // @f4 0x1406d8740  bspathfinding/BSPathingRequest.h:135
@@ -4469,12 +4469,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureFlee()
 
 // @f4 0x142bb9db0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureFlee {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

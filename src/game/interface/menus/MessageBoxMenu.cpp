@@ -795,9 +795,9 @@ bool MessageBoxMenu_lambda_5d3e0a15_helper_func_cdecl(ManagedObject* const& aHan
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** handle)
+bool MessageBoxMenu_lambda_148d110e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -850,8 +850,8 @@ void ItemArray::ClearArray_MessageBoxData_BSTArrayHeapAllocator(bool abFreeMemor
 
 // @f4 0x1412aef60  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_MessageBoxData {
-// addr: 0x140cf51f0
-// src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
+// addr: 0x1412aef60
+// src: Fallout 4 PC_PDB_2019 0x1412aef60 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
 
 class BGSSaveLoadFileEntry;
 
@@ -1037,7 +1037,7 @@ struct std_unique_ptr_BSGFxShaderFXTarget
 };
 
 // src: reasoned name — creates the object and stores it in the pointer.
-void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* self, void* arParam1)
+void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1)
 {
     BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)operator new(0x210);
     if (object)
@@ -1046,7 +1046,7 @@ void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarg
         object = NULL;
 
     std_unique_ptr_BSGFxShaderFXTarget temp(object);
-    *self = temp;
+    *arPointer = temp;
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_MessageBoxMenu
 
@@ -1510,12 +1510,12 @@ void init_g_MessageBoxMenuFactory()
 }   // namespace ns_init_g_MessageBoxMenuFactory
 
 // @f4 0x142bf51d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -1,46 +1,57 @@
 // BSScript::IFunction: class
-// src: PC_PDB_2019 (the virtual functions in the order of the table; the members and the other methods are not declared here)
+// src: PDB 1.10.155 type record (bases, members, virtual functions, member functions). Declarations only.
 #pragma once
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 
+template<class T0, template<class> class T1> class BSTSmartPointer;
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 class BSFixedString;
-namespace BSScript { class ErrorLogger; class StackFrame; class TypeInfo; }
+namespace BSScript { class ErrorLogger; class Stack; class StackFrame; class TypeInfo; }
 namespace BSScript { namespace Internal { class VirtualMachine; }}
 
 namespace BSScript {
-class IFunction
+class IFunction : public BSIntrusiveRefCounted
 {
 public:
-    // src: PC_PDB_2019
     enum CallResult
     {
-        CR_COMPLETED,
-        CR_SETUPFORVM,
-        CR_INPROGRESS,
-        CR_FAILED_RETRY,
-        CR_FAILED_ABORT,
+        CR_COMPLETED = 0,
+        CR_SETUPFORVM = 1,
+        CR_INPROGRESS = 2,
+        CR_FAILED_RETRY = 3,
+        CR_FAILED_ABORT = 4,
     };
-
+    enum FunctionType
+    {
+        FT_NORMAL = 0,
+        FT_PROPERTY_GETTER = 1,
+        FT_PROPERTY_SETTER = 2,
+        FT_COUNT = 3,
+    };
+    // virtual functions of this class in vftable order
     virtual ~IFunction();
-    virtual const BSFixedString &GetName() const;
-    virtual const BSFixedString &GetObjectTypeName() const;
-    virtual const BSFixedString &GetStateName() const;
-    virtual void *GetReturnType(void *) const;   // returns BSScript::TypeInfo
-    virtual unsigned int GetParamCount() const;
-    virtual void GetParam(unsigned int, BSFixedString &, BSScript::TypeInfo &) const;
-    virtual unsigned int GetStackFrameSize() const;
-    virtual bool GetIsNative() const;
-    virtual bool GetIsStatic() const;
-    virtual bool GetIsEmpty() const;
-    virtual int GetFunctionType() const;
-    virtual unsigned int GetUserFlags() const;
-    virtual const BSFixedString &GetDocString() const;
-    virtual void InsertLocals(BSScript::StackFrame &) const;
-    virtual int Call(void *, BSScript::ErrorLogger &, BSScript::Internal::VirtualMachine &, bool) const;   // const BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount> &
-    virtual const BSFixedString &GetSourceFilename() const;
-    virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const;
-    virtual bool GetVarNameForStackIndex(unsigned int, BSFixedString &) const;
-    virtual bool CanBeCalledFromTasklets() const;
-    virtual void SetCallableFromTasklets(bool);
-};
-}   // namespace BSScript
+    virtual const BSFixedString & GetName() const = 0;
+    virtual const BSFixedString & GetObjectTypeName() const = 0;
+    virtual const BSFixedString & GetStateName() const = 0;
+    virtual BSScript::TypeInfo GetReturnType() const = 0;
+    virtual unsigned int GetParamCount() const = 0;
+    virtual void GetParam(unsigned int, BSFixedString &, BSScript::TypeInfo &) const = 0;
+    virtual unsigned int GetStackFrameSize() const = 0;
+    virtual bool GetIsNative() const = 0;
+    virtual bool GetIsStatic() const = 0;
+    virtual bool GetIsEmpty() const = 0;
+    virtual BSScript::IFunction::FunctionType GetFunctionType() const = 0;
+    virtual unsigned int GetUserFlags() const = 0;
+    virtual const BSFixedString & GetDocString() const = 0;
+    virtual void InsertLocals(BSScript::StackFrame &) const = 0;
+    virtual BSScript::IFunction::CallResult Call(const BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount> &, BSScript::ErrorLogger &, BSScript::Internal::VirtualMachine &, bool) const = 0;
+    virtual const BSFixedString & GetSourceFilename() const = 0;
+    virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const = 0;
+    virtual bool GetVarNameForStackIndex(unsigned int, BSFixedString &) const = 0;
+    virtual bool CanBeCalledFromTasklets() const = 0;
+    virtual void SetCallableFromTasklets(bool) = 0;
+};   // size 0x10
+}
+
+static_assert(sizeof(BSScript::IFunction) == 0x10, "sizeof(BSScript::IFunction)");

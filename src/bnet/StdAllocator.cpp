@@ -677,7 +677,7 @@ void bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_destroy(void* pContext, E
 
 // @f4 0x142692270
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct {
-// addr: 0x1426d1710
+// addr: 0x142692270
 // src: reasoned
 
 struct S_bnet_VCCS_AssociatedMedia_ctor
@@ -1138,7 +1138,7 @@ void bnet_impl_StdAllocator_bnet_Entitlements_Mapping_construct(void* unused, It
 
 // @f4 0x1426d2d70
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct_2 {
-// addr: 0x1426d1710
+// addr: 0x1426d2d70
 // src: reasoned
 
 struct S_bnet_VCCS_AssociatedMedia_ctor

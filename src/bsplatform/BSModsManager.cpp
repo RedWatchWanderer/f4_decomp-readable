@@ -2955,10 +2955,10 @@ struct std_unique_ptr_operator_assign_ExamineMenu_Struct {
     void* _Myptr;
 };
 
-extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_BSStorage_std_default_delete_BSStorage_operator_assign(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** other)
+extern "C" std_unique_ptr_operator_assign_ExamineMenu_Struct* std_unique_ptr_BSStorage_std_default_delete_BSStorage_operator_assign(std_unique_ptr_operator_assign_ExamineMenu_Struct* self, void** _Right)
 {
-    void* incoming = *other;
-    *other = nullptr;
+    void* incoming = *_Right;
+    *_Right = nullptr;
     void* current = self->_Myptr;
     if (incoming != current) {
         if (current != nullptr) {
@@ -8225,9 +8225,9 @@ Platform* std_Uninit_copy_Platform_Nonscalar_ptr_iterator_tag(Platform* first, P
 void std_Rotate_bnet_Platform_int64_bnet_Platform(Platform* first, Platform* mid, Platform* last, long long* dist, Platform* valType);
 inline void Rotate(Platform* first, Platform* mid, Platform* last) { if (first != mid && mid != last) std_Rotate_bnet_Platform_int64_bnet_Platform(first, mid, last, 0, 0); }  // src: reasoned (inlined std::rotate)
 
-void std_vector_Insert_Platform(PlatformVector* self, std__Vector_const_iterator _Where, Platform* first, Platform* last)
+void std_vector_Insert_Platform(PlatformVector* self, std__Vector_const_iterator _Where, Platform* _First, Platform* _Last)
 {
-  size_t count = last - first;
+  size_t count = _Last - _First;
   if (count == 0)
     ;
   else if ((size_t)(self->end - self->last) < count)
@@ -8245,7 +8245,7 @@ void std_vector_Insert_Platform(PlatformVector* self, std__Vector_const_iterator
     {
       PlatformAlloc al;
       ptr = std_Uninit_move_Platform(self->first, _Where._Ptr, _Newvec, al, 0, ScalarPtrTag());
-      ptr = std_Uninit_copy_Platform_Nonscalar_ptr_iterator_tag(first, last, ptr, al, ScalarPtrTag());
+      ptr = std_Uninit_copy_Platform_Nonscalar_ptr_iterator_tag(_First, _Last, ptr, al, ScalarPtrTag());
       std_Uninit_move_Platform(_Where._Ptr, self->last, ptr, al, 0, ScalarPtrTag());
     }
     catch (...)
@@ -8264,7 +8264,7 @@ void std_vector_Insert_Platform(PlatformVector* self, std__Vector_const_iterator
   else
   {
     PlatformAlloc al;
-    std_Uninit_copy_Platform_Nonscalar_ptr_iterator_tag(first, last, self->last, al, ScalarPtrTag());
+    std_Uninit_copy_Platform_Nonscalar_ptr_iterator_tag(_First, _Last, self->last, al, ScalarPtrTag());
     Rotate(_Where._Ptr, self->last, self->last + count);
     self->last += count;
   }
@@ -8273,20 +8273,20 @@ void std_vector_Insert_Platform(PlatformVector* self, std__Vector_const_iterator
 
 // @f4 0x142589bd0  VC/xutility:2485
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_bnet_Platform_bnet_Platform_BSModsManager(unsigned int *source, unsigned int *end, unsigned int *target)
+unsigned int *std_Move_bnet_Platform_bnet_Platform_BSModsManager(unsigned int *_First, unsigned int *_Last, unsigned int *_Dest)
 {
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
+    size_t count = (size_t)(_Last - _First);
+    memmove(_Dest, _First, count * sizeof(unsigned int));
+    return _Dest + count;
 }
 
 // @f4 0x142589c10  VC/xutility:2474
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
+unsigned int *std_Move_bnet_Platform_bnet_Platform_Scalar_ptr_iterator_tag(unsigned int *_First, unsigned int *_Last, unsigned int *_Dest)
 {
-    size_t _Count = (size_t)(end - source);
-    memmove(target, source, _Count * sizeof(unsigned int));
-    return target + _Count;
+    size_t _Count = (size_t)(_Last - _First);
+    memmove(_Dest, _First, _Count * sizeof(unsigned int));
+    return _Dest + _Count;
 }
 
 // @f4 0x142589cb0  VC/functional:516
@@ -8886,9 +8886,9 @@ void std_Rotate_char(void* _First, void* _Mid, void* _Last)
 // @f4 0x14258a490  VC/xutility:3427
 void std_Rotate_bnet_Platform_int64_bnet_Platform(void* apA, void* apB, void* apC, int aiD, void* apE);
 
-void std_Rotate_bnet_Platform(void* apA, void* apB, void* apC)
+void std_Rotate_bnet_Platform(void* _First, void* _Mid, void* _Last)
 {
-	std_Rotate_bnet_Platform_int64_bnet_Platform(apA, apB, apC, 0, 0);
+	std_Rotate_bnet_Platform_int64_bnet_Platform(_First, _Mid, _Last, 0, 0);
 }
 
 // @f4 0x14258a4b0  VC/xutility:3395
@@ -8961,14 +8961,14 @@ struct ByteVector
 {
 	ByteAllocator GetAllocator() const { return ByteAllocator(); }
 
-	char* std_vector_Ucopy_char_move_iterator(ByteIterator a_first, ByteIterator a_last, char* a_dest);
+	char* std_vector_Ucopy_char_move_iterator(ByteIterator _First, ByteIterator _Last, char* _Ptr);
 };
 
 // Copies [first, last) into raw storage at dest with the vector's allocator: the uninitialised copy, non-scalar form.
-char* ByteVector::std_vector_Ucopy_char_move_iterator(ByteIterator _First, ByteIterator _Last, char* a_dest)
+char* ByteVector::std_vector_Ucopy_char_move_iterator(ByteIterator _First, ByteIterator _Last, char* _Ptr)
 {
 	ByteAllocator allocator(GetAllocator());
-	return std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(_First, _Last, a_dest, allocator);
+	return std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(_First, _Last, _Ptr, allocator);
 }
 }   // namespace ns_std_vector_Ucopy_char_move_iterator
 
@@ -9250,9 +9250,9 @@ void std_Uninitialized_move_FixedString_64(void* _First, void* _Last, void* _Des
 void* std_Uninit_move_Platform(void* first, void* last, void* dest, void* allocator, void* category, NonscalarPtrIteratorTag tag);
 
 // description (ours): (std::_Uninitialized_copy: forwards to the range copy with its iterator-category arguments)
-void* std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(void* first, void* last, void* dest, void* allocator)
+void* std_Uninitialized_move_Platform_ptr_Wrap_alloc_StdAllocator_Platform(void* _First, void* _Last, void* _Dest, void* _Al)
 {
-    return std_Uninit_move_Platform(first, last, dest, allocator, 0, NonscalarPtrIteratorTag());
+    return std_Uninit_move_Platform(_First, _Last, _Dest, _Al, 0, NonscalarPtrIteratorTag());
 }
 
 // @f4 0x14258aa10  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:187

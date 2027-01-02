@@ -631,7 +631,7 @@ public:
 struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter
 {
 public:
-    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     unsigned char ucTraversalFlags;
     float fMaxDistBelow;
     float fMaxZ;
@@ -774,7 +774,7 @@ class CombatPathController : public NiRefObject
 class CombatEnterCoverPathController : public CombatPathController
 {
 public:
-    CombatEnterCoverPathController(CombatCoverLocation* apCoverLocation, float afMinDistance, float afMaxDistance, float afMinTime, float afMaxTime);
+    CombatEnterCoverPathController(CombatCoverLocation* apCoverLocation, float afEnterCoverDistance, float afEnterCoverTweenTime, float afCoverSprintDistanceMin, float afCoverSprintDistanceMax);
     uint64_t spNextController_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spDisableAimController_m_pObject;

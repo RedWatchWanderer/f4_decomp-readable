@@ -221,12 +221,12 @@ struct Outer
 
 void hkbComputeDirectionModifierUtils_modifyInternal(void* self, void* first, void* second, void* third, void* fourth);
 
-void hkbComputeDirectionModifier_modify(void* firstArg, Outer** holder, void* thirdArg)
+void hkbComputeDirectionModifier_modify(void* firstArg, Outer** context, void* inOut)
 {
-    Outer* outer = *holder;
+    Outer* outer = *context;
     Inner* inner = outer->m_setup;
     Core* core = inner->m_data;
-    hkbComputeDirectionModifierUtils_modifyInternal((uint8_t*)core + 0x40, (uint8_t*)core + 0x50, (uint8_t*)core + 0x60, thirdArg, firstArg);
+    hkbComputeDirectionModifierUtils_modifyInternal((uint8_t*)core + 0x40, (uint8_t*)core + 0x50, (uint8_t*)core + 0x60, inOut, firstArg);
 }
 
 // @f4 0x141ece2f0  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.cpp:45
@@ -249,10 +249,10 @@ public:
   virtual ~hkbComputeDirectionModifier();
   hkbComputeDirectionModifier(hkFinishLoadedObjectFlag f);
 };
-hkbComputeDirectionModifier::hkbComputeDirectionModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbComputeDirectionModifier::hkbComputeDirectionModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x44;
+  if (flag.m_finishing) m_flagByte = 0x44;
 }
 
 // @f4 0x141ece330  Havok/behavior/behavior/modifier/computedirection/hkbComputeDirectionModifier.h:26
@@ -278,14 +278,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbComputeDirectionModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbComputeDirectionModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ece3b0

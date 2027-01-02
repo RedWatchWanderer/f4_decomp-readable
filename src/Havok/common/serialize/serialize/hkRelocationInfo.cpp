@@ -333,7 +333,7 @@ template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
-    void pushBack(const T& t);
+    void pushBack(const T& e);
     void clearAndDeallocate();
     T* expandBy(int n);
 };
@@ -378,8 +378,8 @@ public:
 
 // src: PC_PDB_2019 0x141934da0
 template <>
-void hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Import const& t)
+void hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Import const& e)
 {
-    this->_pushBack(hkContainerHeapAllocator::get(), t);
+    this->_pushBack(hkContainerHeapAllocator::get(), e);
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_pushBack

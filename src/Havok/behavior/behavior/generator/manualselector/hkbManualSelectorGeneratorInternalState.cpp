@@ -135,7 +135,7 @@ struct hkbManualSelectorGeneratorInternalState {
 
 class hkbManualSelectorGenerator {
 public:
-  void setInternalState(const hkbManualSelectorGeneratorInternalState &state);
+  void setInternalState(const hkbManualSelectorGeneratorInternalState &internalStateIn);
   char m_pad[0xb8];
   short m_currentGeneratorIndex;
   short m_generatorIndexAtActivate;
@@ -144,10 +144,10 @@ public:
 
 // src: PC_PDB_2019 0x141fd2900
 void hkbManualSelectorGenerator::setInternalState(
-    const hkbManualSelectorGeneratorInternalState &state) {
-  m_currentGeneratorIndex = state.m_currentGeneratorIndex;
-  m_generatorIndexAtActivate = state.m_generatorIndexAtActivate;
-  m_activeTransitions = state.m_activeTransitions;
+    const hkbManualSelectorGeneratorInternalState &internalStateIn) {
+  m_currentGeneratorIndex = internalStateIn.m_currentGeneratorIndex;
+  m_generatorIndexAtActivate = internalStateIn.m_generatorIndexAtActivate;
+  m_activeTransitions = internalStateIn.m_activeTransitions;
 }
 
 // @f4 0x141fd2ab0  Havok/behavior/behavior/generator/manualselector/hkbManualSelectorGeneratorInternalState.h:24

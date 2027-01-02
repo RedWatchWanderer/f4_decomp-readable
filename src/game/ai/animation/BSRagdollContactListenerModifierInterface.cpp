@@ -2535,18 +2535,18 @@ public:
 	uint16_t      childCount;  // 132
 };
 
-uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* a_object, void* visitor)
+uint32_t BSVisit_TraverseScenegraphNPCollision_lambda_b2dc7135(NiAVObject* apAVObject, void* visitor)
 {
 	uint32_t result = 0;
-	if (a_object) {
-		NiCollisionObject* collision = a_object->m_spCollisionObject;
+	if (apAVObject) {
+		NiCollisionObject* collision = apAVObject->m_spCollisionObject;
 		if (collision && collision->GetBody()) {
 			uint32_t value;
 			const uint32_t* id = collision->bhkNPCollisionObject_GetBodyId(value);
 			UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(*id, collision->bhkNPCollisionObject_AccessWorld(), true);
 			result = 0;
 		}
-		SceneNode* node = a_object->AsNode();
+		SceneNode* node = apAVObject->AsNode();
 		if (node) {
 			uint32_t count = node->childCount;
 			for (uint32_t i = 0; i < count && result != 1; ++i)
@@ -3795,8 +3795,8 @@ void* BSTScrapSet_Entry_QKey_bhkPhysicsSystem(void* value)
 // @f4 0x140f9ff30  bscore/bstbtree.h:180
 // BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem: indexed qword field getter, table at 0x30.
 // src: reasoned â€” unsigned index keeps the zero-extend + scaled load (L37).
-long long BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem(void* self, unsigned int index) {
-    return *(long long*)((char*)self + 0x30 + (size_t)index * 8);
+long long BSTBTreePolicy_Node_QLeftEntryNode_bhkPhysicsSystem(void* self, unsigned int auiEntryIndex) {
+    return *(long long*)((char*)self + 0x30 + (size_t)auiEntryIndex * 8);
 }
 
 // @f4 0x140f9ff40  bscore/bstbtree.h:184
@@ -3807,9 +3807,9 @@ struct Self {
 };
 
 // src: reasoned — returns the element after the one indexed
-void* BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem(Self* self, unsigned int index)
+void* BSTBTreePolicy_Node_QRightEntryNode_bhkPhysicsSystem(Self* self, unsigned int auiIndex)
 {
-    return (&self->value)[index + 1];
+    return (&self->value)[auiIndex + 1];
 }
 
 // @f4 0x140f9ff50  bscore/BSTScatterTable.h:163

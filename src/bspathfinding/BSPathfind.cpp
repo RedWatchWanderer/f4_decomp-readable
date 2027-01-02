@@ -511,11 +511,11 @@ void BSPathingLocation_ctor(void*, void*, void*);
 void BSPathingLocation_dtor(void*);
 unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind(void*, void*, void*, float, void*, void*, void*, unsigned char);
 
-unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* apArg2, void* apArg3, float apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
+unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* arStartLocation, void* arGoalLocation, float afRadius, void* apCenterFilter, void* apSideFilter, unsigned char abAllowExtraRaycasts)
 {
     unsigned char tmp[40];
-    BSPathingLocation_ctor(tmp, apArg2, apArg3);
-    unsigned char result2 = BSPathing_CheckLineOfSightRadius_BSPathfind(apArg1, apArg2, apArg3, apArg4, tmp, apArg5, apArg6, apArg7);
+    BSPathingLocation_ctor(tmp, arStartLocation, arGoalLocation);
+    unsigned char result2 = BSPathing_CheckLineOfSightRadius_BSPathfind(apArg1, arStartLocation, arGoalLocation, afRadius, tmp, apCenterFilter, apSideFilter, abAllowExtraRaycasts);
     BSPathingLocation_dtor(tmp);
     return result2;
 }
@@ -2089,7 +2089,7 @@ public:
     int FindExitEdge(unsigned short ausTriangle, const NiPoint3& arStart, const NiPoint3& arEnd, NiPoint3& arOut);
     static EDGE_EXTRA_INFO_TYPE GetEdgeType(const BSFastNavmeshEdgeHandle& arEdge);
     static bool GetMatchingEdge(const BSFastNavmeshEdgeHandle& arEdge, BSFastNavmeshEdgeHandle& arMatch);
-    bool GetEdgeVertices(unsigned short ausTriangle, int aiEdge, NiPoint3* apVert0, NiPoint3* apVert1);
+    bool GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3* apRetVert1, NiPoint3* apRetVert2);
     bool ComputeTriangleZForLocation(unsigned short ausTriangle, const NiPoint3& arLocation, float& arZ) const;
 
     unsigned char pad00[0x10];
@@ -2779,22 +2779,22 @@ struct ArrayQuickSortFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Allocator>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, T& key);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, T& arValue);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<float, BSScrapArrayAllocator>(BSTArray<float, BSScrapArrayAllocator>& array, float& key)
+uint32_t FindFirstGreaterEqualSorted<float, BSScrapArrayAllocator>(BSTArray<float, BSScrapArrayAllocator>& arArray, float& arValue)
 {
     ArrayQuickSortFunctor<float> compare;
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            float& item = static_cast<float*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            float& item = static_cast<float*>(arArray.data)[mid];
+            int32_t order = compare(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -4450,7 +4450,7 @@ bool FindMatchingEdgeFunctorKeepSmartPointers::operator()(const BSFastNavmeshEdg
 
 // @f4 0x14249a4f0
 namespace ns_BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4460,7 +4460,7 @@ struct EventSink {
     EventSink* BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;

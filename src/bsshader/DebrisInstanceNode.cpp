@@ -169,15 +169,15 @@ struct DebrisInstanceNode
     unsigned char objectState[0x148];
     BSGeometry* m_geom;
 
-    void NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& update, uint32_t phase);
+    void NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& data, uint32_t flags);
 };
 
 void NiNode_UpdateDownwardPass(DebrisInstanceNode* object, NiUpdateData* update, uint32_t phase);
 void NVFlex_DebrisInstanceNode_CacheProperties(DebrisInstanceNode* object);
 
-void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& data, uint32_t phase)
+void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& data, uint32_t flags)
 {
-    NiNode_UpdateDownwardPass(this, &data, phase);
+    NiNode_UpdateDownwardPass(this, &data, flags);
     if ((data.flags & 1) && m_geom->NeedsRefresh())
         NVFlex_DebrisInstanceNode_CacheProperties(this);
 }

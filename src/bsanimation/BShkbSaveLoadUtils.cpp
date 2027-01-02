@@ -1618,9 +1618,9 @@ int BSTObjectArena_Add_SavedManualSelectorGeneratorData(BSTObjectArena* self,uin
     BSFixedString_ctor_2(savedManualSelectorGeneratorData + 8, (uint64_t)(aP1));
     CopyWords((uint16_t *)(savedManualSelectorGeneratorData + 0x10), (const uint16_t *)(aP1 + 8));
   }
-  int value1 = self->Size;
+  int size = self->Size;
   BSFixedString_dtor((uint64_t)(aP1));
-  return value1 - 1;
+  return size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedManualSelectorGeneratorData
 

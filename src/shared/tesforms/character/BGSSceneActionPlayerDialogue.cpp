@@ -745,11 +745,11 @@ struct LocalBGSSceneActionPlayerDialogue
 };
 
 LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneActionPlayerDialogue* self,
-    const LocalBGSScene* scene, TESObjectREFR* target)
+    const LocalBGSScene* apParentScene, TESObjectREFR* apTarget)
 {
     LocalTESTopic* result = 0;
     unsigned int handle;
-    unsigned __int64 handleValue = TESQuest_GetAliasedRef(scene->quest, &handle, self->alias);
+    unsigned __int64 handleValue = TESQuest_GetAliasedRef(apParentScene->quest, &handle, self->alias);
     LocalSmartPtr smart;
     smart.ptr = 0;
     ResolveHandle((const unsigned int*)handleValue, smart);
@@ -757,14 +757,14 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
     int response = self->responseType;
     if (response != 4)
     {
-        if (target != pPlayer)
+        if (apTarget != pPlayer)
         {
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response]) != 0)
             {
                 LocalBGSKeyword* keyword = self->keywords40[response];
                 int subtype = keyword ? 0 : 2;
                 TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, subtype,
-                    (TESObjectREFR*)pPlayer, target, 0, 0, keyword);
+                    (TESObjectREFR*)pPlayer, apTarget, 0, 0, keyword);
                 if (info)
                     result = info->pParentTopic;
             }
@@ -777,7 +777,7 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
             {
                 int subtype = self->keywordsB8[response] ? 0 : 2;
                 TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, subtype,
-                    (TESObjectREFR*)pPlayer, target, 0, 0, 0);
+                    (TESObjectREFR*)pPlayer, apTarget, 0, 0, 0);
                 if (info)
                     result = info->pParentTopic;
             }
@@ -1116,10 +1116,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSSceneActionPlayerDialogue_lambda_72a3dd98_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionPlayerDialogue_lambda_72a3dd98_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1184,9 +1184,9 @@ bool BGSSceneActionPlayerDialogue_lambda_f17d5035_helper_func_cdecl(ManagedObjec
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_operator_call(void*, void* entry)
+bool BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1620,12 +1620,10 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionPlayerDialogue()
 }
 
 // @f4 0x142b62220
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

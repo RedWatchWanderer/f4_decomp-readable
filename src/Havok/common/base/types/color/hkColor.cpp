@@ -88,8 +88,8 @@ unsigned int hkColor::getRandomColor(hkPseudoRandomGenerator& rand)
 // @f4 0x1419cf560  Havok/common/base/algorithm/pseudorandom/hkPseudoRandomGenerator.h:93
 float hkPseudoRandomGenerator_getRandReal01();
 
-float hkPseudoRandomGenerator_getRandRange(float a, float b, float c)
+float hkPseudoRandomGenerator_getRandRange(float a, float min, float max)
 {
     float t = hkPseudoRandomGenerator_getRandReal01();
-    return b + t * (c - b);
+    return min + t * (max - min);
 }

@@ -1530,7 +1530,7 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph<hkRefP
 
 // @f4 0x141deb0a0  Havok/behavior/utilities/visualdebugger/hkbvdbcommands.h:511
 namespace ns_hkbAuxiliaryNodeInfo_ctor {
-// addr: 0x141a98a50
+// addr: 0x141deb0a0
 // src: RTTI (hkxVertexAnimation constructor)
 
 

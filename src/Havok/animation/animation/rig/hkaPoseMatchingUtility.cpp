@@ -25,15 +25,15 @@ struct Object2
     __m128 m_quad; // +0x0
 };
 
-Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short apArg2, unsigned short apArg3, unsigned short apArg4, Object2* apArg5)
+Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short rootBoneIdx, unsigned short otherBoneIdx, unsigned short anotherBoneIdx, Object2* rotAxis)
 {
     apArg1->m_candidatePoses_m_capacityAndFlags = 0x80000000;
     apArg1->m_candidatePoses_m_data = 0;
-    (&apArg1->m_rootBoneIdx)[0] = apArg2;
+    (&apArg1->m_rootBoneIdx)[0] = rootBoneIdx;
     (&apArg1->m_candidatePoses_m_size)[0] = 0;
-    apArg1->m_otherBoneIdx = apArg3;
-    (&apArg1->m_anotherBoneIdx)[0] = apArg4;
-    (&apArg1->m_rotationAxis)[0] = (&apArg5->m_quad)[0];
+    apArg1->m_otherBoneIdx = otherBoneIdx;
+    (&apArg1->m_anotherBoneIdx)[0] = anotherBoneIdx;
+    (&apArg1->m_rotationAxis)[0] = (&rotAxis->m_quad)[0];
     return apArg1;
 }
 

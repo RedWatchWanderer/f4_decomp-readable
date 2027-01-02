@@ -1461,10 +1461,10 @@ std_pair_bnet_BNetError_BSPlatform_BNetResult* std_pair_bnet_BNetError_BSPlatfor
 }   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers
 
 // @f4 0x1425a4f70  VC/utility:138
-extern "C" void* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers_2(void* dest, void* src, uint32_t* val)
+extern "C" void* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers_2(void* dest, void* _Val1, uint32_t* _Val2)
 {
-    *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(src);
-    *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *val;
+    *reinterpret_cast<uint64_t*>(dest) = *reinterpret_cast<uint64_t*>(_Val1);
+    *reinterpret_cast<uint32_t*>((uint8_t*)dest + 8) = *_Val2;
 
     return dest;
 }
@@ -2783,7 +2783,7 @@ void BSTScatterTableBase_KillTable_bnet(void* self, VisitFn aFunctor, bool abFre
 // @f4 0x1425a54e0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn aFunctor, bool abFreeMemory)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x3018);
@@ -2792,12 +2792,12 @@ void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn fn, bool r
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             *reinterpret_cast<uint32_t*>(base + 0x4) = 0;
             *reinterpret_cast<void**>(base + 0x3018) = nullptr;
         }
@@ -2829,14 +2829,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* sentinel;
-    bool SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entries, uint32_t hash, const uint64_t* key, const uint32_t* value);
+    bool SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue);
 };
 
 // src: PC_PDB_2019 0x1425a5570
-bool ScatterTable::SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2852,11 +2852,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResu
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(this, entries);
+                BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;
@@ -5100,13 +5100,13 @@ template const BSPlatform::BNetResult& BSTScatterTableEntry<BSPlatform::BNetResu
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_bnet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bnet() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_bnet() const
 {
     return &BSTScatterTableKernel_deadbeef_bnet;
 }
@@ -5116,13 +5116,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bn
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const
 {
     return &BSTScatterTableKernel_deadbeef_BSPlatform_324;
 }
@@ -5307,21 +5307,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(BSTScatterTableKerne
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_bnet(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_bnet(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -5358,21 +5358,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(BSTScatter
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

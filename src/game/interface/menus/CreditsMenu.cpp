@@ -436,14 +436,14 @@ void TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu();
 }
 
 // Lazily creates the menu manager, then registers the credits menu with it.
-void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* userData)
+void* TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_ctor(void* self, void* apfStaticUpdate)
 {
     void* manager = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!manager) {
         manager = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = manager;
     }
-    UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, userData);
+    UI_RegisterMenu(manager, "CreditsMenu", (void*)&TMenuFactory_CreditsMenu_g_pCreditsMenuNameA_CreateMenu, apfStaticUpdate);
     return self;
 }
 
@@ -564,12 +564,10 @@ void init_g_CreditsMenuFactory()
 }   // namespace ns_init_g_CreditsMenuFactory
 
 // @f4 0x142bf1080
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

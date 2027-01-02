@@ -322,7 +322,7 @@ public:
 class NameTable_NMFM_InternalInstanceData_ctor
 {
 public:
-    explicit NameTable_NMFM_InternalInstanceData_ctor(uint32_t count);
+    explicit NameTable_NMFM_InternalInstanceData_ctor(uint32_t auiNumChannels);
 
     void* pNext;                                // 0x00
     void* spGraphManager;                               // 0x08
@@ -340,11 +340,11 @@ public:
     // 0x38: indices[count], then names[count]
 };
 
-NameTable_NMFM_InternalInstanceData_ctor::NameTable_NMFM_InternalInstanceData_ctor(uint32_t count)
-    : pNext(0), spGraphManager(0), hAnim(0), uiNumChannels(count)
+NameTable_NMFM_InternalInstanceData_ctor::NameTable_NMFM_InternalInstanceData_ctor(uint32_t auiNumChannels)
+    : pNext(0), spGraphManager(0), hAnim(0), uiNumChannels(auiNumChannels)
 {
     pChannelData = (uint32_t*)((char*)this + 0x38);
-    memset(pChannelData, 0, count * sizeof(uint32_t));
+    memset(pChannelData, 0, auiNumChannels * sizeof(uint32_t));
     pChannelNames = (BSFixedString_ctor_*)(pChannelData + this->uiNumChannels);
     for (uint32_t i = 0; i < this->uiNumChannels; ++i)
         new (&pChannelNames[i]) BSFixedString_ctor_;

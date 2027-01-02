@@ -222,8 +222,6 @@ struct hkbRigidBodySetup {
   enum Type : int;
 };
 
-class hkbSymbolIdMap;
-class hkbRagdollDriver;
 class hkbCharacter {
 public:
   char m_characterState[0x40];

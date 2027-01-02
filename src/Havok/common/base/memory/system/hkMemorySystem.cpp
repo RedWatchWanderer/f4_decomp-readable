@@ -5,9 +5,9 @@
 #include "types/hkMemorySystem.h"
 
 // @f4 0x141a7ea00  Havok/common/base/memory/system/hkMemorySystem.cpp:14
-unsigned int* hkMemorySystem_FrameInfo_ctor(unsigned int* destination, unsigned int value)
+unsigned int* hkMemorySystem_FrameInfo_ctor(unsigned int* destination, unsigned int solverBufferSize)
 {
-    *destination = value;
+    *destination = solverBufferSize;
     return destination;
 }
 
@@ -126,9 +126,9 @@ void hkMemorySystem_garbageCollect(DispatchObject* self)
 // @f4 0x141a7ead0  Havok/common/base/memory/system/hkMemorySystem.cpp:20
 extern void* hkMemorySystem_s_instance;
 
-void hkMemorySystem_replaceInstance(void* apArg1)
+void hkMemorySystem_replaceInstance(void* m)
 {
-    hkMemorySystem_s_instance = apArg1;
+    hkMemorySystem_s_instance = m;
 }
 
 // @f4 0x141a7eae0  Havok/common/base/memory/system/hkMemorySystem.cpp:25

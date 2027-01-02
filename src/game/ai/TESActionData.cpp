@@ -247,9 +247,9 @@ void TESActionData_DoIt(void* apArg1)
 // @f4 0x140f1e8a0  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
-Pair* TESActionData_lambda_c9b19c4a_ctor(Pair* self, Pair* other)
+Pair* TESActionData_lambda_c9b19c4a_ctor(Pair* self, Pair* _AeNewPriority)
 {
-    self->value = other->value;
+    self->value = _AeNewPriority->value;
     return self;
 }
 

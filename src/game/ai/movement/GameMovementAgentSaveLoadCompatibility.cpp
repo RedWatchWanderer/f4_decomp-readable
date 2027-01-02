@@ -37,7 +37,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
@@ -71,7 +71,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;

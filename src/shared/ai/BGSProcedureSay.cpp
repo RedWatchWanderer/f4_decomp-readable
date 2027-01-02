@@ -285,7 +285,7 @@ void BGSProcedureSayExecState::InitLoadGame()
 }
 
 // @f4 0x1406fe2e0  game/ai/AIProcess.h:1380
-void* BGSProcedureSay_lambda_0ca4d36f_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSProcedureSay_lambda_0ca4d36f_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1406fe2f0  game/ai/AIProcess.h:1380
 namespace ns_BGSProcedureSay_lambda_0ca4d36f_operator_call {
@@ -958,8 +958,8 @@ extern "C" {
     extern void* kProcedureSayParamTypes_0_pTypeCheck[];
 }
 
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSayParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
+extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureSayParamTypes(void* unused_rcx, uint32_t iparamIndex) {
+    uint64_t index = (uint64_t)iparamIndex * 3;
     return kProcedureSayParamTypes_0_pTypeCheck[index];
 }
 
@@ -1478,12 +1478,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureSay()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureSay
 
 // @f4 0x142bbb890
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

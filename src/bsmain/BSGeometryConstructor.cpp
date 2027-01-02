@@ -1231,35 +1231,35 @@ struct Arr_141ce5000 {
         }
     }
 
-    bool SetSize(uint32_t auiNewSize);
+    bool SetSize(uint32_t aiNewSize);
 };
 
 // Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
 // src: PC_PDB_2019 0x141ce5000
-bool Arr_141ce5000::SetSize(uint32_t auiNewSize) {
+bool Arr_141ce5000::SetSize(uint32_t aiNewSize) {
     bool bres = true;
-    if (auiNewSize == 0) {
+    if (aiNewSize == 0) {
         if (pBuffer) {
             iSize = 0;
         }
-    } else if (auiNewSize == iSize) {
+    } else if (aiNewSize == iSize) {
         bres = true;
     } else {
-        if (auiNewSize > uiAllocSize) {
+        if (aiNewSize > uiAllocSize) {
             if (uiAllocSize == 0) {
-                bres = BSScrapArrayAllocator_Allocate(this, auiNewSize, sizeof(Elem_141ce5000));
+                bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(Elem_141ce5000));
             } else {
-                bres = BSScrapArrayAllocator_Reallocate(this, auiNewSize, iSize, 0, 0, sizeof(Elem_141ce5000));
+                bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(Elem_141ce5000));
             }
             if (bres) {
-                ConstructRange(iSize, auiNewSize - iSize);
+                ConstructRange(iSize, aiNewSize - iSize);
             }
-        } else if (auiNewSize >= iSize) {
-            ConstructRange(iSize, auiNewSize - iSize);
+        } else if (aiNewSize >= iSize) {
+            ConstructRange(iSize, aiNewSize - iSize);
         }
     }
     if (bres) {
-        iSize = auiNewSize;
+        iSize = aiNewSize;
     }
     return bres;
 }

@@ -2704,7 +2704,7 @@ public:
     };
 
     bool GetFlag(uint32_t bit) const { return ((uiFlags >> bit) & 1) != 0; }
-    bool UpdateSkyStaticReference(SkyStaticRefData& data);
+    bool UpdateSkyStaticReference(SkyStaticRefData& arData);
 
     char pad000[0x48];
     TESWeather* pCurrentWeather;
@@ -2716,10 +2716,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x140655f60
-bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
+bool Sky::UpdateSkyStaticReference(SkyStaticRefData& arData)
 {
     bool bResult = false;
-    BSPointerHandle<TESObjectREFR> hRef = data.Data_First;
+    BSPointerHandle<TESObjectREFR> hRef = arData.Data_First;
     NiPointer<TESObjectREFR> spskyStaticRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spskyStaticRef);
     if (spskyStaticRef && spskyStaticRef->Get3D()) {
@@ -2728,13 +2728,13 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
         float fLastAlpha = 0.0f;
         if (pCurrentWeather) {
             if (GetFlag(22)) {
-                findMe.bFound = data.bInCurrentWeather;
+                findMe.bFound = arData.bInCurrentWeather;
             } else {
                 pCurrentWeather->ForEachSkyStatic(findMe);
                 if (findMe.bFound) {
-                    data.bInCurrentWeather = true;
+                    arData.bInCurrentWeather = true;
                 } else {
-                    data.bInCurrentWeather = false;
+                    arData.bInCurrentWeather = false;
                 }
             }
             if (findMe.bFound) {
@@ -2742,24 +2742,24 @@ bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
                 findMe.bFound = false;
             }
         } else {
-            data.bInCurrentWeather = false;
+            arData.bInCurrentWeather = false;
         }
         if (pLastWeather) {
             if (GetFlag(22)) {
-                findMe.bFound = data.bInLastWeather;
+                findMe.bFound = arData.bInLastWeather;
             } else {
                 pLastWeather->ForEachSkyStatic(findMe);
                 if (findMe.bFound) {
-                    data.bInLastWeather = true;
+                    arData.bInLastWeather = true;
                 } else {
-                    data.bInLastWeather = false;
+                    arData.bInLastWeather = false;
                 }
             }
             if (findMe.bFound) {
                 fLastAlpha = 1.0f;
             }
         } else {
-            data.bInLastWeather = false;
+            arData.bInLastWeather = false;
         }
         float falpha = (1.0f - fCurrentWeatherPct) * fLastAlpha + fCurrentWeatherPct * fCurrentAlpha;
         float fDeltaY = spskyStaticRef->data.location.y - pPlayer->data.location.y;

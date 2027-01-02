@@ -149,7 +149,7 @@ namespace PowerArmor {
 void DoActorToFurnitureSwap(Actor& actor, TESObjectREFR& furniture, PROCESS_TYPE processType);
 void SwitchFromPowerArmorActorLoaded(Actor& actor, PROCESS_TYPE processType);
 TESRace* GetPowerArmorRace();
-void SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE processType);
+void SwitchFromPowerArmorFurnitureLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeOverride);
 }
 
 namespace ExitPowerArmor {
@@ -176,42 +176,42 @@ public:
 };
 
 // src: PC_PDB_2019 0x1409ce860
-void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE aProcessTypeOverride) {
+void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeOverride) {
     ObjectRefHandle furnitureHandle;
-    if (actor.spExtraList->GetPowerArmorHandle(furnitureHandle)) {
+    if (arWearer.spExtraList->GetPowerArmorHandle(furnitureHandle)) {
         ScopedThreadContext context(0x65);
         PROCESS_TYPE wearerProcessLevel = aProcessTypeOverride;
         if (wearerProcessLevel == 4) {
-            wearerProcessLevel = Actor_GetProcessLevel(actor);
+            wearerProcessLevel = Actor_GetProcessLevel(arWearer);
         }
         NiPointer<TESObjectREFR> sparmorFurniture;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(furnitureHandle, sparmorFurniture);
         TESObjectREFR* furniture = sparmorFurniture;
         if (furniture) {
-            ExtraAnimGraphPreload* preload = static_cast<ExtraAnimGraphPreload*>(actor.spExtraList->GetByType(0xce));
+            ExtraAnimGraphPreload* preload = static_cast<ExtraAnimGraphPreload*>(arWearer.spExtraList->GetByType(0xce));
             if (preload && !preload->IsFinishedLoading()) {
-                actor.spExtraList->SetPowerArmorState(4);
+                arWearer.spExtraList->SetPowerArmorState(4);
             } else {
                 if (preload) {
                     preload->bUse = true;
                 }
-                DoActorToFurnitureSwap(actor, *furniture, wearerProcessLevel);
+                DoActorToFurnitureSwap(arWearer, *furniture, wearerProcessLevel);
             }
-            TESObjectCELL* pcell = actor.pParentCell;
+            TESObjectCELL* pcell = arWearer.pParentCell;
             if (!furniture->GetHasOwner() && furniture->pParentCell && pcell->GetOwner()) {
-                if (&actor == TESObjectREFR_pPlayerRefr || !pcell->IsActorCellOwner(&actor)) {
-                    if (actor.GetCanDoFavor(true)) {
+                if (&arWearer == TESObjectREFR_pPlayerRefr || !pcell->IsActorCellOwner(&arWearer)) {
+                    if (arWearer.GetCanDoFavor(true)) {
                         furniture->SetOwner(PlayerCharacter::GetSingleton()->data_pObjectReference);
                     } else {
-                        furniture->SetOwner(static_cast<TESForm*>(TESObjectREFR_GetOriginalObjectReference(&actor)));
+                        furniture->SetOwner(static_cast<TESForm*>(TESObjectREFR_GetOriginalObjectReference(&arWearer)));
                     }
                 }
             }
-            if (&actor == TESObjectREFR_pPlayerRefr) {
+            if (&arWearer == TESObjectREFR_pPlayerRefr) {
                 NiPointer<Actor> spcameraTarget;
                 PlayerCamera::GetSingleton()->GetCameraTarget(spcameraTarget);
-                if (spcameraTarget == &actor) {
-                    actor.spExtraList->SetPowerArmorCollisionGroup(PlayerCamera::SetReferenceCollisionGroupToCamera(*furniture));
+                if (spcameraTarget == &arWearer) {
+                    arWearer.spExtraList->SetPowerArmorCollisionGroup(PlayerCamera::SetReferenceCollisionGroupToCamera(*furniture));
                     PlayerCamera::GetSingleton()->StartFurnitureMode(furniture);
                     ExitPowerArmor::NotifyOfExitPowerArmor();
                 }
@@ -224,7 +224,7 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 PlayerCharacter::GetSingleton()->SetLastUsedPowerArmor(furniture->GetHandle());
             }
             if (wearerProcessLevel > 1) {
-                SwitchFromPowerArmorActorLoaded(actor, static_cast<PROCESS_TYPE>(4));
+                SwitchFromPowerArmorActorLoaded(arWearer, static_cast<PROCESS_TYPE>(4));
             }
             BGSDynamicPersistenceManager::GetSingleton()->DemoteReference(furniture, GetPowerArmorRace(), false);
         }

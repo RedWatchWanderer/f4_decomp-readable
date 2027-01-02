@@ -93,12 +93,12 @@ struct Object
 
 void hclBoneSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclBoneSpaceSkinPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclBoneSpaceSkinPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, auiArg1, apThis->m_outputBufferIndex, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, auiArg1, apThis->m_outputBufferIndex, 1);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, auiArg1, apThis->m_outputBufferIndex, 2);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, auiArg1, apThis->m_outputBufferIndex, 3);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, tracker, apThis->m_outputBufferIndex, 0);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, tracker, apThis->m_outputBufferIndex, 1);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, tracker, apThis->m_outputBufferIndex, 2);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k38, tracker, apThis->m_outputBufferIndex, 3);
 }
 
 // @f4 0x141e74a60  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNTBOperatorCpu.cpp:42

@@ -24,10 +24,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* PathingRequestFly_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* PathingRequestFly_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -41,16 +41,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool PathingRequestFly_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool PathingRequestFly_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -253,15 +253,15 @@ inline TESObjectREFR* PathingFlyAsActor(TESForm* form)
 // src: RTTI .?AVPathingRequestFly@@, virtual function slot 4; the real name is not known yet.
 // Loads the fly request: the base request, the actor to fly (kept as a handle), the furniture form (type 0x51) and
 // four more values.
-void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& stream)
+void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& arStream)
 {
-    PathingRequest_Read(request, &stream);
+    PathingRequest_Read(request, &arStream);
     char* self = reinterpret_cast<char*>(request);
     bool bhasRef = false;
-    stream.DoRead(&bhasRef);
+    arStream.DoRead(&bhasRef);
     if (bhasRef) {
         uint32_t formID;
-        stream.DoReadNumericID(&formID);
+        arStream.DoReadNumericID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESObjectREFR* pRef = NULL;
         if (pform) {
@@ -278,10 +278,10 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
         *reinterpret_cast<uint32_t*>(self + 0x140) = handle;
     }
     bool bhasIdle = false;
-    stream.DoRead(&bhasIdle);
+    arStream.DoRead(&bhasIdle);
     if (bhasIdle) {
         uint32_t formID;
-        stream.DoReadNumericID(&formID);
+        arStream.DoReadNumericID(&formID);
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         TESForm* furniture = NULL;
         if (pform && reinterpret_cast<const uint8_t*>(pform)[0x1A] == 0x51) {
@@ -289,10 +289,10 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
         }
         *reinterpret_cast<TESForm**>(self + 0x148) = furniture;
     }
-    stream.Read4(self + 0x150);
-    stream.DoRead(reinterpret_cast<bool*>(self + 0x15C));
-    stream.Read4(self + 0x154);
-    stream.Read4(self + 0x158);
+    arStream.Read4(self + 0x150);
+    arStream.DoRead(reinterpret_cast<bool*>(self + 0x15C));
+    arStream.Read4(self + 0x154);
+    arStream.Read4(self + 0x158);
 }
 }   // namespace ns_PathingRequestFly_Read
 
@@ -315,9 +315,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestFly_lambda_f72932e6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool PathingRequestFly_lambda_f72932e6_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -671,12 +671,12 @@ void init_autoRegisterPathingRequestFly()
 }   // namespace ns_init_autoRegisterPathingRequestFly
 
 // @f4 0x142bbe3b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

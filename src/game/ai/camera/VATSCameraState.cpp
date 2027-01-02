@@ -219,7 +219,7 @@ void VATSCameraState_SetCameraTranslation(uint32_t* dest, const uint32_t* arTran
 }
 
 // @f4 0x141257210  game/ai/AIProcess.h:1380
-void* VATSCameraState_lambda_41e5d599_ctor(void** self, void* value) { *self = value; return self; }
+void* VATSCameraState_lambda_41e5d599_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x141257220  game/ai/AIProcess.h:1380
 namespace ns_VATSCameraState_lambda_41e5d599_operator_call {

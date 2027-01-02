@@ -292,11 +292,11 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor);
 
 // src: PC_PDB_2019 0x1412b5b00
 template <>
-unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<DEFAULT_OBJECT>, BSTArrayHeapAllocator, DEFAULT_OBJECT>(const BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>& arArray, const DEFAULT_OBJECT& arKey, const ArrayQuickSortFunctor<DEFAULT_OBJECT>& arFunctor)
+unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<DEFAULT_OBJECT>, BSTArrayHeapAllocator, DEFAULT_OBJECT>(const BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator>& arArray, const DEFAULT_OBJECT& arValue, const ArrayQuickSortFunctor<DEFAULT_OBJECT>& arFunctor)
 {
     int iFound = -1;
     int iLow = 0;
@@ -308,7 +308,7 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
             if (iFound != -1)
                 return iFound;
             int iMid = iLow + ((iHigh - iLow) >> 1);
-            int iResult = arFunctor(arKey, arArray[iMid]);
+            int iResult = arFunctor(arValue, arArray[iMid]);
             if (iResult < 0)
                 iHigh = iMid - 1;
             else if (iResult > 0)

@@ -363,7 +363,7 @@ struct Item {
     uint32_t Waypoint_uiFlags;
 };
 
-uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
+uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* aValue)
 {
     uint32_t count = self->iAllocSize;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
@@ -371,13 +371,13 @@ uint32_t BSTArray_Add_BGSProcedureRangeExecState(Outer* self, Item* src)
     if (iindex != 0xFFFFFFFFu) {
         Item* slot = &((Item*)self->pBuffer)[iindex];
         if (slot) {
-            slot->fHeuristicScore = src->fHeuristicScore;
-            slot->fTime = src->fTime;
-            slot->Waypoint_Position_x = src->Waypoint_Position_x;
-            slot->Waypoint_Position_y = src->Waypoint_Position_y;
-            slot->Waypoint_Position_z = src->Waypoint_Position_z;
-            slot->Waypoint_usTriangleIndex = src->Waypoint_usTriangleIndex;
-            slot->Waypoint_uiFlags = src->Waypoint_uiFlags;
+            slot->fHeuristicScore = aValue->fHeuristicScore;
+            slot->fTime = aValue->fTime;
+            slot->Waypoint_Position_x = aValue->Waypoint_Position_x;
+            slot->Waypoint_Position_y = aValue->Waypoint_Position_y;
+            slot->Waypoint_Position_z = aValue->Waypoint_Position_z;
+            slot->Waypoint_usTriangleIndex = aValue->Waypoint_usTriangleIndex;
+            slot->Waypoint_uiFlags = aValue->Waypoint_uiFlags;
         }
     }
     return iindex;
@@ -389,10 +389,10 @@ template unsigned int BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5
 // @f4 0x1400241b0  bscore/BSTArray.inl:1486
 void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
 
-void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t count)
+void BSTArray_InitialReserve_BGSProcedureRangeExecState(void* self, uint32_t aiReserveSize)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, count, 0x1c);
+    BSTArrayBase_InitialReserve((char*)self + 0x10, &functor, aiReserveSize, 0x1c);
 }
 
 // @f4 0x140024230  bscore/BSTArray.inl:745
@@ -406,14 +406,14 @@ struct Arr {
 bool BSTArrayBase_InsertUninitialized(void*, void*, void*, uint32_t, uint32_t, uint32_t);
 void BSPathingNode_ctor_2(void*, void*);
 
-bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t index, void* value)
+bool BSTArray_BSPathingNode_BSTArrayHeapAllocator_Insert(Arr* self, uint32_t aiIndex, void* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)self);
-    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->pBuffer, self->capacity, index, 0x48);
+    bool bres = BSTArrayBase_InsertUninitialized(&self->base, &functor, self->pBuffer, self->capacity, aiIndex, 0x48);
     if (bres) {
-        void* p = (char*)self->pBuffer + (uint64_t)index * 72;
+        void* p = (char*)self->pBuffer + (uint64_t)aiIndex * 72;
         if (p)
-            BSPathingNode_ctor_2(p, value);
+            BSPathingNode_ctor_2(p, aValue);
     }
     return bres;
 }

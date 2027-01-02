@@ -824,8 +824,6 @@ struct PACKAGE_DATA
     unsigned short iPackageSpecificFlags;
 };
 
-class TESPackage;
-
 // src: PDB 1.10.155 (class, GetTESPackage; the size, 0x30)
 class ActorPackage
 {
@@ -867,8 +865,6 @@ public:
     ActorPackage CurrentPackage;   // 18
     uint8_t unknown048[0xe8 - 0x48];
 };
-
-class CombatController;
 
 // src: PDB 1.10.155 (class, base TESForm; the size, 0x68)
 class TESBoundObject : public TESForm

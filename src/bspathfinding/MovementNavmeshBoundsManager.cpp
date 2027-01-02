@@ -376,7 +376,7 @@ struct SmartPointer
 
 struct PointerArray
 {
-    uint32_t BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* item);
+    uint32_t BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* aValue);
 
     SmartPointer* pBuffer;   // 0x00
     uint32_t iAllocSize;              // 0x08
@@ -384,7 +384,7 @@ struct PointerArray
     BSTArrayBase base;              // 0x10
 };
 
-uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* item)
+uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* aValue)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
     uint32_t iindex = base.AddUninitialized(functor, iAllocSize, 8);
@@ -392,7 +392,7 @@ uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const Sm
     {
         SmartPointer* slot = &pBuffer[iindex];
         if (slot)
-            new (slot) SmartPointer(*item);
+            new (slot) SmartPointer(*aValue);
     }
     return iindex;
 }

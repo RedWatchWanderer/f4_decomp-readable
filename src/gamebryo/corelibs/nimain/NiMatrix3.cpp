@@ -67,14 +67,14 @@ namespace ns_NiMatrix3_FromEulerAnglesXYZ {
 class NiMatrix3
 {
 public:
-    void FromEulerAnglesXYZ(float x, float y, float z);
+    void FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle);
 
 private:
     DirectX::XMVECTOR m_pEntry[3];
 };
 
 // src: PC_PDB_2019 0x141b90da0
-void NiMatrix3::FromEulerAnglesXYZ(float x, float y, float fZAngle)
+void NiMatrix3::FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle)
 {
     using DirectX::XMMATRIX;
     using DirectX::XMVECTOR;
@@ -85,7 +85,7 @@ void NiMatrix3::FromEulerAnglesXYZ(float x, float y, float fZAngle)
     const XMVECTOR basisW = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
 
     float sinX, cosX;
-    DirectX::XMScalarSinCos(&sinX, &cosX, -x);
+    DirectX::XMScalarSinCos(&sinX, &cosX, -fXAngle);
     const XMVECTOR xColY = _mm_shuffle_ps(_mm_set_ss(cosX), _mm_set_ss(sinX), _MM_SHUFFLE(3, 0, 0, 3));
     const XMVECTOR xColZ = _mm_mul_ps(_mm_shuffle_ps(xColY, xColY, _MM_SHUFFLE(3, 1, 2, 0)),
                                      _mm_setr_ps(1.0f, -1.0f, 1.0f, 1.0f));
@@ -96,7 +96,7 @@ void NiMatrix3::FromEulerAnglesXYZ(float x, float y, float fZAngle)
     rotationX.r[3] = basisW;
 
     float sinY, cosY;
-    DirectX::XMScalarSinCos(&sinY, &cosY, -y);
+    DirectX::XMScalarSinCos(&sinY, &cosY, -fYAngle);
     const XMVECTOR ySin = _mm_set_ss(sinY);
     const XMVECTOR yCos = _mm_set_ss(cosY);
     const XMVECTOR yColZ = _mm_shuffle_ps(ySin, yCos, _MM_SHUFFLE(3, 0, 3, 0));
@@ -133,14 +133,14 @@ namespace ns_NiMatrix3_FromEulerAnglesYXZ {
 class NiMatrix3
 {
 public:
-    void FromEulerAnglesYXZ(float y, float x, float z);
+    void FromEulerAnglesYXZ(float fYAngle, float fXAngle, float fZAngle);
 
 private:
     DirectX::XMVECTOR m_pEntry[3];
 };
 
 // src: PC_PDB_2019 0x141b91340
-void NiMatrix3::FromEulerAnglesYXZ(float y, float x, float fZAngle)
+void NiMatrix3::FromEulerAnglesYXZ(float fYAngle, float fXAngle, float fZAngle)
 {
     using DirectX::XMMATRIX;
     using DirectX::XMVECTOR;
@@ -151,7 +151,7 @@ void NiMatrix3::FromEulerAnglesYXZ(float y, float x, float fZAngle)
     const XMVECTOR basisW = _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f);
 
     float sinX, cosX;
-    DirectX::XMScalarSinCos(&sinX, &cosX, -x);
+    DirectX::XMScalarSinCos(&sinX, &cosX, -fXAngle);
     const XMVECTOR xColY = _mm_shuffle_ps(_mm_set_ss(cosX), _mm_set_ss(sinX), _MM_SHUFFLE(3, 0, 0, 3));
     const XMVECTOR xColZ = _mm_mul_ps(_mm_shuffle_ps(xColY, xColY, _MM_SHUFFLE(3, 1, 2, 0)),
                                      _mm_setr_ps(1.0f, -1.0f, 1.0f, 1.0f));
@@ -162,7 +162,7 @@ void NiMatrix3::FromEulerAnglesYXZ(float y, float x, float fZAngle)
     rotationX.r[3] = basisW;
 
     float sinY, cosY;
-    DirectX::XMScalarSinCos(&sinY, &cosY, -y);
+    DirectX::XMScalarSinCos(&sinY, &cosY, -fYAngle);
     const XMVECTOR ySin = _mm_set_ss(sinY);
     const XMVECTOR yCos = _mm_set_ss(cosY);
     const XMVECTOR yColZ = _mm_shuffle_ps(ySin, yCos, _MM_SHUFFLE(3, 0, 3, 0));
@@ -906,12 +906,12 @@ struct NiBinaryStream {
     virtual uint64_t DoWrite(float*, int);
 };
 
-extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
+extern "C" void NiMatrix3_SaveBinary(float* data, Cls* stream)
 {
     for (int i = 0; i < 3; ++i) {
         float* row = data + i;
         for (int j = 0; j < 3; ++j) {
-            void* obj = self->m_pkOstr;
+            void* obj = stream->m_pkOstr;
             float value = *row;
             uint64_t r = reinterpret_cast<NiBinaryStream*>(obj)->DoWrite(&value, 4);
             row += 4;

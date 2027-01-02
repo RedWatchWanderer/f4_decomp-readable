@@ -93,13 +93,13 @@ void* AnimationSpeedInformationSingleton_GetAnimationSpeedInformationDataRelativ
 namespace ns_AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType {
 extern char AnimationSpeedInformationDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class AnimationSpeedInformationSingleton
 {
 public:
     const void* AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType() const
+const void* AnimationSpeedInformationSingleton::AnimationSpeedInformationSingleton_AnimationSpeedInformationDBDataType() const
 {
     return &AnimationSpeedInformationDBDataNameSC;
 }
@@ -836,13 +836,13 @@ template void BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformati
 namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_AnimationSpeedInformationHelperSingleton {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationSpeedInformationHelperSingleton;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_QBuffer_AnimationSpeedInformationHelperSingleton() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_AnimationSpeedInformationHelperSingleton() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_QBuffer_AnimationSpeedInformationHelperSingleton() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationSpeedInformationHelperSingleton;
 }

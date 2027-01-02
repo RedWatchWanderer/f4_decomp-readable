@@ -92,19 +92,19 @@ struct Link
     Target* pObject;       // 0x00
     RefObject* spInstanceData;       // 0x08
 
-    Link* BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r);
+    Link* BGSObjectInstance_ctor_TESForm(Target* apObject, RefObject* apInstanceData);
 };
 
-Link* Link::BGSObjectInstance_ctor_TESForm(Target* t, RefObject* r)
+Link* Link::BGSObjectInstance_ctor_TESForm(Target* apObject, RefObject* apInstanceData)
 {
     Target** p = &pObject;
-    *p = t;
-    spInstanceData = r;
-    if (r)
-        _InterlockedIncrement(&r->uiRefCount);
-    if (t && t->IsReference() && !r)
+    *p = apObject;
+    spInstanceData = apInstanceData;
+    if (apInstanceData)
+        _InterlockedIncrement(&apInstanceData->uiRefCount);
+    if (apObject && apObject->IsReference() && !apInstanceData)
     {
-        RefObject* newRef = ExtraDataList_GetInstanceData(t->IsReference()->node);
+        RefObject* newRef = ExtraDataList_GetInstanceData(apObject->IsReference()->node);
         RefObject* old = spInstanceData;
         if (newRef != old)
         {
@@ -156,10 +156,10 @@ struct BGSObjectInstance {
     SharedCounted* spInstanceData;
 };
 
-BGSObjectInstance* BGSObjectInstance_operator_assign(BGSObjectInstance* dest, const BGSObjectInstance* src)
+BGSObjectInstance* BGSObjectInstance_operator_assign(BGSObjectInstance* dest, const BGSObjectInstance* arCopy)
 {
-    dest->pObject = src->pObject;
-    SharedCounted* incoming = src->spInstanceData;
+    dest->pObject = arCopy->pObject;
+    SharedCounted* incoming = arCopy->spInstanceData;
     SharedCounted* previous = dest->spInstanceData;
     if (incoming != previous) {
         if (incoming != 0) {
@@ -483,12 +483,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSObjectInstance()
 }
 
 // @f4 0x142b632e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

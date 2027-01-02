@@ -1507,8 +1507,8 @@ void* CombatBehaviorExpression::CombatBehaviorExpression_operator_cast_bool_bool
 
 // @f4 0x140889460  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorContextGrenade {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x140889460
+// src: reasoned; PC_PDB_2019 0x140889460 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -4607,8 +4607,6 @@ public:
     uint32_t eState;
 };
 
-class CombatBehaviorTreeNode;
-
 
 template <class Context>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase {
@@ -5800,17 +5798,17 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGrenadeThrow_LoadGame(void* 
 // @f4 0x14088d6b0  game/ai/combat/CombatBehaviorTreeNode.inl:70
 void CombatBehaviorStack_CheckBuffer(void*, int);
 
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, void* apArg2)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGrenadeThrowAtGroup(void* apArg1, void* apThread)
 {
-    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize;
     offset += 4;
-    CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
+    CombatBehaviorStack_CheckBuffer(apThread, offset);
+    *(int *)&((fields::CombatBehaviorThread *)apThread)->Stack_uiSize = offset;
 }
 
 // @f4 0x14088d6e0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGrenade {
-// addr: 0x140886780
+// addr: 0x14088d6e0
 // src: reasoned name
 
 extern "C" {
@@ -6847,12 +6845,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGrenade()
 }
 
 // @f4 0x142bc5240
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

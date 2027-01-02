@@ -811,7 +811,7 @@ void SummonCreatureEffect::HandleEvent(const BSFixedString& arEvent)
 }   // namespace ns_SummonCreatureEffect_HandleEvent
 
 // @f4 0x140c86890  game/ai/AIProcess.h:1380
-void* SummonCreatureEffect_lambda_ea480e74_ctor(void** self, void* value) { *self = value; return self; }
+void* SummonCreatureEffect_lambda_ea480e74_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x140c868a0  game/ai/AIProcess.h:1380
 namespace ns_SummonCreatureEffect_lambda_ea480e74_operator_call {
@@ -1716,7 +1716,7 @@ class BSSoundHandle;
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
-namespace BGSAnimSoundStateManager { BSFixedString const & QStopTag(); }
+namespace BGSAnimSoundStateManager { BSFixedString const & QPlayTag(); }
 uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *a1, uint8_t *a2);
 class BSAudioManager {
 public:
@@ -1756,7 +1756,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
         *(uint64_t *)(self - 0x30) = 0;
         self[0x38] = (uint8_t)0x1;
     }
-    uint8_t *v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QPlayTag()));
     if (*(int64_t *)v4 == *(int64_t *)(arEventC + 8)) {
         length = ((BSFixedString *)(arEventC + 0x10))->QLength();
         if (length != 0) {
@@ -1983,10 +1983,10 @@ bool SummonCreatureEffect_lambda_edbebc45_operator_call(unsigned int* apValue, l
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool SummonCreatureEffect_lambda_d42c98c6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool SummonCreatureEffect_lambda_d42c98c6_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -2422,13 +2422,13 @@ struct Array24 {
 	BSTArrayBase base;
 };
 
-uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEffect(Array24* array, Data24* element)
+uint32_t BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_SummonCreatureEffect(Array24* array, Data24* amValue)
 {
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
 	uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 0x24);
 	Data24* ploc = (Data24*)array->allocator.data + iindex;
 	if (ploc) {
-		*ploc = *element;
+		*ploc = *amValue;
 	}
 	return iindex;
 }
@@ -2880,12 +2880,12 @@ void init_bhkConvert_vHk2BSScaleSC_SummonCreatureEffect()
 }
 
 // @f4 0x142bd6230
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

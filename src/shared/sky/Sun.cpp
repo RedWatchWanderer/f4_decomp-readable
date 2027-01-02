@@ -532,9 +532,9 @@ void Sun::Sun_SetAccumulator(BSShaderAccumulator* apAccum)
 
 // @f4 0x14065bbb0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

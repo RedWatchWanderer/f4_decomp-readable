@@ -1875,7 +1875,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::ConstructFormsFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_TESFile(F& functor);
+    void BSTScatterTableBase_ForEachImpl_TESFile(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -1899,7 +1899,7 @@ struct ConstructFormsFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void FileMapTable::BSTScatterTableBase_ForEachImpl_TESFile<ConstructFormsFunctor>(ConstructFormsFunctor& functor)
+void FileMapTable::BSTScatterTableBase_ForEachImpl_TESFile<ConstructFormsFunctor>(ConstructFormsFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -1918,7 +1918,7 @@ void FileMapTable::BSTScatterTableBase_ForEachImpl_TESFile<ConstructFormsFunctor
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -1985,7 +1985,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::GetFlagFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2009,7 +2009,7 @@ struct GetFlagFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void SubBlockTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap<GetFlagFunctor>(GetFlagFunctor& functor)
+void SubBlockTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap<GetFlagFunctor>(GetFlagFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2028,7 +2028,7 @@ void SubBlockTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellSubBlocksMap
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     while (entry != stop && eresult == BSContainer::Continue) {
-        eresult = functor(entry->Key, entry->Value);
+        eresult = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2132,7 +2132,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::GetFlagFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2162,7 +2162,7 @@ struct GetFlagFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void CellsTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap<GetFlagFunctor>(GetFlagFunctor& functor)
+void CellsTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap<GetFlagFunctor>(GetFlagFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2181,7 +2181,7 @@ void CellsTable::BSTScatterTableBase_ForEachImpl_BGSConstructCellsMap<GetFlagFun
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -2231,7 +2231,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::GetFlagFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -2255,7 +2255,7 @@ struct GetFlagFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void ConstructFormsTable::BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap<GetFlagFunctor>(GetFlagFunctor& functor)
+void ConstructFormsTable::BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap<GetFlagFunctor>(GetFlagFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -2274,7 +2274,7 @@ void ConstructFormsTable::BSTScatterTableBase_ForEachImpl_BGSConstructFormsMap<G
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -3002,14 +3002,14 @@ struct Arg2
 void BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(void*, void*, unsigned char);
 void BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(void*);
 
-unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(void*, void*, Arg2* apArg2)
+unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(void*, void*, Arg2* apItem)
 {
 	Local18 kLocal18;
-	if (apArg2)
+	if (apItem)
 	{
-	BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&apArg2->k8, &kLocal18, 1);
-	BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&apArg2->k8);
-	operator delete(apArg2);
+	BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&apItem->k8, &kLocal18, 1);
+	BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&apItem->k8);
+	operator delete(apItem);
 	}
 	return BSContainer::Continue;
 }

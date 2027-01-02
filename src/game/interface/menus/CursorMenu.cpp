@@ -402,12 +402,12 @@ void TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu();
 void* UI_ctor(void*);
 void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
-void* TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor(void* object, void* object2)
+void* TMenuFactory_CursorMenu_g_pCursorMenuNameA_ctor(void* object, void* apfStaticUpdate)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pCursorMenuNameA, TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pCursorMenuNameA, TMenuFactory_CursorMenu_g_pCursorMenuNameA_CreateMenu, apfStaticUpdate);
     return object;
 }
 

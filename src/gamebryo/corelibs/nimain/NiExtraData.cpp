@@ -462,7 +462,7 @@ class Element;
 class ElementArray
 {
 public:
-    void NiExtraDataContainer_ProcessClone(Argument* source);
+    void NiExtraDataContainer_ProcessClone(Argument* arCloning);
 
     Element** ExtraA_pBuffer;
     uint8_t unknown008[0x8];
@@ -507,7 +507,7 @@ public:
     virtual void ProcessClone(Argument* source);
 };
 
-void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
+void ElementArray::NiExtraDataContainer_ProcessClone(Argument* arCloning)
 {
     Element** begin = ExtraA_iSize == 0 ? 0 : ExtraA_pBuffer;
     Element** end = ExtraA_iSize == 0 ? 0 : ExtraA_pBuffer + ExtraA_iSize;
@@ -515,7 +515,7 @@ void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
     {
         Element* element = *begin;
         if (element != 0)
-            element->ProcessClone(source);
+            element->ProcessClone(arCloning);
     }
 }
 

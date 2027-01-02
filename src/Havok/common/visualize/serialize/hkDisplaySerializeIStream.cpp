@@ -211,11 +211,11 @@ void hkDisplaySerializeIStream::readVectorArray(hkArray<hkVector4f, hkContainerH
 // @f4 0x141a959f0  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:309
 void hkIArchive_readArrayGeneric(void* self, void** out, int count, int flags);
 
-void hkDisplaySerializeIStream_readHash(void* self, void* dest)
+void hkDisplaySerializeIStream_readHash(void* self, void* hash)
 {
     void* result;
     hkIArchive_readArrayGeneric(self, &result, 8, 1);
-    *(void**)dest = result;
+    *(void**)hash = result;
 }
 
 // @f4 0x141a95a30  Havok/common/visualize/serialize/hkDisplaySerializeIStream.cpp:314
@@ -463,14 +463,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDisplaySerializeIStream_operator_delete(GameObject* object, uint64_t index)
+void hkDisplaySerializeIStream_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a95c90

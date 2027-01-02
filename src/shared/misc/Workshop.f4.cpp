@@ -7803,7 +7803,7 @@ int Workshop_lambda_e6d372fb_operator_call(WorkshopLambda* self, TESObjectREFR* 
 
 // @f4 0x14021b010  shared/misc/Workshop.cpp:14141
 namespace ns_Workshop_IsPlacementItemWire {
-// addr: 0x1401f4d50
+// addr: 0x14021b010
 // src: RTTI (BSHandleRefObject); Gamebryo (NiPointer<T>); reasoned
 
 struct NiRefObject {

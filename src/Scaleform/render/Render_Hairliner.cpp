@@ -10,9 +10,9 @@
 // @f4 0x14238e370  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_Hairliner(void* apThis, int aiA, void* apB, void* apC, void* apD);
 
-void Scaleform_Alg_LowerBound_Hairliner(void** apThis, void* apA, void* apB)
+void Scaleform_Alg_LowerBound_Hairliner(void** arr, void* val, void* less)
 {
-	Scaleform_Alg_LowerBoundSliced_Hairliner(apThis, 0, apThis[1], apA, apB);
+	Scaleform_Alg_LowerBoundSliced_Hairliner(arr, 0, arr[1], val, less);
 }
 
 // @f4 0x14238e390  Scaleform/kernel/sf_alg.h:515

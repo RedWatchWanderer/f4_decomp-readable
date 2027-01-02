@@ -10,10 +10,10 @@
 
 void hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbStateDependentModifier(void* apThis)
+void finishLoadedObjecthkbStateDependentModifier(void* p)
 {
-	if (apThis)
-		hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141def4c0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:79

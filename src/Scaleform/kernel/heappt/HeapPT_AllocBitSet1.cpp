@@ -12,10 +12,10 @@ struct Object
     unsigned char Bin[0x620];
 };
 
-Object* Scaleform_HeapPT_AllocBitSet1_ctor(Object* object, uint64_t count)
+Object* Scaleform_HeapPT_AllocBitSet1_ctor(Object* object, uint64_t minAlignShift)
 {
-    object->MinAlignShift = count;
-    object->MinAlignMask = (uint64_t(1) << count) - 1;
+    object->MinAlignShift = minAlignShift;
+    object->MinAlignMask = (uint64_t(1) << minAlignShift) - 1;
     Scaleform_HeapPT_FreeBin_ctor(object->Bin);
     return object;
 }
@@ -413,9 +413,9 @@ struct AllocBitSet1
 extern "C" void Scaleform_HeapPT_FreeBin_Pull(Allocator* allocator, void* memory);
 
 // src: reasoned name — frees the block through the owner's allocator.
-void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Scaleform::HeapPT::AllocBitSet1* self, Block* block)
+void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Scaleform::HeapPT::AllocBitSet1* self, Block* seg)
 {
-    Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, block->pData);
+    Scaleform_HeapPT_FreeBin_Pull(&self->m_kAllocator, seg->pData);
 }
 
 // @f4 0x142458930  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:76
@@ -423,17 +423,17 @@ void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Scaleform::HeapPT::AllocBitSet
 // name: solver name, address-suffixed
 
 // description (ours): (clears one bit of a bit array indexed by a bit number)
-void Scaleform_HeapPT_AllocBitSet1_clrBit(uint32_t* bits, uint64_t bit)
+void Scaleform_HeapPT_AllocBitSet1_clrBit(uint32_t* bitSet, uint64_t idx)
 {
-    bits[bit >> 5] &= ~(1u << (bit & 0x1f));
+    bitSet[idx >> 5] &= ~(1u << (idx & 0x1f));
 }
 
 // @f4 0x142458950  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:98
-bool Scaleform_HeapPT_AllocBitSet1_isZero(uint32_t* __restrict bits, uint64_t index)
+bool Scaleform_HeapPT_AllocBitSet1_isZero(uint32_t* __restrict bitSet, uint64_t idx)
 {
-    uint8_t low = (unsigned int)index;
+    uint8_t low = (unsigned int)idx;
     uint64_t bit = 0x1f & low;
-    return ((bits[index >> 5]) & (1u << bit)) == 0;
+    return ((bitSet[idx >> 5]) & (1u << bit)) == 0;
 }
 
 // @f4 0x142458970  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:86
@@ -452,10 +452,10 @@ struct BitSet {
     void Clear(uint64_t i) { bits[i >> 5] &= ~(1u << (i & 31)); }
 };
 
-void Scaleform_HeapPT_AllocBitSet1_markFree(uint32_t* bits, uint64_t start, uint64_t count) {
-    BitSet set = { bits };
+void Scaleform_HeapPT_AllocBitSet1_markFree(uint32_t* bitSet, uint64_t start, uint64_t size) {
+    BitSet set = { bitSet };
     set.Clear(start);
-    set.Clear(start + count - 1);
+    set.Clear(start + size - 1);
 }
 
 // @f4 0x14245b130

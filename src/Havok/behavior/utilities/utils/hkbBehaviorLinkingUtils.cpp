@@ -938,12 +938,12 @@ struct hkArray_hkbStateMachine_TransitionInfo
     int m_size;
 };
 
-void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, hkArray_hkbStateMachine_TransitionInfo* list)
+void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, hkArray_hkbStateMachine_TransitionInfo* transitions)
 {
-    int n = list->m_size;
+    int n = transitions->m_size;
     for (int i = 0; i < n; ++i)
     {
-        TransitionInfo* e = &list->m_data[i];
+        TransitionInfo* e = &transitions->m_data[i];
         if (e->m_condition)
         {
             char tmp[8];
@@ -1033,11 +1033,11 @@ char* hkString_strRchr(char* string, int ch);
 int hkString_strLen(char* string);
 int hkString_toLower(int ch);
 
-char* BSConvertStringData(char* string)
+char* BSConvertStringData(char* apAnimationName)
 {
-    char* found = hkString_strRchr(string, 0x5c);
+    char* found = hkString_strRchr(apAnimationName, 0x5c);
     if (!found)
-        return string;
+        return apAnimationName;
     int length = hkString_strLen(found);
     for (int i = 0; i < length; ++i)
         found[i] = (char)hkString_toLower((unsigned char)found[i]);
@@ -1102,37 +1102,37 @@ struct hkbClipGenerator {
     virtual void computePartitionInfo(void*, Arg*);
 };
 
-extern "C" void reactivateClip(Arg* self, Cls* obj)
+extern "C" void reactivateClip(Arg* context, Cls* clip)
 {
-    if (obj == nullptr) {
+    if (clip == nullptr) {
         return;
     }
-    if (*(void**)((uint8_t*)obj + 0xe8) == nullptr) {
+    if (*(void**)((uint8_t*)clip + 0xe8) == nullptr) {
         return;
     }
-    reinterpret_cast<hkbClipGenerator*>(obj)->deactivate(self);
-    reinterpret_cast<hkbClipGenerator*>(obj)->activate(self);
+    reinterpret_cast<hkbClipGenerator*>(clip)->deactivate(context);
+    reinterpret_cast<hkbClipGenerator*>(clip)->activate(context);
 
     uint8_t local[8];
     hkStringPtr_ctor(local);
 
-    if (obj->m_cloneState != 1) {
-        void* rax = self->m_rootBehavior;
+    if (clip->m_cloneState != 1) {
+        void* rax = context->m_rootBehavior;
         if (rax == nullptr) {
-            void* p = *reinterpret_cast<void**>(self);
+            void* p = *reinterpret_cast<void**>(context);
             rax = reinterpret_cast<hkbCharacter*>(p)->m_behaviorGraph;
         }
         if (reinterpret_cast<Obj*>(rax)->unk1ae != 0) {
-            void* p2 = *reinterpret_cast<void**>(self);
-            bool r = reinterpret_cast<hkbClipGenerator*>(obj)->isValid(p2, local);
+            void* p2 = *reinterpret_cast<void**>(context);
+            bool r = reinterpret_cast<hkbClipGenerator*>(clip)->isValid(p2, local);
             if (!r) {
                 hkStringPtr_dtor(local);
                 return;
             }
         }
-        void* rdx = *reinterpret_cast<void**>((uint8_t*)obj + 0x48);
+        void* rdx = *reinterpret_cast<void**>((uint8_t*)clip + 0x48);
         rdx = (uint8_t*)rdx + 0x28;
-        reinterpret_cast<hkbClipGenerator*>(obj)->computePartitionInfo(rdx, self);
+        reinterpret_cast<hkbClipGenerator*>(clip)->computePartitionInfo(rdx, context);
     }
 
     hkStringPtr_dtor(local);
@@ -1812,7 +1812,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418b63f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorGraph_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418b63f0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -2511,7 +2511,7 @@ template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
-    void pushBack(const T& t);
+    void pushBack(const T& e);
     void clearAndDeallocate();
     T* expandBy(int n);
 };
@@ -2546,9 +2546,9 @@ __forceinline T* hkArray<T, Allocator>::expandBy(int n)
 
 // src: PC_PDB_2019 0x1418b7070
 template <>
-void hkArray<hkbVariableValue, hkContainerHeapAllocator>::pushBack(hkbVariableValue const& t)
+void hkArray<hkbVariableValue, hkContainerHeapAllocator>::pushBack(hkbVariableValue const& e)
 {
-    this->_pushBack(hkContainerHeapAllocator::get(), t);
+    this->_pushBack(hkContainerHeapAllocator::get(), e);
 }
 }   // namespace ns_hkArray_hkbVariableValue_hkContainerHeapAllocator_pushBack
 

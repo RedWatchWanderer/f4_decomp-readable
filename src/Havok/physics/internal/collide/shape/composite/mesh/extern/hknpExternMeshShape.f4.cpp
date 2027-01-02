@@ -978,16 +978,16 @@ struct Tree : Storage
     }
 
     template <typename Destination>
-    void copyTo(Destination& destination) const;
+    void copyTo(Destination& output) const;
 };
 
 // src: shared symbol map
 template <typename Storage>
 template <typename Destination>
-void Tree<Storage>::copyTo(Destination& destination) const
+void Tree<Storage>::copyTo(Destination& output) const
 {
-    destination.clear();
-    destination.reserveNodes(m_numLeaves * 2);
+    output.clear();
+    output.reserveNodes(m_numLeaves * 2);
 
     if (m_root != 0) {
         hkArray<Index> parents;
@@ -1003,14 +1003,14 @@ void Tree<Storage>::copyTo(Destination& destination) const
             const Index parent = parents[sourceIndex];
             const hkAabb bounds = source.m_bounds;
 
-            const typename Destination::Index index = destination.allocateNode();
-            typename Destination::Node& node = destination.m_nodes.begin()[index];
+            const typename Destination::Index index = output.allocateNode();
+            typename Destination::Node& node = output.m_nodes.begin()[index];
             node.m_parent = parent;
             node.m_bounds = bounds;
             if (parent != 0) {
-                destination.m_nodes.begin()[parent].m_children[childSlot] = index;
+                output.m_nodes.begin()[parent].m_children[childSlot] = index;
             } else {
-                destination.m_root = index;
+                output.m_root = index;
             }
 
             const Index left = source.m_children[0];
@@ -1031,8 +1031,8 @@ void Tree<Storage>::copyTo(Destination& destination) const
         } while (sourceIndex != 0);
     }
 
-    destination.m_numLeaves = m_numLeaves;
-    destination.m_optimizationPath = m_optimizationPath;
+    output.m_numLeaves = m_numLeaves;
+    output.m_optimizationPath = m_optimizationPath;
 }
 
 template void Tree<DynamicStorage32>::copyTo(Tree<DynamicStorage32>&) const;

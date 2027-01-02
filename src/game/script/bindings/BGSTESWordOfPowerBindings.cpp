@@ -15,9 +15,9 @@ struct Holder {
 };
 
 // Reports entry 122 as "WordOfPower".  src: STRING "WordOfPower"
-void GameScript_BindTESWordOfPowerTypeToScript(Holder* holder)
+void GameScript_BindTESWordOfPowerTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(122, "WordOfPower");
+    apVM->pPtr->RegisterObjectType(122, "WordOfPower");
 }
 
 // @f4 0x142add450  bsscript/bsscriptconstants.h:46

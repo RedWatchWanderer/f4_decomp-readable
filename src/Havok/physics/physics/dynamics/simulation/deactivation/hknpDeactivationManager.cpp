@@ -10093,7 +10093,7 @@ void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
 
 // @f4 0x141759d70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141759d70
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -10375,10 +10375,10 @@ struct Target
     virtual void destructCollisionCache(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
 };
 
-void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth)
+void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* sharedData, void* childCacheStream, void* childCacheStreamPpu, void* cdBodyA, void* cdBodyB, uint32_t reason)
 {
     Target* target = second->m_modifierManager->handlers[first->m_type];
-    target->destructCollisionCache(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
+    target->destructCollisionCache(second, sharedData, first, childCacheStream, childCacheStreamPpu, cdBodyA, cdBodyB, reason);
 }
 
 // @f4 0x14175a4b0  Havok/common/base/container/array/hkarray.h:351

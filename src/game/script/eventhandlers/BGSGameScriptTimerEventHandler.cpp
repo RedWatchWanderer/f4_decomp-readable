@@ -246,10 +246,10 @@ struct TimerEventHandler
     List20_GameScript_TimerEventHandler_Update listC;
     List18_GameScript_TimerEventHandler_Update listD;
     List18_GameScript_TimerEventHandler_Update listE;
-    void Update(uint32_t* out);
+    void Update(uint32_t* aruiTimersCount);
 };
 
-void TimerEventHandler::Update(uint32_t* out)
+void TimerEventHandler::Update(uint32_t* aruiTimersCount)
 {
     ContextSave_GameScript_TimerEventHandler_Update save(0x12);
     unsigned int uicurTime = GameVM_GetCurrentVMTime(rGameVM);
@@ -272,7 +272,7 @@ void TimerEventHandler::Update(uint32_t* out)
             BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&pingTimers, &listE, uicurGameTime, &count, &sOnTimerGameTimeEventC);
             second = count;
         }
-        *out = first + second;
+        *aruiTimersCount = first + second;
     }
     save.Restore();
 }
@@ -1085,7 +1085,7 @@ struct ScriptTimer
 }
 
 class GameVM;
-uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a2);
+uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *aspTimer);
 class GameVM {
 public:
     unsigned int GetCurrentVMTime() const;
@@ -1094,14 +1094,14 @@ public:
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_GameVM;
 
-uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a2)
+uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *aspTimer)
 {
     int64_t *v2;
     uint32_t v3;
     float home_10;
     uint32_t home_18;
 
-    int64_t v1 = *a2;
+    int64_t v1 = *aspTimer;
     GameScript::Internal::ScriptTimer* pScriptTimer = reinterpret_cast<GameScript::Internal::ScriptTimer*>(v1);
     uint32_t retVal = 1;
     if ((v1 != 0) && (pScriptTimer->pObject == *a1)) {
@@ -1113,7 +1113,7 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMTime();
             home_10 = (float)(pScriptTimer->uiTargetTime - v3) * 0.001f;
         }
-        home_18 = *(uint32_t *)(*a2 + 8);
+        home_18 = *(uint32_t *)(*aspTimer + 8);
         v2 = *(int64_t **)(a1[1] + 0x18);
         if (v2 == nullptr) {
             std::_Xbad_function_call();
@@ -3023,10 +3023,10 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_GameScript_Internal_ScriptTimer_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_GameScript_Internal_ScriptTimer_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -5288,14 +5288,14 @@ struct Record {
 };
 
 // src: reasoned; fills the record and takes a reference on the object (BSScript_Object_IncRef), returning the record. Name unknown.
-Record* GameScript_Internal_ScriptTimer_ctor(Record* record, int a, int b, const layout::BSTSmartPointer_Object* object)
+Record* GameScript_Internal_ScriptTimer_ctor(Record* record, int auiTargetTime, int uiTimerID, const layout::BSTSmartPointer_Object* apObject)
 {
     record->uiRefCount = 0;
-    record->uiTargetTime = a;
-    record->uiTimerID = b;
-    record->pObject = object->pPtr;
-    if (object->pPtr) {
-        BSScript_Object_IncRef(object->pPtr);
+    record->uiTargetTime = auiTargetTime;
+    record->uiTimerID = uiTimerID;
+    record->pObject = apObject->pPtr;
+    if (apObject->pPtr) {
+        BSScript_Object_IncRef(apObject->pPtr);
     }
     return record;
 }

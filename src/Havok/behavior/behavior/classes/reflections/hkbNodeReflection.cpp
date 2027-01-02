@@ -13,10 +13,10 @@
 
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbNode(void* apThis)
+void finishLoadedObjecthkbNode(void* p)
 {
-	if (apThis)
-		hkbNode_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbNode_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x1419cbe80  Havok/behavior/behavior/classes/reflections/hkbNodeReflection.cpp:258

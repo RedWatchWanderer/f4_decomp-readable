@@ -594,7 +594,7 @@ public:
 
 class Actor {
 public:
-    bool RemoveSpell(SpellItem* spell);
+    bool RemoveSpell(SpellItem* apSpellIn);
     void RemoveCastPower(SpellItem*);
     void DeselectSpell(MagicItem*);
 
@@ -608,24 +608,24 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e10a60
-bool Actor::RemoveSpell(SpellItem* spell)
+bool Actor::RemoveSpell(SpellItem* apSpellIn)
 {
     bool bremoved = false;
-    if (spell) {
-        if (spell->IsPermanent()) {
-            bremoved = magicTarget.Dispel(spell, BSPointerHandle<Actor>(), 0);
-            if (spell->GetSpellType() == MagicSystem::kDisease) {
-                BGSCureEvent event(spell);
+    if (apSpellIn) {
+        if (apSpellIn->IsPermanent()) {
+            bremoved = magicTarget.Dispel(apSpellIn, BSPointerHandle<Actor>(), 0);
+            if (apSpellIn->GetSpellType() == MagicSystem::kDisease) {
+                BGSCureEvent event(apSpellIn);
                 BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(event);
             }
         }
-        const unsigned index = AddedSpellsA.Find(spell);
+        const unsigned index = AddedSpellsA.Find(apSpellIn);
         if (index < AddedSpellsA.size) {
             if (pCombatController)
                 pCombatController->SetInventoryDirty(true);
-            if (spell->GetSpellType() == MagicSystem::kPower)
-                RemoveCastPower(spell);
-            DeselectSpell(spell);
+            if (apSpellIn->GetSpellType() == MagicSystem::kPower)
+                RemoveCastPower(apSpellIn);
+            DeselectSpell(apSpellIn);
             AddedSpellsA.Erase(index);
             bremoved = true;
         }
@@ -838,10 +838,10 @@ struct SlotTableOwner {
 };
 
 // src: PDB 1.10.155 (name). Returns the pointer in the slot, or null for slot 4.
-void* Actor_GetMagicCasterAt(SlotTableOwner* owner, int32_t slot)
+void* Actor_GetMagicCasterAt(SlotTableOwner* owner, int32_t aeSource)
 {
-    if (slot != 4) {
-        return owner->pMagicCastersA[slot];
+    if (aeSource != 4) {
+        return owner->pMagicCastersA[aeSource];
     }
     return 0;
 }
@@ -1392,17 +1392,17 @@ struct Actor_IsInCastPowerList_Node
 // Reasoned: whether the list (0x408) contains the item.
 struct Actor_IsInCastPowerList_Object
 {
-    bool Actor_IsInCastPowerList(void* item) const;
+    bool Actor_IsInCastPowerList(void* apPower) const;
 
     uint8_t             unk00[0x408];
     Actor_IsInCastPowerList_Node* pCastPowerItems; // 0x408
 };
 
-bool Actor_IsInCastPowerList_Object::Actor_IsInCastPowerList(void* item) const
+bool Actor_IsInCastPowerList_Object::Actor_IsInCastPowerList(void* apPower) const
 {
     bool binlist = false;
     for (const Actor_IsInCastPowerList_Node* pcurr = pCastPowerItems; pcurr && !binlist; pcurr = pcurr->pNext)
-        binlist = pcurr->pPower == item;
+        binlist = pcurr->pPower == apPower;
     return binlist;
 }
 
@@ -2530,7 +2530,6 @@ struct ActorVTable {
     MagicCaster* (*GetMagicCaster)(Actor* self, int type);
 };
 
-class MagicCaster;
 struct MagicItem {};
 class TESBoundObject;
 class ExtraAliasInstanceArray;
@@ -7264,10 +7263,10 @@ bool Actor_Magic_lambda_97a22e13_operator_call(uint32_t* self, void** aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool Actor_Magic_lambda_1004fc11_operator_call(unsigned int* apValue, void** appObject)
+bool Actor_Magic_lambda_1004fc11_operator_call(unsigned int* apValue, void** aHandle)
 {
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	if (*aHandle)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *aHandle, *apValue);
 	return false;
 }
 
@@ -8194,13 +8193,13 @@ unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, EquippedI
 // @f4 0x140e172e0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<SoulsTrapped::Event>*,BSTEventSink<SoulsTrapped::Event>*>& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8362,11 +8361,11 @@ ForEachResult BSTArray_ForEach_CanCastWornEnchantmentVisitor(BSTArray* this_, Ca
 
 // @f4 0x140e17590  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_CanCastWornEnchantmentVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_CanCastWornEnchantmentVisitor(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor();
 
@@ -8374,7 +8373,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor()
 {
     unk18++;
     BSTArray_ForEach_CanCastWornEnchantmentVisitor(this);
@@ -8409,11 +8408,11 @@ int BSTArray_ForEach_CheckSummonedActorEffect(ElementList* list, void* functor)
 
 // @f4 0x140e17620  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CheckSummonedActorEffect {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_CheckSummonedActorEffect(TESObjectREFR* refr);
+void BSTArray_ForEach_CheckSummonedActorEffect(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_CheckSummonedActorEffect();
 
@@ -8421,7 +8420,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_CheckSummonedActorEffect()
+void ActiveEffectList::ActiveEffectList_ForEach_CheckSummonedActorEffect()
 {
     unk18++;
     BSTArray_ForEach_CheckSummonedActorEffect(this);
@@ -10198,9 +10197,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de079bdf {
 int AIProcess_ForEachEquippedItem_lambda_f9a0de36(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_de079bdf(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_de079bdf(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_f9a0de36(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_de079bdf
@@ -10509,7 +10508,7 @@ struct BGSInventoryItem {
     };
 
     template <class F>
-    BSContainer::ForEachResult ForEachStack(F& functor);
+    BSContainer::ForEachResult ForEachStack(F& arFunctor);
     template <class F>
     BSContainer::ForEachResult ForEachExtraList(F& functor);
 
@@ -10537,11 +10536,11 @@ struct FindEquippedExtraFunctor {
 
 // Calls the functor on each stack until it says to stop.
 template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunctor>(FindEquippedExtraFunctor& functor)
+BSContainer::ForEachResult BGSInventoryItem::ForEachStack<FindEquippedExtraFunctor>(FindEquippedExtraFunctor& arFunctor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
     for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
-        eresult = functor(*pstack);
+        eresult = arFunctor(*pstack);
     }
     return eresult;
 }
@@ -11460,17 +11459,17 @@ struct Closure {
     void* rDispeller;
     bool bNow;
 
-    int DispelWornItemEnchantsVisitor_operator_call(Item* item);
+    int DispelWornItemEnchantsVisitor_operator_call(Item* arItem);
 };
 
-int Closure::DispelWornItemEnchantsVisitor_operator_call(Item* item)
+int Closure::DispelWornItemEnchantsVisitor_operator_call(Item* arItem)
 {
     bool found = false;
-    void* pinstdata = ExtraDataList_GetInstanceData(item->spStackData->spExtra);
-    void* key = item->spStackData->spExtra;
-    TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(item->pObject, key, pinstdata, FlagRef(&found));
+    void* pinstdata = ExtraDataList_GetInstanceData(arItem->spStackData->spExtra);
+    void* key = arItem->spStackData->spExtra;
+    TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(arItem->pObject, key, pinstdata, FlagRef(&found));
     if (found)
-        MagicTarget_Dispel_TESBoundObject(rDispeller, item->pObject, bNow);
+        MagicTarget_Dispel_TESBoundObject(rDispeller, arItem->pObject, bNow);
     return BSContainer::Continue;
 }
 }   // namespace ns_DispelWornItemEnchantsVisitor_operator_call
@@ -11993,13 +11992,13 @@ struct ExtraDataList {
 
 extern void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t *argument2)
+uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t *arItem)
 {
   uint64_t buffer10;
-  ExtraDataList* list = (ExtraDataList*)*(uint64_t *)(argument2[1] + 0x18);
+  ExtraDataList* list = (ExtraDataList*)*(uint64_t *)(arItem[1] + 0x18);
 
   uint64_t instanceData = (uint64_t)list->GetInstanceData();
-  TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(*argument2, *(uint64_t *)(argument2[1] + 0x18), instanceData, (uint64_t)(&buffer10));
+  TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(*arItem, *(uint64_t *)(arItem[1] + 0x18), instanceData, (uint64_t)(&buffer10));
   return BSContainer::Continue;
 }
 }   // namespace ns_UnloadWornItemEnchantsVisitor_operator_call
@@ -12160,7 +12159,7 @@ void* HasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a170
 namespace ns_StopStartEquipabilityFunctor_scalar_deleting_dtor {
-// src: RTTI (MagicItemTraversalFunctor, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (StopStartEquipabilityFunctor, vtable slot 0 is its scalar deleting destructor)
 class MagicItemTraversalFunctor
 {
 public:
@@ -13458,12 +13457,12 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Magic()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_Magic
 
 // @f4 0x142bded80
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -68,10 +68,10 @@ struct SeqTarget {
 extern void NiObject_LinkObject(SeqTarget* self, SeqSource* src);
 extern SeqRefObj* NiStream_GetObjectFromLinkID(SeqSource* src);
 
-void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
+void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* kStream)
 {
-    NiObject_LinkObject(self, src);
-    SeqRefObj* obj = NiStream_GetObjectFromLinkID(src);
+    NiObject_LinkObject(self, kStream);
+    SeqRefObj* obj = NiStream_GetObjectFromLinkID(kStream);
     SeqRefObj* old = self->m_spTextKeys;
     if (old != obj) {
         if (obj) _InterlockedIncrement((long*)&obj->refCount);
@@ -81,16 +81,16 @@ void NiControllerSequence_LinkObject(SeqTarget* self, SeqSource* src)
             if (remaining == 0) old->DeleteThis();
         }
     }
-    self->m_pkOwner = NiStream_GetObjectFromLinkID(src);
+    self->m_pkOwner = NiStream_GetObjectFromLinkID(kStream);
     uint16_t us = 0;
-    if (src->m_BSStreamHeader_uiVersion - 0x16 <= 6) {
-        NiStream_GetObjectFromLinkID(src);
+    if (kStream->m_BSStreamHeader_uiVersion - 0x16 <= 6) {
+        NiStream_GetObjectFromLinkID(kStream);
         self->spAnimNotesA = 0;
         self->usNumNotes = us;
     }
-    if (src->m_BSStreamHeader_uiVersion > 0x1c && us < self->usNumNotes) {
+    if (kStream->m_BSStreamHeader_uiVersion > 0x1c && us < self->usNumNotes) {
         do {
-            SeqRefObj* item = NiStream_GetObjectFromLinkID(src);
+            SeqRefObj* item = NiStream_GetObjectFromLinkID(kStream);
             SeqRefObj** slot = &self->spAnimNotesA[us];
             SeqRefObj* cur = *slot;
             if (cur != item) {
@@ -416,16 +416,16 @@ void* NiStream_dtor(void*);
 unsigned char NiStream_Load_char(void*, void*);
 void* NiControllerSequence_CreateSequenceFromFile_NiStream(void*, int, void*);
 
-void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned int uiIndex, NiPointer_NiControllerSequence* apArg3)
+void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned int uiIndex, NiPointer_NiControllerSequence* aspControllerSequence)
 {
     unsigned char kStream[1792];
-    NiStream_ctor(kStream, uiIndex, apArg3);
+    NiStream_ctor(kStream, uiIndex, aspControllerSequence);
     NiRefObject* spTempControllerSequence = 0;
     unsigned char result2 = NiStream_Load_char(kStream, pcFilename);
-    if (result2 == 0 && apArg3->m_pObject != 0)
+    if (result2 == 0 && aspControllerSequence->m_pObject != 0)
     {
-        NiControllerSequence* value3 = apArg3->m_pObject;
-        apArg3->m_pObject = 0;
+        NiControllerSequence* value3 = aspControllerSequence->m_pObject;
+        aspControllerSequence->m_pObject = 0;
         long count0 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
         if (count0 == 0)
         {
@@ -433,16 +433,16 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned
         }
     }
     NiControllerSequence_CreateSequenceFromFile_NiStream(kStream, uiIndex, &spTempControllerSequence);
-    if (apArg3->m_pObject != (void*)spTempControllerSequence)
+    if (aspControllerSequence->m_pObject != (void*)spTempControllerSequence)
     {
-        NiControllerSequence* ptmp = apArg3->m_pObject;
+        NiControllerSequence* ptmp = aspControllerSequence->m_pObject;
         if (spTempControllerSequence != 0)
         {
-            void* value6 = apArg3->m_pObject;
+            void* value6 = aspControllerSequence->m_pObject;
             _InterlockedIncrement((long*)&spTempControllerSequence->m_uiRefCount);
             ptmp = (NiControllerSequence*)value6;
         }
-        apArg3->m_pObject = (NiControllerSequence*)spTempControllerSequence;
+        aspControllerSequence->m_pObject = (NiControllerSequence*)spTempControllerSequence;
         if (ptmp != 0)
         {
             if (_InterlockedDecrement((long*)&ptmp->m_uiRefCount) == 0)
@@ -2033,7 +2033,7 @@ namespace ns_NiControllerSequence_ProcessClone {
 // src: CommonLibF4 include/RE/B/BSTHashMap.h (BSTScatterTableDefaultHashPolicy, BSTScatterTableKernel structure)
 
 namespace BSCRC32 {
-    void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aiSize, unsigned int aiCRC);
+    void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
 class NiCloningProcess;
@@ -3254,9 +3254,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiTimeController_CycleType(NiStream* apThis, void* value)
+void NiStreamLoadEnum_NiTimeController_CycleType(NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 
@@ -3272,9 +3272,9 @@ struct Virtual7
 	virtual __int64 DoWrite(void* apArg, int aiSize);
 };
 
-void NiStreamSaveEnum_NiTimeController_CycleType(NiStream* apThis, void* value)
+void NiStreamSaveEnum_NiTimeController_CycleType(NiStream* kStream, void* value)
 {
-	Virtual7* pStream = reinterpret_cast<Virtual7*>(apThis->m_pkOstr);
+	Virtual7* pStream = reinterpret_cast<Virtual7*>(kStream->m_pkOstr);
 	*reinterpret_cast<__int64*>(reinterpret_cast<char*>(pStream) + 8) += pStream->DoWrite(value, 4);
 }
 

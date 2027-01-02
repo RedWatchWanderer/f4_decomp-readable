@@ -28,9 +28,9 @@ struct Cls {
     uint8_t* pCurrentClimate;
 };
 
-extern "C" bool Moon_UpdatePhase(Cls* self)
+extern "C" bool Moon_UpdatePhase(Cls* apSky)
 {
-    uint8_t* rax = self->pCurrentClimate;
+    uint8_t* rax = apSky->pCurrentClimate;
     if (rax != nullptr) {
         uint8_t cl = rax[0x85];
         if ((cl & 0x3f) != 0) {
@@ -498,10 +498,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool Moon_lambda_a28fefef_operator_call(const uint32_t& key, void* const& item)
+bool Moon_lambda_a28fefef_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -558,9 +558,9 @@ bool Moon_lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& aHandle)
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool Moon_lambda_4dbb3a10_operator_call(void*, void* entry)
+bool Moon_lambda_4dbb3a10_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -805,16 +805,16 @@ float Sky_GetSunsetEnd(Sky* state)
 // Reasoned: byte i of the four at 0x80 (0 out of range).
 struct TESClimate_GetTransTime_Object
 {
-    uint8_t TESClimate_GetTransTime(int32_t index) const;
+    uint8_t TESClimate_GetTransTime(int32_t aeTT) const;
 
     uint8_t unk00[0x80];
     uint8_t values[4]; // 0x80
 };
 
-uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) const
+uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t aeTT) const
 {
-    if ((uint32_t)index <= 3)
-        return values[index];
+    if ((uint32_t)aeTT <= 3)
+        return values[aeTT];
     return 0;
 }
 
@@ -981,12 +981,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Moon()
 }
 
 // @f4 0x142b70950
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

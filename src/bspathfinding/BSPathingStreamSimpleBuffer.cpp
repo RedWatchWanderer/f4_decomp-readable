@@ -421,7 +421,7 @@ struct PathingStreamSimpleBufferReadView {
 
 // src: RTTI (slot 0 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a
 // length-prefixed string into the output when the buffer holds it, and reports whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBufferReadView* stream, PathingStreamString* result)
+bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBufferReadView* stream, PathingStreamString* arRetText)
 {
     bool bret = stream->HasRoom(4);
     if (bret) {
@@ -430,7 +430,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBuf
         bret = stream->HasRoom(uilength);
         if (bret) {
             PathingStreamString text;
-            BSFixedString_operator_assign_2(result, BSFixedString_ctor_char(&text, stream->pPointer));
+            BSFixedString_operator_assign_2(arRetText, BSFixedString_ctor_char(&text, stream->pPointer));
             BSFixedString_dtor(&text);
             stream->pPointer += uilength;
         }

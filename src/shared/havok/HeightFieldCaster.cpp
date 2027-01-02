@@ -1833,9 +1833,9 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool HeightFieldCaster_lambda_9a040334_operator_call(void* context, void* const& item)
+bool HeightFieldCaster_lambda_9a040334_operator_call(void* context, void* const& aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2543,14 +2543,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
 
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* unusedVal);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue);
 };
 
 // src: PC_PDB_2019 0x140063eb0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -2565,11 +2565,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
@@ -2993,15 +2993,15 @@ extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
 void hknpBSWorld_markForWrite(void*, bhkWorld*, int);
 void hknpBSWorld_markForRead(void*, bhkWorld*, int);
 
-bhkAutoWorldMark* bhkAutoWorldMark_ctor_bhkWorld(bhkAutoWorldMark* apArg1, bhkWorld* apArg2, int apArg3)
+bhkAutoWorldMark* bhkAutoWorldMark_ctor_bhkWorld(bhkAutoWorldMark* apArg1, bhkWorld* apWorld, int aeMark)
 {
-    apArg1->eMark = apArg3;
+    apArg1->eMark = aeMark;
     if (bhkAutoWorldMark_UseEmptyMarks == 0)
     {
         void* value;
-        if (apArg2 != 0)
+        if (apWorld != 0)
         {
-            value = apArg2->spWorldNP;
+            value = apWorld->spWorldNP;
         }
         else
         {
@@ -3012,12 +3012,12 @@ bhkAutoWorldMark* bhkAutoWorldMark_ctor_bhkWorld(bhkAutoWorldMark* apArg1, bhkWo
         {
             return apArg1;
         }
-        if (apArg3 == 0)
+        if (aeMark == 0)
         {
-            hknpBSWorld_markForRead(value, apArg2, apArg3);
+            hknpBSWorld_markForRead(value, apWorld, aeMark);
             return apArg1;
         }
-        hknpBSWorld_markForWrite(value, apArg2, apArg3);
+        hknpBSWorld_markForWrite(value, apWorld, aeMark);
         return apArg1;
     }
     apArg1->eMark = 2;
@@ -4037,7 +4037,7 @@ void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self, TESObjec
 // @f4 0x140066df0  bscore/bstbtree.h:347
 // addr: 0x140066df0
 // src: reasoned PC_PDB_2019 0x140066df0
-bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const layout::BSTBTreePolicy_TESObjectREFR* self, const uint64_t* key)
+bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const layout::BSTBTreePolicy_TESObjectREFR* self, const uint64_t* arKey)
 {
     const uint8_t* node = reinterpret_cast<uint8_t*>(self->pRoot);
     bool result = false;
@@ -4048,10 +4048,10 @@ bool BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(const layout::BSTBTreePolicy_
         uint32_t lo = 0, hi = n;
         while (lo < hi) {
             uint32_t mid = (lo + hi) >> 1;
-            if (*key <= ((const uint64_t*)node)[mid]) hi = mid;
+            if (*arKey <= ((const uint64_t*)node)[mid]) hi = mid;
             else lo = mid + 1;
         }
-        if (hi < n && ((const uint64_t*)node)[hi] == *key) { found = true; break; }
+        if (hi < n && ((const uint64_t*)node)[hi] == *arKey) { found = true; break; }
         node = *(const uint8_t* const*)(node + 0x30 + (uint64_t)hi * 8);
         } while (node);
         result = found;
@@ -4496,9 +4496,9 @@ template void hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_cl
 
 // @f4 0x140067ee0  Havok/physics/physics/dynamics/world/hknpWorld.inl:107
 namespace ns_hknpWorld_getBody {
-// addr: 0x14005b500
-// src: PC_PDB_2019 0x14005b500
-// src: public symbol name, PC_PDB_2019 0x14005b500
+// addr: 0x140067ee0
+// src: PC_PDB_2019 0x140067ee0
+// src: public symbol name, PC_PDB_2019 0x140067ee0
 // hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
 
 struct hknpBody {

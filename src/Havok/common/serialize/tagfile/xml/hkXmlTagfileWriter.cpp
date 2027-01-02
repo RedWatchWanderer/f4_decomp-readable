@@ -271,7 +271,7 @@ int64_t hkDataClass_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 
 // @f4 0x1417f2370  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataClass_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417f2370
 // src: reasoned name
 
 void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
@@ -366,7 +366,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkDataClass_MemberInfo_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkDataClass_MemberInfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -374,7 +374,7 @@ HashSlot* hkArrayBase_hkDataClass_MemberInfo_reserve(HashTable* table, HashSlot*
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x20);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x20);
     }
     else
     {
@@ -822,7 +822,7 @@ public:
 public:
     // The slot of key, inserting it with value def when absent.
     // src: PC_PDB_2019 0x1417f2b90
-    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL def)
+    Iterator findOrInsertKey(hkMemoryAllocator& alloc, KEY key, VAL val)
     {
         {
             int numElems = m_numElems & static_cast<int>(NUM_ELEMS_MASK);
@@ -847,7 +847,7 @@ public:
         }
 
         m_elem[i].key = key;
-        m_elem[i].val = def;
+        m_elem[i].val = val;
         m_numElems++;
         return reinterpret_cast<Iterator>(hkUlong(i));
     }
@@ -927,12 +927,12 @@ struct Provider {
 
 extern int hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(void* map, hkDataObject_Handle key, int defaultValue);
 
-int SeenObjects_getObjectId(void* map, Provider* const* provider)
+int SeenObjects_getObjectId(void* map, Provider* const* obj)
 {
     hkDataObject_Handle key = {};
     const hkDataObject_Handle* selected;
-    if (*provider) {
-        selected = &(*provider)->getHandle();
+    if (*obj) {
+        selected = &(*obj)->getHandle();
     } else {
         hkDataObject_Handle empty(key);
         selected = &empty;

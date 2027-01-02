@@ -257,11 +257,11 @@ struct hkArray_unsigned_char {
 
 void hkaSplineCompressedAnimation_writeZeros(int count);
 
-void hkaSplineCompressedAnimation_write16(uint16_t i, hkArray_unsigned_char* buffer)
+void hkaSplineCompressedAnimation_write16(uint16_t i, hkArray_unsigned_char* data)
 {
     hkaSplineCompressedAnimation_writeZeros(2);
-    int index = buffer->m_size - 2;
-    *(uint16_t*)((char*)buffer->m_data + index) = i;
+    int index = data->m_size - 2;
+    *(uint16_t*)((char*)data->m_data + index) = i;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_write16
 
@@ -967,30 +967,30 @@ void hkaSplineCompressedAnimation::reverseEndian(int bytes, unsigned char*& data
 int hkaSplineCompressedAnimation_handleEndianKnots(uint8_t flag, void* arg);
 void hkaSplineCompressedAnimation_handleEndianScalarControlPoints(uint8_t flag, int value, int count, void* out);
 
-void hkaSplineCompressedAnimation_handleEndianScalar(uint8_t flag, int count, uint64_t* out)
+void hkaSplineCompressedAnimation_handleEndianScalar(uint8_t mask, int type, uint64_t* dataInOut)
 {
-    if (!flag)
+    if (!mask)
         return;
 
-    int value = hkaSplineCompressedAnimation_handleEndianKnots(flag, out);
-    hkaSplineCompressedAnimation_handleEndianScalarControlPoints(flag, value, count, out);
+    int value = hkaSplineCompressedAnimation_handleEndianKnots(mask, dataInOut);
+    hkaSplineCompressedAnimation_handleEndianScalarControlPoints(mask, value, type, dataInOut);
 
-    *out = (*out + 3) & ~(uint64_t)3;
+    *dataInOut = (*dataInOut + 3) & ~(uint64_t)3;
 }
 
 // @f4 0x141ec9d50  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:1009
 int hkaSplineCompressedAnimation_handleEndianKnots(uint8_t flag, void* arg);
 void hkaSplineCompressedAnimation_handleEndianRotationControlPoints(uint8_t flag, int value, int count, void* out);
 
-void hkaSplineCompressedAnimation_handleEndianRotation(uint8_t flag, int count, uint64_t* out)
+void hkaSplineCompressedAnimation_handleEndianRotation(uint8_t mask, int type, uint64_t* dataInOut)
 {
-    if (!flag)
+    if (!mask)
         return;
 
-    int value = hkaSplineCompressedAnimation_handleEndianKnots(flag, out);
-    hkaSplineCompressedAnimation_handleEndianRotationControlPoints(flag, value, count, out);
+    int value = hkaSplineCompressedAnimation_handleEndianKnots(mask, dataInOut);
+    hkaSplineCompressedAnimation_handleEndianRotationControlPoints(mask, value, type, dataInOut);
 
-    *out = (*out + 3) & ~(uint64_t)3;
+    *dataInOut = (*dataInOut + 3) & ~(uint64_t)3;
 }
 
 // @f4 0x141ec9db0  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:1028

@@ -55,11 +55,11 @@ struct ObstacleList {
     }
 };
 extern float fMinMoveSpeedSqrS_MovementPlannerArbiter;
-bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& obstacles, const NiPoint3& arLocation,
+bool MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(const ObstacleList& arMovingSpheres, const NiPoint3& arLocation,
                    const NiPoint3& arVelocity, bool abMovingOnly, float& arfInOutMinTOI) {
     float fminTOI = FLT_MAX;
     bool clear = true;
-    for (ObstacleIterator it = obstacles.begin(), end = obstacles.end(); it.item != end.item; it.advance()) {
+    for (ObstacleIterator it = arMovingSpheres.begin(), end = arMovingSpheres.end(); it.item != end.item; it.advance()) {
         MovingObstacle robstacleMovingSphereIteratorC = *it.item;
         float ftoi = FLT_MAX, ftoe = FLT_MAX;
         if ((!abMovingOnly || robstacleMovingSphereIteratorC.velocity.squaredLength() >= fMinMoveSpeedSqrS_MovementPlannerArbiter) &&

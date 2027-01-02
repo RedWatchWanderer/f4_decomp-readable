@@ -1032,8 +1032,6 @@ namespace Scaleform
 
         class ASString;
 
-        class ASStringManager;
-
         namespace AS3
         {
             class CheckResult
@@ -3551,8 +3549,6 @@ namespace Scaleform
         struct ASStringNode;
 
         class ASString;
-
-        class ASStringManager;
 
         namespace AS3
         {

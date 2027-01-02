@@ -495,17 +495,17 @@ void BSResource_SDirectory2_Goto(QueryData* data, QueryKey* filter);
 bool BSResource_SDirectory2_Next_BSTSmartPointer(QueryData* data, QueryKey* key, EntryPtr* entry);
 void AnimationFileLookupSingleton_lambda_4e87f40f_operator_call(void* target, QueryKey* key, EntryPtr* entry);
 
-uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(void* self, uint32_t type, void* target)
+uint32_t BSResource_EntryDBBase_DirectoryForEachStream_lambda_4e87f40f(void* self, uint32_t auiDirectoryID, void* arFunctor)
 {
     QueryKey key;
     EntryPtr entry;
     Query query;
     uint32_t none = 1;
-    QueryKey filter(type);
+    QueryKey filter(auiDirectoryID);
     BSResource_SDirectory2_Goto(query.pPtr, &filter);
 
-    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.pPtr, &key, &entry) && key.uiDir == type) {
-        AnimationFileLookupSingleton_lambda_4e87f40f_operator_call(target, &key, &entry);
+    while (BSResource_SDirectory2_Next_BSTSmartPointer(query.pPtr, &key, &entry) && key.uiDir == auiDirectoryID) {
+        AnimationFileLookupSingleton_lambda_4e87f40f_operator_call(arFunctor, &key, &entry);
         none = 0;
     }
     return none;

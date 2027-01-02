@@ -11,13 +11,13 @@
 namespace ns_hclConvexPlanesShape_staticClass {
 extern char hclConvexPlanesShapeClass;
 
-class BGSProcedureRangeExecState
+class hclConvexPlanesShape
 {
 public:
     const void* hclConvexPlanesShape_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclConvexPlanesShape_staticClass() const
+const void* hclConvexPlanesShape::hclConvexPlanesShape_staticClass() const
 {
     return &hclConvexPlanesShapeClass;
 }
@@ -164,7 +164,7 @@ namespace ns_hclConvexPlanesShape_getClosestPoint4 {
 // hclConvexPlanesShape::getClosestPoint  // src: PDB 1.10.155
 void hclConvexPlanesShape_getClosestPoint(
     void* hclConvexPlanesShape,
-    const hkVector4f* localPos,
+    const hkVector4f* worldPos,
     const hkSimdFloat32* particleRadius,
     unsigned short particleIndex,
     hkVector4f* pointOnSurface,

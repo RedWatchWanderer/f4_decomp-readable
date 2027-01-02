@@ -18,9 +18,9 @@ struct Holder {
 };
 
 // Reports entry 27 as "Activator".  src: STRING "Activator"
-void GameScript_BindTESObjectACTITypeToScript(Holder* holder)
+void GameScript_BindTESObjectACTITypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(27, "Activator");
+    apVM->pPtr->RegisterObjectType(27, "Activator");
 }
 
 // @f4 0x1413f76a0  game/script/bindings/BGSTESObjectACTIBindings.cpp:27
@@ -349,14 +349,14 @@ bool NativeFunction0::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
 }
 
 // @f4 0x1413f7a50  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESObjectACTI_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESObjectACTI_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESObjectACTI_IsValid()
 {
     return vtable != 0;
 }

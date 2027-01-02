@@ -577,24 +577,24 @@ struct Layout {
 
 void hkString_memCpy(void* dest, const void* source, uint32_t size);
 
-void copySection(Layout* source, Layout* dest, int32_t index, uint8_t* base, uint8_t* destBase)
+void copySection(Layout* inSection, Layout* outSection, int32_t outCurOffset, uint8_t* packfileData, uint8_t* outBuffer)
 {
-    hkString_memCpy(dest, source, 0x13);
-    dest->flags13 = source->flags13;
-    dest->unk14 = index;
-    dest->total = source->total;
-    dest->unk1c = source->total;
-    dest->unk20 = source->total;
-    dest->offset24 = source->total;
-    dest->offset28 = source->total - source->offset24 + source->offset28;
-    dest->offset2c = source->total - source->offset24 + source->offset2c;
+    hkString_memCpy(outSection, inSection, 0x13);
+    outSection->flags13 = inSection->flags13;
+    outSection->unk14 = outCurOffset;
+    outSection->total = inSection->total;
+    outSection->unk1c = inSection->total;
+    outSection->unk20 = inSection->total;
+    outSection->offset24 = inSection->total;
+    outSection->offset28 = inSection->total - inSection->offset24 + inSection->offset28;
+    outSection->offset2c = inSection->total - inSection->offset24 + inSection->offset2c;
 
-    uint8_t* src = base + source->unk14;
-    uint8_t* dst = destBase + index;
-    hkString_memCpy(dst, src, source->total);
+    uint8_t* src = packfileData + inSection->unk14;
+    uint8_t* dst = outBuffer + outCurOffset;
+    hkString_memCpy(dst, src, inSection->total);
 
-    hkString_memCpy(dst + dest->offset24, src + source->offset24, source->offset28 - source->offset24);
-    hkString_memCpy(dst + dest->offset28, src + source->offset28, source->offset2c - source->offset28);
+    hkString_memCpy(dst + outSection->offset24, src + inSection->offset24, inSection->offset28 - inSection->offset24);
+    hkString_memCpy(dst + outSection->offset28, src + inSection->offset28, inSection->offset2c - inSection->offset28);
 }
 
 // @f4 0x14174b030  Havok/common/serialize/util/hkNativePackfileUtils.cpp:231
@@ -1184,14 +1184,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkResource_operator_delete(GameObject* object, uint64_t index)
+void hkResource_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14174bce0
@@ -1431,13 +1431,13 @@ extern hkBuiltinTypeRegistry* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
 uint8_t* hkClass_isSuperClass(Item* first, Context* context, Item* second);
 
-void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(hkNativeResource* source, void* arg)
+void* LOCALNAMESPACE_hkNativeResource_getContentsPointer(hkNativeResource* source, void* typeName)
 {
-    if (arg != 0)
+    if (typeName != 0)
     {
         hkClassNameRegistry* resolver = hkSingleton_hkBuiltinTypeRegistry_s_instance->getClassNameRegistry();
         Item* firstItem = resolver->getClassByName(source->m_contentsTypeName);
-        Item* secondItem = resolver->getClassByName(arg);
+        Item* secondItem = resolver->getClassByName(typeName);
         if (firstItem != 0 && secondItem != 0)
         {
             Context context;

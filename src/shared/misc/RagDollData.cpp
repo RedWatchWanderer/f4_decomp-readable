@@ -975,11 +975,11 @@ struct ObjectSource {
 void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(RefCountedObject* object, void* context);
 
 // Takes a reference to an object from the source, passes it on with the context, and releases the reference.
-void IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor(ObjectSource* source, void* context)
+void IAnimationGraphManagerHolder_ForEachAnimationGraph_HasRagdollFunctor(ObjectSource* source, void* arFunctor)
 {
     RefCountedObject* object = nullptr;
     if (source->GetAnimationGraphManagerImpl(&object)) {
-        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(object, context);
+        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(object, arFunctor);
     }
     if (object != nullptr) {
         RefCountedObject* held = object;

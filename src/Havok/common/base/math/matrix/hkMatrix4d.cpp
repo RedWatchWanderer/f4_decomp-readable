@@ -82,9 +82,9 @@ void set4x4RowMajor(hkMatrix4d* self, const hkDouble64* values)
 // @f4 0x141a7e0a0  Havok/common/base/math/matrix/hkMatrix4d.cpp:34
 void hkMatrix4UtilAlgo_setInverse_hkMatrix4d(void*, void*, void*);
 
-void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* apArg3)
+void* hkMatrix4d_setInverse(void* apArg1, void* apArg2, void* m)
 {
-    hkMatrix4UtilAlgo_setInverse_hkMatrix4d(apArg2, apArg3, apArg1);
+    hkMatrix4UtilAlgo_setInverse_hkMatrix4d(apArg2, m, apArg1);
     return apArg2;
 }
 

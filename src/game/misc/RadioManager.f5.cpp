@@ -761,7 +761,7 @@ struct ReceiverData
 namespace BGSAudio
 {
     // src: PC_PDB_2019 0x14082fa70
-    float QDefaultSpeedOfSound();
+    float QRadioFuzzyRange();
 }
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/Misc/RadioManager.cpp)
@@ -785,7 +785,7 @@ BSContainer::ForEachResult lambda_a8e809a9ecab1717c29c694da8329b76::operator()(
     // How far the transmitter's frequency lies from the receiver's.
     float fDelta = fabsf(pReceiver->fCurrFreq - apTransData->fFreq);
     // Only a gap within the limit that beats the closest one so far is considered.
-    if (fDelta <= BGSAudio::QDefaultSpeedOfSound() && fDelta < fBestDelta) {
+    if (fDelta <= BGSAudio::QRadioFuzzyRange() && fDelta < fBestDelta) {
         RADIO_DATA radioData;
         bool bHasData = false;
         // Read the transmitter's radio data from its reference.

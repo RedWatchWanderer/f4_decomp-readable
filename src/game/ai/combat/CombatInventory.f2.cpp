@@ -73,16 +73,16 @@ struct Vtbl {
     float (*GetMaxRange)(void* self);
 };
 
-extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* obj)
+extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* apItem)
 {
-    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
-    float xmm0 = vtbl->GetMaxRange(obj);
+    Vtbl* vtbl = *reinterpret_cast<Vtbl**>(apItem);
+    float xmm0 = vtbl->GetMaxRange(apItem);
     if (xmm0 > 0.0f) {
         if (xmm0 < fCombatRangedDistance_uValue_str) {
             int eax = self->Flags;
             eax = static_cast<unsigned int>(eax) >> 1;
             if ((static_cast<unsigned char>(eax) & 1) != 0) {
-                xmm0 = CombatInventory_CalculateModifiedOptimalRange(self, obj);
+                xmm0 = CombatInventory_CalculateModifiedOptimalRange(self, apItem);
             }
         }
         xmm0 += self->fActorExtents;
@@ -183,9 +183,9 @@ struct Self {
     float fOptimalRangeMult;
 };
 
-extern "C" float CombatInventory_CalculateOptimalRange(Self* self, Obj* obj)
+extern "C" float CombatInventory_CalculateOptimalRange(Self* self, Obj* apItem)
 {
-    float result = obj->vtable->GetOptimalRange(obj);
+    float result = apItem->vtable->GetOptimalRange(apItem);
     float limit = fCombatInventoryOptimalRangeMultMin_uValue_str;
     if (result < limit) {
         limit = result;

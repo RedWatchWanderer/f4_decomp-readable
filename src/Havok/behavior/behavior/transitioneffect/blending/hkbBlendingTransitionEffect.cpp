@@ -471,9 +471,9 @@ bool hkbBlendingTransitionEffect_canRecycleOutput(const hkbBlendingTransitionEff
 // @f4 0x141ecca70  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:125
 void hkbBlendingTransitionEffect_updateSync_hkbGenerator(void*, void*, void*);
 
-void hkbBlendingTransitionEffect_updateSync(void* apArg1, void* apArg2)
+void hkbBlendingTransitionEffect_updateSync(void* apArg1, void* arContext)
 {
-    hkbBlendingTransitionEffect_updateSync_hkbGenerator(apArg1, apArg2, apArg1);
+    hkbBlendingTransitionEffect_updateSync_hkbGenerator(apArg1, arContext, apArg1);
 }
 
 // @f4 0x141eccad0  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:468
@@ -511,7 +511,7 @@ float hkbBlendingTransitionEffect_getToGeneratorBlendInTime(hkbBlendingTransitio
 }   // namespace ns_hkbBlendingTransitionEffect_getToGeneratorBlendInTime
 
 // @f4 0x141ecd830  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:282
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly()
 {
     return false;
@@ -537,11 +537,11 @@ struct Context
 
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* graph, void* node);
 
-void* hkbBlendingTransitionEffect_getFromGeneratorSyncInfo(Context* context, void* graph)
+void* hkbBlendingTransitionEffect_getFromGeneratorSyncInfo(Context* context, void* behaviorGraph)
 {
     Item* item = context->m_fromGenerator;
     uint8_t d = item->kind - 0x30;
-    return d <= 0xf ? item->result : ((Item*)hkbBehaviorGraph_getNodeClone(graph, item))->result;
+    return d <= 0xf ? item->result : ((Item*)hkbBehaviorGraph_getNodeClone(behaviorGraph, item))->result;
 }
 
 // @f4 0x141ecd880  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:293
@@ -672,14 +672,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbBlendingTransitionEffect_operator_delete(GameObject* object, uint64_t index)
+void hkbBlendingTransitionEffect_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ecd9e0

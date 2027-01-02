@@ -330,13 +330,13 @@ struct Container
     uint32_t LastMousePosMask;
 };
 
-void Scaleform_GFx_InputEventsQueue_AddMouseMove(Container* container, uint32_t index, const Slot* value)
+void Scaleform_GFx_InputEventsQueue_AddMouseMove(Container* container, uint32_t mouseIndex, const Slot* pos)
 {
-    if (index < 1)
+    if (mouseIndex < 1)
     {
-        container->LastMousePosMask |= 1u << index;
-        container->LastMousePos[index].x = value->x;
-        container->LastMousePos[index].y = value->y;
+        container->LastMousePosMask |= 1u << mouseIndex;
+        container->LastMousePos[mouseIndex].x = pos->x;
+        container->LastMousePos[mouseIndex].y = pos->y;
     }
 }
 

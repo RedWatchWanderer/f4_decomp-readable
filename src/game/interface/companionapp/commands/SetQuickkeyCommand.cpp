@@ -46,9 +46,9 @@ extern void *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void *manager, FlagsObject *object);
 }
 
-bool SetQuickkeyCommand_lambda_4b841932_operator_call(void *self, FlagsObject **objectHandle)
+bool SetQuickkeyCommand_lambda_4b841932_operator_call(void *self, FlagsObject **aHandle)
 {
-    FlagsObject *object = *objectHandle;
+    FlagsObject *object = *aHandle;
     void *manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t group = object->flags & 0x70000000u;
     if (group == 0x10000000u || group == 0x20000000u) {

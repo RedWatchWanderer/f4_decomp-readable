@@ -384,18 +384,18 @@ bool NiKeyBasedInterpolator_IsEqual(TransformInterpolatorEqualView* interpolator
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiTransformInterpolator) and RTTI. Equal when the
 // base part, the stored transform and the data (both or neither, and then equal) agree.
-bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolatorEqualView* other)
+bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolatorEqualView* pkObject)
 {
-    if (!NiKeyBasedInterpolator_IsEqual(interpolator, other)) {
+    if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (NiQuatTransform_operator_ne(&interpolator->m_kTransformValue, &other->m_kTransformValue)) {
+    if (NiQuatTransform_operator_ne(&interpolator->m_kTransformValue, &pkObject->m_kTransformValue)) {
         return false;
     }
-    if ((interpolator->m_spData && !other->m_spData) || (!interpolator->m_spData && other->m_spData)) {
+    if ((interpolator->m_spData && !pkObject->m_spData) || (!interpolator->m_spData && pkObject->m_spData)) {
         return false;
     }
-    if (interpolator->m_spData && !interpolator->m_spData->IsEqual(other->m_spData)) {
+    if (interpolator->m_spData && !interpolator->m_spData->IsEqual(pkObject->m_spData)) {
         return false;
     }
     return true;

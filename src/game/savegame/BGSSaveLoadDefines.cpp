@@ -139,18 +139,18 @@ extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t typ
 }
 
 // @f4 0x140cd9f80  game/savegame/BGSSaveLoadDefines.cpp:200
-uint32_t LoadGameSizeFromBuffer_char_uint(const void* source, uint32_t* destination, uint32_t size)
+uint32_t LoadGameSizeFromBuffer_char_uint(const void* apBuffer, uint32_t* ariSize, uint32_t aeSizeType)
 {
-    switch (size)
+    switch (aeSizeType)
     {
     case 2:
-        *destination = *static_cast<const uint32_t*>(source);
+        *ariSize = *static_cast<const uint32_t*>(apBuffer);
         return 4;
     case 1:
-        *destination = *static_cast<const uint16_t*>(source);
+        *ariSize = *static_cast<const uint16_t*>(apBuffer);
         return 2;
     case 0:
-        *destination = *static_cast<const uint8_t*>(source);
+        *ariSize = *static_cast<const uint8_t*>(apBuffer);
         return 1;
     }
     return 0;
@@ -178,23 +178,23 @@ extern void* str_Variable_sized_value_08X_is_too_large_to;
 
 void SaveGameWarning_char(void* errorContext);
 
-void SaveVariableSizedValueToBuffer(void* out, uint32_t value)
+void SaveVariableSizedValueToBuffer(void* apBuffer, uint32_t aiVariableValue)
 {
-    if (value < 0x40)
+    if (aiVariableValue < 0x40)
     {
-        *(uint8_t*)out = (uint8_t)(value << 2);
+        *(uint8_t*)apBuffer = (uint8_t)(aiVariableValue << 2);
         return;
     }
 
-    if (value < 0x4000)
+    if (aiVariableValue < 0x4000)
     {
-        *(uint16_t*)out = (uint16_t)((value << 2) | 1);
+        *(uint16_t*)apBuffer = (uint16_t)((aiVariableValue << 2) | 1);
         return;
     }
 
-    if (value < 0x40000000)
+    if (aiVariableValue < 0x40000000)
     {
-        *(uint32_t*)out = (value << 2) | 2;
+        *(uint32_t*)apBuffer = (aiVariableValue << 2) | 2;
         return;
     }
 
@@ -244,11 +244,11 @@ class BGSSaveLoadFile;
 extern void BGSSaveLoadFile_Write(void* obj, const void* data, uint32_t len);
 
 // src: reasoned from disassembly
-void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* str) {
-    uint16_t len = (uint16_t)(str ? strlen(str) : 0);
+void SaveGameStringToFile(BGSSaveLoadFile* apFile, const char* apString) {
+    uint16_t len = (uint16_t)(apString ? strlen(apString) : 0);
     BGSSaveLoadFile_Write(apFile, &len, 2);
-    if (str) {
-        BGSSaveLoadFile_Write(apFile, str, len);
+    if (apString) {
+        BGSSaveLoadFile_Write(apFile, apString, len);
     }
 }
 }   // namespace ns_SaveGameStringToFile
@@ -273,10 +273,10 @@ void BSFixedString_operator_assign(void* dst, const void* src);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(char** buffer, uint64_t size, uint32_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(char** buffer);
 
-bool LoadGameStringFromFile(Reader* reader, BSFixedString* out)
+bool LoadGameStringFromFile(Reader* apFile, BSFixedString* arString)
 {
     uint16_t length = 0;
-    bool ok = reader->BGSSaveLoadFile_Read(&length, 2) == 2;
+    bool ok = apFile->BGSSaveLoadFile_Read(&length, 2) == 2;
     if (ok)
     {
         if (length != 0)
@@ -285,16 +285,16 @@ bool LoadGameStringFromFile(Reader* reader, BSFixedString* out)
             char* buffer;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, expectedLoadSize + 1, 8);
             char* stringBuffer = buffer;
-            bool read = reader->BGSSaveLoadFile_Read(stringBuffer, (uint32_t)expectedLoadSize) == expectedLoadSize;
+            bool read = apFile->BGSSaveLoadFile_Read(stringBuffer, (uint32_t)expectedLoadSize) == expectedLoadSize;
             if (read)
             {
                 stringBuffer[expectedLoadSize] = 0;
-                *out = stringBuffer;
+                *arString = stringBuffer;
             }
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
             return read;
         }
-        BSFixedString_operator_assign(out, BSFixedString_QEmptyString());
+        BSFixedString_operator_assign(arString, BSFixedString_QEmptyString());
     }
     return ok;
 }

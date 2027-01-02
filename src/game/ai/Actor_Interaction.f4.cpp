@@ -1948,7 +1948,7 @@ public:
 
 class Actor : public LocalActor {
 public:
-    bool Mount(Actor* mount, bool instant);
+    bool Mount(Actor* apMount, bool abQuick);
 
     bool SeatAvailableOnMount(const Actor*) const;
     void CreateAndAssignInteraction(Actor&, BSTSmartPointer<RefrInteraction>&);
@@ -1963,13 +1963,13 @@ private:
 };
 
 // src: PC_PDB_2019 0x140e0f4a0
-bool Actor::Mount(Actor* mount, bool abQuick)
+bool Actor::Mount(Actor* apMount, bool abQuick)
 {
     bool bmounted = false;
     bool seatUnavailable = false;
-    if (mount) {
+    if (apMount) {
         BSTSmartPointer<RefrInteraction> spinteraction;
-        if (!abQuick && !SeatAvailableOnMount(mount)) {
+        if (!abQuick && !SeatAvailableOnMount(apMount)) {
             bmounted = true;
             seatUnavailable = true;
         } else {
@@ -1977,11 +1977,11 @@ bool Actor::Mount(Actor* mount, bool abQuick)
             if (pCurrentProcess)
                 pCurrentProcess->SetSitSleepState(this, kWantToSit);
             if (!abQuick)
-                CreateAndAssignInteraction(*mount, spinteraction);
+                CreateAndAssignInteraction(*apMount, spinteraction);
             else
                 GetInteraction(spinteraction);
             bmounted = RefrInteraction::BeginInteraction(this, spinteraction, abQuick);
-            if (abQuick && mount->HasFlyingState()) {
+            if (abQuick && apMount->HasFlyingState()) {
                 TESWorldSpace* pworld = GetWorldspace();
                 if (pworld)
                     pworld->AddToSky(this);
@@ -1990,7 +1990,7 @@ bool Actor::Mount(Actor* mount, bool abQuick)
     }
     if (!bmounted || seatUnavailable) {
         SetFlag8(false);
-        mount->SetFlag8(false);
+        apMount->SetFlag8(false);
     }
     return bmounted;
 }

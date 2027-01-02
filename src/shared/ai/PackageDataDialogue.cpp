@@ -129,8 +129,6 @@ struct Object;
 struct TESDialoguePackageData;
 struct PackageLocation;
 
-struct Object;
-
 class TESTopic;
 struct TESDialoguePackageData
 {

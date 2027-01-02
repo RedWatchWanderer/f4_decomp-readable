@@ -137,18 +137,18 @@ public:
     virtual void v4();
     virtual void v5();
     virtual void v6();
-    virtual bool BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* target);   // slot 7
+    virtual bool BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* apRef);   // slot 7
 
     uint32_t pad08, pad0c, pad10, pad14;
     uint32_t Data;                    // 0x18
 };
 
-bool Pkg::BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* target)
+bool Pkg::BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* apRef)
 {
     SmartPtr sp;
     uint32_t h = Data;
     ResolveHandle(&h, sp);
-    return sp.m_pObject == target;
+    return sp.m_pObject == apRef;
 }
 
 // @f4 0x1406a9d90  shared/ai/BGSPackageData.cpp:332

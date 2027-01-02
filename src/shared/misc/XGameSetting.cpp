@@ -46,7 +46,7 @@ struct GameSettingCollection {
     bool GameSettingCollection_Close();
 };
 
-// src: RTTI - INISettingCollection, virtual function slot 6: close (forget the file handle); always succeeds.
+// Close (forget the file handle); always succeeds.
 bool GameSettingCollection::GameSettingCollection_Close()
 {
     pHandle = NULL;
@@ -132,9 +132,9 @@ bool XGameSetting_lambda_d778b045_operator_call(const uint32_t& key, void* const
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool XGameSetting_lambda_4a016c36_operator_call(void*, void* entry)
+bool XGameSetting_lambda_4a016c36_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

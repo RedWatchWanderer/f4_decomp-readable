@@ -9,10 +9,10 @@
 
 void hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbRotateCharacterModifier(void* apThis)
+void finishLoadedObjecthkbRotateCharacterModifier(void* p)
 {
-	if (apThis)
-		hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbRotateCharacterModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de61c0  Havok/behavior/behavior/classes/reflections/hkbRotateCharacterModifierReflection.cpp:137

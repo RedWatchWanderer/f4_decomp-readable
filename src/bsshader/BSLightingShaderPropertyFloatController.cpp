@@ -120,9 +120,9 @@ struct TargetObject {
     uint64_t unk_field_42;
 };
 
-void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, TargetObject* target) {
+void BSLightingShaderPropertyFloatController_CopyMembers(TargetObject* self, TargetObject* pkDest) {
     NiFloatInterpController_CopyMembers(self);
-    target->unk_field_50 = self->unk_field_50;
+    pkDest->unk_field_50 = self->unk_field_50;
 }
 
 // @f4 0x1428c4820  bsshader/BSLightingShaderPropertyFloatController.cpp:44
@@ -561,9 +561,9 @@ void CreateNS_BSLightingShaderPropertyFloatController_Create(void)
 
 // @f4 0x1428c4cf0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -585,9 +585,9 @@ bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsig
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call(void*, void** handle)
+bool BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

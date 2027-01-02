@@ -62,7 +62,7 @@ struct hkcdSimdTree : hkBaseObject
 	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 
 	template <typename QUERY>
-	void aabbCast(const hkcdRay& ray, const hkVector4f& aabbHalfExtents, QUERY& query, bool stopAtFirstHit, unsigned int root) const;
+	void aabbCast(const hkcdRay& ray, const hkVector4f& halfExtents, QUERY& query, bool stopAtFirstHit, unsigned int root) const;
 };
 
 namespace hkcdSimdTreeUtils
@@ -542,13 +542,13 @@ namespace hknpExternMeshShapeInternals
 template <>
 void hkcdSimdTree::aabbCast<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>(
 	const hkcdRay& ray,
-	const hkVector4f& aabbHalfExtents,
+	const hkVector4f& halfExtents,
 	hknpExternMeshShapeInternals::ShapeCastQueryUnscaled& query,
 	bool stopAtFirstHit,
 	unsigned int root) const
 {
 	const hkVector4f maxFloat = hkVector4f::getConstant<HK_QUADREAL_MAX>();
-	TransposedPoint halfExtentsT(aabbHalfExtents);
+	TransposedPoint halfExtentsT(halfExtents);
 	TransposedPoint orgT(ray.m_origin);
 	TransposedPoint invDirT(ray.m_invDirection);
 	hkUint32 buffer[UNARY_STACK_SIZE];

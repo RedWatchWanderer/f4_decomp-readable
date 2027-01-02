@@ -517,8 +517,6 @@ class TESActorBase : public TESBoundObject
 {
 };
 
-class TESNPC;
-
 // src: PDB 1.10.155 (struct AMMO_DATA: members at their offsets; the size, 0x18)
 struct AMMO_DATA
 {
@@ -817,8 +815,6 @@ public:
     AIProcess* pCurrentProcess; // 0x300
     uint8_t unknown308[0x188];
 };
-
-class AIProcess;
 
 // src: PDB 1.10.155 (class: the member at its offset and the method used with its parameter)
 class bhkWorld;

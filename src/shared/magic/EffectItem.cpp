@@ -744,16 +744,16 @@ float MagicFormulas_AdjustMagicSpellCost(void* values, float amount, int32_t ind
 }
 
 // description (ours): adjusts the amount for a type-2 source and clamps it to zero.
-float EffectItem_GetCost(const layout::EffectItem* context, void* target)
+float EffectItem_GetCost(const layout::EffectItem* context, void* apActor)
 {
     const layout::EffectItem* contextBytes = context;
     layout::EffectSetting* owner = contextBytes->pEffectSetting;
     layout::ActorValueInfo* pinfo = owner->data.pAssociatedSkill;
     float fcost = contextBytes->fRawCost;
 
-    if (target && pinfo && pinfo->eAVType == 2) {
-        const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(target) + 0x58, pinfo);
-        fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(target) + 0x58, fcost, static_cast<int32_t>(index));
+    if (apActor && pinfo && pinfo->eAVType == 2) {
+        const float index = ActorValueOwner_GetClampedActorValue(static_cast<uint8_t*>(apActor) + 0x58, pinfo);
+        fcost = MagicFormulas_AdjustMagicSpellCost(static_cast<uint8_t*>(apActor) + 0x58, fcost, static_cast<int32_t>(index));
     }
 
     return BSMAX(fcost, 0.0f);
@@ -948,10 +948,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool EffectItem_lambda_916c2b9f_operator_call(const uint32_t& key, void* const& item)
+bool EffectItem_lambda_916c2b9f_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1311,7 +1311,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
 
 // @f4 0x14006e150  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {

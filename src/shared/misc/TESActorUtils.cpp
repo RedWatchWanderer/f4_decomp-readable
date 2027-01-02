@@ -59,19 +59,19 @@ struct Object
 unsigned __int64 TESRace_GetBodyPartData(unsigned __int64);
 unsigned __int64 ActorUtils_GetBodyPart3D_BGSBodyPartData(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* arObject, unsigned __int64 arRoot, unsigned __int64 arePart, unsigned char abTarget)
 {
 	unsigned __int64 result = 0;
-	if (apThis->cFormType == 0x2d)
+	if (arObject->cFormType == 0x2d)
 	{
-	unsigned __int64 u1b82 = apThis->u1b8;
+	unsigned __int64 u1b82 = arObject->u1b8;
 	unsigned __int64 v1 = 0;
 	if (u1b82)
 	{
 	unsigned __int64 bodyPartData = TESRace_GetBodyPartData(u1b82);
 	v1 = bodyPartData;
 	}
-	unsigned __int64 bGSBodyPartData = ActorUtils_GetBodyPart3D_BGSBodyPartData(v1, auiArg1, auiArg2, auiArg3);
+	unsigned __int64 bGSBodyPartData = ActorUtils_GetBodyPart3D_BGSBodyPartData(v1, arRoot, arePart, abTarget);
 	result = bGSBodyPartData;
 	}
 	return result;
@@ -186,21 +186,21 @@ public:
 };
 
 namespace ActorUtils {
-    bool IsImmobile(const TESObjectREFR& ref);
+    bool IsImmobile(const TESObjectREFR& arRef);
 }
 
-bool ActorUtils::IsImmobile(const TESObjectREFR& ref)
+bool ActorUtils::IsImmobile(const TESObjectREFR& arRef)
 {
-    TESNPC* pnpc = ref.As<Actor>() ? static_cast<TESNPC*>(ref.GetObjectReference()) : 0;
+    TESNPC* pnpc = arRef.As<Actor>() ? static_cast<TESNPC*>(arRef.GetObjectReference()) : 0;
     return pnpc && pnpc->pFormRace && pnpc->pFormRace->IsImmobile();
 }
 }   // namespace ns_ActorUtils_IsImmobile
 
 // @f4 0x1401e6d10  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESActorUtils_lambda_f6d2f8fe_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESActorUtils_lambda_f6d2f8fe_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

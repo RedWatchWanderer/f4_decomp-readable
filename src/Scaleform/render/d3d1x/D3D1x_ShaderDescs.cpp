@@ -965,10 +965,10 @@ int LookupTableValue(void* shader, int ver) { int k = Scaleform_Render_D3D1x_Sha
 
 // @f4 0x142343cd0  Scaleform/render/d3d1x/D3D1x_ShaderDescs.cpp:81
 // Reasoned: whether a kind is one of 0-3.
-bool Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(int32_t kind)
+bool Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(int32_t ver)
 {
     bool result = false;
-    switch (kind)
+    switch (ver)
     {
     case 0: result = true; break;
     case 1: result = true; break;

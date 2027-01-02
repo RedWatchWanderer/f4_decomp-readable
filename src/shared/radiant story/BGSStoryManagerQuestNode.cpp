@@ -1543,16 +1543,16 @@ struct Cls {
     float* ChildrenLastRunA_pBuffer;
 };
 
-extern "C" void BGSStoryManagerQuestNode_LoadGame(Cls* self, void* stream)
+extern "C" void BGSStoryManagerQuestNode_LoadGame(Cls* self, void* apLoadGameBuffer)
 {
     TESForm_LoadGame(self);
     uint32_t uisize = 0;
     float ftime = 0.0f;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &uisize, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uisize, 4, 4);
     uint32_t i = 0;
     if (uisize > 0) {
         do {
-            BGSLoadGameBuffer_LoadDataEndian(stream, &ftime, 4, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &ftime, 4, 4);
             if (i < self->Children_iSize) {
                 self->ChildrenLastRunA_pBuffer[i] = ftime;
             }

@@ -940,7 +940,7 @@ namespace Scaleform {
 namespace GFx {
 
 namespace NumberUtil {
-    double POSITIVE_INFINITY();
+    double NaN();
 }
 
 namespace AS3 {
@@ -1058,7 +1058,7 @@ template <class A1, class A2, class A3>
 struct DefArgs3 : public DefArgs2<A1, A2> {
     A3 a3;
 
-    DefArgs3() : DefArgs2<A1, A2>(), a3(NumberUtil::POSITIVE_INFINITY()) {}
+    DefArgs3() : DefArgs2<A1, A2>(), a3(NumberUtil::NaN()) {}
 };
 
 template <class R>
@@ -1140,7 +1140,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -1293,7 +1293,7 @@ void ThunkFunc2<Instances::fl_geom::Rectangle, 15, bool, double, double>::Func(c
     Instances::fl_geom::Rectangle* self = reinterpret_cast<Instances::fl_geom::Rectangle*>(obj.GetObject());
     UnboxArgV2<bool, double, double> args(
         vm, result, argc, argv,
-        DefArgs2<double, double>(NumberUtil::POSITIVE_INFINITY(), NumberUtil::POSITIVE_INFINITY()));
+        DefArgs2<double, double>(NumberUtil::NaN(), NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_15)(args.r, args.a0, args.a1);
 }
@@ -2110,7 +2110,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -2286,7 +2286,7 @@ void ThunkFunc2<Instances::fl_geom::Matrix3D, 14, const Value, Instances::fl_geo
 {
     Instances::fl_geom::Matrix3D* self = reinterpret_cast<Instances::fl_geom::Matrix3D*>(obj.GetObject());
     UnboxArgV2<const Value, Instances::fl_geom::Matrix3D*, double> args(
-        vm, result, argc, argv, DefArgs2<Instances::fl_geom::Matrix3D*, double>(0, NumberUtil::POSITIVE_INFINITY()));
+        vm, result, argc, argv, DefArgs2<Instances::fl_geom::Matrix3D*, double>(0, NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_14)(args.r, args.a0, args.a1);
 }
@@ -4920,7 +4920,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& e);   // the source calls ThrowTypeError here; the map gives this address the name ThrowUninitializedError
+                void ThrowTypeError(const Error& e);   // the source calls ThrowTypeError here; the map gives this address the name ThrowTypeError
 
                 template <class T>
                 CheckResult ConstructBuiltinObject(SPtr<T>& obj, const char* className, unsigned int argc, const Value* argv)
@@ -4992,7 +4992,7 @@ namespace Scaleform
                         // a missing point is a type error; otherwise the point is mapped by the matrix without the translation
                         if (!point)
                         {
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
                         double pointX = point->x;
                         double pointY = point->y;
@@ -5046,7 +5046,7 @@ public:
         Error(ErrorID id, VM& vm);
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 struct Traits {
@@ -5069,7 +5069,7 @@ struct Vector3D {
 void Vector3D::equals(bool& result, const Vector3D* toCompare, bool allFour) {
     if (!toCompare) {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     result = (x == toCompare->x && y == toCompare->y && z == toCompare->z);
@@ -5301,7 +5301,7 @@ public:
         ASString Message;    // 08
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits {
@@ -5372,7 +5372,7 @@ public:
 void Rectangle::intersects(bool& result, Rectangle* toIntersect)
 {
     if (!toIntersect)
-        return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+        return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
 
     if (toIntersect->width <= 0 || toIntersect->height <= 0 || width <= 0 || height <= 0)
     {

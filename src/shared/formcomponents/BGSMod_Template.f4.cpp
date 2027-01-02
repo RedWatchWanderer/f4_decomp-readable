@@ -283,26 +283,26 @@ inline bool Unknown_IsStop(TESFile* file)
 // A template: its items.  src: RTTI (BGSMod::Template)
 class Unknown {
 public:
-    void BGSMod_Template_Items_Load(TESFile* file);
+    void BGSMod_Template_Items_Load(TESFile* apFile);
 
     uint64_t unk00;
     Unknown_Items items;
 };
 
 // Reads the items of the template from the file, up to the STOP chunk.
-void Unknown::BGSMod_Template_Items_Load(TESFile* file)
+void Unknown::BGSMod_Template_Items_Load(TESFile* apFile)
 {
     bool bstop = false;
     do {
-        uint32_t chunkID = file->TESFile_GetTESChunk();
+        uint32_t chunkID = apFile->TESFile_GetTESChunk();
         if (!chunkID) {
             return;
         }
         switch (chunkID) {
         case kUnknown_ObjectCount: {
             uint32_t uiitems;
-            file->TESFile_GetChunkData_uint(&uiitems, 4);
-            file->TESFile_NextChunk();
+            apFile->TESFile_GetChunkData_uint(&uiitems, 4);
+            apFile->TESFile_NextChunk();
             if (!uiitems) {
                 return;
             }
@@ -312,17 +312,17 @@ void Unknown::BGSMod_Template_Items_Load(TESFile* file)
                 Unknown_Item* item = new (Unknown_Allocate(MemoryManager_Instance_cbuffer, sizeof(Unknown_Item))) Unknown_Item;
                 if (item) {
                     item->pParentTemplate = this;
-                    item->BGSMod_Template_Item_Load(file);
+                    item->BGSMod_Template_Item_Load(apFile);
                     list->Push(item);
                 }
             }
-            bstop = Unknown_IsStop(file);
+            bstop = Unknown_IsStop(apFile);
             break;
         }
         case kUnknown_Stop:
             return;
         }
-    } while (!bstop && file->TESFile_NextChunk());
+    } while (!bstop && apFile->TESFile_NextChunk());
 }
 
 // @f4 0x140051700  shared/formcomponents/BGSMod_Template.cpp:558
@@ -757,15 +757,15 @@ struct MemoryContextScope {
 // src: RTTI (class key)
 class TESFullName {
 public:
-    void SetFullName(char* value);
+    void SetFullName(char* apFullName);
 
     uint8_t pad00[0x8];
     BGSLocalizedString strFullName;
 };
 
 // Forwards to the bGSLocalizedString in memory context 98.  src: modding community (Buffout 4 PDB)
-void TESFullName::SetFullName(char* value)
+void TESFullName::SetFullName(char* apFullName)
 {
     MemoryContextScope context(98);
-    strFullName.SetString(value);
+    strFullName.SetString(apFullName);
 }

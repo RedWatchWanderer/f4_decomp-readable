@@ -585,9 +585,9 @@ void BSSaveDataSystemUtility_SaveUserData(BSSaveDataSystemUtility* self, BSSaveD
 
 // @f4 0x14292c450  bssystemutilities/BSSaveDataSystemUtility.h:119
 // Copies text into a MAX_PATH (260) character buffer.
-void BSSaveDataSystemUtility_SaveDataEntry_SetName(char* buffer, const char* text)
+void BSSaveDataSystemUtility_SaveDataEntry_SetName(char* buffer, const char* apcName)
 {
-    strcpy_s(buffer, 0x104, text);
+    strcpy_s(buffer, 0x104, apcName);
 }
 
 // @f4 0x14292c460  bssystemutilities/BSSaveDataSystemUtility.h:273

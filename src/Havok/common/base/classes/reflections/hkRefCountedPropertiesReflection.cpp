@@ -69,11 +69,11 @@ hkRefPtr::~hkRefPtr() {
 // @f4 0x1417b9e30  Havok/common/base/classes/reflections/hkRefCountedPropertiesReflection.cpp:135
 void hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* param);
 
-void finishLoadedObjecthkRefCountedProperties(void* param)
+void finishLoadedObjecthkRefCountedProperties(void* p)
 {
-    if (param != nullptr)
+    if (p != nullptr)
     {
-        hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(param);
+        hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(p);
     }
 }
 

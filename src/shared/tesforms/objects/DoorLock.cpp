@@ -42,10 +42,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* DoorLock_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* DoorLock_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -59,25 +59,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool DoorLock_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool DoorLock_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::DoorLock_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::DoorLock_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14030a280  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* DoorLock_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* DoorLock_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -257,18 +257,18 @@ struct Target_14030a420
     uint32_t pad34;
     uint64_t pOwnershipGlobal;               // 0x38
 
-    void DoorLock_SetFromDoorRef(Source_14030a420* src);
+    void DoorLock_SetFromDoorRef(Source_14030a420* apDoorRef);
 };
 
-void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* src)
+void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* apDoorRef)
 {
-    pDoorCell = src->pParentCell;
-    void* ptel = TESObjectREFR_GetTeleport(src);
+    pDoorCell = apDoorRef->pParentCell;
+    void* ptel = TESObjectREFR_GetTeleport(apDoorRef);
     if (ptel)
         pTeleportDoorCell = DoorTeleportData_GetTeleportCell(ptel);
     else
         pTeleportDoorCell = 0;
-    Info_14030a420* pDoorLock = TESObjectREFR_GetLock(src);
+    Info_14030a420* pDoorLock = TESObjectREFR_GetLock(apDoorRef);
     if (pDoorLock) {
         info.pKey = pDoorLock->pKey;
         info.kind.b = pDoorLock->kind.b;
@@ -276,9 +276,9 @@ void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* src)
     } else {
         memset(&info, 0, sizeof(info));
     }
-    pOwnershipForm = TESObjectREFR_GetOwnerRawForm(src);
-    iOwnershipRank = TESObjectREFR_GetOwnershipRank(src);
-    pOwnershipGlobal = TESObjectREFR_GetOwnershipGlobal(src);
+    pOwnershipForm = TESObjectREFR_GetOwnerRawForm(apDoorRef);
+    iOwnershipRank = TESObjectREFR_GetOwnershipRank(apDoorRef);
+    pOwnershipGlobal = TESObjectREFR_GetOwnershipGlobal(apDoorRef);
 }
 
 // @f4 0x14030a4c0  shared/tesforms/objects/DoorLock.cpp:144
@@ -739,7 +739,7 @@ struct Table
 
 struct Owner
 {
-    void BGSInventoryList_ForEach_GatherKeysFunctor(void* argument);
+    void BGSInventoryList_ForEach_GatherKeysFunctor(void* arFunctor);
 
     uint8_t                   unk00[0x58];
     Table           table; // 0x58
@@ -748,10 +748,10 @@ struct Owner
 };
 
 // Runs the table operation under the read lock.
-void Owner::BGSInventoryList_ForEach_GatherKeysFunctor(void* argument)
+void Owner::BGSInventoryList_ForEach_GatherKeysFunctor(void* arFunctor)
 {
     ReadLocker locker(&RWLock);
-    table.BSTArray_ForEach_GatherKeysFunctor(argument);
+    table.BSTArray_ForEach_GatherKeysFunctor(arFunctor);
 }
 
 // @f4 0x14030b5a0  shared/formcomponents/TESContainer.h:183
@@ -1117,12 +1117,12 @@ void init_bhkConvert_vHk2BSScaleSC_DoorLock()
 }
 
 // @f4 0x142b63a00
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

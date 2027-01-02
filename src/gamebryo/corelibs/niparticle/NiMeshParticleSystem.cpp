@@ -344,15 +344,15 @@ struct MeshParticleSystem {
 
 extern void NiParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem*, ParticleOperation*, void*);
 
-void NiMeshParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem* system, ParticleOperation* operation, void* context)
+void NiMeshParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem* system, ParticleOperation* UpdateData, void* uFlags)
 {
-    if (operation->UsesExistingMesh()) {
-        operation->Flags |= 1u << 16;
+    if (UpdateData->UsesExistingMesh()) {
+        UpdateData->Flags |= 1u << 16;
         return;
     }
 
-    NiParticleSystem_UpdateRigidDownwardPass(system, operation, context);
-    system->m_fTime = operation->fTime;
+    NiParticleSystem_UpdateRigidDownwardPass(system, UpdateData, uFlags);
+    system->m_fTime = UpdateData->fTime;
 }
 
 // @f4 0x141c61740  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:143

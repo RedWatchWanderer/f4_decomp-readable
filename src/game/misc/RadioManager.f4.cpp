@@ -2547,13 +2547,13 @@ extern BSReadWriteLock RadioStateLock;
 extern char TransmitterMap_at_8;
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_2b1b7881(void* target, ArenaWrapper* wrapper);
 
-void UpdateInteriorReception(TESObjectCELL* cell) {
-    if ((cell->flags40 & 1) == 0 || !pPipboyReceiver) {
+void UpdateInteriorReception(TESObjectCELL* arCell) {
+    if ((arCell->flags40 & 1) == 0 || !pPipboyReceiver) {
         return;
     }
 
     BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> doorRefs;
-    cell->BuildTeleportDoorList(doorRefs);
+    arCell->BuildTeleportDoorList(doorRefs);
     RadioStateLock.LockForWrite();
     ArenaWrapper wrapper;
     wrapper.doorRefs = &doorRefs;

@@ -217,13 +217,13 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
 
 // @f4 0x142531670  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+uint32_t FindDwordKeyAt0Stride50FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
     const FindAvoidBoxOperationByNumericID& arFunctor) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 20 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 20 + 0] == *arValue) {
             result = i;
         }
     }

@@ -10,10 +10,10 @@
 
 void hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbEvaluateHandleModifier(void* apThis)
+void finishLoadedObjecthkbEvaluateHandleModifier(void* p)
 {
-	if (apThis)
-		hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de2690  Havok/behavior/behavior/classes/reflections/hkbEvaluateHandleModifierReflection.cpp:209

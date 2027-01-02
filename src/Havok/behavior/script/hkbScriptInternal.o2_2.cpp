@@ -487,8 +487,6 @@ struct Object2
     uint64_t m14;
 };
 
-struct lua_State;
-
 struct Object4
 {
     uint32_t t;
@@ -980,11 +978,11 @@ struct lua_State
     hkbInternal::HksObject table;
 };
 
-void hkbInternal_hks_setDefaultFile(lua_State* s, void* f, int index, int extra)
+void hkbInternal_hks_setDefaultFile(lua_State* s, void* f, int index, int type)
 {
     if (f != NULL)
     {
-        hkbInternal_hks_createFileHandle(s, f, extra);
+        hkbInternal_hks_createFileHandle(s, f, type);
     }
 
     hkbInternal::HksObject* slot = s->stackTop;
@@ -1273,7 +1271,7 @@ struct HksFileSlot {
 
 void* luaL_checkudata(lua_State* s, int ud, const char* tname);
 int luaL_error(lua_State* s, const char* fmt, ...);
-int hksf_feof(HksFile* f);
+int hksf_pclose(HksFile* f);
 int hksf_fclose(HksFile* f, bool b);
 void hksi_lua_pushlstring(lua_State* s, const char* str, unsigned __int64 len);
 
@@ -1294,7 +1292,7 @@ int io_close_file(lua_State* s) {
         res = hksf_fclose(f, true);
         break;
     case 1:
-        res = hksf_feof(f);
+        res = hksf_pclose(f);
         break;
     case 2: {
         HksObject* top = s->top;
@@ -1613,9 +1611,9 @@ int luaL_error(lua_State* s, const char* fmt, ...);
 const char* luaL_optlstring(lua_State* s, int numArg, const char* def, size_t* l);
 int hksi_lua_isnumber(lua_State* s, int idx);
 int hksi_lua_tointeger(lua_State* s, int idx);
-int hksf_ftell(HksFile* f);
-int hksf_ungetc(int c, HksFile* f);
 int hksf_fgetc(HksFile* f);
+int hksf_ungetc(int c, HksFile* f);
+int hksf_feof(HksFile* f);
 size_t hks_obj_objlen(lua_State* s, const HksObject* obj);
 
 int hksf_ferror(HksFile* f);
@@ -1664,9 +1662,9 @@ int io_read_file(lua_State* s) {
         for (int i = 1; i <= nargs; ++i) {
             if (hksi_lua_isnumber(s, i)) {
                 size_t n = static_cast<size_t>(static_cast<intptr_t>(hksi_lua_tointeger(s, i)));
-                hksf_ungetc(hksf_ftell(f), f);
+                hksf_ungetc(hksf_fgetc(f), f);
                 io_readnchar(s, f, n);
-                if (hksf_fgetc(f) != 0) {
+                if (hksf_feof(f) != 0) {
                     const HksObject* topObj = s->m_apistack.top - 1;
                     if (topObj < s->m_apistack.base || hks_obj_objlen(s, topObj) == 0) {
                         hksi_lua_pop(s, 1);
@@ -2178,9 +2176,9 @@ void hkbInternal_hks_io_input(void* s)
 // @f4 0x141a3bd20  Havok/script/vm/virtualmachine/lib/lib-io.cpp:496
 void hkbInternal_hks_io_input_or_output(void*, int, const char*);
 
-void hkbInternal_hks_io_output(void* apArg1)
+void hkbInternal_hks_io_output(void* s)
 {
-    hkbInternal_hks_io_input_or_output(apArg1, 2, "w");
+    hkbInternal_hks_io_input_or_output(s, 2, "w");
 }
 
 // @f4 0x141a3bd40  Havok/script/vm/virtualmachine/lib/lib-io.cpp:501
@@ -4441,11 +4439,11 @@ void* hkbInternal_lua_getallocf(void* context, void** outValue);
 void* hkbInternal_hksf_fopen(void* owner, void* registry, void* value, void* local);
 void hkbInternal_hksf_fclose(void* object, bool flag);
 
-int hkbInternal_hks_fileExist(void* context, void* owner)
+int hkbInternal_hks_fileExist(void* context, void* name)
 {
     void* local;
     void* value = hkbInternal_lua_getallocf(context, &local);
-    void* object = hkbInternal_hksf_fopen(owner, "r", value, local);
+    void* object = hkbInternal_hksf_fopen(name, "r", value, local);
     if (object != 0) {
         hkbInternal_hksf_fclose(object, true);
         return 1;
@@ -7247,12 +7245,12 @@ void* hkbInternal_luaL_buffinit(void*, void*);
 void* hkbInternal_luaL_checklstring(void*, int, void*);
 void* hkbInternal_luaL_pushresult(void*);
 
-int hkbInternal_hks_stringChangeCase(void* apArg1, void* apArg2)
+int hkbInternal_hks_stringChangeCase(void* s, void* func)
 {
     unsigned char tmp2[544];
     void* tmp = 0;
-    void* result = hkbInternal_luaL_checklstring(apArg1, 0 + 1, &tmp);
-    hkbInternal_luaL_buffinit(apArg1, tmp2);
+    void* result = hkbInternal_luaL_checklstring(s, 0 + 1, &tmp);
+    hkbInternal_luaL_buffinit(s, tmp2);
     __int64 value7 = 0;
     void* value8 = tmp;
     if (tmp != 0)
@@ -7261,7 +7259,7 @@ int hkbInternal_hks_stringChangeCase(void* apArg1, void* apArg2)
         __int64 cur = 0;
         do
         {
-            int result3 = ((int (*)(int))apArg2)(((signed char*)result)[cur]);
+            int result3 = ((int (*)(int))func)(((signed char*)result)[cur]);
             hkbInternal_luaL_addchar(tmp2, result3);
             ++cur;
         } while (((unsigned __int64)(cur)) < (unsigned __int64)value3);
@@ -7287,9 +7285,9 @@ void hkbInternal_hks_toUpperWrapper(void)
 void hkbInternal_hks_stringChangeCase(void*, void (*)());
 void hkbInternal_hks_toUpperWrapper();
 
-void hkbInternal_hks_string_upper(void* apArg1)
+void hkbInternal_hks_string_upper(void* s)
 {
-    hkbInternal_hks_stringChangeCase(apArg1, hkbInternal_hks_toUpperWrapper);
+    hkbInternal_hks_stringChangeCase(s, hkbInternal_hks_toUpperWrapper);
 }
 
 // @f4 0x141a415b0  Havok/script/vm/virtualmachine/lib/lib-string.cpp:728
@@ -7306,9 +7304,9 @@ void hkbInternal_hks_toLowerWrapper(void)
 void hkbInternal_hks_stringChangeCase(void*, void (*)());
 void hkbInternal_hks_toLowerWrapper();
 
-void hkbInternal_hks_string_lower(void* apArg1)
+void hkbInternal_hks_string_lower(void* s)
 {
-    hkbInternal_hks_stringChangeCase(apArg1, hkbInternal_hks_toLowerWrapper);
+    hkbInternal_hks_stringChangeCase(s, hkbInternal_hks_toLowerWrapper);
 }
 
 // @f4 0x141a415e0  Havok/script/vm/virtualmachine/lib/lib-string.cpp:738
@@ -8147,8 +8145,6 @@ struct lua_State
     StackValue* m_apistack_base;
 };
 
-struct HksObject;
-
 void hksL_checktable(lua_State* state, int index);
 
 uint64_t hks_obj_objlen(lua_State* state, const HksObject* object);
@@ -8965,7 +8961,7 @@ void hkbInternal_hksI_openlib(lua_State *s, const char *libname, const luaL_Reg 
 // @f4 0x141a42f50  Havok/script/vm/virtualmachine/vm-core.cpp:117
 // Same code as 0x141b15ec0 (matched). Original: hkbInternal::hksDefaultLogger
 
-void hkbInternal_hksDefaultLogger(void* context, const char* format, ...)
+void hkbInternal_hksDefaultLogger(void* context, const char* fmt, ...)
 {
 }
 
@@ -9099,15 +9095,15 @@ int hkbInternal::hksDefaultPanic(lua_State* s)
 // @f4 0x141a43180  Havok/script/vm/virtualmachine/vm-core.cpp:317
 // Same code as 0x1428ca780 (matched). Original: hkbInternal::hks_identity_map
 
-int hkbInternal_hks_identity_map(int handle, int value)
+int hkbInternal_hks_identity_map(int filename, int lua_line)
 {
-    (void)handle;
-    return value;
+    (void)filename;
+    return lua_line;
 }
 
 // @f4 0x141a43190  Havok/script/vm/virtualmachine/vm-core.cpp:401
 // Same code as 0x142302720 (matched). Original: hkbInternal::gcDisabledPolicy
-int hkbInternal_gcDisabledPolicy(void* self) { return 1; }
+int hkbInternal_gcDisabledPolicy(void* s) { return 1; }
 
 // @f4 0x141a431e0  Havok/script/vm/virtualmachine/vm-core.cpp:1256
 namespace ns_hkbInternal_stackObjectToString {
@@ -20217,19 +20213,19 @@ struct Params
     uint32_t m_r1Version;
 };
 
-Params* hkbInternal_hks_HksOpcodeDesc_ctor(Params* out, uint32_t a, uint32_t b, uint32_t c,
-                                uint32_t d, uint32_t e, uint64_t f, uint32_t g,
-                                uint32_t h, uint32_t i)
+Params* hkbInternal_hks_HksOpcodeDesc_ctor(Params* out, uint32_t opcode, uint32_t mode, uint32_t useRA,
+                                uint32_t opB, uint32_t opC, uint64_t name, uint32_t makeR1,
+                                uint32_t useR1, uint32_t r1Version)
 {
-    out->m_opcode = a;
-    out->m_argMode = b;
-    out->m_opb = d;
-    out->m_useRA = c;
-    out->m_opc = e;
-    out->m_name = f;
-    out->m_makeR1 = g;
-    out->m_useR1 = h;
-    out->m_r1Version = i;
+    out->m_opcode = opcode;
+    out->m_argMode = mode;
+    out->m_opb = opB;
+    out->m_useRA = useRA;
+    out->m_opc = opC;
+    out->m_name = name;
+    out->m_makeR1 = makeR1;
+    out->m_useR1 = useR1;
+    out->m_r1Version = r1Version;
     return out;
 }
 
@@ -23004,9 +23000,9 @@ void* hkbInternal_hks_netTransportTCPIP_scalar_deleting_dtor(void* apArg1, int a
 // @f4 0x141a4b8b0  Havok/script/vm/luaplus/LuaState.inl:174
 extern void hkbInternal_lua_createtable(uint64_t, uint64_t, uint64_t);
 
-int64_t * hkbInternal_LuaPlus_LuaState_CreateTable(int64_t argument1,int64_t *argument2,uint32_t argument3,uint32_t argument4)
+int64_t * hkbInternal_LuaPlus_LuaState_CreateTable(int64_t argument1,int64_t *argument2,uint32_t narr,uint32_t nrec)
 {
-  hkbInternal_lua_createtable((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4));
+  hkbInternal_lua_createtable((uint64_t)(argument1), (uint64_t)(narr), (uint64_t)(nrec));
   int64_t value1 = *(int64_t *)(argument1 + 0x48);
   *argument2 = argument1;
   *(int *)(argument2 + 1) = (int)((value1 - *(int64_t *)(argument1 + 0x50)) >> 4);
@@ -23219,18 +23215,18 @@ struct Breakpoint
 {
     uint8_t pad0[0x420];
     int m_line; // +0x420
-    bool Matches(void* apArg2, int apArg3);
+    bool Matches(void* file, int line);
 };
 
 unsigned char hkbInternal_hks_Breakpoint_SameFileAs(Breakpoint*, void*, int);
 
-bool Breakpoint::Matches(void* apArg2, int apArg3)
+bool Breakpoint::Matches(void* file, int line)
 {
-    if (apArg3 != m_line)
+    if (line != m_line)
     {
         return 0;
     }
-    return ((hkbInternal_hks_Breakpoint_SameFileAs(this, apArg2, apArg3)) != 0);
+    return ((hkbInternal_hks_Breakpoint_SameFileAs(this, file, line)) != 0);
 }
 
 // @f4 0x141a4c220  Havok/script/vm/virtualmachine/lib/lib-serialize.cpp:79
@@ -25468,17 +25464,17 @@ struct lua_State {
 };
 }
 
-void hkbInternal_hks_Visitor_Node_destroy(Self* self, hkbInternal::lua_State* arg)
+void hkbInternal_hks_Visitor_Node_destroy(Self* self, hkbInternal::lua_State* s)
 {
     if (self->left) {
-        hkbInternal_hks_Visitor_Node_destroy(self->left, arg);
+        hkbInternal_hks_Visitor_Node_destroy(self->left, s);
         self->left = 0;
     }
     if (self->right) {
-        hkbInternal_hks_Visitor_Node_destroy(self->right, arg);
+        hkbInternal_hks_Visitor_Node_destroy(self->right, s);
         self->right = 0;
     }
-    Delegate* delegate = arg->m_global;
+    Delegate* delegate = s->m_global;
     delegate->m_memory_m_allocator(delegate->m_memory_m_allocatorUd, self, 0x18, 0);
 }
 
@@ -25557,9 +25553,9 @@ struct FrequencyProfiler
 
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_FrequencyProfiler_dump(int64_t self,uint64_t s,Callback4V UNRECOVERED_JUMPTABLE)
+void hkbInternal_hks_FrequencyProfiler_dump(int64_t self,uint64_t s,Callback4V log)
 {
-                     (*UNRECOVERED_JUMPTABLE)(s, (uint64_t)("[%10llu] %s\n"), reinterpret_cast<hkbInternal::hks::FrequencyProfiler*>(self)->m_freq, reinterpret_cast<hkbInternal::hks::FrequencyProfiler*>(self)->m_opcodeName);
+                     (*log)(s, (uint64_t)("[%10llu] %s\n"), reinterpret_cast<hkbInternal::hks::FrequencyProfiler*>(self)->m_freq, reinterpret_cast<hkbInternal::hks::FrequencyProfiler*>(self)->m_opcodeName);
 }
 
 // @f4 0x141a4e860  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:179
@@ -25742,7 +25738,7 @@ void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
 __int64 hkbInternal_hks_HashTable_Create(layout::hkbInternal_lua_State*, int, int);
 
-__int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, layout::hkbInternal_lua_State* obj2, int value, int value2, layout::hkbInternal_HksObject* obj3)
+__int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, layout::hkbInternal_lua_State* obj2, int arraySize, int hashSize, layout::hkbInternal_HksObject* key)
 {
     struct Locals {
         int first;
@@ -25757,9 +25753,9 @@ __int64 hkbInternal_hks_StructInst_ensureBackTableForInsert(__int64 obj, layout:
     if (result == 0) {
         ptr = reinterpret_cast<hkbInternal::hks::StructInst*>(obj)->m_slotStorage_1;
         if (*(int*)(ptr + 0xc) == (int)(unsigned int)result) {
-            hkbInternal_hksi_luaL_error(reinterpret_cast<__int64>(obj2), (__int64)"Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)(obj3->t & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
+            hkbInternal_hksi_luaL_error(reinterpret_cast<__int64>(obj2), (__int64)"Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", *(__int64*)((char*)(__int64)hkbInternal_hks_s_compilerTypeName_2 + (__int64)(key->t & 15) * 8), *(__int64*)(ptr + 0x18) + 20);
         }
-        result = hkbInternal_hks_HashTable_Create(obj2, (unsigned int)value, (unsigned int)value2);
+        result = hkbInternal_hks_HashTable_Create(obj2, (unsigned int)arraySize, (unsigned int)hashSize);
         locals.first = 5;
         *(__int64*)(obj + 0x28) = result;
         ptr2 = obj2->m_global;

@@ -339,19 +339,19 @@ struct RmTable {
 
     // Removes a matching resource ID entry from the scatter table and extracts its smart-pointer value.
     // src: PC_PDB_2019 0x141b8d570
-    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const BSResource::ID& key, OutFunctor& out);
+    bool ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const BSResource::ID& arKey, OutFunctor& arFunctor);
 };
 
-bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const BSResource::ID& key, OutFunctor& out) {
+bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const BSResource::ID& arKey, OutFunctor& arFunctor) {
     bool removed = false;
-    if (entries) {
-        RmEntry* cur = &entries[hash & (uiSize - 1)];
+    if (apTable) {
+        RmEntry* cur = &apTable[auiHashValue & (uiSize - 1)];
         if (cur->pNext) {
-            BSResource::ID k = key;
+            BSResource::ID k = arKey;
             RmEntry* pprev = 0;
             do {
                 if (cur->Key == k) {
-                    *out.pValueStore = cur->Value;
+                    *arFunctor.pValueStore = cur->Value;
                     RmEntry* next = cur->pNext;
                     removed = true;
                     if (next == pTerminator) {
@@ -534,14 +534,14 @@ struct BSTScatterTableKernel {
     BSTScatterTableEntry* pTerminator;
 
     // src: PC_PDB_2019 0x141b8d840
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const ID& key, const ScatterVal& val, void* functor);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ID& aKey, const ScatterVal& aValue, void* arPreviousValueHandler);
 };
 
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const ID& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
+bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ID& aKey, const ScatterVal& aValue, void* arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[(uiSize - 1) & auiHashValue];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[(uiSize - 1) & auiHashValue];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(aKey, aValue, pTerminator);
             --uiFree;
@@ -562,11 +562,11 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             if (found) {
                 result = true;
             } else {
-                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_MemoryFileBuffer(this, entries);
+                BSTScatterTableEntry* spare = BSTScatterTableKernel_GetNewEntry_MemoryFileBuffer(this, apTable);
                 if (spare) {
                     uint32_t homeHash;
                     BSCRC32_GenerateCRC(&homeHash, &phead->Key, 12, 0);
-                    BSTScatterTableEntry* home = &entries[(uiSize - 1) & homeHash];
+                    BSTScatterTableEntry* home = &apTable[(uiSize - 1) & homeHash];
                     if (phead == home) {
                         new (spare) BSTScatterTableEntry(aKey, aValue, phead->pNext);
                         phead->pNext = spare;
@@ -971,9 +971,9 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_MemoryFileBuffer(RefCoun
 // @f4 0x141b8e150  bscore/BSTScatterTable.h:137
 void BSTSmartPointer_operator_assign_MemoryFileBuffer(void*, void*);
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_MemoryFileBuffer(void* apArg1, void* apArg2, void* apArg3)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_MemoryFileBuffer(void* apArg1, void* apArg2, void* arValue)
 {
-    BSTSmartPointer_operator_assign_MemoryFileBuffer(*(void**)apArg1, apArg3);
+    BSTSmartPointer_operator_assign_MemoryFileBuffer(*(void**)apArg1, arValue);
     return true;
 }
 
@@ -1612,13 +1612,13 @@ void* MemoryFileBuffer::QSize() {
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer {
 extern char BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer() const
 {
     return &BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
 }
@@ -1768,7 +1768,7 @@ public:
     uint8_t m_pad000[8];
     BSTDefaultScatterTable m_table;   // +0x08
 
-    bool RemoveAt(const BSResource::ID& arKey, BSTSmartPointer& arOut);
+    bool RemoveAt(const BSResource::ID& aKey, BSTSmartPointer& aValue);
 };
 
 // BSCRC32::GenerateCRC(hash&, data, size, init).  src: traced callee 0x141b10740
@@ -1792,14 +1792,14 @@ struct AlwaysMatchExtractValueFunctor {
 // The reference local to the scatter table is load-bearing: it makes cl form
 // `lea rsi,[rcx+8]` once (the table at this+8) and address everything through
 // rsi, instead of using `this` and adding 8 at the call.
-bool BSTHashMapBase::RemoveAt(const BSResource::ID& aKey, BSTSmartPointer& arOut)
+bool BSTHashMapBase::RemoveAt(const BSResource::ID& aKey, BSTSmartPointer& aValue)
 {
     BSTDefaultScatterTable& rTable = m_table;
 
     unsigned int uiHash;
     BSCRC32_GenerateCRC(uiHash, &aKey, 12, 0);
 
-    AlwaysMatchExtractValueFunctor functor(arOut);
+    AlwaysMatchExtractValueFunctor functor(aValue);
     return BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(&rTable, rTable.pTable, uiHash, &aKey, &functor);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_MemoryFileBuffer
@@ -1848,14 +1848,14 @@ struct BSTScatterTableBase
     TripleEntry* pTable;
 
     bool BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(TripleEntry* table, uint32_t hash, const ID& key, void* const& value);
-    bool BSTScatterTableBase_RemoveAtImpl_MemoryFileBuffer(const ID& key, void* value);
+    bool BSTScatterTableBase_RemoveAtImpl_MemoryFileBuffer(const ID& aKey, void* aValue);
 };
 
-bool BSTScatterTableBase::BSTScatterTableBase_RemoveAtImpl_MemoryFileBuffer(const ID& aKey, void* value)
+bool BSTScatterTableBase::BSTScatterTableBase_RemoveAtImpl_MemoryFileBuffer(const ID& aKey, void* aValue)
 {
     uint32_t crc;
     BSCRC32_GenerateCRC(crc, &aKey, sizeof(ID), 0);
-    void* item = value;
+    void* item = aValue;
     return BSTScatterTableKernel_ConditionalRemoveAt_MemoryFileBuffer(pTable, crc, aKey, item);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_MemoryFileBuffer
@@ -1894,24 +1894,24 @@ struct ScatterTable {
         }
         return freeEntry;
     }
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* srcEntry);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, BSTScatterTableEntry* apEntry);
 };
 
 // src: PC_PDB_2019 0x141b8ec10
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, BSTScatterTableEntry* apEntry) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, BSTScatterTableEntry* apEntry) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
             phead->pNext = sentinel;
             --freeCount;
             result = true;
         } else {
-            BSTScatterTableEntry* freeEntry = GetNewEntry(entries);
+            BSTScatterTableEntry* freeEntry = GetNewEntry(apTable);
             uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &phead->Key, 12, 0);
-            BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+            BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
                 freeEntry->pNext = phead->pNext;

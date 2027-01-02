@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x141de4650  Havok/behavior/behavior/classes/reflections/hkbHandIkModifierReflection.cpp:295
-// addr: 0x1419b5830
+// addr: 0x141de4650
 // src: RTTI
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);

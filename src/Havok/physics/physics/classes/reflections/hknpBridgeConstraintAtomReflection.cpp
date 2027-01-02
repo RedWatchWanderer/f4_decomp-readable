@@ -42,7 +42,7 @@ void cleanupLoadedObjecthknpMalleableConstraintData(hknpMalleableConstraintData*
 
 // @f4 0x141e06520  Havok/physics/physics/classes/reflections/hknpBridgeConstraintAtomReflection.cpp:138
 namespace ns_getVtablehknpMalleableConstraintData {
-// addr: 0x141de9030
+// addr: 0x141e06520
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
 
 

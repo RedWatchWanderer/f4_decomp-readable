@@ -3470,9 +3470,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 void GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(BSTSingletonSDMBase_pinstanceS_InventoryEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters
@@ -3561,11 +3561,11 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void BSScript_ArrayWrapper_GetArrayCopy(const Unknown_Value& value, Unknown_ValueArray* values, VirtualMachine* vm);
 void GameScript_CustomEventHandler_SendCustomEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* argument, Unknown_ValueArray* values);
 
-void GameScript_mem_ScriptObject_SendCustomEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* object, Unknown_Arg* arg1, Unknown_Value arg2)
+void GameScript_mem_ScriptObject_SendCustomEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1, Unknown_Value arg2)
 {
     Unknown_ValueArray keventArgs;
     BSScript_ArrayWrapper_GetArrayCopy(arg2, &keventArgs, apVM);
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_CustomEventHandler_SendCustomEvent(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &ref, arg1, &keventArgs);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_SendCustomEvent
@@ -3950,9 +3950,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void GameScript_CustomEventHandler_UnregisterForAllCustomEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_CustomEventHandler_UnregisterForAllCustomEvents(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllCustomEvents
@@ -3992,9 +3992,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 void GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents
@@ -4030,8 +4030,8 @@ extern ObjectQueue* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(ObjectQueue* queue, BSTSmartPointer_BSScript_Object& object);
 
 // Hands object to the global queue, holding a reference for the duration.
-void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* apVM, void* auiStackID, CountedObject* object) {
-    BSTSmartPointer_BSScript_Object pointer(object);
+void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* apVM, void* auiStackID, CountedObject* apSelf) {
+    BSTSmartPointer_BSScript_Object pointer(apSelf);
     GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, pointer);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents
@@ -4071,9 +4071,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 void GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents
@@ -4959,9 +4959,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
 void GameScript_SleepEventHandler_UnregisterObjForEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_SleepEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerSleep
@@ -5001,9 +5001,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void GameScript_TeleportEventHandler_UnregisterObjForEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_TeleportEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerTeleport
@@ -5043,9 +5043,9 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 void GameScript_WaitEventHandler_UnregisterObjForEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForPlayerWait(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForPlayerWait(void* apVM, void* auiStackID, Unknown_Object* apSelf)
 {
-    BSTSmartPointer_BSScript_Object ref(object);
+    BSTSmartPointer_BSScript_Object ref(apSelf);
     GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, &ref);
 }
 }   // namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerWait
@@ -11748,8 +11748,6 @@ public:
     unsigned int uiSize;
     bool bInstructionsValid;
 };
-
-class IVirtualMachine;
 
 template <class T>
 struct TypeTraits;

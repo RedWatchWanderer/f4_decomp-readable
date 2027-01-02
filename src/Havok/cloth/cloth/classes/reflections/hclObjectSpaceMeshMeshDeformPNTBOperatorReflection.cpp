@@ -188,15 +188,15 @@ struct LargeElementArray
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
-    void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(hkMemoryAllocator* allocator);
+    void hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(hkMemoryAllocator* alloc);
 };
 
 // Empties the array and releases its storage when owned, leaving it with no buffer.
-void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(hkMemoryAllocator* allocator)
+void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)
-        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(LargeElement));
+        alloc->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(LargeElement));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

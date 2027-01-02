@@ -132,17 +132,17 @@ void BGSSaveLoadFile_SeekCurrent(void* target, int32_t delta);
 // Reasoned: applies the difference between the current value (0x04) and a reference value, when there is one.
 struct BGSLoadFormData_SkipData_Object
 {
-    void BGSLoadFormData_SkipData(void* target, int32_t reference) const;
+    void BGSLoadFormData_SkipData(void* apFile, int32_t auiAlreadyLoadedAmount) const;
 
     uint32_t unk00;
     int32_t  uiDataSize; // 0x04
 };
 
-void BGSLoadFormData_SkipData_Object::BGSLoadFormData_SkipData(void* target, int32_t reference) const
+void BGSLoadFormData_SkipData_Object::BGSLoadFormData_SkipData(void* apFile, int32_t auiAlreadyLoadedAmount) const
 {
-    int32_t delta = uiDataSize - reference;
+    int32_t delta = uiDataSize - auiAlreadyLoadedAmount;
     if (delta)
-        BGSSaveLoadFile_SeekCurrent(target, delta);
+        BGSSaveLoadFile_SeekCurrent(apFile, delta);
 }
 
 // @f4 0x140d06430  game/savegame/buffers/BGSLoadFormBuffer.cpp:56
@@ -313,10 +313,10 @@ bool BGSLoadFormBuffer_lambda_7fb19e66_operator_call(unsigned int* apValue, layo
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSLoadFormBuffer_lambda_d9dae072_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool BGSLoadFormBuffer_lambda_d9dae072_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -372,9 +372,9 @@ bool BGSLoadFormBuffer_lambda_3a6d578b_helper_func_cdecl(ManagedObject* const& a
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSLoadFormBuffer_lambda_2055e5fd_operator_call(void*, void** handle)
+bool BGSLoadFormBuffer_lambda_2055e5fd_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

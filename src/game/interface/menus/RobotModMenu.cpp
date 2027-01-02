@@ -2280,10 +2280,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(layout::BSTTuple_TESBoundObject* RequiredItem)
 {
-    TESBoundObject* value1 = RequiredItem->First;
-    uint8_t result3 = FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, value1);
+    TESBoundObject* first = RequiredItem->First;
+    uint8_t result3 = FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, first);
     if (result3 == 0) {
-        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, value1);
+        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, first);
     }
     return BSContainer::Continue;
 }
@@ -2803,10 +2803,10 @@ bool RobotModMenu_lambda_7d21b1b7_operator_call(HandleOwner* owner, layout::BSRe
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool RobotModMenu_lambda_3c462fb5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* appObject)
+bool RobotModMenu_lambda_3c462fb5_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiNode* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -3159,7 +3159,7 @@ struct BGSMod_ObjectIndexData {
 };
 
 extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
+extern void BSTArray_Add_ExamineMenu(void* p, void* aP0, BGSMod::Attachment::Mod* aP1, uint8_t aP2);
 
 // src: reasoned from disassembly
 int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
@@ -3200,7 +3200,7 @@ struct BGSMod_ObjectIndexData {
 };
 
 extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
+extern void BSTArray_Add_ExamineMenu(void* p, void* aP0, BGSMod::Attachment::Mod* aP1, uint8_t aP2);
 
 // src: reasoned from disassembly
 int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
@@ -3237,7 +3237,7 @@ int RobotModMenu_lambda_9df4f32c_operator_call(TypeMatcher* matcher, Form** arEq
 
 // @f4 0x140bb1aa0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_RobotModMenu_lambda_42dfe06b_operator_call {
-// addr: 0x1403546d0
+// addr: 0x140bb1aa0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -3503,15 +3503,15 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(SegmentedPointerArray* array, void* const* value)
+int Find_ModTreeNode_ptr_ArrayEqualFunctor_ModTreeNode_ptr(SegmentedPointerArray* arObjectArena, void* const* arValue)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -3600,21 +3600,21 @@ struct FirstObjectSortingFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BSTTuple<uint32_t, float>, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>, BSScrapArrayAllocator, BSTTuple<uint32_t, float>>(BSTArray<BSTTuple<uint32_t, float>, BSScrapArrayAllocator>& array, BSTTuple<uint32_t, float>& key, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>& compare)
+uint32_t FindFirstGreaterEqualSorted<BSTTuple<uint32_t, float>, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>, BSScrapArrayAllocator, BSTTuple<uint32_t, float>>(BSTArray<BSTTuple<uint32_t, float>, BSScrapArrayAllocator>& arArray, BSTTuple<uint32_t, float>& arValue, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BSTTuple<uint32_t, float>& item = static_cast<BSTTuple<uint32_t, float>*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BSTTuple<uint32_t, float>& item = static_cast<BSTTuple<uint32_t, float>*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -3750,21 +3750,21 @@ struct FirstObjectSortingFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BSTTuple<uint32_t, float>, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>, BSTArrayHeapAllocator, BSTTuple<uint32_t, float>>(BSTArray<BSTTuple<uint32_t, float>, BSTArrayHeapAllocator>& array, BSTTuple<uint32_t, float>& key, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>& compare)
+uint32_t FindFirstGreaterEqualSorted<BSTTuple<uint32_t, float>, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>, BSTArrayHeapAllocator, BSTTuple<uint32_t, float>>(BSTArray<BSTTuple<uint32_t, float>, BSTArrayHeapAllocator>& arArray, BSTTuple<uint32_t, float>& arValue, TupleUtils::FirstObjectSortingFunctor<uint32_t, float>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BSTTuple<uint32_t, float>& item = static_cast<BSTTuple<uint32_t, float>*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BSTTuple<uint32_t, float>& item = static_cast<BSTTuple<uint32_t, float>*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -4440,8 +4440,6 @@ struct SegmentedArray;
 struct Arena;
 struct Node;
 
-struct Mod;
-
 struct Keyword
 {
     uint8_t pad0[0xc0];
@@ -4506,8 +4504,8 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
 
 // @f4 0x140bb2b30  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_544ecaf4 {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140bb2b30
+// src: public symbol name, PC_PDB_2019 0x140bb2b30
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -6163,11 +6161,11 @@ Menu* TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_CreateMenu(Argument* argume
 void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argument* argument);
 
 // Registers the RobotModMenu creator with the UI, creating the UI on first use.  src: STRING "RobotModMenu"
-Registration* TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor(Registration* registration, Argument* argument)
+Registration* TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_ctor(Registration* registration, Argument* apfStaticUpdate)
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "RobotModMenu", TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_CreateMenu, argument);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "RobotModMenu", TMenuFactory_RobotModMenu_g_pRobotModMenuNameA_CreateMenu, apfStaticUpdate);
     return registration;
 }
 
@@ -6597,13 +6595,13 @@ template BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BS
 // @f4 0x140bb5c10  game/interface/menus/RobotModMenu.h:70
 namespace ns_RobotModMenu_GetRankSuffix {
 
-class BGSProcedureRangeExecState
+class RobotModMenu
 {
 public:
     const void* RobotModMenu_GetRankSuffix() const;
 };
 
-const void* BGSProcedureRangeExecState::RobotModMenu_GetRankSuffix() const
+const void* RobotModMenu::RobotModMenu_GetRankSuffix() const
 {
     return "";
 }
@@ -6996,12 +6994,12 @@ void init_bhkConvert_vHk2BSScaleSC_RobotModMenu()
 
 // @f4 0x142bcfd20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RobotModMenu {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

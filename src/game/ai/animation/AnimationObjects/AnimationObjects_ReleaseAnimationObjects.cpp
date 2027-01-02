@@ -216,8 +216,6 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, TOperations<
 };
 
 
-class TESObjectANIO;
-
 // src: PDB 1.10.155 (class, virtual slots 0 to 15, the protected SetAnimationGraphTargets with its
 // parameters; the size, 0x8)
 class IAnimationGraphManagerHolder

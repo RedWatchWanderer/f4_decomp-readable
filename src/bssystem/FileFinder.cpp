@@ -219,20 +219,20 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
 // @f4 0x141b4f6e0  bssystem/FileFinder.cpp:270
 int FileFinder_LookForFile(void* context, const char* path, uint32_t flags, uint32_t limit);
 
-int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t flags, uint32_t limit)
+int FileFinder_Exist(void* context, const char* apName, char* apFilePath, uint32_t aiFlags, uint32_t aiArchiveType)
 {
-    if (!path || !*path)
+    if (!apName || !*apName)
         return FileFinder_FILE_LOCATION::NOTFOUND;
 
-    if (limit == 0xFFFFFFFF)
-        limit = 0xFFFF;
+    if (aiArchiveType == 0xFFFFFFFF)
+        aiArchiveType = 0xFFFF;
 
-    const char* start = path;
-    if (path[1] == ':') {
-        flags |= 5;
-    } else if (path[0] == '.' && path[1] == '\\') {
-        flags |= 4;
-        start = path + 2;
+    const char* start = apName;
+    if (apName[1] == ':') {
+        aiFlags |= 5;
+    } else if (apName[0] == '.' && apName[1] == '\\') {
+        aiFlags |= 4;
+        start = apName + 2;
     }
 
     char pexistFileName[260];
@@ -241,12 +241,12 @@ int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t f
     else
         strcpy_s(pexistFileName, sizeof(pexistFileName), start);
 
-    int result = FileFinder_LookForFile(context, pexistFileName, flags, limit);
+    int result = FileFinder_LookForFile(context, pexistFileName, aiFlags, aiArchiveType);
     if (result == 0) {
-        if (resolved)
-            *resolved = '\0';
-    } else if (resolved) {
-        strcpy_s(resolved, 260, pexistFileName);
+        if (apFilePath)
+            *apFilePath = '\0';
+    } else if (apFilePath) {
+        strcpy_s(apFilePath, 260, pexistFileName);
     }
     return result;
 }

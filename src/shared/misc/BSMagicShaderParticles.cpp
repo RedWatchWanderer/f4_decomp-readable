@@ -312,12 +312,12 @@ struct TESObjectREFR {
 
 void BSMagicShaderParticles_Apply_NiNode(void* self, void* value, uint32_t arg3);
 
-void BSMagicShaderParticles::Apply(TESObjectREFR* provider, uint32_t auiBoneDepth)
+void BSMagicShaderParticles::Apply(TESObjectREFR* apTarget, uint32_t auiBoneDepth)
 {
-    Object* object = provider->Get3D();
+    Object* object = apTarget->Get3D();
     if (object != 0) {
         _InterlockedIncrement(&object->refCount);
-        Object* current = provider->Get3D();
+        Object* current = apTarget->Get3D();
         void* value;
         if (((uint8_t)(current->flags >> 14) & 1) != 0)
             value = current->IsFadeNode();
@@ -1904,14 +1904,14 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
+uint32_t BSTArray_NiPSysMeshEmitter_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (iindex != 0xffffffff) {
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[iindex];
         if (slot) {
-            *slot = item;
+            *slot = aValue;
         }
     }
     return iindex;
@@ -2038,10 +2038,10 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_DestructItems(RefCount
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t index)
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
+    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 8);
 }
 
 // @f4 0x1401ce150  gamebryo/corelibs/nimain/NiTArray.inl:362

@@ -219,27 +219,27 @@ struct EntryGroupBase
 
 struct EntryGroup : public EntryGroupBase, public EntryNode
 {
-    bool TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, bool includeLandTextures);
+    bool TESRegionObjectList_IsInListTOL(Entry* apObject, bool abIncludeChildren, bool abIncludeChildrenOfTextures);
 };
 
 // Searches the group and, when asked, the groups of its entries for the given entry.
-bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* item, bool includeAll, bool includeLandTextures)
+bool EntryGroup::TESRegionObjectList_IsInListTOL(Entry* apObject, bool abIncludeChildren, bool abIncludeChildrenOfTextures)
 {
-    if (!item)
+    if (!apObject)
         return false;
-    if (Contains(item))
+    if (Contains(apObject))
         return true;
-    if (includeAll || includeLandTextures)
+    if (abIncludeChildren || abIncludeChildrenOfTextures)
     {
         for (const EntryNode* pcurrent = this; pcurrent && pcurrent->m_item; pcurrent = pcurrent->m_pkNext)
         {
-            bool search = includeAll;
-            if (!search && includeLandTextures && pcurrent->m_item->GetObjectA() && pcurrent->m_item->pForm)
+            bool search = abIncludeChildren;
+            if (!search && abIncludeChildrenOfTextures && pcurrent->m_item->GetObjectA() && pcurrent->m_item->pForm)
                 search = dynamic_cast<TESLandTexture*>(pcurrent->m_item->pForm) != NULL;
             if (search)
             {
                 EntryGroup* group = pcurrent->m_item->pChildren;
-                if (group->TESRegionObjectList_IsInListTOL(item, includeAll, includeLandTextures))
+                if (group->TESRegionObjectList_IsInListTOL(apObject, abIncludeChildren, abIncludeChildrenOfTextures))
                     return true;
             }
         }
@@ -650,15 +650,15 @@ static inline void HeapFree(void* ptr) {
     operator delete(ptr);
 }
 
-void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject_ptr* self, void (*fn)(void*, void*), void* ctx) {
+void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
     if (self->m_pkNext != nullptr) {
         void* pkSave;
         do {
             BSSimpleList_TESRegionObject_ptr* node = self->m_pkNext;
             pkSave = node->m_pkNext;
             node->m_pkNext = nullptr;
-            if (fn != nullptr) {
-                fn(self->m_pkNext, ctx);
+            if (apDeallocateFn != nullptr) {
+                apDeallocateFn(self->m_pkNext, apArg);
             } else {
                 void* p = self->m_pkNext;
                 if (p != nullptr) {

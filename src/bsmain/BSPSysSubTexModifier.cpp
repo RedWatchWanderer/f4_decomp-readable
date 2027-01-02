@@ -92,7 +92,7 @@ void BSPSysSubTexModifier_LinkObject(void)
 // @f4 0x141cfdc90  bsmain/BSPSysSubTexModifier.cpp:138
 extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* stream);
 // src: PC_PDB_2019 0x141cfdc90
-bool BSPSysSubTexModifier_RegisterStreamables(void* self, void* stream) { return NiPSysModifier_RegisterStreamables(self, stream); }
+bool BSPSysSubTexModifier_RegisterStreamables(void* self, void* kStream) { return NiPSysModifier_RegisterStreamables(self, kStream); }
 
 // @f4 0x141cfdca0  bsmain/BSPSysSubTexModifier.cpp:143
 namespace ns_BSPSysSubTexModifier_SaveBinary {

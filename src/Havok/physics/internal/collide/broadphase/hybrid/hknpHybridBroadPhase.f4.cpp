@@ -1187,7 +1187,6 @@ class hknpBroadPhaseConfig : public hkReferencedObject
 {
 public:
 };
-class hknpHybridBroadPhaseTaskContext;
 namespace hkBlockStreamBase {
     class Stream
     {

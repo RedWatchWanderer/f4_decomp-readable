@@ -14,10 +14,10 @@
 
 void hknpCompressedHeightFieldShape_ctor(void* apThis);
 
-void finishLoadedObjecthknpCompressedHeightFieldShape(void* apThis)
+void finishLoadedObjecthknpCompressedHeightFieldShape(void* p)
 {
-	if (apThis)
-		hknpCompressedHeightFieldShape_ctor(apThis);
+	if (p)
+		hknpCompressedHeightFieldShape_ctor(p);
 }
 
 // @f4 0x141e05040  Havok/physics/physics/classes/reflections/hknpCompressedHeightFieldShapeReflection.cpp:77

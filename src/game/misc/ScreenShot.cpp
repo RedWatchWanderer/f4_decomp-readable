@@ -130,7 +130,7 @@ void* BSGraphics_RenderTargetManager_AcquireRenderTarget(void*, int, int, int);
 void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void*, int);
 void* ImageSpaceManager_Gamma(int, int, unsigned char);
 
-void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSourceRenderTarget, unsigned int auiDestinationRenderTarget, int aeUsage)
+void ScreenShot_BufferScreenShot(NiPointer_NiTexture* aspTexture, unsigned int auiSourceRenderTarget, unsigned int auiDestinationRenderTarget, int aeUsage)
 {
     BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, auiDestinationRenderTarget, aeUsage);
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
@@ -138,16 +138,16 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
     {
         unsigned char tmp[16];
         Object2* result5 = NiTexture_CreateEmpty(BSFixedString_ctor_char(tmp, "BufferedScreenshot"), 0, 0);
-        if (apArg1->m_pObject != (void*)result5)
+        if (aspTexture->m_pObject != (void*)result5)
         {
-            NiTexture* value7 = apArg1->m_pObject;
+            NiTexture* value7 = aspTexture->m_pObject;
             if (result5 != 0)
             {
-                void* value6 = apArg1->m_pObject;
+                void* value6 = aspTexture->m_pObject;
                 _InterlockedIncrement((long*)&result5->m_uiRefCount);
                 value7 = (NiTexture*)value6;
             }
-            apArg1->m_pObject = (NiTexture*)result5;
+            aspTexture->m_pObject = (NiTexture*)result5;
             if (value7 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
@@ -159,7 +159,7 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
         }
         BSFixedString_dtor(tmp);
     }
-    NiTexture* texture = apArg1->m_pObject;
+    NiTexture* texture = aspTexture->m_pObject;
     void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, 0, 0, aeUsage);
     texture->pRendererTexture = result8;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);

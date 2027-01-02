@@ -203,14 +203,14 @@ extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern uint64_t hkbLuaBase_getFileInfoFromFunction(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkbCharacter_getFilenameFromFunction(layout::hkbCharacter* argument1,uint64_t argument2,layout::hkStringPtr* argument3)
+uint64_t hkbCharacter_getFilenameFromFunction(layout::hkbCharacter* argument1,uint64_t argument2,layout::hkStringPtr* functionName)
 {
   int fileInfoFromFunction;
   uint8_t buffer18 [16];
 
   if (argument1->m_characterLuaState != 0) {
     hkStringPtr_ctor((uint64_t)(buffer18));
-    fileInfoFromFunction = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(argument1->m_characterLuaState), reinterpret_cast<uint64_t>(argument3->m_stringAndFlag) & 0xfffffffffffffffe, (uint64_t)(buffer18));
+    fileInfoFromFunction = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(argument1->m_characterLuaState), reinterpret_cast<uint64_t>(functionName->m_stringAndFlag) & 0xfffffffffffffffe, (uint64_t)(buffer18));
     if (fileInfoFromFunction != 0) {
       hkStringPtr_ctor_2(argument2, (uint64_t)(buffer18));
       hkStringPtr_dtor((uint64_t)(buffer18));
@@ -421,14 +421,14 @@ struct Checkable {
     virtual bool requiresLua();
 };
 
-bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
+bool hkbCharacter_hasScriptConditional(ElementOwner* transitionInfos)
 {
-    if (owner == 0)
+    if (transitionInfos == 0)
         return false;
 
-    for (int index = 0; index < owner->m_size; ++index)
+    for (int index = 0; index < transitionInfos->m_size; ++index)
     {
-        Checkable* item = (Checkable*)owner->m_data[index].unk28;
+        Checkable* item = (Checkable*)transitionInfos->m_data[index].unk28;
         if (item != 0 && item->requiresLua())
             return true;
     }
@@ -448,9 +448,9 @@ void* hkbLuaBase_LuaFileInfo_ctor(void* apArg1)
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkStringMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkStringMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
-  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, argument3);
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, key);
   hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(argument1, argument2, findKey);
   return argument2;
 }

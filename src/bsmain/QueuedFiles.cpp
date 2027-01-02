@@ -580,12 +580,12 @@ uint64_t QueuedNamedFile_dtor(uint64_t self)
 // QueuedNamedFile, virtual function slot 1.  src: RTTI
 class QueuedNamedFile {
 public:
-    bool GetDescription(char* apDescription, uint32_t aBufferSize);
+    bool GetDescription(char* apDescription, uint32_t aiSize);
 };
 
 extern "C" const char* BSFixedString_QString(void* aObj);
 
-bool QueuedNamedFile::GetDescription(char* apDescription, uint32_t aBufferSize)
+bool QueuedNamedFile::GetDescription(char* apDescription, uint32_t aiSize)
 {
     bool bresult = true;
     const char* pname = BSFixedString_QString(this + 0x60);
@@ -593,7 +593,7 @@ bool QueuedNamedFile::GetDescription(char* apDescription, uint32_t aBufferSize)
         pname = "Unnamed QueuedNamedFile";
         bresult = false;
     }
-    strncpy_s(apDescription, (size_t)aBufferSize + 1, pname, aBufferSize);
+    strncpy_s(apDescription, (size_t)aiSize + 1, pname, aiSize);
     return bresult;
 }
 
@@ -997,11 +997,11 @@ struct RefHandleArray
     RefCountedObject** items;
 };
 
-void BSTArray_DestructItems_QueuedFile(RefHandleArray* array, uint32_t startIndex, uint32_t count)
+void BSTArray_DestructItems_QueuedFile(RefHandleArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
     RefHandleArray* storage = (array->flags & 0x80000000) ? (RefHandleArray*)&array->unk04 : array->unk04;
-    RefCountedObject** slot = (RefCountedObject**)(storage + 0) + startIndex;
-    for (uint32_t i = 0; i < count; ++i)
+    RefCountedObject** slot = (RefCountedObject**)(storage + 0) + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         RefCountedObject* object = slot[i];
         if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)

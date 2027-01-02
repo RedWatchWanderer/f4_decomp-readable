@@ -3622,9 +3622,9 @@ struct Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int_Struct {
     uint32_t unk14;
 };
 
-extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int(Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int_Struct* self, uint32_t* key)
+extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int(Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_int_Struct* arArray, uint32_t* arValue)
 {
-    uint32_t count = self->iSize;
+    uint32_t count = arArray->iSize;
     uint32_t index = 0xFFFFFFFF;
     uint32_t i = 0;
     if (count != 0) {
@@ -3633,8 +3633,8 @@ extern "C" uint32_t Find_HackingGame_WordBucket_BSTArrayHeapAllocator_unsigned_i
             if (index != 0xFFFFFFFF) {
                 break;
             }
-            uint64_t* data = reinterpret_cast<uint64_t*>(self->pBuffer);
-            uint32_t value = *key;
+            uint64_t* data = reinterpret_cast<uint64_t*>(arArray->pBuffer);
+            uint32_t value = *arValue;
             if (*(uint64_t*)(reinterpret_cast<uint8_t*>(data) + offset) == value) {
                 index = i;
             }
@@ -4606,14 +4606,14 @@ void HeapSortArray::HeapSort_BSFixedStringCS_lambda_1c934802_BSScrapArrayAllocat
 }
 
 // @f4 0x140bd0580  bscore/bstarrayalg.h:305
-bool IsInArray_TerminalMenu(const void* arr, const uint64_t* key)
+bool IsInArray_TerminalMenu(const void* arArray, const uint64_t* arValue)
 {
-    const uint8_t* base = static_cast<const uint8_t*>(arr);
+    const uint8_t* base = static_cast<const uint8_t*>(arArray);
     uint32_t size = *reinterpret_cast<const uint32_t*>(base + 0x10);
     uint32_t idx = static_cast<uint32_t>(-1);
     for (uint32_t i = 0; i < size && idx == static_cast<uint32_t>(-1); ++i) {
         const uint8_t* p = *reinterpret_cast<const uint8_t* const*>(base) + i * 16ULL;
-        if (*reinterpret_cast<const uint64_t*>(p + 0x8) == *key) {
+        if (*reinterpret_cast<const uint64_t*>(p + 0x8) == *arValue) {
             idx = i;
         }
     }
@@ -5324,7 +5324,7 @@ void* BSStaticStringT_21_operator_add_assign(void* apThis)
 
 // @f4 0x140bd1820  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {

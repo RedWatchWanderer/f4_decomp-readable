@@ -145,14 +145,14 @@ struct Accumulator
 	void* m_unk38;   // 38
 	float m_currentTime;   // 40
 
-	void hclSimpleWindAction_step(float a_delta);
+	void hclSimpleWindAction_step(float deltaTime);
 	void hclSimpleWindAction_updateAirVelocity();
 };
 
 // Adds to the accumulator, then lets hclSimpleWindAction_updateAirVelocity act on the new value.
-void Accumulator::hclSimpleWindAction_step(float a_delta)
+void Accumulator::hclSimpleWindAction_step(float deltaTime)
 {
-	m_currentTime += a_delta;
+	m_currentTime += deltaTime;
 	hclSimpleWindAction_updateAirVelocity();
 }
 

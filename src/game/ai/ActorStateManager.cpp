@@ -124,21 +124,21 @@ struct Object
 unsigned int Actor_GetProcessLevel();
 void AIProcess_SetSitSleepState(unsigned __int64, Object*, unsigned int);
 
-void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
+void ActorStateManger_SetSitSleepState(Object* apActor, unsigned int aeState)
 {
-	if (apThis)
+	if (apActor)
 	{
-	unsigned __int64 u3002 = apThis->pCurrentProcess;
+	unsigned __int64 u3002 = apActor->pCurrentProcess;
 	if (u3002)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel();
 	if ((int)(processLevel) <= 1)
 	{
-	AIProcess_SetSitSleepState(u3002, apThis, auiArg1);
+	AIProcess_SetSitSleepState(u3002, apActor, aeState);
 	return;
 	}
 	}
-	apThis->k128.DoSetSitSleepState(auiArg1);
+	apActor->k128.DoSetSitSleepState(aeState);
 	}
 }
 
@@ -975,9 +975,9 @@ bool ActorStateManager_lambda_824ecf8d_helper_func_cdecl(ManagedObject* const& a
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool ActorStateManager_lambda_1c552f97_operator_call(void*, void** handle)
+bool ActorStateManager_lambda_1c552f97_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -1176,9 +1176,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea {
 int AIProcess_ForEachEquippedItem_lambda_febc7d42(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_90ece5ea(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_90ece5ea(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_febc7d42(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_90ece5ea

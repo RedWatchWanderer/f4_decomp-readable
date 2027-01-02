@@ -220,9 +220,9 @@ struct Object
 
 void hkSubString_operator_eq_char(void*, void*, const char*);
 
-int hkTrackerPointerMapLayoutHandler_getSize(void* apArg1, Object* apArg2)
+int hkTrackerPointerMapLayoutHandler_getSize(void* apArg1, Object* curType)
 {
     __int64 tmp;
-    hkSubString_operator_eq_char(&apArg2->m8, &tmp, "hkPointerMultiMap");
+    hkSubString_operator_eq_char(&curType->m8, &tmp, "hkPointerMultiMap");
     return 0x10;
 }

@@ -232,26 +232,26 @@ extern const char *TimeSpanSubTag;
 extern const char *TimerSubTag;
 
 // Formats a calendar value or elapsed duration for the requested display token.
-void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValue, BSString *arOutText) {
-  if (token.pData == DaySubTag) {
+void Calendar_GetTimeDateStringForValue(const BSFixedString &arStringType, float afValue, BSString *arOutText) {
+  if (arStringType.pData == DaySubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, afValue);
     FormatBSString(arOutText, "%u", unsigned(Date_GetDay(&date)));
     Date_dtor(&date);
-  } else if (token.pData == MonthSubTag) {
+  } else if (arStringType.pData == MonthSubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, afValue);
     FormatBSString(arOutText, "%i", Date_GetMonth(&date));
     Date_dtor(&date);
-  } else if (token.pData == YearSubTag) {
+  } else if (arStringType.pData == YearSubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, afValue);
     FormatBSString(arOutText, "%u", unsigned(Date_GetYear(&date)));
     Date_dtor(&date);
-  } else if (token.pData == WeekdaySubTag) {
+  } else if (arStringType.pData == WeekdaySubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, afValue);
@@ -259,7 +259,7 @@ void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValu
     if (sweekday < 7)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSDay[sweekday]->value, 0);
     Date_dtor(&date);
-  } else if (token.pData == MonthWordSubTag) {
+  } else if (arStringType.pData == MonthWordSubTag) {
     PackedDate date;
     Date_ctor(&date);
     Calendar_GetDateFromDaysPassed(&date, afValue);
@@ -267,30 +267,30 @@ void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValu
     if (month >= 1 && month <= 12)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSMonth[month]->value, 0);
     Date_dtor(&date);
-  } else if (token.pData == HourSubTag) {
+  } else if (arStringType.pData == HourSubTag) {
     int hour = static_cast<int>(fmodf(afValue, 1.f) * 24.f);
     FormatBSString(arOutText, "%i", hour);
-  } else if (token.pData == Hour12SubTag) {
+  } else if (arStringType.pData == Hour12SubTag) {
     int hour = static_cast<int>(fmodf(afValue, 1.f) * 24.f);
     if (hour > 12)
       hour -= 12;
     if (hour == 0)
       hour = 12;
     FormatBSString(arOutText, "%i", hour);
-  } else if (token.pData == MinutesSubTag) {
+  } else if (arStringType.pData == MinutesSubTag) {
     float hours = fmodf(afValue, 1.f) * 24.f;
     FormatBSString(arOutText, "%02i", static_cast<int>(fmodf(hours, 1.f) * 60.f));
-  } else if (token.pData == MeridiemSubTag) {
+  } else if (arStringType.pData == MeridiemSubTag) {
     int hour = static_cast<int>(fmodf(afValue, 1.f) * 24.f);
     if (hour < 12)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, sTimeAM_uValue_str, 0);
     else
       BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, sTimePM_uValue_str, 0);
-  } else if (token.pData == TimeSpanSubTag) {
+  } else if (arStringType.pData == TimeSpanSubTag) {
     int period = FindTimeSpanForHour(fmodf(afValue, 1.f) * 24.f);
     if (period != -1)
       BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutText, pGSTimeSpan[period].label->value, 0);
-  } else if (token.pData == TimerSubTag) {
+  } else if (arStringType.pData == TimerSubTag) {
     if (afValue <= 0.f)
       FormatBSString(arOutText, "0 %s", sTimeMinutes_uValue_str);
     else if (afValue >= 1.f)

@@ -157,12 +157,12 @@ struct SourceData {
     __m128 m_transform_m_translation;
 };
 
-void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* destination)
+void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* transform)
 {
-    destination[0] = source->unknown010;
-    destination[1] = source->m_transform_m_rotation_m_col1;
-    destination[2] = source->m_transform_m_rotation_m_col2;
-    destination[3] = source->m_transform_m_translation;
+    transform[0] = source->unknown010;
+    transform[1] = source->m_transform_m_rotation_m_col1;
+    transform[2] = source->m_transform_m_rotation_m_col2;
+    transform[3] = source->m_transform_m_translation;
 }
 
 // @f4 0x14198b8d0  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:103
@@ -357,14 +357,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkSimpleLocalFrame_operator_delete(GameObject* object, uint64_t index)
+void hkSimpleLocalFrame_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14198bb80

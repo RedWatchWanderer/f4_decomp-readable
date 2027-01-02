@@ -475,11 +475,11 @@ public:
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
-void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPN>::_clearAndDeallocate(hkMemoryAllocator& allocator)
+void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPN>::_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBoneSpaceDeformer::LocalBlockPN)));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hclBoneSpaceDeformer::LocalBlockPN)));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -499,15 +499,15 @@ struct BlockArray {
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndDeallocate(BlockAllocator* allocator);
+    void hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndDeallocate(BlockAllocator* alloc);
 };
 
-void BlockArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndDeallocate(BlockAllocator* allocator)
+void BlockArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockUnpackedPN_clearAndDeallocate(BlockAllocator* alloc)
 {
     const int32_t capacity = m_capacityAndFlags;
     m_size = 0;
     if (capacity >= 0)
-        allocator->bufFree(m_data, (capacity & 0x3fffffff) * 512u);
+        alloc->bufFree(m_data, (capacity & 0x3fffffff) * 512u);
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;
 }

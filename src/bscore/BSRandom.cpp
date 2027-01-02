@@ -153,9 +153,9 @@ extern "C" {
     extern float Float0To1DistA[];
 }
 
-float BSRandom_Float0To1Seed(int index)
+float BSRandom_Float0To1Seed(int aSeed)
 {
-    return Float0To1DistA[index & 0x1ff];
+    return Float0To1DistA[aSeed & 0x1ff];
 }
 
 // @f4 0x141b12f30  bscore/BSRandom.cpp:155

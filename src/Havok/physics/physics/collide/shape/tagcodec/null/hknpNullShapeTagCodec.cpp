@@ -37,13 +37,13 @@ hknpNullShapeTagCodec* hknpNullShapeTagCodec_ctor(hknpNullShapeTagCodec* apArg1)
 
 // @f4 0x14176a6f0  Havok/physics/physics/collide/shape/tagcodec/null/hknpNullShapeTagCodec.cpp:21
 namespace ns_hknpNullShapeTagCodec_decode {
-class hkBaseObject {
+class hknpNullShapeTagCodec {
 public:
     virtual void hknpNullShapeTagCodec_decode();
 };
 
 // src: PC_PDB_2019 0x14176a6f0
-void hkBaseObject::hknpNullShapeTagCodec_decode() {}
+void hknpNullShapeTagCodec::hknpNullShapeTagCodec_decode() {}
 }   // namespace ns_hknpNullShapeTagCodec_decode
 
 // @f4 0x14176a700  Havok/common/base/types/hkBaseTypes.h:753
@@ -120,14 +120,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpNullShapeTagCodec_operator_delete(GameObject* object, uint64_t index)
+void hknpNullShapeTagCodec_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14176a7a0  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:41
@@ -135,14 +135,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpShapeTagCodec_operator_delete(GameObject* object, uint64_t index)
+void hknpShapeTagCodec_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14176a7f0

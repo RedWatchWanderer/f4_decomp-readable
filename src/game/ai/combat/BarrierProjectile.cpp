@@ -689,9 +689,9 @@ bool BarrierProjectile_GetKillOnCollision(const BarrierProjectile*)
 
 // @f4 0x140fa36b0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BarrierProjectile_lambda_bf1ddc14_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BarrierProjectile_lambda_bf1ddc14_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1159,18 +1159,18 @@ struct CollisionData {
 template void BSTArray<ns_BSTArray_BarrierProjectile_CollisionData_BSTArrayHeapAllocator_MoveItems::CollisionData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fa4000  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140fa4060  game/ai/combat/Projectile.h:640

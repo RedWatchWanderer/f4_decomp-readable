@@ -1607,22 +1607,22 @@ static NodeUpdate improve(AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHan
     return Improved;
   }
 }
-AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(CombatNavmeshSearchT *search, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *source,
+AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_CreateNode_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge(CombatNavmeshSearchT *search, AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *apParentNode,
                           const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink) {
   AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *node = 0;
-  if (source) {
+  if (apParentNode) {
     SearchLimits *limits = search->spRequest;
     if (limits->radius >= FLT_MAX ||
         arNode.position.squaredDistance(limits->center) <=
             limits->radius * limits->radius) {
       float length =
-          sqrtf(arNode.position.squaredDistance(source->NodeData.position));
-      float distance = length + source->NodeData.distance;
+          sqrtf(arNode.position.squaredDistance(apParentNode->NodeData.position));
+      float distance = length + apParentNode->NodeData.distance;
       if (distance <= limits->distance) {
         float cost =
-            CombatPathingSearchPolicyCharge_CalculateCost(search->policy, source->NodeData, arNode, arLink, length);
+            CombatPathingSearchPolicyCharge_CalculateCost(search->policy, apParentNode->NodeData, arNode, arLink, length);
         if (cost < real_7f7fffff) {
-          cost += source->fCost;
+          cost += apParentNode->fCost;
           PathKey key = CombatPathingSearchPolicyCharge_GetNodeKey(search->policy, arNode);
           NodeUpdate status;
           if (search->frontierState.index.find(key, node)) {

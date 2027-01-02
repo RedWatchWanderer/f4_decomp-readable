@@ -184,10 +184,10 @@ public:
   virtual ~hkbTimerModifier();
   hkbTimerModifier(hkFinishLoadedObjectFlag f);
 };
-hkbTimerModifier::hkbTimerModifier(hkFinishLoadedObjectFlag f)
-  : hkbModifier(f)
+hkbTimerModifier::hkbTimerModifier(hkFinishLoadedObjectFlag flag)
+  : hkbModifier(flag)
 {
-  if (f.m_finishing) m_flagByte = 0x59;
+  if (flag.m_finishing) m_flagByte = 0x59;
 }
 
 // @f4 0x141ef62c0  Havok/behavior/behavior/modifier/timer/hkbTimerModifier.h:22
@@ -218,14 +218,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbTimerModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbTimerModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ef6340

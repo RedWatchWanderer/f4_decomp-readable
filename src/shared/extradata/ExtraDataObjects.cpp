@@ -163,10 +163,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool ExtraDataObjects_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool ExtraDataObjects_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -727,8 +727,8 @@ void ExtraCulledBone::RemoveCulledBone(const BSFixedString& arCulledBoneC)
 
 // @f4 0x1400b79e0  shared/extradata/ExtraDataObjects.cpp:395
 extern "C" void BSTArray_ConditionalRemove_lambda_dcce5b1a(void* self, void* arg, bool flag);
-void ExtraCulledBone_RemoveCulledBonesForParent(void* self, void* arg) {
-    void* local = arg;
+void ExtraCulledBone_RemoveCulledBonesForParent(void* self, void* arParentBoneC) {
+    void* local = arParentBoneC;
     BSTArray_ConditionalRemove_lambda_dcce5b1a((char*)self + 0x18, &local, true);
 }
 
@@ -780,9 +780,9 @@ void BSTArray_SetSize_BSFixedString(BSTArrayHeapAllocator* allocator, uint32_t c
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* reader, void* entry);
 }
 
-void ExtraCulledBone_LoadGame(void* owner, void* reader)
+void ExtraCulledBone_LoadGame(void* owner, void* apLoadGameBuffer)
 {
-    const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
+    const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArrayHeapAllocator* allocator =
         reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<uint8_t*>(owner) + 0x18);
     BSTArray_SetSize_BSFixedString(allocator, count);
@@ -791,7 +791,7 @@ void ExtraCulledBone_LoadGame(void* owner, void* reader)
         uint64_t remaining = count;
         size_t offset = 0;
         do {
-            BGSLoadGameBuffer_LoadStringA_BSFixedString(reader, static_cast<uint8_t*>(allocator->data) + offset);
+            BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, static_cast<uint8_t*>(allocator->data) + offset);
             offset += 0x10;
         } while (--remaining != 0);
     }
@@ -1479,7 +1479,7 @@ public:
     TESObjectREFR* pActionRef;   // 20
 };
 
-ExtraAction::ExtraAction(uint8_t action) : BSExtraData(0xd), eAction(action), pActionRef(0)
+ExtraAction::ExtraAction(uint8_t aFlag) : BSExtraData(0xd), eAction(aFlag), pActionRef(0)
 {}
 }   // namespace ns_ExtraAction_ctor_uchar
 
@@ -2739,7 +2739,7 @@ public:
     uint32_t iID;
 };
 
-ExtraOutfitItem::ExtraOutfitItem(uint32_t item) : BSExtraData(0x8E), iID(item)
+ExtraOutfitItem::ExtraOutfitItem(uint32_t aiID) : BSExtraData(0x8E), iID(aiID)
 {
 }
 }   // namespace ns_ExtraOutfitItem_ctor
@@ -4685,17 +4685,17 @@ struct ExtraReflectedRefs
     uint32_t flags;
     HandleArray handles;
 
-    void ExtraReflectedRefs_RemoveReference(ObjectReference* reference);
+    void ExtraReflectedRefs_RemoveReference(ObjectReference* apRef);
 };
 
-void ExtraReflectedRefs::ExtraReflectedRefs_RemoveReference(ObjectReference* reference)
+void ExtraReflectedRefs::ExtraReflectedRefs_RemoveReference(ObjectReference* apRef)
 {
     AllocationContext context;
     context.Enter(0x5e);
-    if (reference)
+    if (apRef)
     {
         ReferenceHandle handle;
-        const uint32_t index = handles.Find(*TESObjectREFR_GetHandle(reference, &handle));
+        const uint32_t index = handles.Find(*TESObjectREFR_GetHandle(apRef, &handle));
         if (index < UINT32_MAX)
             handles.BSTArray_Remove_BGSProcedureStayAway(index, 1);
     }
@@ -4723,15 +4723,15 @@ struct ExtraReflectedRefs {
     uint32_t RefList_iAllocSize;
     uint32_t pad24;
     uint32_t RefList_iSize;
-    void AddReference(TESObjectREFR* b);
+    void AddReference(TESObjectREFR* apRef);
 };
 
-void ExtraReflectedRefs::AddReference(TESObjectREFR* b)
+void ExtraReflectedRefs::AddReference(TESObjectREFR* apRef)
 {
     ContextGuard guard(0x5e);
-    if (b) {
+    if (apRef) {
         uint64_t tmp;
-        int* key = TESObjectREFR_GetHandle(b, &tmp);
+        int* key = TESObjectREFR_GetHandle(apRef, &tmp);
         uint32_t found = 0xffffffff;
         uint32_t n = RefList_iSize;
         for (uint32_t i = 0; i < n; i++) {
@@ -4741,7 +4741,7 @@ void ExtraReflectedRefs::AddReference(TESObjectREFR* b)
                 found = i;
         }
         if (found == 0xffffffff) {
-            int* k2 = TESObjectREFR_GetHandle(b, &tmp);
+            int* k2 = TESObjectREFR_GetHandle(apRef, &tmp);
             BSTArray_Add_ExtraDataObjects((uint8_t*)this + 0x18, k2);
         }
     }
@@ -4750,10 +4750,10 @@ void ExtraReflectedRefs::AddReference(TESObjectREFR* b)
 
 // @f4 0x1400bb2c0  shared/extradata/ExtraDataObjects.cpp:2305
 // src: PDB 1.10.155 name ExtraReflectedRefs::CompareImpl.
-bool ExtraReflectedRefs_CompareImpl(const void* left, const void* right)
+bool ExtraReflectedRefs_CompareImpl(const void* left, const void* arCompare)
 {
     const char* leftBytes = static_cast<const char*>(left);
-    const char* rightBytes = static_cast<const char*>(right);
+    const char* rightBytes = static_cast<const char*>(arCompare);
     const uint32_t count = reinterpret_cast<const BSTArrayBase*>(leftBytes + 0x28)->size;
 
     if (count != reinterpret_cast<const BSTArrayBase*>(rightBytes + 0x28)->size)
@@ -4863,19 +4863,19 @@ struct ExtraReflectorRefs
 {
     char pad00[0x18];
     BSTArray RefList;  // 0x18
-    void ExtraReflectorRefs_RemoveReference(Form* form);
+    void ExtraReflectorRefs_RemoveReference(Form* apRef);
 };
 
 uint32_t* TESObjectREFR_GetHandle(Form* form, void* tmp) throw();
 void BSTArray_Remove_BGSProcedureStayAway(BSTArray* array, uint32_t index, uint32_t count) throw();
 
-void ExtraReflectorRefs::ExtraReflectorRefs_RemoveReference(Form* form)
+void ExtraReflectorRefs::ExtraReflectorRefs_RemoveReference(Form* apRef)
 {
     ScopedMemoryContext scope(0x5e);
-    if (form)
+    if (apRef)
     {
         char tmp[8];
-        uint32_t* id = TESObjectREFR_GetHandle(form, tmp);
+        uint32_t* id = TESObjectREFR_GetHandle(apRef, tmp);
         BSTArray* array = &RefList;
         uint32_t count = array->iSize;
         uint32_t found = 0xffffffff;
@@ -4892,19 +4892,19 @@ void ExtraReflectorRefs::ExtraReflectorRefs_RemoveReference(Form* form)
 
 // @f4 0x1400bb7c0  shared/extradata/ExtraDataObjects.cpp:2456
 // src: PDB 1.10.155 name ExtraReflectorRefs::CompareImpl.
-bool ExtraReflectorRefs_CompareImpl(const uint8_t* left, const uint8_t* right)
+bool ExtraReflectorRefs_CompareImpl(const uint8_t* left, const uint8_t* arCompare)
 {
     const uint32_t count = reinterpret_cast<const BSTArrayBase*>(left + 0x28)->size;
     bool equal = false;
 
-    if (reinterpret_cast<const BSTArrayBase*>(right + 0x28)->size == count) {
+    if (reinterpret_cast<const BSTArrayBase*>(arCompare + 0x28)->size == count) {
         equal = true;
         for (uint32_t index = 0; index < count; ++index) {
             if (!equal)
                 break;
 
             const uint32_t* rightItems = static_cast<const uint32_t*>(
-                reinterpret_cast<const BSTArrayHeapAllocator*>(right + 0x18)->data);
+                reinterpret_cast<const BSTArrayHeapAllocator*>(arCompare + 0x18)->data);
             const uint32_t* leftItems = static_cast<const uint32_t*>(
                 reinterpret_cast<const BSTArrayHeapAllocator*>(left + 0x18)->data);
             equal = leftItems[index] == rightItems[index];
@@ -5064,7 +5064,7 @@ struct AllocationTagScope {
     AllocationTagScope(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
 };
 
-extern void BSSimpleList_TESObjectREFR_RemoveAll(void* apList, void* apArg, void* apFunction);  // BSSimpleList<TESObjectREFR*>::RemoveAll
+extern void BSSimpleList_TESObjectREFR_RemoveAll(void* apList, void* apDeallocateFn, void* apArg);  // BSSimpleList<TESObjectREFR*>::RemoveAll
 extern void MemoryManager_Deallocate(void* apHeap, void* apBlock, bool abNoFlags);   // MemoryManager::Deallocate
 extern void MemoryManager_UpdateInitState(void* apState, void* apFence);                 // MemoryManager::UpdateInitState
 
@@ -6569,7 +6569,7 @@ struct ExtraEditorRefMoveData
 extern "C" const uint8_t ExtraEditorRefMoveData_vftable;
 
 // src: vtable identifies ExtraEditorRefMoveData.
-void* InitializeExtraEditorRefMoveData(void* storage, const void* reference)
+void* InitializeExtraEditorRefMoveData(void* storage, const void* apRef)
 {
     uint8_t* data = static_cast<uint8_t*>(storage);
     data[0x12] = 0x4B;
@@ -6577,8 +6577,8 @@ void* InitializeExtraEditorRefMoveData(void* storage, const void* reference)
     reinterpret_cast<ExtraEditorRefMoveData*>(data)->usFlags = 0;
     *reinterpret_cast<const void**>(data) = &ExtraEditorRefMoveData_vftable;
 
-    if (reference) {
-        const uint8_t* source = static_cast<const uint8_t*>(reference);
+    if (apRef) {
+        const uint8_t* source = static_cast<const uint8_t*>(apRef);
         uint32_t* angles = reinterpret_cast<uint32_t*>(data + 0x18);
         const uint32_t* sourceAngles = reinterpret_cast<const uint32_t*>(source + 0xC0);
         angles[0] = sourceAngles[0];
@@ -7023,11 +7023,11 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = saved; }
     unsigned int saved;
 };
-void ExtraFactionChanges::ExpelFromFaction(TESFaction* block)
+void ExtraFactionChanges::ExpelFromFaction(TESFaction* apFaction)
 {
     ContextScope scope(0x5e);
-    if (block)
-        ExtraFactionChanges_AddToFaction(this, block, -1);
+    if (apFaction)
+        ExtraFactionChanges_AddToFaction(this, apFaction, -1);
 }
 
 
@@ -12258,17 +12258,17 @@ void ExtraInteraction::ExtraInteraction_FinishLoadGame(Context* apActor)
 
 // @f4 0x1400c3df0  shared/extradata/ExtraDataObjects.cpp:5180
 // src: PDB 1.10.155 name ExtraInteraction::CompareImpl.
-bool ExtraInteraction_CompareImpl(const uint8_t* left, const uint8_t* right)
+bool ExtraInteraction_CompareImpl(const uint8_t* left, const uint8_t* arCompare)
 {
     const BSTArrayBase* leftArray = reinterpret_cast<const BSTArrayBase*>(left + 0x28);
-    const BSTArrayBase* rightArray = reinterpret_cast<const BSTArrayBase*>(right + 0x28);
+    const BSTArrayBase* rightArray = reinterpret_cast<const BSTArrayBase*>(arCompare + 0x28);
     const uint32_t count = leftArray->size;
 
     if (count == rightArray->size) {
         const BSTArrayHeapAllocator* leftAllocator =
             reinterpret_cast<const BSTArrayHeapAllocator*>(left + 0x18);
         const BSTArrayHeapAllocator* rightAllocator =
-            reinterpret_cast<const BSTArrayHeapAllocator*>(right + 0x18);
+            reinterpret_cast<const BSTArrayHeapAllocator*>(arCompare + 0x18);
 
         bool different = true;
         for (uint32_t i = 0; i < count; ++i) {
@@ -13096,7 +13096,7 @@ struct ExtraScriptedAnimDependence
     uint64_t* DependentManagerA_pBuffer;
     char unk20[0x08];
     uint32_t DependentManagerA_iSize;
-    void FinishLoadGame(TESObjectREFR& holder);
+    void FinishLoadGame(TESObjectREFR& arRef);
 };
 
 struct BSPointerHandleSmartPointer
@@ -13114,13 +13114,13 @@ static inline void ReleaseManager(BSAnimationGraphManager* manager)
 }
 
 // src: PC_PDB_2019 0x1400c4860
-void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
+void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& arRef)
 {
     BSPointerHandleSmartPointer spdependentRefr;
     BSAnimationGraphManager* spselfManager = 0;
     BSAnimationGraphManager* dependentManager = 0;
 
-    if (holder.provider.GetAnimationGraphManagerImpl(spselfManager))
+    if (arRef.provider.GetAnimationGraphManagerImpl(spselfManager))
     {
         for (uint32_t ui = 0; ui < DependentManagerA_iSize; ++ui)
         {
@@ -14398,11 +14398,11 @@ struct TESFormComponent {
 };
 
 // description (ours): (compares the form IDs of two components; true when either is missing or they differ)
-bool ExtraInputEnableLayer_CompareImpl(TESFormComponent* lhs, TESFormComponent* rhs)
+bool ExtraInputEnableLayer_CompareImpl(TESFormComponent* lhs, TESFormComponent* arCompare)
 {
     void* lhsForm = lhs->form;
     if (lhsForm) {
-        void* rhsForm = rhs->form;
+        void* rhsForm = arCompare->form;
         if (rhsForm) {
             if (*(uint32_t*)lhsForm == *(uint32_t*)rhsForm)
                 return false;
@@ -15113,7 +15113,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-ExtraRefWeaponSounds::ExtraRefWeaponSounds(BGSSoundKeywordMapping& mapping) : BSExtraData(0xd2), pMapping(&mapping)
+ExtraRefWeaponSounds::ExtraRefWeaponSounds(BGSSoundKeywordMapping& arMapping) : BSExtraData(0xd2), pMapping(&arMapping)
 {
 }
 }   // namespace ns_ExtraRefWeaponSounds_ctor
@@ -16360,10 +16360,10 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(void* source, void** 
 void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void* self, void* owner);
 }
 
-bool ExtraObjectBreakable_Initialize(void* self, void* owner)
+bool ExtraObjectBreakable_Initialize(void* self, void* ar3d)
 {
     bool bvalidBreakableData = true;
-    NiAVObject* pdestructionNode = ((NiAVObject *)owner)->GetObjectByName(DestructionNodeNameSC);
+    NiAVObject* pdestructionNode = ((NiAVObject *)ar3d)->GetObjectByName(DestructionNodeNameSC);
 
     void* context[2] = { self, &bvalidBreakableData };
     BSVisit_TraverseScenegraphNPCollision_lambda_75d33986(pdestructionNode, context);
@@ -16371,7 +16371,7 @@ bool ExtraObjectBreakable_Initialize(void* self, void* owner)
     if (bvalidBreakableData && *reinterpret_cast<const uint32_t*>(
                      static_cast<const uint8_t*>(self) + 0x28) != 0) {
         bvalidBreakableData = true;
-        ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, owner);
+        ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, ar3d);
         return bvalidBreakableData;
     }
 

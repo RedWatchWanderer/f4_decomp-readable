@@ -522,9 +522,9 @@ bool Json_Value_isValidIndex(void* object, unsigned int index)
 void* std_Tree_Lbound_Tmap_traits(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_Tmap_traits's result in *result and returns result. Name unknown.
-void** std_Tree_lower_bound_Tmap_traits(void* object, void** result, void* key)
+void** std_Tree_lower_bound_Tmap_traits(void* object, void** result, void* _Keyval)
 {
-    *result = std_Tree_Lbound_Tmap_traits(object, key);
+    *result = std_Tree_Lbound_Tmap_traits(object, _Keyval);
     return result;
 }
 
@@ -532,9 +532,9 @@ void** std_Tree_lower_bound_Tmap_traits(void* object, void** result, void* key)
 void* std_Tree_Lbound_char(void* object, void* key);
 
 // src: reasoned; stores std_Tree_Lbound_char's result in *result and returns result. Name unknown.
-void** std_Tree_lower_bound_char(void* object, void** result, void* key)
+void** std_Tree_lower_bound_char(void* object, void** result, void* _Keyval)
 {
-    *result = std_Tree_Lbound_char(object, key);
+    *result = std_Tree_Lbound_char(object, _Keyval);
     return result;
 }
 

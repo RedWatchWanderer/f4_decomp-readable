@@ -83,7 +83,7 @@ Scaleform::HeapMH::AllocEngineMH::AllocEngineMH(Scaleform::SysAlloc* sysAlloc, S
 // @f4 0x14211ec50  Scaleform/kernel/SF_Atomic.h:1145
 // Reference: saved FNV scoped-critical-section holder pattern. Target specifically calls LeaveCriticalSection, not enter.
 struct UnlockScope {CRITICAL_SECTION* pLock;UnlockScope* Scaleform_LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION*);};
-UnlockScope* UnlockScope::Scaleform_LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION* value){pLock=value;LeaveCriticalSection(pLock);return this;}
+UnlockScope* UnlockScope::Scaleform_LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION* lock){pLock=lock;LeaveCriticalSection(pLock);return this;}
 
 // @f4 0x14211ec90  Scaleform/kernel/heapmh/HeapMH_Root.h:222
 namespace ns_Scaleform_HeapMH_RootMH_AddToGlobalTree {
@@ -433,10 +433,10 @@ uint64_t* NodeMH::Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t i)
 }   // namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr
 
 // @f4 0x14211f200  Scaleform/kernel/heapmh/HeapMH_Root.h:107
-extern "C" uint32_t Scaleform_HeapMH_NodeMH_GetNodeSize(uint64_t unk_rcx)
+extern "C" uint32_t Scaleform_HeapMH_NodeMH_GetNodeSize(uint64_t align)
 {
     uint32_t result = 0x28;
-    if (unk_rcx <= 0x10U)
+    if (align <= 0x10U)
     {
         result = 0x20;
     }
@@ -454,13 +454,13 @@ struct Cell {
 
 // Clears both ends of the cell and puts the given pointer in its middle slot. The cell is the last
 // argument; the first argument is not looked at here.
-void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH(void* context, void* value, Cell* cell)
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH(void* context, void* node, Cell* info)
 {
-    cell->Page = 0;
-    cell->UsableSize = 0;
+    info->Page = 0;
+    info->UsableSize = 0;
 
-    void*& slot = cell->Node;
-    slot = value;
+    void*& slot = info->Node;
+    slot = node;
 }
 
 // @f4 0x14211f230  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:270
@@ -478,14 +478,14 @@ struct PageInfoMH
 // Reasoned: fills a record with the value in its first slot (the owner is not used).
 struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner
 {
-    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform::HeapMH::PageInfoMH* record) const;
+    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* page, Scaleform::HeapMH::PageInfoMH* info) const;
 };
 
-void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform::HeapMH::PageInfoMH* record) const
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* page, Scaleform::HeapMH::PageInfoMH* info) const
 {
-    record->Node = NULL;
-    record->UsableSize = NULL;
-    new (&record->Page) void*(value);
+    info->Node = NULL;
+    info->UsableSize = NULL;
+    new (&info->Page) void*(page);
 }
 
 // @f4 0x14211f240  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:309
@@ -496,14 +496,14 @@ struct Range {
 };
 
 struct Owner {
-    void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH(uint8_t* end, uint8_t* begin, Range* range) const;
+    void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH(uint8_t* node, uint8_t* ptr, Range* info) const;
 };
 
-void Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH(uint8_t* end, uint8_t* begin, Range* range) const
+void Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_NodeMH(uint8_t* node, uint8_t* ptr, Range* info) const
 {
-    memset(&range->Page, 0, 8);
-    range->UsableSize = end - begin;
-    range->Node = end;
+    memset(&info->Page, 0, 8);
+    info->UsableSize = node - ptr;
+    info->Node = node;
 }
 
 // @f4 0x14211f260  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:295

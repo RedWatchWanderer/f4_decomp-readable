@@ -20,7 +20,7 @@ __declspec(align(16)) struct NiMatrix3
     NiPoint3A m_pEntry[3];
 };
 
-struct MovementStateFollowPath
+struct MovementStateTweener
 {
     void* m0;
     void* m8;
@@ -38,7 +38,7 @@ extern void* IMovementQueryTweener_TypeString;
 
 void MovementUtils_ComputeRotationFromEulerAngles(float, float, float, NiMatrix3&);
 
-float MovementStateFollowPath::MovementStateTweener_DoGetMovementSpeed() const
+float MovementStateTweener::MovementStateTweener_DoGetMovementSpeed() const
 {
     void* p = m8;
     if (p != 0)

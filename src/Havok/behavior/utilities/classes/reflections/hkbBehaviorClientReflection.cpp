@@ -10,10 +10,10 @@
 
 void hkbClientCharacterState_ctor(void* apThis);
 
-void finishLoadedObjecthkbClientCharacterState(void* apThis)
+void finishLoadedObjecthkbClientCharacterState(void* p)
 {
-	if (apThis)
-		hkbClientCharacterState_ctor(apThis);
+	if (p)
+		hkbClientCharacterState_ctor(p);
 }
 
 // @f4 0x141dede00  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:104

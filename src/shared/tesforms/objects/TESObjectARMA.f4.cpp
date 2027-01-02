@@ -891,19 +891,19 @@ struct Object
     void* volatile pNext;        // +0x18
 };
 
-void BSTScatterTableKernel_ConstructEntry_NiPoint3(Object* self, void* p,
-                   const BSFixedString& name,
-                   const Values* values)
+void BSTScatterTableKernel_ConstructEntry_NiPoint3(Object* apEntry, void* apNext,
+                   const BSFixedString& aKey,
+                   const Values* aValue)
 {
-    if (!self)
+    if (!apEntry)
         return;
 
-    new (&self->name) BSFixedString(name);
+    new (&apEntry->name) BSFixedString(aKey);
 
-    self->Value_x = values->x;
-    self->Value_y = values->y;
-    self->Value_z = values->z;
-    self->pNext = p;
+    apEntry->Value_x = aValue->x;
+    apEntry->Value_y = aValue->y;
+    apEntry->Value_z = aValue->z;
+    apEntry->pNext = apNext;
 }
 
 // @f4 0x1429c4f50  shared/tesforms/objects/TESObjectARMA.cpp:40

@@ -105,10 +105,10 @@ void hkStringPtr_printf(void* report, const char* message);
 
 // src: RTTI (slot 13 of BSComputeAddBoneAnimModifier's vtable). Validates the
 // modifier: without a bone index (+0x58 is -1) it reports the problem and answers false.
-bool BSComputeAddBoneAnimModifier_isValid(BSComputeAddBoneAnimModifier* object, void* unused, void* report)
+bool BSComputeAddBoneAnimModifier_isValid(BSComputeAddBoneAnimModifier* object, void* unused, void* errorString)
 {
     if (*reinterpret_cast<int16_t*>(reinterpret_cast<char*>(object) + 0x58) == -1) {
-        hkStringPtr_printf(report, "The BSComputeAddBoneAnimModifier requires that targeted bone has a valid index.");
+        hkStringPtr_printf(errorString, "The BSComputeAddBoneAnimModifier requires that targeted bone has a valid index.");
         return false;
     }
     return true;

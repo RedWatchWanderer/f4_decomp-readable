@@ -470,7 +470,7 @@ NiHalfSpaceBV::NiHalfSpaceBV(const NiPoint3& kPoint, const NiPoint3& kNormal)
 
 // @f4 0x141bf0680
 namespace ns_NiHalfSpaceBV_scalar_deleting_dtor {
-// src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (NiHalfSpaceBV, vtable slot 2 is its scalar deleting destructor)
 class NiBoundingVolume
 {
 public:

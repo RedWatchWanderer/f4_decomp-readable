@@ -1752,21 +1752,21 @@ public:
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_StructTypeInfo(Visitor* visitor);
+    uint32_t BSTArray_ForEach_StructTypeInfo(Visitor* functor);
 
     Element* pBuffer;
     uint8_t unknown008[0x8];
     uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_StructTypeInfo(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_StructTypeInfo(Visitor* functor)
 {
     uint32_t result = 1;
     Element* begin = iSize == 0 ? 0 : pBuffer;
     Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(element);
+        result = functor->BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(element);
         if (result != 1)
             break;
     }

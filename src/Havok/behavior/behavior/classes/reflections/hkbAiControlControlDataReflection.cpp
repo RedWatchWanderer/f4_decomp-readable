@@ -145,9 +145,9 @@ void init_hkbAiControlControlDataBlendableClass()
 extern "C" char hkbAiControlControlDataClass_Members[];
 extern "C" char hkbAiControlControlDataClass[];
 
-extern "C" void* hkClass_ctor(void* dest, const char* name, void* ptr, int flags,
-                               int64_t a5, int a6, int64_t a7, int a8, void* a9,
-                               int a10, int64_t a11, int64_t a12, int a13, int a14);
+extern "C" void* hkClass_ctor(void* dest, const char* className, void* parentClass, int objectSizeInBytes,
+                               int64_t implementedInterfaces, int numImplementedInterfaces, int64_t declaredEnums, int numDeclaredEnums, void* members,
+                               int numMembers, int64_t defaults, int64_t attrs, int flags, int version);
 
 // src: STRING "hkbAiControlControlData" -- registers the AI control behavior data type.
 void registerHkbAiControlControlData() {

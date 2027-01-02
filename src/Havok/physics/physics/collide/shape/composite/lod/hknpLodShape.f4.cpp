@@ -396,7 +396,6 @@ public:
     hknpSparseCompactMap<unsigned short> m_edgeWeldingMap;    // +30
     unsigned char pad58[0x8];
 };
-class hknpShapeSignals;
 // The vector of HK_REAL_MAX in all four lanes, from Havok's constant table.  src: reasoned
 extern const __m128 g_vectorfConstants_33_m128_f32_0;
 // A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)

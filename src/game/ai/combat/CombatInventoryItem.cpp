@@ -3083,8 +3083,8 @@ CombatInventoryItemTorch *CombatInventoryItemTorch::Clone()
 
 // @f4 0x14104fc70  game/ai/combat/CombatInventoryItem.cpp:654
 namespace ns_CombatInventoryItemTorch_CheckBusy {
-// addr: 0x14104f4b0
-// src: Fallout 4 PC_PDB_2019 0x14104f4b0 (CombatInventoryItemShield::CheckBusy)
+// addr: 0x14104fc70
+// src: Fallout 4 PC_PDB_2019 0x14104fc70 (CombatInventoryItemShield::CheckBusy)
 
 class NiRefObject
 {
@@ -4410,9 +4410,9 @@ CombatInventoryItemType GetType(const CombatInventoryItemScroll*)
 }   // namespace ns_CombatInventoryItemScroll_GetType
 
 // @f4 0x141050950  game/ai/AIProcess.h:1380
-unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 value)
+unsigned __int64* CombatInventoryItem_lambda_8c7ba30d_ctor(unsigned __int64* destination, unsigned __int64 _ArEquippedItemArray)
 {
-    *destination = value;
+    *destination = _ArEquippedItemArray;
     return destination;
 }
 
@@ -4661,10 +4661,10 @@ uint32_t CombatInventoryItem_lambda_e60a71fa_operator_call(Functor* self, Form**
 int BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(void* element, void* first, void* second);
 
 // Returns the failing test result, or 1 when every entry passed.
-int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerList* list, MatchContext* context) {
+int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_60978a96(PointerList* list, MatchContext* functor) {
     int result = 1;
     for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(element, context->first, context->second);
+        result = BGSEquipSlot_ForEachBaseSlot_lambda_35195831_lambda_6ea6e817(element, functor->first, functor->second);
         if (result != 1)
             break;
     }
@@ -8288,12 +8288,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatInventoryItem
 
 // @f4 0x142bea5b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

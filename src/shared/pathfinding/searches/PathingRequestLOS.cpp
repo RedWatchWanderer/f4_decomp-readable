@@ -475,12 +475,12 @@ struct ObjectReference
 {
     ReferenceCountedObject* object;
 
-    ObjectReference& BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS(const ObjectReference& source);
+    ObjectReference& BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS(const ObjectReference& aRhs);
 };
 
-ObjectReference& ObjectReference::BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS(const ObjectReference& source)
+ObjectReference& ObjectReference::BSTSmartPointer_operator_assign_BSPathingLOSGridMap_PathingRequestLOS(const ObjectReference& aRhs)
 {
-    ReferenceCountedObject* replacement = source.object;
+    ReferenceCountedObject* replacement = aRhs.object;
     ReferenceCountedObject* ptmp = object;
     if (replacement != ptmp)
     {
@@ -647,17 +647,17 @@ struct Container {
 extern "C" void BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(Container* container, uint32_t count);
 
 // Visits all three fields of every entry.
-bool BSPathingStream_Trait_BSTArray_NiPoint3_Read(Visitor* visitor, Container* container)
+bool BSPathingStream_Trait_BSTArray_NiPoint3_Read(Visitor* arStream, Container* arRetVal)
 {
     int32_t isize;
-    visitor->vtable->DoRead(visitor, &isize);
-    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(container, (uint32_t)isize);
+    arStream->vtable->DoRead(arStream, &isize);
+    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(arRetVal, (uint32_t)isize);
 
     for (uint32_t i = 0; i < (uint32_t)isize; ++i) {
-        Entry* entry = &container->pBuffer[i];
-        visitor->vtable->visit(visitor, &entry->x);
-        visitor->vtable->visit(visitor, &entry->y);
-        visitor->vtable->visit(visitor, &entry->z);
+        Entry* entry = &arRetVal->pBuffer[i];
+        arStream->vtable->visit(arStream, &entry->x);
+        arStream->vtable->visit(arStream, &entry->y);
+        arStream->vtable->visit(arStream, &entry->z);
     }
 
     return true;

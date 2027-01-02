@@ -522,30 +522,30 @@ extern "C" int TESFile_GetTESForm(Record* record);
 extern "C" void TESFile_GetChunkData_uint(Record* record, void* buffer, int size);
 
 // Handles the sound chunks of a record.
-void TESSoulGem_LoadImpl(TESSoulGem* self, Record* record, uint32_t chunkType)
+void TESSoulGem_LoadImpl(TESSoulGem* self, Record* apFile, uint32_t aeChunkID)
 {
-    if (record == 0)
+    if (apFile == 0)
         return;
 
-    int kind = TESFile_GetTESForm(record);
+    int kind = TESFile_GetTESForm(apFile);
     if (kind != 0x36)
         return;
 
-    switch (chunkType) {
+    switch (aeChunkID) {
     case 0x304d414e:  // 'NAM0'
-        if (record->m_actualChunkSize == 8) {
+        if (apFile->m_actualChunkSize == 8) {
             uint32_t uitempint;
-            TESFile_GetChunkData_uint(record, &uitempint, 4);
+            TESFile_GetChunkData_uint(apFile, &uitempint, 4);
             self->pLinkedSoulGem = uitempint;
         }
         break;
     case 0x4c554f53:  // 'SOUL'
-        if (record->m_actualChunkSize == 1)
-            TESFile_GetChunkData_uint(record, &self->cCurrentSoul, 1);
+        if (apFile->m_actualChunkSize == 1)
+            TESFile_GetChunkData_uint(apFile, &self->cCurrentSoul, 1);
         break;
     case 0x50434c53:  // 'SLCP'
-        if (record->m_actualChunkSize == 1)
-            TESFile_GetChunkData_uint(record, &self->cSoulCapacity, kind - 0x35);
+        if (apFile->m_actualChunkSize == 1)
+            TESFile_GetChunkData_uint(apFile, &self->cSoulCapacity, kind - 0x35);
         break;
     }
 }

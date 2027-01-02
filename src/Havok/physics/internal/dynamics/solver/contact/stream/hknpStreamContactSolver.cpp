@@ -14157,8 +14157,8 @@ struct ConstraintState
 
 static inline float* getImpulsesApplied(hknpManifoldCollisionCache& cache)
 {
-    int jacSize = 1 - (cache.m_propertyKeysUsed & 1);
-    int a = (((cache.m_propertyOffsets & 0xf) * 4 + 15) & ~15) * jacSize;
+    int key0Unused = 1 - (cache.m_propertyKeysUsed & 1);
+    int a = (((cache.m_propertyOffsets & 0xf) * 4 + 15) & ~15) * key0Unused;
     int b = (cache.m_b + (cache.m_propertyKeysUsed & 1) * 4) * 16;
     return (float*)((char*)&cache + (a + b));
 }

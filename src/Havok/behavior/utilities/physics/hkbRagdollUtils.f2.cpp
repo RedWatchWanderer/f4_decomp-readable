@@ -235,27 +235,27 @@ extern "C" void hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose(int 
 extern "C" void hkVector4f_setTransformedPos_hkQsTransformf(hkVector4f* out, const hkQsTransformf* a, const hkVector4f* b);
 
 
-void hkbRagdollUtils::computeRagdollBalancedCom(hkbPhysicsInterface* physics, const hkbRagdollInterface* ragdoll, const hkQsTransformf* poseModelSpace, const hkQsTransformf& worldFromModel, int leftFootBoneIdx, int rightFootBoneIdx, float poseWeight, hkVector4f& balancedComOut) {
-    balancedComOut.m_quad = _mm_setzero_ps();
-    if (!ragdoll || !physics) {
+void hkbRagdollUtils::computeRagdollBalancedCom(hkbPhysicsInterface* physicsInterface, const hkbRagdollInterface* ragdollInterface, const hkQsTransformf* ragdollPoseMS, const hkQsTransformf& worldFromModel, int leftFootBoneIndex, int rightFootBoneIndex, float balanceOnAnklesFraction, hkVector4f& goalCom) {
+    goalCom.m_quad = _mm_setzero_ps();
+    if (!ragdollInterface || !physicsInterface) {
         return;
     }
-    if (poseWeight < 1.0f) {
+    if (balanceOnAnklesFraction < 1.0f) {
         hkVector4f comL;
         hkVector4f comR;
-        hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose(leftFootBoneIdx, physics, ragdoll, poseModelSpace, worldFromModel, &comL);
-        hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose(rightFootBoneIdx, physics, ragdoll, poseModelSpace, worldFromModel, &comR);
+        hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose(leftFootBoneIndex, physicsInterface, ragdollInterface, ragdollPoseMS, worldFromModel, &comL);
+        hkbRagdollUtils_computeRagdollBoneCenterOfMassFromModelPose(rightFootBoneIndex, physicsInterface, ragdollInterface, ragdollPoseMS, worldFromModel, &comR);
         __m128 avg = _mm_mul_ps(_mm_add_ps(comL.m_quad, comR.m_quad), _mm_set1_ps(0.5f));
-        __m128 w = _mm_set1_ps(1.0f - poseWeight);
-        balancedComOut.m_quad = _mm_add_ps(_mm_mul_ps(avg, w), balancedComOut.m_quad);
+        __m128 w = _mm_set1_ps(1.0f - balanceOnAnklesFraction);
+        goalCom.m_quad = _mm_add_ps(_mm_mul_ps(avg, w), goalCom.m_quad);
     }
-    if (poseWeight > 0.0f) {
+    if (balanceOnAnklesFraction > 0.0f) {
         hkVector4f posL;
         hkVector4f posR;
-        hkVector4f_setTransformedPos_hkQsTransformf(&posL, &worldFromModel, &poseModelSpace[leftFootBoneIdx].m_translation);
-        hkVector4f_setTransformedPos_hkQsTransformf(&posR, &worldFromModel, &poseModelSpace[rightFootBoneIdx].m_translation);
+        hkVector4f_setTransformedPos_hkQsTransformf(&posL, &worldFromModel, &ragdollPoseMS[leftFootBoneIndex].m_translation);
+        hkVector4f_setTransformedPos_hkQsTransformf(&posR, &worldFromModel, &ragdollPoseMS[rightFootBoneIndex].m_translation);
         __m128 avg = _mm_mul_ps(_mm_add_ps(posL.m_quad, posR.m_quad), _mm_set1_ps(0.5f));
-        __m128 w = _mm_set1_ps(poseWeight);
-        balancedComOut.m_quad = _mm_add_ps(_mm_mul_ps(avg, w), balancedComOut.m_quad);
+        __m128 w = _mm_set1_ps(balanceOnAnklesFraction);
+        goalCom.m_quad = _mm_add_ps(_mm_mul_ps(avg, w), goalCom.m_quad);
     }
 }

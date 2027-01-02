@@ -3041,9 +3041,9 @@ void* Scaleform_StringDH_ctor_GFx_TagLoaders(void* apArg1, StringDH* src)
 // @f4 0x142134140  Scaleform/kernel/SF_String.h:496
 void Scaleform_StringDH_CopyConstructHelper(void*, void*, void*);
 
-void* Scaleform_StringDH_ctor_String(void* apArg1, void* apArg2, void* apArg3)
+void* Scaleform_StringDH_ctor_String(void* apArg1, void* pheap, void* src)
 {
-    Scaleform_StringDH_CopyConstructHelper(apArg1, apArg3, apArg2);
+    Scaleform_StringDH_CopyConstructHelper(apArg1, src, pheap);
     return apArg1;
 }
 
@@ -4846,10 +4846,10 @@ struct CharacterDef
 
 void Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(void*, void*, CharacterDef*);
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_AddCharacter(void* apArg1, Scaleform_GFx_ResourceId* apArg2, CharacterDef* c)
+void Scaleform_GFx_MovieDataDef_LoadTaskData_AddCharacter(void* apArg1, Scaleform_GFx_ResourceId* rid, CharacterDef* c)
 {
-    c->Id = apArg2->Id;
-    int tmp = apArg2->Id;
+    c->Id = rid->Id;
+    int tmp = rid->Id;
     Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(apArg1, &tmp, c);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_AddCharacter
@@ -5588,17 +5588,17 @@ void Scaleform_GFx_ExecuteTag_Execute() {
 // @f4 0x142135cb0  Scaleform/gfx/GFx_MovieDef.h:1904
 void Scaleform_GFx_PlaceObject2Tag_ExecuteBase(void*, void*, unsigned char);
 
-void Scaleform_GFx_PlaceObject2Tag_Execute(void* apArg1, void* apArg2)
+void Scaleform_GFx_PlaceObject2Tag_Execute(void* apArg1, void* m)
 {
-    Scaleform_GFx_PlaceObject2Tag_ExecuteBase(apArg1, apArg2, 6);
+    Scaleform_GFx_PlaceObject2Tag_ExecuteBase(apArg1, m, 6);
 }
 
 // @f4 0x142135cc0  Scaleform/gfx/GFx_MovieDef.h:1941
 void Scaleform_GFx_PlaceObject2Tag_ExecuteBase(void*, void*, unsigned char);
 
-void Scaleform_GFx_PlaceObject2Taga_Execute(void* apArg1, void* apArg2)
+void Scaleform_GFx_PlaceObject2Taga_Execute(void* apArg1, void* m)
 {
-    Scaleform_GFx_PlaceObject2Tag_ExecuteBase(apArg1, apArg2, 3);
+    Scaleform_GFx_PlaceObject2Tag_ExecuteBase(apArg1, m, 3);
 }
 
 // @f4 0x142135cd0  Scaleform/gfx/GFx_MovieDef.h:1712
@@ -6332,7 +6332,7 @@ void* Stream::GetUnderlyingFile()
 }   // namespace ns_Scaleform_GFx_Stream_GetUnderlyingFile
 
 // @f4 0x142136270  Scaleform/gfx/GFx_MovieDef.h:1715
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_ExecuteTag_IsActionTag()
 {
     return false;
@@ -6392,7 +6392,7 @@ bool Scaleform::GFx::ResourceHandle::IsIndex() const
 }   // namespace ns_Scaleform_GFx_ResourceHandle_IsIndex
 
 // @f4 0x1421362a0  Scaleform/gfx/GFx_MovieDef.h:1716
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_ExecuteTag_IsInitImportActionsTag()
 {
     return false;
@@ -6413,7 +6413,7 @@ bool Scaleform_GFx_LoadProcess_IsLoadingImageData()
 }
 
 // @f4 0x1421362d0  Scaleform/gfx/GFx_Log.h:190
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsLogNotNull()
 {
     return false;
@@ -6448,7 +6448,7 @@ bool Scaleform_ConstructorMov_Scaleform_Render_TextureGlyph_IsMovable()
 }
 
 // @f4 0x142136320  Scaleform/gfx/GFx_MovieDef.h:1714
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_ExecuteTag_IsRemoveTag()
 {
     return false;
@@ -6462,7 +6462,7 @@ bool Scaleform_GFx_RemoveObject2Tag_IsRemoveTag()
 }
 
 // @f4 0x142136340  Scaleform/render/imagefiles/jpeg_imagefile.h:111
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_JPEG_ExtraData_IsTableHeader()
 {
     return false;
@@ -8101,13 +8101,13 @@ template void ArrayDataBase<Render::TextureGlyph, AllocatorLH<Render::TextureGly
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_ExecuteTag(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_ExecuteTag_ptr_AllocatorGH_ExecuteTag_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_ExecuteTag_ptr_AllocatorGH_ExecuteTag_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_ExecuteTag(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_ExecuteTag(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_ExecuteTag(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ExecuteTag(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -9020,33 +9020,33 @@ void Scaleform_GFx_ExecuteTag_Trace() {
 // @f4 0x1421373e0  Scaleform/gfx/GFx_MovieDef.h:1906
 void Scaleform_GFx_PlaceObject2Tag_TraceBase(void*, void*, unsigned char);
 
-void Scaleform_GFx_PlaceObject2Tag_Trace(void* apArg1, void* apArg2)
+void Scaleform_GFx_PlaceObject2Tag_Trace(void* apArg1, void* str)
 {
-    Scaleform_GFx_PlaceObject2Tag_TraceBase(apArg1, apArg2, 6);
+    Scaleform_GFx_PlaceObject2Tag_TraceBase(apArg1, str, 6);
 }
 
 // @f4 0x1421373f0  Scaleform/gfx/GFx_MovieDef.h:1942
 void Scaleform_GFx_PlaceObject2Tag_TraceBase(void*, void*, unsigned char);
 
-void Scaleform_GFx_PlaceObject2Taga_Trace(void* apArg1, void* apArg2)
+void Scaleform_GFx_PlaceObject2Taga_Trace(void* apArg1, void* str)
 {
-    Scaleform_GFx_PlaceObject2Tag_TraceBase(apArg1, apArg2, 3);
+    Scaleform_GFx_PlaceObject2Tag_TraceBase(apArg1, str, 3);
 }
 
 // @f4 0x142137400  Scaleform/gfx/GFx_MovieDef.h:1898
 void Scaleform_GFx_PlaceObject2Tag_UnpackBase(void*, void*, unsigned char);
 
-void Scaleform_GFx_PlaceObject2Tag_Unpack(void* apArg1, void* apArg2)
+void Scaleform_GFx_PlaceObject2Tag_Unpack(void* apArg1, void* data)
 {
-    Scaleform_GFx_PlaceObject2Tag_UnpackBase(apArg1, apArg2, 6);
+    Scaleform_GFx_PlaceObject2Tag_UnpackBase(apArg1, data, 6);
 }
 
 // @f4 0x142137410  Scaleform/gfx/GFx_MovieDef.h:1937
 void Scaleform_GFx_PlaceObject2Tag_UnpackBase(void*, void*, unsigned char);
 
-void Scaleform_GFx_PlaceObject2Taga_Unpack(void* apArg1, void* apArg2)
+void Scaleform_GFx_PlaceObject2Taga_Unpack(void* apArg1, void* data)
 {
-    Scaleform_GFx_PlaceObject2Tag_UnpackBase(apArg1, apArg2, 3);
+    Scaleform_GFx_PlaceObject2Tag_UnpackBase(apArg1, data, 3);
 }
 
 // @f4 0x142137420  Scaleform/gfx/GFx_MovieDef.h:1766

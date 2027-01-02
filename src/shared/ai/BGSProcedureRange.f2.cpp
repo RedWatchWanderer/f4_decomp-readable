@@ -190,7 +190,7 @@ struct KeyView {
     uint16_t key;
 };
 
-bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
+bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* arWaypoint)
 {
     Element* begin;
     if (self->InvalidWaypoints_iSize == 0)
@@ -205,15 +205,15 @@ bool BGSProcedureRangeExecState_IsWaypointInvalid(Container* self, Query* q)
     if (begin == end)
         return false;
 
-    uint16_t wanted = q->usTriangleIndex;
+    uint16_t wanted = arWaypoint->usTriangleIndex;
     float limit = 0.01f;
     float* f = &begin->y;
     do {
         KeyView* kv = reinterpret_cast<KeyView*>(f);
         if (kv->key == wanted) {
-            float dx = f[-1] - q->x;
-            float dy = f[0] - q->y;
-            float dz = f[1] - q->z;
+            float dx = f[-1] - arWaypoint->x;
+            float dy = f[0] - arWaypoint->y;
+            float dz = f[1] - arWaypoint->z;
             float d2 = dy * dy + dx * dx + dz * dz;
             if (d2 < limit)
                 return true;
@@ -782,7 +782,7 @@ struct MovementParameters
     float movementRates[3];
     float fAngleAcceleration;
 
-    void Read(MovementParameterStream& stream);
+    void Read(MovementParameterStream& arStream);
 };
 
 inline void ClampBlendWeight(float& weight)
@@ -797,19 +797,19 @@ inline void ClampBlendWeight(float& weight)
     }
 }
 
-void MovementParameters::Read(MovementParameterStream& stream)
+void MovementParameters::Read(MovementParameterStream& arStream)
 {
-    stream.DoRead(movementRates[0]);
-    stream.DoRead(movementRates[1]);
-    stream.DoRead(movementRates[2]);
-    stream.DoRead(MaxRotationSpeedMult[0]);
-    stream.DoRead(MaxRotationSpeedMult[1]);
-    stream.DoRead(MaxRotationSpeedMult[2]);
+    arStream.DoRead(movementRates[0]);
+    arStream.DoRead(movementRates[1]);
+    arStream.DoRead(movementRates[2]);
+    arStream.DoRead(MaxRotationSpeedMult[0]);
+    arStream.DoRead(MaxRotationSpeedMult[1]);
+    arStream.DoRead(MaxRotationSpeedMult[2]);
 
     ClampBlendWeight(MaxRotationSpeedMult[0]);
     ClampBlendWeight(MaxRotationSpeedMult[1]);
     ClampBlendWeight(MaxRotationSpeedMult[2]);
-    return stream.DoRead(fAngleAcceleration);
+    return arStream.DoRead(fAngleAcceleration);
 }
 
 // @f4 0x1400269b0  gamebryo/corelibs/nimain/NiPoint3.h:515

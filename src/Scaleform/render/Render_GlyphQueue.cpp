@@ -377,7 +377,7 @@ struct Scaleform_HashSetBase {
     Storage* pTable;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_GlyphParamHash(Scaleform_HashSetBase* table, Key** keyPtr, uint64_t hashValue)
+int64_t Scaleform_HashSetBase_findIndexCore_GlyphParamHash(Scaleform_HashSetBase* table, Key** key, uint64_t hashValue)
 {
     Storage* storage = table->pTable;
     Entry* entry = &storage->entries[hashValue];
@@ -387,7 +387,7 @@ int64_t Scaleform_HashSetBase_findIndexCore_GlyphParamHash(Scaleform_HashSetBase
     }
     for (;;) {
         if (entry->hash == hashValue) {
-            if (*entry->key == **keyPtr) {
+            if (*entry->key == **key) {
                 return current;
             }
         }
@@ -589,10 +589,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* Scaleform_HashSetBase_Iterator_ctor_Render(PairB220* self, void* first, void* second)
+PairB220* Scaleform_HashSetBase_Iterator_ctor_Render(PairB220* self, void* first, void* index)
 {
     self->pHash = first;
-    self->second = second;
+    self->second = index;
     return self;
 }
 
@@ -758,9 +758,9 @@ struct KeyData {
     uint16_t BlurStrength;
 };
 
-bool Scaleform_Render_GlyphParamHash_operator_eq(KeyData** lhs, KeyData** rhs)
+bool Scaleform_Render_GlyphParamHash_operator_eq(KeyData** lhs, KeyData** key)
 {
-    KeyData* b = *rhs;
+    KeyData* b = *key;
     KeyData* a = *lhs;
 
     return a->pFont == b->pFont
@@ -797,9 +797,9 @@ struct Iterator
     }
 };
 
-bool Scaleform_HashSetBase_ConstIterator_operator_ne(const Iterator* a, const Iterator* b)
+bool Scaleform_HashSetBase_ConstIterator_operator_ne(const Iterator* a, const Iterator* it)
 {
-    return !(*a == *b);
+    return !(*a == *it);
 }
 
 // @f4 0x1424733c0  Scaleform/kernel/sf_arrayunsafe.h:194
@@ -2611,9 +2611,9 @@ struct Record
     int unk44;
     int PinCount;
 };
-void Scaleform_Render_GlyphQueue_PinSlot(Record* record)
+void Scaleform_Render_GlyphQueue_PinSlot(Record* slot)
 {
-    ++record->PinCount;
+    ++slot->PinCount;
 }
 
 // @f4 0x142474880  Scaleform/render/Render_GlyphQueue.cpp:989
@@ -2855,10 +2855,10 @@ struct EntryBuffer
 
 void Scaleform_ArrayUnsafeBase_Reserve_GlyphBand(EntryBuffer* buffer, size_t required, size_t spareCapacity);
 
-void Scaleform_ArrayUnsafeBase_Resize_GlyphBand(EntryBuffer* buffer, size_t count, size_t spareCapacity)
+void Scaleform_ArrayUnsafeBase_Resize_GlyphBand(EntryBuffer* buffer, size_t size, size_t extraTail)
 {
-    Scaleform_ArrayUnsafeBase_Reserve_GlyphBand(buffer, count, spareCapacity);
-    buffer->Size = count;
+    Scaleform_ArrayUnsafeBase_Reserve_GlyphBand(buffer, size, extraTail);
+    buffer->Size = size;
 }
 
 // @f4 0x142474be0  Scaleform/render/Render_GlyphQueue.cpp:806
@@ -5255,28 +5255,28 @@ struct GlyphQueue
     void* Glyphs_FirstEmptySlot;
     uint8_t unkE8[0x20];
     uint8_t container108;
-    void releaseGlyphTree(GlyphNode* item);
+    void releaseGlyphTree(GlyphNode* glyph);
 };
 
 void Scaleform_HashSetBase_RemoveAlt_GlyphParamHash(void* container, GlyphNode** slot);
 
-void GlyphQueue::releaseGlyphTree(GlyphNode* item)
+void GlyphQueue::releaseGlyphTree(GlyphNode* glyph)
 {
-    if (item == 0)
+    if (glyph == 0)
         return;
 
-    releaseGlyphTree(item->child20);
-    releaseGlyphTree(item->child28);
+    releaseGlyphTree(glyph->child20);
+    releaseGlyphTree(glyph->child28);
 
-    if (item->next != 0)
+    if (glyph->next != 0)
     {
-        GlyphNode* slot = item;
+        GlyphNode* slot = glyph;
         Scaleform_HashSetBase_RemoveAlt_GlyphParamHash(&container108, &slot);
     }
 
-    item->next = 0;
-    item->next = Glyphs_FirstEmptySlot;
-    Glyphs_FirstEmptySlot = item;
+    glyph->next = 0;
+    glyph->next = Glyphs_FirstEmptySlot;
+    Glyphs_FirstEmptySlot = glyph;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_releaseGlyphTree
 

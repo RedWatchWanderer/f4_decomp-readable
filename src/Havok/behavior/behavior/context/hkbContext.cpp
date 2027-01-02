@@ -647,8 +647,8 @@ void hkArrayUtil_constructWithCopy_hkbSharedEventQueue_QueueEntry(QueueEntry* t,
 
 // @f4 0x1417209a0  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_hkbSharedEventQueue_QueueEntry(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x1417209b0  Havok/common/base/types/hkrefptr.inl:49

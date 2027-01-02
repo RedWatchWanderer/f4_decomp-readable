@@ -354,7 +354,7 @@ int hkUnionFind::collapseTree()
 
 // @f4 0x1418e42a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:111
 namespace ns_hkUnionFind_unionRoots_2 {
-// addr: 0x1418e4030
+// addr: 0x1418e42a0
 
 class hkUnionFind {
 public:
@@ -396,15 +396,15 @@ struct LocalHashTable
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* table, LocalHashSlot* slot, int capacity)
+LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* table, LocalHashSlot* slot, int size)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < capacity)
+    if (count < size)
     {
         const int doubled = count * 2;
-        int newCapacity = capacity;
+        int newCapacity = size;
         void* key = &hkContainerHeapAllocator_s_alloc;
-        if (capacity < doubled)
+        if (size < doubled)
             newCapacity = doubled;
         hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, newCapacity, 4);
         if (slot->m_enum != 0)
@@ -414,7 +414,7 @@ LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* t
     {
         slot->m_enum = 0;
     }
-    table->m_size = capacity;
+    table->m_size = size;
     return slot;
 }
 

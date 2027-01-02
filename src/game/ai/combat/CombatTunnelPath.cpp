@@ -584,9 +584,9 @@ inline bool HasFlag2(FoundRecord7C* record)
 }
 
 // src: PDB 1.10.155 (name). Whether the key's record exists and has flag bit 2.
-bool CanTunnel(void* key)
+bool CanTunnel(void* arLocation)
 {
-    FoundRecord7C* pmaterial = TES_GetMaterial(tes, key);
+    FoundRecord7C* pmaterial = TES_GetMaterial(tes, arLocation);
     if (pmaterial && HasFlag2(pmaterial)) {
         return true;
     }
@@ -1994,19 +1994,19 @@ void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject(void* 
 // src: reasoned name. An object with a 32-bit flag word at +0x144.
 class FlaggedObject144 {
 public:
-    void CombatPathingRequest_SetFlag(uint32_t mask, bool set);
+    void CombatPathingRequest_SetFlag(uint32_t aFlags, bool abValue);
 
     char unk000[0x144];
     uint32_t Flags;  // 144
 };
 
 // Sets or clears the given flags.
-void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
+void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t aFlags, bool abValue)
 {
-    if (set) {
-        Flags |= mask;
+    if (abValue) {
+        Flags |= aFlags;
     } else {
-        Flags &= ~mask;
+        Flags &= ~aFlags;
     }
 }
 
@@ -2038,10 +2038,10 @@ struct Record {
 };
 
 // src: reasoned name. Stores the 2-bit value in the top bits of the flags.
-void CombatPathingRequest_SetSearchType(Record* record, uint32_t value)
+void CombatPathingRequest_SetSearchType(Record* record, uint32_t aeSearchType)
 {
     record->Flags &= 0x3FFFFFFF;
-    record->Flags |= value << 30;
+    record->Flags |= aeSearchType << 30;
 }
 
 // @f4 0x1409bbcc0  game/ai/combat/CombatPath.h:661
@@ -2284,12 +2284,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTunnelPath()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatTunnelPath
 
 // @f4 0x142bc5e70
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

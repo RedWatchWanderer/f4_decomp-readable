@@ -717,10 +717,10 @@ struct Type
 extern Type* pPlayer;
 void BSTArray_ForEach_lambda_08aa2a5f(void*, void*);
 
-void PipboyMenu::RefreshMapMarkers(unsigned int auiArg1)
+void PipboyMenu::RefreshMapMarkers(unsigned int aMarkerID)
 {
 	Local18 kLocal18;
-	kLocal18.aMarkerID = &auiArg1;
+	kLocal18.aMarkerID = &aMarkerID;
 	BSTArray_ForEach_lambda_08aa2a5f(&pPlayer->k738, &kLocal18);
 }
 
@@ -2421,10 +2421,10 @@ bool PipboyMenu_lambda_00bb7fc2_operator_call(unsigned int* apValue, layout::BSR
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool PipboyMenu_lambda_74acd47f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* appObject)
+bool PipboyMenu_lambda_74acd47f_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSShaderData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

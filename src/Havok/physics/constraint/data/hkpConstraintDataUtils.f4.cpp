@@ -539,7 +539,7 @@ private:
 
 class hkpRagdollConstraintData : public hkpConstraintData {
 public:
-    hkpConstraintMotor* getPlaneMotor() const;
+    hkpConstraintMotor* getTwistMotor() const;
 };
 
 extern hkpConstraintMotor* hkpRagdollConstraintData_getConeMotor(const hkpRagdollConstraintData*); // Cone motor getter.
@@ -559,7 +559,7 @@ hkResult getConstraintMotors(const hkpConstraintData* data, hkpConstraintMotor*&
         break;
     case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL: {
         const hkpRagdollConstraintData* ragdoll = static_cast<const hkpRagdollConstraintData*>(data);
-        motor0 = ragdoll->getPlaneMotor();
+        motor0 = ragdoll->getTwistMotor();
         motor1 = hkpRagdollConstraintData_getConeMotor(ragdoll);
         motor2 = hkpRagdollConstraintData_getPlaneMotor(ragdoll);
         break;
@@ -606,13 +606,13 @@ public:
 };
 
 template <typename T>
-T* hkpConstraintDataUtils_copyAtoms(const T* data);
+T* hkpConstraintDataUtils_copyAtoms(const T* constraintIn);
 
 // src: PC_PDB_2019 0x1417c16a0
 template <>
-hkpHingeLimitsData* hkpConstraintDataUtils_copyAtoms<hkpHingeLimitsData>(const hkpHingeLimitsData* data) {
+hkpHingeLimitsData* hkpConstraintDataUtils_copyAtoms<hkpHingeLimitsData>(const hkpHingeLimitsData* constraintIn) {
     hkpHingeLimitsData* newData = new hkpHingeLimitsData();
-    hkString_memCpy(newData->m_atoms, data->m_atoms, sizeof(newData->m_atoms));
+    hkString_memCpy(newData->m_atoms, constraintIn->m_atoms, sizeof(newData->m_atoms));
     return newData;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpHingeLimitsData

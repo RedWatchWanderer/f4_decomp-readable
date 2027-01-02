@@ -166,21 +166,21 @@ void BSDecalStructuredBufferManager::UpdateInputBuffer(uint32_t aElementSize, ui
 
 void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferManager* buffer);
 
-void BSDecalStructuredBufferManager::CheckBuffers(uint32_t amount)
+void BSDecalStructuredBufferManager::CheckBuffers(uint32_t aElementCount)
 {
     uint32_t pos = BufferSize;
-    if (amount > pos)
+    if (aElementCount > pos)
     {
         BSDecalStructuredBufferManager_InvalidateBuffers(this);
         uint32_t block = AverageSize;
-        uint32_t remainder = amount % block;
+        uint32_t remainder = aElementCount % block;
         RemainingFrameCount = 0x78;
-        BufferSize = amount + (block - remainder);
+        BufferSize = aElementCount + (block - remainder);
         return;
     }
 
     uint32_t block = AverageSize;
-    if (pos > block && amount < pos - block)
+    if (pos > block && aElementCount < pos - block)
     {
         if (--RemainingFrameCount != 0)
             return;
@@ -208,9 +208,9 @@ bool BSDecalStructuredBufferManager_lambda_fce800ae_operator_call(unsigned int* 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call(void*, void** handle)
+bool BSDecalStructuredBufferManager_lambda_8e37d6c1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

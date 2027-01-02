@@ -8906,9 +8906,9 @@ struct Dispatcher
     void (*_Mypmf)(void* context, uint32_t value, void* data, void* extra);
 };
 
-void std_Pmf_wrap_operator_call_BSBNetAccountManager(Dispatcher* object, void* context, uint32_t value, void* data, void* extra)
+void std_Pmf_wrap_operator_call_BSBNetAccountManager(Dispatcher* object, void* _Pfnobj, uint32_t value, void* data, void* extra)
 {
-    object->_Mypmf(context, value, data, extra);
+    object->_Mypmf(_Pfnobj, value, data, extra);
 }
 
 // @f4 0x1425beab0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:189
@@ -13577,7 +13577,7 @@ bnet::Platform* std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(bnet::Pla
 class std_vector_int_bnet__impl_StdAllocator_int : public std::_Container_base0
 {
 public:
-    void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(size_t count);
+    void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(size_t _Count);
 
 private:
     bnet::Platform* _Myfirst;
@@ -13586,9 +13586,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x142598c40
-void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAllocator_int_Reallocate(size_t count)
+void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAllocator_int_Reallocate(size_t _Count)
 {
-    bnet::Platform* storage = static_cast<bnet::Platform*>(bnet_impl_Memory_s_allocator(count * sizeof(bnet::Platform)));
+    bnet::Platform* storage = static_cast<bnet::Platform*>(bnet_impl_Memory_s_allocator(_Count * sizeof(bnet::Platform)));
     try {
         PlatformAllocator allocator;
         std_Uninit_move_int_int_bnet_impl_StdAllocator_int_int(_Myfirst, _Mylast, storage, allocator, 0, NonscalarPointerIteratorTag());
@@ -13601,7 +13601,7 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
     if (_Myfirst)
         bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     _Orphan_all();
-    _Myend = storage + count;
+    _Myend = storage + _Count;
     _Mylast = storage + _Size;
     _Myfirst = storage;
 }

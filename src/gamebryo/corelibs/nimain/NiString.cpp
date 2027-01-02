@@ -388,21 +388,21 @@ bool NiString::EqualsNoCase(const char* pcStr) const
 extern uint8_t* imp_strpbrk;
 void NiString_GetSubstring(NiString*, uint8_t*, uint32_t, uint32_t);
 
-uint8_t* NiString_GetSubstring_char(NiString* self, uint8_t* a1, uint32_t a2, uint8_t* a3)
+uint8_t* NiString_GetSubstring_char(NiString* self, uint8_t* a1, uint32_t uiBegin, uint8_t* pcDelimiters)
 {
     uint64_t r1;
     uint8_t* t2;
     uint64_t t0 = reinterpret_cast<uint64_t>(self->m_kHandle);
     if (t0 != (uint64_t)0) {
-        if (a2 < *(uint32_t*)((uint8_t*)t0 - 0x8)) {
-            if ((uint64_t)a3 != (uint64_t)0) {
-                r1 = ((uint64_t (*)(uint64_t, uint8_t*))imp_strpbrk)((t0 + (uint64_t)a2), a3);
+        if (uiBegin < *(uint32_t*)((uint8_t*)t0 - 0x8)) {
+            if ((uint64_t)pcDelimiters != (uint64_t)0) {
+                r1 = ((uint64_t (*)(uint64_t, uint8_t*))imp_strpbrk)((t0 + (uint64_t)uiBegin), pcDelimiters);
                 t2 = imp_strpbrk;
                 if (r1 == (uint64_t)0) {
                     *(uint64_t*)(a1) = (uint64_t)0;
                     return a1;
                 } else {
-                    NiString_GetSubstring(self, a1, a2, ((uint32_t)r1 - *(uint32_t*)(self)));
+                    NiString_GetSubstring(self, a1, uiBegin, ((uint32_t)r1 - *(uint32_t*)(self)));
                     return a1;
                 }
             } else {

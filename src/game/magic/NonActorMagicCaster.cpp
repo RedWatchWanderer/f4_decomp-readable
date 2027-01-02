@@ -763,10 +763,10 @@ struct Obj {
     Vtbl* vtable;
 };
 
-extern "C" bool SpellRequiresUpdate(Obj* self)
+extern "C" bool SpellRequiresUpdate(Obj* arSpell)
 {
-    if (self->vtable->GetDelivery(self) == 2) {
-        if (self->vtable->GetCastingType(self) == 2) {
+    if (arSpell->vtable->GetDelivery(arSpell) == 2) {
+        if (arSpell->vtable->GetCastingType(arSpell) == 2) {
             return true;
         }
     }

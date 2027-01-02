@@ -74,8 +74,8 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-void NiStepBoolKey_RegisterSupportedFunctions(int a, int b) {
-    intptr_t idx = (intptr_t)a * 6 + b;
+void NiStepBoolKey_RegisterSupportedFunctions(int eContent, int eType) {
+    intptr_t idx = (intptr_t)eContent * 6 + eType;
     NiAnimationKey_ms_interps[idx] = (void*)&NiStepBoolKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
     NiAnimationKey_ms_equals[idx] = (void*)&NiStepBoolKey_Equal;
@@ -103,11 +103,11 @@ void NiStepBoolKey_Copy(Record* pkNewKey, const Record* pkOrigKey)
 
 // @f4 0x141c50250  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:65
 
-void NiStepBoolKey_DeleteArray(void* apArg1)
+void NiStepBoolKey_DeleteArray(void* pkKeyArray)
 {
-    if (apArg1 != 0)
+    if (pkKeyArray != 0)
     {
-        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
+        void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pkKeyArray) - 4);
         operator delete[](rbx);
     }
 }

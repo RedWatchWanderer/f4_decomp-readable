@@ -50,28 +50,28 @@ extern __declspec(thread) int32_t etMemContextS;
 void NiTimeController_CopyMembers(PhysicsConstraintState* source, PhysicsConstraintState* clone,
                    PhysicsCloneContext* context);
 
-void BSLagBoneController_CopyMembers(PhysicsConstraintState* source, PhysicsConstraintState* clone,
-                   PhysicsCloneContext* context)
+void BSLagBoneController_CopyMembers(PhysicsConstraintState* source, PhysicsConstraintState* pDest,
+                   PhysicsCloneContext* arCloneData)
 {
     AllocationContext allocationContext;
     allocationContext.Enter(0x74);
-    NiTimeController_CopyMembers(source, clone, context);
+    NiTimeController_CopyMembers(source, pDest, arCloneData);
 
-    clone->fLinVelocity = source->fLinVelocity;
+    pDest->fLinVelocity = source->fLinVelocity;
     float upperLimit = source->fRotVelocity;
     if (!(upperLimit < 1.57f))
     {
         upperLimit = 1.57f;
     }
-    clone->fRotVelocity = upperLimit;
-    clone->fMaxDistance = source->fMaxDistance;
-    clone->LocalPosition[0] = source->LocalPosition[0];
-    clone->LocalPosition[1] = source->LocalPosition[1];
-    clone->LocalPosition[2] = source->LocalPosition[2];
-    clone->LocalRotation[0] = source->LocalRotation[0];
-    clone->LocalRotation[1] = source->LocalRotation[1];
-    clone->LocalRotation[2] = source->LocalRotation[2];
-    clone->LocalRotation[3] = source->LocalRotation[3];
+    pDest->fRotVelocity = upperLimit;
+    pDest->fMaxDistance = source->fMaxDistance;
+    pDest->LocalPosition[0] = source->LocalPosition[0];
+    pDest->LocalPosition[1] = source->LocalPosition[1];
+    pDest->LocalPosition[2] = source->LocalPosition[2];
+    pDest->LocalRotation[0] = source->LocalRotation[0];
+    pDest->LocalRotation[1] = source->LocalRotation[1];
+    pDest->LocalRotation[2] = source->LocalRotation[2];
+    pDest->LocalRotation[3] = source->LocalRotation[3];
     source->m_fLastTime = -FLT_MAX;
 
     allocationContext.Leave();

@@ -607,10 +607,10 @@ void* BSResource_IEntryDB_SetRequestQueuedCB(void* apCB)
 extern __declspec(thread) void* IEntryDBThreadData_pOnWaitHandleCB;
 
 // src: reasoned; replaces the thread-local pointer and returns the previous one. Name unknown.
-void* BSResource_IEntryDB_SetThreadOnWaitHandleCB(void* value)
+void* BSResource_IEntryDB_SetThreadOnWaitHandleCB(void* apCB)
 {
     void* result = IEntryDBThreadData_pOnWaitHandleCB;
-    IEntryDBThreadData_pOnWaitHandleCB = value;
+    IEntryDBThreadData_pOnWaitHandleCB = apCB;
     return result;
 }
 
@@ -882,13 +882,13 @@ bool BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* callContext);
 bool BSResource_SDirectory2_Retrieve_ID_Stream(void* target, EntryBase* context, void* state);
 BSTSmartPointer* BSResource_SDirectory2_GetReader(void** callContext);
 
-int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* apNameText, Location* apSearchLocation, void* arspResult)
+int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* apEntry, void* apNameText, Location* apSearchLocation, void* arspResult)
 {
     int eresult = 1;
     void* callContext;
 
     BSTSmartPointer* lookup = BSResource_SDirectory2_GetReader(&callContext);
-    bool found = BSResource_SDirectory2_Retrieve_ID_Stream(lookup->pPtr, context, arspResult);
+    bool found = BSResource_SDirectory2_Retrieve_ID_Stream(lookup->pPtr, apEntry, arspResult);
     BSResource_SDirectory2_HandlePolicy_ReleaseReader(callContext);
 
     if (found)
@@ -904,7 +904,7 @@ int BSResource_EntryDBBaseUtil_GetOrCreateEntryStream(EntryBase* context, void* 
             eresult = 2;
     }
 
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&context->pStream, arspResult);
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&apEntry->pStream, arspResult);
     return eresult;
 }
 }   // namespace ns_BSResource_EntryDBBaseUtil_GetOrCreateEntryStream
@@ -1254,11 +1254,11 @@ ErrorCode EntryDBBaseUtil::RequestUserCreateAction(EntryBase* apEntry)
 extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(void* self);
 extern "C" void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* self, void* arg);
 
-extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointer(void* self, void* arg)
+extern "C" int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSTSmartPointer(void* apEntry, void* aStream)
 {
-    int eresult = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(self);
+    int eresult = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(apEntry);
     if (eresult == 1) {
-        BSTSmartPointer_operator_assign_BSResource_TESDataHandler(reinterpret_cast<uint8_t*>(self) + 0x10, arg);
+        BSTSmartPointer_operator_assign_BSResource_TESDataHandler(reinterpret_cast<uint8_t*>(apEntry) + 0x10, aStream);
     }
     return eresult;
 }
@@ -1664,12 +1664,12 @@ public:
     void* ptr3;
 };
 
-void* BSResourceEntryDB_lambda_11bd7638_ctor(void* rcx, void* rdx, void* r8, void* r9)
+void* BSResourceEntryDB_lambda_11bd7638_ctor(void* rcx, void* _Phead, void* _Pptail, void* _Uicount)
 {
     StandIn* obj = static_cast<StandIn*>(rcx);
-    obj->ptr1 = rdx;
-    obj->ptr2 = r8;
-    obj->ptr3 = r9;
+    obj->ptr1 = _Phead;
+    obj->ptr2 = _Pptail;
+    obj->ptr3 = _Uicount;
     return rcx;
 }
 

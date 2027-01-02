@@ -321,8 +321,6 @@ struct BSMultiStreamInstanceTriShape::InstanceGroup
 
 
 
-class NiCamera;
-
 
 // BSMultiStreamInstanceTriShape::bQueuedGroupAttach (src: PDB 1.10.155), read through its placeholder
 extern bool BSMultiStreamInstanceTriShape_bQueuedGroupAttach;

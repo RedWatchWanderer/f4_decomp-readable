@@ -158,14 +158,14 @@ void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
 void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
 void hclBoneSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_BITANGENT);
+	hclBufferUsageTracker_flagTrianglesRead(tracker, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(tracker, apThis->m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_BITANGENT);
 }
 
 // @f4 0x141eb6b80  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46

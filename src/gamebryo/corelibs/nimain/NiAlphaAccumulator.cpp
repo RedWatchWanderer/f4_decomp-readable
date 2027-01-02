@@ -27,12 +27,12 @@ struct Arg1
 
 void NiBackToFrontAccumulator_CopyMembers();
 
-void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* pkDest)
 {
 	NiBackToFrontAccumulator_CopyMembers();
-	apArg1->m_bObserveNoSortHint = apThis->m_bObserveNoSortHint;
+	pkDest->m_bObserveNoSortHint = apThis->m_bObserveNoSortHint;
 	unsigned char u512 = apThis->m_bSortByClosestPoint;
-	apArg1->m_bSortByClosestPoint = u512;
+	pkDest->m_bSortByClosestPoint = u512;
 }
 
 // @f4 0x141bcf8a0  gamebryo/corelibs/nimain/NiAlphaAccumulator.cpp:65

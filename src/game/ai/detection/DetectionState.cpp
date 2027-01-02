@@ -248,27 +248,27 @@ struct Params {
 	uint32_t unk50High : 25;
 };
 
-void DetectionState_Copy(Params* dest, const Params* source)
+void DetectionState_Copy(Params* dest, const Params* apState)
 {
-	if (!source)
+	if (!apState)
 		return;
-	dest->DetectionLevel = source->DetectionLevel;
-	dest->modeBits = source->modeBits;
-	dest->flagBit2 = (uint8_t)source->flagBit2;
-	dest->flagBit3 = (uint8_t)source->flagBit3;
-	dest->levelBits = source->levelBits;
-	dest->fLast360LOSTimeStamp = source->fLast360LOSTimeStamp;
-	dest->Last360LOSLocation_x = source->Last360LOSLocation_x;
-	dest->Last360LOSLocation_y = source->Last360LOSLocation_y;
-	dest->Last360LOSLocation_z = source->Last360LOSLocation_z;
-	dest->LastVisibleLocation_x = source->LastVisibleLocation_x;
-	dest->LastVisibleLocation_y = source->LastVisibleLocation_y;
-	dest->LastVisibleLocation_z = source->LastVisibleLocation_z;
-	dest->fLastDetectedTimeStamp = source->fLastDetectedTimeStamp;
-	dest->LastDetectedLocation_x = source->LastDetectedLocation_x;
-	dest->LastDetectedLocation_y = source->LastDetectedLocation_y;
-	dest->LastDetectedLocation_z = source->LastDetectedLocation_z;
-	dest->fDetectionRunTimeStamp = source->fDetectionRunTimeStamp;
+	dest->DetectionLevel = apState->DetectionLevel;
+	dest->modeBits = apState->modeBits;
+	dest->flagBit2 = (uint8_t)apState->flagBit2;
+	dest->flagBit3 = (uint8_t)apState->flagBit3;
+	dest->levelBits = apState->levelBits;
+	dest->fLast360LOSTimeStamp = apState->fLast360LOSTimeStamp;
+	dest->Last360LOSLocation_x = apState->Last360LOSLocation_x;
+	dest->Last360LOSLocation_y = apState->Last360LOSLocation_y;
+	dest->Last360LOSLocation_z = apState->Last360LOSLocation_z;
+	dest->LastVisibleLocation_x = apState->LastVisibleLocation_x;
+	dest->LastVisibleLocation_y = apState->LastVisibleLocation_y;
+	dest->LastVisibleLocation_z = apState->LastVisibleLocation_z;
+	dest->fLastDetectedTimeStamp = apState->fLastDetectedTimeStamp;
+	dest->LastDetectedLocation_x = apState->LastDetectedLocation_x;
+	dest->LastDetectedLocation_y = apState->LastDetectedLocation_y;
+	dest->LastDetectedLocation_z = apState->LastDetectedLocation_z;
+	dest->fDetectionRunTimeStamp = apState->fDetectionRunTimeStamp;
 }
 
 // @f4 0x140f621f0  game/ai/detection/DetectionState.cpp:103

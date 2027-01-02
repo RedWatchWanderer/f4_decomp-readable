@@ -2570,7 +2570,7 @@ struct TESTopic_InfoTree
 };
 
 // src: reasoned - reads the second 16-bit field after the leading entry.
-unsigned short GetEntrySecondValue(const TESTopic_InfoTree* entries, unsigned short ausNode)
+unsigned short TESTopic_InfoTree_QFirstChild(const TESTopic_InfoTree* entries, unsigned short ausNode)
 {
     return entries[static_cast<unsigned __int64>(ausNode) + 1].Roots_usRight;
 }
@@ -3260,12 +3260,12 @@ void atexit_TESTopic_AllTopicInSceneMap() { BSTScatterTableBase_dtor_TESTopic_BG
 }   // namespace ns_atexit_TESTopic_AllTopicInSceneMap
 
 // @f4 0x142b6f970
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

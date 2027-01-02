@@ -523,12 +523,12 @@ extern void* hkbStringEventPayload_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
 
-void finishLoadedObjecthkbStringEventPayload(void* self)
+void finishLoadedObjecthkbStringEventPayload(void* p)
 {
-    if (self != 0)
+    if (p != 0)
     {
-        *(void**)self = &hkbStringEventPayload_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x10);
+        *(void**)p = &hkbStringEventPayload_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)p + 0x10);
     }
 }
 

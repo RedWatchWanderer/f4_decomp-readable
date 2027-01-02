@@ -316,10 +316,10 @@ struct StrokeVertex
 
 // Scaleform_Render_StrokeVertex_ctor: store two supplied floats and clear the trailing int,
 // returning the same object pointer.
-Scaleform::Render::StrokeVertex* Scaleform_Render_StrokeVertex_ctor(Scaleform::Render::StrokeVertex* self, float a, float b)
+Scaleform::Render::StrokeVertex* Scaleform_Render_StrokeVertex_ctor(Scaleform::Render::StrokeVertex* self, float x_, float y_)
 {
-    self->x = a;
-    self->y = b;
+    self->x = x_;
+    self->y = y_;
     self->dist = 0;
     return self;
 }
@@ -516,12 +516,12 @@ void** Scaleform_Render_Stroker_scalar_deleting_dtor(void** apThis, unsigned int
 // @f4 0x142385ec0  Scaleform/render/Render_Stroker.cpp:580
 struct Grad {
     void Scaleform_Render_StrokeSorter_AddVertexNV(float x, float y, int mode);
-    void Scaleform_Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2);
+    void Scaleform_Render_StrokeSorter_AddCubic(float x2, float y2, float x3, float y3, float x4, float y4);
 };
-void Grad::Scaleform_Render_StrokeSorter_AddCubic(float self, float y0, float x1, float y1, float y3, float y2) {
-    Scaleform_Render_StrokeSorter_AddVertexNV(self, y0, 3);
-    Scaleform_Render_StrokeSorter_AddVertexNV(x1, y1, 3);
-    Scaleform_Render_StrokeSorter_AddVertexNV(y3, y2, 3);
+void Grad::Scaleform_Render_StrokeSorter_AddCubic(float x2, float y2, float x3, float y3, float x4, float y4) {
+    Scaleform_Render_StrokeSorter_AddVertexNV(x2, y2, 3);
+    Scaleform_Render_StrokeSorter_AddVertexNV(x3, y3, 3);
+    Scaleform_Render_StrokeSorter_AddVertexNV(x4, y4, 3);
 }
 
 // @f4 0x142385f20  Scaleform/render/Render_Stroker.cpp:710
@@ -2399,9 +2399,9 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Scaleform_Rende
 
 // @f4 0x142387db0  Scaleform/render/Render_Stroker.cpp:92
 // src: PDB 1.10.155 name Scaleform::Render::Stroker::SetToleranceParam; description (ours): copies the observed fields in order.
-void Scaleform_Render_Stroker_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
-    dest[19] = src[1];
-    dest[20] = src[3];
+void Scaleform_Render_Stroker_SetToleranceParam(uint32_t* dest, const uint32_t* param) {
+    dest[19] = param[1];
+    dest[20] = param[3];
 }
 
 // @f4 0x142387dc0  Scaleform/render/Render_Stroker.cpp:728

@@ -1957,9 +1957,9 @@ void hknpInternalMotionUtil::_integrateMotionTransform<1>(
 
 
 // src: PC_PDB_2019 0x141753b90
-void hkMxQuaternionf_Implementation_setMulQH_1(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1>& p, const hkMxQuaternionf<1>& q)
+void hkMxQuaternionf_Implementation_setMulQH_1(hkMxQuaternionf<1>* v, const hkMxQuaternionf<1>& p, const hkMxQuaternionf<1>& q)
 {
-    self->setMulQ(p, q);
+    v->setMulQ(p, q);
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("g_vectorfConstants")

@@ -118,9 +118,9 @@ public:
 };
 
 // src: reasoned; allocates the size with 8-byte alignment through vtable slot 4. Name unknown.
-void* ZeroOverheadHeap_Allocate(Heap_141b1ab10* heap, unsigned long long size)
+void* ZeroOverheadHeap_Allocate(Heap_141b1ab10* heap, unsigned long long aiSize)
 {
-    return heap->AllocateAlignImpl(size, 8);
+    return heap->AllocateAlignImpl(aiSize, 8);
 }
 
 // @f4 0x141b1ab30  bscore/ZeroOverheadHeap.cpp:94
@@ -150,9 +150,9 @@ bool ZeroOverheadHeap_PointerInHeap(const Block_141b1ab40* block, const char* ap
 // block: the 64-bit value in the header just before the block is the end of
 // the block, so the size is that value minus the block pointer. The first
 // parameter is unused.
-int64_t ZeroOverheadHeap_Size(void*, int64_t* p)
+int64_t ZeroOverheadHeap_Size(void*, int64_t* apMem)
 {
-    return *(p - 1) - (int64_t)p;
+    return *(apMem - 1) - (int64_t)apMem;
 }
 
 // @f4 0x141b1ab80  bscore/ZeroOverheadHeap.cpp:154

@@ -83,10 +83,10 @@
 #include "BSTCreateFactory.h"
 
 // @f4 0x14070ecc0  bsmain/BSModelDB.h:365
-uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
-                        uint64_t second) {
-  destination[0] = first;
-  destination[1] = second;
+uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t _ArHandle,
+                        uint64_t _Pres) {
+  destination[0] = _ArHandle;
+  destination[1] = _Pres;
   return destination;
 }
 
@@ -100,25 +100,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureUseWeapon_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x14070ed20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureUseWeapon_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureUseWeapon_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -215,9 +215,9 @@ extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureUseWeapon_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessContext* arg)
+extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessContext* arContext)
 {
-    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arg->rParams);
+    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     Actor* ractor = vtable->rProcessingActor;
     if (ractor->pCurrentProcess == nullptr) {
         return;
@@ -230,10 +230,10 @@ extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessCont
         if (result > 3) {
             return;
         }
-        BGSProcedureUseWeapon_ProcessLow(self, arg);
+        BGSProcedureUseWeapon_ProcessLow(self, arContext);
         return;
     }
-    BGSProcedureUseWeapon_ProcessHigh(self, arg);
+    BGSProcedureUseWeapon_ProcessHigh(self, arContext);
 }
 
 // @f4 0x14070f1d0  shared/ai/BGSProcedureUseWeapon.cpp:222
@@ -2360,8 +2360,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list,
 
 // @f4 0x140712f00  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3d582481 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140712f00
+// src: public symbol name, PC_PDB_2019 0x140712f00
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -2448,9 +2448,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1 {
 int AIProcess_ForEachEquippedItem_lambda_3d582481(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_3d582481(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1
@@ -2501,7 +2501,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BGSProcedureUseWeapon;
@@ -3368,9 +3368,9 @@ struct Entry18b
 };
 extern Entry18b kProcedureUseWeaponParamTypes_0_bRequired[];
 
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(void* apThis, unsigned int auiIndex)
+unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(void* apThis, unsigned int iparamIndex)
 {
-	return kProcedureUseWeaponParamTypes_0_bRequired[auiIndex].ucValue;
+	return kProcedureUseWeaponParamTypes_0_bRequired[iparamIndex].ucValue;
 }
 
 // @f4 0x140713d00  bscore/BSTArray.inl:1486
@@ -4206,12 +4206,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon
 
 // @f4 0x142bbc210
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

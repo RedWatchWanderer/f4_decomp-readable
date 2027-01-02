@@ -14,9 +14,9 @@ struct Holder {
 };
 
 // Reports entry 123 as "Shout".  src: STRING "Shout"
-void GameScript_BindTESShoutTypeToScript(Holder* holder)
+void GameScript_BindTESShoutTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(123, "Shout");
+    apVM->pPtr->RegisterObjectType(123, "Shout");
 }
 
 // @f4 0x142adcdb0  bsscript/bsscriptconstants.h:46

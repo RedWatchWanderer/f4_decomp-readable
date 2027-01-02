@@ -726,16 +726,16 @@ struct NiTransformInterpolator {
     uint32_t m_kTransformValue_m_kRotate_m_fZ;      // 0x30
     uint32_t m_kTransformValue_m_fScale;  // 0x34
     NiTransformData* m_spData;    // 0x38
-    void SetPoseRotate(const uint32_t* words);
+    void SetPoseRotate(const uint32_t* kRotate);
 };
 
 // Copies the four words and refreshes the target when one is set.  src: PDB 1.10.155 (name)
-void NiTransformInterpolator::SetPoseRotate(const uint32_t* words)
+void NiTransformInterpolator::SetPoseRotate(const uint32_t* kRotate)
 {
-    m_kTransformValue_m_kRotate_m_fW = words[0];
-    m_kTransformValue_m_kRotate_m_fX = words[1];
-    m_kTransformValue_m_kRotate_m_fY = words[2];
-    m_kTransformValue_m_kRotate_m_fZ = words[3];
+    m_kTransformValue_m_kRotate_m_fW = kRotate[0];
+    m_kTransformValue_m_kRotate_m_fX = kRotate[1];
+    m_kTransformValue_m_kRotate_m_fY = kRotate[2];
+    m_kTransformValue_m_kRotate_m_fZ = kRotate[3];
 
     if (m_spData != NULL)
         NiTransformData_ReplaceRotAnim(m_spData, NULL, 0, NiAnimationKey::NOINTERP);

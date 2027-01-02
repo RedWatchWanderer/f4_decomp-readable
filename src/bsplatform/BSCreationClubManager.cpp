@@ -7764,17 +7764,17 @@ bool bnet_impl_OnAssertFail(const char* a_expression, const char* a_message, con
 
 struct bnet_UniquePtr
 {
-    bnet_UniquePtr* bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter);
+    bnet_UniquePtr* bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* ptr, void* deleter);
 
     void* m_ptr;
     void* m_deleter;
 };
 
-bnet_UniquePtr* bnet_UniquePtr::bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter)
+bnet_UniquePtr* bnet_UniquePtr::bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* ptr, void* deleter)
 {
-    m_ptr = a_ptr;
-    m_deleter = a_deleter;
-    if (a_ptr && !a_deleter &&
+    m_ptr = ptr;
+    m_deleter = deleter;
+    if (ptr && !deleter &&
         bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer",
                       "g:\\_f4\\code\\gamesln\\sdk\\bethesdanet\\bnet-sdk-cpp\\include\\impl/memory/UniquePtrFactory.h",
                       0x5a)) {
@@ -9819,7 +9819,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_4af6dde3(void** self, uint32_t f
 
 // @f4 0x1425d50a0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_5168267b {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_20[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -9829,7 +9829,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_5168267b(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_5168267b(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_20;
@@ -9900,7 +9900,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_72b2a867(void** self, uint32_t f
 
 // @f4 0x1425d51e0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_7f629fda {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -9910,7 +9910,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_7f629fda(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_7f629fda(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_11;
@@ -10038,7 +10038,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_d0a2a575(void** self, uint32_t f
 
 // @f4 0x1425d5410
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_e3889e3f {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_19[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -10048,7 +10048,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_e3889e3f(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_e3889e3f(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_19;

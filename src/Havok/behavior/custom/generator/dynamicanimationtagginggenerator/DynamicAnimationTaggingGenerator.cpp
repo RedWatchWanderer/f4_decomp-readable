@@ -76,7 +76,9 @@ class DynamicAnimationTaggingGenerator : public hkbGenerator {
 public:
     DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag);
     virtual void taggingVirtual();
-    hkbGeneratorSyncInfo* m_pDefaultGenerator;
+    hkbGeneratorSyncInfo* m_syncInfo;
+    unsigned char m_pad80[0x10];
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag aFlag)

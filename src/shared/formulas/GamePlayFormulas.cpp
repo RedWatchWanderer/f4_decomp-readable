@@ -95,7 +95,7 @@ extern bool nsCalculateItemValue_bSellingItem;
 
 namespace GamePlayFormulas {
 // src: PC_PDB_2019 0x1406649f0
-float CalculateItemValue(float value, float valueModifier) {
+float CalculateItemValue(float afBaseValue, float afItemHealth) {
     float minimum;
     float fhealthRange;
     if (ExtraHealth_HealthPrefixData && ExtraHealth_HealthPrefixData_5_pHealthGS) {
@@ -114,12 +114,12 @@ float CalculateItemValue(float value, float valueModifier) {
         TESObjectREFR* player = pPlayer;
         const ActorValueInfo& actorValue = *BSTSingletonImplicit<ActorValue>::QInstance().barterActorValue;
         const float playerValue = player->GetActorValue(actorValue);
-        value = AiFormulas::GetBarterValue(value, playerValue, nsCalculateItemValue_bSellingItem, merchant.ptr);
+        afBaseValue = AiFormulas::GetBarterValue(afBaseValue, playerValue, nsCalculateItemValue_bSellingItem, merchant.ptr);
     }
     if (fhealthMax > 1.0f) {
-        value *= (valueModifier - 1.0f) / (fhealthMax - 1.0f) + 1.0f;
+        afBaseValue *= (afItemHealth - 1.0f) / (fhealthMax - 1.0f) + 1.0f;
     }
-    return value;
+    return afBaseValue;
 }
 }
 

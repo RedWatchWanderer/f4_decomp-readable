@@ -126,49 +126,49 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame(void* unuse
 // @f4 0x14087b3b0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorAnimate_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorAnimate_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorAnimate_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b3d0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorBackoff_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorBackoff_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorBackoff_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b3f0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorChargePast_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorChargePast_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorChargePast_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b410  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorCircle_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircle_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorCircle_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorCircle_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b430  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorFallback_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallback_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorFallback_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorFallback_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b450  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorFlipDynamicObject_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFlipDynamicObject(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFlipDynamicObject(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorFlipDynamicObject_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorFlipDynamicObject_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b470  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -180,17 +180,17 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceFail_SaveGame()
 // @f4 0x14087b480  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorIdle_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIdle_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorIdle_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorIdle_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b4a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void CombatBehaviorRepeat_SaveGame(void* apA, void* apB);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_SaveGame(void* apUnused, CombatBehaviorThread* apThis, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRepeat_SaveGame(void* apUnused, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	CombatBehaviorRepeat_SaveGame(reinterpret_cast<char*>(apThis->Stack.pBuffer) + apThis->uiStackPosition, apArg);
+	CombatBehaviorRepeat_SaveGame(reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14087b4c0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -973,7 +973,7 @@ struct Tree {
     }
 };
 
-bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(Tree* tree, const TreeKey& key, const uint64_t& value) {
+bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement_2(Tree* tree, const TreeKey& arKey, const uint64_t& arValue) {
     if (tree->pRoot == 0) {
         TreeNode* first = tree->AllocNode();
         first->uiUsedEntries = 0;
@@ -985,7 +985,7 @@ bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_CombatNavmeshSearchNode_CombatBeh
     uint32_t splitNeeded = 0;
     uint8_t found;
     TreePosition position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement(tree, oldRoot, splitNeeded, split, key, value, position, false);
+    bool inserted = BSTBTreePolicy_InsertEntry_uint64_AStarNode_CombatNavmeshSearchNode_CombatBehaviorChargingMovement(tree, oldRoot, splitNeeded, split, arKey, arValue, position, false);
     if (splitNeeded) {
         TreeNode* newRoot = tree->AllocNode();
         newRoot->uiUsedEntries = 1;
@@ -1016,16 +1016,16 @@ static inline Cache* CacheOf(Engine* self)
     return *(Cache**)((uint8_t*)self + 0x3018);
 }
 
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(Engine* self, const uint32_t* id, void* extra)
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(Engine* self, const uint32_t* aKey, void* aValue)
 {
     uint8_t result;
     uint32_t scratch;
-    BSCRC32_GenerateCRC_2(&scratch, *id, 0);
+    BSCRC32_GenerateCRC_2(&scratch, *aKey, 0);
     uint32_t key = scratch;
-    if (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, CacheOf(self), key, id, extra, &result)) {
+    if (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, CacheOf(self), key, aKey, aValue, &result)) {
         do {
             BSTScatterTableBase_Rehash_CombatObjectBase_512(self);
-        } while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, CacheOf(self), key, id, extra, &result));
+        } while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(self, CacheOf(self), key, aKey, aValue, &result));
     }
 }
 
@@ -1154,7 +1154,7 @@ void CombatBehaviorContextChargingMovement::SetTimeUntilChargeRoarAllowed(float 
 // @f4 0x14087e190  bscore/bstbtree.h:883
 // Opens a gap at index first in two parallel arrays by shifting [first, last) up one slot.
 
-void BSTBTreePolicy_ShiftRight_CombatNavmeshSearchNode(void* owner, unsigned int first, unsigned int last)
+void BSTBTreePolicy_ShiftRight_CombatNavmeshSearchNode(void* apNode, unsigned int auiStart, unsigned int auiEnd)
 {
     struct SlotEntry
     {
@@ -1168,11 +1168,11 @@ void BSTBTreePolicy_ShiftRight_CombatNavmeshSearchNode(void* owner, unsigned int
         void* refs[84];
     };
 
-    SlotTable* table = static_cast<SlotTable*>(owner);
-    unsigned int count = last - first;
+    SlotTable* table = static_cast<SlotTable*>(apNode);
+    unsigned int count = auiEnd - auiStart;
     if (count != 0) {
-        memmove_s(table->entries + first + 1, count * sizeof(SlotEntry), table->entries + first, count * sizeof(SlotEntry));
-        memmove_s(table->refs + first + 1, count * sizeof(void*), table->refs + first, count * sizeof(void*));
+        memmove_s(table->entries + auiStart + 1, count * sizeof(SlotEntry), table->entries + auiStart, count * sizeof(SlotEntry));
+        memmove_s(table->refs + auiStart + 1, count * sizeof(void*), table->refs + auiStart, count * sizeof(void*));
     }
 }
 
@@ -1758,9 +1758,9 @@ void FallbackSelector::CombatBehaviorTreeNodeObjectBase_Update_CombatBehaviorFal
 // @f4 0x14087f220  game/ai/combat/CombatBehaviorTreeNode.inl:38
 void CombatBehaviorAOEAttack_Update(unsigned char* apData);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update(void* apUnused, unsigned char** appBase)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update(void* apUnused, unsigned char** apThread)
 {
-	CombatBehaviorAOEAttack_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
+	CombatBehaviorAOEAttack_Update(*apThread + ((fields::CombatBehaviorThread *)apThread)->uiStackPosition);
 }
 
 // @f4 0x14087f230  game/ai/combat/CombatBehaviorTreeNode.inl:38
@@ -1776,9 +1776,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update(void* apUnuse
 // @f4 0x14087f240  game/ai/combat/CombatBehaviorTreeNode.inl:38
 void CombatBehaviorAnimate_Update(unsigned char* apData);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Update(void* apUnused, unsigned char** appBase)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Update(void* apUnused, unsigned char** apThread)
 {
-	CombatBehaviorAnimate_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
+	CombatBehaviorAnimate_Update(*apThread + ((fields::CombatBehaviorThread *)apThread)->uiStackPosition);
 }
 
 // @f4 0x14087f250  game/ai/combat/CombatBehaviorTreeNode.inl:38
@@ -1802,9 +1802,9 @@ void BehaviorTreeNode::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBackoff_Up
 // @f4 0x14087f260  game/ai/combat/CombatBehaviorTreeNode.inl:38
 void CombatBehaviorChargePast_Update(unsigned char* apData);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Update(void* apUnused, unsigned char** appBase)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Update(void* apUnused, unsigned char** apThread)
 {
-	CombatBehaviorChargePast_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
+	CombatBehaviorChargePast_Update(*apThread + ((fields::CombatBehaviorThread *)apThread)->uiStackPosition);
 }
 
 // @f4 0x14087f270  game/ai/combat/CombatBehaviorTreeNode.inl:38
@@ -3047,12 +3047,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorChargingMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorChargingMovement
 
 // @f4 0x142bc4d10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

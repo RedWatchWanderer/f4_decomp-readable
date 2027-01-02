@@ -490,7 +490,7 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* tab
 
 // @f4 0x140821f10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f {
-// addr: 0x141c9e280
+// addr: 0x140821f10
 // src: reasoned name
 
 extern "C" {
@@ -716,10 +716,10 @@ public:
 
 // src: reasoned name (one instance of a release template; the first parameter is the unused owner). Drops one
 // reference and deletes the object at zero.
-void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, CountedAt30* object)
+void NiPointer_SimpleAnimationGraphManagerLoadingTask_Release(void* owner, CountedAt30* apObject)
 {
-    if (object && _InterlockedDecrement(&object->iRefCount) == 0) {
-        delete object;
+    if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0) {
+        delete apObject;
     }
 }
 

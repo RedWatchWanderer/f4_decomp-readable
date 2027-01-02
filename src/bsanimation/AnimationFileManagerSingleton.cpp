@@ -1110,8 +1110,8 @@ struct LinkEntryArray {
 };
 
 // Refreshes every entry's link.
-void PrepareToSendEvents(LinkEntryArray* array) {
-    for (ArrayIterator<LinkEntry> it = array->begin(), end = array->end(); it != end; ++it) {
+void PrepareToSendEvents(LinkEntryArray* arSendEventA) {
+    for (ArrayIterator<LinkEntry> it = arSendEventA->begin(), end = arSendEventA->end(); it != end; ++it) {
         AddLoadedIdle(&it->owner, &it->link, it->data);
     }
 }

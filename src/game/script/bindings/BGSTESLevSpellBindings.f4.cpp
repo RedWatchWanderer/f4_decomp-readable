@@ -72,15 +72,15 @@ struct VMHolder {
 
 // Registers TESLevSpell native functions with the Papyrus virtual machine.
 // src: PC_PDB_2019 0x1413f3780
-void BindTESLevSpellToScript(VMHolder* holder) {
+void BindTESLevSpellToScript(VMHolder* apVM) {
     AutoTag guard(0x17);
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_ctor(obj0, "AddForm", "LeveledSpell", &GameScript_mem_LeveledSpell_AddForm, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_ctor(obj0, "AddForm", "LeveledSpell", &GameScript_mem_LeveledSpell_AddForm, apVM));
     } else {
         obj0 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj0);
+    apVM->pPtr->BindNativeMethod(obj0);
     NativeFn* obj1 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj1) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, "Revert", "LeveledSpell", false, 0);
@@ -95,7 +95,7 @@ void BindTESLevSpellToScript(VMHolder* holder) {
     } else {
         obj1 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj1);
+    apVM->pPtr->BindNativeMethod(obj1);
 }
 
 // @f4 0x1413f3980  bsscript/bsscriptnativefunctionimpl.inl:56

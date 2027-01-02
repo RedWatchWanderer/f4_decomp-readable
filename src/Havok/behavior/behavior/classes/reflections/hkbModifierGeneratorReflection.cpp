@@ -9,10 +9,10 @@
 
 void hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbModifierGenerator(void* apThis)
+void finishLoadedObjecthkbModifierGenerator(void* p)
 {
-	if (apThis)
-		hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbModifierGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5760  Havok/behavior/behavior/classes/reflections/hkbModifierGeneratorReflection.cpp:76

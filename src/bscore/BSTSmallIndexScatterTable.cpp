@@ -11,15 +11,15 @@
 
 // @f4 0x141b16950  bscore/BSTSmallIndexScatterTable.cpp:79
 // Rounds value up to the next power of two (a power of two is returned unchanged).  src: reasoned name
-unsigned int RoundUpToPowerOfTwo(unsigned int value)
+unsigned int RoundUpToPowerOfTwo(unsigned int auiSize)
 {
-    --value;
-    value |= value >> 1;
-    value |= value >> 2;
-    value |= value >> 4;
-    value |= value >> 8;
-    value |= value >> 16;
-    return value + 1;
+    --auiSize;
+    auiSize |= auiSize >> 1;
+    auiSize |= auiSize >> 2;
+    auiSize |= auiSize >> 4;
+    auiSize |= auiSize >> 8;
+    auiSize |= auiSize >> 16;
+    return auiSize + 1;
 }
 
 // @f4 0x141b16980  bscore/BSTSmallIndexScatterTable.cpp:25

@@ -147,7 +147,7 @@ public:
 namespace MovementUtils
 {
 void WrapEulerAngleVector(NiPoint3A& arAngles);
-void ComputeRotationFromEulerAngles(float afX, float afY, float afZ, NiMatrix3& arRotation);
+void ComputeRotationFromEulerAngles(float afZAngle, float afXAngle, float afYAngle, NiMatrix3& arOutRotation);
 }
 
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity

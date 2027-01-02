@@ -133,17 +133,17 @@ struct Iterator
 	void* pQueue;       // 00
 	unsigned int QueuePos;  // 08
 
-	void Scaleform_Render_RenderQueue_Iterator_operator_assign(const Iterator& a_other);
+	void Scaleform_Render_RenderQueue_Iterator_operator_assign(const Iterator& src);
 };
 };
 }
 }
 
 // Copies the pointer and the value from another record.
-void Scaleform::Render::RenderQueue::Iterator::Scaleform_Render_RenderQueue_Iterator_operator_assign(const Scaleform::Render::RenderQueue::Iterator& a_other)
+void Scaleform::Render::RenderQueue::Iterator::Scaleform_Render_RenderQueue_Iterator_operator_assign(const Scaleform::Render::RenderQueue::Iterator& src)
 {
-	pQueue = a_other.pQueue;
-	QueuePos = a_other.QueuePos;
+	pQueue = src.pQueue;
+	QueuePos = src.QueuePos;
 }
 
 // @f4 0x14232f840  Scaleform/render/Render_Queue.h:111

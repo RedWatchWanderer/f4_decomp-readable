@@ -101,8 +101,8 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-PipboyDataGroup::PipboyDataGroup(PipboyThrottleManager& throttleManager, PipboyValue& value)
-    : rThrottleManager(&throttleManager), rRootValue(&value)
+PipboyDataGroup::PipboyDataGroup(PipboyThrottleManager& arThrottleManager, PipboyValue& arRootValue)
+    : rThrottleManager(&arThrottleManager), rRootValue(&arRootValue)
 {
 }
 }   // namespace ns_PipboyDataGroup_ctor
@@ -193,11 +193,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<PipboyValueChangedEvent>*,BSTEventSink<PipboyValueChangedEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

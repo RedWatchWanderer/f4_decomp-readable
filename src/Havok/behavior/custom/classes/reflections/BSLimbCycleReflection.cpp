@@ -7,10 +7,10 @@
 
 void BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSLimbCycleModifier(void* apThis)
+void finishLoadedObjectBSLimbCycleModifier(void* p)
 {
-	if (apThis)
-		BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1740  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:127

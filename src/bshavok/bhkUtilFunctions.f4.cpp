@@ -1767,14 +1767,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const MaterialData* key, const uint16_t* value);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const MaterialData* aKey, const uint16_t* aValue);
 };
 
 // src: PC_PDB_2019 0x141d91270
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const MaterialData* aKey, const uint16_t* aValue) {
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const MaterialData* aKey, const uint16_t* aValue) {
     bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
@@ -1790,11 +1790,11 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Mat
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-                    ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) ScatterEntry(*aKey, *aValue, phead->pNext);
                         phead->pNext = freeEntry;

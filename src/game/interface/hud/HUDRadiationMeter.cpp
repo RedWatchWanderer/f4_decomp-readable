@@ -275,11 +275,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 void* BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, aArg1);
     }
 }
 
@@ -1654,42 +1654,42 @@ struct StaticString {
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
-    bool Set(const char* src, size_t maxLen);
+    bool Set(const char* apString, size_t auiMaxLen);
 };
 
 
-bool StaticString::Set(const char* src, size_t maxLen) {
-    size_t slen = src ? strlen(src) : 0;
-    if (!maxLen) {
-        maxLen = slen + 1;
+bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+    size_t slen = apString ? strlen(apString) : 0;
+    if (!auiMaxLen) {
+        auiMaxLen = slen + 1;
     } else {
-        ++maxLen;
+        ++auiMaxLen;
     }
-    if (maxLen > sMaxLen) {
+    if (auiMaxLen > sMaxLen) {
         pString = pMemberString;
         sMaxLen = 0x10;
-        if (maxLen > 0x10) {
-            maxLen = 0x10;
+        if (auiMaxLen > 0x10) {
+            auiMaxLen = 0x10;
         }
     }
-    if (maxLen <= slen) {
-        slen = maxLen - 1;
+    if (auiMaxLen <= slen) {
+        slen = auiMaxLen - 1;
     }
     if (pString) {
-        if (src) {
+        if (apString) {
             if (sMaxLen >= 1) {
                 size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
-                if (src + slen > pString && pString + copyCap > src) {
-                    memmove_s(pString, copyCap, src, slen);
+                if (apString + slen > pString && pString + copyCap > apString) {
+                    memmove_s(pString, copyCap, apString, slen);
                 } else {
-                    memcpy_s(pString, copyCap, src, slen);
+                    memcpy_s(pString, copyCap, apString, slen);
                 }
                 pString[slen] = '\0';
                 sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
                 sLen = 0;
             }
-        } else if (maxLen) {
+        } else if (auiMaxLen) {
             *pString = '\0';
             sLen = 0;
         } else {
@@ -1767,12 +1767,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDRadiationMeter()
 }
 
 // @f4 0x142bcac40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -185,9 +185,9 @@ hkResult saveCstring(const char* dataIn, int klassMemOffset, int extrasStart, hk
 }   // namespace ns_saveCstring
 
 // @f4 0x1419cb600  Havok/common/serialize/copier/hkObjectCopier.cpp:35
-int min2_int(int apArg1, int apArg2)
+int min2_int(int a, int b)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (a < b ? a : b);
 }
 
 // @f4 0x1419cb610  Havok/common/base/container/array/hkarray.h:308
@@ -284,14 +284,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkObjectCopier_operator_delete(GameObject* object, uint64_t index)
+void hkObjectCopier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419cb880
@@ -333,14 +333,14 @@ struct Buffer {
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_RelArrayFixup_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
+void hkArrayBase_RelArrayFixup_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* alloc)
 {
     buffer->m_size = 0;
     int32_t count = buffer->m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->bufFree(buffer->m_data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
     int32_t* countSlot = &buffer->m_capacityAndFlags;
     void** dataSlot = &buffer->m_data;
@@ -628,26 +628,26 @@ struct hkRelocationInfo
     uint32_t unk24;
     uint32_t m_finish_m_size;
     uint32_t m_finish_m_capacityAndFlags;
-    void addFinish(int first, uint64_t second);
+    void addFinish(int fromOffset, uint64_t klassName);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,ElementArray*,uint32_t);
 
-void hkRelocationInfo::addFinish(int first, uint64_t second)
+void hkRelocationInfo::addFinish(int fromOffset, uint64_t klassName)
 {
     uint32_t capacity = m_finish_m_capacityAndFlags;
     PairArray* array = (PairArray*)&unk20;
 
     FirstValue key;
-    key.low = first;
+    key.low = fromOffset;
 
     if (array->size == (int32_t)(capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ElementArray*)array, 0x10);
 
     PairEntry* entry = array->data + array->size;
     entry->first = key.full;
-    entry->second = second;
+    entry->second = klassName;
     ++array->size;
 }
 
@@ -781,9 +781,9 @@ void hkArray_RelArrayFixup_hkContainerTempAllocator_clearAndDeallocate(hkArrayBa
 
 // @f4 0x1419cbc20  Havok/common/serialize/copier/hkObjectCopier.h:79
 // src: PC_PDB_2019 0x1419cbc20  virtual hkClass const* hkObjectCopier::lookupClass(hkClass const& klass)
-void* hkObjectCopier_lookupClass(unsigned __int64 size, void* p)
+void* hkObjectCopier_lookupClass(unsigned __int64 size, void* klass)
 {
-    return p;
+    return klass;
 }
 
 // @f4 0x1419cbc30  Havok/common/base/container/array/hkarray.h:345
@@ -935,7 +935,7 @@ template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
-    void pushBack(const T& t);
+    void pushBack(const T& e);
     void clearAndDeallocate();
     T* expandBy(int n);
 };
@@ -980,9 +980,9 @@ public:
 
 // src: PC_PDB_2019 0x1419cbc30
 template <>
-void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Finish const& t)
+void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Finish const& e)
 {
-    this->_pushBack(hkContainerHeapAllocator::get(), t);
+    this->_pushBack(hkContainerHeapAllocator::get(), e);
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_pushBack
 
@@ -1135,7 +1135,7 @@ template <class T, class Allocator>
 class hkArray : public hkArrayBase<T>
 {
 public:
-    void pushBack(const T& t);
+    void pushBack(const T& e);
     void clearAndDeallocate();
     T* expandBy(int n);
 };
@@ -1182,9 +1182,9 @@ public:
 
 // src: PC_PDB_2019 0x1419cbc90
 template <>
-void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Global const& t)
+void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Global const& e)
 {
-    this->_pushBack(hkContainerHeapAllocator::get(), t);
+    this->_pushBack(hkContainerHeapAllocator::get(), e);
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_pushBack
 

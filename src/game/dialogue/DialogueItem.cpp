@@ -478,16 +478,16 @@ struct SearchArray
     uint32_t CurrentResponse;
 };
 
-void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
+void DialogueItem_SetCurrentResponse(SearchArray* array, void* apDialogueResponse)
 {
-    if (target != 0)
+    if (apDialogueResponse != 0)
     {
         uint32_t count = array->lResponses_iSize;
         unsigned int index = 0xFFFFFFFF;
         uint32_t i = 0;
         for (; i < count && index == 0xFFFFFFFF; ++i)
         {
-            if (array->lResponses_pBuffer[i] == target)
+            if (array->lResponses_pBuffer[i] == apDialogueResponse)
                 index = i;
         }
         if (index != 0xFFFFFFFF)
@@ -504,15 +504,15 @@ struct DialogueItem {
     void** lResponses_pBuffer;
     void* reserved;
     unsigned lResponses_iSize;
-    int GetDialogueResponseIndex(DialogueResponse* target);
+    int GetDialogueResponseIndex(DialogueResponse* apDialogueResponse);
 };
 
-int DialogueItem::GetDialogueResponseIndex(DialogueResponse* target) {
+int DialogueItem::GetDialogueResponseIndex(DialogueResponse* apDialogueResponse) {
     int found = -1;
     for (unsigned i = 0; i < lResponses_iSize; i++) {
         if (found != -1)
             break;
-        if (lResponses_pBuffer[i] == target)
+        if (lResponses_pBuffer[i] == apDialogueResponse)
             found = i;
     }
     return found == -1 ? 0 : found;
@@ -822,9 +822,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool DialogueItem_lambda_73dfd410_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
+bool DialogueItem_lambda_73dfd410_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -966,11 +966,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DialogueResponse(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_DialogueResponse(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<DialogueResponse*,DialogueResponse*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1125,12 +1125,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem()
 }
 
 // @f4 0x142bd7190
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

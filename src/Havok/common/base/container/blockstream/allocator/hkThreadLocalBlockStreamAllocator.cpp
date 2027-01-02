@@ -60,9 +60,9 @@ struct ItemBatch {
     void* m_freeBlocks[8];
 };
 
-void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* value)
+void hkThreadLocalBlockStreamAllocator_blockFree(ItemBatch* batch, void* blockPpu)
 {
-    batch->m_freeBlocks[batch->m_numFreeBlocks++] = value;
+    batch->m_freeBlocks[batch->m_numFreeBlocks++] = blockPpu;
     int32_t count = batch->m_numFreeBlocks;
     if (count < 8)
         return;

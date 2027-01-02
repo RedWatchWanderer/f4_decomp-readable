@@ -230,23 +230,23 @@ void Scaleform_Log_LogMessageVarg() {
 // @f4 0x1421afb10  Scaleform/kernel/SF_Std.h:167
 void strcat_s_2(void*);
 
-void* Scaleform_SFstrcat(void* apArg1)
+void* Scaleform_SFstrcat(void* dest)
 {
-    strcat_s_2(apArg1);
-    return apArg1;
+    strcat_s_2(dest);
+    return dest;
 }
 
 // @f4 0x1421afb30  Scaleform/kernel/SF_Std.h:316
 extern "C" int _vsnprintf_s(char* buffer, uint64_t size, uint64_t count, char const* format, char* args);
 
-uint64_t Scaleform_SFvsprintf(char* buffer, uint64_t count, char const* format, char* args)
+uint64_t Scaleform_SFvsprintf(char* dest, uint64_t destsize, char const* format, char* argList)
 {
-    buffer[0] = 0;
-    int result = _vsnprintf_s(buffer, count, (uint64_t)-1, format, args);
+    dest[0] = 0;
+    int result = _vsnprintf_s(dest, destsize, (uint64_t)-1, format, argList);
     if (result == -1)
     {
-        buffer[count - 1] = 0;
-        return count - 1;
+        dest[destsize - 1] = 0;
+        return destsize - 1;
     }
     return (uint64_t)(int64_t)result;
 }

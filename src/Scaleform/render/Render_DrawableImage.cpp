@@ -5883,11 +5883,11 @@ template class DICommand_SourceRectImpl<DICommand_Threshold>;
 // @f4 0x1422d3a50  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_DICommandQueue_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -5937,23 +5937,23 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_DrawableImage_ctor_2(ObjectSlot* slot
 // @f4 0x1422d3b60  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x1422d3ba0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Render_DrawableImage_2(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -10451,7 +10451,7 @@ void Scaleform_Ptr_Scaleform_Render_ImageBase_Clear(Scaleform_Ptr_Scaleform_Rend
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_Clear
 
 // @f4 0x1422d8a60  Scaleform/render/Render_DrawableImage.cpp:431
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DrawableImage_Decode()
 {
     return false;
@@ -11630,9 +11630,9 @@ int Scaleform_Render_DICommand_FloodFill_GetCPUCaps()
 // @f4 0x1422d9ae0  Scaleform/render/Render_DrawableImage_Queue.h:710
 namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetCPUCaps {
 namespace Scaleform { namespace Render {
-class DICommand_GetPixels { public: virtual unsigned int GetCPUCaps() const; };
+class DICommand_GetColorBoundsRect { public: virtual unsigned int GetCPUCaps() const; };
 // src: PC_PDB_2019 0x1422d9ae0
-unsigned int DICommand_GetPixels::GetCPUCaps() const { return 0x31; }
+unsigned int DICommand_GetColorBoundsRect::GetCPUCaps() const { return 0x31; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetCPUCaps
 
@@ -11653,7 +11653,7 @@ namespace Render
 {
 
 // Hit-test command of the drawable-image command queue; declares only what this file needs.
-struct DICommand_HitTest
+struct DICommand_GetPixels
 {
     virtual unsigned int GetCPUCaps() const;
 };
@@ -11662,7 +11662,7 @@ struct DICommand_HitTest
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x1422d9b00
-unsigned int Scaleform::Render::DICommand_HitTest::GetCPUCaps() const
+unsigned int Scaleform::Render::DICommand_GetPixels::GetCPUCaps() const
 {
     return 0x31;
 }
@@ -11896,70 +11896,70 @@ void* Scaleform_Render_DrawableImage_GetRenderTarget(DrawableImage* apArg1)
 }   // namespace ns_Scaleform_Render_DrawableImage_GetRenderTarget
 
 // @f4 0x1422da150  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ApplyFilter()
 {
     return false;
 }
 
 // @f4 0x1422da160  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_ColorTransform()
 {
     return false;
 }
 
 // @f4 0x1422da170  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Compare()
 {
     return false;
 }
 
 // @f4 0x1422da180  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyChannel()
 {
     return false;
 }
 
 // @f4 0x1422da190  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_CopyPixels()
 {
     return false;
 }
 
 // @f4 0x1422da1a0  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Merge()
 {
     return false;
 }
 
 // @f4 0x1422da1b0  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_PaletteMap()
 {
     return false;
 }
 
 // @f4 0x1422da1c0  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Scroll()
 {
     return false;
 }
 
 // @f4 0x1422da1d0  Scaleform/render/Render_DrawableImage_Queue.h:500
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_SourceRectImpl_GetRequireSourceRead_DICommand_Threshold()
 {
     return false;
 }
 
 // @f4 0x1422da1e0  Scaleform/render/Render_DrawableImage_Queue.h:520
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_DICommand_ApplyFilter_GetRequireSourceRead()
 {
     return false;
@@ -12460,13 +12460,13 @@ Scaleform_Render_Size_unsigned_long* Scaleform_Render_DrawableImage_GetSize(Scal
 
 // @f4 0x1422da420  Scaleform/render/Render_DrawableImage_Queue.h:145
 namespace ns_Scaleform_Render_DICommand_GetSourceImages {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// DICommand virtual slot 2: returns zero.
+class DICommand {
 public:
     virtual int Scaleform_Render_DICommand_GetSourceImages();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_GetSourceImages() {
+int DICommand::Scaleform_Render_DICommand_GetSourceImages() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_GetSourceImages
@@ -12799,7 +12799,7 @@ struct DICommand {
     virtual DICommandType GetType() const = 0;
 };
 
-struct DICommand_GetColorBoundsRect : DICommand {
+struct DICommand_FillRect : DICommand {
     unsigned long Mask;
     unsigned long SearchColor;
     bool FindColor;
@@ -12808,7 +12808,7 @@ struct DICommand_GetColorBoundsRect : DICommand {
     virtual DICommandType GetType() const;
 };
 
-DICommandType DICommand_GetColorBoundsRect::GetType() const
+DICommandType DICommand_FillRect::GetType() const
 {
     return DICommandType_FillRect;
 }
@@ -12829,9 +12829,9 @@ int Scaleform_Render_DICommand_FloodFill_GetType()
 namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetType {
 namespace Scaleform { namespace Render {
 enum DICommandType { DICommandType_GetColorBoundsRect = 12 };
-class DICommand_GetPixels { public: virtual DICommandType GetType() const; };
+class DICommand_GetColorBoundsRect { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da5c0
-DICommandType DICommand_GetPixels::GetType() const { return DICommandType_GetColorBoundsRect; }
+DICommandType DICommand_GetColorBoundsRect::GetType() const { return DICommandType_GetColorBoundsRect; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_GetType
 
@@ -12921,7 +12921,7 @@ enum class DICommandType
     DICommandType_PerlinNoise = 0x14,
 };
 
-class DICommand_Scroll
+class DICommand_PerlinNoise
 {
 public:
     virtual DICommandType GetType() const;
@@ -12930,7 +12930,7 @@ public:
 } // namespace Render
 } // namespace Scaleform
 
-Scaleform::Render::DICommandType Scaleform::Render::DICommand_Scroll::GetType() const
+Scaleform::Render::DICommandType Scaleform::Render::DICommand_PerlinNoise::GetType() const
 {
     return Scaleform::Render::DICommandType::DICommandType_PerlinNoise;
 }
@@ -12968,13 +12968,13 @@ enum DICommandType {
     DICommandType_Scroll = 0x18
 };
 
-class DICommand_SetPixels {
+class DICommand_Scroll {
 public:
     virtual DICommandType GetType() const;
 };
 
 // src: PC_PDB_2019 0x1422da660
-DICommandType DICommand_SetPixels::GetType() const
+DICommandType DICommand_Scroll::GetType() const
 {
     return DICommandType_Scroll;
 }
@@ -12997,9 +12997,9 @@ DICommandType DICommand_SetPixel32::GetType() const { return DICommandType_SetPi
 namespace ns_Scaleform_Render_DICommand_SetPixels_GetType {
 namespace Scaleform { namespace Render {
 enum DICommandType { DICommandType_SetPixels = 23 };
-class DICommand_Threshold { public: virtual DICommandType GetType() const; };
+class DICommand_SetPixels { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da680
-DICommandType DICommand_Threshold::GetType() const { return DICommandType_SetPixels; }
+DICommandType DICommand_SetPixels::GetType() const { return DICommandType_SetPixels; }
 } }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_GetType
 
@@ -13615,13 +13615,13 @@ namespace Scaleform
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_TreeRoot(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_TreeRoot_ptr_AllocatorLH_TreeRoot_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_TreeRoot_ptr_AllocatorLH_TreeRoot_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_TreeRoot(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_TreeRoot(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_TreeRoot(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_TreeRoot(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }

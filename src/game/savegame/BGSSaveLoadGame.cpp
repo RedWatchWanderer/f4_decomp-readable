@@ -1273,11 +1273,11 @@ struct TESObjectREFR {
     void* pParentCell;
 };
 
-void BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
+void BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* apForm)
 {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 
-    TESObjectREFR* pref = (TESObjectREFR*)arg->IsReference();
+    TESObjectREFR* pref = (TESObjectREFR*)apForm->IsReference();
 
     if (pref != 0) {
         if (TESObjectREFR_GetPersistFlagValue(pref) && (TESObjectREFR_GetTemporarilyPersistent(pref) || TESForm_IsCreated(pref)))
@@ -1291,7 +1291,7 @@ void BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
         return;
     }
 
-    arg->unk00(1);
+    apForm->unk00(1);
 }
 }   // namespace ns_BGSSaveLoadGame_DeleteForm
 
@@ -1868,14 +1868,14 @@ struct FormTable {
 };
 
 // Looks a form id up and resolves the stored entry.  src: reasoned name
-uint32_t BGSSaveLoadGame_GetConvertedFormID(FormTable* self, uint32_t key)
+uint32_t BGSSaveLoadGame_GetConvertedFormID(FormTable* self, uint32_t aFormID)
 {
     uint32_t result = 0;
-    uint32_t high = key >> 24;
+    uint32_t high = aFormID >> 24;
     void* entry;
 
     if (high == 0xfe) {
-        uint32_t index = (key >> 12) & 0xfff;
+        uint32_t index = (aFormID >> 12) & 0xfff;
         if (index >= self->SavedFiles_SmallFileA_iSize)
             return 0;
         entry = self->SavedFiles_SmallFileA_pBuffer[index];
@@ -1886,7 +1886,7 @@ uint32_t BGSSaveLoadGame_GetConvertedFormID(FormTable* self, uint32_t key)
     }
 
     if (entry) {
-        result = key;
+        result = aFormID;
         TESFile_AdjustFormIDFileIndex(entry, &result);
         return result;
     }
@@ -2374,10 +2374,10 @@ bool BGSSaveLoadGame_lambda_650f9711_operator_call(HandleOwner* owner, layout::B
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSSaveLoadGame_lambda_5e861b37_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool BGSSaveLoadGame_lambda_5e861b37_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -3095,7 +3095,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::GatherSaveFormsFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -3127,7 +3127,7 @@ struct GatherSaveFormsFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void FormChangesTable::BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor<GatherSaveFormsFunctor>(GatherSaveFormsFunctor& functor)
+void FormChangesTable::BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor<GatherSaveFormsFunctor>(GatherSaveFormsFunctor& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -3146,7 +3146,7 @@ void FormChangesTable::BSTScatterTableBase_ForEachImpl_GatherSaveFormsFunctor<Ga
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -5174,21 +5174,21 @@ template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUnty
 // @f4 0x140ce4310  bscore/bstbtree.h:883
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* self, uint32_t edx, uint32_t r8d)
+extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* apNode, uint32_t auiStart, uint32_t auiEnd)
 {
-    uint32_t count = r8d - edx;
+    uint32_t count = auiEnd - auiStart;
     if (count == 0) {
         return;
     }
-    uint32_t eax = edx;
+    uint32_t eax = auiStart;
     uint32_t r8d2 = eax;
     uint64_t rdx = static_cast<uint64_t>(count) << 4;
-    uint64_t r8 = (static_cast<uint64_t>(r8d2) << 4) + reinterpret_cast<uint64_t>(self);
+    uint64_t r8 = (static_cast<uint64_t>(r8d2) << 4) + reinterpret_cast<uint64_t>(apNode);
     memmove_s(reinterpret_cast<void*>(r8 + 0x10), rdx, reinterpret_cast<const void*>(r8), rdx);
     uint64_t rdx2 = static_cast<uint64_t>(count) * 8;
-    uint64_t r8b = reinterpret_cast<uint64_t>(self) + 0x48 + static_cast<uint64_t>(eax) * 8;
+    uint64_t r8b = reinterpret_cast<uint64_t>(apNode) + 0x48 + static_cast<uint64_t>(eax) * 8;
     uint64_t rbx = static_cast<uint64_t>(eax) + 0xa;
-    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), rdx2, reinterpret_cast<const void*>(r8b), rdx2);
+    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(apNode) + rbx * 8), rdx2, reinterpret_cast<const void*>(r8b), rdx2);
 }
 
 // @f4 0x142a9c360  bsmain/bspointerhandlemanager.h:615
@@ -5410,12 +5410,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGame()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadGame
 
 // @f4 0x142bd7f10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

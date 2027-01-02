@@ -429,11 +429,11 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Object
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP;
 void* BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ObjectivesInWayOfXP(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ObjectivesInWayOfXP(void* aArg1)
 {
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ObjectivesInWayOfXP = BSTGlobalEvent_EventSource_ObjectivesInWayOfXP_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ObjectivesInWayOfXP, aArg1);
     }
 }
 
@@ -3484,16 +3484,16 @@ public:
     uint8_t f21[7];
     BSSpinLock DataLock;
 
-    void __fastcall OnEventReceived(const EventData* src);
+    void __fastcall OnEventReceived(const EventData* arRHS);
 };
 
 // src: PC_PDB_2019 0x140a88670
-void __fastcall HUDObjectiveSink::OnEventReceived(const EventData* src) {
+void __fastcall HUDObjectiveSink::OnEventReceived(const EventData* arRHS) {
     BSAutoLock<BSSpinLock> guard(DataLock);
     EventData* dst = &EventDataStruct_OptionalValue;
-    if (src != dst) {
-        if (src->hasVal) {
-            BSTOptional_nsHUDTypes_ObjectiveData_SetValue(dst, src);
+    if (arRHS != dst) {
+        if (arRHS->hasVal) {
+            BSTOptional_nsHUDTypes_ObjectiveData_SetValue(dst, arRHS);
         } else if (dst->hasVal) {
             BSFixedStringCS_dtor(dst);
             dst->hasVal = 0;

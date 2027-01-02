@@ -37,24 +37,24 @@ namespace Scaleform { namespace Render { namespace Text { struct TextFilter; } }
 // @f4 0x14228e6b0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
 // @f4 0x14228e6f0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_TextField(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_GFx_Resource_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -837,22 +837,22 @@ HashsetCachedNodeEntry<StringLHImageNode, StringLHImageNode::NodeHashF>::Hashset
 // @f4 0x14228f220  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TextFieldDef_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_GFx_Resource_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_GFx_Resource_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
 // @f4 0x14228f260  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_GFx_TextField(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_Text_CompositionString_ctor_GFx_TextField(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -910,12 +910,12 @@ int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(Strin
   int *value1;
 
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
-  const layout::Ptr_ImageDesc* value2 = src->pSecond;
-  if (value2->pObject != 0) {
-    value1 = (int *)(reinterpret_cast<int64_t>(value2->pObject) + 8);
+  const layout::Ptr_ImageDesc* second = src->pSecond;
+  if (second->pObject != 0) {
+    value1 = (int *)(reinterpret_cast<int64_t>(second->pObject) + 8);
     ++*value1;
   }
-  self->Second.pObject = value2->pObject;
+  self->Second.pObject = second->pObject;
   return reinterpret_cast<int64_t>(self);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef
@@ -3348,7 +3348,7 @@ struct TextField
 {
     uint8_t pad0[0x120];
     void* pImageDescAssoc; // +0x120
-    void AddIdImageDescAssoc(void* apArg2, ImageDesc* apArg3);
+    void AddIdImageDescAssoc(void* idStr, ImageDesc* pdesc);
 };
 
 struct MemoryHeap
@@ -3399,7 +3399,7 @@ void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_String_ctor_char_SF_String_2(void*, void*);
 void Scaleform_HashSetBase_Set_ImageDesc(void*, void*, void*);
 
-void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
+void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* pdesc)
 {
     int tmp;
     void* tmp2;
@@ -3414,11 +3414,11 @@ void TextField::AddIdImageDescAssoc(void* idStr, ImageDesc* apArg3)
         }
         pImageDescAssoc = result;
     }
-    if (apArg3 != 0)
+    if (pdesc != 0)
     {
-        ++apArg3->RefCount;
+        ++pdesc->RefCount;
     }
-    void* tmp3 = apArg3;
+    void* tmp3 = pdesc;
     Scaleform_String_ctor_char_SF_String_2(&tmp2, idStr);
     void* imageDescAssoc = pImageDescAssoc;
     tmp4.pFirst = &tmp2;
@@ -8065,7 +8065,7 @@ bool TextField::IsFocusEnabled(FocusMovedType fmt) const {
 }   // namespace ns_Scaleform_GFx_TextField_IsFocusEnabled
 
 // @f4 0x1422956a0  Scaleform/gfx/GFx_TextField.h:331
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_TextField_IsFocusRectEnabled()
 {
     return false;
@@ -10433,13 +10433,13 @@ void ArrayData<UrlZoneRange, AllocatorGH<UrlZoneRange, 2>, ArrayDefaultPolicy>::
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_Point_float(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_Point_float_AllocatorLH_Point_float_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_Point_float_AllocatorLH_Point_float_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Point_float(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_Point_float(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Point_float(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Point_float(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -13084,7 +13084,7 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll(uint8_t* base)
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll
 
 // @f4 0x14229b520  Scaleform/render/text/Text_DocView.h:220
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Text_DocView_DocumentListener_View_OnLineFormat()
 {
     return false;
@@ -13217,7 +13217,7 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll(uint8_t* base)
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll
 
 // @f4 0x14229b710  Scaleform/render/text/Text_DocView.h:233
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Text_DocView_DocumentListener_View_PrepareBidiText()
 {
     return false;

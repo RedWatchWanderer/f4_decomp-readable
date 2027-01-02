@@ -370,7 +370,7 @@ template <typename FT>
 class hkaCGSolver
 {
 public:
-	static hkBool SolveOneColumn(const hkaSparseLSQMatrix<FT>& A, hkaMatrix<FT>& x, const hkaMatrix<FT>& b, int maxIterations, FT tolerance);
+	static hkBool SolveOneColumn(const hkaSparseLSQMatrix<FT>& A, hkaMatrix<FT>& x, const hkaMatrix<FT>& b, int maxiter, FT tol);
 
 private:
 	static FT InnerProduct(const hkaMatrix<FT>& a, const hkaMatrix<FT>& b);
@@ -382,7 +382,7 @@ private:
 
 // src: PC_PDB_2019 0x141fc8170
 template <>
-hkBool hkaCGSolver<float>::SolveOneColumn(const hkaSparseLSQMatrix<float>& A, hkaMatrix<float>& x, const hkaMatrix<float>& b, int maxIterations, float tolerance)
+hkBool hkaCGSolver<float>::SolveOneColumn(const hkaSparseLSQMatrix<float>& A, hkaMatrix<float>& x, const hkaMatrix<float>& b, int maxiter, float tol)
 {
 	const int n = hkaMatrix_float_Height(x);
 	hkaMatrix<float> r = b - A * x;
@@ -391,9 +391,9 @@ hkBool hkaCGSolver<float>::SolveOneColumn(const hkaSparseLSQMatrix<float>& A, hk
 	hkaMatrix<float> temp(hkaSparseLSQMatrix_float_Height(A), 1);
 
 	float deltaNew = InnerProduct(r, r);
-	const float epsilon = tolerance * tolerance;
+	const float epsilon = tol * tol;
 
-	for (int i = 0; i < maxIterations;)
+	for (int i = 0; i < maxiter;)
 	{
 		if (!(deltaNew >= epsilon))
 		{

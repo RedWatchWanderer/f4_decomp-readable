@@ -320,14 +320,14 @@ struct SampleStats {
     }
 };
 
-void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats& visitor, bool unordered) {
+void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats& aFunctor, bool abRemoveFast) {
     VisitAction action = Continue;
     SampleIterator it(points, false);
     while (it != SampleIterator(points, true) && action == Continue) {
         bool remove;
-        action = visitor(*it.pCurrent, remove);
+        action = aFunctor(*it.pCurrent, remove);
         if (remove) {
-            if (unordered) {
+            if (abRemoveFast) {
                 it = points.BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast(it);
             } else {
                 unsigned index = static_cast<unsigned>(it.pCurrent - (points.local ? points.stored : points.heap));
@@ -887,16 +887,16 @@ void BSSoundCategoryHandle_ctor(void*, void*);
 void BSSoundCategoryHandle_Mute(void*, unsigned char, unsigned int);
 void BSSoundCategoryHandle_Unmute(void*, unsigned char, unsigned int);
 
-unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* apForm)
 {
 	Local10 kLocal10;
-	if (apArg1)
+	if (apForm)
 	{
-	if (!((unsigned char)(apArg1->iFormFlags >> 5) & 1))
+	if (!((unsigned char)(apForm->iFormFlags >> 5) & 1))
 	{
-	if (apArg1->u60 & 1)
+	if (apForm->u60 & 1)
 	{
-	BSSoundCategoryHandle_ctor(&kLocal10, &apArg1->k30);
+	BSSoundCategoryHandle_ctor(&kLocal10, &apForm->k30);
 	if (apThis->bMute)
 	{
 	BSSoundCategoryHandle_Mute(&kLocal10, 1, 0x64);

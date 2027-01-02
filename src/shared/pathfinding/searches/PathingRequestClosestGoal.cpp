@@ -87,10 +87,10 @@ PathingRequestClosestGoal::PathingRequestClosestGoal() : uiClosestGoal(-1) {}
 extern "C" void BSPathingRequest_CopyTo(void* self, void* other);
 extern "C" void BSTArray_CopyTo_BSPathingLocation(void* self, void* other);
 
-extern "C" void PathingRequestClosestGoal_CopyTo(void* self, void* other)
+extern "C" void PathingRequestClosestGoal_CopyTo(void* self, void* apDest)
 {
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self);
-    uint8_t* rdi = reinterpret_cast<uint8_t*>(other);
+    uint8_t* rdi = reinterpret_cast<uint8_t*>(apDest);
     BSPathingRequest_CopyTo(rbx, rdi);
     BSTArray_CopyTo_BSPathingLocation(rbx + 0x140, rdi + 0x140);
     *reinterpret_cast<uint32_t*>(rdi + 0x158) = *reinterpret_cast<uint32_t*>(rbx + 0x158);
@@ -237,10 +237,10 @@ struct SlotTable
     Slot* pBuffer;
 };
 
-void BSTArray_ConstructItems_BSPathingLocation(SlotTable* table, uint32_t startIndex, uint32_t count, void* context)
+void BSTArray_ConstructItems_BSPathingLocation(SlotTable* table, uint32_t aiStartIndex, uint32_t aiCount, void* context)
 {
-    Slot* ploc = &table->pBuffer[startIndex];
-    for (uint32_t i = 0; i < count; ++i)
+    Slot* ploc = &table->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc)
             BSPathingLocation_ctor_2(ploc, context);
@@ -1183,15 +1183,15 @@ extern "C" void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(BSTArra
 extern "C" void BSPathingLocation_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* pSource, BSTArray_BSPathingLocation* arRetVal)
+bool BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead* arStream, BSTArray_BSPathingLocation* arRetVal)
 {
     uint32_t isize;
-    pSource->DoRead(&isize);
+    arStream->DoRead(&isize);
 
     BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingLocation_Read(&arRetVal->pBuffer[i], pSource);
+        BSPathingLocation_Read(&arRetVal->pBuffer[i], arStream);
 
     return true;
 }

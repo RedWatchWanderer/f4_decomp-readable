@@ -550,9 +550,9 @@ struct Stream
 	__int64 iPos;
 };
 
-void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(layout::NiStream* apThis, void* value)
+void NiStreamLoadEnum_NiPSysGravityModifier_ForceType(layout::NiStream* kStream, void* value)
 {
-	Stream* pStream = reinterpret_cast<Stream*>(apThis->m_pkIstr);
+	Stream* pStream = reinterpret_cast<Stream*>(kStream->m_pkIstr);
 	pStream->iPos += pStream->Read(value, 4);
 }
 

@@ -176,19 +176,19 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_ct
 
 // @f4 0x1424175e0  Scaleform/gfx/as3/obj/security/as3_obj_security_xmlsignaturevalidator.cpp:84
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_vftable[];
 
-struct CombatInventoryItem {
+struct XMLSignatureValidator {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor();
+    XMLSignatureValidator* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(XMLSignatureValidator* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor()
+// Constructor.
+XMLSignatureValidator* XMLSignatureValidator::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_vftable;

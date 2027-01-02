@@ -607,14 +607,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value);
+    bool SetAt(BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue);
 };
 
 // src: PC_PDB_2019 0x140159f10
-bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -630,11 +630,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* en
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(this, entries);
+                BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -661,12 +661,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESForm_BGSLocalizedString_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(table);
     }
 }
@@ -836,14 +836,14 @@ void* TESFormBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_Allo
 // @f4 0x14015a510  bscore/BSTScatterTable.h:209
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(void* self, void* apNext, void** aKey, void* aValue)
+extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(void* apEntry, void* apNext, void** aKey, void* aValue)
 {
-    if (self == nullptr)
+    if (apEntry == nullptr)
         return;
-    uint64_t* p = reinterpret_cast<uint64_t*>(self);
+    uint64_t* p = reinterpret_cast<uint64_t*>(apEntry);
     p[0] = *reinterpret_cast<uint64_t*>(aKey);
-    BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apNext;
+    BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(apEntry) + 8, aValue);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEntry) + 0x10) = apNext;
 }
 
 // @f4 0x14015a550  bscore/BSTScatterTable.h:1666
@@ -1182,22 +1182,22 @@ bool StringTable::BSTScatterTableBase_RemoveImpl_TESForm_BGSLocalizedString(Inte
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESForm_BGSLocalizedString(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
                 freeEntry->next = phead->next;
                 phead->next = freeEntry;
             } else {
@@ -1205,7 +1205,7 @@ bool BSTScatterTableKernel_SetAt_TESForm_BGSLocalizedString_BSTScatterTableHeapA
                     pcoll = pcoll->next;
                 memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
                 pcoll->next = freeEntry;
-                memcpy_s(phead, sizeof(*phead), entry, sizeof(*entry));
+                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
                 phead->next = table->chainEnd;
             }
         }

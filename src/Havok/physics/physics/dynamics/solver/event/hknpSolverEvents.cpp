@@ -374,17 +374,17 @@ void hknpContactImpulseClippedEvent::printCommand(hknpWorld* world, hkOstream& o
 // @f4 0x1416dc3c0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:119
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
-void hknpConstraintForceEvent_printCommand(void* apArg1, void* apArg2, void* apArg3)
+void hknpConstraintForceEvent_printCommand(void* apArg1, void* world, void* out)
 {
-    hkOstream_operator_shl_char_2(apArg3, "ConstraintForceEvent", apArg3);
+    hkOstream_operator_shl_char_2(out, "ConstraintForceEvent", out);
 }
 
 // @f4 0x1416dc3e0  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:124
 void hkOstream_operator_shl_char_2(void*, const char*, void*);
 
-void hknpConstraintForceExceededEvent_printCommand(void* apArg1, void* apArg2, void* apArg3)
+void hknpConstraintForceExceededEvent_printCommand(void* apArg1, void* world, void* out)
 {
-    hkOstream_operator_shl_char_2(apArg3, "ConstraintForceExceededEvent", apArg3);
+    hkOstream_operator_shl_char_2(out, "ConstraintForceExceededEvent", out);
 }
 
 // @f4 0x1416dc400  Havok/physics/physics/dynamics/solver/event/hknpSolverEvents.cpp:129

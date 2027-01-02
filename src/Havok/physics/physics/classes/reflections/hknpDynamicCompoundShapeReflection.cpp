@@ -11,10 +11,10 @@
 
 void hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthknpDynamicCompoundShape(void* apThis)
+void finishLoadedObjecthknpDynamicCompoundShape(void* p)
 {
-	if (apThis)
-		hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x1418916d0  Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection.cpp:83
