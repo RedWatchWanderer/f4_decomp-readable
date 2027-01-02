@@ -5,17 +5,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NewOverloads.h"
+#include "enums/MagicSystem_CastingSource.h"
 
-namespace MagicSystem
-{
-    enum CastingSource
-    {
-        CS_LEFT_HAND,
-        CS_RIGHT_HAND,
-        CS_OTHER,
-        CS_INSTANT
-    };
-}
 
 // Small-buffer allocator: bit 31 of the capacity word set = the elements are stored in place.
 template <unsigned int N>

@@ -134,7 +134,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -943,7 +942,6 @@ extern const float real_c1c00000;  // -24.0f
 uint32_t Calendar_GetMidnightsPassed(Calendar* calendar);
 float Calendar_GetHour(Calendar* calendar);
 
-
 bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
 {
     unsigned int ithisDay = Calendar_GetMidnightsPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -976,7 +974,6 @@ bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
         *abJustEndedTodayOut = justEndedToday;
     return true;
 }
-
 
 // @f4 0x1406f6500  shared/ai/BGSProcedureSandbox.cpp:503
 namespace ns_BGSProcedureSandboxExecState_IsActivityActive {
@@ -1051,7 +1048,6 @@ namespace ns_BGSProcedureSandboxExecState_SetUpNextActivity {
 
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" float Calendar_GetHour(const Calendar* calendar);
-
 
 class BGSProcedureSandboxExecState {
 protected:
@@ -1213,6 +1209,10 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
+// src: RTTI (PathingRequest)
+class PathingRequest : public BSPathingRequest
+{
+};
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1355,7 +1355,6 @@ class SandboxFurnitureInfoArray : public BSTArrayHeapAllocator, public BSTArrayB
 public:
     SandboxFurnitureInfo& operator[](uint32_t index) const { return static_cast<SandboxFurnitureInfo*>(data)[index]; }
 };
-
 
 namespace BGSSandbox
 {
@@ -1984,7 +1983,6 @@ public:
     uint32_t uiHandle;
 };
 
-
 namespace BGSSandbox
 {
 enum PROCEDURE
@@ -2097,7 +2095,6 @@ public:
         return static_cast<const T*>(this->data)[index];
     }
 };
-
 
 template<class T, class F, class A, class V>
 // src: PC_PDB_2019 0x1406fbd70
@@ -2432,7 +2429,6 @@ Obj* BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_BGSProcedureSandbox_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSandbox)
 
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -2729,7 +2725,6 @@ struct BSPathingRequest
     virtual void unk0(int);
     int uiRefCount; // +0x8
 };
-
 
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(BSTArray_SandboxFurnitureInfo*);
@@ -3210,20 +3205,6 @@ void BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>::ConstructDefaultItem
         new (ploc) SandboxFurnitureInfo;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_SandboxFurnitureInfo
-
-// @f4 0x1406fcfa0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406fcfc0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).

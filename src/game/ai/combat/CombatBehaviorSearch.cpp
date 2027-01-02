@@ -312,9 +312,7 @@ public:
 	T* m_pObject;
 };
 
-
 // The member at +8, read from a source by BGSWorldLocation_LoadGame (its contents are not used here).
-
 
 struct CombatBehaviorContextSearch;
 
@@ -411,7 +409,6 @@ public:
 
 	T* m_pObject;
 };
-
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_member, void* a_source);
@@ -531,8 +528,6 @@ void CombatBehaviorSearchWander::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_CombatBehaviorSearchLocation_SaveGame {
 struct CombatBehaviorSearchLocation;
 struct Localm18;
-
-
 
 struct CombatBehaviorSearchLocation
 {
@@ -740,7 +735,6 @@ public:
 
 	T* m_pObject;
 };
-
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a_source);
 void AITimer_LoadGame(AITimer* a_pair, void* a_source);
@@ -1385,7 +1379,6 @@ inline T* AllocateNode() {
     return static_cast<T*>(MemoryManager::Instance().Allocate(sizeof(T), 0, false));
 }
 
-
 extern const char CombatBehaviorTreeNodeUpdateFunction_vftable;
 bool CombatBehaviorContextSearch_CheckForNewSearchLocation(SearchContext*);
 void CombatBehaviorContextSearch_SetCoverLocation(SearchContext*, CoverLocation*);
@@ -1826,8 +1819,6 @@ public:
     uint32_t uiHandle;
 };
 
-
-
 template <class T>
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -1847,7 +1838,6 @@ public:
 
 // A global point in uninitialized data (set at run time); GoalLocation is reset to it after a load.
 extern NiPoint3 NiPoint3_ZERO;
-
 
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy {
 public:
@@ -1926,8 +1916,6 @@ namespace ns_CombatSearchLockData_CanTraverse {
 // src: PC_PDB_2019 0x14119ba60
 // CombatSearchLockData::CanTraverse: a searching combatant only passes doors whose reference resolves to a door form
 // without the 0x20 door flag; those are then judged by the plain pathing lock rules.
-
-
 
 struct TESForm
 {
@@ -2038,7 +2026,6 @@ public:
     uint32_t m_handle;
 };
 
-
 // src: symbol map (BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -2090,8 +2077,6 @@ public:
     uint8_t ucGoalIndex;            // 26
     uint8_t Flags;                  // 27
 };
-
-
 
 // src: symbol map (CombatThreatMap)
 class CombatThreatMap
@@ -2727,7 +2712,6 @@ struct CombatBehaviorStackFrameArray : BSTSmallArrayHeapAllocator<16 * sizeof(Co
     }
 };
 
-
 class CombatBehaviorThread
 {
 public:
@@ -2905,7 +2889,6 @@ struct CombatBehaviorStackFrameArray : BSTSmallArrayHeapAllocator<16 * sizeof(Co
         return (capacity & 0x80000000) ? reinterpret_cast<const CombatBehaviorStackFrame*>(local) : static_cast<const CombatBehaviorStackFrame*>(heap);
     }
 };
-
 
 class CombatBehaviorThread
 {
@@ -3111,7 +3094,6 @@ struct Arg1
 	CombatBehaviorStack* p0;
 	unsigned int u8;
 };
-
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack*, unsigned int);
 
@@ -3754,273 +3736,6 @@ void BSTArray_ConditionalRemove_lambda_e79d1101(HandleList &list, const Proximit
 }
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_e79d1101
 
-// @f4 0x14119dbb0  game/ai/combat/CombatPathUtilities.inl:69
-namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation {
-// Factory: picks one of four object kinds from a type test and two flag bits,
-// allocates it on the default heap, constructs it and runs its setup virtual.
-
-struct CombatPath;
-
-struct CombatFlagsT_int64
-{
-	uint64_t Flags;
-};
-
-struct MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation
-{
-	void* slots[21];
-	void (*Setup)(CombatPath* self, CombatFlagsT_int64 flags); // 0xA8
-};
-
-struct CombatPath
-{
-	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation* vtbl;
-};
-
-
-
-
-bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, CombatFlagsT_int64 flags);
-bool CombatPathUtilities_CheckUseSharedPath(Actor* source, CombatFlagsT_int64 flags);
-bool TESObjectREFR_IsCellAttached(Actor* source);
-struct CombatPathGeneric;
-CombatPathGeneric* CombatPath_InvestigateLocation_ctor(CombatPathGeneric* memory, void* source, void* target, const CombatPathDestinationLocation* destination, void* flags);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch_9(void* memory, Actor* source, void* target, void* extra, CombatFlagsT_int64 flags);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch_5(void* memory, Actor* source, void* target, void* extra, CombatFlagsT_int64 flags);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch_15(void* memory, Actor* source, void* target, void* extra, CombatFlagsT_int64 flags);
-
-static void* HeapAllocate(unsigned int size)
-{
-	return operator new(size);
-}
-
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation(Actor* apActor, void* arRequest, void* arDestination, CombatFlagsT_int64 aParameters)
-{
-	CombatPath* ppath;
-	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
-	{
-		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
-		{
-			void* memory = HeapAllocate(0x150);
-			ppath = memory ? (CombatPath*)CombatPath_InvestigateLocation_ctor((CombatPathGeneric*)memory, apActor, arRequest, (const CombatPathDestinationLocation*)arDestination, (void*)aParameters.Flags) : 0;
-		}
-		else
-		{
-			void* memory = HeapAllocate(0xF8);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_9(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-	}
-	else
-	{
-		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
-		{
-			void* memory = HeapAllocate(0x118);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_5(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-		else
-		{
-			void* memory = HeapAllocate(0xC0);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_15(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-	}
-	ppath->vtbl->Setup(ppath, aParameters);
-	return ppath;
-}
-}   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x14119dd90  game/ai/combat/CombatPathUtilities.inl:69
-namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch {
-// Factory: picks one of four object kinds from a type test and two flag bits,
-// allocates it on the default heap, constructs it and runs its setup virtual.
-
-struct CombatPath;
-
-struct Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch
-{
-	uint64_t Flags;
-};
-
-struct MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch
-{
-	void* slots[21];
-	void (*Setup)(CombatPath* self, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags); // 0xA8
-};
-
-struct CombatPath
-{
-	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch* vtbl;
-};
-
-
-
-
-bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
-bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
-bool TESObjectREFR_IsCellAttached(Actor* source);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch(void* memory, Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch_11(void* memory, Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch_7(void* memory, Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
-CombatPath* CombatPathT_ctor_CombatBehaviorSearch_17(void* memory, Actor* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch flags);
-
-static void* HeapAllocate(unsigned int size)
-{
-	return operator new(size);
-}
-
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(Actor* apActor, void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch aParameters)
-{
-	CombatPath* ppath;
-	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
-	{
-		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
-		{
-			void* memory = HeapAllocate(0x140);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-		else
-		{
-			void* memory = HeapAllocate(0xE8);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_11(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-	}
-	else
-	{
-		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
-		{
-			void* memory = HeapAllocate(0x108);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_7(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-		else
-		{
-			void* memory = HeapAllocate(0xB0);
-			ppath = memory ? CombatPathT_ctor_CombatBehaviorSearch_17(memory, apActor, arRequest, arDestination, aParameters) : 0;
-		}
-	}
-	ppath->vtbl->Setup(ppath, aParameters);
-	return ppath;
-}
-}   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch
-
-// @f4 0x14119df70  game/ai/combat/CombatPathUtilities.inl:69
-namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander {
-// Factory for the search-wander combat paths: picks one of four path kinds from two
-// type tests, allocates it on the default
-// heap, constructs it and runs its setup virtual.
-
-// CombatPathT<..., CombatPathRequestGeneric<SearchWander, Standard>, CombatPathDestinationNone> vtables
-extern char CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander; // CombatPath
-extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander; // CombatCoveredPath
-extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander; // CombatSharedPathT<CombatPath>
-extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander; // CombatSharedPathT<CombatCoveredPath>
-
-struct Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander
-{
-	uint64_t Flags;
-};
-
-struct CombatPath;
-
-struct MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander
-{
-	void* slots[21];
-	void (*Setup)(CombatPath* self, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags); // 0xA8
-};
-
-struct CombatPath
-{
-	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander* vtbl;
-};
-
-
-
-
-template <unsigned int DestOffset>
-struct Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander
-{
-	void* vtbl;
-	uint8_t pad08[DestOffset - 8];
-	uint8_t request[0x10];
-};
-
-bool CombatPathUtilities_CheckUseCoveredPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags);
-bool CombatPathUtilities_CheckUseSharedPath(Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags);
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* memory, Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags);
-void CombatCoveredPath_ctor_Actor(void* memory, Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags);
-void CombatSharedPathT_CombatPath_ctor_Actor(void* memory, Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags);
-void CombatPath_ctor(void* memory, Actor* source, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander flags);
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(void* request, const void* source);
-
-static void* HeapAllocate(unsigned int size)
-{
-	return operator new(size);
-}
-
-template <unsigned int DestOffset>
-static CombatPath* FinishPath(Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<DestOffset>* path, const void* target, void* vtbl)
-{
-	CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(&path->request, target);
-	path->vtbl = vtbl;
-	return (CombatPath*)path;
-}
-
-CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander(Actor* apActor, const void* arRequest, void* arDestination, Flags_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander aParameters)
-{
-	CombatPath* made;
-	if (CombatPathUtilities_CheckUseCoveredPath(apActor, aParameters))
-	{
-		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
-		{
-			Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0xD0>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0xD0>*)HeapAllocate(0x120);
-			if (path)
-			{
-				CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, apActor, aParameters);
-				made = FinishPath(path, arRequest, &CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander);
-			}
-			else
-				made = 0;
-		}
-		else
-		{
-			Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0x78>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0x78>*)HeapAllocate(0xC8);
-			if (path)
-			{
-				CombatCoveredPath_ctor_Actor(path, apActor, aParameters);
-				made = FinishPath(path, arRequest, &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander);
-			}
-			else
-				made = 0;
-		}
-	}
-	else
-	{
-		if (CombatPathUtilities_CheckUseSharedPath(apActor, aParameters))
-		{
-			Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0x98>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0x98>*)HeapAllocate(0xE8);
-			if (path)
-			{
-				CombatSharedPathT_CombatPath_ctor_Actor(path, apActor, aParameters);
-				made = FinishPath(path, arRequest, &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander);
-			}
-			else
-				made = 0;
-		}
-		else
-		{
-			Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0x40>* path = (Path_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander<0x40>*)HeapAllocate(0x90);
-			if (path)
-			{
-				CombatPath_ctor(path, apActor, aParameters);
-				made = FinishPath(path, arRequest, &CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander);
-			}
-			else
-				made = 0;
-		}
-	}
-	made->vtbl->Setup(made, aParameters);
-	return made;
-}
-}   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander
-
 // @f4 0x14119e180  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextSearch {
 
@@ -4205,526 +3920,6 @@ Pair* CombatBehaviorTree_CreateExpression_CombatGroup(Pair* result, void* first)
     return result;
 }
 
-// @f4 0x14119e410  game/ai/combat/CombatPathUtilities.inl:19
-namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyInvestigateLocation {
-class CombatCoverSearch
-{
-public:
-    virtual void Dummy0();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
-
-class CombatPathingRequest
-{
-public:
-    virtual void* Delete(uint32_t flags);
-    volatile long uiRefCount;
-};
-
-class CombatNavmeshSearch;
-struct CombatPathingGoalPolicyInvestigateLocation
-{
-    CombatNavmeshSearch* pSearch;                       // 0x00
-    CombatCoverSearch* spCoverSearch;         // 0x08
-    uint64_t GoalLocation_pSearch;
-    uint64_t GoalLocation_Goal_pNavMesh;
-    uint16_t GoalLocation_Goal_usTriangle;                   // 0x20
-    char pad22[6];
-    float GoalLocation_Goal_Location_x, GoalLocation_Goal_Location_y, GoalLocation_Goal_Location_z;            // 0x28
-    float pad34;
-    float fLOSDistance;                      // 0x38
-};
-
-
-struct CombatPathRequestGeneric
-{
-    CombatPathingRequest* spRequest;         // 0x00
-    void* GoalData_pSearch;
-    CombatCoverSearch* GoalData_spCoverSearch;
-    uint64_t GoalData_GoalLocation_pSearch;
-    uint64_t GoalData_GoalLocation_Goal_pNavMesh;
-    uint16_t GoalData_GoalLocation_Goal_usTriangle;
-    char pad22[6];
-    float GoalData_GoalLocation_Goal_Location_x, GoalData_GoalLocation_Goal_Location_y;
-    float GoalData_GoalLocation_Goal_Location_z;
-    float pad34;
-    float GoalData_fLOSDistance;
-    float pad3c;
-    CombatPathingSearchPolicyStandard SearchData;
-};
-
-void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation(void* self, CombatPathRequestGeneric* copy, uint64_t a, uint64_t b);
-
-void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyInvestigateLocation(void* apActor, CombatPathingGoalPolicyInvestigateLocation* arGoalPolicy, CombatPathingSearchPolicyStandard* arSearchPolicy, uint64_t arDestination, uint64_t aParameters)
-{
-    CombatPathRequestGeneric c;
-    c.spRequest = 0;
-    c.GoalData_pSearch = arGoalPolicy->pSearch;
-    CombatCoverSearch* r = arGoalPolicy->spCoverSearch;
-    if (r)
-        _InterlockedIncrement(&r->m_uiRefCount);
-    c.GoalData_spCoverSearch = r;
-    c.GoalData_GoalLocation_pSearch = arGoalPolicy->GoalLocation_pSearch;
-    c.GoalData_GoalLocation_Goal_pNavMesh = arGoalPolicy->GoalLocation_Goal_pNavMesh;
-    c.GoalData_GoalLocation_Goal_usTriangle = arGoalPolicy->GoalLocation_Goal_usTriangle;
-    c.GoalData_GoalLocation_Goal_Location_x = arGoalPolicy->GoalLocation_Goal_Location_x;
-    c.GoalData_GoalLocation_Goal_Location_y = arGoalPolicy->GoalLocation_Goal_Location_y;
-    c.GoalData_GoalLocation_Goal_Location_z = arGoalPolicy->GoalLocation_Goal_Location_z;
-    c.GoalData_fLOSDistance = arGoalPolicy->fLOSDistance;
-    c.SearchData = *arSearchPolicy;
-    void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation(apActor, &c, arDestination, aParameters);
-    if (c.GoalData_spCoverSearch && _InterlockedDecrement(&c.GoalData_spCoverSearch->m_uiRefCount) == 0)
-        c.GoalData_spCoverSearch->DeleteThis();
-    if (c.spRequest && _InterlockedDecrement(&c.spRequest->uiRefCount) == 0)
-        c.spRequest->Delete(1);
-    return result;
-}
-}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x14119e5c0  game/ai/combat/CombatPathUtilities.h:59
-namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-struct Flags {
-    int64_t val;
-};
-
-
-
-struct RefObj2 {
-    virtual void V0();
-    virtual void ReleaseThis();
-    long refCount;
-};
-
-struct SmartPtr2 {
-    RefObj2* ptr;
-    SmartPtr2(const SmartPtr2& o) {
-        RefObj2* p = o.ptr;
-        if (p) {
-            _InterlockedIncrement(&p->refCount);
-        }
-        ptr = p;
-    }
-    ~SmartPtr2() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
-            ptr->ReleaseThis();
-        }
-    }
-};
-
-struct SearchStdFlags {
-    uint32_t f0;
-    uint8_t f4;
-    SearchStdFlags() : f0(0x10000), f4(0) {}
-};
-
-struct CombatPathingSearchPolicyStandard {
-    uint64_t u00;
-    uint64_t u08;
-    SearchStdFlags flags;
-    CombatPathingSearchPolicyStandard() : u00(0), u08(0), flags() {}
-    CombatPathingSearchPolicyStandard(const CombatPathingSearchPolicyStandard& o) : u00(o.u00), u08(o.u08), flags(o.flags) {}
-};
-
-struct DestNone {
-    DestNone() {}
-};
-
-struct CombatPathingGoalPolicySearch;
-extern "C" void CombatPathingGoalPolicySearch_ctor(CombatPathingGoalPolicySearch* dst, const CombatPathingGoalPolicySearch& src);
-extern "C" void CombatPathingGoalPolicySearch_dtor(CombatPathingGoalPolicySearch* self);
-struct CombatPathingGoalPolicySearch {
-    uint64_t data[10];
-    CombatPathingGoalPolicySearch(const CombatPathingGoalPolicySearch& o) { CombatPathingGoalPolicySearch_ctor(this, o); }
-    ~CombatPathingGoalPolicySearch() { CombatPathingGoalPolicySearch_dtor(this); }
-};
-struct CombatPathRequestGeneric {
-    SmartPtr spRequest;
-    CombatPathingGoalPolicySearch GoalData;
-    CombatPathingSearchPolicyStandard SearchData;
-    CombatPathRequestGeneric(const CombatPathingGoalPolicySearch& g, const CombatPathingSearchPolicyStandard& s) : spRequest(), GoalData(g), SearchData(s) {}
-};
-extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(void* actor, const CombatPathRequestGeneric& req, const DestNone& dest, Flags flags);
-// src: PC_PDB_2019 0x14119e5c0
-void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch(void* apActor, const CombatPathingGoalPolicySearch& arGoalPolicy, const CombatPathingSearchPolicyStandard& arSearchPolicy, Flags aParameters) {
-    CombatPathRequestGeneric req(arGoalPolicy, arSearchPolicy);
-    return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(apActor, req, DestNone(), aParameters);
-}
-}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard
-
-// @f4 0x14119e670  game/ai/combat/CombatPathUtilities.inl:19
-namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
-struct CombatPathingRequest {
-    virtual void DeleteThis(uint32_t flags);
-    volatile long uiRefCount;
-};
-
-// A counted pointer that starts empty.  src: reasoned name
-struct CombatPathRequestGeneric {
-    CombatPathingRequest* spRequest;
-    CombatPathRequestGeneric() : spRequest(0) {}
-    ~CombatPathRequestGeneric()
-    {
-        CombatPathingRequest* o = spRequest;
-        if (o && _InterlockedDecrement(&o->uiRefCount) == 0)
-            o->DeleteThis(1);
-    }
-};
-
-// Three words passed by value.  src: reasoned name
-class CombatNavmeshSearch;
-class CombatPathingRequest;
-struct CombatPathingSearchPolicyStandard {
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pRequest;
-    void* c;
-};
-
-struct Request;
-void CombatPathingGoalPolicySearch_ctor(Request* request) throw();
-void CombatPathingGoalPolicySearch_dtor(Request* request) throw();
-
-// A request object built around the caller's triple.  src: reasoned name
-struct Request {
-    char unknown00[0x50];
-    CombatPathingSearchPolicyStandard triple;
-
-    Request(const CombatPathingSearchPolicyStandard& t) { CombatPathingGoalPolicySearch_ctor(this); triple.pSearch = t.pSearch; triple.pRequest = t.pRequest; triple.c = t.c; }
-    ~Request() { CombatPathingGoalPolicySearch_dtor(this); }
-};
-
-// The result pointer and the request it is filled from.  src: reasoned name
-struct PendingCall {
-    CombatPathRequestGeneric result;
-    Request request;
-    PendingCall(const CombatPathingSearchPolicyStandard& t) : request(t) {}
-};
-
-// src: reasoned name
-struct Actor;
-void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(Actor* owner, CombatPathRequestGeneric* out, void* arg, void* extra) throw();
-
-// src: reasoned name
-struct Actor {
-    void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void* unused, const CombatPathingSearchPolicyStandard* triple, void* arg, void* extra);
-};
-
-// Runs the request with a fresh result pointer.
-void* Actor::CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone(void* arGoalPolicy, const CombatPathingSearchPolicyStandard* arSearchPolicy, void* arDestination, void* aParameters)
-{
-    PendingCall call(*arSearchPolicy);
-    return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearch(this, &call.result, arDestination, aParameters);
-}
-}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone
-
-// @f4 0x14119e720  game/ai/combat/CombatPathUtilities.h:56
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorSearch {
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x14119e720 (function name, parameter names)
-// src: PDB 1.10.155 (class, member, method and parameter names, bases, layouts and template arguments of the stand-in types; template parameter names are ours)
-
-class CombatPath;
-class CombatPathingRequest;
-
-// src: PDB 1.10.155 (the size, 0x4, the member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
-
-    unsigned int uiRefCount;
-};
-
-// src: PDB 1.10.155 (the class template, Acquire and Release with their parameter)
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-    static T* Acquire(T* apPtr)
-    {
-        if (apPtr) apPtr->IncRef();
-        return apPtr;
-    }
-
-    static void Release(T* apPtr)
-    {
-        if (apPtr && apPtr->DecRef() == 0) delete apPtr;
-    }
-};
-
-// src: reasoned (slot 0 of the pointee: its scalar deleting destructor)
-struct VDeletable { virtual void* ScalarDelete(unsigned int auiFlags); };
-
-// src: PDB 1.10.155 (the class template, the member, the constructors and the destructor)
-template <class T, template <class> class RefCountPolicy>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr) { RefCountPolicy<T>::Acquire(pPtr); }
-    ~BSTSmartPointer() { T* p = pPtr; if (p && p->DecRef() == 0) reinterpret_cast<VDeletable*>(pPtr)->ScalarDelete(1); }
-
-    T* pPtr;
-};
-
-class BSPathingLOSGridMap;
-class BSPathingLOSMap;
-
-// src: PDB 1.10.155 (the virtual destructor, the member at its offset, IncRef and DecRef; the size, 0x88)
-class BSPathingLOSGridMap
-{
-public:
-    virtual ~BSPathingLOSGridMap();
-
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
-    unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
-
-    uint8_t unknown008[0x78];
-    unsigned int iRefCount;
-    uint8_t unknown084[0x4];
-};
-
-// src: PDB 1.10.155 (the member at its offset, IncRef and DecRef; the size, 0x78)
-class BSPathingLOSMap
-{
-public:
-    BSPathingLOSMap(NiPoint3 aCenter, float afRadius);
-    ~BSPathingLOSMap();
-
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
-    unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
-
-    uint8_t unknown000[0x70];
-    unsigned int iRefCount;
-    uint8_t unknown074[0x4];
-};
-
-
-// src: PDB 1.10.155 (base, members, the destructor; the size, 0x30)
-class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
-{
-public:
-    ~CombatPathingGoalPolicySearchWander() throw();
-
-private:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> spLOSGridMap;
-    NiPoint3 WanderLocation;
-    BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> spLOSMap;
-};
-
-// src: PDB 1.10.155 (base, members, the constructor; the size, 0x18)
-class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy
-{
-public:
-    CombatPathingSearchPolicyStandard() : pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true), bCanSwim(false), bCanFloat(false) { pSearch = 0; }
-
-    CombatPathingRequest* pRequest;
-    bool bBackwardSearch;
-    bool bLargeActor;
-    bool bCanWalk;
-    bool bCanSwim;
-    bool bCanFloat;
-};
-
-// src: PDB 1.10.155 (the virtual destructor and the refcounted base at its offset; the size, 0x140)
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-};
-
-// src: PDB 1.10.155 (base, the virtual destructor; the size, 0x168)
-class CombatPathingRequest : public BSPathingRequest
-{
-public:
-    virtual ~CombatPathingRequest();
-
-    uint8_t unknown140[0x28];
-};
-
-template <class TGoalPolicy, class TSearchPolicy> class CombatPathingRequestGeneric;
-
-// src: PDB 1.10.155 (the class template, the member, the constructor; the size, 0x8)
-template <class TRequest>
-class CombatPathRequest
-{
-public:
-    CombatPathRequest() : spRequest() {}
-
-    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
-};
-
-// src: PDB 1.10.155 (the class template, base, members and the constructor with its parameters; the size, 0x50)
-template <class TGoalPolicy, class TSearchPolicy>
-class CombatPathRequestGeneric : public CombatPathRequest<CombatPathingRequestGeneric<TGoalPolicy, TSearchPolicy> >
-{
-public:
-    CombatPathRequestGeneric(const TGoalPolicy& arGoalPolicy, const TSearchPolicy& arSearchPolicy) : GoalData(arGoalPolicy), SearchData(arSearchPolicy) {}
-
-    TGoalPolicy GoalData;
-    TSearchPolicy SearchData;
-};
-
-// src: PDB 1.10.155 (class)
-class CombatPathDestination
-{
-};
-
-class BGSWorldLocation;
-// src: PDB 1.10.155 (base, class; the size, 0x1)
-class CombatPathDestinationNone : public CombatPathDestination
-{
-};
-
-// src: PDB 1.10.155 (the class template, the member; the size, 0x8)
-template <class T>
-class CombatFlagsT
-{
-public:
-    T Flags;
-};
-
-// src: PDB 1.10.155 (class)
-class CombatPathUtilities
-{
-protected:
-    template <class TRequest, class TDestination>
-    static CombatPath* CreateCombatPath(Actor* apActor, const TRequest& arRequest, const TDestination& arDestination, CombatFlagsT<__int64> aParameters) throw();
-
-public:
-
-    template <class TGoalPolicy>
-    static CombatPath* CreateGenericPath(Actor* apActor, const TGoalPolicy& arGoalPolicy, CombatFlagsT<__int64> aParameters);
-};
-
-// src: PC_PDB_2019 0x14119e720
-template <>
-CombatPath* CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicySearchWander>(Actor* apActor, const CombatPathingGoalPolicySearchWander& arGoalPolicy, CombatFlagsT<__int64> aParameters)
-{
-    return CreateCombatPath<CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>(
-        apActor,
-        CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>(arGoalPolicy, CombatPathingSearchPolicyStandard()),
-        CombatPathDestinationNone(),
-        aParameters);
-}
-}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorSearch
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-
-// @f4 0x14119e800  game/ai/combat/CombatPathUtilities.h:59
-namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-uint64_t CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone(uint64_t object, uint64_t source, uint64_t count, __m128* result, uint64_t value);
-
-uint64_t CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander(uint64_t apActor, uint64_t arGoalPolicy, uint64_t arSearchPolicy, uint64_t aParameters)
-{
-    __m128 result;
-    return CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone(apActor, arGoalPolicy, arSearchPolicy, &result, aParameters);
-}
-}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard
-
-// @f4 0x14119e820  game/ai/combat/CombatPathUtilities.inl:19
-namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone {
-struct Flags {
-    int64_t val;
-};
-
-struct CombatPathingRequest {
-    virtual void Destroy(uint32_t flags);
-    long uiRefCount;
-};
-
-struct BSTSmartPointer_CombatPathingRequest {
-    CombatPathingRequest* pPtr;
-    BSTSmartPointer_CombatPathingRequest() : pPtr(0) {}
-    ~BSTSmartPointer_CombatPathingRequest() {
-        if (pPtr && _InterlockedDecrement(&pPtr->uiRefCount) == 0) {
-            pPtr->Destroy(1);
-        }
-    }
-};
-
-struct RefObj2 {
-    virtual void V0();
-    virtual void ReleaseThis();
-    long refCount;
-};
-
-struct SmartPtr2 {
-    RefObj2* ptr;
-    SmartPtr2(const SmartPtr2& o) : ptr(o.ptr) {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
-        }
-    }
-    ~SmartPtr2() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
-            ptr->ReleaseThis();
-        }
-    }
-};
-
-struct RawSmartPtr2 {
-    RefObj2* ptr;
-    RawSmartPtr2() {}
-    ~RawSmartPtr2() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
-            ptr->ReleaseThis();
-        }
-    }
-};
-
-struct SearchStdFlags {
-    uint32_t f0;
-    uint8_t f4;
-    SearchStdFlags() : f0(0x10000), f4(0) {}
-};
-
-struct CombatPathingSearchPolicyStandard {
-    uint64_t u00;
-    uint64_t u08;
-    SearchStdFlags flags;
-    CombatPathingSearchPolicyStandard() : u00(0), u08(0), flags() {}
-    CombatPathingSearchPolicyStandard(const CombatPathingSearchPolicyStandard& o) : u00(o.u00), u08(o.u08), flags(o.flags) {}
-};
-
-
-struct BSPathingLOSGridMap { uint64_t d[16]; long iRefCount; };
-struct BSPathingLOSMap { uint64_t d[14]; long iRefCount; };
-struct BSTSmartPointer_BSPathingLOSGridMap {
-    BSPathingLOSGridMap* pPtr;
-    BSTSmartPointer_BSPathingLOSGridMap(const BSTSmartPointer_BSPathingLOSGridMap& o) : pPtr(o.pPtr) { if (pPtr) _InterlockedIncrement(&pPtr->iRefCount); }
-};
-struct BSTSmartPointer_BSPathingLOSMap {
-    BSPathingLOSMap* pPtr;
-    BSTSmartPointer_BSPathingLOSMap(const BSTSmartPointer_BSPathingLOSMap& o) : pPtr(o.pPtr) { if (pPtr) _InterlockedIncrement(&pPtr->iRefCount); }
-};
-struct CombatPathingGoalPolicySearchWander;
-extern "C" void CombatPathingGoalPolicySearchWander_dtor(CombatPathingGoalPolicySearchWander* self);
-struct CombatPathingGoalPolicySearchWander {
-    uint64_t pSearch;
-    uint32_t hActor;
-    BSTSmartPointer_BSPathingLOSGridMap spLOSGridMap;
-    float WanderLocation_x, WanderLocation_y, WanderLocation_z;
-    BSTSmartPointer_BSPathingLOSMap spLOSMap;
-    CombatPathingGoalPolicySearchWander(const CombatPathingGoalPolicySearchWander& o) : pSearch(o.pSearch), hActor(o.hActor), spLOSGridMap(o.spLOSGridMap), WanderLocation_x(o.WanderLocation_x), WanderLocation_y(o.WanderLocation_y), WanderLocation_z(o.WanderLocation_z), spLOSMap(o.spLOSMap) {}
-    ~CombatPathingGoalPolicySearchWander() { CombatPathingGoalPolicySearchWander_dtor(this); }
-};
-struct CombatPathRequestGeneric {
-    BSTSmartPointer_CombatPathingRequest spRequest;
-    CombatPathingGoalPolicySearchWander GoalData;
-    CombatPathingSearchPolicyStandard SearchData;
-    CombatPathRequestGeneric(const CombatPathingGoalPolicySearchWander& g, const CombatPathingSearchPolicyStandard& s) : spRequest(), GoalData(g), SearchData(s) {}
-};
-extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander(void* actor, const CombatPathRequestGeneric& req, const CombatPathDestinationNone& dest, Flags flags);
-// src: PC_PDB_2019 0x14119e820
-void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone(void* apActor, const CombatPathingGoalPolicySearchWander& arGoalPolicy, const CombatPathingSearchPolicyStandard& arSearchPolicy, const CombatPathDestinationNone& arDestination, Flags aParameters) {
-    CombatPathRequestGeneric req(arGoalPolicy, arSearchPolicy);
-    return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicySearchWander(apActor, req, arDestination, aParameters);
-}
-}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone
-
 // @f4 0x14119e8f0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFunc2 {
 extern "C" {
@@ -4739,7 +3934,6 @@ struct NewObj {
     uint64_t b;
 };
 
-
 struct Src {
     uint64_t Value_Function;
     uint64_t b;
@@ -4747,7 +3941,6 @@ struct Src {
     // src: reasoned name
     void* CreateClone();
 };
-
 
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
 void* Src::CreateClone()
@@ -4777,7 +3970,6 @@ public:
 
     char pad08[0x28 - 0x8];
 };
-
 
 class CombatBehaviorSearch;
 class CombatSearchLocation { public: enum PRIORITY { P0 }; };
@@ -4894,7 +4086,6 @@ struct NewObj {
     uint64_t b;
 };
 
-
 struct Src {
     uint64_t Value_Function;
     uint64_t Value_Data1;
@@ -4902,7 +4093,6 @@ struct Src {
     // src: reasoned name
     void* CreateClone();
 };
-
 
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
 void* Src::CreateClone()
@@ -5564,232 +4754,6 @@ int BSTArray::BSTArray_ForEach_lambda_e3f70b05(MatchTarget* const* functor)
     return result;
 }
 }   // namespace ns_BSTArray_ForEach_lambda_e3f70b05
-
-// @f4 0x14119f270  game/ai/combat/CombatPathBuilder.inl:82
-namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
-// "CombatPathBuilderStandard"
-extern uint32_t CombatPathBuilderStandard_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderStandard_GetClassType_uiclassType;
-extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderOpen_GetClassType_uiclassType;
-
-// Path object flags at +0x144.  src: reasoned layout (bit tests)
-struct CombatPath {
-    uint8_t unk000[0x144];
-    union {
-        uint32_t flags;
-        uint8_t lowFlags;
-    };
-
-    inline bool IsBuilt() const { return ((flags >> 1) & 1) != 0; }
-    inline bool IsOpen() const { return (lowFlags & 1) != 0; }
-};
-
-__forceinline uint32_t GetStandardBuilderTypeId()
-{
-    if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
-        CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderStandard_GetClassType_uiclassType = hash;
-    }
-    return CombatPathBuilderStandard_GetClassType_uiclassType;
-}
-
-__forceinline uint32_t GetOpenBuilderTypeId()
-{
-    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1)) {
-        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderOpen_GetClassType_uiclassType = hash;
-    }
-    return CombatPathBuilderOpen_GetClassType_uiclassType;
-}
-
-// src: reasoned name (name hash of the path builder type the path uses: standard when both flag bits are set, else open)
-uint32_t CombatPath_GetPathBuilderTypeId(CombatPath* path)
-{
-    bool built = path->IsBuilt();
-    if (built && path->IsOpen())
-        return GetStandardBuilderTypeId();
-    if (built && !path->IsOpen())
-        return GetOpenBuilderTypeId();
-    return GetOpenBuilderTypeId();
-}
-}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x14119f320  game/ai/combat/CombatPathBuilder.inl:82
-namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch {
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
-// "CombatPathBuilderStandard"
-extern uint32_t CombatPathBuilderStandard_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderStandard_GetClassType_uiclassType;
-extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderOpen_GetClassType_uiclassType;
-
-// Path object flags at +0x144.  src: reasoned layout (bit tests)
-struct CombatPath {
-    uint8_t unk000[0x144];
-    union {
-        uint32_t flags;
-        uint8_t lowFlags;
-    };
-
-    inline bool IsBuilt() const { return ((flags >> 1) & 1) != 0; }
-    inline bool IsOpen() const { return (lowFlags & 1) != 0; }
-};
-
-__forceinline uint32_t GetStandardBuilderTypeId()
-{
-    if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
-        CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderStandard_GetClassType_uiclassType = hash;
-    }
-    return CombatPathBuilderStandard_GetClassType_uiclassType;
-}
-
-__forceinline uint32_t GetOpenBuilderTypeId()
-{
-    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1)) {
-        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderOpen_GetClassType_uiclassType = hash;
-    }
-    return CombatPathBuilderOpen_GetClassType_uiclassType;
-}
-
-// src: reasoned name (name hash of the path builder type the path uses: standard when both flag bits are set, else open)
-uint32_t CombatPath_GetPathBuilderTypeId(CombatPath* path)
-{
-    bool built = path->IsBuilt();
-    if (built && path->IsOpen())
-        return GetStandardBuilderTypeId();
-    if (built && !path->IsOpen())
-        return GetOpenBuilderTypeId();
-    return GetOpenBuilderTypeId();
-}
-}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x14119f3d0  game/ai/combat/CombatPathBuilder.inl:82
-namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander {
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
-// "CombatPathBuilderStandard"
-extern uint32_t CombatPathBuilderStandard_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderStandard_GetClassType_uiclassType;
-extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderOpen_GetClassType_uiclassType;
-
-// Path object flags at +0x144.  src: reasoned layout (bit tests)
-struct CombatPath {
-    uint8_t unk000[0x144];
-    union {
-        uint32_t flags;
-        uint8_t lowFlags;
-    };
-
-    inline bool IsBuilt() const { return ((flags >> 1) & 1) != 0; }
-    inline bool IsOpen() const { return (lowFlags & 1) != 0; }
-};
-
-__forceinline uint32_t GetStandardBuilderTypeId()
-{
-    if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
-        CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderStandard", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderStandard_GetClassType_uiclassType = hash;
-    }
-    return CombatPathBuilderStandard_GetClassType_uiclassType;
-}
-
-__forceinline uint32_t GetOpenBuilderTypeId()
-{
-    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1)) {
-        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderOpen_GetClassType_uiclassType = hash;
-    }
-    return CombatPathBuilderOpen_GetClassType_uiclassType;
-}
-
-// src: reasoned name (name hash of the path builder type the path uses: standard when both flag bits are set, else open)
-uint32_t CombatPath_GetPathBuilderTypeId(CombatPath* path)
-{
-    bool built = path->IsBuilt();
-    if (built && path->IsOpen())
-        return GetStandardBuilderTypeId();
-    if (built && !path->IsOpen())
-        return GetOpenBuilderTypeId();
-    return GetOpenBuilderTypeId();
-}
-}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x14119f480  game/ai/combat/CombatPathBuilder.inl:78
-namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyInvestigateLocation {
-extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
-extern uint32_t CombatPathBuilderOpen_GetClassType_uiclassType;
-
-void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* name, uint32_t seed, uint32_t flags);
-
-uint32_t CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyInvestigateLocation()
-{
-    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1))
-    {
-        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        uint32_t hash;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderOpen_GetClassType_uiclassType = hash;
-        return hash;
-    }
-    return CombatPathBuilderOpen_GetClassType_uiclassType;
-}
-}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x14119f4d0  game/ai/combat/CombatPathBuilder.inl:78
-namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicySearch {
-extern unsigned int CombatPathBuilderOpen_GetClassType_local_static_guard;
-extern unsigned int CombatPathBuilderOpen_GetClassType_uiclassType;
-void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
-
-// src: string (CRC32 of "CombatPathBuilderOpen", cached in a function-local static)
-unsigned int GetTypeCRC_CombatPathBuilderOpen()
-{
-    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1))
-    {
-        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderOpen_GetClassType_uiclassType = crc;
-    }
-    return CombatPathBuilderOpen_GetClassType_uiclassType;
-}
-}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicySearch
-
-// @f4 0x14119f520  game/ai/combat/CombatPathBuilder.inl:78
-namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicySearchWander {
-extern unsigned int CombatPathBuilderOpen_GetClassType_local_static_guard;
-extern unsigned int CombatPathBuilderOpen_GetClassType_uiclassType;
-void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
-
-// src: string (CRC32 of "CombatPathBuilderOpen", cached in a function-local static)
-unsigned int GetTypeCRC_CombatPathBuilderOpen()
-{
-    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1))
-    {
-        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        unsigned int crc;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "CombatPathBuilderOpen", BSCRC32::FORCE_CASE_NONE, 0);
-        CombatPathBuilderOpen_GetClassType_uiclassType = crc;
-    }
-    return CombatPathBuilderOpen_GetClassType_uiclassType;
-}
-}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatPathingGoalPolicySearchWander
 
 // @f4 0x14119f5c0  game/ai/combat/CombatPathBuilder.h:325
 namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyInvestigateLocation {
@@ -6692,1946 +5656,6 @@ Request* AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolic
 }
 }   // namespace ns_AutoRegisterCombatPathingRequestGenericPath_ctor_CombatPathingGoalPolicySearchWander
 
-// @f4 0x1411a06a0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationLocation;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch
-
-// @f4 0x1411a06f0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_2 {
-// AutoRegisterCreator<CombatPathT<...Search...>, ...>'s constructor: the AutoRegisterFactory base registers the
-// object under its key in the combat object factory manager's creator map, then the derived vtable is installed.
-// src: RTTI (??_7?$AutoRegisterCreator@V?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@)
-
-class CombatObjectBase;
-class CombatCoveredPath;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-class CombatPathDestinationNone;
-
-template <class T>
-class CombatSharedPathT;
-
-template <class Goal, class Search>
-class CombatPathRequestGeneric;
-
-template <class Path, class Request, class Destination>
-class CombatPathT;
-
-template <class Key, class Product, unsigned int Size>
-class BSTCreateFactoryManager;
-
-
-void* BSTSingletonImplicit_QInstance_CombatObjectBase();   // the factory manager singleton
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* map, const uint32_t& key, const void* const& creator);   // map insert
-
-template <class Creator, class Manager>
-class AutoRegisterFactory {
-public:
-    AutoRegisterFactory(const uint32_t& key)
-    {
-        BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, this);
-    }
-    virtual ~AutoRegisterFactory();
-    virtual void* Create();
-};
-
-template <class T, class Manager>
-struct AutoRegisterCreator : public AutoRegisterFactory<BSTDerivedCreator<T, CombatObjectBase>, Manager> {
-    AutoRegisterCreator(const uint32_t& key) : AutoRegisterFactory<BSTDerivedCreator<T, CombatObjectBase>, Manager>(key)
-    {
-    }
-    virtual ~AutoRegisterCreator();
-};
-
-template AutoRegisterCreator<
-    CombatPathT<CombatSharedPathT<CombatCoveredPath>,
-                CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>,
-                CombatPathDestinationNone>,
-    BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> >::AutoRegisterCreator(const uint32_t& key);
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_2
-
-// @f4 0x1411a0740  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_3 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearchWander;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSearch_3
-
-// @f4 0x1411a0790  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationLocation;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch
-
-// @f4 0x1411a07e0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a0830  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearchWander;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2
-
-// @f4 0x1411a0880  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatBehaviorSearch {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationLocation;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatBehaviorSearch
-
-// @f4 0x1411a08d0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone
-
-// @f4 0x1411a0920  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_13[];
-extern const void* const AutoRegisterCreator_vftable_CombatPathingGoalPolicySearchWander[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicySearchWander(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingGoalPolicySearchWander(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_13;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_CombatPathingGoalPolicySearchWander;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a0970  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-struct AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Registrar {
-    void** vtable;
-};
-
-struct AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Manager {
-    uint8_t base[8];
-    uint8_t factories[1];
-};
-
-AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Manager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, uint64_t id, AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Registrar** creator);
-
-extern void* AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_10[];
-extern void* AutoRegisterCreator_vftable_CombatPathingGoalPolicyInvestigateLocation[];
-
-// Constructor: registers this creator with the factory manager under the given id, then installs the final vtable.
-AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Registrar* AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation(AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Registrar* self, uint64_t arIdentifier)
-{
-    AutoRegisterCreator_ctor_CombatPathingGoalPolicyInvestigateLocation_Registrar* creator = self;
-    self->vtable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatPath_10;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, &creator);
-    self->vtable = AutoRegisterCreator_vftable_CombatPathingGoalPolicyInvestigateLocation;
-    return self;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a09c0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone
-
-// @f4 0x1411a0a10  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-template <class T0, class T1, class T2>
-class CombatPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone
-
-// @f4 0x1411a0a60  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class CombatPathingGoalPolicyInvestigateLocation;
-template <class T0, class T1>
-class CombatPathingRequestGeneric;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSPathingRequest > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a0ab0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch {
-// Vtable pointers in .rdata (AutoRegisterFactory temp, AutoRegisterCreator final) // src: PDB 1.10.155
-extern void* AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch;
-extern void* AutoRegisterCreator_vftable_CombatPathingGoalPolicySearch;
-
-// BSTSingletonImplicit QInstance // src: PDB 1.10.155
-void* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// BSTScatterTableBase SetAtImpl // src: PDB 1.10.155
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* scatterTable, uint32_t* key, void** value);
-
-// AutoRegisterCreator constructor // src: PDB 1.10.155
-void* __fastcall AutoRegisterCreator_ctor_CombatPathingGoalPolicySearch(void* _this, uint32_t* arIdentifier)
-{
-    *(void**)_this = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch;
-    void* pThisLocal = _this;
-    void* pFactory = BSTSingletonImplicit_QInstance_BSPathingRequest();
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2((char*)pFactory + 8, arIdentifier, &pThisLocal);
-    *(void**)_this = &AutoRegisterCreator_vftable_CombatPathingGoalPolicySearch;
-    return _this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a0b00  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class CombatPathingGoalPolicySearchWander;
-template <class T0, class T1>
-class CombatPathingRequestGeneric;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, BSPathingRequest > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a0b50  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatSearchLockData {
-class BSPathingLockData;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class CombatSearchLockData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(uint32_t& key, IBSTCreator<BSPathingLockData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatSearchLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > > : public BSTDerivedCreator<CombatSearchLockData, BSPathingLockData > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingLockData>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingLockData()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatSearchLockData, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatSearchLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatSearchLockData, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatSearchLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatSearchLockData
-
-// @f4 0x1411a0ba0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch {
-
-
-template<class Key, class Base, unsigned Capacity> class BSTCreateFactoryManager;
-
-typedef CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation,
-                                 CombatPathingSearchPolicyStandard> InvestigateRequest;
-typedef CombatPathT<CombatSharedPathT<CombatCoveredPath>, InvestigateRequest,
-                    CombatPathDestinationLocation> InvestigatePath;
-typedef BSTDerivedCreator<InvestigatePath, CombatObjectBase> InvestigateCreator;
-typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> CombatPathFactory;
-
-struct FactoryRegistry
-{
-    void* state;
-    void* entries;
-};
-
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* entries, const uint32_t& key, void* const& creator);
-
-template<class Creator, class Factory>
-class AutoRegisterFactory
-{
-public:
-    AutoRegisterFactory() {}
-    virtual ~AutoRegisterFactory();
-
-    AutoRegisterFactory* AutoRegisterFactory_ctor_CombatPathingGoalPolicyInvestigateLocation(const uint32_t& key);
-};
-
-template<>
-AutoRegisterFactory<InvestigateCreator, CombatPathFactory>*
-AutoRegisterFactory<InvestigateCreator, CombatPathFactory>::AutoRegisterFactory_ctor_CombatPathingGoalPolicyInvestigateLocation(const uint32_t& aIdentifier)
-{
-    this->AutoRegisterFactory::AutoRegisterFactory();
-    void* creator = this;
-    FactoryRegistry* registry = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->entries, aIdentifier, creator);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch
-
-// @f4 0x1411a0bf0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_2 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_2
-
-// @f4 0x1411a0c40  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_3 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearchWander;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_3
-
-// @f4 0x1411a0c90  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_4 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationLocation;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_4
-
-// @f4 0x1411a0ce0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_5 {
-class CombatPath;
-
-
-template<class Path> class CombatSharedPathT;
-template<class Key, class Base, unsigned Capacity> class BSTCreateFactoryManager;
-
-typedef CombatPathRequestGeneric<CombatPathingGoalPolicySearch,
-                                 CombatPathingSearchPolicyStandard> SearchRequest;
-typedef CombatPathT<CombatSharedPathT<CombatPath>, SearchRequest,
-                    CombatPathDestinationNone> SearchPath;
-typedef BSTDerivedCreator<SearchPath, CombatObjectBase> SearchCreator;
-typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> CombatPathFactory;
-
-struct FactoryRegistry
-{
-    void* state;
-    void* entries;
-};
-
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* entries, const uint32_t& key, void* const& creator);
-
-template<class Creator, class Factory>
-class AutoRegisterFactory
-{
-public:
-    AutoRegisterFactory() {}
-    virtual ~AutoRegisterFactory();
-
-    AutoRegisterFactory* AutoRegisterFactory_ctor_CombatPathingGoalPolicySearch(const uint32_t& key);
-};
-
-template<>
-AutoRegisterFactory<SearchCreator, CombatPathFactory>*
-AutoRegisterFactory<SearchCreator, CombatPathFactory>::AutoRegisterFactory_ctor_CombatPathingGoalPolicySearch(const uint32_t& aIdentifier)
-{
-    this->AutoRegisterFactory::AutoRegisterFactory();
-    void* creator = this;
-    FactoryRegistry* registry = BSTSingletonImplicit_QInstance_CombatObjectBase();
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->entries, aIdentifier, creator);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_5
-
-// @f4 0x1411a0d30  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_6 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearchWander;
-class CombatPathingSearchPolicyStandard;
-template <class T0>
-class CombatSharedPathT;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_6
-
-// @f4 0x1411a0d80  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationLocation;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch
-
-// @f4 0x1411a0dd0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatCoveredPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone
-
-// @f4 0x1411a0e20  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch_2 {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatCoveredPath;
-class CombatObjectBase;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearchWander;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch_2
-
-// @f4 0x1411a0e70  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorSearch {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationLocation;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationLocation >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorSearch
-
-// @f4 0x1411a0ec0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearch;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone
-
-// @f4 0x1411a0f10  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatPath;
-class CombatPathDestinationNone;
-template <class T0, class T1>
-class CombatPathRequestGeneric;
-template <class T0, class T1, class T2>
-class CombatPathT;
-class CombatPathingGoalPolicySearchWander;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone
-
-// @f4 0x1411a0f60  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class CombatPathingGoalPolicyInvestigateLocation;
-template <class T0, class T1>
-class CombatPathingRequestGeneric;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a0fb0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class CombatPathingGoalPolicySearch;
-template <class T0, class T1>
-class CombatPathingRequestGeneric;
-class CombatPathingSearchPolicyStandard;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a1000  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander {
-struct WanderRequestFactory;
-struct PathingFactoryTable;
-
-struct PathingFactoryManager
-{
-    void* dispatch;
-    PathingFactoryTable& GetTable();
-};
-
-extern const char AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander;
-PathingFactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(PathingFactoryTable* table, const uint32_t* requestType,
-                   WanderRequestFactory* const* factory);
-
-struct WanderRequestFactory
-{
-    const void* dispatch;
-};
-
-WanderRequestFactory* AutoRegisterFactory_ctor_CombatPathingGoalPolicySearchWander(WanderRequestFactory* factory,
-                                   const uint32_t* aIdentifier)
-{
-    factory->dispatch = &AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander;
-    WanderRequestFactory* registeredFactory = factory;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), aIdentifier, &registeredFactory);
-    return factory;
-}
-
-inline PathingFactoryTable& PathingFactoryManager::GetTable()
-{
-    return *reinterpret_cast<PathingFactoryTable*>(this + 1);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a1050  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatSearchLockData {
-class BSPathingLockData;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class CombatSearchLockData;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(uint32_t& key, IBSTCreator<BSPathingLockData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatSearchLockData, BSPathingLockData >, BSTSmartPointerPathingFactoryManager<BSPathingLockData, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingLockData>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingLockData()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingLockData_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatSearchLockData
-
 // @f4 0x1411a10a0  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatPathingGoalPolicyInvestigateLocation {
 // Template arguments of the factory (names from the RTTI of its vtable).
@@ -9161,7 +6185,6 @@ class CombatBehaviorSearchInvestigateFromCover;
 
 // src: RTTI
 
-
 typedef CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*> >
     LocalExpression;
 
@@ -9454,107 +6477,6 @@ void** CombatBehaviorTreeNodeUpdateFunction_ctor(void** apThis, void* const* arF
 }
 }   // namespace ns_CombatBehaviorTreeNodeUpdateFunction_ctor
 
-// @f4 0x1411a1cf0  game/ai/combat/CombatPathBuilder.inl:203
-namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-struct Object;
-struct Object2;
-struct CombatPathingRequest;
-struct CombatNavmeshSearch;
-struct Object5;
-
-struct Object
-{
-    void* m0;
-    uint8_t pad8[0x168];
-    CombatPathingRequest* spRequest;
-    uint8_t pad178[0x50];
-    int eState;
-    uint8_t pad1cc[0x4u];
-    CombatNavmeshSearch* pSearch;
-    void* spCoverSearch;
-    void* GoalLocation_pSearch;
-    uint8_t pad1e8[0x28];
-    unsigned char m210;
-};
-
-struct Object2
-{
-    Object5* m0;
-    void* m8;
-    int m10;
-    unsigned char m14;
-    uint8_t pad15[0x3];
-    float m18;
-    unsigned char m1c;
-};
-
-struct CombatPathingRequest
-{
-    virtual void vf0();
-    virtual void GetType();
-    virtual void CopyTo();
-    virtual void Write();
-    virtual void Read();
-    virtual void CheckValid();
-    virtual void PrintDebugText();
-    virtual void UpdateRequest();
-    virtual unsigned char SetupSearch(void*);
-};
-
-struct CombatNavmeshSearch
-{
-    char pad0[0x170];
-    CombatPathingRequest* spRequest;
-};
-
-struct Object5
-{
-    uint8_t pad0[0x170];
-    void* spRequest;
-};
-
-extern "C" unsigned char CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyInvestigateLocation[];
-float CombatTunnelPathController_CalculateTunnelCost(void*);
-void* CombatCoverSearch_SetRequest(void*, void*);
-void* CombatNavmeshSearch_ctor(void*);
-void* CombatPathingGoalPolicyLocation_SetupGoal(void*, void*);
-void* CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Object2*, void*);
-
-void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(Object* apArg1)
-{
-    CombatNavmeshSearch_ctor(apArg1);
-    apArg1->pSearch = 0;
-    apArg1->spCoverSearch = 0;
-    apArg1->GoalLocation_pSearch = 0;
-    Object2* sub = (Object2*)&apArg1->m210;
-    sub->m0 = 0;
-    sub->m8 = 0;
-    sub->m14 = 0;
-    sub->m18 = 0.0f;
-    sub->m1c = 0;
-    sub->m10 = 0x10000;
-    CombatPathingRequest* value3 = apArg1->spRequest;
-    apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyInvestigateLocation;
-    unsigned char result2 = value3->SetupSearch(apArg1);
-    if (!result2)
-    {
-        apArg1->eState = 2;
-    }
-    void* coverSearch = apArg1->spCoverSearch;
-    (&apArg1->pSearch)[0] = (CombatNavmeshSearch *)(apArg1);
-    CombatCoverSearch_SetRequest(coverSearch, apArg1->spRequest);
-    CombatNavmeshSearch* search = apArg1->pSearch;
-    (&apArg1->GoalLocation_pSearch)[0] = apArg1;
-    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->GoalLocation_pSearch, search->spRequest);
-    CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
-    auto t1 = sub->m0->spRequest;
-    float result6 = CombatTunnelPathController_CalculateTunnelCost(t1);
-    (&sub->m1c)[0] = 0;
-    (&sub->m18)[0] = result6;
-    return apArg1;
-}
-}   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel
-
 // @f4 0x1411a1f90  game/ai/combat/CombatPathBuilder.inl:203
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
 class CombatPathingRequest;
@@ -9743,268 +6665,6 @@ CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::CombatNavmeshSearchT(
 template class CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>;
 }   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard
 
-// @f4 0x1411a2110  game/ai/combat/CombatPathBuilder.inl:203
-namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-// CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander,
-// CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT  // src: PDB 1.10.155
-// Constructor: builds the base search, resets both policies and lets the
-// request set the search up.
-
-extern const unsigned char CombatNavmeshSearchT_vftable_CombatPathingGoalPolicySearchWander[];  // vtable of the search
-extern void CombatNavmeshSearch_ctor(void* apSearch, void* apBuilder, const void* arspRequest);
-extern void CombatPathingGoalPolicySearchWander_Setup(void* apPolicy, void* apSearch);
-extern void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(void* apPolicy, void* apSearch);
-
-struct CombatNavmeshSearchT;
-struct CombatPathingRequest;   // src: PDB 1.10.155
-
-struct CombatPathingRequest  // src: PDB 1.10.155
-{
-  virtual ~CombatPathingRequest();
-  virtual unsigned int GetType();
-  virtual void CopyTo(void* apTarget);
-  virtual void Write(void* apWriter);
-  virtual void Read(void* apReader);
-  virtual void CheckValid();
-  virtual void PrintDebugText(void* apText);
-  virtual bool UpdateRequest();
-  virtual bool SetupSearch(CombatNavmeshSearchT* apSearch);
-};
-
-struct NodeArrayT : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-struct EdgeArrayT : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-struct AStarSearchBase
-{
-  const void* __vftable;  // 00
-  char unk008[0x160];     // 08
-};
-
-struct CombatNavmeshSearch : AStarSearchBase  // src: PDB 1.10.155
-{
-  CombatPathBuilder* pBuilder;      // 168
-  CombatPathingRequest* spRequest;  // 170
-  NodeArrayT NodeArray;             // 178
-  EdgeArrayT LinkArray;             // 190
-  NodeArrayT WaypointArray;         // 1a8
-  const void* pAlternateGoalNode;   // 1c0
-  int eState;                       // 1c8
-};
-
-
-struct CombatPathingGoalPolicySearchWander : CombatPathingGoalPolicy  // src: PDB 1.10.155
-{
-  unsigned int hActor;         // 08
-  BSPathingLOSGridMap* spLOSGridMap;          // 10
-  float WanderLocation[3];     // 18
-  int unk24;                   // 24
-  BSPathingLOSMap* spLOSMap;              // 28
-};
-
-
-struct CombatPathingSearchPolicyStandard : CombatPathingSearchPolicy  // src: PDB 1.10.155
-{
-  CombatPathingRequest* pRequest;         // 08
-  bool bBackwardSearch;   // 10
-  bool bLargeActor;       // 11
-  bool bCanWalk;          // 12
-  bool bCanSwim;          // 13
-  bool bCanFloat;         // 14
-};
-
-struct CombatNavmeshSearchT : CombatNavmeshSearch
-{
-  CombatPathingGoalPolicySearchWander GoalPolicy;  // 1d0
-  CombatPathingSearchPolicyStandard SearchPolicy;  // 200
-
-  CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard(CombatPathBuilder* apBuilder, const void* arspRequest);
-};
-
-CombatNavmeshSearchT* CombatNavmeshSearchT::CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard(CombatPathBuilder* apBuilder,
-                                                          const void* arspRequest)
-{
-  CombatNavmeshSearch_ctor(this, apBuilder, arspRequest);
-
-  CombatPathingSearchPolicyStandard* pPolicy = &this->SearchPolicy;
-
-  this->GoalPolicy.pSearch = nullptr;
-  this->GoalPolicy.hActor = 0;
-  this->GoalPolicy.spLOSGridMap = nullptr;
-  this->GoalPolicy.spLOSMap = nullptr;
-
-  pPolicy->pSearch = nullptr;
-  pPolicy->pRequest = nullptr;
-  pPolicy->bBackwardSearch = false;
-  pPolicy->bLargeActor = false;
-  pPolicy->bCanWalk = true;
-  pPolicy->bCanSwim = false;
-  pPolicy->bCanFloat = false;
-
-  CombatPathingRequest* pPtr = this->spRequest;
-  this->__vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicySearchWander;
-  if (!pPtr->SetupSearch(this))
-    this->eState = ::CombatNavmeshSearch::FAILED;
-
-  CombatPathingGoalPolicySearchWander_Setup(&this->GoalPolicy, this);
-  CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(pPolicy, this);
-  return this;
-}
-}   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard
-
-// @f4 0x1411a21c0  game/ai/combat/CombatTunnelPath.inl:96
-namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyInvestigateLocation {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyInvestigateLocation[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyInvestigateLocation();
-};
-// Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyInvestigateLocation()
-{
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(this);
-    vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyInvestigateLocation;
-    return this;
-}
-}   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a21f0  game/ai/combat/CombatTunnelPath.inl:96
-namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch {
-// vftable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>.  src: RTTI
-extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearch[];
-
-struct CombatNavmeshSearchTunnel {
-    const void* const* vftable;
-
-    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch(CombatPathBuilder* apBuilder,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
-};
-// Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* self, CombatPathBuilder*,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
-
-// src: RTTI - CombatNavmeshSearchTunnel<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard> constructor.
-CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch(CombatPathBuilder* apBuilder,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
-{
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
-    vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearch;
-    return this;
-}
-}   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a2220  game/ai/combat/CombatTunnelPath.inl:96
-namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander {
-// vftable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>.  src: RTTI
-extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearchWander[];
-
-struct CombatNavmeshSearchTunnel {
-    const void* const* vftable;
-
-    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander(CombatPathBuilder* apBuilder,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest);
-};
-// Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* self, CombatPathBuilder*,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
-
-// src: RTTI - CombatNavmeshSearchTunnel<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard> constructor.
-CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander(CombatPathBuilder* apBuilder,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
-{
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel(this, apBuilder, arspRequest);
-    vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicySearchWander;
-    return this;
-}
-}   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a2250  game/ai/combat/CombatPathBuilder.h:175
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation {
-// vftable of CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>.  src: RTTI
-extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicyInvestigateLocation[];
-
-struct CombatPathBuilderT {
-    const void* const* vftable;
-
-    CombatPathBuilderT* CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation(
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
-};
-// Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatPathBuilderT* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
-
-// src: RTTI - CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard> constructor.
-CombatPathBuilderT* CombatPathBuilderT::CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation(
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
-{
-    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
-    vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicyInvestigateLocation;
-    return this;
-}
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a2280  game/ai/combat/CombatPathBuilder.h:175
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch {
-// The vftable installed into the object at construction.  src: RTTI -
-// ??_7?$CombatPathBuilderT@VCombatPathBuilderOpen@@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@6B@
-// (the executable's symbol map binds that vftable to 0x142d77268).
-extern "C" char CombatPathBuilderT_vftable_CombatPathingGoalPolicySearch[];
-
-// Base constructor, bound by its address in the executable's symbol map.
-extern "C" void CombatPathBuilderOpen_ctor(void* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
-
-// Constructor of the CombatPathBuilderT specialization: run the engine base
-// constructor, then install this specialization's own vftable.
-void* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch(void* self,
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
-{
-    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
-    *(void**)self = &CombatPathBuilderT_vftable_CombatPathingGoalPolicySearch;
-    return self;
-}
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a22b0  game/ai/combat/CombatPathBuilder.h:175
-namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander {
-// vftable of CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>.  src: RTTI
-extern const void* const CombatPathBuilderT_vftable_CombatPathingGoalPolicySearchWander[];
-
-struct CombatPathBuilderT {
-    const void* const* vftable;
-
-    CombatPathBuilderT* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander(
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution);
-};
-// Base class constructor.
-void CombatPathBuilderOpen_ctor(CombatPathBuilderT* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
-
-// src: RTTI - CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard> constructor.
-CombatPathBuilderT* CombatPathBuilderT::CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander(
-    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
-    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
-{
-    CombatPathBuilderOpen_ctor(this, arspRequest, arspSolution);
-    vftable = CombatPathBuilderT_vftable_CombatPathingGoalPolicySearchWander;
-    return this;
-}
-}   // namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearchWander
-
 // @f4 0x1411a2370
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch {
 struct CombatPathRequestGeneric   // the members used here
@@ -10051,115 +6711,6 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorSearch(CombatPathRequestGen
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch
 
-// @f4 0x1411a23f0  game/ai/combat/CombatPath.h:476
-namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_2 {
-struct CombatCoverSearch
-{
-    void* m_vtable;
-    long m_uiRefCount;
-};
-
-struct Source
-{
-    uint64_t pSearch;
-    CombatCoverSearch* ref;
-    uint64_t GoalLocation_pSearch;
-    uint64_t GoalLocation_Goal_pNavMesh;
-    uint16_t GoalLocation_Goal_usTriangle;
-    uint16_t unk22_pad;
-    uint32_t unk24_pad;
-    uint32_t GoalLocation_Goal_Location_x;
-    uint32_t GoalLocation_Goal_Location_y;
-    uint32_t GoalLocation_Goal_Location_z;
-    uint32_t unk34;
-    uint32_t fLOSDistance;
-    uint32_t unk3c;
-    uint32_t unk40;
-};
-
-struct CombatPathingSearchPolicyStandard
-{
-    uint64_t pSearch;
-    uint64_t pRequest;
-    uint64_t unk10;
-};
-
-struct CombatPathRequestGeneric
-{
-    uint64_t spRequest;
-    uint64_t GoalData_pSearch;
-    CombatCoverSearch* GoalData_spCoverSearch;
-    uint64_t GoalData_GoalLocation_pSearch;
-    uint64_t GoalData_GoalLocation_Goal_pNavMesh;
-    uint16_t GoalData_GoalLocation_Goal_usTriangle;
-    uint16_t unk2a_pad;
-    uint32_t unk2c_pad;
-    uint32_t GoalData_GoalLocation_Goal_Location_x;
-    uint32_t GoalData_GoalLocation_Goal_Location_y;
-    uint32_t GoalData_GoalLocation_Goal_Location_z;
-    uint32_t unk3c;
-    uint32_t GoalData_fLOSDistance;
-    uint64_t SearchData_pSearch;
-    uint64_t SearchData_pRequest;
-    uint64_t unk58;
-};
-
-CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_2(CombatPathRequestGeneric* dest, const Source* arGoalPolicy, const CombatPathingSearchPolicyStandard* arSearchPolicy)
-{
-    dest->spRequest = 0;
-    dest->GoalData_pSearch = arGoalPolicy->pSearch;
-    dest->GoalData_spCoverSearch = arGoalPolicy->ref;
-
-    CombatCoverSearch* ref = arGoalPolicy->ref;
-    if (ref != 0)
-        _InterlockedIncrement(&ref->m_uiRefCount);
-    dest->GoalData_spCoverSearch = ref;
-
-    dest->GoalData_GoalLocation_pSearch = arGoalPolicy->GoalLocation_pSearch;
-    dest->GoalData_GoalLocation_Goal_pNavMesh = arGoalPolicy->GoalLocation_Goal_pNavMesh;
-    dest->GoalData_GoalLocation_Goal_usTriangle = arGoalPolicy->GoalLocation_Goal_usTriangle;
-    dest->GoalData_GoalLocation_Goal_Location_x = arGoalPolicy->GoalLocation_Goal_Location_x;
-    dest->GoalData_GoalLocation_Goal_Location_y = arGoalPolicy->GoalLocation_Goal_Location_y;
-    dest->GoalData_GoalLocation_Goal_Location_z = arGoalPolicy->GoalLocation_Goal_Location_z;
-    dest->GoalData_fLOSDistance = arGoalPolicy->fLOSDistance;
-
-    dest->SearchData_pSearch = arSearchPolicy->pSearch;
-    dest->SearchData_pRequest = arSearchPolicy->pRequest;
-    dest->unk58 = arSearchPolicy->unk10;
-    return dest;
-}
-}   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_2
-
-// @f4 0x1411a2470  game/ai/combat/CombatPath.h:475
-namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_3 {
-struct CombatPathRequestGeneric
-{
-	volatile unsigned __int64 spRequest;
-	volatile unsigned __int64 GoalData_pSearch;
-	volatile unsigned __int64 GoalData_spCoverSearch;
-	volatile unsigned __int64 GoalData_GoalLocation_pSearch;
-	char pad20[0x28];
-	volatile unsigned __int64 SearchData_pSearch;
-	volatile unsigned __int64 SearchData_pRequest;
-	volatile unsigned int u58;
-	volatile unsigned char SearchData_bCanFloat;
-};
-
-
-CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_3(CombatPathRequestGeneric* apThis)
-{
-	apThis->spRequest = 0;
-	apThis->GoalData_pSearch = 0;
-	apThis->GoalData_spCoverSearch = 0;
-	apThis->GoalData_GoalLocation_pSearch = 0;
-	apThis->SearchData_pSearch = 0;
-	apThis->SearchData_pRequest = 0;
-	apThis->SearchData_bCanFloat = 0;
-	apThis->u58 = 0x10000;
-	return apThis;
-}
-}   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_3
-
 // @f4 0x1411a24a0
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_4 {
 // Refcounted pointee: its intrusive refcount sits at offset +8.
@@ -10200,45 +6751,6 @@ extern "C" CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehavio
     return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_4
-
-// @f4 0x1411a2500  game/ai/combat/CombatPath.h:476
-namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_5 {
-struct CombatPathRequestGeneric;
-struct Arg2;
-
-struct Member8_Object
-{
-	char data[0x50];
-};
-
-struct CombatPathRequestGeneric
-{
-	unsigned __int64 spRequest;
-	Member8_Object k8;
-	unsigned __int64 SearchData_pSearch;
-	unsigned __int64 SearchData_pRequest;
-	unsigned __int64 u68;
-};
-
-struct Arg2
-{
-	unsigned __int64 pSearch;
-	unsigned __int64 pRequest;
-	unsigned __int64 u10;
-};
-
-void CombatPathingGoalPolicySearch_ctor(void*);
-
-CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_5(CombatPathRequestGeneric* apThis, void*, Arg2* arSearchPolicy)
-{
-	apThis->spRequest = 0;
-	CombatPathingGoalPolicySearch_ctor(&apThis->k8);
-	apThis->SearchData_pSearch = arSearchPolicy->pSearch;
-	apThis->SearchData_pRequest = arSearchPolicy->pRequest;
-	apThis->u68 = arSearchPolicy->u10;
-	return apThis;
-}
-}   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_5
 
 // @f4 0x1411a2550  game/ai/combat/CombatPath.h:475
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6 {
@@ -10293,8 +6805,6 @@ struct CombatPathingRequest {
     long uiRefCount;          // +0x08
 };
 
-
-
 // The record this routine copies.  The three owned pointers each carry a
 // separate reference that has to be retained by the destination.
 struct CombatPathRequestGeneric {
@@ -10343,1407 +6853,6 @@ CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(C
     return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_7
-
-// @f4 0x1411a2630  game/ai/combat/CombatPath.h:476
-namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_8 {
-// Objects counted at +0x80 and +0x70.
-struct CountedA {
-    char pad00[0x80];
-    long refCount;  // 80
-};
-struct CountedB {
-    char pad00[0x70];
-    long refCount;  // 70
-};
-
-// Smart pointers (copying takes a reference).
-struct PointerA {
-    PointerA(const PointerA& other) : object(other.object)
-    {
-        if (other.object)
-        {
-            _InterlockedIncrement(&other.object->refCount);
-        }
-    }
-    CountedA* object;
-};
-struct PointerB {
-    PointerB(const PointerB& other) : object(other.object)
-    {
-        if (other.object)
-        {
-            _InterlockedIncrement(&other.object->refCount);
-        }
-    }
-    CountedB* object;
-};
-
-struct Record {
-    uint64_t pSearch;          // 00
-    uint32_t hActor;        // 08
-    PointerA spLOSGridMap;  // 10
-    uint32_t WanderLocation[3];   // 18
-    PointerB spLOSMap;  // 28
-};
-
-struct Extra {
-    uint64_t data[3];
-};
-
-// A queued node: link, record, extra data.
-struct Node {
-    Node(const Record& record, const Extra& extra);
-
-    Node* next;     // 00
-    Record record;  // 08
-    Extra extra;    // 38
-};
-
-// CombatPathRequestGeneric_ctor_CombatBehaviorSearch_7 - constructor: an unlinked node holding copies of `record` and `extra`.
-Node::Node(const Record& record, const Extra& extra)
-    : next(NULL), record(record), extra(extra)
-{
-}
-}   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_8
-
-// @f4 0x1411a26a0  game/ai/combat/CombatPath.h:475
-namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_9 {
-struct CombatPathRequestGeneric
-{
-	volatile unsigned __int64 spRequest;
-	volatile unsigned __int64 GoalData_pSearch;
-	volatile unsigned int GoalData_hActor;
-	char pad14[0x4];
-	volatile unsigned __int64 GoalData_spLOSGridMap;
-	char pad20[0x10];
-	volatile unsigned __int64 GoalData_spLOSMap;
-	volatile unsigned __int64 SearchData_pSearch;
-	volatile unsigned __int64 SearchData_pRequest;
-	volatile unsigned int u48;
-	volatile unsigned char SearchData_bCanFloat;
-};
-
-
-CombatPathRequestGeneric* CombatPathRequestGeneric_ctor_CombatBehaviorSearch_8(CombatPathRequestGeneric* apThis)
-{
-	apThis->spRequest = 0;
-	apThis->GoalData_pSearch = 0;
-	apThis->GoalData_hActor = 0;
-	apThis->GoalData_spLOSGridMap = 0;
-	apThis->GoalData_spLOSMap = 0;
-	apThis->SearchData_pSearch = 0;
-	apThis->SearchData_pRequest = 0;
-	apThis->SearchData_bCanFloat = 0;
-	apThis->u48 = 0x10000;
-	return apThis;
-}
-}   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_9
-
-// @f4 0x1411a26d0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch {
-// The destination point a path request is built from.  src: reasoned name
-struct CombatPathDestinationLocation {
-    int32_t x;          // 0x00
-    int32_t y;          // 0x04
-    int32_t z;          // 0x08
-    int32_t unknown0c;  // 0x0c
-    uint64_t Destination_pSpace;    // 0x10
-    int32_t fRadius;     // 0x18
-};
-
-// A combat path object up to its destination fields.  src: RTTI
-// (??_7?$CombatPathT@...CombatPathingGoalPolicyInvestigateLocation...@@6B@)
-struct CombatPathGeneric {
-    void* vtable;                  // 0x000
-    unsigned char base[0xc8];      // 0x008  engine base classes, not modelled yet
-    unsigned char sharedPath[0x60];// 0x0d0  CombatSharedPathT<CombatCoveredPath>
-    int32_t Destination_Point_x;          // 0x130
-    int32_t Destination_Point_y;          // 0x134
-    int32_t Destination_Point_z;          // 0x138
-    int32_t destinationPad;        // 0x13c
-    uint64_t Destination_pSpace;    // 0x140
-    int32_t fRadius;     // 0x148
-};
-
-extern "C" unsigned char CombatPathT_vftable_36[];
-extern "C" void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatPathGeneric* path, void* request, void* start, const CombatPathDestinationLocation* destination);
-extern "C" void CombatPathRequestGeneric_ctor_CombatBehaviorSearch(void* sharedPath, void* goal);
-
-// Builds a combat path towards an investigated location.  src: RTTI
-CombatPathGeneric* CombatPath_InvestigateLocation_ctor(CombatPathGeneric* path, void* apActor,
-                                                       void* arRequest, const CombatPathDestinationLocation* arDestination,
-                                                       void* aParameters)
-{
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, apActor, aParameters, arDestination);
-    CombatPathRequestGeneric_ctor_CombatBehaviorSearch(path->sharedPath, arRequest);
-    path->Destination_Point_x = arDestination->x;
-    path->Destination_Point_y = arDestination->y;
-    path->Destination_Point_z = arDestination->z;
-    path->Destination_pSpace = arDestination->Destination_pSpace;
-    path->fRadius = arDestination->fRadius;
-    path->vtable = CombatPathT_vftable_36;
-    return path;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch
-
-// @f4 0x1411a2750  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_2 {
-struct CombatPathT;
-
-struct CombatPathT
-{
-    void* m0;
-    uint8_t pad8[0xc8];
-    void* __restrict spRequest;
-    void* __restrict GoalData_pSearch;
-    void* __restrict GoalData_spCoverSearch;
-    void* GoalData_GoalLocation_pSearch;
-    uint8_t padf0[0x28];
-    void* SearchData_pSearch;
-    void* __restrict SearchData_pRequest;
-    int m128;
-    unsigned char SearchData_bCanFloat;
-    uint8_t pad12d[0x3];
-    float Destination_Point_x;
-    float Destination_Point_y;
-    float Destination_Point_z;
-    uint8_t pad13c[0x4];
-    void* Destination_pSpace;
-    float fRadius;
-    void* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation();
-};
-
-extern float NiPoint3_ZERO;
-extern float NiPoint3_ZERO_y;
-extern float NiPoint3_ZERO_z;
-extern float CombatPath_DEFAULT_RADIUS;
-extern unsigned char CombatPathT_vftable_36[];
-void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
-
-void* CombatPathT::CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation()
-{
-    CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this);
-    this->spRequest = 0;
-    this->GoalData_pSearch = 0;
-    this->GoalData_spCoverSearch = 0;
-    this->GoalData_GoalLocation_pSearch = 0;
-    this->SearchData_pSearch = 0;
-    this->SearchData_pRequest = 0;
-    this->SearchData_bCanFloat = 0;
-    this->m128 = 0x10000;
-    (&this->Destination_Point_x)[0] = NiPoint3_ZERO;
-    this->Destination_Point_y = NiPoint3_ZERO_y;
-    this->Destination_Point_z = NiPoint3_ZERO_z;
-    this->Destination_pSpace = 0;
-    (&this->fRadius)[0] = CombatPath_DEFAULT_RADIUS;
-    this->m0 = CombatPathT_vftable_36;
-    return this;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_2
-
-// @f4 0x1411a2800  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_3 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_3
-
-// @f4 0x1411a2910  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_5 {
-struct CombatPathT;
-
-struct Memberd0_Object
-{
-	char pPtr[0x8];
-};
-
-struct CombatPathT
-{
-	void** pVtable;
-	char pad08[0xc8];
-	Memberd0_Object kd0;
-};
-
-extern void* CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander[];
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatPathT*, unsigned __int64, unsigned __int64);
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(void*, unsigned __int64);
-
-CombatPathT* CombatPathT_ctor_CombatBehaviorSearch_3(CombatPathT* apThis, unsigned __int64 apActor, unsigned __int64 arRequest, void*, unsigned __int64 aParameters)
-{
-	CombatSharedPathT_CombatCoveredPath_ctor_Actor(apThis, apActor, aParameters);
-	CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(&apThis->kd0, arRequest);
-	apThis->pVtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	return apThis;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_5
-
-// @f4 0x1411a2960  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_6 {
-// The combined path's vtable.  src: RTTI
-extern void* CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander[];
-
-// The path base class.  src: RTTI (CombatPathT first argument)
-struct PathBase;
-void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(PathBase* path) throw();
-
-struct PathBase {
-    void** vtable;
-    char unknown008[0xc8];
-
-    PathBase() { CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this); }
-};
-
-// A list header of the request.  src: reasoned name
-struct RequestList {
-    void* unknown000;
-    void* unknown008;
-    uint32_t unknown010;
-    uint32_t unknown014;
-    void* unknown018;
-
-    RequestList() : unknown000(0), unknown008(0), unknown010(0), unknown018(0) {}
-};
-
-// The search state of the request.  src: reasoned name
-struct RequestSearch {
-    void* unknown000;
-    void* unknown008;
-    void* unknown010;
-    uint32_t unknown018;
-    bool unknown01c;
-
-    RequestSearch() : unknown000(0), unknown008(0), unknown010(0), unknown018(0x10000), unknown01c(false) {}
-};
-
-// The path request half of the combined path.  src: RTTI CombatPathRequestGeneric
-struct CombatPathRequestPart {
-    RequestList list;
-    char unknown020[0x10];
-    RequestSearch search;
-};
-
-// src: RTTI CombatPathT<...>
-struct CombatPath : PathBase {
-    CombatPathRequestPart request;
-
-    CombatPath();
-};
-
-// Constructs the path: the base, then a cleared request.
-CombatPath::CombatPath()
-{
-    vtable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_6
-
-// @f4 0x1411a29d0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_7 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-void CombatPathingGoalPolicyFindAttackLocation_ctor(void* data, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorMisc(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(void* request, const void* other) throw();
-void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(void* data, const void* other) throw();
-void BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(void* data, const void* other) throw();
-void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(void* destination, const void* other) throw();
-void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
-void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-
-// Attack-location goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathAttackGoalData {
-    CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
-    void* data[19];
-};
-
-
-// Follow goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathFollowGoalData {
-    CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
-    void* data[13];
-};
-
-// src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyDistract;
-class CombatPathingGoalPolicyFindTargetLocation;
-class CombatPathingGoalPolicyFlank;
-
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard> {
-public:
-    void* data[12];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorMisc(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, ...>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard> {
-public:
-    void* data[12];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorSearch(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
-};
-
-// Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
-struct CombatPathGoalList {
-    CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-    void* data[3];
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
-        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationLocation*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_7
-
-// @f4 0x1411a2a50  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_8 {
-extern "C" void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void* self);
-extern "C" float NiPoint3_ZERO;
-extern "C" float NiPoint3_ZERO_y;
-extern "C" float NiPoint3_ZERO_z;
-extern "C" float CombatPath_DEFAULT_RADIUS;
-extern "C" void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-
-struct CombatPathT {
-    void* vftable;
-    uint8_t unk08[0x90];
-    void* spRequest;
-    void* GoalData_pSearch;
-    void* GoalData_spCoverSearch;
-    void* GoalData_GoalLocation_pSearch;
-    uint8_t unk_b8[0x28];
-    void* SearchData_pSearch;
-    void* SearchData_pRequest;
-    uint32_t unk_f0;
-    uint8_t SearchData_bCanFloat;
-    uint8_t unk_f5[3];
-    float Destination_Point_x;
-    float Destination_Point_y;
-    float Destination_Point_z;
-    uint8_t unk_104[4];
-    void* Destination_pSpace;
-    float fRadius;
-};
-
-extern "C" CombatPathT* CombatPathT_ctor_CombatBehaviorSearch_6(CombatPathT* self)
-{
-    CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(self);
-    self->spRequest = nullptr;
-    self->GoalData_pSearch = nullptr;
-    self->GoalData_spCoverSearch = nullptr;
-    self->GoalData_GoalLocation_pSearch = nullptr;
-    self->SearchData_pSearch = nullptr;
-    self->SearchData_pRequest = nullptr;
-    self->SearchData_bCanFloat = 0;
-    self->unk_f0 = 0x10000;
-    self->Destination_Point_x = NiPoint3_ZERO;
-    self->Destination_Point_y = NiPoint3_ZERO_y;
-    self->Destination_Point_z = NiPoint3_ZERO_z;
-    self->Destination_pSpace = nullptr;
-    self->fRadius = CombatPath_DEFAULT_RADIUS;
-    (&self->vftable)[0] = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-    return self;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_8
-
-// @f4 0x1411a2b00  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_9 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_9
-
-// @f4 0x1411a2c10  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_11 {
-// Class and template names from RTTI (the vtable this constructor stores).
-class CombatPath
-{
-};
-
-
-
-
-class CombatPathBase_CombatSharedPathT_CombatPath_ctor_Actor
-{
-public:
-	CombatPathBase_CombatSharedPathT_CombatPath_ctor_Actor(void* a, void* d) throw();
-	virtual void v0();
-	char pad08[0x98 - 8];
-};
-
-struct CombatPathMember_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6
-{
-	CombatPathMember_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(void* b) throw();
-	char data[0x10];
-};
-
-template <class Path, class Request, class Destination>
-class CombatPathT : public CombatPathBase_CombatSharedPathT_CombatPath_ctor_Actor, public CombatPathMember_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6
-{
-public:
-	CombatPathT(void* a, void* b, void* c, void* d);
-	virtual void v0();
-};
-
-typedef CombatPathT<CombatSharedPathT<CombatPath>,
-                    CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander, CombatPathingSearchPolicyStandard>,
-                    CombatPathDestinationNone> WanderPath;
-
-template <>
-WanderPath::CombatPathT(void* apActor, void* arRequest, void* arDestination, void* aParameters)
-    : CombatPathBase_CombatSharedPathT_CombatPath_ctor_Actor(apActor, aParameters), CombatPathMember_CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(arRequest)
-{
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_11
-
-// @f4 0x1411a2c60  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_12 {
-// The combined path's vtable.  src: RTTI
-extern void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander[];
-
-// The path base class.  src: RTTI (CombatPathT first argument)
-struct PathBase;
-void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(PathBase* path) throw();
-
-struct PathBase {
-    void** vtable;
-    char unknown008[0x90];
-
-    PathBase() { CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(this); }
-};
-
-// A list header of the request.  src: reasoned name
-struct RequestList {
-    void* unknown000;
-    void* unknown008;
-    uint32_t unknown010;
-    uint32_t unknown014;
-    void* unknown018;
-
-    RequestList() : unknown000(0), unknown008(0), unknown010(0), unknown018(0) {}
-};
-
-// The search state of the request.  src: reasoned name
-struct RequestSearch {
-    void* unknown000;
-    void* unknown008;
-    void* unknown010;
-    uint32_t unknown018;
-    bool unknown01c;
-
-    RequestSearch() : unknown000(0), unknown008(0), unknown010(0), unknown018(0x10000), unknown01c(false) {}
-};
-
-// The path request half of the combined path.  src: RTTI CombatPathRequestGeneric
-struct CombatPathRequestPart {
-    RequestList list;
-    char unknown020[0x10];
-    RequestSearch search;
-};
-
-// src: RTTI CombatPathT<...>
-struct CombatPath : PathBase {
-    CombatPathRequestPart request;
-
-    CombatPath();
-};
-
-// Constructs the path: the base, then a cleared request.
-CombatPath::CombatPath()
-{
-    vtable = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_12
-
-// @f4 0x1411a2cd0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_13 {
-// Where a path should end.
-class CombatPathDestinationLocation
-{
-public:
-    int32_t Destination_Point_x;
-    int32_t Destination_Point_y;
-    int32_t Destination_Point_z;
-    uint64_t Destination_pSpace;
-    int32_t fRadius;
-};
-
-// The request object the path owns.
-struct PathRequest
-{
-    uint8_t storage[0x60];
-};
-
-// A path object: the shared part, the request it owns and a copy of the destination.
-struct PathObject
-{
-    void* vtable;
-    uint8_t shared[0x70];
-    PathRequest request;
-    CombatPathDestinationLocation destination;
-};
-
-void CombatCoveredPath_ctor_Actor(PathObject* path, void* source, void* context, const CombatPathDestinationLocation& destination);
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch(PathRequest* request, void* owner);
-
-// Vtable of the derived path class.
-extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-
-PathObject* CombatPathT_ctor_CombatBehaviorSearch_9(PathObject* path, void* apActor, void* arRequest, const CombatPathDestinationLocation& arDestination,
-                          void* aParameters)
-{
-    CombatCoveredPath_ctor_Actor(path, apActor, aParameters, arDestination);
-    CombatPathRequestGeneric_ctor_CombatBehaviorSearch(&path->request, arRequest);
-    path->destination.Destination_Point_x = arDestination.Destination_Point_x;
-    path->destination.Destination_Point_y = arDestination.Destination_Point_y;
-    path->destination.Destination_Point_z = arDestination.Destination_Point_z;
-    path->destination.Destination_pSpace = arDestination.Destination_pSpace;
-    path->destination.fRadius = arDestination.fRadius;
-    path->vtable = &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-    return path;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_13
-
-// @f4 0x1411a2d50  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_14 {
-extern "C" NiPoint3 NiPoint3_ZERO;
-extern "C" float CombatPath_DEFAULT_RADIUS;
-
-
-class CombatPath : public NiRefObject {
-public:
-    CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
-    virtual ~CombatPath();
-    Zero_ field10; char pad14[0x0C]; Range2_b r20; float f28; float f2c; void* field30; int field38;
-};
-
-class CombatCoveredPath : public CombatPath {
-public:
-    CombatCoveredPath();
-    virtual ~CombatCoveredPath();
-    char padCovered[0x38];
-};
-
-
-class CombatNavmeshSearch;
-class CombatCoverSearch;
-class CombatPathingGoalPolicyInvestigateLocation {
-public:
-    CombatPathingGoalPolicyInvestigateLocation() : pSearch(0), spCoverSearch_m_pObject(0) {}
-    CombatNavmeshSearch* pSearch;
-    CombatCoverSearch* spCoverSearch_m_pObject;
-    char pad10[0x28];
-};
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathRequestGeneric() : unk00(0), unk08(0), unkA(0), unkB(0) {}
-    void* unk00;
-    void* unk08;
-    Goal goal;
-    void* unkA;
-    void* unkB;
-    struct Flags_ { uint32_t v; bool b; Flags_() : v(0x10000), b(false) {} } flags;
-};
-
-struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
-class CombatPathDestinationLocation {
-public:
-    CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
-    NiPoint3 location;
-    NullPtr_ target;
-    float radius;
-};
-
-
-
-template <class Base, class Request, class Destination>
-class CombatPathT : public Base, public Request, public Destination {
-public:
-    CombatPathT();
-    virtual ~CombatPathT();
-};
-
-// src: PC_PDB_2019 0x1411a2d50
-template <>
-CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CombatPathT()
-{
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_14
-
-// @f4 0x1411a2e00  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_15 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatCoveredPath)
-class __declspec(novtable) CombatCoveredPath {
-public:
-    virtual ~CombatCoveredPath();
-    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
-    char data[0x70];
-};
-
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_15
-
-// @f4 0x1411a2f10  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_17 {
-struct CombatPathT;
-
-struct Member78_Object
-{
-	char pPtr[0x8];
-};
-
-struct CombatPathT
-{
-	void** pVtable;
-	char pad08[0x70];
-	Member78_Object k78;
-};
-
-extern void* CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander[];
-void CombatCoveredPath_ctor_Actor(CombatPathT*, unsigned __int64, unsigned __int64);
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(void*, unsigned __int64);
-
-CombatPathT* CombatPathT_ctor_CombatBehaviorSearch_13(CombatPathT* apThis, unsigned __int64 apActor, unsigned __int64 arRequest, void*, unsigned __int64 aParameters)
-{
-	CombatCoveredPath_ctor_Actor(apThis, apActor, aParameters);
-	CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(&apThis->k78, arRequest);
-	apThis->pVtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	return apThis;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_17
-
-// @f4 0x1411a2f50  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_18 {
-// CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearchWander,
-// CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> vtable.  src: RTTI
-extern void* CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander[];
-
-// src: RTTI CombatCoveredPath
-struct CombatCoveredPathBase;
-void CombatCoveredPath_ctor(CombatCoveredPathBase* path) throw();
-
-struct CombatCoveredPathBase {
-    void** vtable;
-    char unknown008[0x70];
-
-    CombatCoveredPathBase() { CombatCoveredPath_ctor(this); }
-};
-
-// A list header of the request.  src: reasoned name
-struct RequestList {
-    void* unknown000;
-    void* unknown008;
-    uint32_t unknown010;
-    uint32_t unknown014;
-    void* unknown018;
-
-    RequestList() : unknown000(0), unknown008(0), unknown010(0), unknown018(0) {}
-};
-
-// The search state of the request.  src: reasoned name
-struct RequestSearch {
-    void* unknown000;
-    void* unknown008;
-    void* unknown010;
-    uint32_t unknown018;
-    bool unknown01c;
-
-    RequestSearch() : unknown000(0), unknown008(0), unknown010(0), unknown018(0x10000), unknown01c(false) {}
-};
-
-// The path request half of the combined path.  src: RTTI CombatPathRequestGeneric
-struct CombatPathRequestPart {
-    RequestList list;
-    char unknown098[0x10];
-    RequestSearch search;
-};
-
-// src: RTTI CombatPathT<CombatCoveredPath, ..., CombatPathDestinationNone>
-struct CombatCoveredWanderPath : CombatCoveredPathBase {
-    CombatPathRequestPart request;
-
-    CombatCoveredWanderPath();
-};
-
-// Constructs the path: the covered-path base, then a cleared request.
-CombatCoveredWanderPath::CombatCoveredWanderPath()
-{
-    vtable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_18
-
-// @f4 0x1411a2fb0  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_19 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-void CombatPathingGoalPolicyFindAttackLocation_ctor(void* data, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorMisc(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(void* request, const void* other) throw();
-void CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(void* request, const void* other) throw();
-void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(void* data, const void* other) throw();
-void BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(void* data, const void* other) throw();
-void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(void* destination, const void* other) throw();
-void CombatPathDestinationRefs_ctor_CombatPathUtilities(void* destination, const void* other) throw();
-void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(void* destination, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-
-// Attack-location goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathAttackGoalData {
-    CombatPathAttackGoalData(const CombatPathAttackGoalData& other) { CombatPathingGoalPolicyFindAttackLocation_ctor(this, &other); }
-    void* data[19];
-};
-
-
-// Follow goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathFollowGoalData {
-    CombatPathFollowGoalData(const CombatPathFollowGoalData& other) { CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(this, &other); }
-    void* data[13];
-};
-
-// src: RTTI (goal policies whose request copy is not inlined)
-class CombatPathingSearchPolicyCharge;
-
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, ...>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard> {
-public:
-    void* data[12];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorMisc(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, ...>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard> {
-public:
-    void* data[12];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorSearch(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(this, &other); }
-};
-
-// src: RTTI (CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>: its copy constructor is a call)
-template <>
-class CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank> {
-public:
-    void* data[1];
-    CombatPathRequestGeneric(const CombatPathRequestGeneric& other) { CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(this, &other); }
-};
-
-// Goal list of a weighted multi-goal request, copied by its own copy constructor.  src: reasoned
-struct CombatPathGoalList {
-    CombatPathGoalList(const CombatPathGoalList& other) { BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(this, &other); }
-    void* data[3];
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* apActor, const Request* arRequest, const Destination* arDestination, void* aParameters)
-        : Path(apActor, aParameters), Request(*arRequest), Destination(*arDestination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationLocation*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_19
-
-// @f4 0x1411a3030  game/ai/combat/CombatPath.h:252
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_20 {
-extern "C" long NiRefObject_ms_uiObjects;
-
-extern "C" NiPoint3 NiPoint3_ZERO;
-extern "C" float CombatPath_DEFAULT_RADIUS;
-
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
-
-class CombatPath : public NiRefObject {
-public:
-    CombatPath() : field30(0) { f28 = -3.402823466e+38f; f2c = -3.402823466e+38f; field38 = 0; }
-    virtual ~CombatPath();
-    Zero_ field10; char pad14[0x0C]; Range2_b r20; float f28; float f2c; void* field30; int field38;
-};
-
-
-
-class CombatNavmeshSearch;
-class CombatCoverSearch;
-class CombatPathingGoalPolicyInvestigateLocation {
-public:
-    CombatPathingGoalPolicyInvestigateLocation() : pSearch(0), spCoverSearch_m_pObject(0) {}
-    CombatNavmeshSearch* pSearch;
-    CombatCoverSearch* spCoverSearch_m_pObject;
-    char pad10[0x28];
-};
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathRequestGeneric() : unk00(0), unk08(0), unkA(0), unkB(0) {}
-    void* unk00;
-    void* unk08;
-    Goal goal;
-    void* unkA;
-    void* unkB;
-    struct Flags_ { uint32_t v; bool b; Flags_() : v(0x10000), b(false) {} } flags;
-};
-
-struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
-class CombatPathDestinationLocation {
-public:
-    CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
-    NiPoint3 location;
-    NullPtr_ target;
-    float radius;
-};
-
-
-
-template <class Base, class Request, class Destination>
-class CombatPathT : public Base, public Request, public Destination {
-public:
-    CombatPathT();
-    virtual ~CombatPathT();
-};
-
-// src: PC_PDB_2019 0x1411a3030
-template <>
-CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CombatPathT()
-{
-}
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_20
-
-// @f4 0x1411a3100  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatBehaviorSearch_21 {
-void CombatPath_ctor(void* path, void* a, void* b) throw();
-void CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw();
-void CombatPathRequestFlight_ctor(void* request) throw();
-void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
-
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
-
-// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
-template <class Path>
-class __declspec(novtable) CombatSharedPathT {
-public:
-    virtual ~CombatSharedPathT();
-    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
-    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor(path, a, b); }
-    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor(path, a, b); }
-    char data[sizeof(Path) + 0x50];
-};
-
-
-// Search goal data, copied by its own copy constructor.  src: reasoned
-struct CombatPathSearchGoalData {
-    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
-    char data[0x50];
-};
-
-// src: RTTI (CombatPathingGoalPolicySearch)
-class CombatPathingGoalPolicySearch {
-public:
-    CombatPathSearchGoalData search;
-};
-
-// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
-template <class Goal, class Search>
-class CombatPathRequestGeneric {
-public:
-    CombatPathSmartPointer request;
-    Goal goal;
-    Search search;
-};
-
-// src: RTTI (CombatPathT<Path, Request, Destination>)
-template <class Path, class Request, class Destination>
-class CombatPathT : public Path, public Request, public Destination {
-public:
-    virtual ~CombatPathT();
-    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
-    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
-        : Path(a, b), Request(*request), Destination(*destination) {}
-};
-
-// src: RTTI (constructor of the CombatPathT whose vtables it stores)
-template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
-}   // namespace ns_CombatPathT_ctor_CombatBehaviorSearch_21
-
-// @f4 0x1411a3240  game/ai/combat/CombatPath.h:256
-namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
-struct CombatPathT;
-
-struct CombatPathT
-{
-	void** pVtable;
-	char pad08[0x38];
-	Member40_Object k40;
-};
-
-extern void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander[];
-void CombatPath_ctor(CombatPathT*, unsigned __int64, unsigned __int64);
-void CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(void*, unsigned __int64);
-
-CombatPathT* CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander(CombatPathT* apThis, unsigned __int64 apActor, unsigned __int64 arRequest, void*, unsigned __int64 aParameters)
-{
-	CombatPath_ctor(apThis, apActor, aParameters);
-	CombatPathRequestGeneric_ctor_CombatBehaviorSearch_6(&apThis->k40, arRequest);
-	apThis->pVtable = CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	return apThis;
-}
-}   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a3300  game/ai/combat/combatpathingrequestgeneric.h:59
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch {
-struct CombatCoverSearch
-{
-    void* vtable;
-    long m_uiRefCount;
-};
-
-struct CombatPathingGoalPolicyInvestigateLocation
-{
-    uint64_t pSearch;
-    CombatCoverSearch* spCoverSearch;
-    uint64_t GoalLocation_pSearch;
-    uint64_t GoalLocation_Goal_pNavMesh;
-    uint16_t GoalLocation_Goal_usTriangle;
-    uint32_t meshGeneration;
-    int32_t GoalLocation_Goal_Location_x;
-    int32_t GoalLocation_Goal_Location_y;
-    int32_t GoalLocation_Goal_Location_z;
-    uint32_t visitationState;
-    uint32_t fLOSDistance;
-
-    void CopyFrom(const CombatPathingGoalPolicyInvestigateLocation& source)
-    {
-        pSearch = source.pSearch;
-        spCoverSearch = source.spCoverSearch;
-        CombatCoverSearch* retainedMesh = source.spCoverSearch;
-        if (retainedMesh)
-        {
-            _InterlockedIncrement(&retainedMesh->m_uiRefCount);
-        }
-        spCoverSearch = retainedMesh;
-        GoalLocation_pSearch = source.GoalLocation_pSearch;
-        GoalLocation_Goal_pNavMesh = source.GoalLocation_Goal_pNavMesh;
-        GoalLocation_Goal_usTriangle = source.GoalLocation_Goal_usTriangle;
-        GoalLocation_Goal_Location_x = source.GoalLocation_Goal_Location_x;
-        GoalLocation_Goal_Location_y = source.GoalLocation_Goal_Location_y;
-        GoalLocation_Goal_Location_z = source.GoalLocation_Goal_Location_z;
-        fLOSDistance = source.fLOSDistance;
-    }
-};
-
-class CombatNavmeshSearch;
-class CombatPathingRequest;
-struct CombatPathingSearchPolicyStandard
-{
-    CombatNavmeshSearch* pSearch;
-    CombatPathingRequest* pRequest;
-    void* context;
-};
-
-struct CombatPathingRequestGeneric
-{
-    const void* vtable;
-    uint8_t pathingState[0x138];
-    void* path;
-    float fTargetHeight;
-    float fSearchRadius;
-    float fSearchDistance;
-    void* spSearchArea;
-    void* spUpdatingPath;
-    CombatPathingGoalPolicyInvestigateLocation GoalData;
-    CombatPathingSearchPolicyStandard SearchData;
-};
-
-extern const void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyInvestigateLocation[];
-
-void CombatPathingRequest_ctor(CombatPathingRequestGeneric* request);
-
-CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorSearch(CombatPathingRequestGeneric* request,
-                                          const CombatPathingGoalPolicyInvestigateLocation& arGoalPolicy,
-                                          const CombatPathingSearchPolicyStandard& arSearchPolicy)
-{
-    CombatPathingRequest_ctor(request);
-    request->vtable = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyInvestigateLocation;
-    request->GoalData.CopyFrom(arGoalPolicy);
-    request->SearchData.pSearch = arSearchPolicy.pSearch;
-    request->SearchData.pRequest = arSearchPolicy.pRequest;
-    request->SearchData.context = arSearchPolicy.context;
-    return request;
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch
-
-// @f4 0x1411a33d0  game/ai/combat/combatpathingrequestgeneric.h:58
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_2 {
-extern uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyInvestigateLocation[];
-void CombatPathingRequest_ctor();
-
-uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_2(uint64_t *self)
-
-{
-  CombatPathingRequest_ctor();
-  *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyInvestigateLocation;
-  self[0x2d] = 0;
-  self[0x2e] = 0;
-  self[0x2f] = 0;
-  self[0x35] = 0;
-  self[0x36] = 0;
-  *(uint8_t *)((int64_t)self + 0x1bc) = 0;
-  *(uint32_t *)(self + 0x37) = 0x10000;
-  return self;
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_2
-
-// @f4 0x1411a3430  game/ai/combat/combatpathingrequestgeneric.h:59
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_3 {
-struct CombatPathingRequestGeneric;
-struct CombatPathingSearchPolicyStandard;
-
-struct CombatPathingGoalPolicySearch
-{
-	char data[0x50];
-};
-
-struct CombatPathingRequestGeneric
-{
-	void** pVtable;
-	char pad08[0x160];
-	CombatPathingGoalPolicySearch k168;
-	unsigned __int64 SearchData_pSearch;
-	unsigned __int64 SearchData_pRequest;
-	unsigned __int64 u1c8;
-};
-
-struct CombatPathingSearchPolicyStandard
-{
-	unsigned __int64 pSearch;
-	unsigned __int64 pRequest;
-	unsigned __int64 u10;
-};
-
-extern void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearch[];
-void CombatPathingRequest_ctor();
-void CombatPathingGoalPolicySearch_ctor(void*, unsigned __int64);
-
-CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_3(CombatPathingRequestGeneric* apThis, unsigned __int64 arGoalPolicy, CombatPathingSearchPolicyStandard* arSearchPolicy)
-{
-	CombatPathingRequest_ctor();
-	apThis->pVtable = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearch;
-	CombatPathingGoalPolicySearch_ctor(&apThis->k168, arGoalPolicy);
-	apThis->SearchData_pSearch = arSearchPolicy->pSearch;
-	apThis->SearchData_pRequest = arSearchPolicy->pRequest;
-	apThis->u1c8 = arSearchPolicy->u10;
-	return apThis;
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_3
 
 // @f4 0x1411a34a0  game/ai/combat/combatpathingrequestgeneric.h:58
 namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_4 {
@@ -11882,101 +6991,6 @@ template CombatPathingRequestGeneric<CombatPathingGoalPolicySearch,
                                      CombatPathingSearchPolicyStandard>::CombatPathingRequestGeneric();
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_4
 
-// @f4 0x1411a3530  game/ai/combat/combatpathingrequestgeneric.h:59
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5 {
-struct CombatPathingGoalPolicySearchWander   // the members used here
-{
-    CombatNavmeshSearch* pSearch;   // 0x00
-    layout::BSPointerHandle_Actor hActor;   // 0x08
-    char pad0c[0x4];
-    layout::BSTSmartPointer_BSPathingLOSGridMap spLOSGridMap;   // 0x10
-    NiPoint3 WanderLocation;   // 0x18
-    char pad24[0x4];
-    layout::BSTSmartPointer_BSPathingLOSMap spLOSMap;   // 0x28
-};
-struct CombatPathingRequestGeneric   // the members used here
-{
-    char pad00[0x168];
-    CombatPathingGoalPolicySearchWander GoalData;   // 0x168
-    layout::CombatPathingSearchPolicyStandard SearchData;   // 0x198
-};
-
-uint64_t CombatPathingRequest_ctor();
-struct InterlockedWord4At70 {
-    uint8_t precedingFields[112];
-    volatile long value;
-};
-struct InterlockedWord4At80 {
-    uint8_t precedingFields[128];
-    volatile long value;
-};
-
-extern unsigned char CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearchWander[];
-
-uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5(CombatPathingRequestGeneric* self, CombatPathingGoalPolicySearchWander* arGoalPolicy, layout::CombatPathingSearchPolicyStandard* arSearchPolicy)
-{
-    CombatPathingRequest_ctor();
-    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearchWander);
-    self->GoalData.pSearch = arGoalPolicy->pSearch;
-    self->GoalData.hActor.iBits = arGoalPolicy->hActor.iBits;
-    self->GoalData.spLOSGridMap.pPtr = arGoalPolicy->spLOSGridMap.pPtr;
-    if (arGoalPolicy->spLOSGridMap.pPtr != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(arGoalPolicy->spLOSGridMap.pPtr)->value);
-    }
-    const uint32_t value851 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->WanderLocation.x);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.WanderLocation.x) = value851;
-    const uint32_t value941 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->WanderLocation.y);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.WanderLocation.y) = value941;
-    const uint32_t value1031 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->WanderLocation.z);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.WanderLocation.z) = value1031;
-    self->GoalData.spLOSMap.pPtr = arGoalPolicy->spLOSMap.pPtr;
-    if (arGoalPolicy->spLOSMap.pPtr != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(arGoalPolicy->spLOSMap.pPtr)->value);
-    }
-    self->SearchData.pSearch = arSearchPolicy->pSearch;
-    self->SearchData.pRequest = arSearchPolicy->pRequest;
-    const uint64_t value1571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arSearchPolicy) + 0x10);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x1a8) = value1571;
-    return reinterpret_cast<uint64_t>(self);
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5
-
-// @f4 0x1411a35f0  game/ai/combat/combatpathingrequestgeneric.h:58
-namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_6 {
-struct CombatPathingRequestGeneric
-{
-	void** pVtable;
-	char pad08[0x160];
-	volatile unsigned __int64 GoalData_pSearch;
-	volatile unsigned int GoalData_hActor;
-	char pad174[0x4];
-	volatile unsigned __int64 GoalData_spLOSGridMap;
-	char pad180[0x10];
-	volatile unsigned __int64 GoalData_spLOSMap;
-	volatile unsigned __int64 SearchData_pSearch;
-	volatile unsigned __int64 SearchData_pRequest;
-	volatile unsigned int u1a8;
-	volatile unsigned char SearchData_bCanFloat;
-};
-extern void* CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearchWander[];
-void CombatPathingRequest_ctor(CombatPathingRequestGeneric* apThis);
-
-CombatPathingRequestGeneric* CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_6(CombatPathingRequestGeneric* apThis)
-{
-	CombatPathingRequest_ctor(apThis);
-	apThis->pVtable = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearchWander;
-	apThis->GoalData_pSearch = 0;
-	apThis->GoalData_hActor = 0;
-	apThis->GoalData_spLOSGridMap = 0;
-	apThis->GoalData_spLOSMap = 0;
-	apThis->SearchData_pSearch = 0;
-	apThis->SearchData_pRequest = 0;
-	apThis->SearchData_bCanFloat = 0;
-	apThis->u1a8 = 0x10000;
-	return apThis;
-}
-}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_6
-
 // @f4 0x1411a3650  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextSearch {
 struct CombatStaticBlackboardMemberBase
@@ -12097,8 +7111,6 @@ public:
     AITimeStamp() : fTimeStamp(-FLT_MAX) {}
     float fTimeStamp;   // +00
 };
-
-
 
 // src: PC_PDB_2019 (CombatBehaviorContext<T>)
 template <class T>
@@ -12241,7 +7253,6 @@ struct CombatBehaviorSearch
 	unsigned int CheckTimer_fStartTime;
 	unsigned int CheckTimer_fTargetTime;
 };
-
 
 CombatBehaviorSearch* CombatBehaviorSearch_ctor(CombatBehaviorSearch* apThis)
 {
@@ -12390,7 +7401,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetBuffer())[auiIndex]; }
 };
 
-
 // The behavior stack: object storage plus the (node, storage offset) entry of each running node.
 class CombatBehaviorStack {
 public:
@@ -12409,9 +7419,6 @@ public:
     CombatBehaviorStack* pStack;    // +0x00
     uint32_t uiIndex;               // +0x08
 };
-
-
-
 
 class CombatBehaviorThread : public CombatBehaviorStack {
 public:
@@ -12505,7 +7512,6 @@ struct CombatBehaviorSearchInvestigateDoor
 	volatile unsigned int FadeTimer_fStartTime;
 	volatile unsigned int FadeTimer_fTargetTime;
 };
-
 
 CombatBehaviorSearchInvestigateDoor* CombatBehaviorSearchInvestigateDoor_ctor(CombatBehaviorSearchInvestigateDoor* apThis)
 {
@@ -12729,7 +7735,6 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 }
 
-
 struct CombatBehaviorSearchLocation {
     uint64_t spPath;
     uint64_t spCoverSearch;
@@ -12823,7 +7828,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetBuffer())[auiIndex]; }
 };
 
-
 // The behavior stack: object storage plus the (node, storage offset) entry of each running node.
 class CombatBehaviorStack {
 public:
@@ -12842,9 +7846,6 @@ public:
     CombatBehaviorStack* pStack;    // +0x00
     uint32_t uiIndex;               // +0x08
 };
-
-
-
 
 class CombatBehaviorThread : public CombatBehaviorStack {
 public:
@@ -13482,874 +8483,6 @@ void CombatPathRequestSearchWandera4920::CombatPathRequestGeneric_dtor_CombatPat
 }
 }   // namespace ns_CombatPathRequestGeneric_dtor_CombatPathingGoalPolicySearchWander
 
-// @f4 0x1411a4960  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyInvestigateLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@6B@
-// at CombatPathT_vftable_36, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_36;
-
-// A combat path (shared covered path, InvestigateLocation request, Location destination): the shared-path base part (torn down by CombatSharedPathT_CombatCoveredPath_dtor)
-// up to +0xd0, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer, spPath, spMeetPartnerPath, spPartnerPath, spPartnerFollowPath;  // 58-97
-	uint64_t spMovementRequest, PartnerArray_pBuffer, unkA8, unkB0, unkB8, UpdateTimer, unkC8;  // 98-CF
-	NiPointer<CombatPathingRequest> m_request;  // D0
-	uint64_t GoalData_pSearch;  // D8-DF
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // E0
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatCoveredPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0xe0 and +0xd0, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation()
-{
-	m_vtable = &CombatPathT_vftable_36;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	CombatSharedPathT_CombatCoveredPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a49d0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-
-// A combat path (shared covered path, Search request, None destination): the shared-path base part (torn down by CombatSharedPathT_CombatCoveredPath_dtor)
-// up to +0xd0, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer, spPath, spMeetPartnerPath, spPartnerPath, spPartnerFollowPath;  // 58-97
-	uint64_t spMovementRequest, PartnerArray_pBuffer, unkA8, unkB0, unkB8, UpdateTimer, unkC8;  // 98-CF
-	NiPointer<CombatPathingRequest> m_request;  // D0
-	CombatPathingGoalPolicySearch m_goalPolicy;  // D8
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatCoveredPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0xd8, releases the pointer at +0xd0, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearch_dtor();
-	m_request.Release();
-	CombatSharedPathT_CombatCoveredPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a4a30  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-
-// A combat path (shared covered path, SearchWander request, None destination): the shared-path base part (torn down by CombatSharedPathT_CombatCoveredPath_dtor)
-// up to +0xd0, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer, spPath, spMeetPartnerPath, spPartnerPath, spPartnerFollowPath;  // 58-97
-	uint64_t spMovementRequest, PartnerArray_pBuffer, unkA8, unkB0, unkB8, UpdateTimer, unkC8;  // 98-CF
-	NiPointer<CombatPathingRequest> m_request;  // D0
-	CombatPathingGoalPolicySearchWander m_goalPolicy;  // D8
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatCoveredPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0xd8, releases the pointer at +0xd0, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearchWander_dtor();
-	m_request.Release();
-	CombatSharedPathT_CombatCoveredPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a4a90  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyInvestigateLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-
-// A combat path (shared path, InvestigateLocation request, Location destination): the shared-path base part (torn down by CombatSharedPathT_CombatPath_dtor_CombatPath)
-// up to +0x98, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, spPath, spMeetPartnerPath, spPartnerPath;  // 18-57
-	uint64_t spPartnerFollowPath, spMovementRequest, PartnerArray_pBuffer, unk70, unk78, unk80, UpdateTimer, unk90;  // 58-97
-	NiPointer<CombatPathingRequest> m_request;  // 98
-	uint64_t GoalData_pSearch;  // A0-A7
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // A8
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatPath_dtor_CombatPath();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0xa8 and +0x98, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	CombatSharedPathT_CombatPath_dtor_CombatPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a4b00  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-
-// A combat path (shared path, Search request, None destination): the shared-path base part (torn down by CombatSharedPathT_CombatPath_dtor_CombatPath)
-// up to +0x98, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, spPath, spMeetPartnerPath, spPartnerPath;  // 18-57
-	uint64_t spPartnerFollowPath, spMovementRequest, PartnerArray_pBuffer, unk70, unk78, unk80, UpdateTimer, unk90;  // 58-97
-	NiPointer<CombatPathingRequest> m_request;  // 98
-	CombatPathingGoalPolicySearch m_goalPolicy;  // A0
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatPath_dtor_CombatPath();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0xa0, releases the pointer at +0x98, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearch_dtor();
-	m_request.Release();
-	CombatSharedPathT_CombatPath_dtor_CombatPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a4b60  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-
-// A combat path (shared path, SearchWander request, None destination): the shared-path base part (torn down by CombatSharedPathT_CombatPath_dtor_CombatPath)
-// up to +0x98, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, spPath, spMeetPartnerPath, spPartnerPath;  // 18-57
-	uint64_t spPartnerFollowPath, spMovementRequest, PartnerArray_pBuffer, unk70, unk78, unk80, UpdateTimer, unk90;  // 58-97
-	NiPointer<CombatPathingRequest> m_request;  // 98
-	CombatPathingGoalPolicySearchWander m_goalPolicy;  // A0
-
-	void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander();
-	void CombatPath_Fail();
-	void CombatSharedPathT_CombatPath_dtor_CombatPath();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0xa0, releases the pointer at +0x98, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander()
-{
-	m_vtable = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearchWander_dtor();
-	m_request.Release();
-	CombatSharedPathT_CombatPath_dtor_CombatPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a4bc0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The base part's class: only its virtual destructor is used here.
-class CombatCoveredPath
-{
-public:
-	virtual ~CombatCoveredPath();
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@VCombatCoveredPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyInvestigateLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@6B@
-// at CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-
-// A combat path (covered path, InvestigateLocation request, Location destination): the CombatCoveredPath base part (destroyed by ~CombatCoveredPath)
-// up to +0x78, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer;  // 58-77
-	NiPointer<CombatPathingRequest> m_request;  // 78
-	uint64_t GoalData_pSearch;  // 80-87
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // 88
-
-	void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation();
-	void CombatPath_Fail();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0x88 and +0x78, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation()
-{
-	m_vtable = &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	reinterpret_cast<CombatCoveredPath*>(this)->CombatCoveredPath::~CombatCoveredPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a4c30  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
-struct CombatPathingRequest;
-
-struct PathResourceDispatch
-{
-    void (*destroy)(CombatPathingRequest* resource, uint32_t flags);
-};
-
-struct CombatPathingRequest
-{
-    const PathResourceDispatch* dispatch;
-    long uiRefCount;
-};
-
-struct CoveredPath
-{
-    const void* dispatch;
-    uint32_t referenceCount;
-    uint32_t pathFlags;
-    uint32_t requestId;
-    uint32_t state;
-    std::aligned_storage<0x60, 8>::type coveredPathState;
-};
-
-struct PathRequestStorage
-{
-    void* pSearch;
-};
-
-struct CombatPath
-{
-    CoveredPath path;
-    CombatPathingRequest* spRequest;
-    PathRequestStorage request;
-};
-
-extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch[];
-
-void CombatPath_Fail(CoveredPath* path);
-void CombatPathingGoalPolicySearch_dtor(PathRequestStorage* request);
-void CombatCoveredPath_dtor(CoveredPath* path);
-
-void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch(CombatPath* path)
-{
-    path->path.dispatch = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-    if (path->path.state - 1 <= 3)
-    {
-        CombatPath_Fail(&path->path);
-    }
-    CombatPathingGoalPolicySearch_dtor(&path->request);
-    CombatPathingRequest* resource = path->spRequest;
-    if (resource && !_InterlockedDecrement(&resource->uiRefCount))
-    {
-        resource->dispatch->destroy(resource, 1);
-    }
-    return CombatCoveredPath_dtor(&path->path);
-}
-}   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a4c90  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The base part's class: only its virtual destructor is used here.
-class CombatCoveredPath
-{
-public:
-	virtual ~CombatCoveredPath();
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@VCombatCoveredPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-
-// A combat path (covered path, SearchWander request, None destination): the CombatCoveredPath base part (destroyed by ~CombatCoveredPath)
-// up to +0x78, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38, unk40, spCoveredPath, spCoverLocation;  // 18-57
-	uint64_t spCoverSearchResult, spAimController, spSuppressiveFireBehavior, CoverTimer;  // 58-77
-	NiPointer<CombatPathingRequest> m_request;  // 78
-	CombatPathingGoalPolicySearchWander m_goalPolicy;  // 80
-
-	void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander();
-	void CombatPath_Fail();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0x80, releases the pointer at +0x78, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander()
-{
-	m_vtable = &CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearchWander_dtor();
-	m_request.Release();
-	reinterpret_cast<CombatCoveredPath*>(this)->CombatCoveredPath::~CombatCoveredPath();
-}
-}   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
-
-// @f4 0x1411a4cf0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyInvestigateLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@6B@
-// at CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-
-// A combat path (plain path, InvestigateLocation request, Location destination): the path base part (torn down by CombatPath_dtor)
-// up to +0x40, then two reference-counted pointers of the request.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38;  // 18-3F
-	NiPointer<CombatPathingRequest> m_request;  // 40
-	uint64_t GoalData_pSearch;  // 48-4F
-	NiPointer<NiRefObject>      GoalData_spCoverSearch;     // 50
-
-	void CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyInvestigateLocation_CombatPathDestinationLocation();
-	void CombatPath_Fail();
-	void CombatPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
-// pointers at +0x50 and +0x40, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyInvestigateLocation_CombatPathDestinationLocation()
-{
-	m_vtable = &CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	GoalData_spCoverSearch.Release();
-	m_request.Release();
-	CombatPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation
-
-// @f4 0x1411a4d60  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-
-// A combat path (plain path, Search request, None destination): the path base part (torn down by CombatPath_dtor)
-// up to +0x40, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38;  // 18-3F
-	NiPointer<CombatPathingRequest> m_request;  // 40
-	CombatPathingGoalPolicySearch m_goalPolicy;  // 48
-
-	void CombatPathT_dtor_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone();
-	void CombatPath_Fail();
-	void CombatPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0x48, releases the pointer at +0x40, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatPath_CombatPathingGoalPolicySearch_CombatPathDestinationNone()
-{
-	m_vtable = &CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearch_dtor();
-	m_request.Release();
-	CombatPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch
-
-// @f4 0x1411a4dc0  game/ai/combat/CombatPath.h:257
-namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander {
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (pPtr) {
-			pPtr->DecRefCount();
-		}
-	}
-
-	T* pPtr;
-};
-
-// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
-// the memory) when the count at +8 reaches zero.
-class CombatPathingRequest
-{
-public:
-	virtual void* DeletingDestructor(unsigned int a_flags);
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeletingDestructor(1);
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-// The class's vtable. src: RTTI (??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
-// at CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander, the vtable this teardown installs).
-extern const void* CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-
-// A combat path (plain path, SearchWander request, None destination): the path base part (torn down by CombatPath_dtor)
-// up to +0x40, then the request: its reference-counted pointer and its goal policy.
-struct CombatPathT
-{
-	const void*  m_vtable;  // 00
-	uint64_t     unk08;     // 08
-	unsigned int hActor;     // 10
-	unsigned int eState;   // 14
-	uint64_t unk18, RetryTimer, WaitTimer, spPathController, unk38;  // 18-3F
-	NiPointer<CombatPathingRequest> m_request;  // 40
-	CombatPathingGoalPolicySearchWander m_goalPolicy;  // 48
-
-	void CombatPathT_dtor_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone();
-	void CombatPath_Fail();
-	void CombatPath_dtor();
-};
-
-// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, tears down the
-// goal policy at +0x48, releases the pointer at +0x40, then the base part's teardown.
-void CombatPathT::CombatPathT_dtor_CombatPath_CombatPathingGoalPolicySearchWander_CombatPathDestinationNone()
-{
-	m_vtable = &CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
-	if (eState - 1 <= 3) {
-		CombatPath_Fail();
-	}
-	m_goalPolicy.CombatPathingGoalPolicySearchWander_dtor();
-	m_request.Release();
-	CombatPath_dtor();
-}
-}   // namespace ns_CombatPathT_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander
-
 // @f4 0x1411a4e20
 namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyInvestigateLocation {
 class NiRefObject
@@ -14752,7 +8885,6 @@ struct BSPathingLOSGridMap
     long iRefCount;
 };
 
-
 struct CombatPathingGoalPolicySearch
 {
     uint64_t pSearch;
@@ -15149,7 +9281,6 @@ class AutoRegisterSmartPtrDerivedPathingType
 public:
     virtual ~AutoRegisterSmartPtrDerivedPathingType();
 };
-
 
 template<class Goal, class Search, class Destination>
 class AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>,
@@ -15660,7 +9791,6 @@ public:
     virtual ~AutoRegisterCombatObject();
 };
 
-
 // src: RTTI for the path and covered path registrations
 template <class Request, class Destination>
 class PathRegistrations : public AutoRegisterCombatObject<CombatPathT<CombatPath, Request, Destination> >
@@ -15815,9 +9945,14 @@ namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSha
 // Deleting destructor of the auto-registering combat object for covered shared paths (search goal, standard search,
 // no destination): resets the object to the creator interface and frees it when asked to.  src: RTTI (class names)
 
+struct MemoryManager
+{
+	void MemoryManager_UpdateInitState(int32_t* a_state);
+	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
+};
 
-
-
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
 
 template <class Base>
 class IBSTCreator  // src: RTTI
@@ -15834,7 +9969,9 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		MemoryManager::Instance().Deallocate(a_memory, false);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
 	}
 };
 
@@ -15847,6 +9984,12 @@ template AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPat
 
 // @f4 0x1411a5710
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorSe_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -15862,7 +10005,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -15870,6 +10015,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a5760
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -15885,7 +10036,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -15919,6 +10072,12 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x1411a5800
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -15934,7 +10093,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -15942,6 +10103,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a5850
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorSearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -15957,7 +10124,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -15965,6 +10134,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a58a0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorSearch_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -15980,7 +10155,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -15988,6 +10165,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a58f0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorSearch_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16003,7 +10186,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16011,6 +10196,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a5940
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatBehaviorSe {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16026,7 +10217,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16034,6 +10227,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a5990
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatBehaviorSe_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16049,7 +10248,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16057,6 +10258,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 
 // @f4 0x1411a59e0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatBehaviorSe_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16072,7 +10279,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16504,6 +10713,12 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatPath_Combat
 
 // @f4 0x1411a5ff0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16519,7 +10734,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16647,6 +10864,12 @@ IBSTCreator<BSPathingLockData>* AutoRegisterCreator_CombatSearchLockData_ScalarD
 
 // @f4 0x1411a61d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16662,7 +10885,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16670,6 +10895,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6220
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16685,7 +10916,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16693,6 +10926,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6270
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16708,7 +10947,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16716,6 +10957,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a62c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_4 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16731,7 +10978,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16739,6 +10988,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6310
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_5 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16754,7 +11009,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16762,6 +11019,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6360
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatBehaviorSearch_6 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16777,7 +11040,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16785,6 +11050,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a63b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16800,7 +11071,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16808,6 +11081,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6400
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16823,7 +11102,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16831,6 +11112,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6450
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatBehaviorSearch_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16846,7 +11133,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16854,6 +11143,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a64a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorSearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16869,7 +11164,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16877,6 +11174,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a64f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorSearch_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16892,7 +11195,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16900,6 +11205,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6540
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatPath_CombatBehaviorSearch_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16915,7 +11226,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16923,6 +11236,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_BS
 
 // @f4 0x1411a6590
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorSearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16938,7 +11257,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16946,6 +11267,12 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411a65e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16961,7 +11288,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16969,6 +11298,12 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411a6630
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorSearch_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -16984,7 +11319,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -16992,6 +11329,12 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x1411a6680
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatSearchLockData {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingLockData>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -17007,7 +11350,9 @@ void* IBSTCreator<BSPathingLockData>::AutoRegisterFactory_scalar_deleting_dtor_C
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -17078,6 +11423,12 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 
 // @f4 0x1411a67c0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -17093,7 +11444,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -17101,6 +11454,12 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 
 // @f4 0x1411a6810
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingGoalPolicySearch {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -17116,7 +11475,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -17124,6 +11485,12 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 
 // @f4 0x1411a6860
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingGoalPolicySearchWander {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -17139,7 +11506,9 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scal
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -17243,6 +11612,12 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_C
 
 // @f4 0x1411a69f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorSearch_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -17258,7 +11633,9 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }

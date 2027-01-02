@@ -71,10 +71,10 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNone
+            NONE
         };
 
-        TypeInfo() { uiRawType = 0; eRawType = kNone; }
+        TypeInfo() { uiRawType = 0; eRawType = NONE; }
 
         union
         {

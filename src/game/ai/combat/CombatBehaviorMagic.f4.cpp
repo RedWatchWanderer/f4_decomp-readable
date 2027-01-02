@@ -1920,7 +1920,7 @@ template <class Key, class Value> class BSTHashMap;
 
 namespace MagicSystem
 {
-    enum CastingSource : int { kNoSource = 4 };     // value name is a guess
+    enum CastingSource : int { CASTING_SOURCE_COUNT = 4 };     // value name is a guess
 }
 
 class NiRefObject
@@ -2412,7 +2412,7 @@ void CombatBehaviorContextMagic::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     CombatBehaviorContext<CombatBehaviorContextMagic>::LoadGame(apLoadGameBuffer);
-    MagicSystem::CastingSource esource = MagicSystem::kNoSource;
+    MagicSystem::CastingSource esource = MagicSystem::CASTING_SOURCE_COUNT;
     apLoadGameBuffer->LoadDataEndian(&esource, sizeof(esource), sizeof(esource));
     pMagicCaster = static_cast<ActorMagicCaster*>(spattacker.pObject->GetMagicCaster(esource));
     unsigned formID = 0;

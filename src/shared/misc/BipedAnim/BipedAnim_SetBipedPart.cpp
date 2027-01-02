@@ -14,6 +14,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/TESObject.h"
 #include "types/WeaponAnimationGraphManagerHolder.h"
+#include "SEX.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -40,7 +41,6 @@ public:
     T* pPtr;
 };
 
-enum SEX { kMale, kFemale };
 enum FormType { kArmor = 0x1d, kLight = 0x22 };
 
 
@@ -218,7 +218,7 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
             // A priority tie queries texture set zero even when the NPC uses the other priority.
             if (object[i].pArmorAddon && object[i].pArmorAddon != apArma &&
                 object[i].pArmorAddon->GetPriority(sex) == apArma->GetPriority(sex) &&
-                !object[i].pArmorAddon->GetTextureCount(kMale))
+                !object[i].pArmorAddon->GetTextureCount(SEX_MALE))
                 continue;
             // Each arm sets the parent instance together with its add-on.
             // The game tests the slot index against the slot count here although the loop bound

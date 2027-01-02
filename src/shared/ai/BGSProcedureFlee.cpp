@@ -1,9 +1,10 @@
 // Functions of shared/ai/BGSProcedureFlee in the original source (src: PDB 1.10.155).
-#define NIPOINT3_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -19,7 +20,6 @@
 #include "NiPointer.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/FixedString.h"
 #include "shared/Form.h"
@@ -38,7 +38,6 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSPackageDataList.h"
 #include "AIProcess.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IBSTCreator.h"
 #include "AITimeStamp.h"
 #include "NiAVObject.h"
@@ -59,6 +58,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "MemoryManager.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
@@ -251,6 +251,7 @@ void Procedure::BGSProcedureFlee_Process(BGSProcessContext& arContext)
 
 // @f4 0x1406d3dd0  shared/ai/BGSProcedureFlee.cpp:113
 namespace ns_BGSProcedureFlee_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureFlee; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1456,6 +1457,13 @@ void BGSProcedureFleeExecState_CleanUp(BGSProcedureFleeExecState* object, Actor*
 
 // @f4 0x1406d4f50  shared/ai/BGSProcedureFlee.cpp:1073
 namespace ns_BGSProcedureFleeExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1738,6 +1746,13 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, Cu
 
 // @f4 0x1406d5360  shared/ai/BGSProcedureFlee.cpp:1111
 namespace ns_BGSProcedureFleeExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -3500,18 +3515,8 @@ void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BST
 }   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount
 
 // @f4 0x1406d8560  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureFlee_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureFlee;
+template void BSTDerivedCreator<BGSProcedureFlee, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406d8580  shared/ai/BGSProcedureFlee.h:100
 struct UnkObject {

@@ -278,6 +278,9 @@ XMMATRIX DirectX_XMMatrixMultiplyTranspose(CXMMATRIX left, CXMMATRIX right)
 
 #include <float.h>
 #include <math.h>
+#include "enums/BSGraphics_ConstantGroupLevel.h"
+#include "enums/BSGraphics_TextureAddressMode.h"
+#include "enums/BSGraphics_TextureFilterMode.h"
 
 // Short field names, stand-in types and inline helper names are ours unless identified by the symbols.
 // These layouts describe the members used by the geometry pass.
@@ -656,9 +659,6 @@ class BSDFPrePassShader : public BSShader {
     unsigned int uiCurrentDecl;
 };
 namespace BSGraphics {
-enum ConstantGroupLevel { kGeometryConstants = 2 };
-enum TextureAddressMode { kPrePassTextureAddress = 3 };
-enum TextureFilterMode { kPointFilter = 0, kLinearFilter = 1 };
 
 class ConstantGroup {
 public:
@@ -853,7 +853,7 @@ __forceinline RendererShadowState* ShadowState() {
 // Maps a shader's geometry constant group for writing.
 template <class Shader> __forceinline ConstantGroup* MapGeometryGroup(Shader* shader) {
     CheckCurrentThread();
-    ConstantGroup* group = &BSGraphics_pCurContext->GetConstantBuffer(shader, kGeometryConstants);
+    ConstantGroup* group = &BSGraphics_pCurContext->GetConstantBuffer(shader, CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (group->pBuffer) {
         D3D11_MAPPED_SUBRESOURCE mapped;
         BSGraphics_pContext->Map(group->pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
@@ -1250,7 +1250,7 @@ static_assert(offsetof(DismemberRecord, node) == 0xc0 && offsetof(DismemberRecor
 template <class Shader> inline ConstantGroup* GeometryGroup(Shader* shader) {
     ConstantGroup* group = nullptr;
     if (shader)
-        group = BSGraphics_gRenderer.GetShaderConstantGroup(shader, kGeometryConstants);
+        group = BSGraphics_gRenderer.GetShaderConstantGroup(shader, CONSTANT_GROUP_LEVEL_GEOMETRY);
     return group;
 }
 
@@ -1634,12 +1634,12 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
                     params[0] = AlphaRef(effect->ucAlphaTestRef);
                     params[3] = 1.0f;
                     BSGraphics_gRenderer.SetTexture(12, TextureData(effect->spBlockOutTexture));
-                    BSGraphics_gRenderer.SetTextureMode(12, kPrePassTextureAddress, kLinearFilter);
+                    BSGraphics_gRenderer.SetTextureMode(12, TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, TEXTURE_FILTER_MODE_BILERP);
                 }
                 params[2] = apCurrentPass->ucLODMode & 0x80 ? property->pFadeNode->meshLODFade : property->fAlpha;
                 params[1] = property->GetFlag(BSShaderProperty::InvertedFadePattern) ? -1.0f : 1.0f;
                 BSGraphics_gRenderer.SetTexture(15, TextureData(BSGraphics_gState_pDefaultTextureDissolvePattern_m_pObject));
-                BSGraphics_gRenderer.SetTextureMode(15, kPrePassTextureAddress, kPointFilter);
+                BSGraphics_gRenderer.SetTextureMode(15, TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, TEXTURE_FILTER_MODE_NEAREST);
             }
         }
         if (alphaTested || (alpha && (alpha->m_uFlags & 1))) {
@@ -1788,7 +1788,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             SET_CACHED_STATE(depthMode, 1, 4);
     }
     BSGraphics_gRenderer.FlushConstantGroup(vertex, pixel);
-    BSGraphics_gRenderer.ApplyConstantGroupVSPS(vertex, pixel, kGeometryConstants);
+    BSGraphics_gRenderer.ApplyConstantGroupVSPS(vertex, pixel, CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (domain) {
         UnmapGroup(domain);
         CheckCurrentThread();

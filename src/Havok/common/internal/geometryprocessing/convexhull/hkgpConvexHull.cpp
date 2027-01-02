@@ -7170,7 +7170,7 @@ public:
 // Three transposed points held as three 16-byte vectors.
 struct hkFourTransposedPointsf
 {
-    hkVector4f m_planes[3];
+    hkVector4f m_vertices[3];
 };
 
 // A pool-backed list of the mesh: the pool allocator object sits at its start.
@@ -10709,7 +10709,7 @@ template hkResult hkArray<ns_hkArray_EdgeData_hkContainerTempAllocator_reserve::
 // @f4 0x14182d320  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkSphere_hkContainerTempAllocator_reserve {
 struct hkSphere {
-    uint8_t unk00[16];
+    uint8_t m_pos[16];
 };
 }   // namespace ns_hkArray_hkSphere_hkContainerTempAllocator_reserve
 template hkResult hkArray<ns_hkArray_hkSphere_hkContainerTempAllocator_reserve::hkSphere, hkContainerTempAllocator>::reserve(int);

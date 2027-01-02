@@ -3,15 +3,12 @@
 #include <memory>
 #include <functional>
 #include "shared/BSStorage.h"
+#include "enums/BSPlatform_BNetResult.h"
 
 
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        BNET_RESULT_OK
-    };
 
     class BSAsyncRequestBase
     {

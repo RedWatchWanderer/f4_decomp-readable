@@ -134,7 +134,7 @@ unsigned char* hclLocalRangeConstraintSet_spuSupported(const void* context, unsi
 
 // @f4 0x141f85400  Havok/cloth/cloth/constraint/localrange/hclLocalRangeConstraintSetCpu.cpp:203
 namespace ns_hclLocalRangeConstraintSet_getBufferUsage {
-struct hclBufferUsage {enum Component {Position=0,Normal=1};};
+struct hclBufferUsage {enum Component {COMPONENT_POSITION=0,COMPONENT_NORMAL=1};};
 enum hclConstraintSetType {UnknownConstraintSet=0};
 class hclLocalRangeConstraintSet:public hclConstraintSet {
 public:
@@ -147,8 +147,8 @@ public:
 void hclLocalRangeConstraintSet::getBufferUsage(hclBufferUsageTracker& tracker)const {
     for(int i=0;i<m_localConstraints.getSize();++i) {
         const LocalConstraint& constraint=m_localConstraints[i];
-        tracker.flagVertexRead(m_referenceMeshBufferIdx,constraint.m_referenceVertex,hclBufferUsage::Position);
-        tracker.flagVertexRead(m_referenceMeshBufferIdx,constraint.m_referenceVertex,hclBufferUsage::Normal);
+        tracker.flagVertexRead(m_referenceMeshBufferIdx,constraint.m_referenceVertex,hclBufferUsage::COMPONENT_POSITION);
+        tracker.flagVertexRead(m_referenceMeshBufferIdx,constraint.m_referenceVertex,hclBufferUsage::COMPONENT_NORMAL);
     }
 }
 }   // namespace ns_hclLocalRangeConstraintSet_getBufferUsage

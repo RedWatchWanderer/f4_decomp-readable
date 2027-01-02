@@ -7,6 +7,7 @@
 class PathingRequestFlyOrbit : public PathingRequestFly
 {
 public:
+    PathingRequestFlyOrbit();
     // src: PC_PDB_2019
     enum DIRECTION
     {

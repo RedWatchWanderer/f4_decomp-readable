@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureOrbit in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -7,7 +11,6 @@
 #include <stdint.h>
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
@@ -22,7 +25,6 @@
 #include "shared/BGSPackageDataList.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "BSFixedString.h"
 #include "types/TESObjectCELL.h"
@@ -38,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "NewOverloads.h"
 
 // @f4 0x1406ea100  bsmain/BSModelDB.h:365
@@ -540,6 +543,7 @@ void BGSProcedureOrbit::Process(BGSProcessContext& arContext)
 
 // @f4 0x1406ea5a0  shared/ai/BGSProcedureOrbit.cpp:74
 namespace ns_BGSProcedureOrbit_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureOrbit; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1019,6 +1023,13 @@ void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGame
 
 // @f4 0x1406eb180  shared/ai/BGSProcedureOrbit.cpp:565
 namespace ns_BGSProcedureOrbitExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -1944,18 +1955,8 @@ BGSProcedureOrbitExecState* BGSProcedureOrbitExecState_scalar_deleting_dtor(BGSP
 }   // namespace ns_BGSProcedureOrbitExecState_scalar_deleting_dtor
 
 // @f4 0x1406ebda0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureOrbit_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureOrbit;
+template void BSTDerivedCreator<BGSProcedureOrbit, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406ebdc0  shared/ai/BGSProcedure.h:354
 extern const BGSProcedureParamInfo kProcedureOrbitParamTypes[];

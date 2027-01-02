@@ -389,7 +389,6 @@ void MovementAgentActorState_SetFaceTarget(MovementAgentActorState* object, void
 namespace ns_MovementAgentActorState_QFaceTarget {
 class MovementAgentActorState;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -510,127 +509,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementAgentActorState_STATE
 
-// @f4 0x142503160  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementAgentActorState {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgentActorState;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementAgentActorState, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementAgentActorState, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementAgentActorState, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementAgentActorState
-
-// @f4 0x1425031b0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementAgentActorState {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementAgentActorState;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementAgentActorState
-
 // @f4 0x142503200  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentActorState_ctor {
 // Vtables stored into the object during construction.
@@ -719,6 +597,12 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementAgentActorState_ScalarDe
 
 // @f4 0x1425033c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentActorState {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -734,7 +618,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -742,6 +628,12 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x142503410
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentActorState {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -757,7 +649,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -825,38 +719,6 @@ void* MovementAgentActorState_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace ns_MovementAgentActorState_scalar_deleting_dtor
-
-// @f4 0x142503570  bssystem/bstcreatefactory.h:110
-
-class MovementAgentActorState;
-
-
-MovementAgent* MovementAgentActorState_ctor(void* memory);  // MovementAgentActorState's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementAgentActorState, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementAgentActorState on the
-// engine heap for this creator.
-MovementAgent* Create(BSTDerivedCreator<MovementAgentActorState, MovementAgent>* creator)
-{
-    void* memory = operator new(0x78);
-    if (memory) {
-        return MovementAgentActorState_ctor(memory);
-    }
-    return 0;
-}
-
-// @f4 0x1425035c0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementAgentActorState_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3aa70  bspathfinding/MovementAgentActorState.cpp:40
 namespace ns_init_IMovementQueryState_TypeString {

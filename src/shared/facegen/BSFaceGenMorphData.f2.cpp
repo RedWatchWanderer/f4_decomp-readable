@@ -11,7 +11,7 @@ extern void BSGraphics_Utility_ConvertUByteToFloatStream(float * apDestBuffer, u
 extern void BSGraphics_Renderer_ReleaseTriShapeDataAccess(void *self, void * apTSDA);
 extern unsigned char BSGraphics_gRenderer[];
 
-namespace BSVisit { enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP = 1 }; }
+namespace BSVisit { enum BSVisitControl { Continue = 0, Stop = 1 }; }
 
 struct TriShapeDataAccess {
     char pad0[0x28];
@@ -70,5 +70,5 @@ BSVisit::BSVisitControl ExtractWrinkleDataFunctor::operator()(BSGeometry *apGeom
             }
         }
     }
-    return BSVisit::BS_VISIT_CONTINUE;
+    return BSVisit::Continue;
 }

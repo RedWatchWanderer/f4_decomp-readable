@@ -54,8 +54,8 @@ class IVirtualMachine;
 class TypeInfo
 {
 public:
-    enum RawType { kNone = 0 };
-    TypeInfo() : uiData(0) { eRawType = kNone; }
+    enum RawType { NONE = 0 };
+    TypeInfo() : uiData(0) { eRawType = NONE; }
     TypeInfo(const TypeInfo& arRhs) : uiData(arRhs.uiData) {}
     union
     {

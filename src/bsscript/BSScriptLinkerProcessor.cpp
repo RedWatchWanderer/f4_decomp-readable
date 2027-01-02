@@ -3817,7 +3817,7 @@ namespace BSScript
     class ObjectTypeInfo : public IComplexType
     {
     public:
-        enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast };
+        enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST };
         enum { kLinkedValid = 3 };
 
         struct PropertyInfo
@@ -3861,7 +3861,7 @@ BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7
     if (apType->eLinkedValid != ObjectTypeInfo::kLinkedValid)
         return econtinue;
 
-    if (aeTraverseParents == ObjectTypeInfo::kParentFirst && apType->pParentTypeInfo)
+    if (aeTraverseParents == ObjectTypeInfo::PARENTS_FIRST && apType->pParentTypeInfo)
         econtinue = BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2(apType->pParentTypeInfo, arFunctor, aeTraverseParents);
 
     // Variable and initial-value records occupy three words each. User flags occupy one.
@@ -3873,7 +3873,7 @@ BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7
     for (; pprop != pend && econtinue == Continue; ++pprop)
         econtinue = BSScriptLinkerProcessor_lambda_3283f7c2_operator_call(arFunctor, pprop->name, pprop->info);
 
-    if (aeTraverseParents == ObjectTypeInfo::kParentLast && apType->pParentTypeInfo && econtinue == Continue)
+    if (aeTraverseParents == ObjectTypeInfo::PARENTS_LAST && apType->pParentTypeInfo && econtinue == Continue)
     {
         // Q14: Keep the recursive return in its own scope.
         const ForEachResult parentResult = BSScript_ObjectTypeInfo_ForEachProperty_lambda_3283f7c2(apType->pParentTypeInfo, arFunctor, aeTraverseParents);

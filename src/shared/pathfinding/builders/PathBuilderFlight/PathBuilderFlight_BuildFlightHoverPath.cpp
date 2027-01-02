@@ -33,6 +33,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/BGSAction.h"
 #include "types/EVENT_COLLECT_FILTER.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 
 class BSPathingSpace : public BSIntrusiveRefCounted
@@ -286,7 +287,7 @@ inline float FlightACos(float fValue)
 
 struct MeasuredObject;
 struct Vec3;
-namespace BGSAnimationSubGraphDataSingleton { enum Role { ROLE_NONE = 0 }; }
+namespace BGSAnimationSubGraphDataSingleton { enum Role { SGR_MT = 0 }; }
 namespace AnimationSystemUtils { struct UtilsClipData { uint64_t unk[4]; ~UtilsClipData(); }; }
 namespace InteractionUtils
 {
@@ -406,10 +407,6 @@ public:
     BSTArray<BSPathingGoal, BSTArrayHeapAllocator> GoalsA;
 };
 
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_ACTION_HOVER = 0x4f
-};
 
 namespace PathBuilderFlight
 {
@@ -696,9 +693,9 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
         const TESRace* pRace = pActor->pRace;
         SEX eSex = HitData_scalar_deleting_dtor_part(pActor);
         if (apTarget)
-            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::ROLE_NONE, aeAction, pRef, *apTarget, 0, interactionsA);
+            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, *apTarget, 0, interactionsA);
         else
-            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::ROLE_NONE, aeAction, pRef, 0, 0, interactionsA);
+            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, 0, 0, interactionsA);
     }
     for (uint32_t i = 0; i < interactionsA.QSize(); ++i)
     {
@@ -740,7 +737,7 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
         aspRequest->Goal.fNormalizedSpeedAtGoal = 0.0f;
 
         BSScrapArray<ActionInfo> actionInfoA(8);
-        CollectActionInfo(DEFAULT_OBJECT_ACTION_HOVER, spref, actionInfoA, 0);
+        CollectActionInfo(DO_ACTION_HOVER_START, spref, actionInfoA, 0);
 
         bool bHasGoals = aspRequest->GoalsA.QSize() != 0;
         unsigned int uiGoalCount = bHasGoals ? aspRequest->GoalsA.QSize() : 1;

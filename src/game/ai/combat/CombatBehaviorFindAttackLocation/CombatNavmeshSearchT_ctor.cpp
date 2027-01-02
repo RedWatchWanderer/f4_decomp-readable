@@ -110,7 +110,7 @@ public:
 template<class T> class SearchArray { public: BSTArrayHeapAllocator allocator;BSTArrayBase base; };
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle,3> {
 public:
- enum STATE { STATE_DEFAULT=0 };
+ enum STATE { NONE=0 };
  CombatPathBuilder* pBuilder;
  BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount> spRequest;
  SearchArray<CombatNavmeshSearchNode> NodeArray;

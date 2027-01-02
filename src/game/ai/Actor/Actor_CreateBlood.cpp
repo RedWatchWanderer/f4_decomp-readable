@@ -221,6 +221,8 @@ class TESBoundObject;
 #include <math.h>
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
+#include "enums/ScreenSplatterType.h"
 
 // Q14: private handle type with a user copy constructor: the game copies the handle to memory before the look-up.
 template <class THandleObject, class THandleType>
@@ -649,7 +651,6 @@ public:
     static int GetScreenSplatterCount(float afDamage);
 };
 
-enum ScreenSplatterType { SCREEN_SPLATTER_BLOOD = 0 };
 class ScreenSplatter
 {
 public:
@@ -993,8 +994,8 @@ class bhkPickData
 public:
     enum COLLECTOR_TYPE
     {
-        COLLECTOR_ALL_HITS = 0,
-        COLLECTOR_CLOSEST = 3
+        ALL_HIT = 0,
+        INVALID = 3
     };
 
     bhkPickData(CFilter aFilter, const NiPoint3A& arStart, const NiPoint3A& arEnd);
@@ -1017,7 +1018,7 @@ inline hkVector4 ToHavok(const NiPoint3A& arPoint) { hkVector4 v; v.m_quad = _mm
 // Q14: visible body of the inline header constructor (kept copy 0x140de2bc0); own wording, equal to the copy but for the
 // place of two stores. With it in view the compiler knows the ray ends are not kept by the callee.
 bhkPickData::bhkPickData(CFilter aFilter, const NiPoint3A& arStart, const NiPoint3A& arEnd)
-    : spCastWorld(0), CustomCollideLayers(0), pnpCollector(0), eCollectorType(COLLECTOR_CLOSEST), IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false)
+    : spCastWorld(0), CustomCollideLayers(0), pnpCollector(0), eCollectorType(INVALID), IncrementPickTime(true), AllowFailedPicks(true), bPickFailed(false)
 {
     npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.uiFilter;
     npCastQuery.setEndPoints(ToHavok(arStart), ToHavok(arEnd));
@@ -1044,11 +1045,6 @@ namespace TESHavokUtilities
 
 namespace DecalCaster
 {
-    enum CUSTOM_PICK
-    {
-        CUSTOM_PICK_DEFAULT = 0,
-        CUSTOM_PICK_BLOOD = 1
-    };
     unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
     void GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPoint, float afRadius, hknpCollisionQueryCollector& arCollector, unsigned __int64 auiLayers);
 }
@@ -1188,7 +1184,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     {
         int isplatterCount = CombatFormulas::GetScreenSplatterCount(arHitData.fHealthDamage);
         if (isplatterCount > 0)
-            ScreenSplatter::Activate(isplatterCount, 0.0f, SCREEN_SPLATTER_BLOOD);
+            ScreenSplatter::Activate(isplatterCount, 0.0f, SCREENSPLATTER_BLOOD);
     }
 
     // Q14: declared, then assigned.
@@ -1272,7 +1268,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
             if ((S42_Actor & 1) == 0)
             {
                 S42_Actor |= 1;
-                customDecalCollision_Actor = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_BLOOD, false);
+                customDecalCollision_Actor = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_BIPED, false);
             }
             DecalCaster::GetPenetrations(pWorld, bloodorigin, fSize, collector, customDecalCollision_Actor);
             int iNumHits = collector.m_hits.getSize();
@@ -1377,13 +1373,13 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     if ((S42_Actor & 2) == 0)
     {
         S42_Actor |= 2;
-        customDecalCollision_Actor_Actor_CreateBlood = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, false);
+        customDecalCollision_Actor_Actor_CreateBlood = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, false);
     }
     bhkPickData pd(CFilter(0x60000), bloodorigin, to);
     hknpAllHitsCollector collector;
     pd.pnpCollector = &collector;
     pd.CustomCollideLayers = customDecalCollision_Actor_Actor_CreateBlood;
-    pd.eCollectorType = bhkPickData::COLLECTOR_ALL_HITS;
+    pd.eCollectorType = bhkPickData::ALL_HIT;
     pWorld->PickObject(pd);
 
     bool bPlaced = false;

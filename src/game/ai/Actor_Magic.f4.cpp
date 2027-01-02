@@ -321,7 +321,7 @@ namespace MagicSystem
         RIGHT_HAND = 1,
         OTHER = 2,
         INSTANT = 3,
-        CS_COUNT = 4
+        CASTING_SOURCE_COUNT = 4
     };
 }
 
@@ -352,7 +352,7 @@ public:
     virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource aeSource);
 
     char cData08[0x3c8 - 8];
-    MagicCaster* pMagicCastersA[MagicSystem::CS_COUNT];   // 0x3c8 (ActorMagicCaster objects)
+    MagicCaster* pMagicCastersA[MagicSystem::CASTING_SOURCE_COUNT];   // 0x3c8 (ActorMagicCaster objects)
 };
 
 // The actor's caster for the casting source, made on first use.
@@ -361,7 +361,7 @@ MagicCaster* Actor::GetMagicCaster(MagicSystem::CastingSource aeSource)
 {
     ScopedThreadContext kContext(0x5c);
     MagicCaster* pCaster;
-    if (aeSource != MagicSystem::CS_COUNT)
+    if (aeSource != MagicSystem::CASTING_SOURCE_COUNT)
     {
         pCaster = pMagicCastersA[aeSource];
         if (!pCaster)

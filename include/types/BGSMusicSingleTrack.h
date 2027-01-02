@@ -12,6 +12,7 @@ class TESFile;
 class BGSMusicSingleTrack : public BGSMusicTrack
 {
 public:
+    BGSMusicSingleTrack();
     virtual ~BGSMusicSingleTrack();
     virtual void Load(TESFile *);
     virtual void DoUpdate();

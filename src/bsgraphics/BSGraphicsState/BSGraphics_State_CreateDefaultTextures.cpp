@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer_NiTexture.h"
+#include "enums/BSGraphics_Format.h"
+#include "enums/BSGraphics_Usage.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -13,8 +15,6 @@ unsigned int UnsignedInt(unsigned int minimum, unsigned int limit);
 
 namespace BSGraphics {
 class Texture;
-enum Usage { UsageDefault = 0 };
-enum Format { FormatRGBA8UNorm = 28 };
 class Renderer {
 public:
     Texture* CreateTextureFromBuffer(unsigned width, unsigned height, char* pixels,
@@ -98,7 +98,7 @@ __forceinline void upload(NiPointer<NiTexture>& slot, NiTexture* texture,
 {
     using namespace BSGraphics;
     texture->pRendererTexture = gRenderer.CreateTextureFromBuffer(side, side,
-        static_cast<char*>(buffer.pPtr), false, false, UsageDefault, FormatRGBA8UNorm, false);
+        static_cast<char*>(buffer.pPtr), false, false, USAGE_DEFAULT, FORMAT_R8G8B8A8_UNORM, false);
     assignTexture(slot, texture);
 }
 

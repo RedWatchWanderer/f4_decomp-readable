@@ -1,4 +1,10 @@
 // Functions of bsanimation/AnimationSpeedInformationSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
@@ -39,6 +45,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "BSTCreateFactoryManager.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x14164ae90  bsanimation/AnimationSpeedInformationSingleton.cpp:161
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -226,88 +234,10 @@ template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformati
 template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::SetAtImpl(const SubgraphIdentifier&, const AnimationSpeedInformation* const&, BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14164b4d0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_AnimationSpeedInformationDBData {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_AnimationSpeedInformationDBData[];
-extern const void* const AutoRegisterCreator_vftable_AnimationSpeedInformationDBData[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_AnimationSpeedInformationDBData(const FixedString& name);
-};
-
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_AnimationSpeedInformationDBData(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_AnimationSpeedInformationDBData;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_AnimationSpeedInformationDBData;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_AnimationSpeedInformationDBData
+template AutoRegisterCreator<AnimationSpeedInformationDBData, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>::AutoRegisterCreator(const BSFixedString&);
 
 // @f4 0x14164b520  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_AnimationSpeedInformationDBData {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSAnimationDBData(BSFixedString& key, IBSTCreator<BSAnimationDBData>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<AnimationSpeedInformationDBData, BSAnimationDBData >, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<BSAnimationDBData>* creator = this;
-    BSTSingletonImplicit_QInstance_BSAnimationDBData()->creators.BSTScatterTableBase_SetAtImpl_BSAnimationDBData(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_AnimationSpeedInformationDBData
+template AutoRegisterFactory<BSTDerivedCreator<AnimationSpeedInformationDBData, BSAnimationDBData>, BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x14164b6c0  bsanimation/AnimationSpeedInformationSingleton.cpp:112
 namespace ns_AnimationSpeedInformationDBData_ctor {
@@ -695,18 +625,7 @@ Result1* BSTDerivedCreator_Create_AnimationSpeedInformationDBData()
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, AnimationSpeedInformation const*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<SubgraphIdentifier, AnimationSpeedInformation const*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14164c010  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_AnimationSpeedInformationDBData(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+template void BSTDerivedCreator<AnimationSpeedInformationDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x14164c030  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton {

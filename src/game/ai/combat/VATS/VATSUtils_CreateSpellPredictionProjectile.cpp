@@ -221,8 +221,8 @@ class PlayerCharacter : public Actor {
 class BGSProjectile {
 public:
     enum BGSProjectileFlags {
-        kMissile = 0x10000,   // src: reasoned
-        kBeam = 0x40000       // src: reasoned
+        MOTION_MISSILE = 0x10000,   // src: reasoned
+        MOTION_BEAM = 0x40000       // src: reasoned
     };
 
     unsigned char unknown0000[0xc0];
@@ -319,7 +319,7 @@ void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSou
         BGSProjectile* pProjectile = peffect->GetProjectile(bisDualCasting);
         if (pProjectile) {
             BGSProjectile::BGSProjectileFlags eprojectileMotionType = static_cast<BGSProjectile::BGSProjectileFlags>(pProjectile->Data_iFlags & 0x7f0000);
-            if (eprojectileMotionType == BGSProjectile::kMissile || eprojectileMotionType == BGSProjectile::kBeam) {
+            if (eprojectileMotionType == BGSProjectile::MOTION_MISSILE || eprojectileMotionType == BGSProjectile::MOTION_BEAM) {
                 ProjectileLaunchData data;
                 data.pProjectileBase = pProjectile;
                 data.pShooter = pPlayer;

@@ -8,6 +8,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSKeyword.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class Actor;
 class ActorValueInfo;
@@ -34,10 +35,6 @@ namespace MagicSystem
     };
 }
 
-enum EXTRA_DATA_TYPE
-{
-    REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA = 0x9b,
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted
@@ -659,7 +656,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                         }
                     }
                     if (pstack->spExtra->GetRemoveEnchantmentOnUnequip())
-                        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveItemExtra(hitem.uiID, REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA, pstack->spExtra);
+                        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RemoveItemExtra(hitem.uiID, EXTRA_ENCHANTMENT, pstack->spExtra);
                     EnchantmentItem* pench = TESEnchantableForm::GetFormEnchanting(weapon.pObject, pstack->spExtra);
                     MagicSystem::CastingSource ecaster = GetMagicCastingSource(equipIndex);
                     long long ispellSlot = ecaster;   // the selected-spell slot of that casting source

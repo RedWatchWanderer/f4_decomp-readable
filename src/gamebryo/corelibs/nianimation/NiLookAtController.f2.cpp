@@ -182,7 +182,7 @@ public:
     virtual void Update(NiUpdateData& update);
 
 private:
-    enum Axis { X_AXIS, Y_AXIS, Z_AXIS };
+    enum Axis { X, Y, Z };
 
     bool GetFlip() const { return (m_uFlags & 1) != 0; }
     Axis GetAxis() const { return static_cast<Axis>((m_uFlags >> 1) & 3); }
@@ -241,17 +241,17 @@ void NiLookAtController::Update(NiUpdateData&)
         const NiPoint3 right = kUp.Cross(forward);
 
         switch (axis) {
-        case X_AXIS:
+        case X:
             kRot.m_pEntry[0].Set(forward);
             kRot.m_pEntry[1].Set(kUp);
             kRot.m_pEntry[2].Set(-right);
             break;
-        case Y_AXIS:
+        case Y:
             kRot.m_pEntry[0].Set(right);
             kRot.m_pEntry[1].Set(forward);
             kRot.m_pEntry[2].Set(-kUp);
             break;
-        case Z_AXIS:
+        case Z:
             kRot.m_pEntry[0].Set(right);
             kRot.m_pEntry[1].Set(kUp);
             kRot.m_pEntry[2].Set(forward);

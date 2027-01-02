@@ -3194,12 +3194,12 @@ namespace ns_Actor_IsMidAttack {
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
-    kDraw = 1,
+    ATTACK_STATE_DRAW = 1,
     ATTACK_STATE_HIT = 3,
-    kBash = 6,
-    kFirstGunAttack = 8,
+    ATTACK_STATE_BASH = 6,
+    ATTACK_STATE_BOW_DRAW = 8,
     ATTACK_STATE_BOW_RELEASED = 12,
-    kRangedAttackEnter = 15,
+    ATTACK_STATE_FIRE = 15,
     ATTACK_STATE_FIRING = 16
 };
 
@@ -3213,13 +3213,13 @@ struct MidAttackPredicate
     bool operator()(ATTACK_STATE_ENUM state) const
     {
         bool midAttack = false;
-        if (state >= kDraw && state <= ATTACK_STATE_HIT)
+        if (state >= ATTACK_STATE_DRAW && state <= ATTACK_STATE_HIT)
             midAttack = true;
-        else if (state == kBash)
+        else if (state == ATTACK_STATE_BASH)
             midAttack = true;
-        else if (state >= kFirstGunAttack && state <= ATTACK_STATE_BOW_RELEASED)
+        else if (state >= ATTACK_STATE_BOW_DRAW && state <= ATTACK_STATE_BOW_RELEASED)
             midAttack = true;
-        else if (state >= kRangedAttackEnter && state <= ATTACK_STATE_FIRING)
+        else if (state >= ATTACK_STATE_FIRE && state <= ATTACK_STATE_FIRING)
             midAttack = true;
         return midAttack;
     }
@@ -3246,7 +3246,7 @@ bool Actor::IsMidAttack(BGSEquipIndex aEquipIndex) const
 
 // @f4 0x140e00b50  game/ai/Actor_Combat.cpp:3887
 namespace ns_Actor_IsStartingAttack {
-enum ATTACK_STATE_ENUM : uint32_t { kBash = 6, kRangedAttackEnter = 15 };
+enum ATTACK_STATE_ENUM : uint32_t { ATTACK_STATE_BASH = 6, ATTACK_STATE_FIRE = 15 };
 namespace BSContainer
 {
     enum ForEachResult { Stop, Continue };
@@ -3259,11 +3259,11 @@ struct StartingAttackPredicate
         bool starting = false;
         if (state >= 1 && state <= 2)
             starting = true;
-        else if (state == kBash)
+        else if (state == ATTACK_STATE_BASH)
             starting = true;
         else if (state >= 8 && state <= 11)
             starting = true;
-        else if (state == kRangedAttackEnter)
+        else if (state == ATTACK_STATE_FIRE)
             starting = true;
         return starting;
     }
@@ -3391,8 +3391,8 @@ namespace ns_Actor_IsRangedAttacking {
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
-    kFirstRangedAttack = 8,
-    kLastRangedAttack = 17
+    ATTACK_STATE_BOW_DRAW = 8,
+    ATTACK_STATE_FIRED = 17
 };
 
 namespace BSContainer
@@ -3404,7 +3404,7 @@ struct RangedAttackPredicate
 {
     bool operator()(ATTACK_STATE_ENUM state) const
     {
-        return state >= kFirstRangedAttack && state <= kLastRangedAttack;
+        return state >= ATTACK_STATE_BOW_DRAW && state <= ATTACK_STATE_FIRED;
     }
 };
 
@@ -3434,12 +3434,12 @@ namespace ns_Actor_IsMidRangedAttack {
 enum ATTACK_STATE_ENUM
 {
     ATTACK_STATE_NONE = 0,
-    kAttackState8 = 8,
+    ATTACK_STATE_BOW_DRAW = 8,
     ATTACK_STATE_BOW_ATTACHED = 9,
     ATTACK_STATE_BOW_DRAWN = 10,
     ATTACK_STATE_BOW_RELEASING = 11,
     ATTACK_STATE_BOW_RELEASED = 12,
-    kAttackState15 = 15,
+    ATTACK_STATE_FIRE = 15,
     ATTACK_STATE_FIRING = 16
 };
 
@@ -3468,9 +3468,9 @@ bool Actor::IsMidRangedAttack(BGSEquipIndex aEquipIndex) const
     if (aEquipIndex.uiIndex != 0xFFFFFFFF) {
         ATTACK_STATE_ENUM state = GetAttackState(aEquipIndex);
         bool midRanged = false;
-        if (state >= kAttackState8 && state <= ATTACK_STATE_BOW_RELEASED) {
+        if (state >= ATTACK_STATE_BOW_DRAW && state <= ATTACK_STATE_BOW_RELEASED) {
             midRanged = true;
-        } else if (state == kAttackState15 || state == ATTACK_STATE_FIRING) {
+        } else if (state == ATTACK_STATE_FIRE || state == ATTACK_STATE_FIRING) {
             midRanged = true;
         }
         return midRanged;
@@ -3530,18 +3530,18 @@ namespace ns_Actor_IsStartingAction {
 
 enum ATTACK_STATE_ENUM {
     ATTACK_STATE_NONE = 0,
-    kAttackState_Draw = 1,
+    ATTACK_STATE_DRAW = 1,
     ATTACK_STATE_SWING = 2,
     ATTACK_STATE_HIT = 3,
     ATTACK_STATE_NEXT_ATTACK = 4,
     ATTACK_STATE_FOLLOW_THROUGH = 5,
-    kAttackState_Bash = 6,
-    kAttackState_BowDraw = 8,
+    ATTACK_STATE_BASH = 6,
+    ATTACK_STATE_BOW_DRAW = 8,
     ATTACK_STATE_BOW_ATTACHED = 9,
     ATTACK_STATE_BOW_DRAWN = 10,
     ATTACK_STATE_BOW_RELEASING = 11,
     ATTACK_STATE_BOW_RELEASED = 12,
-    kAttackState_Fire = 15
+    ATTACK_STATE_FIRE = 15
 };
 
 class BGSEquipIndex {
@@ -3615,13 +3615,13 @@ public:
 
     static bool CheckState(ATTACK_STATE_ENUM state) {
         bool b = false;
-        if (state >= kAttackState_Draw && state <= ATTACK_STATE_SWING)
+        if (state >= ATTACK_STATE_DRAW && state <= ATTACK_STATE_SWING)
             b = true;
-        else if (state == kAttackState_Bash)
+        else if (state == ATTACK_STATE_BASH)
             b = true;
-        else if (state >= kAttackState_BowDraw && state <= ATTACK_STATE_BOW_RELEASING)
+        else if (state >= ATTACK_STATE_BOW_DRAW && state <= ATTACK_STATE_BOW_RELEASING)
             b = true;
-        else if (state == kAttackState_Fire)
+        else if (state == ATTACK_STATE_FIRE)
             b = true;
         return b;
     }
@@ -3755,7 +3755,7 @@ inline const T& FieldAt(const void* object, size_t offset)
 }
 
 
-enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0, ATTACK_STATE_BOW_NEXT_ATTACK = 13, kAttackState17 = 17 };
+enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0, ATTACK_STATE_BOW_NEXT_ATTACK = 13, ATTACK_STATE_FIRED = 17 };
 
 class Actor
 {
@@ -3775,7 +3775,7 @@ bool Actor::CanRangedAttack(BGSEquipIndex aEquipIndex) const
     switch (GetAttackState(aEquipIndex)) {
     case ATTACK_STATE_NONE:
     case ATTACK_STATE_BOW_NEXT_ATTACK:
-    case kAttackState17:
+    case ATTACK_STATE_FIRED:
         return IsAttackReady();
     default:
         return false;
@@ -5575,9 +5575,9 @@ inline NiPoint3 operator+(const NiPoint3& arA, const NiPoint3& arB)
 
 enum ACTOR_STANCE_LOCATION
 {
-    ACTOR_STANCE_LOCATION_NONE = 0,
-    ACTOR_STANCE_LOCATION_ONE = 1,
-    ACTOR_STANCE_LOCATION_LOOKING = 2
+    STANCE_LOCATION_HEAD = 0,
+    STANCE_LOCATION_TORSO = 1,
+    STANCE_LOCATION_DIRECT_AT = 2
 };
 
 // The stance helper subobject: the looking height is virtual slot 16.
@@ -5624,7 +5624,7 @@ namespace ActorUtils
 void Actor::GetStanceLookingLocation(const ActorStance& arStance, const NiPoint3& arActorLocation,
                                      const NiPoint3& arActorRotation, NiPoint3& arLookingLocation) const
 {
-    if (GetStanceLocation(ACTOR_STANCE_LOCATION_LOOKING, arStance, arActorLocation, arActorRotation,
+    if (GetStanceLocation(STANCE_LOCATION_DIRECT_AT, arStance, arActorLocation, arActorRotation,
                           arLookingLocation))
         return;
 

@@ -340,7 +340,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl
@@ -736,7 +736,7 @@ void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, const char* format, ...)
 namespace ns_bnet_MakeCallback_BNetErrorResult {
 namespace bnet {
 
-enum BNetError { BNET_OK = 0 };
+enum BNetError { Success = 0 };
 struct EmptyStatus { uint64_t unk; };
 
 struct FixedString {
@@ -770,7 +770,7 @@ public:
     R m_data;
     uint64_t m_error;
     S m_status;
-    Callback() : m_operationId(~0ULL), m_dataSet(false), m_error(BNET_OK) {}
+    Callback() : m_operationId(~0ULL), m_dataSet(false), m_error(Success) {}
 };
 
 template <class C, class F>
@@ -862,7 +862,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl

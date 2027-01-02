@@ -965,8 +965,6 @@ void *ActionOutput::InitializeMembers()
 namespace ns_BGSProcedurePlayIdle_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedurePlayIdle)
 
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1131,7 +1129,6 @@ public:
 
     unsigned char m_pad_0000[8];
 };
-
 
 class ActionOutput
 {
@@ -1432,27 +1429,6 @@ void BGSActionData::CopyTo(BGSActionData& arDest) const
     ActionOutput::CopyTo(arDest);
 }
 }   // namespace ns_BGSActionData_CopyTo
-
-// @f4 0x140014630  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Destroy {
-class BGSProcedurePlayIdle;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator;
-
-template <>
-struct BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure> {
-    virtual ~BSTDerivedCreator();
-    virtual BGSProcedurePlayIdle* Create();
-    virtual void Destroy(IProcedure* object);
-};
-
-// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Destroy(IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Destroy
 
 // @f4 0x140014650  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).

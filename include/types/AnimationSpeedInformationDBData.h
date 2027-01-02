@@ -11,6 +11,7 @@ class BSFixedString;
 class AnimationSpeedInformationDBData : public AnimationSpeedInformation, public BSAnimationDBData
 {
 public:
+    AnimationSpeedInformationDBData();
     virtual ~AnimationSpeedInformationDBData();
     virtual const BSFixedString &GetDBDataTypeImpl() const;
 

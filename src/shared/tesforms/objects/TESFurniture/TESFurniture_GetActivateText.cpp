@@ -5,6 +5,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSKeyword.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/LOCK_LEVEL.h"
 
 class Actor;
 class PlayerCharacter;
@@ -35,15 +36,6 @@ public:
     uint32_t uiNumKeywords;
 };
 
-enum LOCK_LEVEL
-{
-    kLockLevel_Easy = 0,
-    kLockLevel_Average = 1,
-    kLockLevel_Hard = 2,
-    kLockLevel_VeryHard = 3,
-    kLockLevel_Impossible = 4,
-    kLockLevel_Inaccessible = 5
-};
 
 class TESKey : public TESForm
 {
@@ -158,9 +150,9 @@ bool TESFurniture::GetActivateText(
     if (plock && plock->IsLocked())
     {
         LOCK_LEVEL elevel = plock->GetLockLevel(apItemActivated);
-        if (elevel == kLockLevel_Inaccessible)
+        if (elevel == LL_INACCESSIBLE)
         {
-            const char* pLockName = pLockLevelNames[kLockLevel_Inaccessible]->uValue.str;
+            const char* pLockName = pLockLevelNames[LL_INACCESSIBLE]->uValue.str;
             arstrResultString.SPrintF("%s\n[%s]", apItemActivated->GetDisplayFullName(), pLockName);
         }
         else

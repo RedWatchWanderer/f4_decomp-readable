@@ -272,7 +272,7 @@ private:
     char m_beforeFlags[0x43 - 8];
 
 protected:
-    unsigned char m_nodeFlags;
+    unsigned char m_type;
 
 private:
     char m_afterFlags[0xd0 - 0x44];
@@ -301,7 +301,7 @@ BSReverseSpineTwistModifier::BSReverseSpineTwistModifier(hkFinishLoadedObjectFla
     m_parentOfBone0ToCOMIndices_m_data = nullptr;
     m_parentOfBone0ToCOMIndices_m_size = 0;
     if (flag.m_finishing)
-        m_nodeFlags = 0x78;
+        m_type = 0x78;
 }
 
 // @f4 0x141f74370

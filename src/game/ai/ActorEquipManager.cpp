@@ -675,7 +675,7 @@ enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 
 namespace MagicSystem {
 enum SpellType { kSpell, kDisease, kPower, kLesserPower };
-enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };
+enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
 }
 
 enum ENUM_FORM_ID { SPEL = 0x19, SCRL = 0x1a, ARMO = 0x1d, WEAP = 0x2b };
@@ -889,7 +889,7 @@ const BGSEquipSlot *ActorEquipManager::GetDesiredEquipSlot(Actor *apEquipper, co
     case SPEL:
         if (static_cast<SpellItem *>(arItem.pObject)->GetSpellType() == MagicSystem::kPower ||
             static_cast<SpellItem *>(arItem.pObject)->GetSpellType() == MagicSystem::kLesserPower) {
-            pSlot = apEquipper->GetMagicEquipSlot(MagicSystem::kOther);
+            pSlot = apEquipper->GetMagicEquipSlot(MagicSystem::OTHER);
             if (pSlot)
                 break;
         }

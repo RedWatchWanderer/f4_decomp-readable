@@ -1092,7 +1092,7 @@ namespace BSGraphics
         TEXTURE_FILTER_MODE_NEAREST,
         TEXTURE_FILTER_MODE_BILERP,
         TEXTURE_FILTER_MODE_TRILERP,
-        TF_Anisotropic
+        TEXTURE_FILTER_MODE_ANISO
     };
 }
 

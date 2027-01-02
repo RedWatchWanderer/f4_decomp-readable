@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x140785bb0  shared/pathfinding/searches/NavMeshSearchFitSphere.cpp:116
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -212,11 +213,6 @@ private:
     Page* pAvailNodes;
 };
 
-enum CREATE_ASTARNODE_RESULT {
-    CreatedNode,
-    UpdatedNode,
-    UnchangedNode
-};
 
 template<class Location, class Edge, unsigned MaxConnections>
 class AStarSearch {
@@ -246,13 +242,13 @@ protected:
             node->iKey = key;
             node->fCost = cost;
             nodes.SetAtImpl(key, node);
-            return CreatedNode;
+            return ASTAR_CREATED_NEW_NODE;
         }
         if (cost >= node->fCost)
-            return UnchangedNode;
+            return ASTAR_OLD_COST_IS_BETTER;
         node->Unlink();
         node->fCost = cost;
-        return UpdatedNode;
+        return ASTAR_MUST_SET_LINKDATA;
     }
 
     uint32_t searchState;
@@ -336,11 +332,11 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
                         Node* pnewNode = nullptr;
                         Creator create = { arena };
                         switch (GetOrCreateAStarNode(nodes, key, cost, create, pnewNode)) {
-                        case CreatedNode:
+                        case ASTAR_CREATED_NEW_NODE:
                             pnewNode->NodeData = BSFastNavmeshTriLocation(potherMesh, usotherTri, point);
                             pnewNode->fHeuristic = distance;
                             // fall through
-                        case UpdatedNode:
+                        case ASTAR_MUST_SET_LINKDATA:
                             arRetNodes.Add(pnewNode);
                             break;
                         }

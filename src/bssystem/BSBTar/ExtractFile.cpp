@@ -29,7 +29,7 @@ public:
 
 namespace BSStorageDefs {
     enum ErrorCode { kSuccess };   // other values unknown
-    enum SeekMode { kSeekSet, kSeekCurrent };   // src: reasoned
+    enum SeekMode { BEGIN, CUR };   // src: reasoned
     class StreamBuffer;
 }
 
@@ -118,8 +118,8 @@ public:
 
 class BSSystemFile {
 public:
-    enum AccessMode { kAccessRead, kAccessUnknown1, kAccessWrite }; // src: reasoned (values)
-    enum OpenMode { kOpenDefault, kOpenUnknown1, kOpenCreate }; // src: reasoned (values)
+    enum AccessMode { AM_RDONLY, AM_RDWR, AM_WRONLY }; // src: reasoned (values)
+    enum OpenMode { OM_NONE, OM_APPEND, OM_CREAT }; // src: reasoned (values)
 
     uint32_t uiFlags; // src: PC_PDB_2019 (member layout)
     void* hFile; // src: PC_PDB_2019 (member layout)
@@ -200,7 +200,7 @@ BTar::Result ExtractFile(const BSStorage& aBTarFile, const BSFixedString& aFolde
                     outputFilename.SPrintF("%s%s", aFolder.QString(), static_cast<const char*>(outputFilename));
                     continueExtracting = BSSystemDir::MakeEntireDirPath(outputFilename) ? BTar::kSuccess : BTar::CANT_CREATE_DEST_DIR;
                     if (continueExtracting == BTar::kSuccess) {
-                        BSSystemFileStorage outputFile(outputFilename, BSSystemFile::kAccessWrite, BSSystemFile::kOpenCreate);
+                        BSSystemFileStorage outputFile(outputFilename, BSSystemFile::AM_WRONLY, BSSystemFile::OM_CREAT);
                         continueExtracting = outputFile.IsGood() ? BTar::kSuccess : BTar::CANT_CREATE_FILE;
                         if (continueExtracting == BTar::kSuccess) {
                             FileCopyBuffer buffer;
@@ -216,7 +216,7 @@ BTar::Result ExtractFile(const BSStorage& aBTarFile, const BSFixedString& aFolde
                         }
                     }
                 } else {
-                    continueExtracting = aBTarFile.Seek(sizeRemaining, BSStorageDefs::kSeekCurrent) ? BTar::CANT_READ : BTar::kSuccess;
+                    continueExtracting = aBTarFile.Seek(sizeRemaining, BSStorageDefs::CUR) ? BTar::CANT_READ : BTar::kSuccess;
                 }
             }
         }

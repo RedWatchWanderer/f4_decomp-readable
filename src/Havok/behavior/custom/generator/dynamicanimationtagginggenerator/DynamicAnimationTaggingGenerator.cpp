@@ -54,9 +54,9 @@ public:
     hkbNode(hkFinishLoadedObjectFlag flag);
     virtual void nodeVirtual();
     char m_pad08[0x28];
-    uint64_t m_flags;
+    uint64_t m_userData;
     char m_pad38[0x0b];
-    uint8_t m_nodeType;
+    uint8_t m_type;
     char m_pad44[0x0c];
 };
 
@@ -65,7 +65,7 @@ public:
     hkbGenerator(hkFinishLoadedObjectFlag flag)
         : hkbNode(flag), m_partitionInfo()
     {
-        m_flags |= 1;
+        m_userData |= 1;
     }
     virtual void generatorVirtual();
     hkbGeneratorPartitionInfo m_partitionInfo;
@@ -83,7 +83,7 @@ DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoade
     : hkbGenerator(aFlag)
 {
     if (aFlag.m_finishing) {
-        m_nodeType = 0x15;
+        m_type = 0x15;
     }
 }
 }   // namespace ns_DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag

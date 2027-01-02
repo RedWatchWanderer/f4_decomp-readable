@@ -187,8 +187,8 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNone,
-            kObject
+            NONE,
+            OBJECT
         };
 
         TypeInfo() throw()
@@ -307,9 +307,9 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo,
-            kWarning,
-            kError
+            ERR_INFO,
+            ERR_WARNING,
+            ERR_ERROR
         };
 
         void PostError(char* message, Severity severity)
@@ -450,19 +450,19 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
             char serrorText[1024];
             FormatTextBuffer(serrorText, sizeof(serrorText), "%s does not have a property named %s.",
                 pobjType.pPtr->sName.QString(), asPropName);
-            rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
+            rkErrorLogger.PostError(serrorText, ErrorLogger::ERR_ERROR);
         }
         else if (kpropInfo.ePermissions == 1)
         {
             char serrorText[1024];
             FormatTextBuffer(serrorText, sizeof(serrorText), "Property %s on object %s is read-only, cannot set a value.", asPropName,
                 pobjType.pPtr->sName.QString());
-            rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
+            rkErrorLogger.PostError(serrorText, ErrorLogger::ERR_ERROR);
         }
         else if (kpropInfo.uiAutoVarIndex != 0xFFFFFFFFu && kactualObjType.pPtr->GetVariableIsConst(kpropInfo.uiAutoVarIndex, true))
         {
             ConstPropLambda kLambda = { asPropName, &pobjType };
-            rkErrorLogger.PostConstError(kLambda, ErrorLogger::kError);
+            rkErrorLogger.PostConstError(kLambda, ErrorLogger::ERR_ERROR);
         }
         else
         {
@@ -471,7 +471,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
             Variable ksetVar(akNewValue);
             if (!btypeMatches)
             {
-                if (kpropType.GetRawType() == TypeInfo::kObject && akNewValue.VarType.GetRawType() == TypeInfo::kObject)
+                if (kpropType.GetRawType() == TypeInfo::OBJECT && akNewValue.VarType.GetRawType() == TypeInfo::OBJECT)
                 {
                     const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& kobj = akNewValue.AsObjectReference();
                     BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> kdestObj;
@@ -490,7 +490,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
                 char serrorText[1024];
                 FormatTextBuffer(serrorText, sizeof(serrorText), "The type of property %s on object %s does not match the passed-in type.", asPropName,
                     pobjType.pPtr->sName.QString());
-                rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
+                rkErrorLogger.PostError(serrorText, ErrorLogger::ERR_ERROR);
             }
         }
     }
@@ -499,7 +499,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
         char serrorText[1024];
         FormatTextBuffer(serrorText, sizeof(serrorText), "Cannot set property \"%s\" on a None object.",
             asPropName);
-        rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
+        rkErrorLogger.PostError(serrorText, ErrorLogger::ERR_ERROR);
     }
     return result;
 }

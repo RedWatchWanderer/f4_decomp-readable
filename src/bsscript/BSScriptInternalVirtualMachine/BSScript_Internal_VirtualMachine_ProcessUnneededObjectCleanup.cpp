@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "enums/MEM_CONTEXT.h"
 
 extern "C" float BSPrecisionTimer_fFrequencyMS;
 extern "C" __declspec(thread) int etMemContextS;
@@ -17,9 +18,6 @@ struct BSPrecisionTimer {
     static int64_t GetTimer();
 };
 
-enum MEM_CONTEXT {
-    MC_VM = 20
-};
 
 class AutoMemContext {
 public:
@@ -308,7 +306,7 @@ class VirtualMachine : public IVirtualMachine {
 // src: PC_PDB_2019 0x142740fe0
 bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
 {
-    AutoMemContext memContext(MC_VM);
+    AutoMemContext memContext(MC_VM_OBJECT);
     BSAutoLock<BSSpinLock> lock(kAttachedScriptsLock);
     const bool doFullClean = !(aTimeBudget > 0.0f);
     AttachedScriptIterator currentObject =

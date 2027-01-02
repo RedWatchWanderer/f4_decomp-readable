@@ -13,6 +13,7 @@ class NiTransform;
 class MovementStateTweener : public MovementAgent, public MovementStateTransformOverride
 {
 public:
+    MovementStateTweener();
     virtual ~MovementStateTweener();
     static const BSFixedString &QClassAgentType();
     virtual void DoGetLocation(NiPoint3 &) const;

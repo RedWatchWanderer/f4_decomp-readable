@@ -1,4 +1,12 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -44,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "BSTArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
 #include "types/OpenContainerMenuEventData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
@@ -2855,111 +2864,10 @@ struct Data {
 template void BSTArray<ns_BSTArray_Clear_nsContainerMenu::Data, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141269c30  bscore/BSTArray.inl:745
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert {
-// The allocator of a small array.  src: RTTI (class key of the allocator functor)
-// The sign bit of the capacity selects the block stored in the object itself.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    void* GetData()
-    {
-        return (static_cast<uint32_t>(capacity) & 0x80000000u) != 0 ? static_cast<void*>(local) : data;
-    }
-
-    uint32_t GetCapacity() const
-    {
-        return static_cast<uint32_t>(capacity) & 0x7FFFFFFFu;
-    }
-
-    int32_t capacity;
-    union
-    {
-        void* data;
-        char local[N];
-    };
-};
-
-typedef uint32_t Element;
-
-// Shared insert helper: makes room for one element at index and moves the tail.
-bool BSTArrayBase_InsertUninitialized(void* base,
-                   const BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> >& functor,
-                   void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-struct SmallArray
-{
-    BSTSmallArrayHeapAllocator<16> allocator;
-    BSTArrayBase base;
-};
-
-// BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert: inserts one element at the given index and reports success.
-bool BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert(SmallArray* self, uint32_t aiIndex, const Element& aValue)
-{
-    bool bres = BSTArrayBase_InsertUninitialized(&self->base,
-                                BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> >(&self->allocator),
-                                self->allocator.GetData(), self->allocator.GetCapacity(), aiIndex,
-                                static_cast<uint32_t>(sizeof(Element)));
-    if (bres)
-    {
-        Element* slot = static_cast<Element*>(self->allocator.GetData()) + aiIndex;
-        if (slot)
-            *slot = aValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Insert
+template bool BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::Insert(unsigned int, const unsigned int&);
 
 // @f4 0x141269cd0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_InsertUninitialized {
-// Inline-capacity allocator: the count's high bit says the block is the inline buffer.
-template <int N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    int32_t count;      // 0x00
-    int32_t unused;     // 0x04
-    union
-    {
-        void* block;    // 0x08
-        char  inlineData[N];
-    };
-};
-
-struct Element
-{
-    uint8_t data[4];
-};
-
-// The allocator followed by the element count it backs.
-struct InlineArray
-{
-    BSTSmallArrayHeapAllocator<16> allocator;
-    BSTArrayBase                   base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator,
-                   const void* items, uint32_t count, uint32_t index, uint32_t itemSize);
-
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_InsertUninitialized(InlineArray* array, uint32_t aiIndex)
-{
-    uint32_t count = (uint32_t)array->allocator.count & 0x7fffffffu;
-
-    const void* items;
-    if (array->allocator.count < 0)
-    {
-        items = array->allocator.inlineData;
-    }
-    else
-    {
-        items = array->allocator.block;
-    }
-
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > allocator(&array->allocator);
-
-    BSTArrayBase_InsertUninitialized(&array->base, allocator, items, count, aiIndex, sizeof(Element));
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_InsertUninitialized
+template bool BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::InsertUninitialized(unsigned int);
 
 // @f4 0x141269d20  bscore/bstevent.h:207
 namespace ns_BSTEventSource_OpenContainerMenuEventData_Notify {

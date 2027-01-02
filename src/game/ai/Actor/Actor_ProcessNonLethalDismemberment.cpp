@@ -5,14 +5,11 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "shared/BGSLocalizedString.h"
+#include "ACTOR_VALUE_MODIFIER.h"
 
 class ActorValueInfo;
 class BGSAction;
 
-enum ACTOR_VALUE_MODIFIER
-{
-    kDamage = 2 // src: reasoned from the actor value modifier argument
-};
 
 // src: PC_PDB_2019 vtable and the actor value calls
 class ActorValueOwner
@@ -405,10 +402,10 @@ void Actor::ProcessNonLethalDismemberment(BGSBodyPart* apBodyPart)
         // Q14: the game reads each condition value twice (once per argument) before either call.
         const ActorValueInfo& legValue = *ActorValue::QInstance().pLegCondition;
         const ActorValueInfo& legDamage = *ActorValue::QInstance().pLegCondition;
-        ModActorValue(kDamage, legDamage, -GetActorValue(legValue));
+        ModActorValue(AVM_DAMAGE, legDamage, -GetActorValue(legValue));
         const ActorValueInfo& alternateValue = *ActorValue::QInstance().pAlternateLegCondition;
         const ActorValueInfo& alternateDamage = *ActorValue::QInstance().pAlternateLegCondition;
-        ModActorValue(kDamage, alternateDamage, -GetActorValue(alternateValue));
+        ModActorValue(AVM_DAMAGE, alternateDamage, -GetActorValue(alternateValue));
         return;
     }
 

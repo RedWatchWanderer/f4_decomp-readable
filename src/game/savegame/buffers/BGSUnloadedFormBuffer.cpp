@@ -9,12 +9,10 @@
 #include <intrin.h>
 #include "types/BGSSaveLoadFile.h"
 #include "layout/BGSSaveLoadScrapBuffer.h"
+#include "enums/SIZE_TYPE.h"
 #include "shared/bscoremath.h"
 
 // @f4 0x140d0a930  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:23
-enum SIZE_TYPE {
-    SIZE_TYPE_0 = 0
-};
 
 class BGSNumericIDIndex {
 public:

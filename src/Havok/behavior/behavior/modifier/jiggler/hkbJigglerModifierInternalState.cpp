@@ -180,8 +180,8 @@ public:
 
 class hkbJigglerModifierInternalState : public hkReferencedObject {
 public:
-    hkArray<hkVector4f> m_f10;
-    hkArray<hkVector4f> m_f20;
+    hkArray<hkVector4f> m_currentVelocitiesWS;
+    hkArray<hkVector4f> m_currentPositions;
     int m_timeStep;
     unsigned char m_initNextModify_m_bool;
 };
@@ -200,8 +200,8 @@ public:
 
 void hkbJigglerModifier::setInternalState(const hkReferencedObject& internalStateIn) {
     const hkbJigglerModifierInternalState& s = (const hkbJigglerModifierInternalState&)internalStateIn;
-    m_currentVelocitiesWS.copy(s.m_f10);
-    m_currentPositions.copy(s.m_f20);
+    m_currentVelocitiesWS.copy(s.m_currentVelocitiesWS);
+    m_currentPositions.copy(s.m_currentPositions);
     m_timeStep = s.m_timeStep;
     m_initNextModify_m_bool = s.m_initNextModify_m_bool;
 }

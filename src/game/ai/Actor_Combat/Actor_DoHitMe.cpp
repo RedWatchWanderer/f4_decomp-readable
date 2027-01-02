@@ -20,6 +20,10 @@
 #include "stddef.h"
 #include "shared/BGSEquipIndex.h"
 #include "enums/HitData_Flag.h"
+#include "ACTOR_VALUE_MODIFIER.h"
+#include "enums/BGSBodyPartDefs_CAUSE_OF_DEATH.h"
+#include "enums/BGSBodyPartDefs_LIMB_ENUM.h"
+#include "enums/STAGGER_MAGNITUDE.h"
 class ActionQueue;
 class ActorState;
 class BGSActionData;
@@ -60,7 +64,6 @@ inline NiPoint3 CrossProduct(const NiPoint3& arLeft, const NiPoint3& arRight) {
 inline AlignedPoint3A operator-(const NiPoint3A& arLeft, const AlignedPoint3A& arRight) {
     return AlignedPoint3A(_mm_sub_ps(_mm_load_ps(&arLeft.x), _mm_load_ps(&arRight.x)));
 }
-enum ACTOR_VALUE_MODIFIER { PermanentModifier, TemporaryModifier, DamageModifier };
 
 class AIProcess {
 public:
@@ -374,14 +377,7 @@ public:
 };
 
 
-namespace BGSBodyPartDefs {
-    enum LIMB_ENUM { NoLimb = -1, Torso, Head, LimbCount = 26 };
-    enum CAUSE_OF_DEATH {
-        ExplosionDeath, BulletDeath, MeleeDeath, OtherDeath, EnergyDeath, FireDeath, DecapitationDeath
-    };
-}
-namespace MagicSystem { enum CastingSource { LeftHand }; }
-enum STAGGER_MAGNITUDE { NoStagger, SmallStagger, MediumStagger, LargeStagger, MaximumStagger };
+namespace MagicSystem { enum CastingSource { LEFT_HAND }; }
 
 class VATSCommand;
 class HitData {
@@ -463,7 +459,7 @@ public:
     // the values of an actor by their info
     float QActorValue(const ActorValueInfo& arInfo) const { return GetActorValue(arInfo); }
     float QPermanentActorValue(const ActorValueInfo& arInfo) const { return GetPermanentActorValue(arInfo); }
-    void DamageActorValue(const ActorValueInfo& arInfo, float afAmount) { ModActorValue(DamageModifier, arInfo, -afAmount); }
+    void DamageActorValue(const ActorValueInfo& arInfo, float afAmount) { ModActorValue(AVM_DAMAGE, arInfo, -afAmount); }
     void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo&, float, Actor*);
     const ActorValueInfo& GetActionCostActorValue() const;
     EnchantmentItem* GetCurrentWeaponEnchantment(BGSEquipIndex) const;
@@ -517,9 +513,9 @@ public:
 class BGSEntryPoint {
 public:
     enum ENTRY_POINT {
-        ModifyIncomingLimbDamage = 4, ModifyExplosionLimbDamage = 0x4c,
-        ModifyKnockbackSpeed = 0x68, ModifyOutgoingLimbDamage = 0x73,
-        RestoreActionPoints = 0x74, ModifyDecapitationChance = 0x8f
+        MOD_INCOMING_LIMB_DAMAGE = 4, MOD_OUTGOING_EXPLOSION_LIMB_DAMAGE = 0x4c,
+        MOD_EXPLOSION_FORCE = 0x68, MOD_OUTGOING_LIMB_DAMAGE = 0x73,
+        MOD_RESTORE_ACTION_COST_VALUE = 0x74, SET_FORCE_DECAPITATE = 0x8f
     };
     static bool HandleEntryPoint(ENTRY_POINT, Actor*, ...);
 };
@@ -684,7 +680,7 @@ public:
 };
 class ActionInput {
 public:
-    enum ACTIONPRIORITY { Normal = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
     struct Data {
         Data(float afValue) : fValue(afValue) {}
         float fValue;
@@ -898,11 +894,11 @@ void Actor::DoHitMe(const HitData& arData)
                         const float fmaxHealth = QPermanentActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().health);
                         const float flimbHealth = fmaxHealth * (uchealthPercent * 0.01f);
                         float fconditionPercent = flimbDamage / flimbHealth * 100.0f;
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyIncomingLimbDamage, this, &aggressorInstance, &weaponInstance, &fconditionPercent);
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyOutgoingLimbDamage, spaggressor, &thisInstance, &weaponInstance, &fconditionPercent);
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyExplosionLimbDamage, spaggressor, &thisInstance, &fconditionPercent);
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_INCOMING_LIMB_DAMAGE, this, &aggressorInstance, &weaponInstance, &fconditionPercent);
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_OUTGOING_LIMB_DAMAGE, spaggressor, &thisInstance, &weaponInstance, &fconditionPercent);
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_OUTGOING_EXPLOSION_LIMB_DAMAGE, spaggressor, &thisInstance, &fconditionPercent);
                         const bool bwasKnockedDown = IsKnockedDown();
-                        ModActorValue(DamageModifier, *plimbCondition, -fconditionPercent, spaggressor);
+                        ModActorValue(AVM_DAMAGE, *plimbCondition, -fconditionPercent, spaggressor);
                         // Q14: whether this hit took the limb from intact to crippled, kept as a named flag
                         const bool bcrippled = fpreviousCondition > 0.0f && GetActorValue(*plimbCondition) <= 0.0f;
                         if (!bkilled && bcrippled &&
@@ -916,29 +912,29 @@ void Actor::DoHitMe(const HitData& arData)
                         }
                     }
                     if (bknockedDown) {
-                        TESActionData action(ActionInput::Normal, this, ActionLegsCritical_pForm, 0, 0.0f);
+                        TESActionData action(ActionInput::AP_TRY, this, ActionLegsCritical_pForm, 0, 0.0f);
                         action.DoIt();
                     }
                 }
             } else {
-                const bool bheadKill = bwasAlive && bkilled && arData.eDamageLimb == BGSBodyPartDefs::Head;
+                const bool bheadKill = bwasAlive && bkilled && arData.eDamageLimb == BGSBodyPartDefs::LIMB_HEAD_1;
                 if (bheadKill)
-                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyDecapitationChance, spaggressor, &weaponInstance, &thisInstance, &fdecapitate);
-                if (arData.eDamageLimb != BGSBodyPartDefs::NoLimb && pbodyPartData) {
+                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_FORCE_DECAPITATE, spaggressor, &weaponInstance, &thisInstance, &fdecapitate);
+                if (arData.eDamageLimb != BGSBodyPartDefs::LIMB_NONE && pbodyPartData) {
                     pbodyPart = pbodyPartData->GetBodyPart(arData.eDamageLimb);
                     if (pbodyPart && (plimbCondition = pbodyPart->Data_pActorValue) && plimbCondition->eAVType == 5) {
                         const float fpreviousCondition = GetActorValue(*plimbCondition);
                         float fdamage = arData.fTargetedLimbDamage;
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyIncomingLimbDamage, this, &aggressorInstance, &weaponInstance, &fdamage);
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyOutgoingLimbDamage, spaggressor, &thisInstance, &weaponInstance, &fdamage);
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_INCOMING_LIMB_DAMAGE, this, &aggressorInstance, &weaponInstance, &fdamage);
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_OUTGOING_LIMB_DAMAGE, spaggressor, &thisInstance, &weaponInstance, &fdamage);
                         const bool bprevKnockedDown = IsKnockedDown();
-                        ModActorValue(DamageModifier, *plimbCondition, -fdamage, spaggressor);
+                        ModActorValue(AVM_DAMAGE, *plimbCondition, -fdamage, spaggressor);
                         // Q14: whether this hit took the limb from intact to crippled, kept as a named flag
                         const bool bcrippled = fpreviousCondition > 0.0f && GetActorValue(*plimbCondition) <= 0.0f;
                         if (!bkilled && bcrippled &&
                             QActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().limbInjuryInhibitor) == 0.0f) {
                             if (!bprevKnockedDown && IsKnockedDown()) {
-                                TESActionData action(ActionInput::Normal, this, ActionLegsCritical_pForm, 0, 0.0f);
+                                TESActionData action(ActionInput::AP_TRY, this, ActionLegsCritical_pForm, 0, 0.0f);
                                 action.DoIt();
                             } else if (CanMove()) {
                                 bcrippleStagger = true;
@@ -1004,36 +1000,36 @@ void Actor::DoHitMe(const HitData& arData)
                 bool bexplosion = false;
                 if (spsourceRef && spsourceRef->AsExplosion())
                     bexplosion = true;
-                CAUSE_OF_DEATH ecause = OtherDeath;
+                CAUSE_OF_DEATH ecause = CAUSE_OF_DEATH_HAND_TO_HAND;
                 switch (source.pObject->cFormType) {
-                case WEAP_ID: ecause = fdecapitate != 0.0f ? DecapitationDeath : MeleeDeath; break;
-                case ALCH_ID: ecause = FireDeath; break;
-                case PGRE_ID: case EXPL_ID: ecause = ExplosionDeath; break;
-                case DEBR_ID: ecause = EnergyDeath; break;
+                case WEAP_ID: ecause = fdecapitate != 0.0f ? CAUSE_OF_DEATH_DECAPITATION : CAUSE_OF_DEATH_BLUNT_WEAPON; break;
+                case ALCH_ID: ecause = CAUSE_OF_DEATH_POISON; break;
+                case PGRE_ID: case EXPL_ID: ecause = CAUSE_OF_DEATH_EXPLOSION; break;
+                case DEBR_ID: ecause = CAUSE_OF_DEATH_OBJECT_IMPACT; break;
                 case PROJ_ID: case PMIS_ID: case PBEA_ID: case PFLA_ID:
-                    ecause = BulletDeath;
+                    ecause = CAUSE_OF_DEATH_GUN;
                     source = arData.Weapon;
                     break;
                 }
                 if (bexplosion)
-                    ecause = ExplosionDeath;
+                    ecause = CAUSE_OF_DEATH_EXPLOSION;
                 const bool bdismember = plimbCondition && bkilled && pbodyPart;
                 if (bdismember && pbodyPart->GetFlag(BGSBodyPart::Severable) && fdecapitate != 0.0f) {
                     HitData hitData;
-                    ModActorValue(DamageModifier, *plimbCondition, GetActorValue(*plimbCondition));
+                    ModActorValue(AVM_DAMAGE, *plimbCondition, GetActorValue(*plimbCondition));
                     hitData.InitializeHitData(0, 0, 0.0f);
                     hitData.uiFlags |= HitData_Flag::HD_DISMEMBER_LIMB;
-                    hitData.eDamageLimb = BGSBodyPartDefs::Head;
+                    hitData.eDamageLimb = BGSBodyPartDefs::LIMB_HEAD_1;
                     DismemberLimbs(hitData, source, ecause, false, false, false);
                 } else if (bdismember &&
                     ((!pbodyPart->GetFlag(BGSBodyPart::Severable) && !pbodyPart->GetFlag(BGSBodyPart::Explodable)) ||
                      (!pbodyPart->Data_cType && pbodyPart->GetFlag(BGSBodyPart::Absolute)))) {
-                    BGSBodyPart* ptorso = pbodyPartData ? pbodyPartData->GetBodyPart(BGSBodyPartDefs::Torso) : 0;
+                    BGSBodyPart* ptorso = pbodyPartData ? pbodyPartData->GetBodyPart(BGSBodyPartDefs::LIMB_TORSO) : 0;
                     if (ptorso && ptorso->GetFlag(BGSBodyPart::Explodable) && ptorso->GetFlag(BGSBodyPart::Absolute)) {
                         HitData hitData;
-                        ModActorValue(DamageModifier, *plimbCondition, GetActorValue(*plimbCondition));
+                        ModActorValue(AVM_DAMAGE, *plimbCondition, GetActorValue(*plimbCondition));
                         hitData.uiFlags |= HitData_Flag::HD_EXPLODE_LIMB;
-                        hitData.eDamageLimb = BGSBodyPartDefs::Torso;
+                        hitData.eDamageLimb = BGSBodyPartDefs::LIMB_TORSO;
                         DismemberLimbs(hitData, source, ecause, false, false, false);
                     }
                 } else if (!plimbCondition) {
@@ -1044,7 +1040,7 @@ void Actor::DoHitMe(const HitData& arData)
             }
         }
         if (bcrippleStagger && plimbCondition && !ActorUtils::IsConditionDismembered(*this, *plimbCondition))
-            Stagger(MaximumStagger,
+            Stagger(STAGGER_EXTRA_LARGE,
                 reinterpret_cast<BGSAction*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetObject(0x4d8)), &arData);
     }
 
@@ -1079,7 +1075,7 @@ void Actor::DoHitMe(const HitData& arData)
                     NiPoint3 delta = position - AlignedPoint3A(NiPoint3(spaggressor ? spaggressor->GetLocation() : arData.ImpactData.kLocation));
                     if (fknockbackSpeed > fKnockbackForceMax_uValue_str)
                         fknockbackSpeed = fKnockbackForceMax_uValue_str;
-                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyKnockbackSpeed, this, &fknockbackSpeed);
+                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_EXPLOSION_FORCE, this, &fknockbackSpeed);
                     delta.Unitize();
                     const NiPoint3 velocity = fknockbackSpeed * delta;
                     if (bhkCharacterController* pcon = GetCharController())
@@ -1213,7 +1209,7 @@ void Actor::DoHitMe(const HitData& arData)
         BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(this, spaggressor, 3, 0x1c, true, -1.0f);
     if (ftotalDamage > 0.0f) {
         float frestorePercent = 0.0f;
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::RestoreActionPoints, this, &frestorePercent);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_RESTORE_ACTION_COST_VALUE, this, &frestorePercent);
         if (frestorePercent > 0.0f) {
             // Q14: NiMax repeats the lower bound of the test above and is redundant here; 0x140c68da0 shows the same pair for an effect's duration
             const float famount = NiMax(0.0f, frestorePercent) * ftotalDamage;

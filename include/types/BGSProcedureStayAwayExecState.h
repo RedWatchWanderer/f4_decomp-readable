@@ -14,6 +14,7 @@ class CustomActorPackageData;
 class BGSProcedureStayAwayExecState : public BGSTypedItem<BGSProcedureStayAwayExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureStayAwayExecState();
     virtual ~BGSProcedureStayAwayExecState();
     void ProcessHigh(BGSProcessContext &);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

@@ -39,7 +39,7 @@ public:
 };
 class BSCompanionConnection {
 public:
-    enum MESSAGE_TYPE : unsigned char { commandResult = 6 };
+    enum MESSAGE_TYPE : unsigned char { COMMAND_RESULT = 6 };
     bool IsReceptionQueueEmpty();
     Json::Value UnqueueReceivedMessage();
     void QueueMessage(const unsigned char*, size_t, MESSAGE_TYPE);
@@ -76,7 +76,7 @@ void PipboyCompanionService::ReceiveCompanionCommands() {
                         pcommandResult->Serialize(resultMessage);
                         std::string json = Json::FastWriter().write(resultMessage);
                         pConnection->QueueMessage(reinterpret_cast<const unsigned char*>(json.c_str()),
-                                                  json.size(), BSCompanionConnection::commandResult);
+                                                  json.size(), BSCompanionConnection::COMMAND_RESULT);
                     }
                     delete command;
                 }

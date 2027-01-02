@@ -9,6 +9,7 @@ class BSFixedString;
 class MovementHandlerAgentPlayerControlsActionTrigger : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentPlayerControlsActionTrigger();
     virtual ~MovementHandlerAgentPlayerControlsActionTrigger();
     static const BSFixedString &QClassAgentType();
 

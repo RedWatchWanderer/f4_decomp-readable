@@ -274,8 +274,8 @@ public:
 };
 struct hknpMaterialDescriptor
 {
-	hkStringPtr m_str;
-	RefHolder m_ref;
+	hkStringPtr m_name;
+	RefHolder m_material;
 	char m_tail[8];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMaterialDescriptor

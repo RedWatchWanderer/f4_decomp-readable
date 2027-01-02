@@ -11,6 +11,7 @@ class IAIWorldLocation;
 class BGSProcedureTreeSimultaneousExecState : public BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureTreeSimultaneousExecState();
     virtual ~BGSProcedureTreeSimultaneousExecState();
     virtual void RecycleChildren();
     virtual const BGSTopicSubtypeUnion *GetDialogueTopicSelection() const;

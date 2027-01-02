@@ -172,7 +172,7 @@ unsigned int SaveBinary(NiStream &arStream, const hkRootLevelContainer &arRootCo
 class hclClothData;
 class hkaSkeleton;
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 struct ClothDataFunctor;
@@ -200,9 +200,9 @@ template <class T> struct ClothArray : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() throw() { return iterator(!size ? 0 : static_cast<T *>(data) + size); }
   template <class F> BSContainer::ForEachResult ForEach(F &f) throw() {
     for (T &item : *this)
-      if (f(item) != BSContainer::kContinue)
-        return BSContainer::kStop;
-    return BSContainer::kContinue;
+      if (f(item) != BSContainer::Continue)
+        return BSContainer::Stop;
+    return BSContainer::Continue;
   }
 };
 
@@ -234,8 +234,8 @@ template <class K> struct ClothSet {
   template <class F> __forceinline BSContainer::ForEachResult ForEach(F &f) throw() {
     iterator it = begin();
     iterator last = end();
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (it != last && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (it != last && result == BSContainer::Continue) {
       result = f(it.cur->key);
       ++it;
     }
@@ -376,8 +376,8 @@ namespace BSContainer
     // src: reasoned (the callees return 1 to go on)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -456,15 +456,15 @@ public:
             Entry* const* ppEntry = apNode->Entries;
             Node* const* ppChild = apNode->pNodes;
             for (; uiCount; --uiCount, ++ppEntry, ++ppChild) {
-                if (*ppChild && BSTBTreePolicy_IterateNode_hkRefPtr(*ppChild, arFunctor) != BSContainer::kContinue)
-                    return BSContainer::kStop;
-                if (arFunctor(**ppEntry) != BSContainer::kContinue)
-                    return BSContainer::kStop;
+                if (*ppChild && BSTBTreePolicy_IterateNode_hkRefPtr(*ppChild, arFunctor) != BSContainer::Continue)
+                    return BSContainer::Stop;
+                if (arFunctor(**ppEntry) != BSContainer::Continue)
+                    return BSContainer::Stop;
             }
             if (*ppChild)
                 return BSTBTreePolicy_IterateNode_hkRefPtr(*ppChild, arFunctor);
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

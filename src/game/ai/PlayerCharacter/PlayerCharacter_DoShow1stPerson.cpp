@@ -16,6 +16,7 @@
 #include "types/CachedValues.h"
 #include "enums/ACTOR_SOUND_HANDLE.h"
 #include "enums/DEFAULT_OBJECT.h"
+#include "enums/FirstThirdPersonSwitch_Perspective.h"
 
 class NiNode;
 class NiLight;
@@ -185,11 +186,6 @@ struct BGSBehaviorRootData
 
 namespace FirstThirdPersonSwitch
 {
-    enum Perspective
-    {
-        kFirstPerson = 0,
-        kThirdPerson = 1
-    };
 
     struct Event
     {
@@ -416,14 +412,14 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
     {
         if (abFirstPerson)
         {
-            hplayerVoice.toFirst.eWas = FirstThirdPersonSwitch::kThirdPerson;
-            hplayerVoice.toFirst.eIs = FirstThirdPersonSwitch::kFirstPerson;
+            hplayerVoice.toFirst.eWas = FirstThirdPersonSwitch::Third;
+            hplayerVoice.toFirst.eIs = FirstThirdPersonSwitch::First;
             BSTEventSource_FirstThirdPersonSwitch_Event_Notify(FirstThirdPersonSwitch_QEventSource(), &hplayerVoice.toFirst);
         }
         else
         {
-            hplayerVoice.toThird.eWas = FirstThirdPersonSwitch::kFirstPerson;
-            hplayerVoice.toThird.eIs = FirstThirdPersonSwitch::kThirdPerson;
+            hplayerVoice.toThird.eWas = FirstThirdPersonSwitch::First;
+            hplayerVoice.toThird.eIs = FirstThirdPersonSwitch::Third;
             BSTEventSource_FirstThirdPersonSwitch_Event_Notify(FirstThirdPersonSwitch_QEventSource(), &hplayerVoice.toThird);
         }
 

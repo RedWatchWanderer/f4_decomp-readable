@@ -12,6 +12,7 @@
 #include "types/BGSKeyword.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/BSResource_ErrorCode.h"
 
 // @f4 0x1402f3360  shared/tesforms/objects/BGSMod_Object.cpp:600
 class NiObject;
@@ -20,13 +21,6 @@ class NiNode;
 class NiCloningProcess;
 class TBO_InstanceData;
 
-namespace BSResource
-{
-enum ErrorCode
-{
-    kNone = 0
-};
-}
 
 namespace BSTextureDB
 {
@@ -253,7 +247,7 @@ bool BGSMod::Attachment::Mod::TryAttach3DRecurse(NiNode* apRoot, const char* apS
 
         if (cModel.QLength() != 0)
         {
-            if (BSModelDB::Demand(GetModel(), spobject, args) == BSResource::kNone)
+            if (BSModelDB::Demand(GetModel(), spobject, args) == BSResource::EC_NONE)
             {
                 TESObjectREFR* pref = TESObjectREFR_FindReferenceFor3D(apRoot);
                 float fscale = pref != nullptr ? TESObjectREFR_GetScale(pref) : 1.0f;

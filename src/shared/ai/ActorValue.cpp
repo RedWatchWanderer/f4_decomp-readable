@@ -595,7 +595,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        AVT_ALL = 10,
+        TYPE_COUNT = 10,
     };
 
     template <class F>
@@ -626,7 +626,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eAVType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::TYPE_COUNT || apInfo->eAVType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }
@@ -679,7 +679,7 @@ const ActorValueInfo* ActorValue::RemapActorValueIndex(int aiOldActorValue)
     if (aiOldActorValue >= 0)
     {
         const RemapActorValueFunctor func = { presult, aiOldActorValue };
-        ForEachActorValue(func, AVT_ALL);
+        ForEachActorValue(func, TYPE_COUNT);
     }
     return presult;
 }
@@ -2620,7 +2620,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        AVT_ALL = 10,
+        TYPE_COUNT = 10,
     };
 
     ActorValueInfo* pNamed[0x87];
@@ -2664,7 +2664,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::TYPE_COUNT || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }
@@ -2782,7 +2782,7 @@ public:
     enum AVType
     {
         CONDITION = 5,
-        AVT_ALL = 10,
+        TYPE_COUNT = 10,
     };
 
 
@@ -2810,7 +2810,7 @@ struct ActorValueTypeVisitor
 {
     BSContainer::ForEachResult operator()(ActorValueInfo* apInfo) const
     {
-        if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
+        if (apInfo && (eType == ActorValue::TYPE_COUNT || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
         return BSContainer::Continue;
     }

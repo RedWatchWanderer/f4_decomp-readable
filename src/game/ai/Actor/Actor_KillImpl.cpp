@@ -19,6 +19,7 @@
 #include "types/SpecialRefMetaData.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/SOUND_LEVEL.h"
 
 class Actor;
 class TESObjectREFR;
@@ -489,7 +490,6 @@ extern void UI_CloseAllMenus(void*), bhkNPCollisionObject_ResetSim(void*, bool),
 extern bool VATS_GetCurrentAction(void*, void**), Actor_CanBeDisarmed(Actor*);
 struct StopCollisionVelocityFunctor {};
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_71c87d0d(void*, const StopCollisionVelocityFunctor&);
-enum SOUND_LEVEL { SOUND_LEVEL_SNEAK_KILL = 2, SOUND_LEVEL_KILL = 4 };
 class AiFormulas {
 public:
     static int GetSoundLevelValue(SOUND_LEVEL level, float multiplier);
@@ -863,7 +863,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         }
         SetLife(1);
         const SOUND_LEVEL killVolume = apAttacker && apAttacker->IsSneaking()
-            ? SOUND_LEVEL_SNEAK_KILL : SOUND_LEVEL_KILL;
+            ? SOUND_LEVEL_SILENT : SOUND_LEVEL_QUIET;
         Member<unsigned>(this, 0x39c) = AiFormulas::GetSoundLevelValue(killVolume, real_3f800000);
         Member<float>(this, 0x3a0) = fActorAlertSoundTimer_uValue_str;
         void* pcombatGroup = GetHandler();

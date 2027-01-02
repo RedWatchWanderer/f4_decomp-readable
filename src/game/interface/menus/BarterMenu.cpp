@@ -1,4 +1,12 @@
 // Functions of game/interface/menus/BarterMenu in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
@@ -18,7 +26,6 @@
 #include <string.h>
 #include <stddef.h>
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
@@ -61,6 +68,9 @@
 #include "layout/InventoryInterface_Handle.h"
 #include "NiPointer.h"
 #include "BSTScatterTable.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
+#include "NewOverloads.h"
 #include "Scaleform_GFx_Value.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
@@ -1289,23 +1299,21 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
-    NiPointer<T>& arOut) throw()
-{
-    const unsigned int bits = arHandle.iBits;
-    if (bits)
-    {
-        const unsigned int index = bits & 0x1fffff;
-        const unsigned int age = bits & 0x3e00000;
+    NiPointer<T>& arOut) throw() {
+    uint32_t handle = arHandle.iBits;
+    if (handle != 0) {
+        uint32_t index = handle & 0x1FFFFF;
+        uint32_t age = handle & 0x3E00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        arOut = static_cast<T*>(entry.pObject);
-        if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arOut.m_pObject->m_uiRefCount) >> 11) != index)
-        {
-            arHandle.iBits = 0;
-            arOut = 0;
+        T* obj = entry.pObject ? static_cast<T*>(static_cast<TESObjectREFR*>(entry.pObject)) : 0;
+        arOut = obj;
+        if ((entry.uiFlags & (1u << 26)) && (entry.uiFlags & 0x3E00000) == age &&
+            (arOut.m_pObject->m_uiRefCount >> 11) == index) {
+            return arOut.m_pObject != 0;
         }
-    }
-    else
-    {
+        arHandle.iBits = 0;
+        arOut = 0;
+    } else {
         arOut = 0;
     }
     return arOut.m_pObject != 0;
@@ -7428,12 +7436,7 @@ void Value::Invoke(void* name, void* presult, void* pargs, void* nargs)
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 
 // @f4 0x140b03d40  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x2);
-}
+template void BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140b03d80  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryInterface {
@@ -7668,24 +7671,7 @@ void BSTScatterTableBase_Rehash_InventoryInterface(Table_BSTScatterTableBase_Reh
 template void BSTDefaultScatterTable<unsigned int, int>::TableBase::Rehash();
 
 // @f4 0x140b04360  bscore/BSTArray.inl:1040
-// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t oldCount = entries->size;
-    if (count == oldCount) {
-        void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-        if (items) {
-            entries->size = 0;
-        }
-        return;
-    }
-    uint32_t remaining = oldCount - first - count;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, first + count, remaining, 0x2);
-    entries->size -= count;
-}
+template void BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140b043e0  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_InventoryInterface {

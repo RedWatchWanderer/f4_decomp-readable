@@ -15,6 +15,7 @@ class IAITarget;
 class BGSProcedureSitSleepExecState : public BGSTypedItem<BGSProcedureSitSleepExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureSitSleepExecState();
     virtual ~BGSProcedureSitSleepExecState();
     void InitSit(IAITarget *);
     void InitSleep(IAITarget *);

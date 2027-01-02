@@ -18,7 +18,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-namespace BSVisit { enum BSVisitControl { kContinue, kStop }; }
+namespace BSVisit { enum BSVisitControl { Continue, Stop }; }
 
 
 class NiTexture : public NiRefObject {};
@@ -136,7 +136,7 @@ BSVisit::BSVisitControl ProcessObjectsDecals::Run()
             if (kVisitor.iResult != 1) break;
         }
     }
-    return kVisitor.iResult == 1 ? BSVisit::kContinue : BSVisit::kStop;
+    return kVisitor.iResult == 1 ? BSVisit::Continue : BSVisit::Stop;
 }
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

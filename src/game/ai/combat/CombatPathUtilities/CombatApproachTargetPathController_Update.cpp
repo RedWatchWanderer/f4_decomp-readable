@@ -175,7 +175,7 @@ public:
     };
     enum STATE
     {
-        STATE_NONE = 0
+        NONE = 0
     };
 
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;

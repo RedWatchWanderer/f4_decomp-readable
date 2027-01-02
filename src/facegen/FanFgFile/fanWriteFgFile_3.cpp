@@ -3,6 +3,7 @@
 #include <vector>
 
 #include <cstdio>
+#include "enums/FutErrorCodeE.h"
 #include "NewOverloads.h"
 class FutBinaryFileC {
   public:
@@ -48,7 +49,6 @@ extern bool writeCoordData(FutBinaryFileC *, unsigned, unsigned, unsigned, unsig
 extern void fr2Assert(const char *file, int line);
 // This call consumes the samples after quantization and the JPEG bytes in the output file.
 extern bool FutBinaryFileC_write(FutBinaryFileC *, const void *, unsigned, unsigned);
-enum FutErrorCodeE { FutInvalidData = 6 };
 extern void futSetLastError(FutErrorCodeE, std::string);
 
 static inline short quantize(float value) {
@@ -79,7 +79,7 @@ bool fanWriteFgFile(const std::string &fname, const FanFgFileDataS &fgData) {
                     if (sz != fgData.coord[row][col].nrows)
                         fr2Assert("FanFgFile.cpp", 679);
                     if (sz != fgData.coord[row][col].nrows) {
-                        futSetLastError(FutInvalidData, fname);
+                        futSetLastError(FUTERR_FILE_WRITE_ERROR, fname);
                         return false;
                     }
                     tmpVect.resize(sz);

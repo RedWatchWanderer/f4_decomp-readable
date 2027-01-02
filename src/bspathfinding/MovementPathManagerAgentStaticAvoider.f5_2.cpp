@@ -42,9 +42,9 @@ class BSPathingAvoidNode {
   public:
     NiPoint3 Point1, Point2;
     float fRadius, fCost;
-    enum AVOID_NODE_TYPE { kPoint } eType;
+    enum AVOID_NODE_TYPE { AVOID_NODE_SPHERE } eType;
     BSPathingAvoidNode(const NiPoint3 &where, float radius, float cost)
-        : Point1(where), fRadius(radius), fCost(cost), eType(kPoint) {}
+        : Point1(where), fRadius(radius), fCost(cost), eType(AVOID_NODE_SPHERE) {}
 };
 
 template <int N> class BSTSmallArrayHeapAllocator;

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTSingletonImplicit.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
 // src: PC_PDB_2019 (BSCRC32 is a namespace)
@@ -12,14 +13,6 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
 
 // src: PC_PDB_2019 (BSPathingStreamRead: a virtual reader; slot 4 reads a 32-bit value, slot 8 a byte)
 class BSPathingStreamRead
@@ -179,7 +172,7 @@ struct LoadAgent
 {
     BSContainer::ForEachResult operator()(BSPathingStreamRead& arStream)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BSFixedString agentType;
         unsigned char ucagentType;
         arStream.ReadUInt8(&ucagentType);
@@ -203,7 +196,7 @@ struct LoadAgent
         if (spagent)
             spagent->LoadGame(arStream);
         else
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         return eResult;
     }
 
@@ -219,10 +212,10 @@ void ForEachAgentInPathingStream(F& arFunctor, BSPathingStreamRead& arStream)
 {
     unsigned int isavedAgentCount = 0;
     arStream.DoRead(&isavedAgentCount);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (unsigned int i = 0; i < isavedAgentCount; ++i)
     {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         eResult = arFunctor(arStream);
     }

@@ -24,10 +24,10 @@ class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HAS_K
 class BGSKeywordForm { public: virtual ~BGSKeywordForm(); IKeywordFormBase* Keywords() { return reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<char*>(this)+8); } static BGSKeywordForm* GetFormAsKeywordForm(TESForm*); };
 extern TESForm* BGSStoryEvent_QBaseForm(const BGSStoryEvent*,unsigned);
 class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> { public: unsigned GetEventMemberIndex(unsigned,unsigned) const; };
-class BGSStoryEventScriptFunctions { public: enum FUNCTION { GET_IS_ID, IS_IN_LIST, GET_VALUE, HAS_KEYWORD, Count }; static unsigned GetEventData(const BGSStoryEvent*, FUNCTION, unsigned, void*); };
+class BGSStoryEventScriptFunctions { public: enum FUNCTION { GET_IS_ID, IS_IN_LIST, GET_VALUE, HAS_KEYWORD, FUNCTION_COUNT }; static unsigned GetEventData(const BGSStoryEvent*, FUNCTION, unsigned, void*); };
 // src: PC_PDB_2019 0x1407ee340
 unsigned BGSStoryEventScriptFunctions::GetEventData(const BGSStoryEvent* apEvent,FUNCTION aeFunction,unsigned auiMemberID,void* apData) {
-    if (!apEvent || aeFunction>=Count) return 0;
+    if (!apEvent || aeFunction>=FUNCTION_COUNT) return 0;
     unsigned eventIndex=apEvent->uiIndex;
     unsigned uiresult=0;
     unsigned uimemberIndex=BGSStoryEventManager::QInstance().GetEventMemberIndex(eventIndex,auiMemberID);

@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureStayAway in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -9,7 +13,6 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "shared/BSTDerivedCreator.h"
 #include "shared/Collector.h"
 #include "shared/FormEntry.h"
 #include "shared/FormTypeCollector.h"
@@ -23,7 +26,6 @@
 #include "TESObjectREFR.h"
 #include "shared/BGSPackageDataList.h"
 #include "TESForm.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IBSTCreator.h"
@@ -37,6 +39,7 @@
 #include "types/TESPackage.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "BSTCreateFactory.h"
 #include "NewOverloads.h"
 #include "shared/bscoremath.h"
 
@@ -124,6 +127,7 @@ void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
 
 // @f4 0x140027730  shared/ai/BGSProcedureStayAway.cpp:114
 namespace ns_BGSProcedureStayAway_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureStayAway; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -436,6 +440,13 @@ void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
 
 // @f4 0x140027d30  shared/ai/BGSProcedureStayAway.cpp:346
 namespace ns_BGSProcedureStayAwayExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -648,6 +659,13 @@ void BGSProcedureStayAwayExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140027f50  shared/ai/BGSProcedureStayAway.cpp:364
 namespace ns_BGSProcedureStayAwayExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -1845,25 +1863,8 @@ struct BSPathingAvoidNode {
 template void BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear::BSPathingAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140029970  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy {
 class BGSProcedureStayAway;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator;
-
-template <>
-struct BSTDerivedCreator<BGSProcedureStayAway, IProcedure> {
-    virtual ~BSTDerivedCreator();
-    virtual BGSProcedureStayAway* Create();
-    virtual void Destroy(IProcedure* object);
-};
-
-// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy
+template void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140029990  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).

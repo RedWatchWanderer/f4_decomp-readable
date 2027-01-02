@@ -63,15 +63,15 @@ class IVirtualMachine;
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5,
-        kVar = 6,
-        kFloatArray = 14,
-        kVarArray = 16
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5,
+        VAR = 6,
+        ARRAY_FLOAT = 14,
+        ARRAY_VAR = 16
     };
 
     union Data {
@@ -111,7 +111,7 @@ public:
     Variable()
     {
         varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
+        varType.uData.eRawType = TypeInfo::NONE;
         value.raw = 0;
     }
 
@@ -123,7 +123,7 @@ public:
     Variable(const Variable& arRhs)
     {
         varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
+        varType.uData.eRawType = TypeInfo::NONE;
         value.raw = 0;
         Assign(arRhs);
     }
@@ -218,7 +218,7 @@ template <>
 struct TypeTraits<float> {
     static __forceinline Variable CreateVarFromValue(float aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kFloat);
+        TypeInfo ti(TypeInfo::FLOAT);
         Variable v(ti);
         v.SetFloat_Fast(aVal);
         return v;
@@ -247,7 +247,7 @@ template <>
 struct ArrayTypeHelper<Variable> {
     static __forceinline TypeInfo GetArrayType(IVirtualMachine&)
     {
-        return TypeInfo(TypeInfo::kVar, true);
+        return TypeInfo(TypeInfo::VAR, true);
     }
 };
 
@@ -255,7 +255,7 @@ template <>
 struct ArrayTypeHelper<float> {
     static __forceinline TypeInfo GetArrayType(IVirtualMachine&)
     {
-        return TypeInfo(TypeInfo::kFloat, true);
+        return TypeInfo(TypeInfo::FLOAT, true);
     }
 };
 

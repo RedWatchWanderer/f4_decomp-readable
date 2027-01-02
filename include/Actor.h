@@ -86,6 +86,7 @@ class BGSSaveFormBuffer;
 class BGSSoundDescriptorForm;
 class BGSSoundOutput;
 class BSFaceGenNiNode;
+class BSPathingRequest;
 class BSPathingAvoidNodeArray;
 class BSPathingLocation;
 class BSSoundHandle;
@@ -907,6 +908,7 @@ public:
     bool SetPathfindingGoal(TESObjectREFR *, float, BSPathingAvoidNodeArray *);
     bool SetPathfindingGoal(const NiPoint3 &, TESObjectCELL *, TESWorldSpace *, float, BSPathingAvoidNodeArray *);
     bool SetPathfindingGoal(BSPathingLocation &, float, BSPathingAvoidNodeArray *);
+    bool SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &);
     bool RequestRotate(float, float);
     bool RequestRotate(NiPoint3, float);
     bool RotateActor(float, float);

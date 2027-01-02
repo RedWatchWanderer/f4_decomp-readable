@@ -21,6 +21,7 @@
 #include "shared/NiFrustum.h"
 #include "types/BSEffectShaderData.h"
 #include "types/BSMultiBound.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x1407de5a0  shared/water/TESWater.cpp:1097
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -699,7 +700,6 @@ extern BSFadeNode* BSFadeNode_spNullFadeNode;
 unsigned int BSTArray_Add_TESWaterObject(BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>* apArray, TESWaterObject* apItem);
 bool BSTArray_AppendTo_BSMultiBoundAABB(const BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>* apArray, BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>& arOther);
 
-enum MEM_CONTEXT : int { MC_WATER_SYSTEM = 0x22 };
 
 // Sets the calling thread's memory context id for a scope and restores the previous id when the scope ends.
 // Q14: private stand-in for the engine's scoped memory context; the enumerator's real name is not known.
@@ -802,7 +802,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
     if (!TESWaterSystem_bUseWater_uValue_str)
         return false;
 
-    AutoMemContext kMemContext(MC_WATER_SYSTEM);
+    AutoMemContext kMemContext(MC_RENDER_WATER);
     BSAutoLock<BSSpinLock> kLock(WaterLock);
 
     if (apWaterObj && apWaterObj->IsTriShape())

@@ -3,10 +3,10 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/BGSCharacterTint_EntrySlot.h"
 
 
 namespace BGSCharacterTint {
-enum EntrySlot { eSlotNone = 0 };
 namespace Template {
 class Entry {
 public:

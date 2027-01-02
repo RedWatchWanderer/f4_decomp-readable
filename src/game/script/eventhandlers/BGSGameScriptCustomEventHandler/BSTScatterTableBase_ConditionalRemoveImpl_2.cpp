@@ -2,16 +2,8 @@
 #include "f4_common.h"
 #include "shared/BSTIteratorBase.h"
 #include "BSFixedString.h"
+#include "enums/BSContainer_ForEachResult.h"
 
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
-}
 
 namespace BSStringPool
 {
@@ -240,8 +232,8 @@ protected:
     {
         Iterator curr = begin();
         const Iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != last && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != last && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(curr->key, curr->value, bshouldDelete);
@@ -296,7 +288,7 @@ public:
             aspTargets->kObjects.RemoveImpl(spObject);
             abshouldDelete = aspTargets->IsEmpty();
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const ObjectPtr& spObject;

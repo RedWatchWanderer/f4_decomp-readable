@@ -1,10 +1,15 @@
 // Functions of shared/ai/BGSPackageDataTopic in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
-#include "shared/BSTDerivedCreator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/IPackageData.h"
@@ -18,6 +23,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactoryManager.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1406b2350  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -239,6 +246,7 @@ void BGSPackageDataTopic_GetDescription(BGSPackageDataTopic* apArg1)
 
 // @f4 0x1406b25b0  shared/ai/BGSPackageDataTopic.cpp:35
 namespace ns_BGSPackageDataTopic_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 
 class BSFixedString // src: RTTI
 {
@@ -456,48 +464,14 @@ bool BGSPackageDataTopic_lambda_3193af7c_helper_func_cdecl(void* const& item)
 }
 
 // @f4 0x1406b29f0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTopic {
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTopic;
-// vtable of AutoRegisterCreator<BGSPackageDataTopic, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-extern const void* const AutoRegisterCreator_vftable_BGSPackageDataTopic;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_IPackageData();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterCreator<BGSPackageDataTopic, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): the AutoRegisterFactory base registers the creator under its key with the IPackageData
-// factory manager, then the derived vtable is installed.
-const void** AutoRegisterCreator_BGSPackageDataTopic(const void** creator, const BSFixedString& arIdentifier)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataTopic;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, arIdentifier, &self);
-    *creator = &AutoRegisterCreator_vftable_BGSPackageDataTopic;
-    return creator;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSPackageDataTopic
+template AutoRegisterCreator<BGSPackageDataTopic, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>::AutoRegisterCreator(const BSFixedString&);
 
 // @f4 0x1406b2a40  bssystem/bstfactory.h:205
-// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 extern const void* const AutoRegisterFactory_vftable_BGSPackageDataTopic;
-
 class BSFixedString;
-
 void* BSTSingletonImplicit_QInstance_IPackageData();
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void* creators, const BSFixedString& key, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
-// (constructor): registers the creator under its key with the IPackageData factory manager.
-const void** AutoRegisterFactory_BGSPackageDataTopic(const void** creator, const BSFixedString& key)
-{
-    *creator = &AutoRegisterFactory_vftable_BGSPackageDataTopic;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(static_cast<char*>(BSTSingletonImplicit_QInstance_IPackageData()) + 8, key, &self);
-    return creator;
-}
+template AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataTopic, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>::AutoRegisterFactory(const BSFixedString&);
 
 // @f4 0x1406b2aa0
 namespace ns_BGSPackageDataTopic_ctor {
@@ -720,18 +694,7 @@ template IPackageData* BSTDerivedCreator<BGSPackageDataTopic, IPackageData>::Cre
 }   // namespace ns_BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Create
 
 // @f4 0x1406b2d60  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IPackageData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IPackageData_DESTRUCTOR_DECLARED
-#define IPackageData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSPackageDataTopic_IPackageData_Destroy(void*, IPackageData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IPackageData_DESTRUCTOR_DECLARED")
+template void BSTDerivedCreator<BGSPackageDataTopic, IPackageData>::Destroy(const IPackageData*) const;
 
 // @f4 0x1406b2d80  shared/ai/BGSPackageDataTopic.h:78
 namespace ns_BGSPackageDataTopic_QType {

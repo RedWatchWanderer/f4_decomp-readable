@@ -30,8 +30,18 @@ template<class T0, class T1> struct BSTSingletonSDMBase<BSTSDMTraits<T0, T1> > :
             pinstanceS = 0;
         }
     }
+
+    static T0& QInstance() { return *QInstancePtr(); }   // src: PC_PDB_2019, like QInstancePtr
+
+private:
+    static T0*& QInstancePtr()
+    {
+        static T0* pinstanceS;
+        return pinstanceS;
+    }
 };
 
 template<class T0, template<class> class T1> struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >
 {
+    static T0& QInstance() { return BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >::QInstance(); }   // src: PC_PDB_2019
 };

@@ -354,7 +354,7 @@ class ActionInput
   public:
     enum ACTIONPRIORITY
     {
-        ACTIONPRIORITY_NORMAL = 2
+        AP_TRY = 2
     };
     struct Data
     {
@@ -658,7 +658,7 @@ void AIProcess::ProcessSandman(Actor* apActor)
                                 {
                                     BGSDefaultObjectManager& rDefaults =
                                         BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-                                    TESActionData actionData(ActionInput::ACTIONPRIORITY_NORMAL, apActor,
+                                    TESActionData actionData(ActionInput::AP_TRY, apActor,
                                                              rDefaults.pDefaultObjects[53], pIdleTarget,
                                                              0.0f);
                                     if (BGSAnimationSystemUtils::RunActionOnActorGetFile(
@@ -764,7 +764,7 @@ void AIProcess::ProcessSandman(Actor* apActor)
                     apActor->SetPosition(GetFurniturePathPoint(), true);
                     apActor->SetHeading(GetFurnitureAngle());
                     PlayerCamera::GetSingleton()->SetSittingRotationPitch(GetFurnitureAngle(), 1.0f);
-                    TESActionData actionData(ActionInput::ACTIONPRIORITY_NORMAL, apActor, AnimationSystemUtils_GetDefaultObjectForActionPerkSandman(),
+                    TESActionData actionData(ActionInput::AP_TRY, apActor, AnimationSystemUtils_GetDefaultObjectForActionPerkSandman(),
                                              pTargetActor, 0.0f);
                     if (GetHighProcess())
                         SetPickNewIdle(false);

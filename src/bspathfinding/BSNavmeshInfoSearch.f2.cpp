@@ -110,7 +110,7 @@ template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
 template<class T, unsigned Capacity> class BSTSmallArray :
     public BSTArray<T,BSTSmallArrayHeapAllocator<sizeof(T) * Capacity> > {};
 
-enum CREATE_ASTARNODE_RESULT { NodeCreated, CostImproved, CostUnchanged };  // value names guessed
+enum CREATE_ASTARNODE_RESULT { ASTAR_CREATED_NEW_NODE, ASTAR_MUST_SET_LINKDATA, ASTAR_OLD_COST_IS_BETTER };  // value names guessed
 template<class N,class E> struct CopyConstructNodeHelper {
     AStarNodeHeap<N,E,512>& rHeap;
     const N& rNodeData;
@@ -137,12 +137,12 @@ public:
         Node* node = 0;
         CopyConstructNodeHelper<N,E> helper = { NodeHeap, data };
         switch (GetOrCreateAStarNode(key, cost, helper, node)) {
-        case NodeCreated:
+        case ASTAR_CREATED_NEW_NODE:
             node->fHeuristic = heuristic;
             SearchQueue.AddNode(node);
         case ASTAR_MUST_SET_LINKDATA:
             return node;
-        case CostUnchanged:
+        case ASTAR_OLD_COST_IS_BETTER:
             return 0;
         }
         return 0;

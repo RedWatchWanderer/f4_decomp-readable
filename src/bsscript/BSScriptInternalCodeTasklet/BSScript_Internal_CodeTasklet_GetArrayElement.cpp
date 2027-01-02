@@ -76,7 +76,7 @@ namespace BSScript
             ARRAY_TYPE_START = 10,
             ARRAY_OBJECT = 11,
             ARRAY_STRUCT = 17,
-            COMPLEX_START = 18
+            ARRAY_TYPE_MAX = 18
         };
 
         TypeInfo(RawType aeType)
@@ -90,7 +90,7 @@ namespace BSScript
         bool IsArray() const
         {
             unsigned int uiType = (unsigned int)uData.uiRawType;
-            return (uiType >= ARRAY_OBJECT && uiType <= ARRAY_STRUCT) || (uiType >= COMPLEX_START && (uData.uiRawType & 1) != 0);
+            return (uiType >= ARRAY_OBJECT && uiType <= ARRAY_STRUCT) || (uiType >= ARRAY_TYPE_MAX && (uData.uiRawType & 1) != 0);
         }
 
         bool operator!=(const TypeInfo& arOther) const { return uData.uiRawType != arOther.uData.uiRawType; }
@@ -223,7 +223,7 @@ namespace BSScript
         public:
             enum ResumeReason
             {
-                RR_NONE = 0
+                NOT_RESUMING = 0
             };
 
             struct ThisLambda

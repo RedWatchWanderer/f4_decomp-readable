@@ -138,8 +138,8 @@ class BGSPrimitivePlane;
 class BGSPrimitive {
 public:
     enum PRIMITIVE_TYPE {
-        NONE = 0,
-        PLANE = 3
+        PRIMITIVE_NONE = 0,
+        PRIMITIVE_PLANE = 3
     };
 
     BGSPrimitive() : spNode(0) {}
@@ -158,7 +158,7 @@ public:
 
 class BGSPrimitivePlane : public BGSPrimitive {
 public:
-    BGSPrimitivePlane() { eType = PLANE; }
+    BGSPrimitivePlane() { eType = PRIMITIVE_PLANE; }
 
     virtual ~BGSPrimitivePlane();
 };
@@ -174,7 +174,7 @@ BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColo
     pPlane->Radii.y = 1.0f;
     pPlane->Radii.z = aSize.y * 0.5f;
     pPlane->SetColor(aColor);
-    pPlane->eType = PLANE;
+    pPlane->eType = PRIMITIVE_PLANE;
     etMemContextS = saved.value;
     return pPlane;
 }

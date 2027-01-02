@@ -83,6 +83,7 @@ inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& mat) const
 #include <intrin.h>
 #include <math.h>
 #include "types/hknpCollisionQueryType.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
 
 class Actor;
 class TESObjectCELL;
@@ -733,10 +734,6 @@ namespace BSRandom
 
 namespace DecalCaster
 {
-    enum CUSTOM_PICK
-    {
-        CUSTOM_PICK_DEFAULT = 0
-    };
     unsigned __int64 GenerateDecalLayerCollisions(CUSTOM_PICK ePick, bool bGenerate);
     void GetPenetrations(bhkWorld* apWorld, const NiPoint3A& arPoint, float afRadius, hknpCollisionQueryCollector& arCollector, unsigned __int64 auiLayers);
 }
@@ -1315,7 +1312,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           if (!(S37_Actor_Combat & 1))
                           {
                               S37_Actor_Combat |= 1;
-                              ullDecalLayers = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_DEFAULT, true);
+                              ullDecalLayers = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, true);
                               customDecalLayerCollision_Actor_Combat = ullDecalLayers;
                           }
                           else

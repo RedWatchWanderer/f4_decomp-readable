@@ -20,6 +20,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/HUDModeType.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 enum MEM_CONTEXT
 {
@@ -297,11 +298,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& event, BSTEventSource<T>* eventSource);
 };
 
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_SHOW = 1,   // src: reasoned
-    UI_MESSAGE_HIDE = 3    // src: reasoned
-};
 
 struct TutorialEvent;
 namespace Scaleform { template <class C> class Ptr; }
@@ -395,7 +391,7 @@ class MultiActivateManager : public BSTEventSink<MenuOpenCloseEvent>,
 public:
     enum BUTTON_INDEX
     {
-        kUnknown0 = 0
+        BTN_A = 0
     };
     // src: PC_PDB_2019 (struct MultiActivateManager::ButtonInfo, 32 bytes)
     struct ButtonInfo
@@ -467,7 +463,7 @@ BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent
     {
         ClearButtons();
         if (menuOpen)
-            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_HIDE);
+            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UIMT_HIDE);
     }
     else
     {
@@ -492,11 +488,11 @@ BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent
         {
             if (nextButtonsDataA.QSize() == 4)
             {
-                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_SHOW);
+                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UIMT_SHOW);
             }
             else if (menuOpen)
             {
-                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_HIDE);
+                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UIMT_HIDE);
             }
             if (nextButtonsDataA.QSize() == 1)
             {

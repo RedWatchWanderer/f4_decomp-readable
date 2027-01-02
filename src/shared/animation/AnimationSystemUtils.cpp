@@ -289,7 +289,6 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
 // @f4 0x1407ffe10  shared/animation/AnimationSystemUtils.cpp:390
 namespace ns_AnimationSystemUtils_SumAnimationDataToTime {
 
-
 class P_FE10Source;
 
 extern float NiPoint3_ZERO;              // the zero point's x
@@ -553,7 +552,6 @@ struct NiQuaternion {  // src: PDB 1.10.155
     float m_fZ;
 };
 
-
 struct AnimationData {  // src: PDB 1.10.155
     char pad0[0xC];
     float startTime;
@@ -806,7 +804,6 @@ public:
     void** vtable;
 };
 
-
 struct ContourQueryParams
 {
     bool* bvalidContour;
@@ -1020,7 +1017,6 @@ void AnimationSystemUtils_GetMotionStateFunctor_operator_call(TestFunctor700* fu
 namespace ns_AnimationSystemUtils_GetNameFunctor_operator_call {
 class NamedObject;
 
-
 const BSFixedString* BShkbAnimationGraph_GetProjectNameImpl(NamedObject* object);  // the object's name
 void BSFixedString_operator_assign(BSFixedString* string, const BSFixedString* other);  // BSFixedString's assignment
 
@@ -1185,7 +1181,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionInitializeToBaseStateDO_SC_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1205,7 +1200,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* ActionInstantInitializeToBaseStateDO_SC_pForm;  // a cached form
 
@@ -1227,7 +1221,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionInstantAttackReset_DO_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1247,7 +1240,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* ActionIdleFlavorDO_SC_pForm;  // a cached form
 
@@ -1269,7 +1261,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionChangeAnimArchetypeDO_SC_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1289,7 +1280,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* ActionChangeAnimFlavorDO_SC_pForm;  // a cached form
 
@@ -1311,7 +1301,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionEnterDialogueCameraStateDO_SC_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1331,7 +1320,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* ActionDeferredKillDO_SC_pForm;  // a cached form
 
@@ -1353,7 +1341,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionUnconsciousStateStartDO_SC_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1373,7 +1360,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* ActionUnconsciousStateEndDO_SC_pForm;  // a cached form
 
@@ -1395,7 +1381,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionPerkCannibalDO_SC_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1415,7 +1400,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* ActionPerkSandmanDO_SC_pForm;  // a cached form
 
@@ -1437,7 +1421,6 @@ public:
     uint8_t cFormType;  // 1a
 };
 
-
 extern TESForm* ActionFlinchStartDO_SC_pForm;  // a cached form
 
 // src: reasoned name (one instance of the cached-form cast). Returns the cached form when it is an action (form
@@ -1457,7 +1440,6 @@ public:
     char unk00[0x1a];
     uint8_t cFormType;  // 1a
 };
-
 
 extern TESForm* RobotModCameraSwitchDO_SC_pForm;  // a cached form
 
@@ -1908,7 +1890,6 @@ void AnimationSystemUtils_ClearPreloadedAnimationData()
 // @f4 0x140803620  shared/animation/AnimationSystemUtils.cpp:1670
 namespace ns_AnimationSystemUtils_IsFileInHkxDB {
 // src: PC_PDB_2019 0x140803620 (AnimationSystemUtils::IsFileInHkxDB, Shared/Animation/AnimationSystemUtils.cpp)
-
 
 // src: PC_PDB_2019 (FixedLengthMemoryManagementPol<T, N>: the characters live inside the string)
 template <class T, int N>
@@ -2470,34 +2451,6 @@ void BSTBTreePolicy_ClearNode_SubgraphIdentifier(BSTBTreePolicy* owner, BSTBTree
 }
 }   // namespace ns_BSTBTreePolicy_ClearNode_SubgraphIdentifier
 
-// @f4 0x140804750  bscore/BSTArray.inl:1352
-namespace ns_BSTArray_ConstructItems_BSFixedString_32 {
-void BSFixedString_ctor_2(void* element, void* argument);
-
-struct ElementArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    void* elements;
-};
-
-void BSTArray_ConstructItems_BSFixedString_32(ElementArray* object, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
-{
-    void** elements;
-    if (object->flags & 0x80000000)
-        elements = &object->elements;
-    else
-        elements = (void**)object->elements;
-    void** current = elements + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        if (current != NULL)
-            BSFixedString_ctor_2(current, aP0);
-        ++current;
-    }
-}
-}   // namespace ns_BSTArray_ConstructItems_BSFixedString_32
-
 // @f4 0x140804850  bscore/BSTArray.h:700
 // src: reasoned name. One 0x20-byte entry of the walked array.
 struct WalkedEntry20 {
@@ -2938,18 +2891,6 @@ Object* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSyst
     return aCopy;
 }
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_AnimationSystemUtils
-
-// @f4 0x1408051c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_ctor
 
 // @f4 0x1408051f0  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_SubgraphIdentifier {
@@ -3482,7 +3423,6 @@ enum ForEachResult
     Continue = 1
 };
 
-
 namespace BShkbUtils
 {
     bool IsGraphInTransition(const hkbCharacter& arCharacter);
@@ -3774,11 +3714,9 @@ enum ForEachResult {
 };
 }
 
-
 struct SubgraphIdentifier {
     void* pData;
 };
-
 
 extern "C" void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* identifier);
 
@@ -3963,36 +3901,6 @@ struct UtilsClipData {
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils
 template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::AddUninitialized();
 
-// @f4 0x140806240  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x20 bytes inline (count after the inline space).
-struct SmallArray20 : public BSTSmallArrayHeapAllocator<0x20>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x8-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(SmallArray20* array)
-{
-    uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20>> allocator(array);
-    return array->AddUninitialized(allocator, capacity, 0x8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized
-
 // @f4 0x140806280  bscore/BSTObjectArena.h:554
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
@@ -4031,59 +3939,6 @@ Position BSTObjectArena::BSTObjectArena_Begin_AnimationGraphData() const
     return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
 }
 }   // namespace ns_BSTObjectArena_Begin_AnimationGraphData
-
-// @f4 0x140806360  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Clear {
-extern "C" {
-void BSFixedString_dtor(void* elem);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
-}
-
-struct Elem {
-    uint8_t pData[0x8];
-    ~Elem() { BSFixedString_dtor(this); }
-};
-
-struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32 {
-    uint32_t cap : 31;
-    uint32_t local : 1;
-    uint32_t pad04;
-    union {
-        void* heapPtr;
-        uint8_t inlineBuf[0x20];
-    };
-    uint32_t iSize;
-
-    Elem* Data() {
-        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
-    }
-
-    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
-        for (size_t i = count; i > 0; --i) {
-            p->~Elem();
-            ++p;
-        }
-    }
-
-    void ClearElements(bool freeMem);
-};
-
-// Destroys elements in inline-or-heap small array storage and optionally frees buffer.
-// src: reasoned name
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32::ClearElements(bool abFreeMemory) {
-    if (Data()) {
-        uint32_t n = iSize;
-        Elem* p = Data();
-        if (n) {
-            DestroyItems(p, n);
-        }
-        if (abFreeMemory) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_Clear
 
 // @f4 0x1408063e0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_AnimationGraphData {
@@ -4256,45 +4111,6 @@ void BSTBTreePolicy_DeleteNode_SubgraphIdentifier(void* apArg1, void* apNode, ui
     }
 }
 }   // namespace ns_BSTBTreePolicy_DeleteNode_SubgraphIdentifier
-
-// @f4 0x140806710  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_DestructItems {
-// Destroys the fixed string at `item`.
-void BSFixedString_dtor(BSFixedString* item);
-
-// An array of fixed strings whose block lives either on the heap or,
-// for small arrays, in storage embedded right after the size. The top bit of
-// `capacity` is set while the block is the embedded one.
-class BSFixedStringArray {
-public:
-    void DestroyRange(uint32_t first, uint32_t count);
-
-    uint32_t capacity;
-    uint32_t size;
-    void* heapBlock;
-};
-
-// BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_DestructItems  // src: reasoned name
-// Destroys `count` elements starting at element `first`.
-void BSFixedStringArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount)
-{
-    BSFixedString* base = (capacity & 0x80000000u) != 0
-        ? (BSFixedString*)((char*)this + 8)
-        : (BSFixedString*)heapBlock;
-
-    uint64_t index = aiStartIndex;
-    BSFixedString* ploc = &base[index];
-    if (aiCount != 0)
-    {
-        uint64_t remaining = aiCount;
-        do
-        {
-            BSFixedString_dtor(ploc);
-            ploc++;
-        } while (--remaining != 0);
-    }
-}
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_DestructItems
 
 // @f4 0x1408069c0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_AnimationClipDataSingleton {
@@ -4594,7 +4410,6 @@ void BSLimbIKModifierUtility::InitSDM()
     BSILimbIKModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSLimbIKModifierUtility;
 }
 
-
 // @f4 0x140806cc0  bsanimation/BSStateMachineCallbackSingleton.h:48
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
@@ -4612,7 +4427,6 @@ void BSStateMachineCallbackSingleton::InitSDM()
     IStateMachineCallbackSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_BSStateMachineCallbackSingleton;
 }
 
-
 // @f4 0x140806cf0  bsanimation/BSiStateTaggingListenerSingleton.h:52
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
@@ -4629,40 +4443,6 @@ void BSiStateTaggingListenerSingleton::InitSDM()
     }
     IiStateTaggingListenerSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
 }
-
-
-// @f4 0x140806d20  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x10 bytes inline, seen as its allocator and base parts.
-struct SmallArrayParts10 {
-    BSTSmallArrayHeapAllocator<0x10> allocator;  // 00
-    BSTArrayBase base;                            // after the inline space
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTSmallArray<T>::reserve, one instance of the template). Makes room for count items of 0x8
-// bytes through the small-array allocator's functor.
-void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve(SmallArrayParts10* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10>>(&array->allocator), aiReserveSize, 0x8);
-}
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_InitialReserve
 
 // @f4 0x140806d80  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_AnimationClipDataSingleton {
@@ -4978,64 +4758,6 @@ void BSiStateTaggingListenerSingleton_KillSDM()
     }
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_KillSDM
-
-// @f4 0x140807080  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems {
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
-// up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
-// points at a heap block.
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;  // 00
-    uint32_t pad04;            // 04
-    union {
-        void* heapData;      // 08
-        char inlineData[N];  // 08
-    };
-};
-
-// A small array keeping up to 0x10 bytes inline (count after the inline space).
-struct SmallArray10 : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTSmallArray<T>::MoveItems, one instance of the template). Moves count 0x8-byte items
-// from srcIndex to destIndex within the array's storage (inline or heap).
-void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems(SmallArray10* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
-    array->MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 0x8);
-}
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_MoveItems
-
-// @f4 0x140807330  bscore/BSTArray.inl:1146
-struct SmallArray
-{
-    uint32_t flags;             // 0x00: bit 31 = elements live inline at 0x08
-    uint32_t pad04;
-    union
-    {
-        void* heapData;         // 0x08
-        char inlineData[16];
-    };
-    BSTArrayBase base;          // 0x18
-
-    void* Data() { return (flags & 0x80000000) ? inlineData : heapData; }
-
-    void BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFast(uint32_t index, uint32_t count);
-};
-
-void SmallArray::BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_RemoveFast(uint32_t index, uint32_t count)
-{
-    uint32_t size = base.size;
-    uint32_t total = count;
-    uint32_t remaining = size - index - count;
-    if (remaining < count)
-        count = remaining;
-    uint32_t src = size - count;
-    base.MoveItems(Data(), index, src, count, 8);
-    base.size -= total;
-}
 
 // @f4 0x140807390  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_AnimationGraphData {
@@ -5487,7 +5209,6 @@ void init_SyncPointEventNames()
 
 // @f4 0x142a6c080  shared/animation/AnimationSystemUtils.cpp:91
 namespace ns_init_bApplyFootSyncVelocityChangeS {
-
 
 extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton

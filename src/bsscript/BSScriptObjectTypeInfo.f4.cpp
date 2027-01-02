@@ -22,7 +22,7 @@ struct MemoryContextScope {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T>
@@ -67,7 +67,7 @@ struct InitialValue { uint32_t uiVariableIndex; Variable kValue; };
 class ObjectTypeInfo : public IComplexType {
 public:
     enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
-    enum ParentTraversalOrder { kParentsFirst = 0, THIS_TYPE_ONLY = 1 };
+    enum ParentTraversalOrder { PARENTS_FIRST = 0, THIS_TYPE_ONLY = 1 };
 
     template <class F>
     BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeOrder) const;
@@ -103,7 +103,7 @@ struct InitObjectMembersFunctor {
         __assume(auiFlags < 64);
         new (pVars) Variable(arInfo.kType);
         ++pVars;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
     Variable* pVars;
 };
@@ -112,14 +112,14 @@ struct InitObjectMembersFunctor {
 template <class F>
 __forceinline BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(F& arFunctor, ParentTraversalOrder aeOrder) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (eLinkedValid == kLinkedValid) {
         if (pParentTypeInfo)
             eResult = pParentTypeInfo->BSScript_ObjectTypeInfo_ForEachVariable_InitObjectMembersFunctor(arFunctor, aeOrder);
         uint64_t uiFlagIndex = 0;
         VariableInfo* pIter = GetVariableIter();
         VariableInfo* pEnd = pIter + uiVariableCount;
-        for (; pIter != pEnd && eResult == BSContainer::kContinue; ++pIter) {
+        for (; pIter != pEnd && eResult == BSContainer::Continue; ++pIter) {
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32)
                     uiFlagIndex += uiVariableUserFlagCount;
@@ -138,7 +138,7 @@ void ObjectTypeInfo::ConstructObjectMemberVars(Variable* apVars) const
 {
     MemoryContextScope kScope(0x14);
     InitObjectMembersFunctor functor(apVars);
-    ForEachVariable(functor, kParentsFirst);
+    ForEachVariable(functor, PARENTS_FIRST);
     for (const ObjectTypeInfo* ptype = this; ptype && ptype->eLinkedValid == kLinkedValid; ptype = ptype->pParentTypeInfo) {
         uint32_t uicount = ptype->uiInitialValueCount;
         if (uicount) {
@@ -282,7 +282,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 template <class T, class Allocator>
@@ -369,7 +369,7 @@ struct PropertyInfo { BSFixedString sName; char cRest[0x40]; };
 class ObjectTypeInfo : public IComplexType {
 public:
     enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
-    enum ParentTraversalOrder { kParentsFirst = 0, THIS_TYPE_ONLY = 1, kParentsLast = 2 };
+    enum ParentTraversalOrder { PARENTS_FIRST = 0, THIS_TYPE_ONLY = 1, PARENTS_LAST = 2 };
 
     struct MergePropertyGroupLambda {
         MergePropertyGroupLambda(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arMerged,
@@ -415,7 +415,7 @@ extern BSFixedString sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo;   // s
 inline BSContainer::ForEachResult lambda_97faa5deb677ac3050ba9713194352dc::operator()(const BSScript::PropertyInfo& arInfo) const
 {
     kmyProperties.Add(arInfo.sName);
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 
 namespace BSScript {
@@ -423,18 +423,18 @@ namespace BSScript {
 template <class F>
 inline BSContainer::ForEachResult ObjectTypeInfo::ForEachProperty(F& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     if (eLinkedValid == kLinkedValid) {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
             eResult = pParentTypeInfo->ForEachProperty(arFunctor, aeTraverseParents);
         // the property records follow the user flags, variables and initial values in pData
         const VariableInfo* pVariables = reinterpret_cast<const VariableInfo*>(static_cast<const UserFlagInfo*>(pData) + uiUserFlagCount);
         const InitialValue* pInitialValues = reinterpret_cast<const InitialValue*>(pVariables + uiVariableCount);
         const PropertyInfo* pIter = reinterpret_cast<const PropertyInfo*>(pInitialValues + uiInitialValueCount);
         const PropertyInfo* pEnd = pIter + uiPropertyCount;
-        for (; pIter != pEnd && eResult == BSContainer::kContinue; ++pIter)
+        for (; pIter != pEnd && eResult == BSContainer::Continue; ++pIter)
             eResult = arFunctor(*pIter);
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo && eResult == BSContainer::kContinue)
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::Continue)
             eResult = pParentTypeInfo->ForEachProperty(arFunctor, aeTraverseParents);
     }
     return eResult;
@@ -460,14 +460,14 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Sorter& arCmp)
 // src: PC_PDB_2019 0x1426f74e0
 void ObjectTypeInfo::MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arkMergedGroupInfos, ParentTraversalOrder aeTraverseParents) const
 {
-    if (pParentTypeInfo && aeTraverseParents == kParentsFirst)
+    if (pParentTypeInfo && aeTraverseParents == PARENTS_FIRST)
         pParentTypeInfo->MergePropertyGroupsImpl(arkMergedGroupInfos, aeTraverseParents);
 
     BSTSmartPointer<PropertyGroupInfo> kungroupedGroup;
     if (kPropertyGroups.GetSize() > 0) {
         MergePropertyGroupLambda kLambda(arkMergedGroupInfos, kungroupedGroup, aeTraverseParents);
         for (PropertyGroupData** pIter = kPropertyGroups.begin(), **pEnd = kPropertyGroups.end(); pIter != pEnd; ++pIter) {
-            if (kLambda(*pIter) != BSContainer::kContinue)
+            if (kLambda(*pIter) != BSContainer::Continue)
                 break;
         }
     } else if (uiPropertyCount > 0) {
@@ -482,7 +482,7 @@ void ObjectTypeInfo::MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGr
         ArrayQuickSort(kungroupedGroup->kPropertyNames, lambda_129f45fbfa233876f9cae43da2d1e7ac());
     }
 
-    if (pParentTypeInfo && aeTraverseParents == kParentsLast)
+    if (pParentTypeInfo && aeTraverseParents == PARENTS_LAST)
         pParentTypeInfo->MergePropertyGroupsImpl(arkMergedGroupInfos, aeTraverseParents);
 }
 

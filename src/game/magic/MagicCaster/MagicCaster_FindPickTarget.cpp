@@ -38,6 +38,7 @@
 #include "types/EffectItem.h"
 #include "types/TESObject.h"
 #include "types/hknpCollisionQuery.h"
+#include "enums/MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140c67d60 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -341,10 +342,6 @@ namespace MagicSystem
         TARGET_LOCATION = 4,
         DELIVERY_COUNT = 5
     };
-    enum CastingSource
-    {
-        SOURCE_NONE = 0
-    };
 }
 // MagicItem's bases are gaps here: only its own slots matter to this function.
 class MagicItem : public TESForm
@@ -396,7 +393,7 @@ class MagicCaster
 public:
     enum State
     {
-        STATE_NONE = 0
+        NO_SPELL = 0
     };
 
     virtual ~MagicCaster();
@@ -534,7 +531,7 @@ class bhkPickData
 public:
     enum COLLECTOR_TYPE
     {
-        COLLECTOR_NONE = 0
+        ALL_HIT = 0
     };
 
     void SetFilter(CFilter aFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.uiFilter; }

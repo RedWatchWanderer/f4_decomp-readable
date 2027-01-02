@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureFlightGrab in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -7,7 +11,6 @@
 #include "NiPointer.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
@@ -22,7 +25,6 @@
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "TESForm.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IAIWorldLocation.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "types/CustomActorPackageData.h"
@@ -38,6 +40,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "BSTCreateFactory.h"
 #include "NewOverloads.h"
 
 // @f4 0x1406d8760  bsmain/BSModelDB.h:365
@@ -328,6 +331,7 @@ void BGSProcedureFlightGrab_Process_Object::BGSProcedureFlightGrab_Process(BGSPr
 
 // @f4 0x1406d8a70  shared/ai/BGSProcedureFlightGrab.cpp:70
 namespace ns_BGSProcedureFlightGrab_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureFlightGrab; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -683,6 +687,13 @@ extern "C" void BGSProcedureFlightGrabExecState_CleanUp(BGSProcedureFlightGrabEx
 
 // @f4 0x1406d9660  shared/ai/BGSProcedureFlightGrab.cpp:491
 namespace ns_BGSProcedureFlightGrabExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1469,18 +1480,8 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
 }   // namespace ns_BGSProcedureFlightGrabExecState_scalar_deleting_dtor
 
 // @f4 0x1406da250  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureFlightGrab;
+template void BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406da270  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes {

@@ -210,7 +210,7 @@ public:
 
 class __declspec(novtable) IFuncCallQuery : public BSIntrusiveRefCounted {
 public:
-    enum CallType { kMethod = 0, kStatic = 1 };
+    enum CallType { METHOD = 0, STATIC = 1 };
     virtual ~IFuncCallQuery();
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     IFuncCallQuery() { uiRefCount = 0; }
@@ -284,7 +284,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                 if (aArguments(functionArguments)) {
                     Variable spself = TypeTraits<BSTSmartPointer<Object> >::CreateVarFromValue(aspSelf, *this);
                     BSTSmartPointer<IFuncCallQuery> sprawFuncQuery(new RawFuncCallQuery(
-                        IFuncCallQuery::kMethod, spobjType, aFuncName, spself, functionArguments));
+                        IFuncCallQuery::METHOD, spobjType, aFuncName, spself, functionArguments));
                     BSTSmartPointer<Stack> spstack;
                     {
                         BSTSmartPointer<Stack> result;

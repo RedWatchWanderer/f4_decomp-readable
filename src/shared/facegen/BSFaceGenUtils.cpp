@@ -971,7 +971,7 @@ enum SEX
     SEX_NONE = -1,   // src: reasoned name
     SEX_MALE = 0,    // src: reasoned name
     SEX_FEMALE = 1,  // src: reasoned name
-    SEX_TOTAL = 2    // src: reasoned name
+    SEX_COUNT = 2    // src: reasoned name
 };
 
 namespace BSResource {
@@ -1003,7 +1003,7 @@ const char* BSFaceGenUtils::GetAsNearestDetailDDSFile(char* apDest, SEX aeSex, u
     const char* presult = 0;
     BSResource::ID scratchID = { 0, 0, 0 };
     char sexChar = 'M';
-    if (apModel && auiAge <= 100 && aeSex < SEX_TOTAL && aeSex != SEX_NONE) {
+    if (apModel && auiAge <= 100 && aeSex < SEX_COUNT && aeSex != SEX_NONE) {
         char porigFilename[260];
         strcpy_s(porigFilename, sizeof(porigFilename), apModel);
         char* pextension = strrchr(porigFilename, '.');

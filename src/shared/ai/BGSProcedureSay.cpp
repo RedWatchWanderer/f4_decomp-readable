@@ -56,8 +56,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -720,8 +718,6 @@ BGSProcedureTyped<BGSProcedureBase, kProcedureSayParamTypes>::BGSProcedureTyped_
 namespace ns_BGSProcedureSay_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureSay)
 
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -874,20 +870,6 @@ void* BGSProcedureSay::BGSProcedureSay_scalar_deleting_dtor(unsigned int flags)
 	return this;
 }
 }   // namespace ns_BGSProcedureSay_scalar_deleting_dtor
-
-// @f4 0x1406feb10  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureSay_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406feb30  shared/ai/BGSProcedureSay.h:56
 namespace ns_BGSProcedureSay_GetMentalOnly {

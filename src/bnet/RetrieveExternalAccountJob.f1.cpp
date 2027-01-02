@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <utility>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426619e0
 typedef void* (*AllocateFn)(unsigned __int64 size);
@@ -19,10 +20,6 @@ class ExternalAccountInfo;
 class CallbackImpl;
 class RetrieveExternalAccountRequest;
 
-enum BNetError
-{
-    BNetErrorNone = 0
-};
 
 struct OnOperationCompleted
 {

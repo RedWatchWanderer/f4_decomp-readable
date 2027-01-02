@@ -1,7 +1,7 @@
 #include "f4_common.h"
 
 // src: PC_PDB_2019 0x1413507f0
-namespace BSStorageDefs { enum ErrorCode { kErrorNone = 0 }; }
+namespace BSStorageDefs { enum ErrorCode { NONE = 0 }; }
 class BSStorage
 {
 public:
@@ -43,7 +43,7 @@ public:
         if (bKeyIsFormID)
             bSuccess = bSuccess && WriteFormIDToSave(*pStorage, auiKey);
         else
-            bSuccess = bSuccess && pStorage->Write(auiKey) == BSStorageDefs::kErrorNone;
+            bSuccess = bSuccess && pStorage->Write(auiKey) == BSStorageDefs::NONE;
         bSuccess = bSuccess && akItem && GameScript_WaitingOnQuestStageItemScripts_Save(akItem.pPtr, *pStorage);
         return bSuccess ? BSContainer::Continue : BSContainer::Stop;
     }

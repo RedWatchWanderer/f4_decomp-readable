@@ -1707,14 +1707,14 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t m_userData;
     uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    hkbFootIkDriver* pFootIkDriver;   // +0x58, name guessed from the call made on it
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    hkbFootIkDriver* m_footIkDriver;   // +0x58, name guessed from the call made on it
 };
 
 
@@ -1765,7 +1765,7 @@ namespace
     {
         BSContainer::ForEachResult operator()(BShkbAnimationGraph& arGraph)
         {
-            hkbFootIkDriver* pDriver = arGraph.Character.pFootIkDriver;
+            hkbFootIkDriver* pDriver = arGraph.Character.m_footIkDriver;
             if (pDriver) {
                 pDriver->setDisabled(bIsFirstPersonActive);
             }

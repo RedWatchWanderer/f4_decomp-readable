@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/PipboyRadioMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/PipboyRadioController.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 // @f4 0x140b9b250  game/interface/menus/PipboyRadioMenu.cpp:70
 extern __declspec(thread) int32_t etMemContextS;
@@ -18,10 +19,6 @@ struct AllocationContextScope {
     }
 };
 
-enum DEFAULT_OBJECT {
-    kRadioModeOff = 0x85,
-    kRadioModeOn = 0x86
-};
 
 namespace ActionInput {
 enum ACTIONPRIORITY {
@@ -88,9 +85,9 @@ void PipboyRadioMenu::ToggleRadioMode()
     scope.Enter(0x42);
 
     if (bRadioModeOn) {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOn, ActionInput::AP_TRY);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_PIPBOY_RADIO_OFF, ActionInput::AP_TRY);
     } else {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOff, ActionInput::AP_TRY);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_PIPBOY_RADIO_ON, ActionInput::AP_TRY);
         if (RadioManager::QCurrentPlayerFreq() == RadioManager::QInvalidStation()) {
             PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_PipboyManager->RadioController;
             float offset = (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency()) * 0.5f;

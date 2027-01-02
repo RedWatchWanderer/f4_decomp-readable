@@ -505,8 +505,8 @@ extern unsigned int WeightedRandom_BinarySearch(float const *apCDF, unsigned int
 
 class NiPSysMeshEmitter : public NiPSysEmitter {
 public:
-  enum InitialVelocityType { VELOCITY_USE_NORMALS = 0 };
-  enum MeshEmissionType { EMIT_FROM_FACE_SURFACE = 3 };
+  enum InitialVelocityType { NI_VELOCITY_USE_NORMALS = 0 };
+  enum MeshEmissionType { NI_EMIT_FROM_FACE_SURFACE = 3 };
   char geometryLists[0x70];
   InitialVelocityType m_eInitVelocityType;
   MeshEmissionType m_eEmissionType;
@@ -600,7 +600,7 @@ bool NiPSysMeshEmitter::EmitFromFace(
       position = _mm_mul_ps(_mm_add_ps(_mm_add_ps(vertex0, vertex1), vertex2),
                             _mm_set1_ps(1.0f / 3.0f));
 
-      if (m_eInitVelocityType == VELOCITY_USE_NORMALS) {
+      if (m_eInitVelocityType == NI_VELOCITY_USE_NORMALS) {
         MeshPoint normal0;
         GetHalf3(normal0, pnormals, uiindex0);
         MeshPoint normal1;
@@ -616,7 +616,7 @@ bool NiPSysMeshEmitter::EmitFromFace(
         velocity = _mm_mul_ps(normal0, magnitude);
       }
 
-      if (m_eEmissionType == EMIT_FROM_FACE_SURFACE) {
+      if (m_eEmissionType == NI_EMIT_FROM_FACE_SURFACE) {
         float r1sqrt = FastSqrt(BSRandom::Float0To1());
         float r2 = BSRandom::Float0To1();
         float weight0 = 1.0f - r1sqrt;

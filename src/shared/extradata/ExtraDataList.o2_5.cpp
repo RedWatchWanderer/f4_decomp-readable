@@ -4,6 +4,7 @@
 #include <new>
 #include "BSSimpleList.h"
 #include "BSExtraData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008b010  shared/extradata/ExtraDataList.cpp:6107
 
@@ -51,9 +52,6 @@ public:
     unsigned int uiOwnerActorID;
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_Ownership = 0x21
-};
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {
@@ -65,7 +63,7 @@ public:
 TESNPC* ExtraDataList::GetOwnerAsNPC() const
 {
     TESNPC* pNPC = nullptr;
-    const ExtraOwnership* pExtra = static_cast<const ExtraOwnership*>(ExtraDataList_GetExtraData(this, kExtraData_Ownership));
+    const ExtraOwnership* pExtra = static_cast<const ExtraOwnership*>(ExtraDataList_GetExtraData(this, EXTRA_OWNERSHIP));
     if (pExtra) {
         TESForm* pownerForm = pExtra->pOwner;
         Actor* pActor = nullptr;

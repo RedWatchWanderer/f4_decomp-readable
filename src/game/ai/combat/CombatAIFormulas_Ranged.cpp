@@ -1931,8 +1931,8 @@ struct MinimumState
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct FormTypeMinimumFunctor
@@ -1953,7 +1953,7 @@ ForEachResult FormTypeMinimumFunctor::operator()(EquippedItem& entry)
             current = value;
         *s->ftime = current;
     }
-    return kContinue;
+    return Continue;
 }
 }   // namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call
 

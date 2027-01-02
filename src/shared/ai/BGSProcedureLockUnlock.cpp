@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureLockUnlock in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -9,7 +13,6 @@
 #include "NiPoint3.h"
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
@@ -24,7 +27,6 @@
 #include "shared/Dispatcher.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "shared/BSPathingRequest.h"
 #include "Actor.h"
 #include "types/CustomActorPackageData.h"
 #include "types/BGSVisitProceduresInitActorLocation.h"
@@ -34,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSProcessParams.h"
 #include "MemoryManager.h"
@@ -375,6 +378,7 @@ IProcedureTreeExecState* BGSProcedureLock::BGSProcedureLock_CreateExecState()
 
 // @f4 0x1406e85a0  shared/ai/BGSProcedureLockUnlock.cpp:75
 namespace ns_BGSProcedureLock_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureLock; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -649,6 +653,7 @@ IProcedureTreeExecState* BGSProcedureUnlock::BGSProcedureUnlock_CreateExecState(
 
 // @f4 0x1406e8830  shared/ai/BGSProcedureLockUnlock.cpp:219
 namespace ns_BGSProcedureUnlock_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureUnlock; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1438,8 +1443,8 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_5479f243(Context* context)
 namespace ns_AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 class BSReadWriteLock
@@ -1528,7 +1533,7 @@ void AIProcess::AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(FindAc
         KnowledgeIter last = pKnowledge->end();
         for (; it != last; ++it)
         {
-            if (arFunctor.LockUtils_FindActorToWarn_operator_call(it->uiHandle, it->spKnowledge) != kContinue)
+            if (arFunctor.LockUtils_FindActorToWarn_operator_call(it->uiHandle, it->spKnowledge) != Continue)
                 break;
         }
     }
@@ -2125,31 +2130,15 @@ void* BGSProcedureUnlock::BGSProcedureUnlock_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x1406e9f20  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureLock_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureLock;
+template void BSTDerivedCreator<BGSProcedureLock, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e9f40  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureUnlock_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureUnlock;
+template void BSTDerivedCreator<BGSProcedureUnlock, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e9f60  shared/ai/BGSProcedureLockUnlock.h:59
 namespace ns_BGSProcedureLock_GetMentalOnly {

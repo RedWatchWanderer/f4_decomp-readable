@@ -182,8 +182,8 @@ struct ScriptRunner {
 };
 
 enum SCRIPT_OUTPUT {
-    SCRIPT_OUTPUT_FLOW_BEGIN = 16,
-    SCRIPT_OUTPUT_FLOW_END = 17,
+    START_OF_FLOW_SECTION = 16,
+    FLOW_END = 17,
     FLOW_SET = 21,
     FLOW_IF = 22,
     FLOW_ELSE = 23,
@@ -224,7 +224,7 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
 {
     uint32_t uiCurrentOffset = auiDataOffset;
     const char* pCompiledData = apScript->m_data;
-    if (aeExp == SCRIPT_OUTPUT_FLOW_BEGIN) {
+    if (aeExp == START_OF_FLOW_SECTION) {
         int eBlockType = *reinterpret_cast<const short*>(pCompiledData + uiCurrentOffset);
         uiCurrentOffset += 2;
         if (eBlockType < 0 || eBlockType >= kScriptBlockCount)
@@ -249,8 +249,8 @@ bool ScriptRunner_EvaluateLine(ScriptRunner* runner, Script* apScript, SCRIPT_OU
         }
     } else if (!abActionInit) {
         switch (aeExp) {
-        case SCRIPT_OUTPUT_FLOW_BEGIN:
-        case SCRIPT_OUTPUT_FLOW_END:
+        case START_OF_FLOW_SECTION:
+        case FLOW_END:
             break;
         case FLOW_SET: {
             char cType = pCompiledData[uiCurrentOffset];

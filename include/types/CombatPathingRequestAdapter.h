@@ -10,6 +10,7 @@ class BSPathingRequest;
 class CombatPathingRequestAdapter : public CombatPathingRequest
 {
 public:
+    CombatPathingRequestAdapter();
     virtual ~CombatPathingRequestAdapter();
     virtual void SaveGame(BGSSaveGameBuffer *) const;
 

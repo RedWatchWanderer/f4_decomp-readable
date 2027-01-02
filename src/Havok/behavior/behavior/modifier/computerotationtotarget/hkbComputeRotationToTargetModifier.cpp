@@ -223,7 +223,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -241,7 +241,7 @@ public:
 hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  if (f.m_finishing) m_flagByte = 0x46;
+  if (f.m_finishing) m_type = 0x46;
 }
 
 // @f4 0x141ece8f0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.h:24

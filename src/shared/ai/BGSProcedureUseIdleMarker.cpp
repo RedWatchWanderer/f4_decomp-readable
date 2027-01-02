@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureUseIdleMarker in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -12,7 +16,6 @@
 #include <math.h>
 #include "shared/ArrayCount.h"
 #include "shared/AutoRegisterFactory.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
@@ -27,7 +30,6 @@
 #include "shared/Dispatcher.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IAIWorldLocation.h"
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
@@ -55,6 +57,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTCreateFactory.h"
 
 // @f4 0x140709450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureUseIdleMarker_lambda_3917b636_operator_call {
@@ -378,6 +381,7 @@ void BGSProcedureUseIdleMarker::Process(BGSProcessContext& arContext)
 
 // @f4 0x140709700  shared/ai/BGSProcedureUseIdleMarker.cpp:74
 namespace ns_BGSProcedureUseIdleMarker_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureUseIdleMarker; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -798,6 +802,13 @@ int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* arEvt,
 
 // @f4 0x140709b90  shared/ai/BGSProcedureUseIdleMarker.cpp:550
 namespace ns_BGSProcedureUseIdleMarkerExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1001,6 +1012,13 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameB
 
 // @f4 0x140709d00  shared/ai/BGSProcedureUseIdleMarker.cpp:567
 namespace ns_BGSProcedureUseIdleMarkerExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -2197,18 +2215,8 @@ float BSAngleWrap(float aAngle)
 template void BSTArray<TESIdleForm*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14070b680  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureUseIdleMarker;
+template void BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x14070b6a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).

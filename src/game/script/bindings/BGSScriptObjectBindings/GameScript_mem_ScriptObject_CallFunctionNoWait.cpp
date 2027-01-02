@@ -139,10 +139,10 @@ namespace BSScript
     {
         enum Severity
         {
-            kInfo = 0,
-            kWarning = 1,
-            kError = 2,
-            kFatal = 3
+            ERR_INFO = 0,
+            ERR_WARNING = 1,
+            ERR_ERROR = 2,
+            ERR_FATAL = 3
         };
     }
 
@@ -311,5 +311,5 @@ void GameScript_mem_ScriptObject_CallFunctionNoWait(BSScript::IVirtualMachine* a
 {
     bool success = apVM->DispatchMethodCall(BSTSmartPointer<BSScript::Object>(apSelf), arg1, CallFunctionArgsLambda(arg2, apVM), BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     if (!success)
-        apVM->PostCachedErrorToLogger(BSScript::Internal::CallFunctionErrorMessage(CallFunctionErrorLambda(apSelf, arg1)), auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(BSScript::Internal::CallFunctionErrorMessage(CallFunctionErrorLambda(apSelf, arg1)), auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }

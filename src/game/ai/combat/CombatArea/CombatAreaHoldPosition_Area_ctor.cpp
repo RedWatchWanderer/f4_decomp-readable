@@ -40,7 +40,7 @@ extern const Handle BSUntypedPointerHandle_21_5_hNull;
 class BGSPrimitive {
 public:
   virtual ~BGSPrimitive();
-  enum PRIMITIVE_TYPE { kBox = 1, kSphere = 2 };
+  enum PRIMITIVE_TYPE { PRIMITIVE_BOX = 1, PRIMITIVE_SPHERE = 2 };
   PRIMITIVE_TYPE eType;
   NiPoint3 Radii;
 };
@@ -147,7 +147,7 @@ CombatAreaHoldPosition::Area::Area(const IAIWorldLocation *apWorldLocation) : pS
   BGSPrimitive *pprimitive = spref ? spref->spExtraList.pPtr->GetPrimitive() : 0;
   if (pprimitive) {
     switch (pprimitive->eType) {
-    case BGSPrimitive::kBox: {
+    case BGSPrimitive::PRIMITIVE_BOX: {
       NiMatrix3 orientation;
       Shape.set(CombatMathUtilities::Box(TESObjectREFR_GetOrientation(spref, orientation), spref->data.Location,
                                          minimumExtent(pprimitive->Radii.x, fCombatAreaHoldPositionMinimumRadius_uValue_str),
@@ -155,7 +155,7 @@ CombatAreaHoldPosition::Area::Area(const IAIWorldLocation *apWorldLocation) : pS
                                          minimumExtent(pprimitive->Radii.z, fCombatAreaHoldPositionMinimumHeight_uValue_str)));
       break;
     }
-    case BGSPrimitive::kSphere:
+    case BGSPrimitive::PRIMITIVE_SPHERE:
       Shape.set(CombatMathUtilities::Sphere(spref->data.Location,
                                             minimumExtent(pprimitive->Radii.x, fCombatAreaHoldPositionMinimumRadius_uValue_str)));
       break;

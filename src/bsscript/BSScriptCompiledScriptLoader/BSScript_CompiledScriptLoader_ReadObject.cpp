@@ -10,6 +10,7 @@
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSStorageDefs_SeekMode.h"
 
 extern "C" int atexit(void (*)(void));
 
@@ -100,10 +101,6 @@ namespace BSStorageDefs
         NOTSUPPORTED = 2
     };
 
-    enum SeekMode
-    {
-        SEEK_BEGIN = 0
-    };
 }
 
 class BSStorage : public BSIntrusiveRefCounted

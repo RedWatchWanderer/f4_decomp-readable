@@ -348,7 +348,7 @@ class BSShaderProperty {
 public:
     // src: PC_PDB_2019 (enum name)
     enum TextureTypeEnum {
-        kTotal = 10  // src: reasoned name
+        TEXTYPE_COUNT = 10  // src: reasoned name
     };
 };
 
@@ -431,7 +431,7 @@ public:
     // src: PC_PDB_2019 0x1404c43e0
     BSShaderTextureSet() {}
 
-    BSFixedString pTextureNames[BSShaderProperty::kTotal];  // src: reasoned name
+    BSFixedString pTextureNames[BSShaderProperty::TEXTYPE_COUNT];  // src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)
@@ -464,7 +464,7 @@ BSShaderTextureSet* BGSTextureSet::CreateShaderTextureSet()
 {
     MemoryContextScope context(0x62);
     BSShaderTextureSet* ptexset = new BSShaderTextureSet();
-    for (int i = 0; i < BSShaderProperty::kTotal; ++i) {
+    for (int i = 0; i < BSShaderProperty::TEXTYPE_COUNT; ++i) {
         BSShaderProperty::TextureTypeEnum type = static_cast<BSShaderProperty::TextureTypeEnum>(i);
         const char* pfilename = GetTextureFilename(type);
         if (pfilename && pfilename[0]) {
@@ -606,7 +606,7 @@ template <class T> struct BSTSmartPointer {
   }
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 extern void QueuedFile_QueueMe(QueuedFile *self);
 extern __declspec(thread) unsigned ModelLoader_uiTextureLoadLevel;
 namespace BSTextureDB {

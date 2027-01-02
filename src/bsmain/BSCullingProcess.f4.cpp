@@ -24,6 +24,7 @@
 #include "types/NiPlane.h"
 #include "types/BSCuller.h"
 #include "types/NiAccumulator.h"
+#include "enums/BSJobs_SyncType.h"
 
 // @f4 0x141cce200  bsmain/BSCullingProcess.cpp:1794
 namespace ns_BSCullingProcess_Process_NiCamera {
@@ -557,7 +558,6 @@ public:
 };
 
 namespace BSJobs {
-enum SyncType { kSyncNone = 0, kSyncBegin = 1, kSyncEnd = 2 };
 class JobList {
 public:
   void InsertSyncPoint(SyncType aeSyncType);
@@ -662,8 +662,8 @@ void BatchCull::EndBatch() {
   for (; current != last; plastGroup = (*current).pGroup, ++current) {
     BatchParam &param = *current;
     if (plastGroup == param.pGroup) {
-      BatchList.InsertSyncPoint(BSJobs::kSyncBegin);
-      BatchList.InsertSyncPoint(BSJobs::kSyncEnd);
+      BatchList.InsertSyncPoint(BSJobs::SYNC_SIGNAL);
+      BatchList.InsertSyncPoint(BSJobs::SYNC_SYNCHRONIZE);
     }
     if (!param.bUseExistingVis) {
       if (!param.pGroup->kP1SubGroupA.size) {
@@ -699,9 +699,9 @@ void BatchCull::EndBatch() {
         if (param.bFirstStageOnly)
           continue;
       }
-      BatchList.InsertSyncPoint(BSJobs::kSyncBegin);
+      BatchList.InsertSyncPoint(BSJobs::SYNC_SIGNAL);
       AddGeomJobs(param);
-      BatchList.InsertSyncPoint(BSJobs::kSyncEnd);
+      BatchList.InsertSyncPoint(BSJobs::SYNC_SYNCHRONIZE);
     } else {
       if (param.bFirstStageOnly)
         continue;
@@ -712,8 +712,8 @@ void BatchCull::EndBatch() {
       BatchList.AddJob(BatchCullP1Arena, &param, 0);
       BatchList.AddJob(BatchCullP1Arena, &param, 0);
     }
-    BatchList.InsertSyncPoint(BSJobs::kSyncBegin);
-    BatchList.InsertSyncPoint(BSJobs::kSyncEnd);
+    BatchList.InsertSyncPoint(BSJobs::SYNC_SIGNAL);
+    BatchList.InsertSyncPoint(BSJobs::SYNC_SYNCHRONIZE);
     BatchList.AddJob(BatchAccum, &param, 0);
   }
   ResetEvent(BatchCompleteEvent.hEvent);

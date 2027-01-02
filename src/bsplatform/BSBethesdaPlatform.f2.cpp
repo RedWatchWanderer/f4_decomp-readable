@@ -4,6 +4,7 @@
 #include <map>
 #include <windows.h>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "enums/BSPlatform_EnvironmentType.h"
 #include "shared/bscoremath.h"
 
 // @f4 0x142576940  bsplatform/BSBethesdaPlatform.cpp:3625
@@ -62,7 +63,6 @@ class BSCoreServicesManager;
 
 class BSTerminatedCallback;
 
-enum EnvironmentType { ENV_UNKNOWN };
 
 class BSBNetEnvironment
 {

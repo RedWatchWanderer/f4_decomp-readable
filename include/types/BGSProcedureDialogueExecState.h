@@ -14,6 +14,7 @@ class CustomActorPackageData;
 class BGSProcedureDialogueExecState : public BGSTypedItem<BGSProcedureDialogueExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureDialogueExecState();
     virtual ~BGSProcedureDialogueExecState();
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

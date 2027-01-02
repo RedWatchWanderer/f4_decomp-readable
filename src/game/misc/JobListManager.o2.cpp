@@ -111,8 +111,8 @@ class BGSTerrainManager
 public:
 	enum UPDATE_TYPE
 	{
-		UPDATE_TYPE_NONE = 0,
-		UPDATE_TYPE_PARTIAL = 1
+		NONE = 0,
+		PARTIAL = 1
 	};
 
 	void Update(const NiPoint3& arPos, const UPDATE_TYPE& arType, bool abArg);
@@ -153,7 +153,7 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 		BGSTerrainManager* pterrainManager = pworldSpace->GetTerrainManager(false);
 		NiPoint3 cameraPos;
 		PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraPos, true);
-		BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_TYPE_PARTIAL;
+		BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::PARTIAL;
 		pterrainManager->Update(cameraPos, eType, false);
 	}
 	else

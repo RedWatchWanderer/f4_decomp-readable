@@ -32,6 +32,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSListForm.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -66,13 +67,6 @@ template<class T0, template<class> class T1> class BSTSmartPointer
 public:
     T0* pPtr;   // 0x0
 };
-
-namespace BSContainer {
-    enum ForEachResult {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
-}
 
 
 class BSAutoReadLock   // src: reasoned (scoped read lock)
@@ -186,7 +180,7 @@ struct lambda_12f4dc6f0acd1375e8369e306765b120
         if (pThis->pInventoryList || arItem.pObject->cFormType != FORM_TYPE_LEVELED_ITEM) {
             ruiCount += arItem.SumStackCounts();
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::Continue;
     }
 
     TESObjectREFR* pThis;   // 0x0
@@ -233,7 +227,7 @@ bool TESObjectREFR::GetItemCount(unsigned int& arRetVal, TESForm* apItem, bool a
         if (pList) {
             BSAutoReadLock kLock(&pList->RWLock);
             for (BGSInventoryList::const_iterator it = pList->begin(), itEnd = pList->end(); it != itEnd; ++it) {
-                if (kFunctor(*it) != BSContainer::FOR_EACH_CONTINUE) {
+                if (kFunctor(*it) != BSContainer::Continue) {
                     break;
                 }
             }

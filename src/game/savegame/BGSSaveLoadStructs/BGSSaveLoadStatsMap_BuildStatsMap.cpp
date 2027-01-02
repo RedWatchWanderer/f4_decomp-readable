@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSSaveLoadFormInfo.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 class BGSSaveLoadStatsMap;
 class SavedFormData;
@@ -15,9 +16,6 @@ struct MiscSaveStat;
 
 enum INITIAL_DATA_TYPE {};
 
-namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
-}
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
@@ -370,8 +368,8 @@ public:
     __forceinline void ForEach(Functor& arFunctor) {
         Iterator it = begin();
         EntryType* pEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (it.pEntry != pEnd && eResult == BSContainer::kContinue) {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (it.pEntry != pEnd && eResult == BSContainer::Continue) {
             eResult = arFunctor(it.pEntry->key, it.pEntry->value);
             ++it;
         }
@@ -497,7 +495,7 @@ namespace BGSSaveLoadGameUtil {
         BSContainer::ForEachResult operator()(unsigned int aiFormID, const BGSFormChanges& arChanges) {
             if (arChanges.UnloadedFormBuffer.pBuffer)
                 UnloadedForms.table.SetAt(aiFormID, arChanges);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         ScrapFormChangesMap UnloadedForms;
     };

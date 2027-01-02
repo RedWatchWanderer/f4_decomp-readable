@@ -98,7 +98,6 @@ struct MovementQuery;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
-
 struct LockGuard
 {
     BSReadWriteLock* lock;
@@ -175,7 +174,6 @@ struct MovementQuery;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
-
 
 struct LockGuard
 {
@@ -405,7 +403,6 @@ public:
     };
     uint32_t count;
 };
-
 
 extern "C" bool FindAgentByNameFunctor(MovementAgent* agent, BSFixedString const& name);
 
@@ -798,43 +795,12 @@ uint32_t MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPt
 }
 }   // namespace ns_MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr
 
-// @f4 0x1424ef2d0  bscore/BSTArray.inl:641
-namespace ns_BSTArray_Add_IMovementInterface {
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_vftable;
-extern void* BSTArrayBase_IAllocatorFunctor_vftable;
-extern uint32_t BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
-extern void BSFixedString_ctor_2(void* a1, void* a2);
-
-struct Functor {
-    void* m_o00;
-    void* m_o08;
-};
-
-uint32_t BSTArray_Add_IMovementInterface(void* self, void* aP0, uint64_t aP1) {
-    Functor functor;
-    functor.m_o00 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_vftable;
-    functor.m_o08 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized((char*)self + 0xb8, &functor, *(uint32_t*)self & 0x7FFFFFFF, 0x10);
-    functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
-    if (iindex != 0xFFFFFFFF) {
-        char* base = (*(uint32_t*)self & 0x80000000) ? ((char*)self + 8) : *(char**)((char*)self + 8);
-        char* elem = base + (uint64_t)iindex * 0x10;
-        if (elem) {
-            BSFixedString_ctor_2(elem, aP0);
-            *(uint64_t*)(elem + 8) = aP1;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_IMovementInterface
-
 // @f4 0x1424ef380  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTSmartPointer_MovementArbiter {
 // BSTArray<BSTSmartPointer<MovementArbiter,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::Add<MovementArbiter *>  // src: PDB 1.10.155
 
 // `vftable' of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
 
 // MovementArbiter  // src: PDB 1.10.155
 struct MovementArbiter
@@ -1844,32 +1810,6 @@ BSTTupleCharUintScrapBSTArray* BSTTupleCharUintScrapBSTArray::BSTArray(uint32_t 
 }
 }   // namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_ctor
 
-// @f4 0x1424f0400  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_IMovementInterface {
-extern "C" {
-    void BSTArrayBase_ctor(void* param1);
-}
-
-struct TargetObject {
-    int32_t unk_field_0;
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint32_t unk_field_9;
-};
-
-TargetObject* BSTArray_ctor_IMovementInterface(TargetObject* self) {
-    self->unk_field_0 = static_cast<int32_t>(0x80000000);
-    BSTArrayBase_ctor((uint8_t*)self + 0xb8);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_IMovementInterface
-
 // @f4 0x1424f0430  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_MovementArbiter {
 class ScrapHeap;
@@ -2130,7 +2070,6 @@ public:
 };
 
 extern const NiPoint3 NiPoint3_ZERO;
-
 
 class BSTObjectArenaMovingSphere : public BSTObjectArenaScrapAllocBase
 {
@@ -3381,7 +3320,6 @@ public:
 
 inline void* operator new(size_t, void* where) { return where; }
 
-
 struct ActiveArbiterSmartPtr {
     __forceinline ActiveArbiterSmartPtr(const ActiveArbiterSmartPtr& other) {
         uintptr_t object = other.uiPtrAndFlagsStorage & ~static_cast<uintptr_t>(1);
@@ -3415,33 +3353,6 @@ uint32_t TaggedPointerList::BSTArray_Add_ActiveArbiterSmartPtr(const ActiveArbit
 
 // @f4 0x1424f2030  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
-
-// @f4 0x1424f2070  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_IMovementInterface {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0xb0>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_IMovementInterface();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_IMovementInterface()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0xb0> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 16);
-}
-}   // namespace ns_BSTArray_AddUninitialized_IMovementInterface
 
 // @f4 0x1424f20b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MovementArbiter {
@@ -3513,84 +3424,12 @@ uint32_t Array::BSTArray_AddUninitialized_ActiveArbiterSmartPtr()
 }
 }   // namespace ns_BSTArray_AddUninitialized_ActiveArbiterSmartPtr
 
-// @f4 0x1424f2170  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 176); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate
-
-// @f4 0x1424f2180  bscore/BSTSmallArray.inl:36
-namespace ns_BSTSmallArrayHeapAllocator_176_Allocate {
-void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
-
-void BSTSmallArrayHeapAllocator_176_Allocate(void* apArg1, void* auiMinNewSize, void* auiElemSize)
-{
-    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, auiMinNewSize, auiElemSize, 0xb0);
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_176_Allocate
-
 // @f4 0x1424f2190  bspathfinding/MovementControllerAI.cpp:613
 // Returns the argument unchanged.
 int ArrayIndexMapping(int auiIndex) { return auiIndex; }
 
 // @f4 0x1424f21a0  bscore/BSTArray.inl:1188
 template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
-
-// @f4 0x1424f21d0  bscore/BSTArray.inl:1188
-extern "C" {
-void BSFixedString_dtor(void* elem);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
-}
-
-struct Elem {
-    uint8_t raw[0x10];
-    ~Elem() { BSFixedString_dtor(this); }
-};
-
-struct SmallArr {
-    uint32_t cap : 31;
-    uint32_t local : 1;
-    uint32_t pad04;
-    union {
-        void* heapPtr;
-        uint8_t inlineBuf[0xb0];
-    };
-    uint32_t size;
-
-    Elem* Data() {
-        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
-    }
-
-    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
-        for (size_t i = count; i > 0; --i) {
-            p->~Elem();
-            ++p;
-        }
-    }
-
-    void ClearElements(bool freeMem);
-};
-
-// Destroys elements in inline-or-heap small array storage and optionally frees buffer.
-// src: reasoned name
-void SmallArr::ClearElements(bool freeMem) {
-    if (Data()) {
-        uint32_t n = size;
-        Elem* p = Data();
-        if (n) {
-            DestroyItems(p, n);
-        }
-        if (freeMem) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        }
-        size = 0;
-    }
-}
 
 // @f4 0x1424f2260  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MovementArbiter {
@@ -3713,7 +3552,6 @@ struct BSTArray
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray* array);
-
 
 void BSTArray::BSTArray_Clear_ActiveArbiterSmartPtr(bool abFreeMemory)
 {
@@ -3943,76 +3781,9 @@ void BSTObjectArena_ClearFront_ObstaclePolygon(BSTObjectArena* apThis, unsigned 
 }
 }   // namespace ns_BSTObjectArena_ClearFront_ObstaclePolygon
 
-// @f4 0x1424f2740  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate
-
-// @f4 0x1424f2750  bscore/BSTSmallArray.inl:59
-namespace ns_BSTSmallArrayHeapAllocator_176_Deallocate {
-void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-void BSTSmallArrayHeapAllocator_176_Deallocate(void)
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate();
-}
-}   // namespace ns_BSTSmallArrayHeapAllocator_176_Deallocate
-
 // @f4 0x1424f2760  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-
-// @f4 0x1424f2770  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_IMovementInterface {
-struct BSFixedString
-{
-    ~BSFixedString();
-    uint8_t unknown000[0x10];
-};
-
-struct StringArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    BSFixedString* strings;
-};
-
-void BSTArray_DestructItems_IMovementInterface(StringArray* object, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    BSFixedString* base;
-    if (object->flags & 0x80000000)
-        base = (BSFixedString*)&object->strings;
-    else
-        base = object->strings;
-    BSFixedString* current = base + aiStartIndex;
-    if (aiCount != 0)
-    {
-        uint64_t remaining = aiCount;
-        do
-        {
-            current->BSFixedString::~BSFixedString();
-            ++current;
-            --remaining;
-        } while (remaining != 0);
-    }
-}
-}   // namespace ns_BSTArray_DestructItems_IMovementInterface
 
 // @f4 0x1424f27c0  bscore/BSTArray.inl:1452
 // Base of reference-counted engine objects (NiRefObject).
@@ -4268,42 +4039,6 @@ uint32_t MovementControllerAI_KillArbiter(ActiveArbiterSmartPtr* arArbiter)
 // @f4 0x1424f2a20  bscore/BSTArray.inl:1478
 template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
-// @f4 0x1424f2a50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_IMovementInterface {
-// The inline-buffer block of a BSTArray: bit 31 of the first field marks the inline buffer.  src: RTTI (the functor's
-// class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlag;
-    uint32_t unused4;
-    union {
-        void* heap;
-        char local[N];
-    };
-    uint32_t GetCapacity() const
-    {
-        return capacityAndFlag & 0x7FFFFFFF;
-    }
-    void* GetData()
-    {
-        if (capacityAndFlag & 0x80000000) {
-            return local;
-        }
-        return heap;
-    }
-};
-
-struct Array : public BSTSmallArrayHeapAllocator<0xB0>, public BSTArrayBase {
-};
-
-// Moves `count` 16-byte items of an array with a 0xB0-byte inline buffer from index `source` to index `target`.
-void BSTArray_MoveItems_IMovementInterface(Array* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->GetData(), aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_IMovementInterface
-
 // @f4 0x1424f2a90  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_ActiveAgentSmartPtr {
 // src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
@@ -4373,61 +4108,6 @@ StaticObject* BSTSingletonImplicit_MovementControllerNullDataTracker_QInstance()
     return &BSTSingletonImplicit_instance_MovementControllerNullDataTracker;
 }
 }   // namespace ns_BSTSingletonImplicit_MovementControllerNullDataTracker_QInstance
-
-// @f4 0x1424f2d10  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_Remove_IMovementInterface {
-// src: PC_PDB_2019 0x1424f2d10
-struct BSFixedString {
-    ~BSFixedString();
-};
-
-
-struct MoveElement {
-    BSFixedString key;
-    IMovementInterface* iface;
-};
-
-// Stand-in for BSTArray<BSTTuple<BSFixedString, IMovementInterface*>, BSTSmallArrayHeapAllocator<176>>.
-// The high bit of flags selects the inline buffer at +8; otherwise +8 holds the heap pointer.
-struct ArrayStorage {
-    uint32_t flags;
-    uint32_t reserved;
-    union {
-        MoveElement* data;
-        uint8_t buffer[176];
-    };
-    BSTArrayBase base;
-
-    MoveElement* DataShift() const { return (flags >> 31) ? (MoveElement*)buffer : data; }
-    MoveElement* DataBit() const { return (flags & 0x80000000) ? (MoveElement*)buffer : data; }
-
-    void BSTArray_Remove_IMovementInterface(unsigned int aiIndex, unsigned int aiHowMany);
-};
-
-void ArrayStorage::BSTArray_Remove_IMovementInterface(unsigned int aiIndex, unsigned int aiHowMany)
-{
-    const uint32_t size = base.size;
-    if (aiHowMany == size) {
-        if (DataShift()) {
-            MoveElement* q = DataShift();
-            for (uint32_t i = 0; i < size; ++i) {
-                q->~MoveElement();
-                ++q;
-            }
-            base.size = 0;
-        }
-    } else {
-        MoveElement* q = DataBit() + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; ++i) {
-            q->~MoveElement();
-            ++q;
-        }
-        const uint32_t count = base.size - aiIndex - aiHowMany;
-        base.MoveItems(DataBit(), aiIndex, aiIndex + aiHowMany, count, sizeof(MoveElement));
-        base.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_Remove_IMovementInterface
 
 // @f4 0x1424f2e20  bscore/BSTArray.inl:1146
 template void BSTArray<BSTTuple<char const*,unsigned int>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);

@@ -39,6 +39,12 @@
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -54,7 +60,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -62,6 +70,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071b90
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -77,7 +91,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -85,6 +101,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071be0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -100,7 +122,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -108,6 +132,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071c30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -123,7 +153,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -137,7 +169,6 @@ inline void GameHeapFree(void* memory)
 {
     operator delete(memory);
 }
-
 
 // Creator interface for one product type.
 template <class T>
@@ -166,6 +197,12 @@ CombatMagicCasterTargetEffectFactory* CombatMagicCasterTargetEffectFactory::Auto
 
 // @f4 0x141071cd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -181,7 +218,9 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -189,6 +228,12 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071d20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -204,7 +249,9 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -404,6 +451,12 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071ff0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -419,7 +472,9 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -455,7 +510,6 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_Com
 // magic inventory item.  The vtable slot is the class's virtual destructor.
 // src: RTTI (?$BSTDerivedCreator@...@VCombatObjectBase@@, virtual function slot 0)
 
-
 // src: RTTI (??_7?$IBSTCreator@VCombatObjectBase@@@@6B@)
 template <class U>
 class IBSTCreator {
@@ -466,7 +520,6 @@ public:
 
 class CombatInventoryItemMagic;
 class CombatMagicCasterScript;
-
 
 // The generic creator pair for a combat object and the item type it builds.
 template <class T, class TBase>
@@ -5551,10 +5604,13 @@ struct CombatInventoryItemMagic
     int m_uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char CombatMagicCaster_vftable[];
 extern unsigned char CombatMagicCasterReanimate_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatObjectBase_dtor(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate* apArg1, int apArg2)
 {
@@ -5580,7 +5636,11 @@ void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -5647,8 +5707,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterRestore* object, unsigned int fl
 // @f4 0x141075e20
 namespace ns_CombatMagicCasterScript_scalar_deleting_dtor {
 void CombatObjectBase_dtor(void* object) throw();   // NiRefObject destructor body
-
-
 
 // src: RTTI (CombatObject, CombatMagicCaster, CombatMagicCasterScript).
 class __declspec(novtable) CombatObject : public NiRefObject
@@ -5947,7 +6005,6 @@ namespace ns_CombatMagicEffectDataManager_AddEffectData {
 struct CombatMagicEffectData;
 struct Entry;
 
-
 struct Table
 {
     uint32_t pad00;
@@ -6220,8 +6277,6 @@ namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic
 // Returns whether this stagger item should be equipped for the given controller.
 
 struct CombatInventoryItemMagicT; // src: PDB 1.10.155
-
-
 
 extern unsigned char MagicStaggerRestrictionTimerKey[]; // MagicStaggerRestrictionTimerKey  // src: PDB 1.10.155
 extern float AITimer_fTimer;           // AITimer::fTimer  // src: PDB 1.10.155
@@ -7298,7 +7353,6 @@ public:
     char pad08[0x38 - 0x8];
 };
 
-
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
 class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
@@ -7365,7 +7419,6 @@ extern void CombatInventoryItem_ctor(void*, const void*);
 
 class CombatInventoryItemMagic;
 class CombatMagicCasterChameleon;
-
 
 // The base item this clone copies into a fresh allocation (Q5 flagged until include/ has it); src: RTTI.
 class CombatInventoryItemMagic {
@@ -8654,7 +8707,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMa
 void CombatInventoryItem_ctor(void* dst, const void* src);
 }
 
-
 struct CombatInventoryItemMagicT {
     void* vtable;               // +0x00
     uint64_t unk08;             // +0x08
@@ -8731,7 +8783,6 @@ struct CombatInventoryItem {
     BGSEquipSlot* selectedTarget;
     uint32_t state;
 };
-
 
 struct CombatInventoryItemMagicT {
     CombatInventoryItem base;
@@ -9012,7 +9063,6 @@ extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMag
 
 extern void CombatInventoryItem_ctor(void* self, const void* source);
 
-
 struct CombatInventoryItemMagic {
     void* vtable;
     uint8_t reserved08[0x30];
@@ -9203,1709 +9253,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 }
 
 }   // namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterWard
-
-// @f4 0x14107a240  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterArmor {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterArmor;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterArmor
-
-// @f4 0x14107a290  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterBoundItem;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterBoundItem
-
-// @f4 0x14107a2e0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterChameleon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterChameleon
-
-// @f4 0x14107a330  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterCloak {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterCloak;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterCloak
-
-// @f4 0x14107a380  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterDisarm;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterDisarm
-
-// @f4 0x14107a3d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterInvisibility;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterInvisibility
-
-// @f4 0x14107a420  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterLight {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterLight;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterLight
-
-// @f4 0x14107a470  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterOffensive;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterOffensive
-
-// @f4 0x14107a4c0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterParalyze;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterParalyze
-
-// @f4 0x14107a510  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterReanimate;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterReanimate
-
-// @f4 0x14107a560  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterRestore {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterRestore;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterRestore
-
-// @f4 0x14107a5b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterScript {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterScript;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterScript
-
-// @f4 0x14107a600  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterStagger {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterStagger;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterStagger
-
-// @f4 0x14107a650  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterSummon {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterSummon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterSummon
-
-// @f4 0x14107a6a0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterTargetEffect;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatMagicCaster_2(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
-
-// @f4 0x14107a6f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterWard {
-
-class CombatInventoryItemMagic;
-
-class CombatMagicCasterWard;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterWard
-
-// @f4 0x14107a740  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterArmor {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterArmor;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterArmor
-
-// @f4 0x14107a790  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterBoundItem;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterBoundItem
-
-// @f4 0x14107a7e0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterChameleon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterChameleon
-
-// @f4 0x14107a830  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterCloak {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterCloak;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterCloak
-
-// @f4 0x14107a880  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterDisarm;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterDisarm
-
-// @f4 0x14107a8d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterInvisibility;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterInvisibility
-
-// @f4 0x14107a920  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterLight {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterLight;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterLight
-
-// @f4 0x14107a970  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-struct OffensivePotionItem;
-
-OffensivePotionItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* storage);
-
-inline void* AllocateCombatItem(size_t size)
-{
-    return operator new(size);
-}
-
-OffensivePotionItem* BSTDerivedCreator_Create_CombatInventoryItemPotion()
-{
-    const size_t itemSize = 0x58;
-    void* storage = AllocateCombatItem(itemSize);
-    return storage ? CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(storage) : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterOffensive
-
-// @f4 0x14107a9c0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterParalyze;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterParalyze
-
-// @f4 0x14107aa10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterReanimate;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterReanimate
-
-// @f4 0x14107aa60  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterRestore {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterRestore;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterRestore
-
-// @f4 0x14107aab0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterScript {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterScript;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterScript
-
-// @f4 0x14107ab00  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterStagger {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterStagger;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterStagger
-
-// @f4 0x14107ab50  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterSummon {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterSummon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterSummon
-
-// @f4 0x14107aba0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterTargetEffect;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
-
-// @f4 0x14107abf0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterWard {
-
-class CombatInventoryItemPotion;
-
-class CombatMagicCasterWard;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterWard
-
-// @f4 0x14107ac40  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterArmor {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterArmor;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterArmor
-
-// @f4 0x14107ac90  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterBoundItem;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterBoundItem
-
-// @f4 0x14107ace0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterChameleon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterChameleon
-
-// @f4 0x14107ad30  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterCloak {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterCloak;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterCloak
-
-// @f4 0x14107ad80  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterDisarm;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterDisarm
-
-// @f4 0x14107add0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterInvisibility;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterInvisibility
-
-// @f4 0x14107ae20  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterLight {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterLight;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterLight
-
-// @f4 0x14107ae70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterOffensive;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterOffensive
-
-// @f4 0x14107aec0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterParalyze;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterParalyze
-
-// @f4 0x14107af10  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterReanimate;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterReanimate
-
-// @f4 0x14107af60  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterRestore {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterRestore;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterRestore
-
-// @f4 0x14107afb0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterScript {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterScript;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterScript
-
-// @f4 0x14107b000  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterStagger {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterStagger;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterStagger
-
-// @f4 0x14107b050  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterSummon {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterSummon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterSummon
-
-// @f4 0x14107b0a0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterTargetEffect;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
-
-// @f4 0x14107b0f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterWard {
-
-class CombatInventoryItemScroll;
-
-class CombatMagicCasterWard;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterWard
-
-// @f4 0x14107b140  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterArmor {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterArmor;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterArmor
-
-// @f4 0x14107b190  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterBoundItem;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterBoundItem
-
-// @f4 0x14107b1e0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-struct MenuInstance;
-
-MenuInstance* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(void* storage);
-
-MenuInstance* BSTDerivedCreator_Create_CombatInventoryItemStaff()
-{
-    void* storage = operator new(0x58);
-    return storage ? CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(storage) : 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterChameleon
-
-// @f4 0x14107b230  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterCloak {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterCloak;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterCloak
-
-// @f4 0x14107b280  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterDisarm;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterDisarm
-
-// @f4 0x14107b2d0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterInvisibility;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterInvisibility
-
-// @f4 0x14107b320  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterLight {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterLight;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterLight
-
-// @f4 0x14107b370  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterOffensive;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterOffensive
-
-// @f4 0x14107b3c0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterParalyze;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterParalyze
-
-// @f4 0x14107b410  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterReanimate {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterReanimate;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterReanimate
-
-// @f4 0x14107b460  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterRestore {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterRestore;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterRestore
-
-// @f4 0x14107b4b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterScript {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterScript;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterScript
-
-// @f4 0x14107b500  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterStagger {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterStagger;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterStagger
-
-// @f4 0x14107b550  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterSummon {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterSummon;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterSummon
-
-// @f4 0x14107b5a0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterTargetEffect;
-
-class CombatObjectBase;
-
-template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-template <class T0, class T1> class CombatInventoryItemMagicT;
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
-
-// @f4 0x14107b5f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterWard {
-
-class CombatInventoryItemStaff;
-
-class CombatMagicCasterWard;
-
-
-
-
-CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>'s constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard> on the
-// engine heap for this creator.
-CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>* creator)
-{
-    void* memory = operator new(0x58);
-    if (memory) {
-        return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x14107b640  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Create {
@@ -11217,7 +9564,6 @@ public:
     virtual ~CombatMagicCasterOffensive();
 };
 
-
 template<class Derived, class Base>
 class BSTDerivedCreator : public IBSTCreator<Base> {
 public:
@@ -11350,7 +9696,6 @@ void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(void* allocator);
 
-
 // Makes objects of a class derived from Base.  src: modding community (Buffout 4 PDB)
 template <class T, class Base>
 struct BSTDerivedCreator {
@@ -11374,7 +9719,6 @@ class CombatObjectBase : public NiRefObject {
 public:
     virtual ~CombatObjectBase();
 };
-
 
 // A number that starts at zero.  src: reasoned
 struct Counter {

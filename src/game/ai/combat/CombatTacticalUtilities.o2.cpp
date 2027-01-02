@@ -89,6 +89,11 @@ uint32_t CombatSuppressiveFireBehavior_GetObjectType()
 // @f4 0x1409b5a70  game/ai/combat/CombatTacticalUtilities.cpp:274
 namespace ns_CombatSuppressiveFireRequest_CreateSuppressiveFireBehavior {
 
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
+
 template <class T>
 class CombatFlagsT
 {
@@ -105,7 +110,6 @@ public:
 	};
 	CombatSuppressiveFireBehavior(Actor* a_suppressor, Actor* a_actor, const NiPoint3& a_threat, TYPE a_type, CombatFlagsT<int> a_flags) throw();
 };
-
 
 class CombatSuppressiveFireRequest
 {
@@ -130,7 +134,9 @@ public:
 // src: PC_PDB_2019 0x1409b5a70
 NiPointer<CombatSuppressiveFireBehavior> const& CombatSuppressiveFireRequest::CreateSuppressiveFireBehavior(Actor* apSuppressor)
 {
-	void* memory = operator new(0x38);
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	void* memory = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
 	CombatSuppressiveFireBehavior* behavior = new (memory) CombatSuppressiveFireBehavior(apSuppressor, pActor, ThreatLocation, eType, Flags);
 	spBehavior = behavior;
 	return spBehavior;
@@ -237,7 +243,6 @@ public:
       DeleteThis();
   }
 };
-
 
 template <class T> class NiPointer {
 public:
@@ -440,8 +445,6 @@ extern "C" bool CombatTacticalUtilities_CheckAlternateTarget()
 
 // @f4 0x1409b6460  game/ai/combat/CombatTacticalUtilities.cpp:517
 
-
-
 struct Checker;
 
 struct Options
@@ -517,7 +520,6 @@ struct BSTTuple
 class Actor;
 class CombatSuppressiveFireBehavior;
 class CombatSuppressiveFireRequest;
-
 
 class CombatController : public CombatEventSource
 {
@@ -973,7 +975,6 @@ void AllocateSufficient_Actor(HeapArrayForResize* arArray, uint32_t auiNumToAdd)
 namespace ns_ArrayPartitionRecursive_CombatController {
 // src: PC_PDB_2019 0x1409b7020
 
-
 template <class T1, class T2>
 struct BSTTuple {
 	T1 first;
@@ -1100,14 +1101,12 @@ void BSTArray<Entry, BSScrapArrayAllocator>::ConstructItems<const Entry&>(
 namespace ns_FindFirstGreaterEqualSorted_BSTTuple_BSPointerHandle_Actor_CombatTacticalUtilities {
 // src: PC_PDB_2019 0x1409b7320
 
-
 template <unsigned int T_BITS, unsigned int T_FLAGS>
 class BSUntypedPointerHandle
 {
 public:
     unsigned int uiHandle;
 };
-
 
 template <class T1, class T2>
 struct BSTTuple
@@ -1312,7 +1311,6 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 class ScrapHeap;
-
 
 // A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
 struct Unknown_Functor {
@@ -1927,7 +1925,6 @@ public:
     }
 };
 
-
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
 {
@@ -2438,7 +2435,6 @@ public:
     }
 };
 
-
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
 {
@@ -2692,7 +2688,6 @@ public:
     }
 };
 
-
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
 {
@@ -2847,127 +2842,6 @@ Registrant* AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor(Registra
     return object;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatSuppressiveFireBehavior_ctor
-
-// @f4 0x1409b8600  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatSuppressiveFireBehavior;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatSuppressiveFireBehavior, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatSuppressiveFireBehavior, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatSuppressiveFireBehavior
-
-// @f4 0x1409b8650  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatSuppressiveFireBehavior {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatSuppressiveFireBehavior;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatSuppressiveFireBehavior
 
 // @f4 0x1409b86a0  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSTTuple_BGSExplosion_float_ctor {
@@ -3447,7 +3321,6 @@ public:
     virtual ~CombatObjectBase();
 };
 
-
 // A number that starts at zero.  src: reasoned
 struct Counter {
     Counter() : value(0) {}
@@ -3521,17 +3394,6 @@ void CombatBlackboardMember_CreateObject_CombatTacticalUtilities(void* owner, Pl
 void CombatBlackboardMember_CreateObject_CombatTacticalUtilities_2(void* owner, void** apObject)
 {
     new (apObject) void*(0);
-}
-
-// @f4 0x1409b9010  bssystem/bstcreatefactory.h:111
-// src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
-struct ObjectDeleter {
-    void BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const;
-};
-
-void ObjectDeleter::BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Destroy(DeletableObject* apCreatedObject) const
-{
-    delete apCreatedObject;
 }
 
 // @f4 0x1409b9030  game/ai/combat/CombatBlackboard.h:59

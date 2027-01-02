@@ -2312,7 +2312,7 @@ public:
 class PipboyInventoryData {
 public:
     enum ITEM_ICON_ID {
-        ITEM_ICON_NONE = 0x3b
+        II_UNKNOWN = 0x3b
     };
 
     static ITEM_ICON_ID GetItemIconID(TESForm* apForm, const BGSInventoryItem::Stack* apStack);
@@ -2337,7 +2337,7 @@ public:
                 } else {
                     eIcon = PipboyInventoryData::GetItemIconID(pSpell, nullptr);
                 }
-                if (arEffect && !arEffect->QEffectSetting()->IsHiddenInUI() && eIcon != PipboyInventoryData::ITEM_ICON_NONE) {
+                if (arEffect && !arEffect->QEffectSetting()->IsHiddenInUI() && eIcon != PipboyInventoryData::II_UNKNOWN) {
                     rStatsData.AddEffect(arEffect);
                 }
             }

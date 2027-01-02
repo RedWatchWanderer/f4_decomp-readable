@@ -3,14 +3,10 @@
 #include "Setting.h"
 #include <new>
 #include "NewOverloads.h"
+#include "enums/MEM_CONTEXT.h"
 
 // @f4 0x140d1d310  game/misc/BGSMoviePlayer.cpp:31
 
-// The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
-enum MEM_CONTEXT
-{
-    MC_MOVIE_PLAYER = 70  // src: reasoned name
-};
 
 // Files the thread's allocations under one memory context for the life of the scope.  src: PC_PDB_2019 (class name)
 class AutoMemContext
@@ -133,7 +129,7 @@ extern BGSMoviePlayer* pMoviePlayer;
 // src: PC_PDB_2019 0x140d1d310
 void BGSMoviePlayer::Create()
 {
-    AutoMemContext memContext(MC_MOVIE_PLAYER, false, 0, 0);
+    AutoMemContext memContext(MC_UI_MOVIE, false, 0, 0);
     pMoviePlayer = new BGSMoviePlayer();
 }
 

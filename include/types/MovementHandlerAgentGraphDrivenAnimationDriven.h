@@ -12,6 +12,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta;
 class MovementHandlerAgentGraphDrivenAnimationDriven : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentGraphDrivenAnimationDriven();
     virtual ~MovementHandlerAgentGraphDrivenAnimationDriven();
     static const BSFixedString &QClassAgentType();
     virtual unsigned char GetAgentSaveType() const;

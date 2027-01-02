@@ -217,7 +217,6 @@ public:
     uint8_t padding[4];
 };
 
-
 // src: PC_PDB_2019 0x1410c7810
 class CombatBehaviorThread {
 public:
@@ -231,7 +230,6 @@ public:
     CombatBehaviorThread* pParentThread;
     BSTArray<CombatBehaviorThread*, BSTSmallArrayHeapAllocator<32> > ChildThreadArray;
 };
-
 
 struct MemoryManagerInit : MemoryManager {
     static void Init(char* buffer, uint32_t* fence) { UpdateInitState(buffer, fence); }
@@ -286,8 +284,10 @@ CombatBehaviorThread::~CombatBehaviorThread()
 // @f4 0x1410c7930  game/ai/combat/CombatBehaviorThread.cpp:59
 namespace ns_CombatBehaviorThread_StartUpdate {
 
-
-class BGSLoadFormBuffer;
+// src: PC_PDB_2019 (BGSLoadFormBuffer)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
+{
+};
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -303,7 +303,6 @@ public:
         uint8_t m_local[N];
     };                          // 08
 };
-
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -363,11 +362,23 @@ public:
     CombatBehaviorTreeNode* pParent;    // 10
 };
 
-class CombatBehaviorController;
+// src: symbol map (CombatBehaviorTreeManager)
+class CombatBehaviorTreeManager
+{
+public:
+    CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
+};
+
+// src: symbol map (CombatBehaviorController)
+class CombatBehaviorController
+{
+public:
+    void QueueThread(CombatBehaviorThread* thread);
+    void RemoveThread(CombatBehaviorThread* thread);
+};
 
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -426,14 +437,12 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class CombatBehaviorController;
 
-
 enum MEM_CONTEXT
 {
     MC_AI_COMBAT = 0x71
 };
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
-
 
 class AutoMemContext
 {
@@ -451,7 +460,6 @@ public:
 
     MEM_CONTEXT iOldMemContext;
 };
-
 
 template <class TFirst, class TSecond>
 struct BSTTuple
@@ -494,7 +502,6 @@ public:
     } Buffer;
 };
 
-
 template <unsigned int BufferBytes>
 class BSTSmallArrayHeapAllocator
 {
@@ -528,7 +535,6 @@ public:
     unsigned int Add(TFirst aP0, TSecond aP1);
 };
 
-
 template <class T, unsigned int ItemCount>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
 {
@@ -536,10 +542,7 @@ public:
     BSTSmallArray() {}
 };
 
-
-
 class CombatBehaviorThread;
-
 
 class CombatBehaviorTreeNode
 {
@@ -559,7 +562,6 @@ public:
 
     uint8_t unknown008[0x20];
 };
-
 
 template <class T>
 class CombatFlagsT
@@ -625,7 +627,6 @@ public:
     CombatBehaviorThread* pParentThread;
     BSTSmallArray<CombatBehaviorThread*, 4> ChildThreadArray;
 };
-
 
 // src: PC_PDB_2019 0x1410c79f0
 bool CombatBehaviorThread::Update() throw()
@@ -899,8 +900,10 @@ bool CombatBehaviorThread_CheckRelated(const void *first, const void *second) {
 // @f4 0x1410c7de0  game/ai/combat/CombatBehaviorThread.cpp:217
 namespace ns_CombatBehaviorThread_Resume {
 
-
-class BGSLoadFormBuffer;
+// src: PC_PDB_2019 (BGSLoadFormBuffer)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
+{
+};
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -916,7 +919,6 @@ public:
         uint8_t m_local[N];
     };                          // 08
 };
-
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -949,7 +951,32 @@ public:
 
 class CombatBehaviorThread;
 
-class CombatBehaviorTreeNode;
+// src: RTTI (CombatBehaviorTreeNode)
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    // src: reasoned name (slot 7, loads the node's state for the thread)
+    virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
+
+    CombatBehaviorTreeNode* FindChild(const BSFixedString& name) const;
+
+    BSFixedString Name;                 // 08
+    CombatBehaviorTreeNode* pParent;    // 10
+};
+
+// src: symbol map (CombatBehaviorTreeManager)
+class CombatBehaviorTreeManager
+{
+public:
+    CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
+};
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -961,7 +988,6 @@ public:
 
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -1048,8 +1074,10 @@ void CombatBehaviorThread::CombatBehaviorThread_Suspend() {
 // @f4 0x1410c7f30  game/ai/combat/CombatBehaviorThread.cpp:256
 namespace ns_CombatBehaviorThread_Unsuspend {
 
-
-class BGSLoadFormBuffer;
+// src: PC_PDB_2019 (BGSLoadFormBuffer)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
+{
+};
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -1065,7 +1093,6 @@ public:
         uint8_t m_local[N];
     };                          // 08
 };
-
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -1101,7 +1128,32 @@ public:
 
 class CombatBehaviorThread;
 
-class CombatBehaviorTreeNode;
+// src: RTTI (CombatBehaviorTreeNode)
+class CombatBehaviorTreeNode
+{
+public:
+    virtual ~CombatBehaviorTreeNode();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    // src: reasoned name (slot 7, loads the node's state for the thread)
+    virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
+
+    CombatBehaviorTreeNode* FindChild(const BSFixedString& name) const;
+
+    BSFixedString Name;                 // 08
+    CombatBehaviorTreeNode* pParent;    // 10
+};
+
+// src: symbol map (CombatBehaviorTreeManager)
+class CombatBehaviorTreeManager
+{
+public:
+    CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
+};
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -1113,7 +1165,6 @@ public:
 
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -1334,7 +1385,6 @@ void CombatBehaviorThread::SetAborted()
 namespace ns_CombatBehaviorThread_SaveGame {
 class BGSSaveFormBuffer;
 
-
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -1379,7 +1429,6 @@ public:
     uint32_t m_capacity;    // 10
     uint32_t m_size;        // 14
 };
-
 
 #pragma pack(push, 1)
 // src: PC_PDB_2019 (BGSSaveLoadFormHeader)
@@ -1528,7 +1577,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-
 // src: PC_PDB_2019 (BGSLoadFormBuffer)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
@@ -1616,7 +1664,6 @@ public:
     CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
 };
 
-
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
 {
@@ -1627,7 +1674,6 @@ public:
 
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -1831,89 +1877,6 @@ bool CombatBehaviorThread_lambda_024da037_helper_func_cdecl(ManagedObject* const
 }
 }   // namespace ns_CombatBehaviorThread_lambda_024da037_helper_func_cdecl
 
-// @f4 0x1410c8970  bscore/BSTArray.inl:641
-namespace ns_BSTArray_Add_CombatBehaviorTreeNode {
-// The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-    uint32_t GetCapacity() const { return capacity & ~0x80000000; }
-
-    uint32_t capacity;          // 0x00: high bit set = stored inline
-    union
-    {
-        void* heap;
-        char local[N];
-    };                          // 0x08
-};
-
-struct Entry
-{
-    Entry(void* object, uint32_t value) throw() : object(object), value(value) {}
-
-    void* object;
-    uint32_t value;
-};
-
-struct EntryArray : public BSTSmallArrayHeapAllocator<0x100>
-{
-    BSTArrayBase base;          // 0x108
-};
-
-// Appends an entry; returns its index, or -1 if the array could not grow.
-uint32_t BSTArray_Add_CombatBehaviorTreeNode(EntryArray* array, void* aP0, uint32_t aP1)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x100> > functor(array);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->GetCapacity(), sizeof(Entry));
-    if (iindex != 0xFFFFFFFF)
-    {
-        Entry* entry = &((Entry*)array->GetData())[iindex];
-        if (entry)
-        {
-            entry->object = aP0;
-            entry->value = aP1;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_CombatBehaviorTreeNode
-
-// @f4 0x1410c8a80  bscore/bstarrayalg.h:197
-uint32_t Find_CombatBehaviorThread_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_32(uint8_t* arr, const uint64_t* key, uint32_t start,
-    const ArrayEqualFunctor<CombatBehaviorThread*,CombatBehaviorThread const*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 40);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-// @f4 0x1410c8ae0  bscore/bstarrayalg.h:220
-namespace ns_Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray {
-struct BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32 {
-    unsigned int flags; char pad[4]; union { void** heap; void* local[4]; }; unsigned int iSize;
-    void** Data() { return (flags & 0x80000000) ? local : heap; }
-    int Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& item);
-};
-int BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32::Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray(void* const& arValue) {
-    int found = -1;
-    for (unsigned int i = 0; i < iSize && found == -1; ++i) {
-        void** d = (flags & 0x80000000) ? local : heap;
-        if (d[i] == arValue) found = i;
-    }
-    return found;
-}
-}   // namespace ns_Find_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_BSTArray
-
 // @f4 0x1410c8bd0  bscore/bstarrayalg.h:305
 struct KeyEntry {
     void* key;
@@ -1945,38 +1908,6 @@ bool KeySmallArray::IsInArray_CombatBehaviorTreeNode(void* const* key) {
     }
     return found != -1;
 }
-
-// @f4 0x1410c8c30  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_ctor {
-// BSTArray<CombatBehaviorThread *, BSTSmallArrayHeapAllocator<32>>::BSTArray  // src: PDB 1.10.155
-// Initializes the small-array allocator base and the array-state base.
-void BSTArrayBase_ctor(BSTArrayBase* arrayBase);
-
-struct CombatThreadArray {
-    uint32_t capacityAndFlags;
-    unsigned char reserved[0x24];
-    BSTArrayBase base;
-};
-
-CombatThreadArray* BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_ctor(CombatThreadArray* self)
-{
-    self->capacityAndFlags = 0x80000000;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_ctor
-
-// @f4 0x1410c8c60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_CombatBehaviorTreeNode {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_CombatBehaviorTreeNode(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_CombatBehaviorTreeNode
 
 // @f4 0x1410c8c90  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_CombatBehaviorThread_4_ctor {
@@ -2227,48 +2158,6 @@ void BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16::BSTSmallArra
 }
 }   // namespace ns_BSTSmallArray_BSTTuple_CombatBehaviorTreeNode_unsigned_int_16_dtor
 
-// @f4 0x1410c8ea0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 4 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add
-
 // @f4 0x1410c8f20  game/ai/combat/CombatBehaviorThread.h:100
 namespace ns_CombatBehaviorThread_AddChildThread {
 class CombatBehaviorThread;
@@ -2306,194 +2195,6 @@ void CombatBehaviorThread_AddChildThread(char* self, CombatBehaviorThread* apChi
     }
 }
 }   // namespace ns_CombatBehaviorThread_AddChildThread
-
-// @f4 0x1410c8fa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatBehaviorThread_32 {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x20>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_CombatBehaviorThread();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_CombatBehaviorThread()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatBehaviorThread_32
-
-// @f4 0x1410c8fe0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatBehaviorTreeNode {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x100>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_CombatBehaviorTreeNode();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_CombatBehaviorTreeNode()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x100> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 16);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatBehaviorTreeNode
-
-// @f4 0x1410c9020  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear {
-// BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-};
-
-struct BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32 {
-    void BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 28
-};
-
-void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Clear
-
-// @f4 0x1410c9060  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_CombatBehaviorTreeNode {
-// BSTArray_Clear_CombatBehaviorTreeNode: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-};
-
-struct BSTArray {
-    void BSTArray_Clear_CombatBehaviorTreeNode(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 108
-};
-
-void BSTArray::BSTArray_Clear_CombatBehaviorTreeNode(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_CombatBehaviorTreeNode
-
-// @f4 0x1410c9160  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
-void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x28)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
-}
-
-// @f4 0x1410c9230  bscore/BSTArray.inl:1040
-// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_CombatBehaviorThread_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x28);
-    uint32_t oldCount = entries->size;
-    if (count == oldCount) {
-        void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-        if (items) {
-            entries->size = 0;
-        }
-        return;
-    }
-    uint32_t remaining = oldCount - first - count;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, first + count, remaining, 0x8);
-    entries->size -= count;
-}
 
 // @f4 0x142abbe90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorThread {

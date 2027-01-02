@@ -13021,7 +13021,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13092,8 +13092,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13110,8 +13110,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
         }
     }
     return econtinue;
@@ -13147,7 +13147,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13218,8 +13218,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13236,8 +13236,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
         }
     }
     return econtinue;
@@ -13273,7 +13273,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13344,8 +13344,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13362,8 +13362,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
         }
     }
     return econtinue;
@@ -13399,7 +13399,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13470,8 +13470,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo) {
+            result = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13488,8 +13488,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             result = arFunctor(*variable, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && result == BSContainer::Continue) {
-            result = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && result == BSContainer::Continue) {
+            result = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
         }
     }
     return result;
@@ -13525,7 +13525,7 @@ private:
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentFirst, THIS_TYPE_ONLY, kParentLast }; // src: reasoned traversal orders
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST }; // src: reasoned traversal orders
 
     struct VariableInfo {
         BSFixedString name;
@@ -13596,8 +13596,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentFirst && pParentTypeInfo) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
         }
 
         const uint32_t variableCount = uiVariableCount;
@@ -13614,8 +13614,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(VariableNameCollector
             econtinue = arFunctor(*pvar, flags);
         }
 
-        if (aeTraverseParents == kParentLast && pParentTypeInfo && econtinue == BSContainer::Continue) {
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue) {
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
         }
     }
     return econtinue;

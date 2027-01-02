@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NewOverloads.h"
 #include "BSFixedString.h"
+#include "enums/BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14274a0c0  bsscript/BSScriptInternalVirtualMachine.cpp:7773
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,9 +22,6 @@ void BSScript_ICachedErrorMessage_dtor(void* apThis);
 }
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kNoError = 0
-};
 class StreamBuffer;
 }
 
@@ -40,10 +38,10 @@ public:
     bool Read(T& arValue) const {
         __declspec(align(8)) T kTemp;
         BSStorageDefs::ErrorCode eErr = Read(sizeof(T), &kTemp);
-        if (eErr == BSStorageDefs::kNoError) {
+        if (eErr == BSStorageDefs::NONE) {
             arValue = kTemp;
         }
-        return eErr == BSStorageDefs::kNoError;
+        return eErr == BSStorageDefs::NONE;
     }
 
     BSIntrusiveRefCounted kRefCount;
@@ -77,10 +75,10 @@ namespace BSScript {
 class ErrorLogger {
 public:
     enum Severity {
-        kInfo = 0,
-        kWarning = 1,
-        kError = 2,
-        kFatal = 3
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2,
+        ERR_FATAL = 3
     };
 };
 
@@ -276,7 +274,7 @@ bool BSScript::Internal::VirtualMachine::LoadPendingLatentReturns(BSStorage cons
                 kErrorMsg.vftable = &BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_vftable;
                 kErrorMsg.pCapture = &uiFailedStackID;
                 BSFixedString_ctor(&kErrorMsg.kCachedMsg);
-                PostCachedErrorToLogger(*reinterpret_cast<const ICachedErrorMessage*>(&kErrorMsg), ErrorLogger::kError);
+                PostCachedErrorToLogger(*reinterpret_cast<const ICachedErrorMessage*>(&kErrorMsg), ErrorLogger::ERR_ERROR);
                 BSFixedString_dtor(&kErrorMsg.kCachedMsg);
                 BSScript_ICachedErrorMessage_dtor(&kErrorMsg);
                 latentReturnVal.SetNone();

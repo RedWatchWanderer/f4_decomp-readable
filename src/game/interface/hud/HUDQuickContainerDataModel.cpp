@@ -148,7 +148,6 @@ struct BSPointerHandle
     BSPointerHandle() : handle(BSUntypedPointerHandle_21_5_hNull) {}
 };
 
-
 struct BSTSmallArrayInventoryItemDisplayData5
 {
     uint32_t capacity;
@@ -165,7 +164,7 @@ struct BSTSmallArrayInventoryItemDisplayData5
 
 enum QuickContainerMode
 {
-    QuickContainerMode_None = 0
+    LOOT = 0
 };
 
 struct QuickContainerStateData
@@ -193,7 +192,7 @@ struct QuickContainerStateData
 // src: PC_PDB_2019 0x140a8f8d0
 QuickContainerStateData::QuickContainerStateData()
     : SelectedClipIndex(-1)
-    , eMode(QuickContainerMode_None)
+    , eMode(LOOT)
     , PerkButtonEnabled(false)
     , IsNewContainer(false)
     , AddedDroppedItems(false)
@@ -489,7 +488,6 @@ public:
     BSReadWriteLock lock;
 };
 
-
 template <>
 class BSTValueEventSink<ViewCasterUpdateEvent> {
 public:
@@ -515,7 +513,6 @@ public:
     explicit HUDModes(const HUDModeInitParams& params) throw();
     unsigned char storage[0x20];
 };
-
 
 namespace InterfaceStrings {
     const BSFixedString& QContainerMenu();
@@ -626,7 +623,6 @@ HUDQuickContainerDataModel::HUDQuickContainerDataModel()
 // @f4 0x140a92050  game/interface/hud/HUDQuickContainerDataModel.cpp:683
 namespace ns_HUDQuickContainerDataModel_PopulateItemList {
 // src: PC_PDB_2019 0x140a92050
-
 
 struct NiRefObject {
 	virtual void v00();
@@ -770,7 +766,6 @@ struct AddEntryFunctor {
 	EntryPtrArray* entriesA;
 };
 void InventoryUserUIInterface_ForEachEntry_lambda_9bc426d7(void* apInterface, AddEntryFunctor& arFunctor) throw();
-
 
 template <class T> inline void ClampIdx(T& arVal, T aMin, T aMax) {
 	if (arVal > aMax)
@@ -1315,7 +1310,6 @@ class TESObjectREFR; // src: PDB 1.10.155
 class TESKey;        // src: PDB 1.10.155
 struct REFR_LOCK;    // src: PDB 1.10.155
 
-
 // src: PDB 1.10.155
 struct ExtraLock : BSExtraData
 {
@@ -1569,7 +1563,6 @@ public:
     T AlignedBuffer;
     bool hasValue;
 };
-
 
 struct TESBoundObject
 {
@@ -2354,7 +2347,6 @@ namespace ns_HUDQuickContainerDataModel_lambda_02b2de47_operator_call {
 // top bit of the capacity word marks the inline buffer): its BSString text (set via BSStringT_char_1_DynamicMemoryManagementPol_Set, "" when empty),
 // counted object, value and flag. Real names unknown.
 
-
 // src: modding community (BSStringT<char>)
 struct LocalBSString
 {
@@ -2435,7 +2427,6 @@ Info Owner::GetFirstInfo() const
 namespace ns_HUDQuickContainerDataModel_lambda_b11b1b1d_operator_call {
 class NameKeyFB0;
 const char** BSTCachedCalculation_lambda_02b2de47_operator_call(NameKeyFB0* key);  // the name slot for the key
-
 
 // src: reasoned name. Returns the held key's name, or the empty text.
 const char* HUDQuickContainerDataModel_lambda_b11b1b1d_operator_call(NameKeyFB0* const* holder)
@@ -5071,7 +5062,6 @@ struct Second
     uint32_t uiStackID;          // 1c
 };
 
-
 struct Callback
 {
     uint32_t operator()(const ContainerObject* item) const;
@@ -6093,7 +6083,6 @@ public:
     };
 };
 
-
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor,
@@ -6584,7 +6573,6 @@ struct TESObjectREFR
     char pad3[0x18];
     ExtraDataList* spExtraList; // +0x100
 };
-
 
 extern "C" {
 DroppedItemList* ExtraDataList_GetDroppedItemList(void* extraDataList);
@@ -8447,18 +8435,6 @@ Unknown_Array* Unknown_Array::BSTArray_unsigned_short_BSTSmallArrayHeapAllocator
 }
 }   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel
 
-// @f4 0x140a9a120  bscore/BSTArray.inl:43
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel_2 {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel_2(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_ctor_HUDQuickContainerDataModel_2
-
 // @f4 0x140a9a150  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_InvInterfaceStateChangeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
@@ -8668,19 +8644,6 @@ SmallArray80* BSTArray_ctor_MultiActivateManager(SmallArray80* array)
     return array;
 }
 }   // namespace ns_BSTArray_ctor_MultiActivateManager
-
-// @f4 0x140a9a430  bscore/BSTArray.inl:43
-namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_ctor_HUDQuickContainerDataModel_2 {
-extern "C" {
-    void BSTArrayBase_ctor(void* param);
-}
-
-void* BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_ctor_HUDQuickContainerDataModel_2(void* self) {
-    *(int32_t*)self = 0x80000000;
-    BSTArrayBase_ctor((uint8_t*)self + 0x80);
-    return self;
-}
-}   // namespace ns_BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_ctor_HUDQuickContainerDataModel_2
 
 // @f4 0x140a9a460  bscore/BSTArray.inl:43
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_ctor {
@@ -9560,7 +9523,6 @@ struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
 };
-
 
 uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_t self, uint64_t arg2)
 {
@@ -11101,7 +11063,6 @@ public:
     BSSpinLock* lock;
 };
 
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -11167,7 +11128,6 @@ extern const unsigned char BSTEventSink_BSTValueRequestEvent_QuickContainerState
 extern const unsigned char BSTValueEventSource_QuickContainerStateEvent_vftable[]; // vtable of BSTValueEventSource<QuickContainerStateEvent>
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent; // pinstanceS of the global request-event source
 
-
 struct BSTOptional { // src: PDB 1.10.155
     union {
         __declspec(align(8)) unsigned char AlignedBuffer[184];
@@ -11228,7 +11188,6 @@ public:
 
     BSSpinLock* lock;
 };
-
 
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
@@ -11653,7 +11612,6 @@ struct MultiActivateManager_ButtonInfo {
     uint8_t IsEnabled;
 };
 
-
 extern "C" MultiActivateManager_ButtonInfo* MultiActivateManager_ButtonInfo_operator_assign(MultiActivateManager_ButtonInfo* self, MultiActivateManager_ButtonInfo* other)
 {
     void* rax = other->TextStr_pString;
@@ -11686,7 +11644,6 @@ extern "C" MultiActivateManager_ButtonInfo* MultiActivateManager_ButtonInfo_oper
 // @f4 0x140a9dd50
 namespace ns_InventoryItemDisplayData_operator_assign {
 struct InventoryItemDisplayData;
-
 
 struct InventoryItemDisplayData
 {
@@ -14580,6 +14537,11 @@ BSTTuple* BSTTuple::BSTTuple_scalar_deleting_dtor_BGSInventoryItem(uint32_t flag
 
 // @f4 0x140a9fb40
 namespace ns_BSTValueEventSink_IsPipboyActiveEvent_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -14628,7 +14590,10 @@ BSTValueEventSink<IsPipboyActiveEvent>* BSTValueEventSink_IsPipboyActiveEvent_sc
 {
     sink->BSTValueEventSink<IsPipboyActiveEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        operator delete(sink);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
     }
     return sink;
 }
@@ -14988,40 +14953,6 @@ void* InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_scalar_deleti
     return this;
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_scalar_deleting_dtor
-
-// @f4 0x140aa0280  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add {
-extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, uint32_t uiCapacity, uint32_t uiElemSize);
-
-struct Functor {
-    void* vftable;
-    void* allocator;
-};
-
-struct SmallArray {
-    uint32_t m_o0;
-    uint32_t m_pad;
-    uint16_t* m_o8;
-    uint8_t m_o10;
-};
-
-uint32_t BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add(SmallArray* pThis, uint16_t* aValue) {
-    Functor functor;
-    functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-    functor.allocator = pThis;
-
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o0 & 0x7FFFFFFF, 2);
-    if (iindex != 0xFFFFFFFF) {
-        uint16_t* pData = (pThis->m_o0 & 0x80000000) ? (uint16_t*)&pThis->m_o8 : pThis->m_o8;
-        uint16_t* pElem = pData + iindex;
-        if (pElem) {
-            *pElem = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x140aa0300  bscore/BSTArray.inl:584
 template unsigned int BSTArray<BSTEventSink<InvInterfaceStateChangeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InvInterfaceStateChangeEvent>* const&);

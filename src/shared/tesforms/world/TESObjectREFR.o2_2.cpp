@@ -477,7 +477,6 @@ struct ActorValueEvents_ActorValueChangedEventSinkPtrArray : BSTArrayHeapAllocat
     }
 };
 
-
 // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 struct BSTEventSource_ActorValueEvents_ActorValueChangedEvent {
     BSSpinLock mLock;
@@ -532,7 +531,6 @@ struct Activation_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-
 // BSTEventSource<Activation::Event>
 struct BSTEventSource_Activation_Event {
     BSSpinLock mLock;
@@ -582,6 +580,12 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_RefrAudioUtils(BSTScatterTa
 
 // @f4 0x140426c50  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_RefrAudioUtils {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
 // Holder of one reference: the counted block at offset 8 and a second pointer at offset 0x10.
 struct BSTScatterTableEntry {
     uint64_t field_0;
@@ -596,7 +600,11 @@ void BSTScatterTableEntry_dtor_RefrAudioUtils(BSTScatterTableEntry* holder)
     holder->pNext = nullptr;
     if (block != nullptr && _InterlockedDecrement(&block->refCount) == 0)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_RefrAudioUtils
@@ -1032,9 +1040,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkSignal2_GlobalSlot_operator_delete_hknpEventHandlerInput(void* p)
@@ -1297,12 +1303,10 @@ public:
     T* pObject;
 };
 
-
 class TESWeightForm {
 public:
     static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
 };
-
 
 class BGSInventoryItem {
 public:
@@ -1893,7 +1897,6 @@ extern "C" BSPointerHandle_TESObjectREFR* ExtraDataList_GetOriginalReferenceHand
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer  // src: PDB 1.10.155
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSPointerHandle_TESObjectREFR* handle, BSPointerHandleSmartPointer* spref);
 
-
 unsigned int FindFormIDFunctor_operator_call_ExtraDataList(FindFormIDFunctor* functor, const ExtraDataList* arExtra)
 {
     BSPointerHandle_TESObjectREFR handle;
@@ -2281,7 +2284,6 @@ struct Object2
     void* m10;
     void* m18;
 };
-
 
 unsigned char ExtraDataList_HasQuestObjectAlias(void*);
 
@@ -2883,6 +2885,10 @@ struct RefrLoopingSoundEntry
     int uiRefCount; // +0x0
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_RefrAudioUtils(BSTScatterTableEntry* apArg1, int apArg2)
 {
@@ -2892,12 +2898,20 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_RefrAudioUtils(B
     {
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
-            MemoryManager::Instance().Deallocate(value, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -3271,48 +3285,6 @@ template unsigned int BSTArray<BSTEventSink<Activation::Event>*, BSTArrayHeapAll
 // @f4 0x1404294d0  bscore/BSTArray.inl:584
 template unsigned int BSTArray<NiAVObject*, BSScrapArrayAllocator>::Add(NiAVObject* const&);
 
-// @f4 0x140429530  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<512> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 64 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x208
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Add
-
 // @f4 0x1404295b0  bscore/BSTArray.inl:602
 template unsigned int BSTArray<TESBoundObject*, BSScrapArrayAllocator>::Add(TESBoundObject*&&);
 
@@ -3572,7 +3544,6 @@ public:
 // src: modding community
 class TESObject : public TESForm {};
 
-
 namespace BGSMod {
 namespace Template {
 class Items : public BaseFormComponent {
@@ -3581,7 +3552,6 @@ class Items : public BaseFormComponent {
 };
 }
 }
-
 
 // src: PC_PDB_2019 0x1404298a0
 class TESBoundObject : public TESObject {
@@ -3596,7 +3566,6 @@ public:
     BGSPreviewTransform PreviewTransform;
     BGSSoundTagComponent SoundTagComponent;
 };
-
 
 template <class Event>
 class BSTEventSink {
@@ -3613,7 +3582,6 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
 };
-
 
 // src: modding community
 template <class Event>
@@ -3729,7 +3697,6 @@ class BaseExtraList {
     BSExtraData** tail;
     void* presence;
 };
-
 
 // src: PC_PDB_2019 0x140080750
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -3930,33 +3897,6 @@ template unsigned int BSTArray<BSTEventSource<BSAnimationGraphEvent>*, BSScrapAr
 // @f4 0x140429cf0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<NiAVObject*, BSScrapArrayAllocator>::AddUninitialized();
 
-// @f4 0x140429d30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TBO_InstanceData {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x200>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_TBO_InstanceData();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_TBO_InstanceData()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TBO_InstanceData
-
 // @f4 0x140429d70  bscore/BSTArray.inl:731
 template unsigned int BSTArray<TESBoundObject*, BSScrapArrayAllocator>::AddUninitialized();
 
@@ -4021,17 +3961,6 @@ uint32_t BSTSmartPointerBipedAnimBSTSmartPointerIntrusiveRefCountArrayScrap::Add
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>) */);
 }
 }   // namespace ns_BSTArray_AddUninitialized_BipedAnim
-
-// @f4 0x140429ef0  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 512); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Allocate
 
 // @f4 0x140429f00  bscore/BSTScatterTable.h:1665
 template BSTScatterTableEntry<unsigned short, bool, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, bool, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -4122,105 +4051,6 @@ template void BSTArray<BSTEventSource<BSAnimationGraphEvent>*, BSScrapArrayAlloc
 
 // @f4 0x14042a1b0  bscore/BSTArray.inl:1188
 template void BSTArray<NiAVObject*, BSScrapArrayAllocator>::Clear(bool);
-
-// @f4 0x14042a1e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Clear {
-// BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-    uint64_t buffer18;  // 18
-    uint64_t buffer20;  // 20
-    uint64_t buffer28;  // 28
-    uint64_t buffer30;  // 30
-    uint64_t buffer38;  // 38
-    uint64_t buffer40;  // 40
-    uint64_t buffer48;  // 48
-    uint64_t buffer50;  // 50
-    uint64_t buffer58;  // 58
-    uint64_t buffer60;  // 60
-    uint64_t buffer68;  // 68
-    uint64_t buffer70;  // 70
-    uint64_t buffer78;  // 78
-    uint64_t buffer80;  // 80
-    uint64_t buffer88;  // 88
-    uint64_t buffer90;  // 90
-    uint64_t buffer98;  // 98
-    uint64_t bufferA0;  // A0
-    uint64_t bufferA8;  // A8
-    uint64_t bufferB0;  // B0
-    uint64_t bufferB8;  // B8
-    uint64_t bufferC0;  // C0
-    uint64_t bufferC8;  // C8
-    uint64_t bufferD0;  // D0
-    uint64_t bufferD8;  // D8
-    uint64_t bufferE0;  // E0
-    uint64_t bufferE8;  // E8
-    uint64_t bufferF0;  // F0
-    uint64_t bufferF8;  // F8
-    uint64_t buffer100;  // 100
-    uint64_t buffer108;  // 108
-    uint64_t buffer110;  // 110
-    uint64_t buffer118;  // 118
-    uint64_t buffer120;  // 120
-    uint64_t buffer128;  // 128
-    uint64_t buffer130;  // 130
-    uint64_t buffer138;  // 138
-    uint64_t buffer140;  // 140
-    uint64_t buffer148;  // 148
-    uint64_t buffer150;  // 150
-    uint64_t buffer158;  // 158
-    uint64_t buffer160;  // 160
-    uint64_t buffer168;  // 168
-    uint64_t buffer170;  // 170
-    uint64_t buffer178;  // 178
-    uint64_t buffer180;  // 180
-    uint64_t buffer188;  // 188
-    uint64_t buffer190;  // 190
-    uint64_t buffer198;  // 198
-    uint64_t buffer1A0;  // 1A0
-    uint64_t buffer1A8;  // 1A8
-    uint64_t buffer1B0;  // 1B0
-    uint64_t buffer1B8;  // 1B8
-    uint64_t buffer1C0;  // 1C0
-    uint64_t buffer1C8;  // 1C8
-    uint64_t buffer1D0;  // 1D0
-    uint64_t buffer1D8;  // 1D8
-    uint64_t buffer1E0;  // 1E0
-    uint64_t buffer1E8;  // 1E8
-    uint64_t buffer1F0;  // 1F0
-    uint64_t buffer1F8;  // 1F8
-    uint64_t buffer200;  // 200
-};
-
-struct BSTArray_TBO_InstanceData_ptr_BSTSmallArrayHeapAllocator_512 {
-    void BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 208
-};
-
-void BSTArray_TBO_InstanceData_ptr_BSTSmallArrayHeapAllocator_512::BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Clear
 
 // @f4 0x14042a220  bscore/BSTArray.inl:1188
 template void BSTArray<TESBoundObject*, BSScrapArrayAllocator>::Clear(bool);
@@ -4314,7 +4144,6 @@ struct BipedAnim
     ~BipedAnim() { BipedAnim_dtor(this); }
 
 };
-
 
 struct SharedDataArray : BSScrapArrayAllocator, BSTArrayBase
 {
@@ -4441,14 +4270,6 @@ extern "C" void TESObjectREFR_CollectPickNodes(TESObjectREFR*)
 }
 }   // namespace ns_TESObjectREFR_CollectPickNodes
 
-// @f4 0x14042a610  bscore/BSTArray.inl:1313
-namespace ns_BSTArray_ConstructDefaultItems_BSTSmallArrayHeapAllocator_16 {
-// Does nothing (an empty override or callback).
-void BSTArray_ConstructDefaultItems_BSTSmallArrayHeapAllocator_16()
-{
-}
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSTSmallArrayHeapAllocator_16
-
 // @f4 0x14042a620  bscore/BSTScatterTable.h:209
 template void BSTDefaultScatterTable<unsigned short, bool>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned short, bool>::TableEntry*, BSTDefaultScatterTable<unsigned short, bool>::TableEntry*, const unsigned short&, const bool&);
 
@@ -4574,27 +4395,6 @@ extern "C" void NiControllerManager_DeactivateAll(NiControllerManager* self, flo
 }
 }   // namespace ns_NiControllerManager_DeactivateAll
 
-// @f4 0x14042a7b0  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_512_Deallocate
-
 // @f4 0x14042a7c0  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, bool, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, bool, BSTScatterTableDefaultKVStorage>*) const;
 
@@ -4659,14 +4459,6 @@ template void BSTArray<BSTEventSource<BSAnimationGraphEvent>*, BSScrapArrayAlloc
 // @f4 0x14042a9d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<NiAVObject*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-
-// @f4 0x14042a9e0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_DestructItems {
-// Does nothing (an empty override or callback).
-void BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_DestructItems
 
 // @f4 0x14042a9f0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -5135,7 +4927,6 @@ struct TESObjectREFR
     virtual void Get3D();
 };
 
-
 void TESObjectREFR_Get3D_bool(TESObjectREFR* apArg1)
 {
     apArg1->Get3D();
@@ -5388,7 +5179,6 @@ struct TESObjectREFR
     virtual void Get3D();
 };
 
-
 void TESObjectREFR_GetCurrent3D(TESObjectREFR* apArg1)
 {
     apArg1->Get3D();
@@ -5619,7 +5409,6 @@ struct TESObjectREFR
     virtual void SetTemplateActorBase();
     virtual void GetFaceNodeSkinned();
 };
-
 
 void TESObjectREFR_GetFaceNode(TESObjectREFR* apArg1)
 {
@@ -6262,7 +6051,6 @@ unsigned char BGSSaveLoadGame::GetSaveGameSaving() const
 namespace ns_TESTopic_GetSceneforTopic {
 // Anonymous-namespace hash map lookup: opens with a bucket scan.
 // src: string in the executable (staging neighbours) + verified twin 0x1400dabf0
-
 
 struct HashMap
 {
@@ -7942,7 +7730,6 @@ struct EventSource
     uint8_t notifying;
 };
 
-
 struct BaseExtraList
 {
     ExtraData* pHead;
@@ -8292,7 +8079,6 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 
 // The locked update.  src: traced callee
 extern "C" void BaseExtraList_RemoveAllDefault(void* p, bool a2);
-
 
 // Holds the write lock for a scope.  src: reasoned name
 struct LockGuard {
@@ -8713,7 +8499,6 @@ struct BSStringT_char_256_FixedLengthMemoryManagementPol {
     bool Set(const char* src, size_t maxLen);
 };
 
-
 bool BSStringT_char_256_FixedLengthMemoryManagementPol::Set(const char* apString, size_t auiMaxLen) {
     size_t slen = apString ? strlen(apString) : 0;
     if (!auiMaxLen) {
@@ -8776,38 +8561,6 @@ struct bhkPhysicsSystem {
 // Stores the incoming value into the object's field.
 void bhkPhysicsSystem::SetActivateOnAdd(bool aActivate) { ActivateOnAdd = aActivate; }
 }   // namespace ns_bhkPhysicsSystem_SetActivateOnAdd
-
-// @f4 0x14042e850  bscore/BSTArray.inl:451
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_SetAllocSize {
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<uint, BSTSmallArrayHeapAllocator<16>>
-struct UintArraySmall16 : BSTSmallArrayHeapAllocator<16>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void UintArraySmall16::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 4  /* sizeof(uint) */);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_SetAllocSize
 
 // @f4 0x14042e890  bscore/BSTArray.inl:451
 template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
@@ -9246,78 +8999,11 @@ struct ActorState
     void SetSitSleepState();
 };
 
-
 void ActorState::SetSitSleepState()
 {
     DoSetSitSleepState();
 }
 }   // namespace ns_ActorState_SetSitSleepState
-
-// @f4 0x14042f040  bscore/BSTArray.inl:380
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_SetSize {
-// The part of a small-buffer array block that does not depend on the buffer size.  src: modding community (Buffout 4 PDB)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    // BSTSmallArrayHeapAllocatorCore::Allocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Allocate(uint32_t count, uint32_t itemSize, uint32_t localSize);
-    // BSTSmallArrayHeapAllocatorCore::Reallocate  // src: modding community (Buffout 4 PDB)
-    bool BSTSmallArrayHeapAllocatorCore_Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize, uint32_t localSize);
-};
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    bool Allocate(uint32_t count, uint32_t itemSize) { return BSTSmallArrayHeapAllocatorCore_Allocate(count, itemSize, LocalSize); }
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize)
-    {
-        return BSTSmallArrayHeapAllocatorCore_Reallocate(minCount, frontCount, shiftCount, backCount, itemSize, LocalSize);
-    }
-
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-
-// BSTArray<uint, BSTSmallArrayHeapAllocator<16>>
-struct UintArraySmall16 : BSTSmallArrayHeapAllocator<16>, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool UintArraySmall16::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (GetData()) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else {
-        uint32_t capacity = GetCapacity();
-        if (aiNewSize > capacity) {
-            if (capacity == 0) {
-                bres = Allocate(aiNewSize, 4  /* sizeof(uint) */);
-            } else {
-                bres = Reallocate(aiNewSize, size, 0, 0, 4  /* sizeof(uint) */);
-            }
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_SetSize
 
 // @f4 0x14042f130  shared/tesforms/world/TESObjectREFR.h:1455
 namespace ns_TESObjectREFR_SetTemplateActorBase {
@@ -9638,36 +9324,6 @@ template BSTArrayIterator<BSTEventSource<BSAnimationGraphEvent>*> BSTArray<BSTEv
 // @f4 0x14042fa80  bscore/BSTArray.inl:308
 class BGSHeadPart;
 template BSTArrayIterator<BGSHeadPart*> BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::end();
-
-// @f4 0x14042fab0  bscore/BSTArray.inl:308
-// A small pointer array with inline storage.  src: reasoned name
-struct SmallPtrArray {
-    uint32_t m_uFlags;          // +0x00
-    union {
-        void* m_pData;          // +0x08
-        uint8_t m_inline[0x200];
-    };
-    uint32_t iSize;           // +0x208
-};
-
-// Returns a pointer to the slot at the current size.  src: reasoned name
-void** BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_end(SmallPtrArray* self, void** pOut)
-{
-    uint32_t n = self->iSize;
-    if (n == 0) {
-        *pOut = 0;
-        return pOut;
-    }
-
-    void** pBase;
-    if (self->m_uFlags & 0x80000000)
-        pBase = (void**)self->m_inline;
-    else
-        pBase = (void**)self->m_pData;
-
-    *pOut = pBase + n;
-    return pOut;
-}
 
 // @f4 0x14042faf0  bscore/BSTArray.inl:308
 template BSTArrayIterator<TESBoundObject*> BSTArray<TESBoundObject*, BSScrapArrayAllocator>::end();

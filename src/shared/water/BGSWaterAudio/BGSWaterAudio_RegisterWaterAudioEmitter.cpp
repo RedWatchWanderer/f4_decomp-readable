@@ -292,7 +292,7 @@ extern EmitterTable PlacedWaterEmittersA_at_8;
 extern BSSpinLock AudioRegistrationLock;
 enum MEM_CONTEXT
 {
-    MEM_CONTEXT_WaterAudio = 0x2f
+    MC_AUDIO_SOUND = 0x2f
 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 struct AutoMemContext
@@ -321,7 +321,7 @@ static_assert(offsetof(EmitterTable, kAllocator) == 0x18, "allocator");
 // src: PC_PDB_2019 0x1407d3920
 void BGSWaterAudio::RegisterWaterAudioEmitter(NiNode* apNode, BGSSoundDescriptorForm const* apSoundDesc)
 {
-    AutoMemContext kMemContext(MEM_CONTEXT_WaterAudio);
+    AutoMemContext kMemContext(MC_AUDIO_SOUND);
     if (apNode && apSoundDesc)
     {
         AudioRegistrationLock.Lock();

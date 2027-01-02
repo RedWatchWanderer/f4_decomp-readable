@@ -5,6 +5,7 @@
 
 #include <functional>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "enums/BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1400030d0
 
@@ -129,9 +130,6 @@ struct QuickAccountCallbackVTable;
 extern const BSPlatform::QuickAccountCallbackVTable std_Func_impl_vftable_lambda_6d435926;
 
 namespace BSPlatform {
-enum BNetResult : int {
-    BNetSuccess = 0
-};
 
 // src: reasoned layout from the account constructor, cleanup and accepted document ID
 class BSBNetAccountInfo {

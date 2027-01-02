@@ -13,6 +13,7 @@ class TESForm;
 class BGSMusicPaletteTrack : public BGSMusicTrack
 {
 public:
+    BGSMusicPaletteTrack();
     virtual ~BGSMusicPaletteTrack();
     virtual void Load(TESFile *);
     virtual void InitItem(TESForm *);

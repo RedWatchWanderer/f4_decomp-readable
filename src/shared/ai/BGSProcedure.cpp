@@ -179,7 +179,6 @@ class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t size);
 extern "C" void TESFile_NextChunk(void* self);
 
-
 struct Src {
     uint32_t unk00;
     uint32_t unk04;
@@ -494,7 +493,6 @@ public:
     struct BGSPackageDataList* pDataList;   // 0x10
 };
 
-
 class BGSProcessContext
 {
 public:
@@ -519,13 +517,10 @@ public:
     virtual IAIWorldLocation* AllocateLocation(AILocationContext& context);   // 0x08 of vtable
 };
 
-
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData
 {
 public:
 };
-
-
 
 class BGSProcedureBase : public IProcedure
 {
@@ -1469,7 +1464,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureDoneParamTypes>::BGSProce
 namespace ns_BGSProcedureDone_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureDone)
 
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1643,20 +1637,6 @@ void* CreateByName(const BSFixedString& arIdentifier)
     return result;
 }
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_IProcedureTreeExecState_256_Create
-
-// @f4 0x1406c1820  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureDone_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406c1840  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes {

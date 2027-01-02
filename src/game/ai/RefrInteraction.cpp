@@ -733,7 +733,7 @@ template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSma
   public:
     T *ptr;
 };
-enum SYNC_STATUS { SYNC_DONE, SYNC_WAITING, SYNC_FAILED };
+enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
 class RefrInteraction {
   public:
     virtual void InteractionSlot0();
@@ -798,14 +798,14 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
         TESActionData actionData(ActionInput::Normal, apActor, paction, sptarget.ptr, 0.0f);
         bool started;
         RefrInteraction *interaction;
-        SYNC_STATUS status = SYNC_FAILED;
+        SYNC_STATUS status = SYNC_FAIL;
         if (ready) {
             interaction = arspInteraction.ptr;
             status = interaction->BeginInteractionImpl(actionData, abInstant);
         }
-        if (status != SYNC_FAILED) {
+        if (status != SYNC_FAIL) {
             interaction->AssignHelper(true);
-            if (abInstant && status == SYNC_DONE)
+            if (abInstant && status == SYNC_OK)
                 interaction->BeginInteractionFinalizeImpl();
             started = true;
             TESActionData targetActionData(ActionInput::Normal, sptarget.ptr, paction, apActor, 0.0f);
@@ -1620,7 +1620,7 @@ public:
     // src: PC_PDB_2019
     enum INTERACT_METHOD
     {
-        INTERACT_METHOD_NONE = 0,
+        MOUNT = 0,
     };
 
     static void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);

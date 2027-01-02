@@ -1956,26 +1956,6 @@ bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t arpOutVoice, ui
     return target->unknown048(arpOutVoice, aMonitorChannels, aSampleRate, 0, 0xffffffff, 0, apMonitorEffect) >= 0;
 }
 
-// @f4 0x141af35b0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSAudio_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_Destroy {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAudio_DESTRUCTOR_DECLARED
-#define BSAudio_DESTRUCTOR_DECLARED
-class BSAudio {
-public:
-    virtual ~BSAudio();
-};
-#endif
-
-void BSTDerivedCreator_BSXAudio2Audio_BSAudio_Destroy(void*, BSAudio* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_Destroy
-#pragma pop_macro("BSAudio_DESTRUCTOR_DECLARED")
-
 // @f4 0x141af35d0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_DestructItems()

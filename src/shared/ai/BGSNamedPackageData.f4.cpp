@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSIntrusiveRefCounted.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1406a8150  shared/ai/BGSNamedPackageData.cpp:740
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -26,11 +27,6 @@ public:
     const void* pData;
 };
 
-enum CHUNK_ID {
-    kChunk_UNAM = 0x4d414e55,
-    kChunk_BNAM = 0x4d414e42,
-    kChunk_PNAM = 0x4d414e50
-};
 
 // A plugin file being read.  src: f4decomp_symbols.json (TESFile members)
 class TESFile {
@@ -78,17 +74,17 @@ public:
 void BGSPackageDataNameMap::Load(TESFile* apFile)
 {
     CHUNK_ID chunk = apFile->GetTESChunk();
-    while (chunk == kChunk_UNAM) {
+    while (chunk == UNAM_ID) {
         NameMapData nameData;
         apFile->GetChunkData(&nameData.ucUID, 1);
         apFile->NextChunk();
-        if (apFile->GetTESChunk() == kChunk_BNAM) {
+        if (apFile->GetTESChunk() == BNAM_ID) {
             char pmessage[260];
             apFile->GetChunkData(pmessage, sizeof(pmessage));
             apFile->NextChunk();
             nameData.strName = pmessage;
         }
-        if (apFile->GetTESChunk() == kChunk_PNAM) {
+        if (apFile->GetTESChunk() == PNAM_ID) {
             uint32_t ipublic = 0;
             apFile->GetChunkData(&ipublic, sizeof(ipublic));
             apFile->NextChunk();

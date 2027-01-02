@@ -6,7 +6,7 @@
 
 // @f4 0x141f73b70  Havok/behavior/custom/modifier/bsreversespinetwist/BSReverseSpineTwistModifier.cpp:52
 namespace ns_BSReverseSpineTwistModifier_ctor {
-enum hkbNodeType { HKB_NODE_TYPE_REVERSE_SPINE = 0x78 };
+enum hkbNodeType { HKB_NODE_TYPE_BS_REVERSE_SPINE_TWIST = 0x78 };
 
 class hkbNode : public hkReferencedObject {
 public:
@@ -60,7 +60,7 @@ public:
 };
 
 BSReverseSpineTwistModifier::BSReverseSpineTwistModifier()
-    : hkbModifier(HKB_NODE_TYPE_REVERSE_SPINE)
+    : hkbModifier(HKB_NODE_TYPE_BS_REVERSE_SPINE_TWIST)
     , m_isAdditive(true)
     , m_COMIndex(-1)
     , m_Bone0Index(-1)
@@ -86,7 +86,7 @@ namespace ns_BSReverseSpineTwistModifier_activate {
 // src: PC_PDB_2019 0x141f741a0
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class hkReferencedObject{public:static unsigned ReferenceCount(long bits){return (unsigned short)bits;}virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);PackedReferenceCount finalCount;finalCount.bits=after;if(finalCount.fields.references==0)DeleteThis();}}};
-class hkaSkeleton:public hkReferencedObject{public:void*f10;short*parents;int parentCount;unsigned unk24;void*f28;void*f30;void*referencePose;};
+class hkaSkeleton:public hkReferencedObject{public:void*m_name;short*parents;int parentCount;unsigned unk24;void*f28;void*f30;void*referencePose;};
 template<class T>class hkRefPtr{public:T*m_pntr;hkRefPtr(T*value=0):m_pntr(value){if(m_pntr)m_pntr->Add();}hkRefPtr(const hkRefPtr&other){if(other.m_pntr)other.m_pntr->Add();m_pntr=other.m_pntr;}~hkRefPtr(){if(m_pntr)m_pntr->Drop();}};
 class hkbCharacterSetup{public:void*f0;void*f8;void*m_retargetingSkeletonMappers_m_data;void*f18;hkRefPtr<hkaSkeleton>m_animationSkeleton;};class hkbCharacter{public:void*f0;void*f8;void*m_nearbyCharacters_m_data;void*f18;unsigned __int64 m_userData;void*f28;void*m_generatorOutput;void*m_name;void*m_ragdollDriver;void*m_ragdollInterface;void*m_characterControllerDriver;void*m_footIkDriver;void*m_handIkDriver;void*m_dockingDriver;void*m_aiControlDriver; hkbCharacterSetup*m_setup;};
 class hkbContext{public:hkbCharacter*m_character;};
@@ -102,7 +102,7 @@ namespace ns_BSReverseSpineTwistModifier_modify {
 // src: PC_PDB_2019 0x141f741a0
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();PackedReferenceCount count;void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
-class hkaSkeleton:public hkReferencedObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*referencePose;};
+class hkaSkeleton:public hkReferencedObject{public:void*m_name;void*f18;void*f20;void*f28;void*f30;void*referencePose;};
 template<class T>class hkRefPtr{public:T*m_pntr;hkRefPtr(T*value=0):m_pntr(value){if(m_pntr)m_pntr->Add();}hkRefPtr(const hkRefPtr&other){if(other.m_pntr)other.m_pntr->Add();m_pntr=other.m_pntr;}~hkRefPtr(){if(m_pntr)m_pntr->Drop();}};
 class hkbCharacterSetup{public:void*f0;void*f8;void*m_retargetingSkeletonMappers_m_data;void*f18;hkRefPtr<hkaSkeleton>m_animationSkeleton;};class hkbCharacter{public:void*f0;void*f8;void*m_nearbyCharacters_m_data;void*f18;unsigned __int64 m_userData;void*f28;void*m_generatorOutput;void*m_name;void*m_ragdollDriver;void*m_ragdollInterface;void*m_characterControllerDriver;void*m_footIkDriver;void*m_handIkDriver;void*m_dockingDriver;void*m_aiControlDriver; hkbCharacterSetup*m_setup;};
 class hkbContext{public:hkbCharacter*m_character;};class BSReverseSpineTwistModifier;
