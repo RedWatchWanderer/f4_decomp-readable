@@ -44,7 +44,7 @@ uint64_t * PipboyLogData_ctor(uint64_t *self,uint64_t arThrottleManager,uint64_t
   *(uint64_t *)((int64_t)self + 0xb4) = 0;
   self[0x18] = (uint64_t)(&BSTScatterTableKernel_deadbeef_BSFixedString_PipboyObject);
   ((fields::PipboyLogData *)self)->StatMap_uiLastFree = 0;
-  self[0x1a] = 0;
+  ((fields::PipboyLogData*)self)->StatMap_pTable = 0;
   return self;
 }
 

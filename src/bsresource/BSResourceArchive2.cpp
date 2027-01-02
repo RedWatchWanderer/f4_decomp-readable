@@ -7502,7 +7502,7 @@ ErrorCode BSResource_Stream_DoWaitTags(const Stream*, volatile uint32_t*, uint32
 // @f4 0x141b78720  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_Archive2 {
 struct Page { char pad00[0x500]; Page* pNext; };   // the members used here
-struct BSTObjectArena { char pad00[0x18]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
+struct BSTObjectArena { uintptr_t pCurrPos; uintptr_t pCurrPage; char pad10[0x8]; Page* pCurr; char pad20[0x8]; char* pCurrAddPos; };   // the members used here
 
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena* fields, uintptr_t* result) {
@@ -7512,8 +7512,8 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary500(const BSTObjectArena* fields, ui
         Page* next = chunk->pNext;
         pcurrPos = next ? reinterpret_cast<uintptr_t>(next) : pcurrPos;
     }
-    result[0] = pcurrPos;
-    result[1] = 0;
+    ((BSTObjectArena*)result)->pCurrPos = pcurrPos;
+    ((BSTObjectArena*)result)->pCurrPage = 0;
     return result;
 }
 }   // namespace ns_BSTObjectArena_End_Archive2

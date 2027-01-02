@@ -43,6 +43,7 @@
 #include "layout/EffectSetting_EffectSettingData.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiNode.h"
+#include "fields/ActiveEffect.h"
 
 // @f4 0x140c7ce20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1141,7 +1142,7 @@ uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReferenceEffectController* self)
 {
     const uint64_t effect = reinterpret_cast<uint64_t>(self->pEffect);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(effect + 0x84);
+    const uint32_t flags = reinterpret_cast<fields::ActiveEffect*>(effect)->uiFlags;
     if ((static_cast<uint8_t>((flags >> 12)) & 1) != 0) {
         const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(effect));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
@@ -2344,7 +2345,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
     return;
   }
   pl8 = *(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget;
-  int64_t l10 = pl8[0x60];
+  int64_t l10 = (int64_t)((Actor*)pl8)->pCurrentProcess;
   if ((pl8 != TESObjectREFR_pPlayerRefr) || ((char)((**(code_t **)(*pl8 + 0x470))(pl8)) != '\0')) {
     iFirstPerson = 0;
   }

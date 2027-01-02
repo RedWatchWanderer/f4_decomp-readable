@@ -71,6 +71,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/BGSScene.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2935,7 +2936,7 @@ struct BGSScene {
 
 void BGSScene::StartWalkAway()
 {
-    uint32_t* cursor = (uint32_t*)((char*)this + 0xcc);
+    uint32_t* cursor = &((fields::BGSScene*)this)->iCurrentActivePhase;
     uint32_t limit = PhasesA_iSize;
 
     if (*cursor >= limit)

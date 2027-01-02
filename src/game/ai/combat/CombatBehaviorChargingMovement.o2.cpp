@@ -7689,7 +7689,7 @@ uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *
         }
         v2 += (uint64_t)iindex * 0x18;
         if (v2 != nullptr) {
-            *(uint64_t *)v2 = *(uint64_t *)aValue;
+            *(uint64_t *)v2 = (uint64_t)((CombatDelegateBase*)aValue)->pObjectPtr.pPointer;
             *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
             *(uint64_t *)(v2 + 0x10) = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatDelegateBase*>(aValue)->pFunction);
         }

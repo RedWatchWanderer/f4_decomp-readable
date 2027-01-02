@@ -81,6 +81,7 @@
 #include "types/QueuedReference.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/AttachDistant3DTask.h"
 
 namespace Scaleform { class SysAllocBase; }
 
@@ -466,7 +467,7 @@ void QueuedReference_dtor(__int64 self)
     attachDistant3DTask = *(__int64*)((char*)(self) + 792);
     v1111 = (unsigned int)(1);
     if (attachDistant3DTask != (__int64)0) {
-        t26 = (__int64)&*(int*)((char*)(attachDistant3DTask) + 48);
+        t26 = (__int64)&((AttachDistant3DTask*)attachDistant3DTask)->iRefCount;
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == 0) {
             v1113 = v1111;
@@ -475,7 +476,7 @@ void QueuedReference_dtor(__int64 self)
     }
     oldCloned3D = *(__int64*)((char*)(self) + 784);
     if (oldCloned3D != (__int64)0) {
-        t33 = (__int64)&*(int*)((char*)(oldCloned3D) + 8);
+        t33 = (__int64)&((NiAVObject*)oldCloned3D)->m_uiRefCount;
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == 0) {
             ((vc3*)(oldCloned3D))->DeleteThis();

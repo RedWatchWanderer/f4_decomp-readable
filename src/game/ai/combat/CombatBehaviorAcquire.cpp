@@ -3134,7 +3134,7 @@ extern "C" {
 }
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath(CombatBehaviorStack* self) {
-    uint32_t* field_ptr = (uint32_t*)((uint8_t*)self + 0xC);
+    uint32_t* field_ptr = &((CombatBehaviorStack*)self)->uiSize;
     uint32_t val = *field_ptr;
     void* base_ptr = self->pBuffer;
     void* target_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)(val - 8));
@@ -4338,13 +4338,15 @@ uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
 uint64_t CombatAcquireObject_ctor_BSPointerHandle(uint64_t self, uint64_t ahRef, uint64_t arObject, float afRadius, uint64_t arLocation, float afAngle)
 {
-    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = *reinterpret_cast<const uint32_t*>(ahRef);
+    CombatAcquireObject* pThis = reinterpret_cast<CombatAcquireObject*>(self);
+    NiPoint3* pPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<fields::CombatAcquireObject*>(self)->hRef_iBits = *reinterpret_cast<const uint32_t*>(ahRef);
     BGSObjectInstance_ctor((self + 8), arObject);
-    *reinterpret_cast<float*>(self + 0x18) = afRadius;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arLocation);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(arLocation + 0x8);
-    *reinterpret_cast<float*>(self + 0x28) = afAngle;
+    pThis->fRadius = afRadius;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = reinterpret_cast<uint32_t&>(pPoint3->x);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = reinterpret_cast<uint32_t&>(pPoint3->y);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = reinterpret_cast<uint32_t&>(pPoint3->z);
+    pThis->fAngle = afAngle;
     return self;
 }
 }   // namespace ns_CombatAcquireObject_ctor_BSPointerHandle
@@ -6696,7 +6698,7 @@ void CombatAcquireObject_Clear(uint8_t* self)
     ((fields::CombatAcquireObject *)self)->Location_x = NiPoint3_ZERO;
     ((fields::CombatAcquireObject *)self)->Location_y = NiPoint3_ZERO_y;
     ((fields::CombatAcquireObject *)self)->Location_z = NiPoint3_ZERO_z;
-    ((uint32_t*)(self + 0x28))[0] = 0xff7fffffu;
+    ((uint32_t*)&((CombatAcquireObject*)self)->fAngle)[0] = 0xff7fffffu;
 }
 }   // namespace ns_CombatAcquireObject_Clear
 
@@ -7516,8 +7518,8 @@ public:
 template<typename T>
 void CombatBehaviorTreeNodeObjectBase<T>::ShrinkChildCount(void* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -8;
+    CombatBehaviorThread* counter = (CombatBehaviorThread*)apThread;
+    counter->Stack.uiSize += -8;
 }
 
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>::ShrinkChildCount(void* node);

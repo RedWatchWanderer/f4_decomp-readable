@@ -776,10 +776,10 @@ extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
 uint64_t * hkcdConvexCellsCollection_ctor(uint64_t *self)
 {
-  *(uint32_t *)(self + 1) = 0xffff0001;
+  ((fields::hkcdConvexCellsCollection*)self)->m_memSizeAndRefCount = 0xffff0001;
   *(uint32_t *)&((fields::hkcdConvexCellsCollection *)self)->m_storage_m_capacityAndFlags = 0x80000000;
   self[2] = 0;
-  *(uint32_t *)(self + 3) = 0;
+  ((fields::hkcdConvexCellsCollection*)self)->m_storage_m_size = 0;
   *self = reinterpret_cast<uint64_t>(hkcdConvexCellsCollection_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
   return self;

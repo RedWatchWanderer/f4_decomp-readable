@@ -3475,7 +3475,7 @@ int hkbLuaBase_hkVector4_setZero4(void* L)
     hkbLuaBase_checkNumArgs(L, 1, "hkVector4:setZero4");
     VectorResult* result = (VectorResult*)hkbLuaBase_hkVector4_check(saved, 1);
     __m128 zero = _mm_setzero_ps();
-    *(__m128*)result = zero;
+    ((hkVector4f*)result)->m_quad = zero;
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setZero4
@@ -3668,12 +3668,12 @@ void* hkbLuaBase_hkVector4_check(void*, int);
 int hkbLuaBase_hkVector4_setMul4(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkVector4:setMul4");
-    Vec4* a = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 3));
-    Vec4* b = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 2));
+    hkVector4f* a = reinterpret_cast<hkVector4f*>(hkbLuaBase_hkVector4_check(L, 3));
+    hkVector4f* b = reinterpret_cast<hkVector4f*>(hkbLuaBase_hkVector4_check(L, 2));
     Vec4* dst = reinterpret_cast<Vec4*>(hkbLuaBase_hkVector4_check(L, 1));
-    __m128 va = *(__m128*)a;
-    __m128 vb = *(__m128*)b;
-    *(__m128*)dst = _mm_mul_ps(vb, va);
+    __m128 va = a->m_quad;
+    __m128 vb = b->m_quad;
+    ((hkVector4f*)dst)->m_quad = _mm_mul_ps(vb, va);
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setMul4
@@ -3933,14 +3933,14 @@ void* hkbLuaBase_hkVector4_check(void*, int);
 int hkbLuaBase_hkVector4_setNeg3(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkVector4:setNeg3");
-    Vector4* src = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 2));
+    hkVector4f* src = reinterpret_cast<hkVector4f*>(hkbLuaBase_hkVector4_check(L, 2));
     Vector4* dst = reinterpret_cast<Vector4*>(hkbLuaBase_hkVector4_check(L, 1));
 
     __m128i sign = _mm_setzero_si128();
     sign = _mm_insert_epi16(sign, 0x8000, 1);
     sign = _mm_shuffle_epi32(sign, 0x40);
-    __m128 value = _mm_xor_ps(_mm_castsi128_ps(sign), *(__m128*)src);
-    *(__m128*)dst = value;
+    __m128 value = _mm_xor_ps(_mm_castsi128_ps(sign), src->m_quad);
+    ((hkVector4f*)dst)->m_quad = value;
 
     return 0;
 }
@@ -4269,7 +4269,7 @@ void hkbLuaBase_hkReal_push(void*, float);
 int hkbLuaBase_hkVector4_horizontalAdd3(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 1, "hkVector4:horizontalAdd3");
-    __m128 v = *(__m128*)hkbLuaBase_hkVector4_check(L, 1);
+    __m128 v = ((hkVector4f*)(hkbLuaBase_hkVector4_check(L, 1)))->m_quad;
     __m128 x1 = v;
     __m128 x0 = v;
     x1 = _mm_shuffle_ps(x1, v, 0x55);
@@ -4789,15 +4789,16 @@ int hkbLuaBase_hkVector4_setXYZ(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkVector4:setXYZ");
 
-    void* a = hkbLuaBase_hkVector4_check(L, 2);
+    hkVector4f* a = (hkVector4f*)hkbLuaBase_hkVector4_check(L, 2);
     void* b = hkbLuaBase_hkVector4_check(L, 1);
+    hkVector4f* pVector4f = (hkVector4f*)b;
 
-    __m128 va = *(__m128*)a;
-    __m128 vb = *(__m128*)b;
+    __m128 va = a->m_quad;
+    __m128 vb = pVector4f->m_quad;
 
     __m128 hi = _mm_unpackhi_ps(va, vb);
     __m128 result = _mm_shuffle_ps(va, hi, 0xC4);
-    *(__m128*)b = result;
+    pVector4f->m_quad = result;
 
     return 0;
 }
@@ -4855,10 +4856,10 @@ int hkbLuaBase::hkVector4_setReciprocal4(hkbInternal::lua_State * L)
     uint8_t *check = hkbLuaBase_hkVector4_check(a1,2);
     uint8_t *v2 = hkbLuaBase_hkVector4_check(a1,1);
     v4 = _mm_rcp_ps(reinterpret_cast<hkVector4f*>(check)->m_quad);
-    v3 = _mm_mul_ps(*(__m128 *)check, v4);
+    v3 = _mm_mul_ps(((hkVector4f*)check)->m_quad, v4);
     v3 = _mm_sub_ps(hkMath_hkSse_floatTwo, v3);
     v3 = _mm_mul_ps(v3, v4);
-    *(__m128 *)v2 = v3;
+    ((hkVector4f*)v2)->m_quad = v3;
     return 0;
 }
 }   // namespace ns_hkbLuaBase_hkVector4_setReciprocal4
@@ -6831,9 +6832,9 @@ int hkbLuaBase_hkQsTransform_setScale(void* L)
 {
     hkbLuaBase_checkNumArgs(L, 2, "hkQsTransform:setScale");
     Transform* transform = reinterpret_cast<Transform*>(hkbLuaBase_hkVector4_check(L, 2));
-    void* target = hkbLuaBase_hkQsTransform_check(L, 1);
+    hkQsTransformf* target = reinterpret_cast<hkQsTransformf*>(hkbLuaBase_hkQsTransform_check(L, 1));
 
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(target) + 0x20) =
+    reinterpret_cast<__m128&>(target->m_scale) =
         *reinterpret_cast<const __m128*>(transform->scale);
 
     return 0;

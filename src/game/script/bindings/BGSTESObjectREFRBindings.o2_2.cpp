@@ -4181,7 +4181,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType(void* apArg1, vo
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(akValue);
     return apArg1;
@@ -4197,7 +4197,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR(void* apArg1, void* a
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(akValue);
     return apArg1;

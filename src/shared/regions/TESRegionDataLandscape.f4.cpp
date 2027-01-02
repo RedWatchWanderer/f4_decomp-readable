@@ -6,6 +6,7 @@
 #include "fields/TESRegionDataLandscape.h"
 #include "types/TESRegionDataLandscape.h"
 #include "MemoryManager.h"
+#include "types/TESTexture.h"
 
 // @f4 0x14028cd30  shared/regions/TESRegionDataLandscape.cpp:36
 namespace ns_TESRegionDataLandscape_ctor_2 {
@@ -32,9 +33,9 @@ uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *aData)
     uint64_t v3 = 0;
     *(uint64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture = (this_00 != nullptr ? TESTexture_ctor(this_00) : v3);
     char *v4 = ((char *)(((BSFixedString *)((uint8_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<TESRegionDataLandscape*>(aData)->pCanopyShadowTexture) + 8)))->QString()));
-    int64_t pCanopyShadowTexture2 = *(int64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture;
+    TESTexture* pCanopyShadowTexture2 = (TESTexture*)((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture;
     MemoryContextScope ctx0(0x62);
-    BSFixedString_operator_shl((uint8_t *)(pCanopyShadowTexture2 + 8),v4);
+    BSFixedString_operator_shl((uint8_t*)&pCanopyShadowTexture2->TextureName,v4);
     return self;
 }
 }   // namespace ns_TESRegionDataLandscape_ctor_2

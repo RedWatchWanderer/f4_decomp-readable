@@ -3724,8 +3724,8 @@ struct TESForm
 
 bool TESObjectREFR_GetNeverFades(const TESForm* reference)
 {
-    const char* data = reinterpret_cast<const char*>(reference);
-    const TESForm* baseObject = *reinterpret_cast<const TESForm* const*>(data + 0xE0);
+    const TESObjectREFR* data = reinterpret_cast<const TESObjectREFR*>(reference);
+    const TESForm* baseObject = reinterpret_cast<TESForm*>(data->data.pObjectReference);
     const uint8_t light = 0x22;
     if (baseObject->cFormType == light)
         return reference->lightFlags.neverFades;
@@ -7750,7 +7750,7 @@ bool TESObjectREFR::HasActiveExtra()
 // @f4 0x1403f5f00  shared/tesforms/world/TESObjectREFR.cpp:16045
 uint32_t TESObjectREFR_GetShieldObject(uint64_t self)
 {
-    const uint64_t objectReference = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t objectReference = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(self)->data.pObjectReference);
     if (objectReference != 0) {
         const uint8_t formType = *reinterpret_cast<const uint8_t*>(objectReference + 0x1a);
         if (formType == 0x2d) {
@@ -7768,7 +7768,7 @@ uint32_t TESObjectREFR_GetShieldObject(uint64_t self)
 // @f4 0x1403f5f30  shared/tesforms/world/TESObjectREFR.cpp:16060
 uint32_t TESObjectREFR_GetPipboyObject(uint64_t self)
 {
-    const uint64_t objectReference = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t objectReference = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(self)->data.pObjectReference);
     if (objectReference != 0) {
         const uint8_t formType = *reinterpret_cast<const uint8_t*>(objectReference + 0x1a);
         if (formType == 0x2d) {
@@ -10410,7 +10410,7 @@ bool TESObjectREFR::CanBeMoved()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(*(unsigned int*)(this + 0x14)))
         return true;
 
-    int ft = *(unsigned char*)((char*)(*(void**)(this + 0xe0)) + 0x1a);
+    int ft = ((TESBoundObject*)(*(void**)(this + 0xe0)))->cFormType;
 
     switch (ft) {
     case 0x25:
@@ -11364,6 +11364,7 @@ static inline uint8_t getDynBit(NiAVObject* node) {
 void TESObjectREFR::AddLight()
 {
     TESObjectREFR* self = this;
+    layout::TESObjectREFR* pObjectREFR = (layout::TESObjectREFR*)self;
     uint32_t formFlags = self->flags10;
     uint32_t shifted5 = formFlags >> 5;
     bool bit5 = (shifted5 & 1) != 0;
@@ -11404,11 +11405,11 @@ void TESObjectREFR::AddLight()
     if (extraList == nullptr || ((TESBoundObject*)extraList)->cFormType != 0x22 || self == pPlayer)
         return;
 
-    if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)
+    if (ExtraDataList_GetLitWaterRefs(pObjectREFR->spExtraList.pPtr) != nullptr)
     {
-        if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) == nullptr)
+        if (ExtraDataList_GetLitWaterRefs(pObjectREFR->spExtraList.pPtr) == nullptr)
             return;
-        BSSimpleList_TESObjectREFR_ptr* refs = ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100));
+        BSSimpleList_TESObjectREFR_ptr* refs = ExtraDataList_GetLitWaterRefs(pObjectREFR->spExtraList.pPtr);
         if (refs->m_pkNext != nullptr)
             return;
         if (refs->m_item != nullptr)
@@ -14311,7 +14312,7 @@ uint64_t BGSInventoryList_SetItemOriginalReference(uint64_t, uint64_t);
 
 void TESObjectREFR_SetItemOriginalReference(uint64_t self, uint64_t ahOriginalRef)
 {
-    const uint64_t inventoryList = *reinterpret_cast<const uint64_t*>(self + 0xf8);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(self)->pInventoryList);
     if (inventoryList == 0) {
         return;
     }
@@ -14337,7 +14338,7 @@ extern "C" uint32_t TESObjectREFR_FindInventoryItemIndex(void* self)
 // @f4 0x1403fdf40  shared/tesforms/world/TESObjectREFR.cpp:17263
 uint64_t TESObjectREFR_GetInventoryItemAt(uint64_t self, uint64_t auiIndex)
 {
-    const uint64_t inventoryList = *reinterpret_cast<const uint64_t*>(self + 0xf8);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(self)->pInventoryList);
     if (inventoryList != 0) {
         const uint32_t size = *reinterpret_cast<const uint32_t*>(inventoryList + 0x68);
         if (!(static_cast<uint32_t>(auiIndex) >= size)) {
@@ -23945,14 +23946,14 @@ int64_t TESObjectREFR_GetSpace(int64_t self)
 
   if (value1 != 0) {
     if (((*(uint8_t *)(value1 + 0x40) & 1) != 0) ||
-       (value2 = *(int64_t *)(value1 + 200), *(int64_t *)(value1 + 200) == 0)) {
+       (value2 = (int64_t)((TESObjectCELL*)value1)->pWorldSpace, (int64_t)((TESObjectCELL*)value1)->pWorldSpace == 0)) {
       value2 = value1;
     }
     return value2;
   }
   value1 = ExtraDataList_GetPersistentCell(*(uint64_t *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
   if ((value1 != 0) && ((*(uint8_t *)(value1 + 0x40) & 1) == 0)) {
-    return *(int64_t *)(value1 + 200);
+    return (int64_t)((TESObjectCELL*)value1)->pWorldSpace;
   }
   return 0;
 }
@@ -24049,7 +24050,7 @@ uint64_t ExtraDataList_GetPersistentCell(uint64_t, uint32_t, uint32_t, uint64_t)
 uint64_t TESObjectREFR_GetSaveParentCell(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint32_t value1 = reinterpret_cast<TESObjectREFR*>(self)->iFormFlags;
-    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    const uint64_t parentCell = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(self)->pParentCell);
     if ((static_cast<uint8_t>((value1 >> 10)) & 1) != 0) {
         if (parentCell == 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x100);

@@ -50,7 +50,7 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 self)
     __int64 v_lh0;
     v1004 = self + (__int64)48;
     __int64 v1020;
-    if (*(__int64*)((char*)(v1004)) == *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC) {
+    if ((__int64)((BSFixedString*)v1004)->pData == *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC) {
         BSFixedString_operator_assign(v1004, (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
         Help_1(v1019, self, v1020, v_lh0);
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226(v1019, v1020);

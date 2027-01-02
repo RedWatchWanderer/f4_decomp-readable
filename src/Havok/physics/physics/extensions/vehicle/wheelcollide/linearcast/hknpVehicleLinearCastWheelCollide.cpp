@@ -14,6 +14,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/hknpVehicleLinearCastWheelCollide.h"
 #include "types/hknpCollisionQueryType.h"
+#include "fields/hknpWorld.h"
 
 // @f4 0x141f9be40  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -932,7 +933,7 @@ hkBool hknpVehicleLinearCastWheelCollide::castSingleWheel(const hknpVehicleInsta
   	query.m_body = body;
 
   	threadSafetyCheck.acquireReadAccess();
-  	hknpShapeTagCodec* shapeTagCodec = *(hknpShapeTagCodec**)(worldBytes + 0x638);
+  	hknpShapeTagCodec* shapeTagCodec = (hknpShapeTagCodec*)((fields::hknpWorld*)worldBytes)->m_shapeTagCodec_m_pntr;
   	threadSafetyCheck.releaseReadAccess();
 
   	shapeTagCodec->overrideInitialFilterData(SHAPE_CAST, query.m_body, wheel.m_shape, &query.m_filterData);

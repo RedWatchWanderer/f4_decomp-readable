@@ -297,10 +297,10 @@ void GetPlayerAimPos(Position* out, void* unused1)
     CameraNode* node = ref.node;
     if (node)
     {
-        float* p = (float*)out;
-        p[0] = node->x;
-        p[1] = node->y;
-        p[2] = node->z;
+        NiPoint3A* p = (NiPoint3A*)out;
+        p->x = node->x;
+        p->y = node->y;
+        p->z = node->z;
     }
     else
         out->value = pPlayer->value;
