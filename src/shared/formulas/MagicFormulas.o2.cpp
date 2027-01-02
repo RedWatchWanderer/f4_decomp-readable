@@ -1,4 +1,5 @@
 // The formulas of spells, enchantments and potions, shared/formulas/MagicFormulas.cpp in the original source (src: PDB 1.10.155).
+#define AUTOMEMCONTEXT_SPECIAL_MEMBERS
 #define BSREADWRITELOCK_SPECIAL_MEMBERS
 #define SUBGRAPHIDENTIFIER_SPECIAL_MEMBERS
 #include "f4_common.h"

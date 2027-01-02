@@ -18,6 +18,7 @@ class NiTexture;
 class BSAnimationDBData;
 class BSShaderData;
 class LipSynchAnim;
+class BGSTerrainVisibilityData;
 template<class T> class NiPointer;
 
 // The kinds of files, and what an entry of each database holds
@@ -27,6 +28,8 @@ namespace BSStaticTriShapeDB { struct DBTraits; struct CpuBuffer; }
 namespace BSMaterialDB { struct DBTraits; }
 namespace BSTextureDB { struct DBTraits; }
 namespace LipSynchAnimDB { struct DBTraits; }
+namespace BGSTerrainVisibilityDataDB { struct DBTraits; }
+namespace BSPrecomputedVisibility { class CellVisibilityData; namespace BSVisDB { struct DBTraits; } }
 
 namespace BSResource {
 class Location;
@@ -64,6 +67,8 @@ template <> struct DataOf<BSStaticTriShapeDB::DBTraits> { typedef BSStaticTriSha
 template <> struct DataOf<BSMaterialDB::DBTraits> { typedef BSShaderData* Type; enum { RequestCount = 8192 }; };
 template <> struct DataOf<BSTextureDB::DBTraits> { typedef NiPointer<NiTexture> Type; enum { RequestCount = 1024 }; };
 template <> struct DataOf<LipSynchAnimDB::DBTraits> { typedef LipSynchAnim* Type; enum { RequestCount = 64 }; };
+template <> struct DataOf<BGSTerrainVisibilityDataDB::DBTraits> { typedef BGSTerrainVisibilityData* Type; enum { RequestCount = 64 }; };
+template <> struct DataOf<BSPrecomputedVisibility::BSVisDB::DBTraits> { typedef BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> Type; enum { RequestCount = 64 }; };
 
 // Loads the requested files in the order of their priority. The requests that wait form a tree, sorted by their keys.
 template <class HandleT, unsigned int N> struct StreamerTraits;

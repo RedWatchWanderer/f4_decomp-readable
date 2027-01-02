@@ -10,6 +10,15 @@
 template<class T0> struct BSTSingletonSDMOpStaticBuffer
 {
     static void Destroy(T0* apObject) { apObject->~T0(); }      // the object stands in a static buffer: only its destructor runs
+#if defined(BSTSINGLETONSDM_SPECIAL_MEMBERS)
+    // opt-in, needs <new> and the class of the object
+    static void* QBuffer()
+    {
+        __declspec(align(16)) static char cBuffer[sizeof(T0)];
+        return cBuffer;
+    }
+    static T0* Create() { return new (QBuffer()) T0; }
+#endif
 };
 
 template<class T0, class T1> struct BSTSDMTraits
@@ -32,6 +41,14 @@ template<class T0, class T1> struct BSTSingletonSDMBase<BSTSDMTraits<T0, T1> > :
     }
 
     static T0& QInstance() { return *QInstancePtr(); }   // src: PC_PDB_2019, like QInstancePtr
+#if defined(BSTSINGLETONSDM_SPECIAL_MEMBERS)
+    // makes the one object unless it is there
+    static void InitSDM()
+    {
+        if (!QInstancePtr())
+            QInstancePtr() = T1::Create();
+    }
+#endif
 
 private:
     static T0*& QInstancePtr()

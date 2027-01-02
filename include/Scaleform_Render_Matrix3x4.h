@@ -1,7 +1,6 @@
 // Scaleform::Render::Matrix3x4: a transformation in space, three rows of four (Render_Matrix3x4.h).
 // src: PDB 1.10.155 (the members and those methods that the source calls)
 #pragma once
-#include <string.h>
 #include "f4_common.h"
 
 namespace Scaleform { namespace Render {
@@ -24,7 +23,12 @@ public:
         this->M[1][1] = 1;
         this->M[2][2] = 1;
     }
-    void Clear() { memset(this, 0, sizeof(*this)); }
+    void Clear()
+    {
+        for (unsigned int i = 0; i < 3; ++i)
+            for (unsigned int j = 0; j < 4; ++j)
+                this->M[i][j] = 0;
+    }
 };
 
 template <class T> Matrix3x4<T> Matrix3x4<T>::Identity;

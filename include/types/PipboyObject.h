@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "BSTHashMap.h"
 #include "BSTSet.h"
 
