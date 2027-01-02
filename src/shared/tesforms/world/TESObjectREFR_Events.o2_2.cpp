@@ -27,8 +27,6 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "NewOverloads.h"
-#include "BSTSmartPointer.h"
-#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140446e00  bscore/bstevent.h:126
 struct TESExitFurnitureEvent;
@@ -1893,14 +1891,26 @@ void TESTriggerLeaveEvent_dtor(TESTriggerLeaveEvent* p) {
 }   // namespace ns_TESTriggerLeaveEvent_dtor
 
 // @f4 0x14044f400  bssystem/BSTSmartPointer.h:175
-struct IEventCallback : public BSIntrusiveRefCounted
-{
-    virtual ~IEventCallback();
+// A counted pointer.  src: modding community (BSTSmartPointer)
+struct RefPtr {
+    RefObject* pPtr;
+
+    RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other);
 };
 
-template const BSTSmartPointer<IEventCallback, BSTSmartPointerIntrusiveRefCount>&
-    BSTSmartPointer<IEventCallback, BSTSmartPointerIntrusiveRefCount>::operator=(IEventCallback*);
-
+// Takes a reference to the new object and releases the old one.
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other)
+{
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
+        if (other)
+            _InterlockedIncrement(&other->refCount);
+        pPtr = other;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
+    }
+    return this;
+}
 
 // @f4 0x140450ee0
 namespace ns_REFREventCallbacks_IEventCallback_scalar_deleting_dtor {

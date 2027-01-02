@@ -178602,7 +178602,7 @@
 },
 {
 "address":"0x14044f400",
-"symbol":"??4?$BSTSmartPointer@UIEventCallback@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUIEventCallback@@@Z",
+"symbol":"?BSTSmartPointer_operator_assign_REFREventCallbacks@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
 "size":59
 },
 {

@@ -7,8 +7,6 @@
 #include <cstdint>
 #include "types/PathingRequestFlee.h"
 #include "NewOverloads.h"
-#include "BSTSmartPointer.h"
-#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1407891d0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:42
 namespace ns_NavMeshSearchFlee_ctor {
@@ -222,14 +220,37 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
 
 // @f4 0x140789ef0  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted : public BSIntrusiveRefCounted {
+struct RefCounted {
     virtual ~RefCounted();
+    long uiRefCount;  // 08
 };
 
-template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
-    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
-        const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&);
+// NiPointer / BSTSmartPointer.
+struct SmartPointer {
+    RefCounted* pPtr;
 
+    SmartPointer* BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other);
+};
+
+// operator=: take a reference to the other pointer's object and release the old one.
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other)
+{
+    RefCounted* newObject = other.pPtr;
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
+    {
+        if (newObject != NULL)
+        {
+            _InterlockedIncrement(&newObject->uiRefCount);
+        }
+        pPtr = newObject;
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+        {
+            delete ptmp;
+        }
+    }
+    return this;
+}
 
 // @f4 0x140789f40
 namespace ns_NavMeshSearchFlee_scalar_deleting_dtor {

@@ -39,8 +39,6 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "NewOverloads.h"
-#include "BSTSmartPointer.h"
-#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406ea100  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1554,17 +1552,20 @@ int BGSProcedureOrbit_lambda_627ec0b8_operator_call(TypeMatcher* matcher, Form**
 }   // namespace ns_BGSProcedureOrbit_lambda_627ec0b8_operator_call
 
 // @f4 0x1406eb800  bssystem/BSTSmartPointer.h:224
-struct RefCounted : public BSIntrusiveRefCounted
+struct RefCounted
 {
 	virtual ~RefCounted();
+	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingRequestFlyOrbit(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
-	if (ptmp && !ptmp->DecRef())
+	if (pNew)
+		_InterlockedIncrement(&pNew->uiRefCount);
+	*apThis = pNew;
+	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;
 }

@@ -177027,12 +177027,12 @@
 },
 {
 "address":"0x1406d1360",
-"symbol":"??4?$BSTSmartPointer@URefCounted@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
+"symbol":"?BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort@SmartPointer@@QEAAPEAU1@AEBU1@@Z",
 "size":62
 },
 {
 "address":"0x1406d13a0",
-"symbol":"??4?$BSTSmartPointer@UPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUPathingRequest@@@Z",
+"symbol":"?BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
 "size":59
 },
 {

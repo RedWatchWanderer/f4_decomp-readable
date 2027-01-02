@@ -123226,8 +123226,7 @@
 "sImpactParticleWoodDefault_uValue_str":"0x143727b90",
 "sSplashParticles_uValue_str":"0x14372b550",
 "tes":"0x145aa4288",
-"uGridsToLoad_uValue_str":"0x1436d9b50",
-"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESIdleManager@ns_TES_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VTESIdleManager@ns_TES_KillSDM@@@@@@@@2PEAVTESIdleManager@ns_TES_KillSDM@@EA":"0x1458d0aa0"
+"uGridsToLoad_uValue_str":"0x1436d9b50"
 }
 },
 {

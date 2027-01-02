@@ -48,8 +48,6 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "NewOverloads.h"
-#include "BSTSmartPointer.h"
-#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2207,24 +2205,59 @@ BGSProcedureEscort::BGSProcedureEscort()
 
 // @f4 0x1406d1360  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted : public BSIntrusiveRefCounted {
+struct RefCounted {
     virtual ~RefCounted();
+    long refCount;  // 08
 };
 
-template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
-    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
-        const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&);
+// NiPointer / BSTSmartPointer.
+struct SmartPointer {
+    RefCounted* pPtr;
 
+    SmartPointer* BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& other);
+};
+
+// operator=: take a reference to the other pointer's object and release the old one.
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort(const SmartPointer& other)
+{
+    RefCounted* newObject = other.pPtr;
+    RefCounted* ptmp = pPtr;
+    if (newObject != ptmp)
+    {
+        if (newObject != NULL)
+        {
+            _InterlockedIncrement(&newObject->refCount);
+        }
+        pPtr = newObject;
+        if (ptmp != NULL && _InterlockedDecrement(&ptmp->refCount) == 0)
+        {
+            delete ptmp;
+        }
+    }
+    return this;
+}
 
 // @f4 0x1406d13a0  bssystem/BSTSmartPointer.h:175
-struct PathingRequest : public BSIntrusiveRefCounted
-{
-    virtual ~PathingRequest();
+// A counted pointer.  src: modding community (BSTSmartPointer)
+struct RefPtr {
+    RefObject* pPtr;
+
+    RefPtr* BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* other);
 };
 
-template const BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>&
-    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(PathingRequest*);
-
+// Takes a reference to the new object and releases the old one.
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(RefObject* other)
+{
+    RefObject* ptmp = pPtr;
+    if (other != ptmp) {
+        if (other)
+            _InterlockedIncrement(&other->refCount);
+        pPtr = other;
+        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
+            delete ptmp;
+    }
+    return this;
+}
 
 // @f4 0x1406d1450
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEscort {
