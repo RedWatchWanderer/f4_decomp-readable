@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -40,6 +41,7 @@
 #include "types/PlayerRegionState.h"
 #include "types/ShadowSceneNode.h"
 #include "types/HUDSubtitleDisplayEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140d36e50  game/misc/Main.cpp:10141
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -584,7 +586,7 @@ void Main::Shutdown() {
     void* pFileFinder = FileFinder_pFinder;
     if (pFileFinder) {
         FileFinder_dtor(pFileFinder);
-        MemoryManager::Instance().Deallocate(pFileFinder, false);
+        operator delete(pFileFinder);
     }
     if (BSTSingletonSDMBase_pinstanceS_FOCollisionListener) {
         BSTSingletonSDMBase_pinstanceS_FOCollisionListener->~VBase();
@@ -1772,16 +1774,6 @@ public:
 	explicit TESPageCache(unsigned int auiSize);
 	~TESPageCache();
 
-	static void* operator new(size_t auiSize)
-	{
-		return MemoryManager::Instance().Allocate(auiSize, 0, false);
-	}
-
-	static void operator delete(void* apMemory)
-	{
-		MemoryManager::Instance().Deallocate(apMemory, false);
-	}
-
 	BSFile::PageCache* spCache;   // 0x0 (held through a reference-counting smart pointer: its constructor 0x14012d650
 	                                  // stores it and increments the count)
 };
@@ -1917,7 +1909,6 @@ extern Main* appMain;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern unsigned int uESMPageCacheMaxPageCount_uValue_str;
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern MovementNavmeshBoundsManager* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 extern NiNode* BSParticleSystemManager_spInstance;
@@ -2016,10 +2007,7 @@ void Main::PerformGameReset()
 		BreakableFXManager::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->ClearData();
 		EffectSettingCollection::Reset();
-		if (BSTSingletonSDMBase_pinstanceS_GameVM) {
-			BSTSingletonSDMBase_pinstanceS_GameVM->~GameVM();
-			BSTSingletonSDMBase_pinstanceS_GameVM = 0;
-		}
+		BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(true);
 		BSSystemFileStreamer::UncacheAll(true);
 		TESPageCache* pCache = appMain->pPageCache;
@@ -2030,14 +2018,8 @@ void Main::PerformGameReset()
 		if (uESMPageCacheMaxPageCount_uValue_str != 0) {
 			appMain->pPageCache = new TESPageCache(uESMPageCacheMaxPageCount_uValue_str);
 		}
-		if (BSTSingletonSDMBase_pinstanceS_DynamicNavmesh) {
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->~DynamicNavmesh();
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = 0;
-		}
-		if (BSTSingletonSDMBase_pinstanceS_Calendar) {
-			BSTSingletonSDMBase_pinstanceS_Calendar->~Calendar();
-			BSTSingletonSDMBase_pinstanceS_Calendar = 0;
-		}
+		BSTSingletonSDM<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+		BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisableWaterSystem(true, true);
 		BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager->RemoveAllPendingOperations();
 		BSParticleSystemManager_spInstance->DetachAllChildren();

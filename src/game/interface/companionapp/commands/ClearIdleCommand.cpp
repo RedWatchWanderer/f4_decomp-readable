@@ -1,7 +1,7 @@
 // Functions of game/interface/companionapp/commands/ClearIdleCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ClearIdleCommand.h"
 
 // @f4 0x1409f7cb0  game/interface/companionapp/commands/ClearIdleCommand.cpp:29
@@ -38,7 +38,7 @@ void ClearIdleCommand_DoExecute(ClearIdleCommand* apThis)
 	{
 	BSIdleInputWatcher_ResetInputTime(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher);
 	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -54,7 +54,7 @@ void PipboyCommand_dtor(PipboyCommand* command);
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 PipboyCommand* ClearIdleCommand_scalar_deleting_dtor(PipboyCommand* command, uint32_t deleteFlags)

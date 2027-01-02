@@ -15,7 +15,7 @@ extern "C" void NiLight_CopyMembers(void* self, void* other);
 
 struct Object {
     uint8_t unk00[0x170];
-    uint32_t unk170;
+    uint32_t m_kWorldDir_x;
     uint32_t unk174;
     uint32_t unk178;
 };
@@ -23,7 +23,7 @@ struct Object {
 extern "C" void NiDirectionalLight_CopyMembers(Object* self, Object* pDest)
 {
     NiLight_CopyMembers(self, pDest);
-    pDest->unk170 = self->unk170;
+    pDest->m_kWorldDir_x = self->m_kWorldDir_x;
     pDest->unk174 = self->unk174;
     pDest->unk178 = self->unk178;
 }

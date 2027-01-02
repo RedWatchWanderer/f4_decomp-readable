@@ -17,9 +17,6 @@ typedef unsigned long       UInt32;
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -131,7 +128,7 @@ public:
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -161,9 +158,6 @@ class RefCountVImpl : public RefCountImplCore
 public:
     virtual void      AddRef();
     virtual void      Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -574,9 +568,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;

@@ -50,6 +50,9 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -281,13 +284,7 @@ void BSProceduralLightningController::LoadBinary(NiStream& arStream)
 namespace ns_BSProceduralLightningController_LinkObject {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiObject
-{
-public:
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;     // 0x08
-};
+class NiObject : public NiRefObject {};
 
 class NiStream
 {
@@ -363,7 +360,7 @@ public:
 class BSProceduralLightningController : public NiTimeController
 {
 public:
-    NiObject* spShaderProperty;     // 0x120
+    NiPointer<NiObject> spShaderProperty;     // 0x120
 
     virtual void LinkObject(NiStream& arStream);
 };
@@ -374,15 +371,7 @@ void BSProceduralLightningController::LinkObject(NiStream& arStream)
     for (unsigned short i = 0; i < 9; ++i)
         SetInterpolator(arStream.GetObjectFromLinkID(), i);
     NiObject* spNew = arStream.GetObjectFromLinkID();
-    NiObject* old = spShaderProperty;
-    if (old != spNew)
-    {
-        if (spNew)
-            _InterlockedIncrement(&spNew->m_uiRefCount);
-        spShaderProperty = spNew;
-        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spShaderProperty = spNew;
 }
 }   // namespace ns_BSProceduralLightningController_LinkObject
 
@@ -904,7 +893,7 @@ void* BSProceduralLightningController_CreateBlendInterpolator(const BSProcedural
                     return NiBlendFloatInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
             }
         } else {
-            void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+            void* memory = operator new(0x50);
             if (memory)
                 return NiBlendBoolInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
         }
@@ -1467,10 +1456,6 @@ public:
     BSProceduralLightningTasklet(void* first, void* second) throw();
     virtual ~BSProceduralLightningTasklet();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -1801,75 +1786,22 @@ void Instance::BSProceduralGeometry_Lightning_Instance_dtor()
 }   // namespace ns_BSProceduralGeometry_Lightning_Instance_dtor
 
 // @f4 0x141cf6d20  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSDynamicTriShape>& NiPointer<BSDynamicTriShape>::operator=(const NiPointer<BSDynamicTriShape>&);
+
 
 // @f4 0x141cf6d60  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSDynamicTriShape>& NiPointer<BSDynamicTriShape>::operator=(BSDynamicTriShape*);
 
-struct NiPointer_BSDynamicTriShape {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSDynamicTriShape* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(NiPointer_BSDynamicTriShape* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2
 
 // @f4 0x141cf6da0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningController(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiShadeProperty_operator_assign {
+// Only the counted base of the class matters here.
+class NiShadeProperty : public NiRefObject {};
+}   // namespace ns_NiPointer_NiShadeProperty_operator_assign
+template NiPointer<ns_NiPointer_NiShadeProperty_operator_assign::NiShadeProperty>&
+    NiPointer<ns_NiPointer_NiShadeProperty_operator_assign::NiShadeProperty>::operator=(
+        const NiPointer<ns_NiPointer_NiShadeProperty_operator_assign::NiShadeProperty>&);
+
 
 // @f4 0x141cf6e60
 namespace ns_BSProceduralLightningController_scalar_deleting_dtor {
@@ -1880,7 +1812,7 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
     BSProceduralLightningController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1895,7 +1827,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
     BSProceduralLightningTasklet_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1912,7 +1844,7 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTaskJobber_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

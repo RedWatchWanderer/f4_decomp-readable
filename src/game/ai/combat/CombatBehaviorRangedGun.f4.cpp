@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "BSHandleRefObject.h"
@@ -2046,7 +2046,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* 
 	condition.m_argument = *arChance;
 
 	AttackerFunctionRandomConditionalNode* node =
-		static_cast<AttackerFunctionRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(AttackerFunctionRandomConditionalNode), 0, false));
+		static_cast<AttackerFunctionRandomConditionalNode*>(operator new(sizeof(AttackerFunctionRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -2216,7 +2216,7 @@ BufferPosition CommandBuffer::CombatBehaviorStack_Allocate_CombatBehaviorGunRelo
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: RTTI; its default constructor is CombatBehaviorTreeNode_ctor.

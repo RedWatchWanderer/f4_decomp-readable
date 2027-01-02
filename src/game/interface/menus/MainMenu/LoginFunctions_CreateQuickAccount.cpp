@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 
@@ -7,10 +7,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // src: PC_PDB_2019
 namespace Scaleform {
@@ -91,7 +87,7 @@ public:
     {
         CharT* data = pString;
         if (data) {
-            MemoryManager::Instance().Deallocate(data, false);
+            operator delete[](data);
             pString = nullptr;
         }
     }

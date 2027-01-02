@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include <type_traits>
 #include "TESForm.h"
@@ -580,14 +580,14 @@ void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(lambda_b87a6658* self,EquippedItem* arEquippedItem)
 
 {
-  uint32_t bGSEquipIndex;
+  uint32_t castingSource;
 
-  const lambda_83504d80* value1 = self->arFunctor;
-  int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)value1->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
-  if (currentWeaponEnchantment == *(int64_t *)value1->penchantment) {
-    Actor_SetCurrentWeaponEnchantment(*(uint64_t *)value1->ptargetActor,(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
-    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)value1->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
-    Actor_SetSelectedSpell(*(uint64_t *)value1->ptargetActor,(uint64_t)(bGSEquipIndex),(uint64_t)(0));
+  const lambda_83504d80* functor = self->arFunctor;
+  int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+  if (currentWeaponEnchantment == *(int64_t *)functor->penchantment) {
+    Actor_SetCurrentWeaponEnchantment(*(uint64_t *)functor->ptargetActor,(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+    castingSource = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
+    Actor_SetSelectedSpell(*(uint64_t *)functor->ptargetActor,(uint64_t)(castingSource),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
@@ -644,15 +644,15 @@ extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
 
 int EnhanceWeaponEffect_lambda_56082231_operator_call(lambda_56082231* self,layout::EquippedItem* arEquippedItem)
 {
-  const lambda_af7db0ed* value1;
+  const lambda_af7db0ed* functor;
   int64_t currentWeaponEnchantment;
 
   if (static_cast<char>(arEquippedItem->Item.pObject->cFormType) == *(char *)self->aeFormType) {
-    value1 = self->arFunctor->arFunctor;
-    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)value1->pcasterActor, (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
-    *value1->ballEnchanted = currentWeaponEnchantment != 0;
-    *(uint8_t *)value1->bfound = 1;
-    return *(char *)value1->ballEnchanted != '\0';
+    functor = self->arFunctor->arFunctor;
+    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)functor->pcasterActor, (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
+    *functor->ballEnchanted = currentWeaponEnchantment != 0;
+    *(uint8_t *)functor->bfound = 1;
+    return *(char *)functor->ballEnchanted != '\0';
   }
   return true;
 }
@@ -1349,7 +1349,7 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
     this->BSTEventSink::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1371,7 +1371,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1796,15 +1796,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
-{
-    uint8_t pad0[0x40];
-    void* m40;
-    uint8_t pad48[0x70];
-    void* mb8;
-    uint8_t padc0[0x60];
-    void* m120;
-};
+struct Object;
 
 struct ActorInventoryEvent
 {
@@ -2057,17 +2049,17 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
             if (1 == uiequipMask)
             {
                 ActorValue* result7 = BSTSingletonImplicit_ActorValue_QInstance();
-                void* value12 = result7->pWEAPON_SPEED_MULT;
+                void* wEAPON_SPEED_MULT = result7->pWEAPON_SPEED_MULT;
                 pSecondaryActorValue = 0;
-                pWhichActorValue = value12;
+                pWhichActorValue = wEAPON_SPEED_MULT;
                 return true;
             }
             ActorValue* result8 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value14 = (&result8->pLEFT_WEAPON_SPEED_MULT)[0];
             ActorValue* result9 = BSTSingletonImplicit_ActorValue_QInstance();
-            void* value16 = result9->pWEAPON_SPEED_MULT;
+            void* wEAPON_SPEED_MULT2 = result9->pWEAPON_SPEED_MULT;
             pSecondaryActorValue = value14;
-            (&pWhichActorValue)[0] = value16;
+            (&pWhichActorValue)[0] = wEAPON_SPEED_MULT2;
             return true;
         }
     }

@@ -1,10 +1,13 @@
 // Functions of shared/pathfinding/pathing/PathingDoor in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <cstdint>
 #include "shared/FactoryMapEntry.h"
@@ -30,6 +33,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1407779a0  shared/pathfinding/pathing/PathingDoor.cpp:54
 namespace ns_PathingDoor_dtor {
@@ -1113,20 +1117,17 @@ bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_PathingDoor_lambda_781539b9_helper_func_cdecl
 
 // @f4 0x140778c90  bssystem/BSTSmartPointer.h:224
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1406,7 +1407,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1424,7 +1425,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1444,7 +1445,7 @@ struct BSTDerivedCreator_PathingDoor {
 BSTDerivedCreator_PathingDoor *BSTDerivedCreator_PathingDoor_BSPathingDoor_scalar_deleting_dtor(BSTDerivedCreator_PathingDoor *thisPtr, char shouldDelete) {
     thisPtr->vtable = &IBSTCreator_BSPathingDoor_vftable;
     if (shouldDelete & 1) {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -1458,7 +1459,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingDoor(OwnedObject* objec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1480,7 +1481,7 @@ IBSTCreator<BSPathingDoor>* IBSTCreator_BSPathingDoor_ScalarDeletingDestructor(I
 {
     creator->IBSTCreator<BSPathingDoor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1496,7 +1497,7 @@ void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1522,11 +1523,6 @@ class PathingDoor : public BSPathingDoor
 {
 public:
 	virtual ~PathingDoor() throw() {}
-
-	static void operator delete(void* memory)
-	{
-		MemoryManager::Instance().Deallocate(memory, false);
-	}
 
 	void* PathingDoor_scalar_deleting_dtor(uint32_t flags);
 

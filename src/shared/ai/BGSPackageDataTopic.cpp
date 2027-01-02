@@ -10,7 +10,7 @@
 #include "shared/IPackageData.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IBSTCreator.h"
 #include "types/BGSTopicSubtypeUnion.h"
 #include "types/BGSPackageDataTopic.h"
@@ -578,7 +578,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataTopic_BSTCreateFact
 {
     object->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -602,7 +602,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataT
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -625,7 +625,7 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataTopic_ScalarDeletingD
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -662,7 +662,7 @@ void* BGSPackageDataTopic_scalar_deleting_dtor(BGSPackageDataTopic* self, uint32
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -712,7 +712,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1406b2cd0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 

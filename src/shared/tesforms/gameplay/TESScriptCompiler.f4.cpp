@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "SCRIPT_PARAMETER.h"
 #include "TESForm.h"
@@ -22,7 +23,7 @@ struct BSStringT_char_1 {
     ~BSStringT_char_1() {
         char *p = pString;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete[](p);
         }
     }
 };

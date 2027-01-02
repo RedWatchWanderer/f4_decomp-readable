@@ -29,14 +29,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
-}
-namespace Scaleform {
 template<class T, int StaticSize, int SID=Stat_Default_Mem> class ArrayStaticBuffPOD
 {
 public:
@@ -149,10 +141,7 @@ void CubicToQuadratic(float x1, float y1, float x2, float y2,
         SubdivideCubicToQuads(c.x1, c.y1, c.x2, c.y2, c.x3, c.y3, c.x4, c.y4, path);
     }
 }
-struct QuadCoord
-{
-    float cx, cy, ax, ay;
-};
+struct QuadCoord;
 class QuadCurvePath
 {
     enum { StaticBuff = 32 };

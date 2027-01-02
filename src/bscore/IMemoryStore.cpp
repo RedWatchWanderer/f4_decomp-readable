@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -91,7 +92,7 @@ void* ScalarDeletingDestructor(IMemoryStore* object, unsigned int flags)
 {
     object->IMemoryStore::~IMemoryStore();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -111,7 +112,7 @@ void* ScalarDeletingDestructor(IMemoryStoreBase* object, unsigned int flags)
 {
     object->IMemoryStoreBase::~IMemoryStoreBase();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

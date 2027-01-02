@@ -3022,21 +3022,7 @@ void std_Func_impl_Do_call_SetPapyrusVarFunctor(void* rcx, void* _V0)
 }   // namespace ns_std_Func_impl_Do_call_SetPapyrusVarFunctor
 
 // @f4 0x140553230  VC/functional:514
-namespace ns_std_Func_class_Empty_TESScriptFunctions_Console {
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_TESScriptFunctions_Console();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_TESScriptFunctions_Console()
-{
-    return _Impl == 0;
-}
-}   // namespace ns_std_Func_class_Empty_TESScriptFunctions_Console
+template bool std::_Func_class<void,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x140553240  VC/xrefwrap:321
 namespace ns_std_Callable_base_bool_cdecl_BSScrapArray_BSScript_Variable_0_Get {
@@ -5047,169 +5033,29 @@ void* std_Func_impl_Target_type_SetPapyrusVarFunctor()
 }
 
 // @f4 0x140554510  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSContainer_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSContainer_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSContainer_uint
+template void std::_Func_class<enum BSContainer::ForEachResult,unsigned int,float,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140554540  VC/functional:515
-namespace ns_std_Func_class_Tidy_Interface3D {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_Interface3D(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace Interface3D {
+    class Renderer;
 }
-}   // namespace ns_std_Func_class_Tidy_Interface3D
+template void std::_Func_class<void,Interface3D::Renderer *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140554570  VC/functional:516
-namespace ns_std_Func_class_Tidy_char {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_char(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_char
+template void std::_Func_class<void,char const *,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1405545a0  VC/functional:514
-namespace ns_std_Func_class_Tidy_TESScriptFunctions_Console {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_TESScriptFunctions_Console(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_TESScriptFunctions_Console
+template void std::_Func_class<void,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1405545d0  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSScrapArray {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScrapArray(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+template<class T0> class BSScrapArray;
+namespace BSScript {
+    class Variable;
 }
-}   // namespace ns_std_Func_class_Tidy_BSScrapArray
+template void std::_Func_class<bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1405546b0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_Callable_fun {

@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401a8830  shared/misc/BGSInventoryItem.cpp:1102
 class TESBoundObject : public TESForm {};
@@ -62,8 +63,7 @@ int GetInventoryValue(TESBoundObject* apBaseObj, const ExtraDataList& arExtra)
 {
     EnchantmentItem* pitemenc = TESEnchantableForm::GetFormEnchanting(apBaseObj, &arExtra);
     float fitemHealth = arExtra.GetHealthPerc();
-    if (fitemHealth < 1.0f)
-        fitemHealth = 1.0f;
+    fitemHealth = BSMAX(1.0f, fitemHealth);
     float fitemValue = GamePlayFormulas::CalculateItemValue(static_cast<float>(TESValueForm::GetFormValue(apBaseObj, arExtra.GetInstanceData())), fitemHealth);
     if (fitemValue > 0.0f && fitemValue < 1.0f)
         fitemValue = ceilf(fitemValue);

@@ -1411,7 +1411,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
   uint64_t *value3;
   int64_t *listeners_m_data;
   uint64_t value6;
-  int64_t value7;
+  int64_t i;
   int64_t value8;
   uint64_t *value9;
   int index;
@@ -1435,7 +1435,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       *(int *)(value5 + 0x1c) = reqBytes / 8;
     }
     value2 = pHkbCharacterSkinInfo->m_deformableSkins_m_size;
-    value7 = (int64_t)value2;
+    i = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x10);
     *(int *)(value5 + 0x18) = value2;
     value8 = pHkbCharacterSkinInfo->m_deformableSkins_m_data;
@@ -1443,9 +1443,9 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       value9 = value3;
       do {
         *value9 = *(uint64_t *)((value8 - (int64_t)value3) + (int64_t)value9);
-        --value7;
+        --i;
         ++value9;
-      } while (value7 != 0);
+      } while (i != 0);
     }
     value1 = *(uint32_t *)(value5 + 0x2c);
     if ((int)(value1 & 0x3fffffff) < pHkbCharacterSkinInfo->m_rigidSkins_m_size) {
@@ -1919,13 +1919,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2537,11 +2530,7 @@ template void hkArrayBase<ns_hkArrayBase_hkbBehaviorClientListener_pushBack::hkb
 // @f4 0x141f48860  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_pushBack {
 // src: PC_PDB_2019 0x141f48860
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 
 class hkbBehaviorGraph : public hkReferencedObject
@@ -2734,14 +2723,6 @@ void hkArrayBase::clear() {
 // @f4 0x141f48ac0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBehaviorClientListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f48ac0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

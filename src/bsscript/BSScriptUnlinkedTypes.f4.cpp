@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -125,12 +126,6 @@ InstructionStream::~InstructionStream()
 
 // @f4 0x14278b4e0  bsscript/BSScriptUnlinkedTypes.cpp:742
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf {
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PDB 1.10.155 (enumeration, the enumerator the code passes)
 enum MEM_CONTEXT
 {
@@ -620,7 +615,7 @@ namespace BSScript
             unsigned int uiJumpTargetBitCount = functor.GetNumJumpBits();
             unsigned int uiNumInstructionBits = functor.GetNumInstructionBits();
             unsigned int uiBufferSize = ((uiNumInstructionBits + 31) >> 5) << 2;
-            void* pkBuffer = MemoryManager::Instance().Allocate(uiBufferSize, 0, false);
+            void* pkBuffer = ourMalloc(uiBufferSize);
             memset(pkBuffer, 0, uiBufferSize);
 
             BSBitWriter writer(pkBuffer, 0);
@@ -853,8 +848,6 @@ public:
 
     virtual ~IFunction() {}
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     long DecRef() { return _InterlockedDecrement(&iRefCount); }
@@ -2597,11 +2590,6 @@ struct ScrapArrayU32
 
 struct FunctionDebugInfo
 {
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     int eFunctionType;
     BSFixedString sObjectName;
     BSFixedString sStateName;

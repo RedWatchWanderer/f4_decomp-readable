@@ -537,11 +537,7 @@ namespace AS3 {
 namespace InstanceTraits {
 class Traits;
 }
-class VM
-{
-public:
-    InstanceTraits::Traits* GetITraitsDomain() const;
-};
+class VM;
 }
 }
 }
@@ -1402,12 +1398,7 @@ namespace Scaleform
 
             namespace InstanceTraits
             {
-                // src: PDB 1.10.155 (class)
-                class Traits
-                {
-                public:
-                    unsigned char unknown000[0xc8];
-                };
+                class Traits;
             }
 
             namespace ClassTraits
@@ -2140,10 +2131,7 @@ struct StringDataPtr
     unsigned __int64 m_length;
 };
 
-struct Namespace
-{
-    char m_padding[0x10];
-};
+struct Namespace;
 
 struct TraitsManager
 {
@@ -2964,7 +2952,7 @@ extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void* Scaleform_GFx_StateBag_GetLogState(void* bag, void** out);
 
 struct RefCountVImpl { void Release() { Scaleform_RefCountImpl_Release(this); } };
-struct LogState { void* data; };
+struct LogState;
 
 struct StateBag {
     void* GetLogState(RefCountVImpl** out) { return Scaleform_GFx_StateBag_GetLogState(this, (void**)out); }
@@ -3474,10 +3462,7 @@ namespace ns_Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType {
 namespace Scaleform {
 namespace GFx {
 
-class ASString {
-public:
-    void* pNode;
-};
+class ASString;
 
 class MouseState {
 public:
@@ -3820,13 +3805,49 @@ ASString CTraits::GetName() const
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_GetName
 
 // @f4 0x1420a8d30  Scaleform/gfx/as3/abc/AS3_Abc_ConstPool.h:538
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Abc
+{
+struct Multiname
+{
+    char pad0[0x8];
+    long NameIndex; // +0x8
+};
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Abc
+{
+struct ConstPool
+{
+    char pad0[0x40];
+    int64_t ConstStr_Data_Data; // +0x40
+};
+}
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint64_t);
 
 uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *argument2,int64_t argument3)
 {
   uint8_t buffer18 [16];
 
-  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(*(int64_t *)(argument3 + 0x40) + (uint64_t)*(uint32_t *)(argument1 + 8) * 8, (uint64_t)(buffer18));
+  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(reinterpret_cast<Scaleform::GFx::AS3::Abc::ConstPool*>(argument3)->ConstStr_Data_Data + (uint64_t)reinterpret_cast<uint32_t&>(reinterpret_cast<Scaleform::GFx::AS3::Abc::Multiname*>(argument1)->NameIndex) * 8, (uint64_t)(buffer18));
   *argument2 = (*(uint64_t *)&buffer18[0]);
   argument2[1] = *(uint64_t *)&buffer18[8];
   return argument2;
@@ -3862,9 +3883,27 @@ void* Object::GetName(void* apArg2)
 }   // namespace ns_Scaleform_GFx_AS3_Object_GetName
 
 // @f4 0x1420a8d90  Scaleform/gfx/as3/as3_instance.cpp:326
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace InstanceTraits
+{
+struct RTraits
+{
+    char pad0[0xD0];
+    int64_t Name; // +0xD0
+};
+}
+}
+}
+}
+
 int64_t * Scaleform_GFx_AS3_InstanceTraits_RTraits_GetName(int64_t argument1,int64_t *argument2)
 {
-  int64_t value2 = *(int64_t *)(argument1 + 0xd0);
+  int64_t value2 = reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::RTraits*>(argument1)->Name;
   *argument2 = value2;
   int *value1 = (int *)(value2 + 0x18);
   ++*value1;
@@ -4729,21 +4768,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value)
-                {
-                    return GetTraits().GetSlotValueUnsafe(value, AbsoluteIndex(ind, GetTraits()), this);
-                }
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x1420a92b0 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source
@@ -8001,19 +8026,6 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value);
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
-
             // src: PDB 1.10.155 (class, the static member GetSlotCTraits; the class has no layout here)
             class Tracer
             {
@@ -8666,21 +8678,7 @@ namespace Scaleform
             {
             }
 
-            // src: PDB 1.10.155 (class, base, member pTraits, GetTraits, GetSlotValueUnsafe); the members after it are gaps
-            class Object : public GASRefCountBase
-            {
-            public:
-                Traits& GetTraits() const { return *pTraits; }
-
-                CheckResult GetSlotValueUnsafe(SlotIndex ind, Value& value)
-                {
-                    return GetTraits().GetSlotValueUnsafe(value, AbsoluteIndex(ind, GetTraits()), this);
-                }
-
-
-                SPtr<Traits> pTraits;
-                unsigned char unknown030[0x10];
-            };
+            class Object;
 
             // src: PC_PDB_2019 0x1420ad240 (function name, parameter names)
             // written after the Scaleform GFx 4.3 source

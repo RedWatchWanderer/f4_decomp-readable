@@ -12,6 +12,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmesh.h"
+#include "types/NavMesh.h"
 
 // @f4 0x14073e4e0  shared/pathfinding/navmesh/NavMesh.cpp:3063
 
@@ -149,15 +150,6 @@ extern float BSNavmeshTriangle_fMinHeightS;
 
 
 
-class NavMesh
-{
-public:
-    unsigned short AddNewTriangle(unsigned short ausVert1, unsigned short ausVert2, unsigned short ausVert3); // src: PC_PDB_2019 0x140741ab0
-
-    unsigned char pad00[0x28];
-    BSNavmesh navmesh;
-};
-
 unsigned short NavMesh::AddNewTriangle(unsigned short ausVert1, unsigned short ausVert2, unsigned short ausVert3)
 {
     BSNavmeshTriangle tri;
@@ -171,8 +163,8 @@ unsigned short NavMesh::AddNewTriangle(unsigned short ausVert1, unsigned short a
     tri.TriangleFlags = 0;
     tri.ucTraversalFlags = 0;
 
-    NiPoint3 kEdge1 = static_cast<BSNavmeshVertex*>(navmesh.Vertices.data)[ausVert2].Location - static_cast<BSNavmeshVertex*>(navmesh.Vertices.data)[ausVert1].Location;
-    NiPoint3 kEdge2 = static_cast<BSNavmeshVertex*>(navmesh.Vertices.data)[ausVert3].Location - static_cast<BSNavmeshVertex*>(navmesh.Vertices.data)[ausVert1].Location;
+    NiPoint3 kEdge1 = static_cast<BSNavmeshVertex*>(Vertices.data)[ausVert2].Location - static_cast<BSNavmeshVertex*>(Vertices.data)[ausVert1].Location;
+    NiPoint3 kEdge2 = static_cast<BSNavmeshVertex*>(Vertices.data)[ausVert3].Location - static_cast<BSNavmeshVertex*>(Vertices.data)[ausVert1].Location;
     NiPoint3 kNormal(kEdge1.y * kEdge2.z - kEdge1.z * kEdge2.y, kEdge1.z * kEdge2.x - kEdge1.x * kEdge2.z, kEdge1.x * (&kEdge2.y)[0] - kEdge1.y * kEdge2.x);
     float fLength = kNormal.Length();
     if (fLength > 0.000001f && (1.0f / fLength) * kNormal.z < 0.0f)
@@ -186,7 +178,7 @@ unsigned short NavMesh::AddNewTriangle(unsigned short ausVert1, unsigned short a
         tri.Vertices[2] = ausVert3;
     }
     tri.Vertices[0] = ausVert1;
-    return navmesh.AddTriangle(tri);
+    return AddTriangle(tri);
 }
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

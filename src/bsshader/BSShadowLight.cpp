@@ -16,6 +16,7 @@
 #include "types/BSShadowLight.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c9200  bsshader/BSShadowLight.cpp:60
 namespace ns_BSShadowLight_ctor {
@@ -808,7 +809,7 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

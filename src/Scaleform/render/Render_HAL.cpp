@@ -1021,6 +1021,21 @@ Scaleform_Render_PrimitiveFill* Scaleform_Render_PrimitiveFill_ctor(Scaleform_Re
 
 // @f4 0x142330e00  Scaleform/render/Render_Primitive.h:525
 namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL {
+namespace Scaleform
+{
+namespace Render
+{
+struct PrimitiveFillData
+{
+    char pad0[0x8];
+    uint16_t FillModes; // +0x8
+    char padA[0x6];
+    uint64_t Textures_0; // +0x10
+    uint64_t Textures_1; // +0x18
+};
+}
+}
+
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
@@ -1037,28 +1052,29 @@ struct PrimitiveFillData {
 
 uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const PrimitiveFillData* src)
 {
+    Scaleform::Render::PrimitiveFillData* pPrimitiveFillData = reinterpret_cast<Scaleform::Render::PrimitiveFillData*>(self);
     *reinterpret_cast<uint32_t*>(self) = src->Type;
     *reinterpret_cast<uint32_t*>(self + 0x4) = src->SolidColor;
-    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    pPrimitiveFillData->FillModes = static_cast<uint16_t>(0);
+    pPrimitiveFillData->Textures_0 = static_cast<uint64_t>(0);
+    pPrimitiveFillData->Textures_1 = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = src->pFormat;
     *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(src->field8));
     *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(src->field9));
     if (src->field10 != 0) {
         Scaleform_RefCountImpl_AddRef(src->field10);
     }
-    const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value761 != 0) {
-        Scaleform_RefCountImpl_Release(value761);
+    const uint64_t textures = pPrimitiveFillData->Textures_0;
+    if (textures != 0) {
+        Scaleform_RefCountImpl_Release(textures);
     }
     *reinterpret_cast<uint64_t*>(self + 0x10) = src->field10;
     if (src->field18 != 0) {
         Scaleform_RefCountImpl_AddRef(src->field18);
     }
-    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value1121 != 0) {
-        Scaleform_RefCountImpl_Release(value1121);
+    const uint64_t textures2 = pPrimitiveFillData->Textures_1;
+    if (textures2 != 0) {
+        Scaleform_RefCountImpl_Release(textures2);
     }
     *reinterpret_cast<uint64_t*>(self + 0x18) = src->field18;
     return self;
@@ -4155,26 +4171,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -5317,18 +5314,6 @@ struct AllocatorLH
     }
 };
 
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
-};
-
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
 struct ArrayConstPolicy
 {
@@ -5842,7 +5827,7 @@ namespace ns_Scaleform_Render_Matrix4x4_float_Scaling {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
 struct Cls {
-    float f00;
+    float M_0_0;
     uint8_t unk04[0x10];
     float f14;
     uint8_t unk18[0x10];
@@ -5854,7 +5839,7 @@ struct Cls {
 extern "C" Cls* Scaleform_Render_Matrix4x4_float_Scaling(Cls* self, float sX, float sY, float sZ)
 {
     memset_2(self, 0, 0x40);
-    self->f00 = sX;
+    self->M_0_0 = sX;
     self->f14 = sY;
     self->f28 = sZ;
     self->f3c = 1.0f;
@@ -5907,23 +5892,14 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -6369,14 +6345,11 @@ enum StatGroup
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -6933,17 +6906,17 @@ void HAL::applyBlendMode(BlendMode mode, bool sourceAc, bool forceAc)
 struct Scaleform_Render_HAL_applyBlendModeEnable_Struct {
     void* vtable;
     uint8_t unk08[0x21E];
-    uint8_t unk226;
+    uint8_t QueueProcessor_PrepareItemBufferBytes_62;
 };
 
 extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t value)
 {
-    if (self->unk226 != value) {
+    if (self->QueueProcessor_PrepareItemBufferBytes_62 != value) {
         void** vtable = *reinterpret_cast<void***>(self);
         typedef void (*VFunc)(Scaleform_Render_HAL_applyBlendModeEnable_Struct*);
         VFunc func = reinterpret_cast<VFunc>(vtable[0x158 / 8]);
         func(self);
-        self->unk226 = value;
+        self->QueueProcessor_PrepareItemBufferBytes_62 = value;
     }
 }
 

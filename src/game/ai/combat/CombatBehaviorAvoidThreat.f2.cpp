@@ -42,6 +42,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BSNavmesh.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410e0360  game/ai/combat/CombatBehaviorAvoidThreat.cpp:198
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {
@@ -1489,11 +1490,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
     float fCost = CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::CalculateCost(
         parentNode, arNode, arLink, sqrtf((dy * dy + dx * dx) + dz * dz));
 
-    if (fCost > fCombatPathingAddNodeMaxCost_uValue_str) {
-        fCost = fCombatPathingAddNodeMaxCost_uValue_str;
-    } else if (0.0f > fCost) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
 
     float fParentCost = apParentNode->fCost;
     unsigned int navmeshID = arNode.pNavMesh->QNavmeshID();
@@ -1599,11 +1596,7 @@ extern "C" Node* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat
     SearchSelf* pSelf = (SearchSelf*)self;
     float cost = pSelf->policy.CalculateCost(apParentNode->NodeData, arNode,
         arLink, fDistance);
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str) {
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    } else if (0.0f > cost) {
-        cost = 0.0f;
-    }
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float parentCost = apParentNode->fCost;
     unsigned int status = arNode.pTri->QNavmeshID();
     unsigned int key = arNode.triId | (status << 16);

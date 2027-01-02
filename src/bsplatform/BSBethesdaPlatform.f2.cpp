@@ -4,6 +4,7 @@
 #include <map>
 #include <windows.h>
 #include "shared/DynamicMemoryManagementPol.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142576940  bsplatform/BSBethesdaPlatform.cpp:3625
 
@@ -59,11 +60,7 @@ class BSModsManager;
 class BSCreationClubManager;
 class BSCoreServicesManager;
 
-class BSTerminatedCallback
-{
-public:
-    virtual void UnknownVirtual0();
-};
+class BSTerminatedCallback;
 
 enum EnvironmentType { ENV_UNKNOWN };
 
@@ -155,10 +152,7 @@ float BSBethesdaPlatform::GetRequestProgress(unsigned __int64 auiRequestId) cons
         std::map<unsigned __int64, BSAsyncRequestBase*>::const_iterator it = AsyncRequests.find(auiRequestId);
         if (it != AsyncRequests.end() && it->second) {
             fcurrentProgress = bnet_AsyncOperationProxy_GetProgress(&it->second->kProgress) * 100.0f;
-            if (fcurrentProgress > 100.0f)
-                fcurrentProgress = 100.0f;
-            else if (fcurrentProgress < 0.0f)
-                fcurrentProgress = 0.0f;
+            BSClamp(fcurrentProgress, 0.0f, 100.0f);
         }
     }
     return fcurrentProgress;

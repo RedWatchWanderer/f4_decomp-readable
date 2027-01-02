@@ -909,10 +909,7 @@ public:
     };
 };
 
-class Vector3 {
-public:
-    float x, y, z;
-};
+class Vector3;
 
 class MappedTome {
 public:
@@ -1413,10 +1410,7 @@ void Umbra_QueryContext_dtor(Umbra::QueryContext* context);
 namespace Umbra {
 struct QueryState {};
 
-class Vector3 {
-public:
-    float x, y, z;
-};
+class Vector3;
 
 class StackAlloc {
 public:

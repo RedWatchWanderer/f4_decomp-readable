@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <utility>
 #include "shared/BSTArrayIteratorBase.h"
@@ -1327,7 +1328,7 @@ void LOSEventHandler::RegisterForDetectLOSEventsImpl(FuncObject* apObject,
     if (bfound)
         return;
 
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* memory = operator new(0x30);
     FuncObject* created = memory ? GameScript_Internal_LOSDetectionEventData_ctor(memory, apObject, aViewer, aTarget, aeType) : 0;
     LocalRef localRef(created);
 
@@ -1368,7 +1369,7 @@ void BSFixedString_dtor(void* string);
 
 inline void* AllocateGameMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -2225,7 +2226,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

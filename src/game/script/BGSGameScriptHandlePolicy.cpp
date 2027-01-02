@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <memory>
 #include <stddef.h>
@@ -59,6 +60,8 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/BGSBaseAlias.h"
+#include "types/BGSInventoryItem.h"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -112,15 +115,6 @@ bool BGSGameScriptHandlePolicy_lambda_4b841932_operator_call(void* context, Entr
 // @f4 0x1412e1d60  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void UpdateFromExternalAlias();          // 0x30
-};
 
 // Closes the given object when present; the owning cell is untouched.
 int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseAlias* apAlias)
@@ -135,15 +129,6 @@ int BGSGameScriptHandlePolicy_lambda_4d1c0899_operator_call(void* self, BGSBaseA
 // @f4 0x1412e1d90  shared/tesforms/character/BGSBaseAlias.h:166
 namespace ns_BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct BGSBaseAlias {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void UpdateFromExternalAlias();          // 0x30
-};
 
 // Closes the object when it exists; always reports success.
 int BGSGameScriptHandlePolicy_lambda_4d1c0899_helper_func_cdecl(BGSBaseAlias* apAlias)
@@ -828,7 +813,7 @@ public:
     ~BSTSmartPointer() {
         T* pHeld = pPtr;
         if (pHeld && pHeld->DecRef() == 0) {
-            MemoryManager::Instance().Deallocate(pHeld, false);
+            operator delete(pHeld);
         }
     }
 
@@ -1784,11 +1769,6 @@ struct Object {
     void* pCurrentObj;   // +0x08
 };
 
-// The source argument whose first pointer is stored.  src: PDB 1.10.155 (name)
-struct BGSInventoryItem {
-    void* pObject;   // +0x00
-};
-
 extern "C" void BGSInventoryItem_ForEachExtraList_GameScript_FindBaseObjVisitor(BGSInventoryItem* arg, Object* self);
 
 // Stores the argument's pointer and reports whether the object's own is clear.
@@ -2111,11 +2091,6 @@ struct BGSInventoryItem {
 struct VisitState {
     void* pFoundRef;
     int eResult;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    void* pObj;
 };
 
 void BGSInventoryItem_ForEachExtraList_GameScript_FindRefrObjVisitor(BGSInventoryItem* cursor, VisitState* state);
@@ -2661,8 +2636,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rVisitor(rScratchItem);
@@ -2702,7 +2677,6 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* spStackData;
@@ -2711,11 +2685,6 @@ struct BGSInventoryItem {
 struct FindRefrObjVisitor {
     uint64_t pFoundRef;
     int32_t eResult;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    TESBoundObject* pObj;
 };
 
 struct Context {
@@ -2981,7 +2950,7 @@ struct EntryTable
 
 inline void FreeEntries(BSTScatterTableEntry_unsigned___int64_bool* entries)
 {
-    MemoryManager::Instance().Deallocate(entries, false);
+    ourFree(entries);
 }
 
 void BSTScatterTableBase_KillTable_MergeHandlePromoteFunctor(EntryTable* table, EntryOwner* aFunctor, bool abFreeMemory)
@@ -3040,19 +3009,19 @@ namespace ns_GameScript_FindActiveEffectFunctor_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t GameScript_FindActiveEffectFunctor_operator_call(char* arg0, char* arspEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(arspEffect);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
+    if (activeEffect != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
-        uint16_t value3 = *reinterpret_cast<uint16_t*>((value1 + 0x8C));
+        uint16_t value3 = *reinterpret_cast<uint16_t*>((activeEffect + 0x8C));
         if (value3 == value2) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-            if (value1 != value4) {
-                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
-                if (value4 != 0) {
-                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+            char* effect = *reinterpret_cast<char**>((arg0 + 0x8));
+            if (activeEffect != effect) {
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((activeEffect + 0x8)));
+                *reinterpret_cast<char**>((arg0 + 0x8)) = activeEffect;
+                if (effect != 0) {
+                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((effect + 0x8)));
                     if (interlockedDecrement == 0) {
-                        (*reinterpret_cast<void (***)(char*, uint32_t, char*)>(value4))[0](value4, 1, value1);
+                        (*reinterpret_cast<void (***)(char*, uint32_t, char*)>(effect))[0](effect, 1, activeEffect);
                     }
                 }
             }
@@ -3446,7 +3415,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedO
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3455,7 +3424,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptHandlePolicy(OwnedO
 // @f4 0x1412e7370
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_uint64_bool(void** self, uint32_t flags) {
@@ -3476,7 +3445,7 @@ void* GameScript_BaseHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int a
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3491,7 +3460,7 @@ void* GameScript_DataFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3506,7 +3475,7 @@ void* BSScript_IHandleReaderWriter_scalar_deleting_dtor(void* apArg1, int apArg2
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3521,7 +3490,7 @@ void* GameScript_SaveFileHandleReaderWriter_scalar_deleting_dtor(void* apArg1, i
     BSScript_IHandleReaderWriter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

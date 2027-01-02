@@ -16,6 +16,7 @@
 #include "AITimeStamp.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
@@ -906,8 +907,6 @@ public:
     BGSSaveGameBuffer* pBuffer;
 };
 
-
-class CombatAimController {};
 
 class CombatBehaviorAvoidThreatBase
 {
@@ -1889,7 +1888,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -2051,7 +2050,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1410eba60
 CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(SharedPath), 0, false);
+    void* storage = operator new(sizeof(SharedPath));
     return new (storage) SharedPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat
@@ -2114,7 +2113,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1410ebaf0
 CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(SharedPath), 0, false);
+    void* storage = operator new(sizeof(SharedPath));
     return new (storage) SharedPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorAvoidThreat
@@ -2275,7 +2274,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public NiRefObject {};
 class CombatThreat : public NiRefObject {};
 
 class CombatThreatMap {
@@ -2284,7 +2282,6 @@ public:
 };
 
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
-class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -2646,15 +2643,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

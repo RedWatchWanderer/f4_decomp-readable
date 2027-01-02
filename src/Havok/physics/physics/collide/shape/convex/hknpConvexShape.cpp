@@ -1007,17 +1007,13 @@ void hknpConvexShape::buildMassProperties(const MassConfig& massConfig, hkDiagon
 
 // @f4 0x141651250  Havok/physics/physics/collide/shape/convex/hknpConvexShape.cpp:80
 namespace ns_hknpConvexShape_buildSurfaceGeometry {
-struct BuildConfig {
-    unsigned int m_enum;
-};
+struct BuildConfig;
 
 struct Geometry {
     unsigned int version;
 };
 
-struct hknpConvexShape {
-    unsigned int unused;
-};
+class hknpConvexShape;
 
 extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const hknpConvexShape* shape,
                          unsigned int version, unsigned int extra, int sentinel);
@@ -1363,13 +1359,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

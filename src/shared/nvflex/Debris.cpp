@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <xutility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSSpinLock.h"
 #include <stdexcept>
@@ -33,6 +34,9 @@
 #include "enums/BSVisit.h"
 #include "enums/NVFlex_DebrisType.h"
 #include "BSTArray.inl"
+#include <fstream>
+#include <ios>
+#include <memory>
 
 // @f4 0x14025dfc0  shared/nvflex/Debris.cpp:29
 int NVFlex_StringToDebrisType(const char* material)
@@ -405,7 +409,7 @@ void NVFlex_UnloadDebris(DebrisTemplate* t)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
             value3 = value2;
         }
-        MemoryManager::Instance().Deallocate(t, false);
+        operator delete(t);
     }
 }
 }   // namespace ns_NVFlex_UnloadDebris
@@ -702,7 +706,7 @@ namespace ns_std_Allocate_char_Debris {
 template <class Element>
 Element* AllocateElements(size_t count)
 {
-    return static_cast<Element*>(MemoryManager::Instance().Allocate(count * sizeof(Element), 0, false));
+    return static_cast<Element*>(operator new(count * sizeof(Element)));
 }
 
 template <class Element>
@@ -937,26 +941,7 @@ uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t self, uint64_
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_ctor
 
 // @f4 0x140260b90  VC/xstring:791
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris {
-struct std_basic_string_char {
-    union { char buf[16]; char* ptr; };
-    uint64_t _Mysize;
-    uint64_t _Myres;
-};
-
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
-
-std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris(std_basic_string_char* self, const char* _Ptr)
-{
-    self->_Myres = 15;
-    self->_Mysize = 0;
-    self->buf[0] = 0;
-    uint64_t n;
-    if (!*_Ptr) n = 0; else n = strlen(_Ptr);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(self, _Ptr, n);
-    return self;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris
+template std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const char *);
 
 // @f4 0x140260bf0  VC/xstring:805
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris {
@@ -1551,7 +1536,7 @@ void* BSTArray_scalar_deleting_dtor_NVFlex(BSTArray_NVFlex_DebrisTemplate_ptr* o
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1583,10 +1568,6 @@ struct std_basic_filebuf_char
     char pad3[7];      // 0x89..0x8f
     void* _Myfile;     // 0x90
     ~std_basic_filebuf_char() {}
-    void operator delete(void* p)
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 };
 
 void* std_basic_filebuf_char_std_char_traits_char_scalar_deleting_dtor(void* p, unsigned int flags)
@@ -1651,7 +1632,7 @@ void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object,
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1672,7 +1653,7 @@ _Iostream_error_category* std_Iostream_error_category_scalar_deleting_dtor(_Iost
     category->vtable = std_error_category_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(category, false);
+        operator delete(category);
     }
     return category;
 }
@@ -1689,7 +1670,7 @@ void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1972,45 +1953,7 @@ __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
 }
 
 // @f4 0x140261db0  VC/xstring:2174
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign {
-namespace std
-{
-    struct char_traits_char;
-    template<class _Ty>
-    struct allocator;
-}
-
-namespace std
-{
-    template<class _Elem, class _Traits, class _Alloc>
-    class basic_string
-    {
-    public:
-        void _Chassign(unsigned __int64 _Off, unsigned __int64 _Count, char _Ch);
-    };
-}
-
-extern "C" void* memset(void*, int, size_t);
-
-// src: PC_PDB_2019 0x140261db0
-void std::basic_string<char, std::char_traits_char, std::allocator<char> >::_Chassign(unsigned __int64 _Off, unsigned __int64 _Count, char _Ch)
-{
-    unsigned __int64 off = _Off;
-    if (_Count == 1)
-    {
-        char* data = reinterpret_cast<char*>(this);
-        if (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<uint8_t*>(this) + 0x18) >= 0x10)
-            data = *reinterpret_cast<char**>(this);
-        data[off] = _Ch;
-        return;
-    }
-
-    char* data = reinterpret_cast<char*>(this);
-    if (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<uint8_t*>(this) + 0x18) >= 0x10)
-        data = *reinterpret_cast<char**>(this);
-    memset(data + off, static_cast<int>(static_cast<signed char>(_Ch)), _Count);
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign
+template void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Chassign(unsigned __int64, unsigned __int64, char);
 
 // @f4 0x1402621d0  VC/xstring:2223
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Grow {
@@ -2236,20 +2179,7 @@ void std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_Set_bac
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Set_back
 
 // @f4 0x140262450  VC/fstream:361
-namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock {
-struct std_basic_filebuf_char
-{
-    uint8_t unknown000[0x90];
-    FILE* _Myfile;
-};
-
-void std_basic_filebuf_char_std_char_traits_char_Unlock(std_basic_filebuf_char* object)
-{
-    FILE* file = object->_Myfile;
-    if (file != nullptr)
-        _unlock_file(file);
-}
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock
+template void std::basic_filebuf<char,std::char_traits<char> >::_Unlock(void);
 
 // @f4 0x140262470  VC/xstring:2270
 // src: the executable passes "string too long" to the Visual C++ runtime.
@@ -2266,69 +2196,10 @@ void ReportInvalidStringPosition()
 }
 
 // @f4 0x1402624b0  VC/xmemory0:875
-namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris {
-namespace std
-{
-    __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
-
-    template <class T>
-    struct allocator
-    {
-    };
-
-    template <class Allocator>
-    struct _Wrap_alloc;
-
-    template <>
-    struct _Wrap_alloc<allocator<char> > : allocator<char>
-    {
-        char* allocate(size_t _Count);
-    };
-}
-
-// src: PC_PDB_2019 0x1402624b0
-char* std::_Wrap_alloc<std::allocator<char> >::allocate(size_t _Count)
-{
-    char* result = 0;
-    if (_Count != 0)
-    {
-        if (_Count <= (size_t)-1)
-        {
-            result = (char*)MemoryManager::Instance().Allocate(_Count, 0, false);
-        }
-        if (!result)
-            std::_Xbad_alloc();
-    }
-    return result;
-}
-}   // namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris
+template char *std::_Wrap_alloc<std::allocator<char> >::allocate(unsigned __int64);
 
 // @f4 0x140262510  VC/xmemory0:590
-namespace ns_std_allocator_char_allocate_Debris {
-namespace std {
-    __declspec(noreturn) void __declspec(dllimport) _Xbad_alloc(void);
-
-    template <class T>
-    class allocator {
-    public:
-        T* allocate(unsigned __int64 count);
-    };
-}
-
-// src: PC_PDB_2019 0x140262510
-char* std::allocator<char>::allocate(unsigned __int64 _Count)
-{
-    char* block = 0;
-    if (_Count != 0) {
-        if (_Count <= (unsigned __int64)-1) {
-            block = static_cast<char*>(MemoryManager::Instance().Allocate(_Count, 0, false));
-        }
-        if (block == 0)
-            std::_Xbad_alloc();
-    }
-    return block;
-}
-}   // namespace ns_std_allocator_char_allocate_Debris
+template char *std::allocator<char>::allocate(unsigned __int64);
 
 // @f4 0x140262570  VC/xstring:1066
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris {
@@ -2383,94 +2254,7 @@ String& String::Append(size_t _Count, char _Ch)
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris
 
 // @f4 0x140262900  VC/xstring:1148
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2 {
-struct std_basic_string_char
-{
-    union
-    {
-        char buffer[16];
-        char* allocation;
-    };
-    size_t _Mysize;
-    size_t _Myres;
-
-    char* Data()
-    {
-        return sizeof(buffer) <= _Myres ? std::addressof(*allocation) : buffer;
-    }
-
-    void EndAt(size_t count)
-    {
-        _Mysize = count;
-        char* destination;
-        if (_Myres >= sizeof(buffer))
-        {
-            destination = allocation;
-        }
-        else
-        {
-            destination = buffer;
-        }
-        destination[count] = char();
-    }
-
-    void Fill(size_t offset, size_t count, char value)
-    {
-        if (count == 1)
-        {
-            std::char_traits<char>::assign(*(Data() + offset), value);
-        }
-        else
-        {
-            char* destination;
-            if (_Myres >= sizeof(buffer))
-            {
-                destination = allocation;
-            }
-            else
-            {
-                destination = buffer;
-            }
-            std::char_traits<char>::assign(destination + offset, count, value);
-        }
-    }
-
-    bool Grow(size_t count);
-};
-
-void std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(std_basic_string_char* string, size_t requestedCapacity, size_t oldLength);
-
-__forceinline bool std_basic_string_char::Grow(size_t count)
-{
-    if (count > SIZE_MAX - 1)
-    {
-        std::_Xlength_error("string too long");
-    }
-    if (_Myres < count)
-    {
-        std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(this, count, _Mysize);
-    }
-    else if (count == 0)
-    {
-        std::char_traits<char>::assign(Data()[_Mysize = count], char());
-    }
-    return 0 < count;
-}
-
-std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(std_basic_string_char* string, size_t _Count, char _Ch)
-{
-    if (_Count == SIZE_MAX)
-    {
-        std::_Xlength_error("string too long");
-    }
-    if (string->Grow(_Count))
-    {
-        string->Fill(0, _Count, _Ch);
-        string->EndAt(_Count);
-    }
-    return string;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2
+template std::basic_string<char,std::char_traits<char>,std::allocator<char> > &std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(unsigned __int64, char);
 
 // @f4 0x140262a00  VC/iosfwd:558
 // src: fills count characters with one value and returns the destination.
@@ -2582,29 +2366,7 @@ std::string& EraseStringSuffix(std::string& text, std::string::size_type _Off)
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_erase_Debris_2
 
 // @f4 0x140262cf0  VC/fstream:597
-namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue {
-std::codecvt_base* std_use_facet_std_codecvt_char_char_int(const std::locale& locale);
-
-struct std_basic_filebuf_char {
-    uint8_t unknown000[0x78];
-    std::codecvt_base* _Pcvt;
-};
-
-struct InitAccess : std::basic_streambuf<char> {
-    using std::basic_streambuf<char>::_Init;
-};
-
-void std_basic_filebuf_char_std_char_traits_char_imbue(std_basic_filebuf_char* object, const std::locale& _Loc)
-{
-    std::codecvt_base* facet = std_use_facet_std_codecvt_char_char_int(_Loc);
-    if (facet->always_noconv())
-        object->_Pcvt = 0;
-    else {
-        object->_Pcvt = facet;
-        ((InitAccess*)object)->_Init();
-    }
-}
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue
+template void std::basic_filebuf<char,std::char_traits<char> >::imbue(const std::locale &);
 
 // @f4 0x140262da0  VC/system_error:590
 namespace ns_std_Generic_error_category_message {
@@ -2640,7 +2402,6 @@ std_basic_string_char* _Generic_error_category::message(std_basic_string_char* o
 
 // @f4 0x140262ea0  VC/system_error:585
 namespace ns_std_Generic_error_category_name {
-namespace std { class error_category; }
 
 // src: MSVC generic error category RTTI, name virtual slot and returned literal.
 const char* GetGenericErrorCategoryName(const std::error_category*)
@@ -2651,7 +2412,6 @@ const char* GetGenericErrorCategoryName(const std::error_category*)
 
 // @f4 0x140262eb0  VC/system_error:606
 namespace ns_std_Iostream_error_category_name {
-namespace std { class error_category; }
 
 // src: MSVC iostream error category RTTI, name virtual slot and returned literal.
 const char* GetIostreamErrorCategoryName(const std::error_category*)
@@ -2881,27 +2641,7 @@ std::basic_filebuf<char, std::char_traits<char> >::setbuf(char* _Buffer, __int64
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_setbuf
 
 // @f4 0x1402636c0  VC/fstream:590
-namespace ns_std_basic_filebuf_char_std_char_traits_char_sync {
-// The file stream buffer of the C++ runtime, as far as this function uses it.
-struct std_basic_filebuf_char
-{
-    virtual void unk00();
-    virtual void _Lock();
-    virtual void _Unlock();
-    virtual int  overflow(int character); // slot 3
-
-    int std_basic_filebuf_char_std_char_traits_char_sync();
-
-    uint8_t unk08[0x88];
-    FILE*   _Myfile; // 0x90
-};
-
-// sync: flushes the put area and the C stream; -1 only when the C stream fails to flush.
-int std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_sync()
-{
-    return (_Myfile == NULL || overflow(EOF) == EOF || 0 <= fflush(_Myfile)) ? 0 : -1;
-}
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_sync
+template int std::basic_filebuf<char,std::char_traits<char> >::sync(void);
 
 // @f4 0x140263a50  VC/fstream:455
 namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow {

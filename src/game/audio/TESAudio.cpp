@@ -2,11 +2,15 @@
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "enums/BSEventNotifyControl.h"
 #include "BSSoundHandle.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
@@ -96,6 +100,8 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuModeCounterChangedEvent;
@@ -344,7 +350,7 @@ void TESAudio_CategorizeVoice(TESForm* arSpeaker, BSSoundHandle* arVoiceHandle, 
             BSSoundHandle_SetSoundCategory(arVoiceHandle, NonHighlightSpeech, 1000);
         }
     }
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     ListEntry* entry;
     if (mem) {
         entry = TESAudio_VoiceCategoryMgmt_SpeechEntry_ctor(mem, arSpeaker, arVoiceHandle->text, apScene, apTopic, apOutputModel);
@@ -975,7 +981,7 @@ struct BGSReverbParameters {
 
 struct Holder {
     uint8_t unk0[0x78];
-    BGSReverbParameters* m_78;
+    BGSReverbParameters* pReverbType;
 };
 
 extern "C" {
@@ -990,7 +996,7 @@ uint32_t __fastcall TESAudio_QCurrentReverbClass() {
     BGSReverbParameters* p = pReverbOverride;
     if (!p) {
         Holder* h = pCurrentSpace;
-        if (!h || (p = h->m_78) == nullptr) {
+        if (!h || (p = h->pReverbType) == nullptr) {
             p = BGSAudio_QDefaultReverb();
         }
     }
@@ -1762,7 +1768,7 @@ void TESAudio_Revert() {
                     void* p = e->ptr;
                     if (p) {
                         BSSoundHandle_FadeOutAndRelease(p, 300);
-                        MemoryManager::Instance().Deallocate(p, false);
+                        operator delete(p);
                     }
                     e->flag = 0;
                 }
@@ -1839,16 +1845,6 @@ struct TESDataHandler
     void* pObjectList;
     FormPointerArray pFormArrayA[159];
 };
-
-class BSISoundCategory
-{
-public:
-    virtual ~BSISoundCategory();
-    virtual bool Matches(const BSISoundCategory* apOther, bool abRecursive) const;
-    virtual float GetCategoryVolume() const;
-    virtual void SetCategoryVolume(float afVolume);
-};
-
 
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {
@@ -1968,7 +1964,6 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 }   // namespace ns_TESAudio_ScriptedMusicState_ctor
 
 // @f4 0x140c8ef70  game/audio/TESAudio.cpp:1736
-enum BSEventNotifyControl { kContinue = 0, Stop = 1 };
 
 
 
@@ -2037,7 +2032,7 @@ BSEventNotifyControl TESAudio::ScriptedMusicState::ProcessEvent(const TESLoadGam
         BSMusicEvent ev(pType ? pType->musicEvent : 0, 0, "");
         BSMusicEvent::ProcessEvent(ev);
     }
-    return kContinue;
+    return Continue;
 }
 
 // @f4 0x140c8f020  game/audio/TESAudio.cpp:1697
@@ -6007,11 +6002,6 @@ void RepeaterTable::BSTScatterTableBase_ConditionalRemoveImpl_TESAudio(const Rep
 
 // @f4 0x140c93a00  bscore/bstarrayalg.h:197
 namespace ns_Find_TESRegionSound {
-struct BGSSoundDescriptorForm
-{
-    uint8_t unknown000[0x14];
-    uint32_t iFormID;
-};
 
 struct TESRegionSound
 {
@@ -7768,7 +7758,7 @@ void BSTScatterTableBase_KillTable_SnapTransitionData(PoolOwner* owner, void (*a
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -7802,7 +7792,7 @@ void BSTScatterTableBase_KillTable_DuckingMgmt(PoolOwner* owner, void (*aFunctor
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -7862,14 +7852,14 @@ void __fastcall BSTScatterTableBase_KillTable_BSPointerHandle_ChildMarkerSet(Kil
                 if (pPtr != nullptr && _InterlockedDecrement((long *)pPtr) == 0)
                 {
                     BSTScatterTableBase_dtor_PipboyMapData((char *)pPtr + 0x10);
-                    MemoryManager::Instance().Deallocate(pPtr, false);
+                    operator delete(pPtr);
                 }
             }
         }
         if (abFreeMemory)
         {
             KillTableEntry *pOldTable = pThis->pTable;
-            MemoryManager::Instance().Deallocate(pOldTable, false);
+            ourFree(pOldTable);
             pThis->uiSize = 0;
             pThis->pTable = nullptr;
         }
@@ -7925,7 +7915,7 @@ void BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCallback
                     if (_InterlockedDecrement((long*)&obj->uiRefCount) == 0) {
                         if (obj->CurrSound_iSoundID != -1)
                             BSSoundHandle_FadeOutAndRelease(&obj->CurrSound_iSoundID, 500);
-                        MemoryManager::Instance().Deallocate(obj, false);
+                        operator delete(obj);
                     }
                 }
             }
@@ -7933,7 +7923,7 @@ void BSTScatterTableBase_KillTable_TESAudio_RepeaterData(Table* t, EntryCallback
         }
         if (abFreeMemory) {
             Entry* block = t->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             t->uiSize = 0;
             t->pTable = 0;
         }
@@ -7977,7 +7967,7 @@ void BSTScatterTableBase_KillTable_CategoryDuckingType(EntryTable* table, void (
         }
         if (abFreeMemory) {
             void* memory = table->entries;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             table->count = 0;
             table->entries = 0;
         }
@@ -8019,7 +8009,7 @@ extern "C" void BSTScatterTableBase_KillTable_KillEmAll(BSTScatterTableBase* sel
                         if (aFunctor->bFadeEmOut != 0) {
                             BSSoundHandle_FadeOutAndRelease(item, 0x12c);
                         }
-                        MemoryManager::Instance().Deallocate(item, false);
+                        operator delete(item);
                     }
                     *reinterpret_cast<void**>(p) = nullptr;
                 }
@@ -8028,7 +8018,7 @@ extern "C" void BSTScatterTableBase_KillTable_KillEmAll(BSTScatterTableBase* sel
         }
         if (abFreeMemory != 0) {
             void* blk = self->pTable;
-            MemoryManager::Instance().Deallocate(blk, false);
+            ourFree(blk);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -8091,7 +8081,7 @@ void BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFuncto
                 if (object != nullptr && _InterlockedDecrement(&object->uiRefCount) == 0)
                 {
                     BSTScatterTableBase_dtor_PipboyMapData(&object->unk10);
-                    MemoryManager::Instance().Deallocate(object, false);
+                    operator delete(object);
                 }
             }
             ++pentry;
@@ -8099,7 +8089,7 @@ void BSTScatterTableBase_KillTable_lambda_f0a1b286(RefTable* self, void* aFuncto
         if (abFreeMemory)
         {
             RefTableEntry* released = self->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -9910,7 +9900,7 @@ void BSTScatterTableBase_dtor_SnapTransitionData(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -9959,7 +9949,7 @@ void BSTScatterTableBase_dtor_DuckingMgmt(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -10003,7 +9993,7 @@ void BSTScatterTableBase_dtor_CategoryDuckingType(BSTScatterTableBase* container
             ++entry;
         }
         void* block = container->pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         container->counts.count = 0;
         container->counts.field_08 = 0;
         container->pTable = 0;
@@ -10404,17 +10394,17 @@ void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_RepeaterData(BSTSmartPointer* self)
 {
-    RepeaterData* value1 = self->pPtr;
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    RepeaterData* ptmp = self->pPtr;
+    if (ptmp != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(ptmp));
         if (interlockedDecrement == 0) {
-            if (value1->CurrSound.iSoundID != 0xFFFFFFFF) {
-                BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&value1->CurrSound)), 0x1F4);
+            if (ptmp->CurrSound.iSoundID != 0xFFFFFFFF) {
+                BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&ptmp->CurrSound)), 0x1F4);
             }
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(ptmp), false);
         }
         return;
     }
@@ -10628,9 +10618,7 @@ void* BSTScatterTableEntry_operator_assign_TESAudio(void* apArg1, void* aRhs)
 namespace ns_BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_TESAudio {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
-};
+struct RefCounted : public BSIntrusiveRefCounted {};
 
 struct Cls {
     RefCounted* pPtr;
@@ -10641,10 +10629,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
     RefCounted* rax = *aRhs;
     RefCounted* ptmp = self->pPtr;
     if (rax != ptmp) {
-        if (rax != nullptr) {
-            _InterlockedIncrement(&rax->uiRefCount);
-        }
-        self->pPtr = rax;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(rax);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_PipboyMapData(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
@@ -10660,9 +10645,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
 namespace ns_BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_TESAudio_2 {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
-};
+struct RefCounted : public BSIntrusiveRefCounted {};
 
 struct Cls {
     RefCounted* pPtr;
@@ -10672,10 +10655,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
 {
     RefCounted* ptmp = self->pPtr;
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_PipboyMapData(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
@@ -10693,8 +10673,7 @@ extern "C" {
     void BSSoundHandle_FadeOutAndRelease(void* a, uint32_t size);
 }
 
-struct RefObj {
-    volatile long uiRefCount;
+struct RefObj : public BSIntrusiveRefCounted {
     int32_t CurrSound_iSoundID;
 };
 
@@ -10706,9 +10685,7 @@ RefPtr& BSTSmartPointer_operator_assign_TESAudio(RefPtr* self, const RefPtr& aRh
     RefObj* newPtr = aRhs.pPtr;
     RefObj* ptmp = self->pPtr;
     if (newPtr != ptmp) {
-        if (newPtr)
-            _InterlockedIncrement(&newPtr->uiRefCount);
-        self->pPtr = newPtr;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefObj>::Acquire(newPtr);
         if (ptmp) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 if (ptmp->CurrSound_iSoundID != -1)
@@ -10729,8 +10706,7 @@ struct Cls {
     void* pPtr;
 };
 
-struct RefCounted {
-    volatile long uiRefCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t CurrSound_iSoundID;
 };
 
@@ -10738,10 +10714,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_TESAudio_2(Cls* self, RefCounted
 {
     RefCounted* ptmp = static_cast<RefCounted*>(self->pPtr);
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 if (ptmp->CurrSound_iSoundID != 0xFFFFFFFFU) {
@@ -10967,7 +10940,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSActorDeathEvent>* object, unsigne
 {
     object->BSTEventSink<BGSActorDeathEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10992,7 +10965,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSHotloadCompletedEvent>* object, u
 {
     object->BSTEventSink<BGSHotloadCompletedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11019,7 +10992,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryV
 {
     object->BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11044,7 +11017,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TESLoadGameEvent>* object, unsigned 
 {
     object->BSTEventSink<TESLoadGameEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11069,7 +11042,7 @@ void* ScalarDeletingDestructor(BSTEventSink<MenuModeCounterChangedEvent>* object
 {
     object->BSTEventSink<MenuModeCounterChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11083,7 +11056,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSSoundHandle_BSTScatterTableDef
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11092,7 +11065,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSSoundHandle_BSTScatterTableDef
 // @f4 0x140c99930
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundCategory_BSTSetKeyValuePolicy {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSoundCategory_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -11120,7 +11093,7 @@ Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_SnapTransitionData(uin
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11131,7 +11104,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESAudio {
 struct BSTScatterTableEntry_BGSScene_ptr_float { char pad00[0x10]; BSTScatterTableEntry_BGSScene_ptr_float* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESAudio(BSTScatterTableEntry_BGSScene_ptr_float* self, uint32_t flags) {
@@ -11148,7 +11121,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DuckingMgmt {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_DuckingMgmt(BSTScatterTableEntry* self, uint32_t flags) {
@@ -11211,7 +11184,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESAudio_RepeaterData(void* apAr
     BSTScatterTableEntry_dtor_TESAudio(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11220,7 +11193,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESAudio_RepeaterData(void* apAr
 // @f4 0x140c99b80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CategoryDuckingType {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CategoryDuckingType(void** self, uint32_t flags) {
@@ -11276,7 +11249,7 @@ extern uint8_t BSTEventSink_BGSActorDeathEvent_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSPlayerMusicChanger_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -11316,7 +11289,7 @@ void* ScalarDeletingDestructor(CategoryPrefSettingApplier* object, unsigned int 
 {
     object->CategoryPrefSettingApplier::~CategoryPrefSettingApplier();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11347,7 +11320,7 @@ void* ScalarDeletingDestructor(CellAcousticSpaceListener* object, unsigned int f
 {
     object->CellAcousticSpaceListener::~CellAcousticSpaceListener();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11362,7 +11335,7 @@ void* ChildMarkerSet_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_PipboyMapData((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11387,7 +11360,7 @@ void* BSTEventSink<BGSHotloadCompletedEvent>::PlayerOPMMgr_HotloadRefresher_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -11412,7 +11385,7 @@ void* BSTEventSink<MenuModeCounterChangedEvent>::MenuModeHandler_MenuModeCounter
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -11438,7 +11411,7 @@ void* ScalarDeletingDestructor(NonDialogSubCategory* object, unsigned int flags)
 {
     object->NonDialogSubCategory::~NonDialogSubCategory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11471,7 +11444,7 @@ void* TESAudio_RepeaterData_scalar_deleting_dtor(RepeaterData* apArg1, int apArg
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11491,7 +11464,7 @@ void* ScalarDeletingDestructor(TESAudio::ScriptedMusicState* object, unsigned in
 {
     TESAudio_ScriptedMusicState_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11503,7 +11476,7 @@ void* TESAudio_VoiceCategoryMgmt_SpeechEntry_scalar_deleting_dtor(void* apArg1, 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11536,7 +11509,7 @@ void* ScalarDeletingDestructor(TESAudioInitialLoadListener* object, unsigned int
 {
     object->TESAudioInitialLoadListener::~TESAudioInitialLoadListener();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11751,7 +11724,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_SnapTransitionData(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SnapTransitionData
 
@@ -11762,7 +11735,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_DuckingMgmt(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DuckingMgmt
 
@@ -11773,7 +11746,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_ChildMarkerSet(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ChildMarkerSet
 
@@ -11784,7 +11757,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_TESAudio_RepeaterData(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESAudio_RepeaterData
 
@@ -11795,7 +11768,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CategoryDuckingType(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 16;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CategoryDuckingType
 
@@ -11986,7 +11959,7 @@ struct BSTArray
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Object3* pPtr; // +0x0
 };
 
 struct Object3
@@ -12011,11 +11984,11 @@ void BSTArray_Clear_TESAudio(BSTArray* apArg1, unsigned char abFreeMemory)
             void* value6;
             do
             {
-                value6 = cur->m0;
-                if (cur->m0 != 0)
+                value6 = cur->pPtr;
+                if (cur->pPtr != 0)
                 {
-                    void* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
+                    void* value5 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->m0) == 0)
                     {
                         MemoryManager::Instance().Deallocate(value5, false);
                     }
@@ -12098,7 +12071,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundCategory
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_SnapTransitionData {
 void BSTScatterTableHeapAllocator_Deallocate_SnapTransitionData(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SnapTransitionData
 
@@ -12106,7 +12079,7 @@ void BSTScatterTableHeapAllocator_Deallocate_SnapTransitionData(void*, void* apB
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_DuckingMgmt {
 void BSTScatterTableHeapAllocator_Deallocate_DuckingMgmt(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DuckingMgmt
 
@@ -12114,7 +12087,7 @@ void BSTScatterTableHeapAllocator_Deallocate_DuckingMgmt(void*, void* apBlock)
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ChildMarkerSet {
 void BSTScatterTableHeapAllocator_Deallocate_ChildMarkerSet(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ChildMarkerSet
 
@@ -12122,7 +12095,7 @@ void BSTScatterTableHeapAllocator_Deallocate_ChildMarkerSet(void*, void* apBlock
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESAudio_RepeaterData {
 void BSTScatterTableHeapAllocator_Deallocate_TESAudio_RepeaterData(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESAudio_RepeaterData
 
@@ -12130,7 +12103,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESAudio_RepeaterData(void*, void* 
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryDuckingType {
 void BSTScatterTableHeapAllocator_Deallocate_CategoryDuckingType(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CategoryDuckingType
 
@@ -12150,9 +12123,6 @@ namespace TESAudio { namespace VoiceCategoryMgmt {
 class SpeechEntry {
 public:
     long refCount;
-    static void operator delete(void* storage) {
-        MemoryManager::Instance().Deallocate(storage, false);
-    }
 };
 }}
 
@@ -13519,13 +13489,13 @@ struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t HeapArray_iSize;
     uint32_t unk14;
 };
 
 extern "C" bool BSTPriorityQueue_Peek_TESAudio(TargetStruct* self, SnapshotEntry* arElement)
 {
-    if (self->unk10 == 0)
+    if (self->HeapArray_iSize == 0)
     {
         return false;
     }
@@ -13546,13 +13516,13 @@ struct TargetStruct
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t HeapArray_iSize;
     uint32_t unk14;
 };
 
 extern "C" bool BSTBinaryHeap_PeekImpl_TESAudio(TargetStruct* self, SnapshotEntry* arElement)
 {
-    if (self->unk10 == 0)
+    if (self->HeapArray_iSize == 0)
     {
         return false;
     }
@@ -13874,9 +13844,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_SnapTransitionData() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -13902,7 +13870,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_SnapTransitionData() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_SnapTransitionData
@@ -13953,9 +13921,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_DuckingMgmt() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -13981,7 +13947,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_DuckingMgmt() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DuckingMgmt
@@ -14030,9 +13996,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ChildMarkerSet() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -14058,7 +14022,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ChildMarkerSet() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ChildMarkerSet
@@ -14107,9 +14071,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESAudio_RepeaterData() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -14135,7 +14097,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESAudio_RepeaterData() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_TESAudio_RepeaterData
@@ -14174,7 +14136,7 @@ void BSTScatterTableBase_Rehash_CategoryDuckingType(Table_BSTScatterTableBase_Re
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -14203,7 +14165,7 @@ void BSTScatterTableBase_Rehash_CategoryDuckingType(Table_BSTScatterTableBase_Re
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CategoryDuckingType

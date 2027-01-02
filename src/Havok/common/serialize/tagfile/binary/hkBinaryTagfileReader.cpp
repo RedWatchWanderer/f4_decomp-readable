@@ -1260,7 +1260,7 @@ int64_t * hkDataArray_Value_asArray(hkDataArray_Value* argument1,int64_t *argume
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataArrayImpl*>(value1)->m_count;
   }
   return argument2;
 }
@@ -1900,7 +1900,7 @@ int64_t * hkDataArray_swizzleObjectMember(hkDataArray* argument1,int64_t *argume
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataArrayImpl*>(value1)->m_count;
   }
   return argument2;
 }

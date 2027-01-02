@@ -212,16 +212,6 @@ public:
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
 };
 
-class UIMessage {
-public:
-    virtual ~UIMessage();
-
-private:
-    BSFixedString menu;
-    UI_MESSAGE_TYPE type;
-};
-
-
 class OpenContainerMenuMessage : public IUIMessageData {
 public:
     explicit OpenContainerMenuMessage(const OpenContainerMenuEventData& event);
@@ -1764,16 +1754,6 @@ public:
     T* pPtr;
 };
 
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 class IAnimationGraphManagerHolder

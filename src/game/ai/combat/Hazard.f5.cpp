@@ -17,7 +17,7 @@
 #include "ActorValueOwner.h"
 #include "BSPointerHandle.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BGSObjectInstance.h"
@@ -45,10 +45,6 @@ namespace ns_ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor {
 
 // src: PC_PDB_2019 0x140fbd510 (function name, parameter and local names)
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types;
 // untouched ranges are gaps named by their offset)
@@ -541,10 +537,6 @@ namespace ns_FindTargetsHighProcessVisitor_operator_call {
 
 // src: PC_PDB_2019 0x140fbd510 (function name, parameter and local names)
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and layout of the stand-in types;
 // untouched ranges are gaps named by their offset)

@@ -46,6 +46,7 @@
 #include "types/CombatDelegateBase.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESObjectCELL.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141053b90  game/ai/combat/CombatMagicCaster.cpp:362
 namespace ns_CombatMagicItemData_GatherData {
@@ -704,14 +705,6 @@ public:
     bool CheckConditions(TESObjectREFR* apTarget, TESObjectREFR* apCaster);  // parameter names are guesses
 };
 
-class EffectItemData
-{
-public:
-    float fMagnitude;  // guess
-    int iArea;         // guess
-    int iDuration;     // guess
-};
-
 class EffectItem
 {
 public:
@@ -1286,18 +1279,6 @@ public:
 
 class CombatBehaviorThread;
 
-// Runs the behavior trees of one actor.  src: PC_PDB_2019 CombatBehaviorController (layout)
-class CombatBehaviorController {
-public:
-    Unknown_HashMap ResourceMap;
-    Unknown_Array<CombatBehaviorThread*> ThreadArray;
-    Unknown_Array<CombatBehaviorThread*> CurrentThreadStack;
-    CombatBehaviorThread* pDefaultThread;
-    CombatController* pCombatController;
-};
-
-
-
 // A BSTTuple<const CombatBehaviorTreeNode*, unsigned int>.  src: PC_PDB_2019 BSTTuple
 struct Unknown_FrameTuple {
     const CombatBehaviorTreeNode* first;
@@ -1315,28 +1296,7 @@ public:
     BSTArrayBase base;
 };
 
-// A thread running a combat behavior tree.  src: PC_PDB_2019 CombatBehaviorThread (layout)
-class CombatBehaviorThread {
-public:
-    // An object on the stack of a thread.  src: PC_PDB_2019 CombatBehaviorThread::ObjectPtr
-    class ObjectPtr {
-    public:
-        CombatBehaviorThread* pThread;
-        uint32_t uiStackIndex;
-    };
-
-    CombatBehaviorStack Stack;
-    Unknown_FrameArray StackFrameArray;
-    uint32_t uiStackPosition;
-    ObjectPtr ContextPtr;
-    const CombatBehaviorTreeNode* pCurrentNode;
-    const CombatBehaviorTreeNode* pPreviousNode;
-    int32_t eStatus;
-    int32_t eState;
-    int32_t Flags;
-    uint32_t uiThreadID;
-    CombatBehaviorController* pController;
-};
+class CombatBehaviorThread;
 
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -1680,24 +1640,6 @@ namespace ns_CombatMagicCasterOffensive_NotifyStopCast {
 
 // Only the members this function needs.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
 
 template <class T>
 class NiPointer
@@ -4047,24 +3989,6 @@ class HandleManager;
 
 
 // Only the members this function needs. No virtual function of TESForm is called here.
-struct TESFileContainer
-{
-    class TESFileArray* pFiles; // inferred from TESForm source-file access
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <class T>
 class NiPointer
@@ -5174,7 +5098,7 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apComba
             CheckTargetValid(apCombatController, sptarget.pActor, apMagicItem)) {
             CombatTargetPtr spattacker(apCombatController->GetAttacker());
             float fDistance = CombatUtilities_CalculateAttackRange(sptarget.pActor, spattacker.pActor);
-            float fRange = fDistance > apCombatController->pCombatInventory->fMaximumOffensiveRange ? fDistance : apCombatController->pCombatInventory->fMaximumOffensiveRange;
+            float fRange = BSMAX(fDistance, apCombatController->pCombatInventory->fMaximumOffensiveRange);
             if (fCombatMagicParalyzeDistance_uValue_str + fRange > apCombatController->pCombatInventory->fEffectiveDistanceMin) {
                 bresult = true;
             }
@@ -5506,31 +5430,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-
 // src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
 class NiPointer
@@ -5690,12 +5589,6 @@ class BSPointerHandle
 {
 public:
     Handle m_handle;
-};
-
-
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; none of its own members is used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
 };
 
 

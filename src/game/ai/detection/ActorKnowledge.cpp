@@ -22,7 +22,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/DetectionListener.h"
 #include "AITimeStamp.h"
 #include "types/ActorKnowledge.h"
@@ -253,17 +253,12 @@ extern "C" void ActorKnowledge_UpdateDetectionState(ActorKnowledge* self, Detect
 namespace ns_ActorKnowledge_SetDetectionState {
 // An intrusively reference-counted object: the vtable sits at offset zero and
 // the reference count follows it. Releasing the last reference disposes it.
-struct DetectionState {
-    virtual void Unk0() = 0;
-    virtual void DeleteThis() = 0;
-
-    volatile long m_uiRefCount;
-};
+struct DetectionState : public NiRefObject {};
 
 // Owner of a counted pointer. The pointer lives at 0x28; 0x40 gates a refresh.
 struct ActorKnowledge {
     char pad00[0x28];
-    DetectionState* spDetectionState;
+    NiPointer<DetectionState> spDetectionState;
     char pad30[0x40 - 0x28 - sizeof(DetectionState*)];
     int ListenerArray_iSize;
     char pad44[0x48 - 0x40 - sizeof(int)];
@@ -276,18 +271,7 @@ void ActorKnowledge_QueueDetectionListenerUpdate(ActorKnowledge* owner);
 // reference goes away, and refreshes the owner when requested.
 void ActorKnowledge::SetDetectionState(DetectionState* apState)
 {
-    DetectionState* oldValue = spDetectionState;
-    if (oldValue != apState) {
-        if (apState) {
-            _InterlockedIncrement(&apState->m_uiRefCount);
-        }
-        spDetectionState = apState;
-        if (oldValue) {
-            if (_InterlockedDecrement(&oldValue->m_uiRefCount) == 0) {
-                oldValue->DeleteThis();
-            }
-        }
-    }
+    spDetectionState = apState;
     if (ListenerArray_iSize) {
         ActorKnowledge_QueueDetectionListenerUpdate(this);
     }
@@ -296,30 +280,18 @@ void ActorKnowledge::SetDetectionState(DetectionState* apState)
 
 // @f4 0x140f5d870  game/ai/detection/ActorKnowledge.cpp:171
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedObject {
-public:
-    virtual ~CountedObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CountedObject : public NiRefObject {};
 
 // src: reasoned name. An object holding a counted reference at +0x28.
 struct HolderAt18 {
     char unk00[0x28];
-    CountedObject* spDetectionState;  // 28
+    NiPointer<CountedObject> spDetectionState;  // 28
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x28 and releases it.
 void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 {
-    CountedObject* held = holder->spDetectionState;
-    if (held) {
-        holder->spDetectionState = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spDetectionState = 0;
 }
 
 // @f4 0x140f5d9e0  game/ai/detection/ActorKnowledge.cpp:336
@@ -333,7 +305,7 @@ void AITimeStamp_LoadGame(AITimeStamp* state, BGSLoadFormBuffer* stream);
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Reference-counted engine object (NiRefObject: count at 0x08, slot 1 deletes it).
@@ -999,10 +971,7 @@ extern "C" void BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
-struct NiRefObject {
-    void* vtable;
-    volatile long m_uiRefCount;
-};
+class NiRefObject;
 
 struct ActorKnowledge {
     void* vtable;
@@ -1024,44 +993,19 @@ extern "C" void ActorKnowledge_dtor(ActorKnowledge* self)
 }   // namespace ns_ActorKnowledge_dtor
 
 // @f4 0x140f5ec40  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct DetectionState {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_DetectionState_operator_assign {
+// Only the counted base of the class matters here.
+class DetectionState : public NiRefObject {};
+}   // namespace ns_NiPointer_DetectionState_operator_assign
+template NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>&
+    NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>::operator=(
+        ns_NiPointer_DetectionState_operator_assign::DetectionState*);
 
-struct RefCell42a {
-    DetectionState* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, DetectionState* apObject)
-{
-    DetectionState* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140f5ed30
 namespace ns_NiPointer_ActorKnowledge_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_ActorKnowledge_scalar_deleting_dtor(layout::NiPointer_ActorKnowledge* self, uint32_t flags) {
@@ -1081,7 +1025,7 @@ namespace ns_NiPointer_DetectionListener_scalar_deleting_dtor {
 struct NiPointer_DetectionListener { DetectionListener* m_pObject; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_DetectionListener_scalar_deleting_dtor(NiPointer_DetectionListener* self, uint32_t flags) {
@@ -1136,7 +1080,7 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1579,7 +1523,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -1609,10 +1553,10 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
             unsigned __int64 cur2 = (unsigned int)ActorKnowledge_QueuedDetectionListenerArray_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

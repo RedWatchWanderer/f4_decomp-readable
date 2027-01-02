@@ -5,7 +5,7 @@
 #include "TESForm.h"
 #include <typeinfo>
 #include "types/BGSSoundDescriptorForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140049920  shared/formcomponents/BGSCraftingUseSound.cpp:27
 namespace ns_BGSCraftingUseSound_ctor {
@@ -161,7 +161,7 @@ BaseFormComponent* BGSCraftingUseSound_scalar_deleting_dtor(BaseFormComponent* o
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

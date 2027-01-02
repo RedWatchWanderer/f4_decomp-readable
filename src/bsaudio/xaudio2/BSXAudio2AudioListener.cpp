@@ -3,7 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -209,7 +209,7 @@ void* ScalarDeletingDestructor(BSXAudio2AudioListener* object, unsigned int flag
 {
     object->BSXAudio2AudioListener::~BSXAudio2AudioListener();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

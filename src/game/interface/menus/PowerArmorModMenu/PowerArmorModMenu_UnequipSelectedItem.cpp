@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -21,12 +21,6 @@
 #include "BSFixedString.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "NiPointer.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140ba4650 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, virtual function and template argument names, the
@@ -150,16 +144,7 @@ namespace Scaleform
         class FunctionHandler
         {
         public:
-            struct Params
-            {
-                Value* pRetVal;
-                Movie* pMovie;
-                Value* pThis;
-                Value* pArgsWithThisRef;
-                Value* pArgs;
-                unsigned int ArgCount;
-                void* pUserData;
-            };
+            struct Params;
         };
     }
 }

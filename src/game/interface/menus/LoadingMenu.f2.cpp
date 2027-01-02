@@ -15,6 +15,7 @@
 #include "types/NiCamera.h"
 #include "enums/BSVisit.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141297940  game/interface/menus/LoadingMenu.cpp:833
 namespace ns_LoadingMenu_HandleEvent_ThumbstickEvent {
@@ -393,12 +394,9 @@ void LoadingMenu_AdjustZoom(LoadingMenu *view, float aDelta) throw() {
       NiPoint3 position = model.m_pObject->local.m_Translate.minus(direction);
       if (view->CalcedPanMinima_x > position.x)
         position.x = view->CalcedPanMinima_x;
-      if (view->CalcedPanMaxima_x < position.x)
-        position.x = view->CalcedPanMaxima_x;
-      if (view->CalcedPanMinima_y > position.z)
-        position.z = view->CalcedPanMinima_y;
-      if (view->CalcedPanMaxima_y < position.z)
-        position.z = view->CalcedPanMaxima_y;
+      position.x = BSMIN(view->CalcedPanMaxima_x, position.x);
+      position.z = BSMAX(view->CalcedPanMinima_y, position.z);
+      position.z = BSMIN(view->CalcedPanMaxima_y, position.z);
       model.m_pObject->local.m_Translate = position;
     }
     view->LastZoomTime = view->LastAdvanceMovieTime;

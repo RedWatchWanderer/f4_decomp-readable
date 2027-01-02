@@ -1649,10 +1649,10 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(Comb
 	if (r0 != 0xffffffff)
 	{
 	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
-	Elem2_0* v2 = &data2[(unsigned __int64)(r0)];
-	if (v2)
+	Elem2_0* ploc = &data2[(unsigned __int64)(r0)];
+	if (ploc)
 	{
-	v2->p0 = apMember;
+	ploc->p0 = apMember;
 	}
 	v3 = data2;
 	}
@@ -3596,11 +3596,6 @@ void CombatBehaviorRetargetAttack_dtor(CombatBehaviorRetargetAttack* whole)
 
 // @f4 0x14116acc0
 namespace ns_CombatMeleeDebugData_dtor {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 struct AttackData {
     BSFixedString name;
@@ -3644,39 +3639,14 @@ void CombatMeleeDebugData_dtor(CombatMeleeDebugData* self)
 }   // namespace ns_CombatMeleeDebugData_dtor
 
 // @f4 0x14116ad50  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct CombatMeleeAimController {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatMeleeAimController_operator_assign {
+// Only the counted base of the class matters here.
+class CombatMeleeAimController : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatMeleeAimController_operator_assign
+template NiPointer<ns_NiPointer_CombatMeleeAimController_operator_assign::CombatMeleeAimController>&
+    NiPointer<ns_NiPointer_CombatMeleeAimController_operator_assign::CombatMeleeAimController>::operator=(
+        ns_NiPointer_CombatMeleeAimController_operator_assign::CombatMeleeAimController*);
 
-struct RefCell42a {
-    CombatMeleeAimController* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatMeleeAimController_operator_assign(RefCell42a* self, CombatMeleeAimController* apObject)
-{
-    CombatMeleeAimController* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14116ae90
 namespace ns_AutoRegisterCombatObject_CombatMeleeDebugData_scalar_deleting_dtor {

@@ -1,4 +1,7 @@
 // Functions of game/interface/menus/Workshop_CaravanMenu in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -10,7 +13,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <stdint.h>
 #include <cstdint>
@@ -36,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140c00a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -724,7 +729,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -1214,7 +1219,7 @@ void nsWS_Caravan_MessageData_Clear(nsWS_Caravan_MessageData*);
 
 std_unique_ptr_nsWS_Caravan_MessageData* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(std_unique_ptr_nsWS_Caravan_MessageData* apThis)
 {
-	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(MemoryManager::Instance().Allocate(0x68, 0, false));
+	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(operator new(0x68));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
@@ -1289,10 +1294,7 @@ int BSTArray_ForEach_lambda_b3fdab52(BSTArray* list, void* functor)
 
 // @f4 0x140c03510  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_2a8c18b8 {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1340,10 +1342,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
 
 // @f4 0x140c03590  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_b032e544 {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1391,10 +1390,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
 
 // @f4 0x140c03610  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_e7c2bb6b {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1442,10 +1438,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
 
 // @f4 0x140c03690  shared/tesforms/gameplay/BGSListForm.h:87
 namespace ns_BGSListForm_ForEachInList_lambda_e850dae1 {
-struct Item
-{
-    uint8_t unknown000[1];
-};
+struct Item;
 
 class TESObjectREFR
 {
@@ -1714,7 +1707,7 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 {
     void* ptr = self->strConfirmMessage_pString;
     if (ptr != nullptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete[](ptr);
         self->strConfirmMessage_pString = nullptr;
     }
     RefCounted* rc = static_cast<RefCounted*>(self->spVM);
@@ -1729,26 +1722,14 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 }   // namespace ns_nsWS_Caravan_MessageData_dtor
 
 // @f4 0x140c03c00  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* other);
+struct IVirtualMachine : public BSIntrusiveRefCounted
+{
+    virtual ~IVirtualMachine();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* other)
-{
-    RefObject* ptmp = object;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator=(IVirtualMachine*);
+
 
 // @f4 0x140c03cd0
 namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deleting_dtor {
@@ -1791,7 +1772,7 @@ FXWorkshopCaravanMenu* Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deletin
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1811,7 +1792,7 @@ void* ScalarDeletingDestructor(nsWS_Caravan::MessageData* object, unsigned int f
 {
     nsWS_Caravan_MessageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1876,6 +1857,20 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 
 // @f4 0x140c03e30  game/interface/menus/Workshop_CaravanMenu.h:41
 namespace ns_nsWS_Caravan_MessageData_Clear {
+namespace nsWS_Caravan
+{
+struct MessageData
+{
+    char pad0[0x20];
+    uint64_t pResultKW; // +0x20
+    uint64_t apIncludeList; // +0x28
+    uint64_t apExcludeList; // +0x30
+    uint64_t pHighlightLoc; // +0x38
+    uint64_t spVM; // +0x40
+    unsigned int uiStackID; // +0x48
+};
+}
+
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 class IVirtualMachine {
 public:
@@ -1887,19 +1882,20 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
+    nsWS_Caravan::MessageData* pMessageData = reinterpret_cast<nsWS_Caravan::MessageData*>(self);
     *reinterpret_cast<uint32_t*>(self + 0x18) = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    pMessageData->pResultKW = static_cast<uint64_t>(0);
+    pMessageData->apIncludeList = static_cast<uint64_t>(0);
+    pMessageData->apExcludeList = static_cast<uint64_t>(0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (oldVm == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
-        *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+        pMessageData->uiStackID = 0;
+        pMessageData->pHighlightLoc = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    pMessageData->spVM = static_cast<uint64_t>(0);
     const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(oldVm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;

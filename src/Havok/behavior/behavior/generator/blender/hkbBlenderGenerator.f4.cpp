@@ -163,28 +163,6 @@ public:
     const char* m_name;     // +38
     uint8_t pad40[0x10];
 };
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    HK_FORCE_INLINE hkVector4f() {}
-    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-    __m128 m_quad;
-};
 // Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template <class T, class Allocator = hkContainerHeapAllocator>
 class hkArray {

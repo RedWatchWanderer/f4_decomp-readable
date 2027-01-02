@@ -15,7 +15,7 @@
 // @f4 0x1419b60e0  Havok/behavior/behavior/variables/hkbVariableBindingSet.cpp:38
 namespace ns_hkbVariableBindingSet_copyVariablesToMembers {
 class hkbBindable { public: char pad[0x29]; bool m_hasEnableChanged; };
-struct hkbSyncVariableSetup { char pad[8]; };
+struct hkbSyncVariableSetup;
 struct hkbBehaviorGraph { char pad0[0xc8]; void* m_rootGenerator; char pad1[0x1ac - 0xd0]; bool m_updateActiveNodes; bool m_updateActiveNodesForEnable; };
 
 struct hkbVariableBindingSet {
@@ -841,16 +841,16 @@ struct Binding
 struct Object3
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-    int m1c; // +0x1c
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
-    unsigned char m22; // +0x22
-    unsigned char m23; // +0x23
-    unsigned char m24; // +0x24
+    void* m_memberClass; // +0x8
+    int m_offsetInObjectPlusOne; // +0x10
+    int m_offsetInArrayPlusOne; // +0x14
+    int m_rootVariableIndex; // +0x18
+    int m_variableIndex; // +0x1c
+    unsigned char m_bitIndex; // +0x20
+    unsigned char m_bindingType; // +0x21
+    unsigned char m_memberType; // +0x22
+    unsigned char m_variableType; // +0x23
+    unsigned char m_flags; // +0x24
 };
 
 void hkStringPtr_ctor_2(void*, void*);
@@ -867,16 +867,16 @@ void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(hkArrayBase_hkbVariableB
     {
         Object3* value2 = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
         hkStringPtr_ctor_2((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40, t);
-        value2->m8 = t->m_memberClass;
-        value2->m10 = t->m_offsetInObjectPlusOne;
-        value2->m14 = t->m_offsetInArrayPlusOne;
-        value2->m18 = t->m_rootVariableIndex;
-        value2->m1c = t->m_variableIndex;
-        value2->m20 = t->m_bitIndex;
-        value2->m21 = t->m_bindingType;
-        value2->m22 = t->m_memberType;
-        value2->m23 = t->m_variableType;
-        value2->m24 = t->m_flags;
+        value2->m_memberClass = t->m_memberClass;
+        value2->m_offsetInObjectPlusOne = t->m_offsetInObjectPlusOne;
+        value2->m_offsetInArrayPlusOne = t->m_offsetInArrayPlusOne;
+        value2->m_rootVariableIndex = t->m_rootVariableIndex;
+        value2->m_variableIndex = t->m_variableIndex;
+        value2->m_bitIndex = t->m_bitIndex;
+        value2->m_bindingType = t->m_bindingType;
+        value2->m_memberType = t->m_memberType;
+        value2->m_variableType = t->m_variableType;
+        value2->m_flags = t->m_flags;
         value4 = value2;
     }
     ++apArg1->m_size;

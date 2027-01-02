@@ -2066,9 +2066,7 @@ public:
     int32_t m_value;
 };
 
-struct ExternalAuthInfo {
-    char m_pad[0x10];
-};
+struct ExternalAuthInfo;
 
 class ExternalAccountInfo;
 class HttpResponseInfo;

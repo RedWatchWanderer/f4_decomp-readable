@@ -9,7 +9,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -268,7 +268,7 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -285,7 +285,7 @@ Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules(R
     BSScript_NF_util_NativeFunctionBase_dtor(resource);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(resource, false);
+        operator delete(resource);
     }
     return resource;
 }

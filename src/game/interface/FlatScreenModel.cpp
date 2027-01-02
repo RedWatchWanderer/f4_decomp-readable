@@ -12,7 +12,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/UI.h"
@@ -22,6 +22,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct UIAdvanceMenusFunctionCompleteEvent;
@@ -424,7 +425,7 @@ void* BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>::BSTEventSink_UIAdvanceM
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -442,7 +443,7 @@ void* DeleteEventSourceOfUIAdvanceMenusFunctionCompleteEvent(void* object, uint3
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -457,7 +458,7 @@ void* FlatScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     FlatScreenModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -562,7 +563,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent >* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -570,10 +570,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_UIAdvanceMenusFunctionCompleteEvent

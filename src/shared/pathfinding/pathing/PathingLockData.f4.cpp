@@ -220,19 +220,6 @@ public:
 };
 
 
-// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
-class ActorState
-{
-public:
-    virtual ~ActorState();                  // 00
-    // src: reasoned name (virtual slot 1: the 32-bit id that identifies the actor in a saved pathing stream)
-    virtual uint32_t DoGetNumericID() const;   // 01
-
-    uint32_t uiFlags08;         // 08
-    uint32_t uiFlags0C;         // 0c
-};
-
-
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
 template <class T>

@@ -3,6 +3,7 @@
 #include "BSTArray_inst.h"
 #include "Scaleform_GFx_Value.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <string.h>
 #include "GameOperatorNew.h"
@@ -366,7 +367,7 @@ void CreationClub::PopulateCCData() {
       unsigned __int64 uiRequestId =
           BSTSingletonSDMBase_pinstanceS_BSPlatform->SearchCreationsAsync(params, BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
       if (uiRequestId != (unsigned __int64)-1) {
-        void *storage = MemoryManager::Instance().Allocate(sizeof(CategorySearchRequest), 0, false);
+        void *storage = operator new(sizeof(CategorySearchRequest));
         CategorySearchRequest *pRequest =
             new (storage) CategorySearchRequest(ASYNC_CATEGORY_SEARCH, uiRequestId, 0);
         AddAsyncRequest_NoCreate(pRequest);

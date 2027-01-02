@@ -654,10 +654,7 @@ struct BSLookAtModifier
     unsigned char m_useIndividualLimitAngles; // +0x290
 };
 
-struct hkVector4f
-{
-    __m128 m_quad; // +0x0
-};
+class hkVector4f;
 
 struct TargetAngles
 {

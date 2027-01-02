@@ -14,6 +14,7 @@
 #include "BSTEventSource.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <utility>
@@ -1422,7 +1423,7 @@ ClipGeneratorData *ClipGeneratorData::Create(
     float aCropStart, bool aMirrored, bool aDynamic) {
   unsigned int eventCount = arEvents.size();
   unsigned int uiSize = sizeof(ClipGeneratorData) + eventCount * sizeof(ClipEvent);
-  void *pbuffer = MemoryManager::Instance().Allocate(uiSize, 0, false);
+  void *pbuffer = ourMalloc(uiSize);
   ClipGeneratorData *pResult = 0;
   if (pbuffer) {
     ClipGeneratorData *pData = static_cast<ClipGeneratorData *>(pbuffer);
@@ -1527,7 +1528,7 @@ BoundAnimationData* BoundAnimationData::Create(
 {
     uint32_t uiEventCount = arEventAC.size;
     uint32_t uiAllocSize = uiEventCount * sizeof(Event) + sizeof(BoundAnimationData);
-    void* pbuffer = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
+    void* pbuffer = ourMalloc(uiAllocSize);
     BoundAnimationData* pResult = 0;
     if (pbuffer) {
         pResult = new (pbuffer) BoundAnimationData(

@@ -4,7 +4,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <utility>
@@ -157,9 +157,7 @@ class TESObjectWEAP : public TESForm
 {
 };
 
-class TESAmmo : public TESForm
-{
-};
+class TESAmmo;
 
 // src: PC_PDB_2019 (BGSObjectInstance)
 class BGSObjectInstance
@@ -337,10 +335,6 @@ namespace BSScript {
     public:
         typedef TRet (*FuncPtr)(IVirtualMachine*, uint32_t, TClass*);
 
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
-
         NativeFunction0(const char* apFuncName, const char* apClassName, FuncPtr apFunc,
                         const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM);
 
@@ -351,10 +345,6 @@ namespace BSScript {
     class NativeFunction2 : public NF_util::NativeFunctionBase {
     public:
         typedef TRet (*FuncPtr)(IVirtualMachine*, uint32_t, TClass*, TArg1, TArg2);
-
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
 
         NativeFunction2(const char* apFuncName, const char* apClassName, FuncPtr apFunc,
                         const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM);
@@ -458,16 +448,7 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };

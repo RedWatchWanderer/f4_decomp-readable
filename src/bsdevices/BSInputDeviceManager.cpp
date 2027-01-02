@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/InputEvent.h"
 #include "types/BSInputDevice.h"
 #include "BSFixedString.h"
@@ -13,10 +13,6 @@
 
 // @f4 0x141b2bd10  bsdevices/BSInputDeviceManager.cpp:41
 namespace ns_BSInputDeviceManager_ctor {
-struct BSInputDevice {
-    virtual void Initialize(); virtual void Poll(); virtual void Shutdown();
-    virtual bool IsConnected();
-};
 #pragma pack(push,1)
 struct BSInputDeviceManager {
     char pad0[8];
@@ -675,9 +671,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* InputEvent_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-struct BSInputEventQueue {
-    uint8_t unk00[0x788];
-};
+class BSInputEventQueue;
 
 extern "C" void BSInputEventQueue_dtor(BSInputEventQueue* self)
 {
@@ -866,7 +860,7 @@ void* BSInputEventQueue_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSInputEventQueue_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -886,7 +880,7 @@ void* ScalarDeletingDestructor(CharacterEvent* object, unsigned int flags)
 {
     object->CharacterEvent::~CharacterEvent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -902,7 +896,7 @@ extern "C" InputEvent* CursorMoveEvent_scalar_deleting_dtor(InputEvent* self, ui
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -922,7 +916,7 @@ void* ScalarDeletingDestructor(DeviceConnectEvent* object, unsigned int flags)
 {
     object->DeviceConnectEvent::~DeviceConnectEvent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -941,7 +935,7 @@ extern "C" InputEvent* KinectEvent_scalar_deleting_dtor(InputEvent* self, int fl
     BSFixedString_dtor(p + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -957,7 +951,7 @@ extern "C" InputEvent* MouseMoveEvent_scalar_deleting_dtor(InputEvent* self, uin
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -973,7 +967,7 @@ extern "C" InputEvent* ThumbstickEvent_scalar_deleting_dtor(InputEvent* self, ui
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

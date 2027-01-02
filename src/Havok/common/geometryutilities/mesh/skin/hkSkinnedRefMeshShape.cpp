@@ -43,7 +43,7 @@ struct hkSkinnedRefMeshShape
     void* m28; // +0x28
     int m30; // +0x30
     unsigned int m34; // +0x34
-    unsigned char m38; // +0x38
+    unsigned char m_name; // +0x38
 };
 
 extern unsigned char hkSkinnedRefMeshShape_vftable[];
@@ -79,7 +79,7 @@ void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg
     apArg1->m28 = 0;
     apArg1->m30 = 0;
     apArg1->m34 = 0x80000000;
-    hkStringPtr_ctor_char(&apArg1->m38, 0, fullSkin);
+    hkStringPtr_ctor_char(&apArg1->m_name, 0, fullSkin);
     return apArg1;
 }
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape
@@ -278,13 +278,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

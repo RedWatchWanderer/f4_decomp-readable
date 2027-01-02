@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stddef.h>
@@ -66,7 +67,7 @@ bool BSMultiTargetTreadTransfController_IsEqual(void)
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
 namespace ns_BSMultiTargetTreadTransfController_CreateClone {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -220,14 +221,14 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
         else
         {
             AllocHeader* header = &((AllocHeader*)blend)[-1];
-            MemoryManager::Instance().Deallocate(header, false);
+            operator delete[](header);
         }
     }
 
     for (unsigned short i = 0; i < controller->usNumLinks; ++i)
     {
         void* link = controller->pLinksA[i];
-        MemoryManager::Instance().Deallocate(link, false);
+        operator delete(link);
     }
     NiFree_NiMemoryDefines(controller->pLinksA);
 
@@ -464,8 +465,8 @@ uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t self, uin
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    return BSFixedString_QString((value3 + 16), ausIndex, arg3, arg4);
+    const uint64_t target = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
+    return BSFixedString_QString((target + 16), ausIndex, arg3, arg4);
 }
 
 // @f4 0x141c1af60  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:249
@@ -581,73 +582,6 @@ namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (80 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
 class NiInterpolator;
-class BSBlendTreadTransfInterpolator {
-public:
-    virtual ~BSBlendTreadTransfInterpolator();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange(float time, float weight);
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* m_pkInterpArray;
-    NiInterpolator* m_pkSingleInterpolator;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-};
 
 // src: RTTI (.?AVBSMultiTargetTreadTransfController@@); fields from this function
 class BSMultiTargetTreadTransfController {
@@ -867,7 +801,7 @@ void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int 
     BSMultiTargetTreadTransfController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -30,6 +30,7 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "shared/BGSPackageDataList.h"
 #include "BSTArray_inst.h"
@@ -1278,14 +1279,7 @@ public:
 
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1402,19 +1396,6 @@ struct BSTSmartPointer
     }
 
     T* m_pointer;
-};
-
-
-// src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
-struct PathingStreamLoadGame
-{
-    void PathingStreamLoadGame_ctor(BGSLoadGameBuffer* buffer);                // constructor
-    void PathingStreamLoadGame_dtor();                                         // destructor
-
-    BSPathingStreamRead& Stream() { return *reinterpret_cast<BSPathingStreamRead*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSLoadGameBuffer* m_buffer;    // 08
 };
 
 
@@ -2679,13 +2660,6 @@ ScrapArray::ScrapArray(uint32_t aiReserveSize)
 namespace ns_BGSProcedureUseWeapon_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseWeapon)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -2876,21 +2850,8 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
 }
 
 // @f4 0x140713580  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<EquippedItemData>& NiPointer<EquippedItemData>::operator=(const NiPointer<EquippedItemData>&);
+
 
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {
@@ -2983,7 +2944,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3001,7 +2962,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3017,7 +2978,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes(void*
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3034,7 +2995,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3046,7 +3007,7 @@ namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for procedure factories.
@@ -3081,7 +3042,7 @@ void* BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3110,7 +3071,7 @@ BSTTuple_NiPointer_BGSAttackData_float* BSTTuple_NiPointer_BGSAttackData_float_s
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -3135,7 +3096,7 @@ void* BGSProcedureUseWeapon::BGSProcedureUseWeapon_scalar_deleting_dtor(unsigned
 {
 	this->BGSProcedureUseWeapon::~BGSProcedureUseWeapon();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3168,7 +3129,7 @@ void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponE
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

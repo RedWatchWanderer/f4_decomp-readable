@@ -38,6 +38,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T, class Allocator> class BSTArray;
 
@@ -384,9 +385,7 @@ namespace BSContainer
 }
 
 
-struct SoundIDReleaseFunc
-{
-};
+struct SoundIDReleaseFunc;
 
 extern "C" void BSSoundHandle_Stop(BSSoundHandle* handle);
 
@@ -575,7 +574,7 @@ void BSTScatterTableBase_KillTable_SoundIDReleaseFunc(BSTScatterTableBase* map, 
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
+            ourFree((OwnedObject*)entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -866,7 +865,7 @@ void SoundIDReleaseFunc_operator_call_NiNode(Callback*, CallbackData*, SignalLis
     if (apIDA)
     {
         apIDA->SignalList::~SignalList();
-        MemoryManager::Instance().Deallocate(apIDA, false);
+        operator delete(apIDA);
     }
 }
 }   // namespace ns_SoundIDReleaseFunc_operator_call_NiNode
@@ -950,7 +949,7 @@ void* BSTArray_BSSoundHandle_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -972,7 +971,7 @@ Cls* Cls::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocat
 {
     vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -986,7 +985,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle(OwnedObject
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

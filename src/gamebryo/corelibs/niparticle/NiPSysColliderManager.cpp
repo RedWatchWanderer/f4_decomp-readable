@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiAVObject.h"
@@ -528,39 +529,8 @@ void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 }   // namespace ns_NiPSysColliderManager_dtor
 
 // @f4 0x141c6d7b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiPSysCollider>& NiPointer<NiPSysCollider>::operator=(NiPSysCollider*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c6d810
 namespace ns_NiPSysColliderManager_scalar_deleting_dtor {
@@ -597,7 +567,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
     }
     NiPSysModifier_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -663,38 +633,18 @@ void NiPSysCollider_SetManager(C* self, void* pkManager)
 
 // @f4 0x141c6d8e0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:67
 namespace ns_NiPSysCollider_SetNext {
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct RefCounted : public NiRefObject {};
 
 struct NiPSysCollider
 {
     uint8_t unknown000[0x38];
-    RefCounted* m_spNext;
+    NiPointer<RefCounted> m_spNext;
     void SetNext(RefCounted* source);
 };
 
 void NiPSysCollider::SetNext(RefCounted* pkNext)
 {
-    RefCounted* previous = m_spNext;
-    if (previous != pkNext)
-    {
-        if (pkNext != NULL)
-        {
-            _InterlockedIncrement(&pkNext->m_uiRefCount);
-        }
-        m_spNext = pkNext;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            {
-                previous->DeleteThis();
-            }
-        }
-    }
+    m_spNext = pkNext;
 }
 }   // namespace ns_NiPSysCollider_SetNext
 

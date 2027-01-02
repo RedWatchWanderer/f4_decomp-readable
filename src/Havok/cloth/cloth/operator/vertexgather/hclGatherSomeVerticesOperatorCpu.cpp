@@ -16,7 +16,7 @@ struct Object
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_name; // +0x10
     uint8_t pad11[0x7];
     int m_type; // +0x18
     uint8_t pad1c[0x4];
@@ -36,13 +36,13 @@ void* hclGatherSomeVerticesOperator_ctor_hclGatherSomeVerticesOperatorCpu(Object
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
-    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    hkStringPtr_ctor_char(&apArg1->m_name, 0);
     (&apArg1->m_type)[0] = 3;
     apArg1->m0 = hclGatherSomeVerticesOperator_vftable;
     apArg1->m_vertexPairs_m_capacityAndFlags = 0x80000000;
     apArg1->m_vertexPairs_m_data = 0;
     apArg1->m_vertexPairs_m_size = 0;
-    hkStringPtr_operator_assign_char(&apArg1->m10, "Gather Some Vertices");
+    hkStringPtr_operator_assign_char(&apArg1->m_name, "Gather Some Vertices");
     apArg1->m_gatherNormals = 0;
     return apArg1;
 }
@@ -348,15 +348,6 @@ struct hkMatrix4f {
     }
 };
 
-struct hclVectorBuffer {
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint8 m_unk0D;
-    hkUint16 m_unk0E;
-    hkUint64 m_unk10;
-};
-
 struct hclTriangleBuffer {
     void* m_data;
     hkUint64 m_unk08;
@@ -378,10 +369,7 @@ public:
 
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
-    struct VertexPair {
-        hkUint16 m_indexInput;
-        hkUint16 m_indexOutput;
-    };
+    struct VertexPair;
 
     VertexPair* m_vertexPairs_m_data;
     hkInt32 m_vertexPairs_m_size;

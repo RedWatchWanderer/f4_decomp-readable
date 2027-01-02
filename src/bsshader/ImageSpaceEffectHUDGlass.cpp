@@ -16,6 +16,7 @@
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d65d0  bsshader/ImageSpaceEffectHUDGlass.cpp:354
 // Does nothing (an empty override or callback).
@@ -258,7 +259,7 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
     unsigned int auiInputTarget1,
     unsigned int auiInputTarget2)
 {
-    void* block = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* block = operator new(0x90);
     void*** pTextureBases = nullptr;
     ImageSpaceShaderParam* pparam;
     if (block != nullptr)
@@ -308,7 +309,7 @@ struct ImageSpaceEffectHUDGlass;
 struct ImageSpaceEffectHUDGlass
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char pTextures; // +0x40
 };
 
 extern unsigned char fDownSample1024[];
@@ -320,7 +321,7 @@ void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int
 void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apManager)
 {
     ImageSpaceEffect_SetEffectCount(apArg1, 8);
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->m40, 4);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->pTextures, 4);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0, 0x9d, 0, 1, -1);
     void* pdownparam = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 1, 0 + 0x66, 2, 0, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 2, 0x9e, 3, 2, -1);
@@ -1069,7 +1070,7 @@ void* ImageSpaceEffectHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectHUDGlass_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 
 // src: PC_PDB_2019 0x141c11dc0 (function name, parameter names)
@@ -11,12 +11,6 @@ class NiCloningProcess;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global array new over the memory manager, and its parameter)
-inline void* operator new[](unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (constructors, destructor, assignment, QEmptyString and its static); a private stand-in until
 // include/ has it

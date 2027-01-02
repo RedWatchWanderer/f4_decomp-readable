@@ -1070,13 +1070,6 @@ public:
     hkArray<hknpDeactivatedIsland*> m_newlyDeactivatedIslands;
 };
 
-class hknpWorld
-{
-public:
-    hkUint8 m_worldData[0x4a0];
-    hknpDeactivationManager* m_deactivationManager;
-};
-
 class hknpCsContactJacGrid
 {
 public:
@@ -1571,9 +1564,6 @@ public:
     {
     };
 
-    class Reader : public hkBlockStreamBase::Reader
-    {
-    };
 };
 
 template <typename T>

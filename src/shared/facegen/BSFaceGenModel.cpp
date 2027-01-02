@@ -1,4 +1,6 @@
 // Functions of shared/facegen/BSFaceGenModel in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -12,6 +14,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
@@ -29,6 +32,9 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "fields/BSFaceGenModel.h"
 #include "types/BSFaceGenModelMeshData.h"
+#include "NiPointer.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14067e7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
@@ -746,9 +752,7 @@ void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
 
 // @f4 0x14067f950  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel {
-struct BSFaceGenModelMeshData {
-    uint32_t uiRefCount;
-};
+struct BSFaceGenModelMeshData : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFaceGenModelMeshData {
     BSFaceGenModelMeshData* pPtr;
@@ -762,9 +766,7 @@ BSTSmartPointer_BSFaceGenModelMeshData* BSTSmartPointer_operator_assign_BSFaceGe
     BSFaceGenModelMeshData* incoming = aRhs->pPtr;
     BSFaceGenModelMeshData* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFaceGenModelMeshData>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenModelMeshData_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);
@@ -805,41 +807,14 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
 }   // namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel_2
 
 // @f4 0x14067fa40  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace BSSkin {
-struct Instance {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_BSSkin_Instance_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSSkin { class Instance : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSSkin_Instance_operator_assign
+template NiPointer<ns_NiPointer_BSSkin_Instance_operator_assign::BSSkin::Instance>&
+    NiPointer<ns_NiPointer_BSSkin_Instance_operator_assign::BSSkin::Instance>::operator=(
+        ns_NiPointer_BSSkin_Instance_operator_assign::BSSkin::Instance*);
 
-struct RefCell42a {
-    BSSkin::Instance* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, BSSkin::Instance* apObject)
-{
-    BSSkin::Instance* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14067fa80  bsresource/BSResourceEntryDB.h:363
 namespace ns_BSResource_RHandleType_operator_assign_BSFaceGenModel {
@@ -920,7 +895,7 @@ void *__fastcall BSFaceGenModel_scalar_deleting_dtor(void *thisPtr, int flags)
     BSFaceGenModel_dtor(thisPtr);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -973,7 +948,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
     NiExtraData_dtor(apArg1);
     if ((1 & apArg2) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -989,7 +964,7 @@ void* BSFaceGenModelMeshData_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenModelMeshData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1037,13 +1012,13 @@ namespace TRI {
 struct TriData {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t Data;
 };
 }
 }
 
 void* BSFaceGenDB_TRI_TriData_QData(BSFaceGenDB::TRI::TriData* self) {
-    return &self->unk10;
+    return &self->Data;
 }
 
 // @f4 0x14067fd40  shared/facegen/BSFaceGenModel.h:80
@@ -1093,13 +1068,13 @@ struct BSFaceGenModelMeshData
 struct Type1_18
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 Data;
 };
 
 unsigned __int64 BSFaceGenModelMeshData::QTriData()
 {
 
-	return hTri->u20 + 0x10;
+	return hTri->Data + 0x10;
 }
 }   // namespace ns_BSFaceGenModelMeshData_QTriData
 
@@ -1116,7 +1091,7 @@ void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenModelMeshData_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release

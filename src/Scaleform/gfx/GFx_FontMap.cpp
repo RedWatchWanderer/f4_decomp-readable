@@ -1404,10 +1404,6 @@ public:
     void* m_pNode;                                          // +0x00
 };
 
-class StringLH : public String
-{
-};
-
 namespace GFx
 {
 namespace FontMap

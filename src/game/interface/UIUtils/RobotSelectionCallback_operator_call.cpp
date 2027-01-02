@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <new>
@@ -463,8 +464,7 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
             NiMatrix3 rotMat = { { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } } };
             NiMatrix3_FromEulerAnglesXYZ(&rotMat, 0.0f, 0.0f, robotHeading);
             TESObjectREFR_SetOrientation(hrobotRef, rotMat);
-            void* mem = MemoryManager::Instance().Allocate(0x28, 0, false);
-            WorkbenchMenuBase::InitParams* params = mem ? new (mem) WorkbenchMenuBase::InitParams() : 0;
+            WorkbenchMenuBase::InitParams* params = new WorkbenchMenuBase::InitParams();
             params->hWorkbench = hWorkbench.iBits;
             TESObjectREFR* old = (&params->pRef)[0];
             if (old != hrobotRef) {

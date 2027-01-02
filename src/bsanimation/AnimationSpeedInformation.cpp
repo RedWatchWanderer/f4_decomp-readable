@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSScrapArray.h"
 #include <stdlib.h>
@@ -37,6 +38,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 template <class T0, class T1> struct BSTTuple;
 namespace AnimationSpeedInformationTypes { struct RequestedSpeed; }
@@ -337,7 +339,7 @@ float AnimationSpeedContour::CompareSpeedToContour(
                 float fAdjustment = 0.0f;
                 if (fRatio >= 0.0f)
                 {
-                    fAdjustment = (-fRatio > -fSameBinAdjustmentFactorS_uValue_str) ? -fRatio : -fSameBinAdjustmentFactorS_uValue_str;
+                    fAdjustment = BSMAX(-fRatio, -fSameBinAdjustmentFactorS_uValue_str);
                 }
                 else
                 {
@@ -363,15 +365,9 @@ float AnimationSpeedContour::CompareSpeedToContour(
 
 // @f4 0x1416eb7d0  bsanimation/AnimationSpeedInformation.cpp:292
 namespace ns_AnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection {
-struct RequestedSpeed
-{
-    float fRequestedSpeed;
-};
+struct RequestedSpeed;
 
-struct GraphSpeedInput
-{
-    float fGraphSpeedInput;
-};
+struct GraphSpeedInput;
 
 enum AnimationSpeedInformationTypes_GraphSpeedInputResponse
 {
@@ -1293,7 +1289,7 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_AnimationSpeedContour(BSTScat
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -2081,7 +2077,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IBSTCreator_AnimationSpeedContou
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2122,7 +2118,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     BSFixedString_dtor(&name);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2132,7 +2128,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_AnimationSpeedContour {
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct AnimationSpeedContour;
@@ -2179,7 +2175,7 @@ void* AnimationSpeedContour_scalar_deleting_dtor(void* apArg1, int apArg2)
     AnimationSpeedContour_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -10,9 +10,7 @@ namespace ns_hknpSparseCompactMapUtil_sort {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct Entry
-{
-};
+struct Entry;
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(Entry* arr, int low, int high, Less comp);
 
@@ -29,9 +27,7 @@ namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry {
 // addr: 0x1418fb330
 // src: reasoned name
 
-struct Entry
-{
-};
+struct Entry;
 
 extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(Entry* arr, int low, int high, Less comp);
 

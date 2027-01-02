@@ -1410,12 +1410,12 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanc
 	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal10);
 	SendUIMessage_SendInventoryUpdateMessage(handle, v1);
 	}
-	TBO_InstanceData* v2 = aObject->spInstanceData;
-	if (v2)
+	TBO_InstanceData* instanceData = aObject->spInstanceData;
+	if (instanceData)
 	{
-	if (!_InterlockedDecrement(&v2->uiRefCount))
+	if (!_InterlockedDecrement(&instanceData->uiRefCount))
 	{
-	delete v2;
+	delete instanceData;
 	}
 	}
 }
@@ -2026,10 +2026,7 @@ uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(BG
 
 // @f4 0x140e1e210  game/ai/ActorEquipManager.cpp:733
 namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call {
-struct Target
-{
-    void* data;
-};
+struct Target;
 
 struct EquippedItem
 {
@@ -2466,7 +2463,7 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pEquipSlot;
 };
 
 struct Object5
@@ -2503,7 +2500,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(BSTArray
         do
         {
             int value5;
-            if (functor->ballowEquip->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->apEquipper->m0, cur, cur->m10)) != 0)
+            if (functor->ballowEquip->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->apEquipper->m0, cur, cur->pEquipSlot)) != 0)
             {
                 value5 = 1;
             }
@@ -3190,8 +3187,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.spStackData)
                 rItem.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);
@@ -3223,9 +3220,7 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<lambda_
 
 // @f4 0x140e1fc90  shared/misc/BGSInventoryEquipSlots.h:80
 namespace ns_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
-struct BGSEquipSlot {
-    void* unk00;
-};
+class BGSEquipSlot;
 
 struct Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
     void* __this;

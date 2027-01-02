@@ -287,10 +287,7 @@ CombatBehaviorThread::~CombatBehaviorThread()
 namespace ns_CombatBehaviorThread_StartUpdate {
 
 
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
+class BGSLoadFormBuffer;
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -366,21 +363,7 @@ public:
     CombatBehaviorTreeNode* pParent;    // 10
 };
 
-// src: symbol map (CombatBehaviorTreeManager)
-class CombatBehaviorTreeManager
-{
-public:
-    CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
-};
-
-
-// src: symbol map (CombatBehaviorController)
-class CombatBehaviorController
-{
-public:
-    void QueueThread(CombatBehaviorThread* thread);
-    void RemoveThread(CombatBehaviorThread* thread);
-};
+class CombatBehaviorController;
 
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -816,7 +799,7 @@ struct TargetStruct
 struct CompareStruct
 {
     uint8_t unk00[0x10];
-    uint64_t unk10;
+    uint64_t pParent;
 };
 
 extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
@@ -824,7 +807,7 @@ extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
     CompareStruct* comp = (CompareStruct*)self->pCurrentNode;
     if (comp != nullptr)
     {
-        if (comp->unk10 == self->pPreviousNode)
+        if (comp->pParent == self->pPreviousNode)
         {
             return true;
         }
@@ -917,10 +900,7 @@ bool CombatBehaviorThread_CheckRelated(const void *first, const void *second) {
 namespace ns_CombatBehaviorThread_Resume {
 
 
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
+class BGSLoadFormBuffer;
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -969,33 +949,7 @@ public:
 
 class CombatBehaviorThread;
 
-// src: RTTI (CombatBehaviorTreeNode)
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void GetName();
-    virtual void Enter();
-    virtual void Exit();
-    virtual void Update();
-    virtual void Abort();
-    virtual void SaveGame();
-    // src: reasoned name (slot 7, loads the node's state for the thread)
-    virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
-
-    CombatBehaviorTreeNode* FindChild(const BSFixedString& name) const;
-
-    BSFixedString Name;                 // 08
-    CombatBehaviorTreeNode* pParent;    // 10
-};
-
-// src: symbol map (CombatBehaviorTreeManager)
-class CombatBehaviorTreeManager
-{
-public:
-    CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
-};
-
+class CombatBehaviorTreeNode;
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController
@@ -1095,10 +1049,7 @@ void CombatBehaviorThread::CombatBehaviorThread_Suspend() {
 namespace ns_CombatBehaviorThread_Unsuspend {
 
 
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
+class BGSLoadFormBuffer;
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -1150,33 +1101,7 @@ public:
 
 class CombatBehaviorThread;
 
-// src: RTTI (CombatBehaviorTreeNode)
-class CombatBehaviorTreeNode
-{
-public:
-    virtual ~CombatBehaviorTreeNode();
-    virtual void GetName();
-    virtual void Enter();
-    virtual void Exit();
-    virtual void Update();
-    virtual void Abort();
-    virtual void SaveGame();
-    // src: reasoned name (slot 7, loads the node's state for the thread)
-    virtual void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer) const;
-
-    CombatBehaviorTreeNode* FindChild(const BSFixedString& name) const;
-
-    BSFixedString Name;                 // 08
-    CombatBehaviorTreeNode* pParent;    // 10
-};
-
-// src: symbol map (CombatBehaviorTreeManager)
-class CombatBehaviorTreeManager
-{
-public:
-    CombatBehaviorTreeNode* FindRootNode(const BSFixedString& name) const;
-};
-
+class CombatBehaviorTreeNode;
 
 // src: symbol map (CombatBehaviorController)
 class CombatBehaviorController

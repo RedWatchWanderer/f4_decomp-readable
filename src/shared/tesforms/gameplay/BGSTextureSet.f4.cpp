@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
@@ -50,19 +51,6 @@ public:
     TESBoundObject();
     virtual ~TESBoundObject();
     uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -173,7 +161,6 @@ class DecalData
 {
 public:
 	~DecalData();
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class BGSTextureSet
@@ -368,7 +355,6 @@ public:
 // src: PC_PDB_2019 (class name)
 class NiMemObject {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 // src: PC_PDB_2019 (class name)
@@ -629,10 +615,6 @@ class QueuedHandles : public QueuedFile {
 
 public:
   QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
 };
 } // namespace BSTextureDB
 template <class T> class BSAutoQueuedResourceCollection {
@@ -739,7 +721,7 @@ void BGSTextureSet::CreateNullTextureSet()
     MemoryContext memoryContext(0x62);
     if (!BGSTextureSet_pNullTextureSet) {
         const size_t textureSetSize = 0x350;
-        if (void* storage = MemoryManager::Instance().Allocate(textureSetSize, 0, false))
+        if (void* storage = operator new(textureSetSize))
             BGSTextureSet_pNullTextureSet = ::new (storage) BGSTextureSet;
         else
             BGSTextureSet_pNullTextureSet = nullptr;

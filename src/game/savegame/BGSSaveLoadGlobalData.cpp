@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DatabaseHandles.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
@@ -2341,7 +2342,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint32_t flags) {

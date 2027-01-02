@@ -35,6 +35,7 @@
 #include "shared/TESCondition.h"
 #include "shared/DFALL.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESConditionItem.h"
 #include "types/IDLE_ANIM_ROOT.h"
 #include "types/ScrapHeap.h"
@@ -48,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "types/TESIdleForm.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -467,7 +469,7 @@ void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(EntryI
 inline void* AllocateNamedEntry()
 {
     const size_t entrySize = 0x48;
-    return MemoryManager::Instance().Allocate(entrySize, 0, false);
+    return operator new(entrySize);
 }
 
 NamedEntry*TESIdleManager::AddIdleAnimRoot(const char* apBehaviorGraphName)
@@ -488,11 +490,6 @@ NamedEntry*TESIdleManager::AddIdleAnimRoot(const char* apBehaviorGraphName)
 // @f4 0x1405aaac0  shared/tesforms/character/TESIdleManager.cpp:388
 namespace ns_TESIdleManager_AddIdleAnimRoot_TESIdleForm {
 struct TESIdleForm;
-
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct TESIdleForm
 {
@@ -1652,9 +1649,7 @@ extern "C" int TESIdleManager_lambda_88342bdd_helper_func_cdecl(TESIdleForm** pi
 
 // @f4 0x1405abc60  shared/tesforms/character/TESIdleManager.cpp:237
 namespace ns_TESIdleManager_lambda_eb0f7f22_operator_call {
-struct Object
-{
-};
+struct Object;
 
 bool TESIdleForm_InitParents(Object* object, void* arg) throw();
 
@@ -3000,7 +2995,7 @@ uint32_t ObjectEventFinder_operator_call(uint8_t* a0, uint64_t apIdle)
 {
     uint8_t* form = (uint8_t*)apIdle;
     uint32_t result = 0;
-    if (form != 0 && ((uint8_t)(*(uint32_t*)(form + 0x10) >> 5) & 1) == 0) {
+    if (form != 0 && ((uint8_t)(reinterpret_cast<TESIdleForm*>(form)->iFormFlags >> 5) & 1) == 0) {
         uint64_t paramdata[14];
         ConditionCheckParams_ctor_TESForm((uint8_t*)paramdata, *(uint8_t**)(a0), *(uint8_t**)(a0 + 0x8), 0);
         uint64_t itemchecker = *(uint64_t*)(a0 + 0x18);
@@ -3035,7 +3030,7 @@ IdleAnimationMap* BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_scalar_deleting_dto
     NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(map);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(map, false);
+        operator delete(map);
     }
     return map;
 }
@@ -3058,7 +3053,7 @@ void* DeleteNiTMapCharConstIDLE_ANIM_ROOT(void* object, uint32_t flags) {
     NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3075,7 +3070,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemCharConstIDLE_ANIM_ROOTCharConstIDLE_ANIM_R
     NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3091,7 +3086,7 @@ void* NiTStringMap_IDLE_ANIM_ROOT_scalar_deleting_dtor(void* object, uint32_t fl
     NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3107,7 +3102,7 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTMap(void* object, uint32_t fl
     NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3143,7 +3138,7 @@ void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
     NiFree_NiMemoryDefines(value4);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3165,7 +3160,7 @@ template unsigned int BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::AddUninitia
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate {
 void* DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Allocate
 
@@ -3217,7 +3212,7 @@ extern "C" void NiTStringTemplateMap_ClearValue_NiTMap(NiTStringTemplateMap_Clea
 namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate {
 void DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_Deallocate
 
@@ -3233,7 +3228,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTMap_char_IDLE_ANIM_ROOT_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_val = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_DeleteItem
 
@@ -3378,7 +3373,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<const char*, IDLE_ANIM_ROOT*>* NiTMap_char_IDLE_ANIM_ROOT_NewItem(NiTMap<const char*, IDLE_ANIM_ROOT*>*)
 {
-    return static_cast<NiTMapItem<const char*, IDLE_ANIM_ROOT*>*>(MemoryManager::Instance().Allocate(sizeof(NiTMapItem<const char*, IDLE_ANIM_ROOT*>), 0, false));
+    return static_cast<NiTMapItem<const char*, IDLE_ANIM_ROOT*>*>(operator new(sizeof(NiTMapItem<const char*, IDLE_ANIM_ROOT*>)));
 }
 }   // namespace ns_NiTMap_char_IDLE_ANIM_ROOT_NewItem
 

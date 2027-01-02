@@ -12,7 +12,7 @@ struct GlobalA
     uint8_t pad0[0x40];
     uint32_t m40;
     uint8_t pad44[0x40];
-    float m84;
+    float fMagicTimeSlowdown;
 };
 
 struct GlobalB
@@ -78,7 +78,7 @@ void PlayerCharacter_AddPlayerAction(void*, uint32_t, uint32_t);
 bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
     GlobalA* ga = BSTSingletonSDMBase_pinstanceS_VATS;
-    if (ga->m40 == 0 && 0.0f == ga->m84)
+    if (ga->m40 == 0 && 0.0f == ga->fMagicTimeSlowdown)
     {
         ActorValue* avh = BSTSingletonImplicit_ActorValue_QInstance();
         float av = arActor.mAVOwner.GetActorValue(avh->pBOW_SPEED_BONUS);
@@ -125,13 +125,13 @@ struct BowZoomState {
     uint8_t unk00[0x40];
     uint32_t unk40;   // 40
     uint8_t unk44[0x40];
-    float unk84;      // 84
+    float fMagicTimeSlowdown;      // 84
 };
 
 // src: reasoned layout from this function: the player camera's flag at +0x1A5
 struct BowZoomCamera {
     uint8_t unk000[0x1a5];
-    bool unk1A5;      // 1A5
+    bool bBowZoomedIn;      // 1A5
 };
 
 class PlayerCharacter;
@@ -149,13 +149,13 @@ void PlayerCharacter_RemovePlayerAction(PlayerCharacter* player, uint32_t value,
 bool ExecuteHandler(BowZoomStopHandler* handler, Actor& arActor, const BSFixedString& tag)
 {
     BowZoomState* state = BSTSingletonSDMBase_pinstanceS_VATS;
-    if (!state->unk40 && state->unk84 == 0.0f) {
+    if (!state->unk40 && state->fMagicTimeSlowdown == 0.0f) {
         BSTimer_SetGlobalTimeMultiplier(&appTimer, 1.0f, 0);
     }
-    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoomedIn) {
         Actor_HeavyBreath(&arActor, DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND, 0);
     }
-    BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5 = false;
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoomedIn = false;
     PlayerCharacter_RemovePlayerAction(pPlayer, PLAYER_ACTION_IRON_SIGHTS, 0);
     return true;
 }

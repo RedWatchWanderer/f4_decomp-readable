@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 void BSPathManager_dtor(uint8_t *self);
 
@@ -21,7 +21,7 @@ void BSPathManager_dtor(uint8_t *self)
     this_00 = *(uint8_t **)self;
     if (this_00 != (uint8_t *)0x0) {
         PathManagerImpl_dtor(this_00);
-        MemoryManager::Instance().Deallocate((void *)(this_00), false);
+        operator delete((void *)(this_00));
     }
     return;
 }

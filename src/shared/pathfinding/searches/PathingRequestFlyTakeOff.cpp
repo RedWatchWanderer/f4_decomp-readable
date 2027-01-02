@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyTakeOff in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -301,7 +301,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyTakeOff(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -319,7 +319,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -337,7 +337,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -361,7 +361,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPath
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -375,7 +375,7 @@ void* PathingRequestFlyTakeOff_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -395,7 +395,7 @@ void PathingRequestFly_ctor(BSPathingRequest*);
 
 BSPathingRequest* BSTDerivedCreator_PathingRequestFlyTakeOff_BSPathingRequest_Create()
 {
-	BSPathingRequest* r1 = static_cast<BSPathingRequest*>(MemoryManager::Instance().Allocate(0x160, 0, false));
+	BSPathingRequest* r1 = static_cast<BSPathingRequest*>(operator new(0x160));
 	if (r1)
 	{
 	PathingRequestFly_ctor(r1);

@@ -22,7 +22,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c8a960  game/magic/ValueModifierEffect.cpp:86
 namespace ns_ValueModifierEffect_Instantiate {
@@ -59,7 +59,6 @@ public:
     ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     virtual ~ActiveEffect();
 
-    __forceinline static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     char pad08[0x80 - 0x08];
@@ -194,13 +193,6 @@ public:
     MagicTarget::SpellDispelData* pPostUpdateDispelList;
     unsigned char ucFlags;
 };
-
-// src: PC_PDB_2019 IMovementState
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
-
 
 // src: RTTI (Actor), PC_PDB_2019 (bases)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {

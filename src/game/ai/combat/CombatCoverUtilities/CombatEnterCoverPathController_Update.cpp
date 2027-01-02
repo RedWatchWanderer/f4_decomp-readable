@@ -5,7 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
@@ -42,12 +42,6 @@
 #include "BSTEventSource.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x141012550 (function name and the parameter and local names); src: PDB 1.10.155 (class, struct, member,
 // method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types;

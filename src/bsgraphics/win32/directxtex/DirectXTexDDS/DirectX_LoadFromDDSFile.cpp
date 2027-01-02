@@ -1,14 +1,9 @@
 // src: PC_PDB_2019 0x141d38bd0
 // src: DirectXTex (MIT, Microsoft) DirectXTexDDS.cpp, 2012 release: LoadFromDDSFile
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <memory>
-
-// the game's array delete goes to its memory manager
-inline void operator delete[](void* apMemory) {
-  MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace DirectX {
 

@@ -69,7 +69,7 @@ public:
 // src: PC_PDB_2019 0x1407894c0
 void NavMeshSearchFlee::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, BSNavmesh* apNavMesh, unsigned short aiTriangle) const
 {
-    apNode->NodeData.pNavmesh = apNavMesh;
+    apNode->NodeData.pNavMesh = apNavMesh;
     apNode->NodeData.usTriangle = aiTriangle;
     // the triangle's centroid (summed into a copy of the first vertex; BSNavmesh::GetCenter, kept copy 0x1400232b0,
     // adds the three in another order and is not what this function inlines)

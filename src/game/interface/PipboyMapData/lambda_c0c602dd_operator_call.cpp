@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -39,10 +39,6 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, its parameters), with the body of the game's own copy
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
@@ -614,12 +610,7 @@ public:
     uint8_t unknown048[0x50];
 };
 
-// src: PDB 1.10.155 (class PipboyThrottleManager: ValueMap; size 0x30)
-class PipboyThrottleManager
-{
-public:
-    BSTHashMap<unsigned int, IPipboyThrottledValue*, BSTDefaultScatterTable> ValueMap;
-};
+class PipboyThrottleManager;
 
 // src: PDB 1.10.155 (class BGSQuestObjective: pOwnerQuest)
 class BGSQuestObjective

@@ -129,20 +129,6 @@ public:
     const char* m_name;     // +38
     uint8_t pad40[0x10];
 };
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
@@ -442,6 +428,12 @@ void hkbTransitionEffect::getChildren(int flags, hkArray<hkbNodeChildInfo>** chi
 
 // @f4 0x141ecc990  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:463
 namespace ns_hkbBlendingTransitionEffect_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
@@ -449,7 +441,7 @@ extern void hkbBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
 void hkbBlendingTransitionEffect_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x140);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x140);
   if (value1 == 0) {
     return;
   }
@@ -661,13 +653,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

@@ -1,7 +1,7 @@
 // Functions of game/script/bindings/BGSBGSInstanceNamingRulesBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -80,7 +80,7 @@ void GameScript::BindBGSInstanceNamingRulesToScript(
 {
     TlsGuard guard;
 
-    void* p = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* p = operator new(0x58);
     typedef BSScript::NativeFunction1<BGSInstanceNamingRules, void,
                                       BGSInstanceNamingRules const*> NFCtor;
     NFCtor* fn;
@@ -150,33 +150,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
-
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;

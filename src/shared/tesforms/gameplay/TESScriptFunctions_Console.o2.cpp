@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "SCRIPT_PARAMETER.h"
@@ -1071,7 +1072,7 @@ bool Script_ReloadPapyrusScript(void* apParameters, const char* apCompiledParams
     kscriptList.state.currentCount = 1;
     kscriptList.state.descriptor = &BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
 
-    kscriptList.state.entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(16, 0, false));
+    kscriptList.state.entries = static_cast<BSTScatterTableEntry*>(ourMalloc(16));
     if (kscriptList.state.entries) {
         uint32_t remaining = kscriptList.state.entryCount;
         if (remaining != 0) {
@@ -2926,7 +2927,7 @@ struct IVirtualMachine
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* unk198();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 struct Context
@@ -2975,7 +2976,7 @@ int PrintPapyrusObjectsOnAliasToConsole_operator_call(Context* context, BGSRefAl
     printHeader.arRefAlias = holder;
     printHeader.questFormID = &value;
 
-    IObjectHandlePolicy* result = inner->unk198();
+    IObjectHandlePolicy* result = inner->GetObjectHandlePolicy();
     NextResult* next = result->GetHandleForObject(0xa1, holder);
     PrintPapyrusValues_lambda_e4ea931f(next, &context->spVM, context->PapyrusVarAndScriptName, &printHeader);
 
@@ -3136,7 +3137,7 @@ struct IObjectHandlePolicy
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void* unk38(int, void*);
+    virtual void* GetHandleForObject(int, void*);
 };
 
 void* PrintPapyrusValues_lambda_28a33824(void*, void*, void*, void*);
@@ -3148,7 +3149,7 @@ int PrintPapyrusObjectsOnMagicEffectToConsole_operator_call(Object3* apArg1, BST
     {
         tmp = apArg2;
         IObjectHandlePolicy* result = apArg1->pvm->unk198(apArg2);
-        PrintPapyrusValues_lambda_28a33824(result->unk38(0xa3, apArg2->pPtr), apArg1, apArg1->sPapyrusVarAndScriptName, &tmp);
+        PrintPapyrusValues_lambda_28a33824(result->GetHandleForObject(0xa3, apArg2->pPtr), apArg1, apArg1->sPapyrusVarAndScriptName, &tmp);
     }
     return BSContainer::Continue;
 }
@@ -3209,10 +3210,7 @@ struct TypeInfo
     SmartPtr* __restrict parent;
 };
 
-struct String
-{
-    uint8_t pData[8];
-};
+struct String;
 
 extern uint8_t sEmptyStateNameC_TESScriptFunctions_Console[];
 uint8_t BSScript_ObjectTypeInfo_GetStateFunction(void*, const String&, const String&, SmartPtrHolder&, bool);
@@ -4346,7 +4344,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 struct Cls {
     void* unk00;
-    uint8_t* unk08;
+    uint8_t* bheaderShown;
 };
 
 extern "C" void TESScriptFunctions_Console_lambda_bddc1f6b_operator_call(Cls* self, void* apCell, void* apFile)
@@ -4358,9 +4356,9 @@ extern "C" void TESScriptFunctions_Console_lambda_bddc1f6b_operator_call(Cls* se
     void* rsi = apFile;
     void* r = BSstristr_BGSModelMaterialSwap(rbx, self->unk00);
     if (r != nullptr) {
-        if (*self->unk08 == 0) {
+        if (*self->bheaderShown == 0) {
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "----EXTERIOR CELLS--------------------");
-            *self->unk08 = 1;
+            *self->bheaderShown = 1;
         }
         if (rsi != nullptr) {
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "%s CELL: %s'", rsi, rbx);
@@ -5137,11 +5135,7 @@ template <class T, class Allocator, uint32_t PAGE_SIZE>
 class BSTObjectArena : public Allocator
 {
 public:
-    struct Page
-    {
-        char cElements[sizeof(T) * PAGE_SIZE];
-        Page* pNext;
-    };
+    struct Page;
 
     uint32_t GetSize() const { return uiSize; }
 
@@ -9461,7 +9455,7 @@ void UIMessage_ctor(ConsoleData*);
 
 std_unique_ptr_ConsoleData* UIMessageDataFactory_CreateT_ConsoleData(std_unique_ptr_ConsoleData* apThis)
 {
-	ConsoleData* r1 = static_cast<ConsoleData*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	ConsoleData* r1 = static_cast<ConsoleData*>(operator new(0x38));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
@@ -11717,6 +11711,12 @@ uint32_t TESContainer::TESContainer_ForEachContainerObject_lambda_4015a807(Visit
 
 // @f4 0x14053f6a0  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_bbe79b56 {
+struct ContainerObject
+{
+    char pad0[0x8];
+    __int64 pObj; // +0x8
+};
+
 struct lambda_bef55f28   // the members used here
 {
     layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* spplacedref;   // 0x00
@@ -11734,15 +11734,15 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
     unsigned int v1011;
     __int64 v1013;
     __int64 v1014;
-    unsigned int v1015;
-    layout::BGSInventoryItem* v1016;
+    unsigned int i_count;
+    layout::BGSInventoryItem* ritem2;
     __int64 v1017;
     unsigned int v1019;
-    const lambda_bef55f28* v1020;
-    layout::BGSInventoryItem* v1021;
+    const lambda_bef55f28* functor;
+    layout::BGSInventoryItem* ritem3;
     int v_lh0;
-    layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* v1022;
-    __int64 v1023;
+    layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* spplacedref2;
+    __int64 pactor2;
     __int64 v1024;
     __int64 v1025;
     unsigned int v1039;
@@ -11754,26 +11754,26 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
             v1013 = v1010;
             v1014 = *(__int64*)((char*)(self->pContainerObjectsA) + (v1013)*8);
             if (v1014 != (__int64)0) {
-                v1015 = (unsigned int)(*(int*)((char*)(v1014)));
-                v1016 = arFunc->ritem;
-                v1017 = *(__int64*)((char*)(v1014) + 8);
-                v1016->pObject = reinterpret_cast<TESBoundObject*>(v1017);
-                if (v1016->spStackData.pPtr != (__int64)0) {
-                    v1019 = (v1015 < v1011) ? v1011 : v1015;
-                    v1016->spStackData.pPtr->uiCount = (int)(v1019);
+                i_count = (unsigned int)(*(int*)((char*)(v1014)));
+                ritem2 = arFunc->ritem;
+                v1017 = reinterpret_cast<ContainerObject*>(v1014)->pObj;
+                ritem2->pObject = reinterpret_cast<TESBoundObject*>(v1017);
+                if (ritem2->spStackData.pPtr != (__int64)0) {
+                    v1019 = (i_count < v1011) ? v1011 : i_count;
+                    ritem2->spStackData.pPtr->uiCount = (int)(v1019);
                 }
-                v1020 = arFunc->arFunctor;
-                v1021 = arFunc->ritem;
+                functor = arFunc->arFunctor;
+                ritem3 = arFunc->ritem;
                 v_lh0 = (int)(v1007);
-                v1022 = v1020->spplacedref;
-                v1023 = (__int64)(v1020->pactor);
-                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1021);
-                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = v1023;
+                spplacedref2 = functor->spplacedref;
+                pactor2 = (__int64)(functor->pactor);
+                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(ritem3);
+                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(spplacedref2);
+                *(__int64*)((char*)((__int64)&lframe) + 16) = pactor2;
                 v1024 = (__int64)&v_lh0;
                 v1025 = (__int64)&lframe;
                 *(__int64*)((char*)((__int64)&lframe) + 24) = v1024;
-                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), v1025, (int)(v1013));
+                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(ritem3), v1025, (int)(v1013));
             }
             v1010 = v1010 + (unsigned int)1;
         } while (v1010 < self->uiNumContainerObjects);
@@ -12878,11 +12878,6 @@ struct Stack {
     uint8_t flags;
 };
 
-struct Item {
-    void* pObject;
-    Stack* spStackData;
-};
-
 struct Lambda {
     TESObjectREFR** refr;
     TESBoundObject** object;
@@ -12954,7 +12949,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308
         ++*arFunctor.uistack;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             ExtraDataList_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            operator delete(held);
         }
         pstack = pstack->spNextStack;
     }
@@ -13683,7 +13678,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiObjectNET(Callback aFu
         if (abFreeMemory)
         {
             BSTScatterTableEntry* memory = pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             uiSize = 0;
             pTable = 0;
         }
@@ -15393,7 +15388,7 @@ namespace ns_std_Allocate_Interface3D {
 // Takes a block from the engine heap, constructing the heap manager first if needed.
 inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: reasoned name. A 16-byte element of a standard container that allocates from the engine heap.
@@ -15876,13 +15871,6 @@ struct SetPapyrusVarFunctor {
     void* value;
     SetPapyrusVarFunctor(const SetPapyrusVarFunctor& other) throw()
         : object(other.object), name(other.name), value(other.value) {}
-};
-}
-
-namespace std {
-template <class T> struct _Callable_obj {
-    T callee;
-    _Callable_obj(const T& value) throw() : callee(value) {}
 };
 }
 
@@ -16495,11 +16483,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -16510,9 +16498,9 @@ void* BSTObjectArena_ctor_BSInputEnableManager(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -16763,7 +16751,7 @@ struct PropertyTypeInfo;
 struct PropertyTypeInfo
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sPropertyName; // +0x8
     uint8_t pad9[0x7];
     void* kType; // +0x10
     int ePermissions; // +0x18
@@ -16786,7 +16774,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 void* BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(PropertyTypeInfo* apArg1)
 {
     BSFixedString_ctor(apArg1);
-    BSFixedString_ctor(&apArg1->m8);
+    BSFixedString_ctor(&apArg1->sPropertyName);
     apArg1->kType = 0;
     (*(int*)&apArg1->kType) = 0;
     apArg1->ePermissions = 0;

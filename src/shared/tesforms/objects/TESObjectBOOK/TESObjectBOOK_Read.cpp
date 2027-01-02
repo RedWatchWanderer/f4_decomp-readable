@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 
 class ActorValueInfo;
@@ -15,7 +15,7 @@ public:
     {
         if (pString)
         {
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
         }
     }
 

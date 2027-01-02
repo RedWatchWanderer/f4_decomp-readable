@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -327,7 +328,7 @@ public:
     void Release()
     {
         char* pdata = pBuffer;
-        MemoryManager::Instance().Deallocate(pdata, false);
+        operator delete[](pdata);
         pBuffer = 0;
     }
 

@@ -4311,24 +4311,6 @@ namespace Scaleform
 
     struct AllocInfo;
 
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
-
     namespace UTF8Util
     {
         UInt32 DecodeNextChar_Advance0(const char** putf8Buffer);

@@ -23,6 +23,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402d1b70  shared/tesforms/gameplay/BGSDefaultObject.cpp:52
 namespace ns_BGSDefaultObject_ctor {
@@ -40,21 +41,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t cFormType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -78,8 +64,6 @@ void BSTArrayHeapAllocator_ctor(void* allocator);
 template <class T>
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     PointerArray() { BSTArrayHeapAllocator_ctor(static_cast<BSTArrayHeapAllocator*>(this)); BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this)); }
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     uint32_t Add(T item)
     {
         uint32_t currentCapacity = capacity;

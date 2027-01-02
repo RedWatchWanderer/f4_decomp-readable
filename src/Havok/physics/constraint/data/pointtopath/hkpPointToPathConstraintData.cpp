@@ -552,30 +552,6 @@ public:
     hkPadSpu<unsigned int> m_accumulatorBIndex;   // 0x84
     void (*m_beginConstraints)(const hkpConstraintQueryIn&, hkpConstraintQueryOut&, hkpSolverResults*, int);   // 0x88
 };
-// Havok/physics/constraintsolver/accumulator/hkpvelocityaccumulator.h:18  (size 0x80)
-class hkpVelocityAccumulator
-{
-public:
-    enum hkpAccumulatorContext {};   // enumerators are not in the PDB facts
-    enum hkpAccumulatorType {};   // enumerators are not in the PDB facts
-    hkEnum<hkpVelocityAccumulator::hkpAccumulatorType,unsigned char> m_type;   // 0x0
-    hkEnum<hkpVelocityAccumulator::hkpAccumulatorContext,unsigned char> m_context;   // 0x1
-    unsigned int m_deactivationClass;   // 0x4
-    float m_gravityFactor;   // 0x8
-    hkVector4f m_linearVel;   // 0x10
-    hkVector4f m_angularVel;   // 0x20
-    hkVector4f m_invMasses;   // 0x30
-    hkVector4f m_scratch0;   // 0x40
-    hkVector4f m_scratch1;   // 0x50
-    hkVector4f m_scratch2;   // 0x60
-    hkVector4f m_scratch3;   // 0x70
-};
-// Havok/physics/constraintsolver/solve/hkpsolverinfo.h:225  (size 0x408)
-struct hkpViolatedConstraintArray
-{
-    unsigned int m_nextFreeElement;   // 0x0
-    hkpConstraintInstance* m_constraints[128];   // 0x8
-};
 // Havok/physics/constraintsolver/constraint/hkpconstraintqueryout.h:19  (size 0x18)
 class hkpConstraintQueryOut
 {
@@ -583,11 +559,6 @@ public:
     hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;   // 0x0
     hkPadSpu<hkpConstraintRuntime *> m_constraintRuntime;   // 0x8
     hkPadSpu<void *> m_constraintRuntimeInMainMemory;   // 0x10
-};
-// Havok/physics/constraintsolver/jacobian/hkpjacobianschema.h:64  (size 0x1)
-class hkpJacobianSchema
-{
-public:
 };
 
 

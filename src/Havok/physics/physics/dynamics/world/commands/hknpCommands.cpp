@@ -476,9 +476,7 @@ struct hknpAttachBodyCommand {
     int m_updateInertia;        // +0x10
 };
 
-struct hknpWorld {
-    unsigned long long opaque;
-};
+class hknpWorld;
 
 extern void hknpWorld_attachBodies(hknpWorld* world, int bodyId, unsigned long long* payload,
                           int one, int updateInertia);
@@ -1539,15 +1537,6 @@ void hknpSetPointVelocityCommand::printCommand(hknpWorld* world, hkOstream& out)
 namespace ns_hknpSetWorldGravityCommand_printCommand {
 
 class hknpWorld;
-
-
-struct hkCommand
-{
-    uint16_t m_sizePaddedTo16;
-    uint8_t  m_filterBits;
-    uint8_t  m_primaryType;
-    uint16_t m_secondaryType;
-};
 
 
 struct hknpSetWorldGravityCommand : public hknpApiCommand

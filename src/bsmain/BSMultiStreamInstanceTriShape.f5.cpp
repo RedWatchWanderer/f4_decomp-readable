@@ -7,6 +7,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "shared/bscoremath.h"
 
 // @f4 0x141cc3820  bsmain/BSMultiStreamInstanceTriShape.cpp:335
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -107,16 +108,13 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
   unsigned short *pos = apfInstanceData;
   for (unsigned i = 0; i < auiInstanceCount; ++i) {
     float value = BSUtilities_ConvertHalfToFloat(*pos) + m_kLocal_m_Translate.x;
-    if (low.x >= value)
-      low.x = value;
+    low.x = BSMIN(low.x, value);
     value = BSUtilities_ConvertHalfToFloat(*pos) + m_kLocal_m_Translate.x;
-    if (high.x <= value)
-      high.x = value;
+    high.x = BSMAX(high.x, value);
 
     const unsigned short *yCoord = &pos[1];
     value = BSUtilities_ConvertHalfToFloat(*yCoord) + m_kLocal_m_Translate.y;
-    if (low.y >= value)
-      low.y = value;
+    low.y = BSMIN(low.y, value);
     value = BSUtilities_ConvertHalfToFloat(*yCoord) + m_kLocal_m_Translate.y;
     if (high.y <= value)
       high.y = value;
@@ -127,8 +125,7 @@ unsigned BSMultiStreamInstanceTriShape::AddGroup(
     if (low.z >= value)
       low.z = value;
     value = BSUtilities_ConvertHalfToFloat(*pos);
-    if (high.z <= value)
-      high.z = value;
+    high.z = BSMAX(high.z, value);
     pos += size_t(auiFloatsPerInstance - 3) + 1;
   }
   low.x -= afBoundRadius;

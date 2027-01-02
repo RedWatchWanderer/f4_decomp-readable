@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
@@ -195,7 +196,7 @@ char* BSNavmeshInfoMap_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = BSNavmeshInfoMap_vftable;
     BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(arg0, false);
+        operator delete(arg0);
     }
     return arg0;
 }
@@ -217,7 +218,7 @@ void* FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_scalar_deleting_dtor
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -230,7 +231,7 @@ extern uint8_t BSNavmeshInfoMap_IRecursiveVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSNavmeshInfoMap_IRecursiveVisitor_scalar_deleting_dtor(void** self, uint32_t flags) {

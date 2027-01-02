@@ -1,6 +1,6 @@
 // Functions of bsmain/BSPSysScaleModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -62,11 +62,6 @@ class BSPSysScaleModifier : public NiPSysModifier
 public:
     BSPSysScaleModifier() throw() {}
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     struct CurvePtr
     {

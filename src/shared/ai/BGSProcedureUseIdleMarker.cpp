@@ -38,6 +38,7 @@
 #include "AITimeStamp.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESPackage.h"
 #include "AIProcess.h"
 #include "types/CustomActorPackageData.h"
@@ -2016,7 +2017,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreate
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2027,7 +2028,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker 
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for IProcedure factories: the virtual destructor releases the object when the delete flag is set.
@@ -2060,7 +2061,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes(v
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2077,7 +2078,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(Polym
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2094,7 +2095,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2118,7 +2119,7 @@ void* BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_scalar_deleting_dtor(
 {
 	this->BGSProcedureUseIdleMarker::~BGSProcedureUseIdleMarker();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2174,7 +2175,7 @@ void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdl
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

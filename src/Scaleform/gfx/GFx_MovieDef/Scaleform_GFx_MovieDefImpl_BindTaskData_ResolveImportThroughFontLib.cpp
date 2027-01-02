@@ -137,7 +137,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall Alloc(UPInt size)                                       { return Scaleform_Memory_pGlobalHeap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -240,13 +240,7 @@ class RefCountImpl : public RefCountImplCore
 public:
      void    Release();
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>

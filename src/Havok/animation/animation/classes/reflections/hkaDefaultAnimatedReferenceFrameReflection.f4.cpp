@@ -16,23 +16,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t m_stack_m_impl;
-    uint64_t unk10;
-    uint64_t m_stack_m_cur;
-    uint64_t m_stack_m_end;
-    uint64_t m_stack_m_firstNonLifoEnd;
-    uint64_t m_stack_m_cachedEmptySlab;
-    uint64_t m_stack_m_slabAllocator;
-    uint64_t m_stack_m_largeAllocator;
-    uint64_t m_stack_m_internalAllocator;
-    uint64_t m_temp;
-    hkMemoryAllocator* m_heap;   // 58
-};
 struct hkVector4fS { float v[4]; };
 class __declspec(novtable) hkaAnimatedReferenceFrame : public hkReferencedObject {
 public:

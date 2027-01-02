@@ -7,7 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include "BSExtraData.h"
 #include "BSFixedString.h"
@@ -1138,7 +1138,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableE
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1148,7 +1148,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableE
 namespace ns_ExtraInitActions_scalar_deleting_dtor {
 inline void ReleaseMemory(void* object)
 {
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 
 class BSExtraData

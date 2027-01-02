@@ -7,6 +7,7 @@
 #include "types/CombatController.h"
 #include "Actor.h"
 #include "types/CombatAIFormulas.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141241570  game/ai/combat/CombatAIFormulas_RangedMovement.cpp:167
 
@@ -61,8 +62,7 @@ void CombatAIFormulas::CalcOptimalRanges(Actor* apActor, const NiPoint3& arTarge
     else
         minRangeOffset = minRangeOffsetMin;
     float adjustedMinRange = minRangeOffset + minRange;
-    if (adjustedMinRange >= adjustedMaxRange)
-        adjustedMinRange = adjustedMaxRange;
+    adjustedMinRange = BSMIN(adjustedMinRange, adjustedMaxRange);
     arOptimalRange.fMinRange = adjustedMinRange;
 
     CombatController* pCombatController = apActor->pCombatController;

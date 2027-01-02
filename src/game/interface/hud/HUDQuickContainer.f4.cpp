@@ -16,7 +16,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a8a090  game/interface/hud/HUDQuickContainer.cpp:40
 #pragma push_macro("SF_INLINE")
@@ -1309,7 +1309,7 @@ void* BSGFxObject_scalar_deleting_dtor(BSGFxObject* pObject, unsigned int uiFlag
 {
     pObject->~BSGFxObject();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pObject, false);
+        operator delete(pObject);
     return pObject;
 }
 }   // namespace ns_BSGFxObject_scalar_deleting_dtor

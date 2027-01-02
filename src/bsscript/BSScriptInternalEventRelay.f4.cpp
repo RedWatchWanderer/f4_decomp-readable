@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
@@ -343,7 +344,6 @@ namespace BSScript
 		public:
 			TargetList() {}
 			~TargetList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&kTargets.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddTarget(const ObjectPtr& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&kTargets.kTable, apObject, apObject); }
@@ -671,11 +671,6 @@ static inline bool ReadValue(BSStorage* stream, T& out)
     return result == 0;
 }
 
-static inline void* HeapAllocate(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 static inline void HeapFree(void* p)
 {
     MemoryManager::Instance().Deallocate(p, false);
@@ -745,7 +740,7 @@ void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(TypeSet_BSTScatterTa
     uint32_t oldCap = set->capacity;
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;
     TypeEntry* oldEntries = set->entries;
-    TypeEntry* newEntries = (TypeEntry*)HeapAllocate(sizeof(TypeEntry) * newCap);
+    TypeEntry* newEntries = (TypeEntry*)operator new(sizeof(TypeEntry) * newCap);
     for (uint32_t i = 0; i < newCap; ++i)
         newEntries[i].next = 0;
     set->capacity = newCap;
@@ -1047,7 +1042,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
         }
         if (ok) {
             if (ktargetSet.base.capacity != ktargetSet.base.free) {
-                void* memory = HeapAllocate(sizeof(BSScript_Internal_EventRelay_TargetList));
+                void* memory = operator new(sizeof(BSScript_Internal_EventRelay_TargetList));
                 BSScript_Internal_EventRelay_TargetList* holder = memory ? new (memory) BSScript_Internal_EventRelay_TargetList : 0;
                 TypeSetPtr knewTargetList(holder);
                 ktargetSet.base.Swap(knewTargetList->set.base);
@@ -1062,7 +1057,7 @@ bool BSScript_Internal_EventRelay_Load(BSStorage* akStorage, IVMSaveLoadInterfac
         }
     }
     if (ok && (kevents.base.capacity - kevents.base.free) != 0) {
-        void* memory = HeapAllocate(sizeof(EventRelay));
+        void* memory = operator new(sizeof(EventRelay));
         EventRelay* holder = memory ? new (memory) EventRelay : 0;
         arkNewRelay->Assign(holder);
         kevents.base.Swap(arkNewRelay->ptr->kEvents.base);

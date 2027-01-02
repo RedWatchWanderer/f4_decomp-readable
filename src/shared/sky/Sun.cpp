@@ -8,7 +8,9 @@
 #include "shared/FixedString.h"
 #include "Setting.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140659840  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -511,16 +513,12 @@ void Sun::RemoveTextures()
 // @f4 0x14065bb70  shared/sky/Sun.cpp:645
 namespace ns_Sun_SetAccumulator {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BSShaderAccumulator {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSShaderAccumulator : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct Sun {
     char unknown000[0x50];
-    BSShaderAccumulator* spSunAccumulator;
+    NiPointer<BSShaderAccumulator> spSunAccumulator;
 
     void Sun_SetAccumulator(BSShaderAccumulator* other);
 };
@@ -528,14 +526,7 @@ struct Sun {
 // Takes a reference to the new object and releases the old one.
 void Sun::Sun_SetAccumulator(BSShaderAccumulator* apAccum)
 {
-    BSShaderAccumulator* old = spSunAccumulator;
-    if (old != apAccum) {
-        if (apAccum)
-            _InterlockedIncrement(&apAccum->m_uiRefCount);
-        spSunAccumulator = apAccum;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spSunAccumulator = apAccum;
 }
 }   // namespace ns_Sun_SetAccumulator
 
@@ -650,39 +641,14 @@ bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_Sun_lambda_109c0dd0_helper_func_cdecl
 
 // @f4 0x14065bea0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiDirectionalLight {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_NiDirectionalLight_operator_assign {
+// Only the counted base of the class matters here.
+class NiDirectionalLight : public NiRefObject {};
+}   // namespace ns_NiPointer_NiDirectionalLight_operator_assign
+template NiPointer<ns_NiPointer_NiDirectionalLight_operator_assign::NiDirectionalLight>&
+    NiPointer<ns_NiPointer_NiDirectionalLight_operator_assign::NiDirectionalLight>::operator=(
+        ns_NiPointer_NiDirectionalLight_operator_assign::NiDirectionalLight*);
 
-struct RefCell42a {
-    NiDirectionalLight* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, NiDirectionalLight* apObject)
-{
-    NiDirectionalLight* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14065bef0
 namespace ns_Sun_scalar_deleting_dtor {
@@ -694,7 +660,7 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
     Sun_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

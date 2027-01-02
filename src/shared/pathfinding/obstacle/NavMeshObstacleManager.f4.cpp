@@ -3225,11 +3225,7 @@ class hknpBodyIdBaseDiscriminant;
 
 
 
-class bhkNPCollisionObject {
-public:
-    hknpBodyId GetBodyId() const;
-    const hknpBody* GetBody() const;
-};
+class bhkNPCollisionObject;
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:
@@ -5286,12 +5282,6 @@ public:
     uint8_t unk123;
     uint32_t unk124;
     uint64_t unk128[4];
-};
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
 class TESObjectREFR : public TESForm {

@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
@@ -117,6 +117,12 @@ void BGSZoomData_InitializeData(__int64 self)
 
 // @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77
 namespace ns_BGSZoomData_InitItemImpl {
+struct BGSZoomData
+{
+    char pad0[0x38];
+    uint64_t pISMod; // +0x38
+};
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -140,7 +146,7 @@ void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
     const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = callResult4;
+    reinterpret_cast<BGSZoomData*>(self)->pISMod = callResult4;
 }
 }   // namespace ns_BGSZoomData_InitItemImpl
 
@@ -568,7 +574,7 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteFormFactory_BGSZoomData_146_scala
 {
     object->ConcreteFormFactory<BGSZoomData, 146>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -599,7 +605,7 @@ ConcreteFormFactory<BGSZoomData, 146>* ConcreteObjectFormFactory_BGSZoomData_146
 {
     object->ConcreteFormFactory<BGSZoomData, 146>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -616,7 +622,7 @@ void* BGSZoomData_scalar_deleting_dtor(void* object, uint32_t flags)
     TESForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -627,7 +633,7 @@ void* BGSZoomData_Data_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -682,8 +688,7 @@ template<>
 // src: PC_PDB_2019 0x14030a150
 TESForm* ConcreteFormFactory<BGSZoomData, 146>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSZoomData), 0, false);
-    return new (storage) BGSZoomData;
+    return new BGSZoomData;
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_Create
 

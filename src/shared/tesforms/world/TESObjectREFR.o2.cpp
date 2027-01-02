@@ -35,6 +35,7 @@
 #include "BaseFormComponent.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <utility>
 #include "shared/BGSSaveLoadBuffer.h"
@@ -1136,7 +1137,7 @@ struct Entry {
 
 struct Owner {
     uint8_t unk00[0x50];
-    Entry* unk50;
+    Entry* pCollisionRoot;
     uint8_t unk58[0x08];
     uint32_t unk60;
     uint32_t unk64;
@@ -1164,7 +1165,7 @@ void TESObjectREFR_lambda_4d9bb533_operator_call(lambda_4d9bb533* context, Entry
     Entry* pbody = bhkNPCollisionObject_GetBody(arColObj);
 
     owner = reinterpret_cast<Owner*>(context->arHavokSaveData);
-    if (arColObj == owner->unk50)
+    if (arColObj == owner->pCollisionRoot)
         owner->flags70 |= 2;
 
     if (pbody->flags40 & 8) {
@@ -1800,7 +1801,7 @@ SceneNode* BSXFlags_ctor_int(void* storage, uint32_t type);
 
 SceneNode* TESObjectREFR_lambda_4a6cf03d_operator_call()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* storage = operator new(0x20);
     if (storage)
         return BSXFlags_ctor_int(storage, 2);
     return 0;
@@ -1815,7 +1816,7 @@ void* BSXFlags_ctor_int(void* object, uint32_t kind);
 // Allocates a 0x20-byte object from the memory manager and constructs it with kind 2.
 void* TESObjectREFR_lambda_4a6cf03d_helper_func_cdecl()
 {
-	void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+	void* memory = operator new(0x20);
 	if (memory)
 		return BSXFlags_ctor_int(memory, 2);
 	return NULL;
@@ -2064,6 +2065,12 @@ extern "C" int TESObjectREFR_lambda_6436565b_helper_func_cdecl(NiAVObject* apObj
 
 // @f4 0x140416260  shared/tesforms/world/TESObjectREFR.cpp:10742
 namespace ns_TESObjectREFR_lambda_a0a352cc_operator_call {
+struct Actor
+{
+    char pad0[0x300];
+    uint64_t pCurrentProcess; // +0x300
+};
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2088,7 +2095,7 @@ uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apC
             TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apChild);
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
             if (value8 != 0) {
-                const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x300);
+                const uint64_t value9 = reinterpret_cast<Actor*>(value8)->pCurrentProcess;
                 if (value9 != 0) {
                     const uint64_t callResult3 = Actor_GetBodyPartData(value8);
                     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
@@ -3853,6 +3860,12 @@ uint32_t ReleaseOptionalObjectResource(NiAVObject *apChild) {
 
 // @f4 0x1404177c0  shared/tesforms/world/TESObjectREFR.cpp:18219
 namespace ns_TESObjectREFR_lambda_ea0d1a46_operator_call {
+struct BGSObjectInstance
+{
+    __int64 pObject; // +0x0
+    __int64 spInstanceData; // +0x8
+};
+
 struct TESObjectREFR {
     virtual void s0();
     virtual void s1();
@@ -4120,9 +4133,9 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
             v1007 = 1;
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
-            if (*(__int64*)v1004 == v1102) {
+            if (reinterpret_cast<BGSObjectInstance*>(v1004)->pObject == v1102) {
                 v1103 = *(__int64*)(equippedItem + 8);
-                if (*(__int64*)(v1004 + 8) == v1103) goto LCopy;
+                if (reinterpret_cast<BGSObjectInstance*>(v1004)->spInstanceData == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
             goto LType;
@@ -4156,6 +4169,12 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlot
 
 // @f4 0x140417960  shared/tesforms/world/TESObjectREFR.cpp:18236
 namespace ns_TESObjectREFR_lambda_cd15dccd_operator_call {
+struct BGSObjectInstance
+{
+    __int64 pObject; // +0x0
+    __int64 spInstanceData; // +0x8
+};
+
 struct TESObjectREFR {
     virtual void s0();
     virtual void s1();
@@ -4423,9 +4442,9 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlot
             v1007 = 1;
             equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
             v1102 = *(__int64*)equippedItem;
-            if (*(__int64*)v1004 == v1102) {
+            if (reinterpret_cast<BGSObjectInstance*>(v1004)->pObject == v1102) {
                 v1103 = *(__int64*)(equippedItem + 8);
-                if (*(__int64*)(v1004 + 8) == v1103) goto LCopy;
+                if (reinterpret_cast<BGSObjectInstance*>(v1004)->spInstanceData == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
             goto LType;
@@ -5704,7 +5723,7 @@ BSXFlags* BSXFlags_ctor(void* storage);
 
 BSXFlags* TESObjectREFR_lambda_be24b7a4_operator_call()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* storage = operator new(0x20);
     return storage ? BSXFlags_ctor(storage) : 0;
 }
 }   // namespace ns_TESObjectREFR_lambda_be24b7a4_operator_call
@@ -5721,7 +5740,7 @@ BSXFlags* TESObjectREFR_lambda_be24b7a4_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -6166,16 +6185,16 @@ unsigned int TESObjectREFR_lambda_3b7d2ebb_operator_call(Object* apThis, Contain
 {
 	if (apContObj)
 	{
-	BGSInventoryItem* v0 = apThis->ritem;
+	BGSInventoryItem* ritem2 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
 	unsigned int v3 = v1;
-	if (v0->spStackData)
+	if (ritem2->spStackData)
 	{
-	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
+	ritem2->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
-	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, v0, v3);
+	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, ritem2, v3);
 	return BSContainer::Continue;
 	}
 	return BSContainer::Continue;
@@ -6554,21 +6573,21 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Contain
 	unsigned int result = 1;
 	if (apContObj)
 	{
-	BGSInventoryItem* v0 = apThis->ritem;
+	BGSInventoryItem* ritem2 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
 	unsigned int v3 = v1;
-	if (v0->spStackData)
+	if (ritem2->spStackData)
 	{
-	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
+	ritem2->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
-	HasAliasedObjectFunctor* v4 = apThis->arFunctor;
-	unsigned char hasExtra = BGSInventoryItem_HasExtra(apThis->ritem, 0x88, v0, v3);
+	HasAliasedObjectFunctor* functor = apThis->arFunctor;
+	unsigned char hasExtra = BGSInventoryItem_HasExtra(apThis->ritem, 0x88, ritem2, v3);
 	unsigned int v5 = 1;
 	if (hasExtra)
 	{
-	v4->bFound = 1;
+	functor->bFound = 1;
 	v5 = 0;
 	}
 	result = v5;
@@ -6804,13 +6823,13 @@ int TESObjectREFR_lambda_e6a68d6b_operator_call(Object* apArg1, ContainerObject*
         {
             value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
-        BGSInventoryItem* value3 = apArg1->ritem;
-        Object5* value4 = apArg1->arFunctor;
+        BGSInventoryItem* ritem2 = apArg1->ritem;
+        Object5* functor = apArg1->arFunctor;
         int value6 = 1;
-        if ((TESContainer_IsGold(value3->pObject)) != 0)
+        if ((TESContainer_IsGold(ritem2->pObject)) != 0)
         {
-            unsigned int result = BGSInventoryItem_SumStackCounts(value3);
-            (&value4->uiamount)[0]->m0 = (int)result;
+            unsigned int result = BGSInventoryItem_SumStackCounts(ritem2);
+            (&functor->uiamount)[0]->m0 = (int)result;
             value6 = 0;
         }
         value7 = value6;
@@ -12553,8 +12572,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.spStackData)
                 rItem.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
             eResult = Functor(rScratchItem);
@@ -13286,7 +13305,7 @@ struct TESContainer {
 struct Elem {
     uint32_t unk00;
     uint8_t unk04[4];
-    void* unk08;
+    void* pObj;
 };
 
 struct Outer {
@@ -13306,7 +13325,7 @@ extern "C" uint32_t TESContainer_ForEachContainerObject_lambda_c493f158(TESConta
             if (elem != nullptr) {
                 uint32_t edx = elem->unk00;
                 void* rcx = arFunc->ritem;
-                void* rax = elem->unk08;
+                void* rax = elem->pObj;
                 *static_cast<void**>(rcx) = rax;
                 void* rax2 = *reinterpret_cast<void**>(static_cast<uint8_t*>(rcx) + 8);
                 if (rax2 != nullptr) {
@@ -17384,7 +17403,7 @@ struct GetKeywordItemCountFunctor {
     void* pOutObjectsA;               // 0x00
     void* pBaseKeywords;                 // 0x08
     void* pKeyword;                 // 0x10
-    char field18[8];            // 0x18
+    char pCurrObject[8];            // 0x18
     uint32_t uiCount;             // 0x20
     char pad24[4];
     uint8_t bEquippedOnly;           // 0x28
@@ -17415,7 +17434,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(G
                 {
                     arFunctor->uiCount += pstack->uiCount;
                     if (arFunctor->pOutObjectsA)
-                        AddUnique_TESForm_BSScrapArrayAllocator(arFunctor->pOutObjectsA, arFunctor->field18);
+                        AddUnique_TESForm_BSScrapArrayAllocator(arFunctor->pOutObjectsA, arFunctor->pCurrObject);
                 }
             }
             pstack = pstack->spNextStack;
@@ -17915,7 +17934,7 @@ void BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatt
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -17957,7 +17976,7 @@ struct Blob2
 	unsigned int u0;
 	unsigned int u4;
 	unsigned int u8;
-	unsigned int uc;
+	unsigned int m_fZ;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
@@ -17974,7 +17993,7 @@ void BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
 	u142->u4 = aData->m_fX;
 	u142->u8 = aData->m_fY;
 	unsigned int v2 = aData->m_fZ;
-	u142->uc = v2;
+	u142->m_fZ = v2;
 	iBufferPosition = v0;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion
@@ -18774,7 +18793,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_d05fcb48(void*** visi
         } else {
             void* pnode = this->IsNode();
             if (pnode) {
-                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
                 if (icount != 0) {
                     do {
                         if (econtrol == 1) {
@@ -18954,7 +18973,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_f3a0daef(void*** visi
         } else {
             void* pnode = this->IsNode();
             if (pnode) {
-                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
                 if (icount != 0) {
                     do {
                         if (econtrol == 1) {

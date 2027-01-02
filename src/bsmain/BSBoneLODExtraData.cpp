@@ -18,7 +18,7 @@
 #include "types/BSBoneLODExtraData.h"
 #include "shared/NiBinaryStream.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cf8c00  bsmain/BSBoneLODExtraData.cpp:233
 namespace ns_BSBoneLODTuple_SaveBinary {
@@ -703,7 +703,7 @@ BSBoneLODExtraData* BSBoneLODExtraData_scalar_deleting_dtor(BSBoneLODExtraData* 
     NiExtraData_dtor(thisObj);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisObj, false);
+        operator delete(thisObj);
     }
     return thisObj;
 }
@@ -718,7 +718,7 @@ void* BSBoneLODTuple_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

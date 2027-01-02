@@ -117,6 +117,13 @@ namespace hknpRagdollUtils {
 }   // namespace ns_hknpRagdollUtils_matchBoneToBody
 
 // @f4 0x1419c3570  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:256
+struct hknpPhysicsSystemData
+{
+    char pad0[0x40];
+    __int64 m_bodyCinfos_m_data; // +0x40
+    int m_bodyCinfos_m_size; // +0x48
+};
+
 int hkString_strCmp(__int64, __int64);
 void hkError_messageWarning(int, __int64, __int64, int);
 void hkErrStream_ctor(__int64, __int64, int);
@@ -152,7 +159,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
         do {
             index2 = 0;
             flag = 0;
-            if (*(int*)(ptr + 0x48) > (int)index2) {
+            if (reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_size > (int)index2) {
                 index3 = 0;
                 do {
                     value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
@@ -170,7 +177,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                         if (flag != 0) {
                             hkErrStream_ctor((__int64)&locals, (__int64)&locals.second, 512);
                             value8 = (int)index2;
-                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + *(__int64*)(ptr + 0x40) + 32);
+                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)"Some bodies have duplicated names : "), ((value8 + (value8 << 1)) << 5) + reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_data + 32);
                             hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)"RagdollUtils\\hknpRagdollUtils.cpp", 269);
                             hkErrStream_dtor((__int64)&locals);
                             goto done;
@@ -181,7 +188,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                     done:
                     ++index2;
                     index3 += 96;
-                } while ((int)index2 < *(int*)(ptr + 0x48));
+                } while ((int)index2 < reinterpret_cast<hknpPhysicsSystemData*>(ptr)->m_bodyCinfos_m_size);
                 result = value;
             }
             ++result;
@@ -372,7 +379,7 @@ struct ConstraintTree
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -411,7 +418,7 @@ void hknpRagdollUtils_ConstraintTree_dtor(ConstraintTree* __restrict apArg1)
                 void* value = constraint;
                 hknpRagdollUtils_ConstraintTreeNode_dtor(value);
                 Object2* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                (&tls->m58)[0]->blockFree(value, 0x30);
+                (&tls->m_heap)[0]->blockFree(value, 0x30);
             }
             i++;
             offset++;
@@ -695,12 +702,6 @@ template struct hkArray<Elem>;
 // @f4 0x1419c43c0  Havok/common/base/container/queue/hkqueue.inl:34
 namespace ns_hkQueue_hknpRagdollUtils_ConstraintTreeNode_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* data, uint32_t size) = 0;
-};
 
 struct ThreadData {
     uint64_t unk00;
@@ -1181,9 +1182,9 @@ struct hknpConstraintCinfo
 struct Object3
 {
     void* m_constraintData; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
+    int m_bodyA; // +0x8
+    int m_bodyB; // +0xc
+    unsigned char m_flags; // +0x10
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1220,9 +1221,9 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(hkArray_hknpC
             value6 = (Object3*)value4;
         }
         value6->m_constraintData = e->m_constraintData_m_pntr;
-        value6->m8 = e->m_bodyA_m_value;
-        value6->mc = e->m_bodyB_m_value;
-        value6->m10 = e->m_flags_m_storage;
+        value6->m_bodyA = e->m_bodyA_m_value;
+        value6->m_bodyB = e->m_bodyB_m_value;
+        value6->m_flags = e->m_flags_m_storage;
     }
     ++apArg1->m_size;
 }

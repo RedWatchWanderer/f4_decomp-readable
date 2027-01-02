@@ -7,7 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d0e0  bssystemutilities/BSGameStreamUtility_Win32.cpp:18
 namespace ns_BSGameStreamUtility_QInstance {
@@ -37,7 +37,7 @@ void* BSGameStreamUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGameStreamUtility_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

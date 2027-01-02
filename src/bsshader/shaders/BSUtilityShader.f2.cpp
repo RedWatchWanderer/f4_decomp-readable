@@ -16,6 +16,7 @@
 #include "types/BSFadeNode.h"
 #include "types/NiTimeController.h"
 #include "enums/BSGraphics.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1428bab50  bsshader/shaders/BSUtilityShader.cpp:761
 namespace ns_BSUtilityShader_SetupGeometry {
@@ -757,13 +758,11 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* apCurrentPass)
                 float fMid = (128.0f - fabsf(fParam - 128.0f)) * (1.0f / 128.0f);
                 if (fMid > 1.0f)
                     fMid = 1.0f;
-                else if (fMid < 0.0f)
-                    fMid = 0.0f;
+                else fMid = BSMAX(0.0f, fMid);
                 float fHigh = (fParam - 128.0f) * (1.0f / 127.0f);
                 if (fHigh > 1.0f)
                     fHigh = 1.0f;
-                else if (fHigh < 0.0f)
-                    fHigh = 0.0f;
+                else fHigh = BSMAX(0.0f, fHigh);
                 float* pDest = GetPixelConstant(pPixelGroup, 2);
                 pDest[0] = fHigh;
                 pDest[1] = fLow;
@@ -805,10 +804,8 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* apCurrentPass)
         float fFar = BSShaderManager_St_fLeafAnimDampenDistEndSPU;
         float fAmplitude = pLeaf ? pLeaf->GetAdjustedAmplitude() : 1.0f;
         float fScaled = fAmplitude + (fDistance - fNear) / (fFar - fNear) * (0.0f - fAmplitude);
-        if (fScaled < 0.0f)
-            fScaled = 0.0f;
-        if (fAmplitude >= fScaled)
-            fAmplitude = fScaled;
+        fScaled = BSMAX(0.0f, fScaled);
+        fAmplitude = BSMIN(fAmplitude, fScaled);
         pDest[0] = (pFadeNode && pFadeNode->m_kWorldBound.m_fRadius > 0.0f) ? pFadeNode->m_kWorldBound.m_fRadius * 2.0f : FLT_MAX;
         pDest[1] = 0.0f;
         pDest[2] = pLeaf ? fAmplitude : 0.0f;

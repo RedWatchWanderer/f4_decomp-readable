@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -494,8 +495,6 @@ class CombatCoverReservation {
 public:
     CombatCoverReservation(const CombatCoverEdge& arCoverEdge);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     CombatCoverLocation* ReserveCover(const CombatCoverEdgeSegment& arCoverEdgeSegment, const CombatCoverSearch* apCoverSearch, float afCoverOffset);
 
@@ -994,8 +993,6 @@ class CombatCoverReservation {
 public:
     CombatCoverReservation(const CombatCoverEdge& arCoverEdge);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     bool ReserveCover(CombatCoverLocation* apCoverLocation);
 

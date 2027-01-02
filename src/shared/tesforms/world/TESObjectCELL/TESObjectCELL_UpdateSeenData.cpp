@@ -1,7 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
@@ -23,10 +23,6 @@ public:
   char bits[0x28];
   SeenData();
   bool UpdateSeenData(const NiPoint3& aCoord, const NiPoint3& aSeenStart);
-  // Allocation can return null. Only construct a section on success.
-  void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 class IntSeenData : public SeenData {};

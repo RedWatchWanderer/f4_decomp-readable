@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <float.h>
 #include <new>
@@ -2954,7 +2955,7 @@ bool CombatPathManager_SetPath(Handler_141101050* handler, void* argument, const
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyRetreat(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -3115,8 +3116,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -3302,15 +3301,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

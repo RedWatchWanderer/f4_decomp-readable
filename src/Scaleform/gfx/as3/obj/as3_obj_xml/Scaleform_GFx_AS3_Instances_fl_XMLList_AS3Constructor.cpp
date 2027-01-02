@@ -21,9 +21,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -113,7 +110,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -290,9 +287,6 @@ template<class C, class HashF = FixedSizeHash<C>,
 class HashSetBase
 {
 public:
-    struct ConstIterator
-    {
-    };
 };
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,

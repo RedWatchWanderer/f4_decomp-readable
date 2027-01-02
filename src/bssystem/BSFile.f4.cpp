@@ -27,7 +27,7 @@ public:
 protected:static void UpdateInitState(char*,unsigned int*);
 };
 namespace BSBTreeFile {
-struct PageInfo {uint64_t state[3];};
+struct PageInfo;
 class PageInfoTable {
 public:
     static unsigned int QRequiredTableSize(unsigned int);

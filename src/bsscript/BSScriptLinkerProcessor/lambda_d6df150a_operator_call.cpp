@@ -2,24 +2,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/ScrapHeap.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x14279e3c0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -547,53 +536,10 @@ namespace BSScript
         LinkValidState eLinkedValid;                                                                                    // 68
     };
 
-    namespace ByteCode
-    {
-        // src: PDB 1.10.155 (class Argument: the enumeration and its enumerators, members)
-        class Argument
-        {
-        public:
-            enum Type
-            {
-                None = 0,
-                Var = 1,
-                StringLit = 2,
-                IntLit = 3,
-                FloatLit = 4,
-                BoolLit = 5,
-                LocalVar = 6,
-                MemberVar = 7,
-                TypeName = 8,
-                TYPE_MAX = 9,
-                TYPE_BITS = 4
-            };
-
-            Argument();
-            ~Argument();
-            Argument& operator=(const Argument& arOther);
-
-            Type kType;              // 00
-            char cValBuffer[8];      // 04
-        };
-    }
-
     namespace UnlinkedTypes
     {
-        // src: PDB 1.10.155 (struct ObjVariable: members)
-        struct ObjVariable
-        {
-            BSFixedString sType;     // 00
-            unsigned int uiUserFlags;  // 08
-            bool bIsConst;           // 0c
-        };
 
-        // src: PDB 1.10.155 (struct ObjStruct: members)
-        struct ObjStruct
-        {
-            BSTScrapHashMap<BSFixedString, ObjVariable> Variables;                  // 00
-            BSTScrapHashMap<BSFixedString, ByteCode::Argument> InitialValues;       // 30
-            BSTScrapHashMap<BSFixedString, BSFixedString> DocStrings;               // 60
-        };
+        struct ObjStruct;
 
         // src: PDB 1.10.155 (struct Object: the member at 0xc0, the gaps, the size, 0x240)
         struct Object

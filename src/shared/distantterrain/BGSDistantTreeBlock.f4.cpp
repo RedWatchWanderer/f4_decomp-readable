@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -34,6 +35,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407af600  shared/distantterrain/BGSDistantTreeBlock.cpp:701
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -61,7 +63,7 @@ void BGSBttDB_DBTraits_Create(void* arspStream, void* b, ArgsType* arArgs, void*
     char nibinaryStream[48];
     ContextGuard guard(0x53);
     BSResourceNiBinaryStream_ctor_BSTSmartPointer(nibinaryStream, arspStream, (0x9c0) != 0, 0);
-    void* block = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* block = operator new(0x88);
     if (block)
         block = BGSDistantTreeBlock_ctor(block, arArgs->pNode, arArgs->uiLevel);
     *arpChunk = block;
@@ -321,8 +323,6 @@ public:
     struct TreeGroup
     {
         TreeGroup() {}
-
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
         NiPointer<BSMultiStreamInstanceTriShape> spGeometry;
         BSTArray<InstanceData, BSTArrayHeapAllocator> Instances;
@@ -1246,7 +1246,7 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)  // src: PC
             BSResourceNiBinaryStream_ctor_BSTSmartPointer(&nibinaryStream, &spstream, true, false);
             BGSDistantTreeBlock_ReadTypes(&nibinaryStream);
 
-            void* pMem = MemoryManager::Instance().Allocate(0x30, 0, false);
+            void* pMem = operator new(0x30);
             NiAlphaProperty* pAlpha;
             if (pMem != nullptr)
                 pAlpha = new (pMem) NiAlphaProperty;
@@ -1399,12 +1399,12 @@ void BGSDistantTreeBlock::SetupInstanceVB(TreeGroup& aGroup)
         target[6] = target[7] = 0;
         memset(target + 7, 0, 8 * sizeof(unsigned short));
         const float scale = BSUtilities::ConvertHalfToFloat(instance.fScale);
-        largestScale = largestScale > scale ? largestScale : scale;
+        largestScale = BSMAX(largestScale, scale);
     }
     const TreeTypeData& tree = aGroup.ucTreeType >= BGSDistantTreeBlock_TreeTypes_iSize ? BGSDistantTreeBlock_TreeTypes[0] : BGSDistantTreeBlock_TreeTypes[aGroup.ucTreeType];
     float width = tree.width;
     float height = tree.height;
-    float extent = height > width ? height : width;
+    float extent = BSMAX(height, width);
     aGroup.spGeometry->AddGroup(uinum, pinstancedata, 16, extent * largestScale);
     heap->Deallocate(pinstancedata);
     aGroup.bShaderPropertyUpToDate = true;
@@ -1825,10 +1825,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1977,10 +1974,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

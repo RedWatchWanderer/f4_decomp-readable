@@ -452,7 +452,7 @@ extern "C" __int64 FffTriFileDataS_GetSMFirstVertex(const FffTriFileDataS* self,
 
     char* entry = pBuffer + 48 * (unsigned __int64)auiIndex;
     if (entry != nullptr)
-        result = *reinterpret_cast<unsigned int*>(entry + 0x10);
+        result = reinterpret_cast<FffTriStatMorphS*>(entry)->firstVtxOffset;
 
     CompactingStore_Accessor_dtor(mAccess);
     return result;

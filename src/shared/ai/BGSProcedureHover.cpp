@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureHover in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -25,7 +28,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -38,6 +41,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "types/BGSProcessContext.h"
 #include "types/BGSProcessParams.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 struct BSPathingFaceTarget;
 
@@ -1208,20 +1213,17 @@ int BGSProcedureHover_lambda_69c2e783_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x1406e6780  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyHover {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyHover(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1441,7 +1443,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1459,7 +1461,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1475,7 +1477,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1492,7 +1494,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1505,7 +1507,7 @@ namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1552,7 +1554,7 @@ void* BGSProcedureHover::BGSProcedureHover_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureHover::~BGSProcedureHover();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1596,7 +1598,7 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

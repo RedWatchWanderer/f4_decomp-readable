@@ -11,7 +11,7 @@
 #include "types/NiStream.h"
 #include "types/BSMultiBoundShape.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141caa600  bsmain/BSMultiBound.cpp:70
 namespace ns_BSMultiBound_CopyMembers {
@@ -128,6 +128,12 @@ void BSMultiBound::LinkObject(NiStream& stream)
 
 // @f4 0x141caa700  bsmain/BSMultiBound.cpp:111
 namespace ns_BSMultiBound_RegisterStreamables {
+struct BSMultiBound
+{
+    char pad0[0x18];
+    void* spShape; // +0x18
+};
+
 class BSMultiBound;
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
 
@@ -136,7 +142,7 @@ extern "C" bool BSMultiBound_RegisterStreamables(BSMultiBound* self, void* arStr
     if (!NiObject_RegisterStreamables(self, arStream)) {
         return false;
     }
-    void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
+    void* obj = self->spShape;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*VFunc)(void*, void*);
     VFunc func = reinterpret_cast<VFunc>(vtable[0xE8 / 8]);
@@ -413,21 +419,8 @@ Pointer* NiPointer_BSMultiBoundShape_ctor(Pointer* ptr)
 }
 
 // @f4 0x141caa970  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_BSMultiBoundShape_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<BSMultiBoundShape>::~NiPointer();
 
-void NiPointer_BSMultiBoundShape_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_BSMultiBoundShape_dtor
 
 // @f4 0x141caa990  gamebryo/corelibs/nimain/nismartpointer.h:179
 namespace ns_NiPointer_BSMultiBoundShape_operator_eq {
@@ -454,7 +447,7 @@ Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
     BSMultiBound_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

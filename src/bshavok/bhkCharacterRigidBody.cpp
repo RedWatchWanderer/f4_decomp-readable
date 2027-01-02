@@ -113,15 +113,15 @@ extern unsigned char hknpCharacterRigidBody_vcall_32[];
 void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
 {
     hknpBSCharacterRigidBody* pThis = reinterpret_cast<hknpBSCharacterRigidBody*>(self);
-    const uint64_t value1 = pThis->m_world;
-    if (value1 == 0) {
+    const uint64_t world = pThis->m_world;
+    if (world == 0) {
         return;
     }
     const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
     if (oldSubscribedToWorld != 0) {
         return;
     }
-    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
+    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((world + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint64_t value4 = pThis->m_world;
     hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
     const uint32_t bodyId = pThis->m_bodyId;
@@ -149,15 +149,15 @@ uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
 {
     hknpBSCharacterRigidBody* pThis = reinterpret_cast<hknpBSCharacterRigidBody*>(self);
-    const uint64_t value1 = pThis->m_world;
-    if (value1 == 0) {
+    const uint64_t world = pThis->m_world;
+    if (world == 0) {
         return;
     }
     const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
     if (oldSubscribedToWorld == 0) {
         return;
     }
-    hkSignal_unsubscribeAll((value1 + 0x578), self);
+    hkSignal_unsubscribeAll((world + 0x578), self);
     const uint64_t value4 = pThis->m_world;
     hkSignal_unsubscribeAll((value4 + 0x590), self);
     const uint32_t bodyId = pThis->m_bodyId;
@@ -775,21 +775,6 @@ extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hk
 
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void* hkSignal2_MemberSlot_operator_new_hknpBSCharacterRigidBody_hknpCharacterRigidBody()
 {
@@ -816,21 +801,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
 
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void* hkSignal1_MemberSlot_operator_new_hknpBSCharacterRigidBody()
@@ -883,21 +853,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
 
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpBSCharacterRigidBody_operator_new(hk_size_t nbytes)
@@ -1255,7 +1210,7 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     int iAllocSize; // +0x8
     uint32_t mpad; // +0xc
     unsigned char m10; // +0x10
@@ -1293,7 +1248,7 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
     unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x30);
     if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)iindex * 0x30));
+        Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + ((uint64_t)iindex * 0x30));
         if (sub != 0)
         {
             sub->m0 = aValue->pCharRb;

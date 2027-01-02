@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestHide.h"
@@ -60,7 +60,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestHide(Pol
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

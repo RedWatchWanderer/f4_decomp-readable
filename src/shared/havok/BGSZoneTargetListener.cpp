@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
@@ -85,12 +86,6 @@ extern "C" void ZoneEntry_dtor(ZoneEntry* self)
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_ZoneEntry_AddTarget {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x14062f7a0 (function name, parameter names; no locals listed)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -947,7 +942,7 @@ void* bhkTTNode_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -992,7 +987,7 @@ BGSZoneTargetListener* BGSZoneTargetListener::BGSZoneTargetListener_scalar_delet
     this->BGSZoneTargetListener::~BGSZoneTargetListener();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1084,7 +1079,7 @@ void* ZoneEntry_scalar_deleting_dtor(ZoneEntry* apArg1, int apArg2)
     apArg1->pTargets = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1212,8 +1207,7 @@ public:
 // src: PC_PDB_2019 0x1406307c0
 ZoneEntry* BGSZoneTargetListener::CreateZoneEntry(REFRHandle ahZone, hknpBodyId aBodyId)
 {
-	void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
-	return memory ? new (memory) ZoneEntry(ahZone, aBodyId) : 0;
+	return new ZoneEntry(ahZone, aBodyId);
 }
 }   // namespace ns_BGSZoneTargetListener_CreateZoneEntry
 

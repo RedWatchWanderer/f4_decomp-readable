@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "TESForm.h"
@@ -129,21 +129,7 @@ struct Object;
 struct TESDialoguePackageData;
 struct PackageLocation;
 
-struct Object
-{
-    uint8_t pad0[0x8];
-    int fFov; // +0x8
-    uint8_t padc[0x4];
-    void* ptopic; // +0x10
-    void* pTargetLocation; // +0x18
-    unsigned char bNOHeadtracking; // +0x20
-    unsigned char bDoNotControlTarget; // +0x21
-    uint8_t pad22[0x2];
-    int fDistanceStartTalking; // +0x24
-    unsigned char bSayTo; // +0x28
-    uint8_t pad29[0x3];
-    int eTriggerType; // +0x2c
-};
+struct Object;
 
 class TESTopic;
 struct TESDialoguePackageData
@@ -190,7 +176,7 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
         void* value9 = 0;
         if (pcopy->pTargetLocation != 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+            void* memory = operator new(0 + 0x20);
             void* value7 = 0;
             if (memory != 0)
             {
@@ -359,7 +345,7 @@ TESDialoguePackageData* TESDialoguePackageData::TESDialoguePackageData_scalar_de
     this->TESDialoguePackageData::~TESDialoguePackageData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;

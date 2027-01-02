@@ -1,6 +1,6 @@
 // Functions of game/savegame/buffers/BGSSaveLoadStorageWrappers in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <string.h>
 #include "types/BGSSaveLoadFile.h"
@@ -106,8 +106,8 @@ struct SaveStorageWrapper {
 
 struct Sub {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Buffer;
+    uint64_t pHead;
 };
 
 extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* self)
@@ -116,7 +116,7 @@ extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* sel
     if (self->UseStreamBuffer != 0) {
         Sub* p = static_cast<Sub*>(self->upStreamBuffer);
         if (p != nullptr) {
-            currentPositionAdjust = p->unk10 - p->unk08;
+            currentPositionAdjust = p->pHead - p->Buffer;
         }
     }
     uint32_t v = BGSSaveLoadFile_GetFilePosition(self->rFile);
@@ -351,7 +351,7 @@ void* LoadStorageWrapper_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSStorage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -411,7 +411,7 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
     }
     BSStorage_dtor(reinterpret_cast<uint8_t*>(a0));
     if ((uint8_t)((uint8_t)a1 & (uint8_t)0x1) != (uint8_t)0x0) {
-        MemoryManager::Instance().Deallocate(a0, false);
+        operator delete(a0);
     }
     return (uint64_t)a0;
 }
@@ -428,7 +428,7 @@ void std_unique_ptr_reset_BSStorageDefs(char* self, char* _Ptr)
     if (_Ptr != value1) {
         if (value1 != 0) {
             MemoryManager_AutoScrapBuffer_dtor((value1 + 0x8));
-            MemoryManager::Instance().Deallocate(value1, false);
+            operator delete(value1);
         }
         *reinterpret_cast<char**>(self) = _Ptr;
     }

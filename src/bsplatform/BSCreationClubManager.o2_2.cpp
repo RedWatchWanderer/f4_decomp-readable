@@ -5,6 +5,7 @@
 #include <functional>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <chrono>
 #include <new>
 #include <memory>
@@ -463,10 +464,6 @@ uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreati
 namespace ns_BSPlatform_BSCreationClubManager_GetWalletBalanceAsync {
 // src: PC_PDB_2019 0x1425c4820
 #define _VARIADIC_MAX 10
-
-namespace bnet_std {
-struct void_t {};
-}
 
 namespace bnet {
 
@@ -1426,7 +1423,7 @@ extern void* std_Func_impl_vftable_lambda_ac270bf7;
 
 static inline void* AllocateGameMemory(uint64_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 static inline void DeallocateGameMemory(void* apMemory)
@@ -1726,9 +1723,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSStringT; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -1881,10 +1875,6 @@ BNetResult BSCreationClubManager::GetCategoriesListCached(BSTArray<BSStringT<cha
 namespace ns_BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync {
 // src: PC_PDB_2019 0x1425c7040
 #define _VARIADIC_MAX 10
-
-namespace bnet_std {
-struct void_t {};
-}
 
 namespace bnet {
 
@@ -2045,15 +2035,7 @@ public:
   static void SubmitRequestForLogging(uint64_t auiId, const char* apName);
 };
 
-class BSBNetAccountManager {
-public:
-  bool IsLoggedIn(bool abRefresh) const;
-  void* GetAccount() const { return pAccount; }
-
-  void* pUnk00;    // 0x00
-  void* pUnk08;    // 0x08
-  void* pAccount;  // 0x10
-};
+class BSBNetAccountManager;
 
 class BSCreationClubManager {
 public:
@@ -2478,7 +2460,7 @@ extern void* std_Func_impl_vftable_lambda_d0a2a575;
 
 static inline void* AllocateGameMemory(uint64_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -22,7 +22,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 
 inline void FreeMemory(void* apMemory)
 {
-    MemoryManager::Instance().Deallocate(apMemory, false);
+    operator delete(apMemory);
 }
 
 // The list of callback ids waiting on one pathing request.
@@ -413,8 +413,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     explicit BSTArray(unsigned int auiReserve);
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint32_t push_back(const T& arItem)
     {

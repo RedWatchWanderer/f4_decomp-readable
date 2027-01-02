@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <new>
 #include <string.h>
@@ -49,6 +50,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/TESContainer.h"
 
 // @f4 0x1404e05e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -381,23 +383,14 @@ namespace ns_ScriptLocals_ClearVariableList {
 // Script local variable storage used by a running script instance.
 
 
-// Per-instance script variable and action storage.  // src: PDB 1.10.155
-struct ScriptLocals
-{
-    Script* m_pMasterScript;
-    char m_cFlags;
-    BSSimpleList<void*>* m_pActionList;
-    BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;
-    SCRIPT_EFFECT_DATA* m_pScriptEffectData;
-
-    void ClearVariableList();  // src: PDB 1.10.155
-};
-
 void BSSimpleList_SCRIPT_LOCAL_dtor(BSSimpleList<SCRIPT_LOCAL*>* node);
+
+}   // namespace ns_ScriptLocals_ClearVariableList
 
 // Empties the variable list, freeing every stored value and the list nodes.
 void ScriptLocals::ClearVariableList()
 {
+    using namespace ns_ScriptLocals_ClearVariableList;
     BSSimpleList<SCRIPT_LOCAL*>* list = m_pLocalList;
     if (list != nullptr)
     {
@@ -412,29 +405,29 @@ void ScriptLocals::ClearVariableList()
                 node->m_item = next->m_item;
                 next->m_pkNext = nullptr;
                 BSSimpleList_SCRIPT_LOCAL_dtor(next);
-                MemoryManager::Instance().Deallocate(next, false);
+                operator delete(next);
             }
             else
             {
                 node->m_item = nullptr;
             }
-            MemoryManager::Instance().Deallocate(local, false);
+            operator delete(local);
         }
         BSSimpleList<SCRIPT_LOCAL*>* headNode = m_pLocalList;
         if (headNode != nullptr)
         {
             BSSimpleList_SCRIPT_LOCAL_dtor(headNode);
-            MemoryManager::Instance().Deallocate(headNode, false);
+            operator delete(headNode);
         }
         m_pLocalList = nullptr;
     }
 }
-}   // namespace ns_ScriptLocals_ClearVariableList
+
 
 // @f4 0x1404e0ce0  shared/tesforms/gameplay/TESScript.cpp:353
 namespace ns_ScriptLocals_CopyActionList {
 static inline void *AllocateSmall() {
-  return MemoryManager::Instance().Allocate(16, 0, false);
+  return operator new(16);
 }
 
 struct ACTION_OBJECT {
@@ -721,14 +714,6 @@ bool ScriptLocals::IsReferenceVariable(uint32_t auiID)
 // @f4 0x1404e1320  shared/tesforms/gameplay/TESScript.cpp:594
 namespace ns_ScriptLocals_LoadGame {
 
-// src: PC_PDB_2019 (ACTION_OBJECT)
-struct ACTION_OBJECT
-{
-    TESForm* pForm;     // 00
-    uint32_t iFlags;   // 08
-};
-
-
 class ScriptLocals;
 
 // src: reasoned name (the cached variable lookup of the running script: owner, variable, and its index)
@@ -817,7 +802,7 @@ void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     bool bhasScriptEffectData = false;
     apLoadGameBuffer->LoadDataEndian(&bhasScriptEffectData, 1, 1);
     if (bhasScriptEffectData) {
-        m_pScriptEffectData = (SCRIPT_EFFECT_DATA*)MemoryManager::Instance().Allocate(sizeof(SCRIPT_EFFECT_DATA), 0, false);
+        m_pScriptEffectData = (SCRIPT_EFFECT_DATA*)operator new(sizeof(SCRIPT_EFFECT_DATA));
         apLoadGameBuffer->LoadDataEndian(m_pScriptEffectData, sizeof(SCRIPT_EFFECT_DATA), 1);
     }
     bool bonLoadFlagSet = false;
@@ -889,7 +874,7 @@ void ScriptLocals::Revert(BGSLoadFormBuffer* buffer)
     void* effectData = m_pScriptEffectData;
     if (effectData != nullptr)
     {
-        MemoryManager::Instance().Deallocate(effectData, false);
+        operator delete(effectData);
     }
     m_pScriptEffectData = nullptr;
 }
@@ -1055,34 +1040,22 @@ namespace ns_Script_ClearData {
 void Script_ClearVariableList(void* script);
 void Script_ClearAllReferenceObjects(void* script);
 
-// Script (RTTI: ??_R0?AVScript@@@8). Only the fields touched here are modelled.
-struct Script {
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* m_text;
-    void* m_data;
-
-    void ReleaseReferences();
-};
+}   // namespace ns_Script_ClearData
 
 // Clears the script's two global references under the shared lock.  // src: RTTI (Script), virtual slot 8
-void Script::ReleaseReferences()
+void Script::ClearData()
 {
+    using namespace ns_Script_ClearData;
     void* ref = m_data;
-    MemoryManager::Instance().Deallocate(ref, false);
+    ourFree(ref);
 
     ref = m_text;
-    MemoryManager::Instance().Deallocate(ref, false);
+    ourFree(ref);
 
     Script_ClearVariableList(this);
     return Script_ClearAllReferenceObjects(this);
 }
-}   // namespace ns_Script_ClearData
+
 
 // @f4 0x1404e1820  shared/tesforms/gameplay/TESScript.cpp:985
 namespace ns_Script_Init {
@@ -1357,7 +1330,7 @@ struct Script {
 void Script::SetCompileData(uint32_t auiDataSize, const void* apCompileData)
 {
     auto old = m_data;
-    MemoryManager::Instance().Deallocate(old, false);
+    ourFree(old);
     m_data = nullptr;
     m_header_dataSize = auiDataSize;
     if (auiDataSize == 0)
@@ -1626,26 +1599,14 @@ bool Script::Load(TESFile* pFile)
 }   // namespace ns_Script_Load
 
 // @f4 0x1404e2250  shared/tesforms/gameplay/TESScript.cpp:1579
-namespace ns_Script_SetText {
 // src: PC_PDB_2019 0x1404e2250
 // void Script::SetText(const char* newText): replaces the script's source text with a copy of newText.
-
-// src: PC_PDB_2019 (Script : TESForm); only the field this function uses.
-class Script
-{
-public:
-    void SetText(const char* newText);
-
-    void* vtable;          // 00 (TESForm)
-    char formData[0x30];   // 08 (TESForm)
-    char* m_text;            // 38
-};
 
 void Script::SetText(const char* newText)
 {
     char* oldText = m_text;
     if (oldText)
-        MemoryManager::Instance().Deallocate(oldText, false);
+        ourFree(oldText);
     if (newText) {
         size_t length = strlen(newText);
         size_t size = length + 1;
@@ -1657,7 +1618,7 @@ void Script::SetText(const char* newText)
         m_text = 0;
     }
 }
-}   // namespace ns_Script_SetText
+
 
 // @f4 0x1404e2350  shared/tesforms/gameplay/TESScript.cpp:1662
 namespace ns_Script_CloneLocals {
@@ -1742,12 +1703,6 @@ ScriptLocals* Script::CloneLocals()
 
 // @f4 0x1404e2410  shared/tesforms/gameplay/TESScript.cpp:1675
 namespace ns_Script_CreateLocalList {
-// src: PDB 1.10.155
-struct SCRIPT_LOCAL {
-    unsigned int uiID;
-    float fValue;
-    bool bIsInteger;
-};
 
 // src: PDB 1.10.155
 struct ScriptVariable {
@@ -1779,7 +1734,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
 {
     Marker marker;
 
-    void* pHeadMem = MemoryManager::Instance().Allocate((unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
+    void* pHeadMem = operator new((unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>));
     BSSimpleList<SCRIPT_LOCAL*>* pNewList;
     if (pHeadMem != nullptr) {
         pNewList = (BSSimpleList<SCRIPT_LOCAL*>*)pHeadMem;
@@ -1797,7 +1752,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                 break;
             pList = pList->m_pkNext;
 
-            void* pLocalMem = MemoryManager::Instance().Allocate((unsigned)sizeof(SCRIPT_LOCAL), 0, false);
+            void* pLocalMem = operator new((unsigned)sizeof(SCRIPT_LOCAL));
             if (pLocalMem != nullptr) {
                 SCRIPT_LOCAL* pLocal = (SCRIPT_LOCAL*)pLocalMem;
                 pLocal->bIsInteger = pVar->data.bIsInteger;
@@ -1809,7 +1764,7 @@ BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
                     pLast = pLast->m_pkNext;
 
                 if (pLast->m_item != nullptr) {
-                    void* pNodeMem = MemoryManager::Instance().Allocate((unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>), 0, false);
+                    void* pNodeMem = operator new((unsigned)sizeof(BSSimpleList<SCRIPT_LOCAL*>));
                     BSSimpleList<SCRIPT_LOCAL*>* pNode;
                     if (pNodeMem != nullptr) {
                         pNode = (BSSimpleList<SCRIPT_LOCAL*>*)pNodeMem;
@@ -2066,7 +2021,7 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
 
     if (pCopyToList != nullptr) {
         for (; (pCopyFromList != nullptr && (*(int64_t *)(pCopyFromList + 8) != 0 || (*(int64_t *)pCopyFromList != 0))); pCopyFromList = *(uint8_t **)(pCopyFromList + 8)) {
-            self = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
+            self = ((uint8_t *)(operator new(0x20)));
             if (self != nullptr) {
                 v1 = *(int64_t **)pCopyFromList;
                 *(uint64_t *)self = 0;
@@ -2085,7 +2040,7 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
                     v2 = *(int64_t *)(v3 + 8);
                 }
                 if (*(int64_t *)v3 != 0) {
-                    memory = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
+                    memory = (uint64_t *)(((uint8_t *)(operator new(0x10))));
                     uint64_t *node;
                     if (memory != nullptr) {
                         memory[0] = (uint64_t)(self);
@@ -2272,7 +2227,6 @@ namespace ns_Script_ParseParameters {
 // when it is optional and the rest still fail.
 
 class ConsoleLog;
-class TESContainer;
 
 // src: local parameter type table, 88 entries indexed by SCRIPT_PARAM_TYPE
 struct ScriptParamInfo
@@ -2290,12 +2244,6 @@ class ConsoleLog
 {
 public:
     void PrintLine(const char* format, ...);
-};
-
-class TESContainer
-{
-public:
-    static bool ContainerCanHoldType(ENUM_FORM_ID formType);
 };
 
 struct SCRIPT_REFERENCED_OBJECT
@@ -3349,7 +3297,7 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
 
         if (!Script_IsPendingEnabledReference(apRef)) {
             if (Script_ReferencesToEnable) {
-                BSSimpleList<TESObjectREFR*>* fresh = static_cast<BSSimpleList<TESObjectREFR*>*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+                BSSimpleList<TESObjectREFR*>* fresh = static_cast<BSSimpleList<TESObjectREFR*>*>(operator new(0x10));
                 if (fresh) {
                     fresh->m_item = Script_ReferencesToEnable;
                     fresh->m_pkNext = 0;
@@ -3486,9 +3434,6 @@ struct BSSimpleList_TESObjectREFR_ptr {
   void *m_item;
   BSSimpleList_TESObjectREFR_ptr *m_pkNext;
   ~BSSimpleList_TESObjectREFR_ptr() { BSSimpleList_TESObjectREFR_RemoveAll(this, 0, 0); }
-  void operator delete(void *memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
-  }
 };
 extern BSSimpleList_TESObjectREFR_ptr Script_ReferencesToEnable, Script_ReferencesToDisable, Script_ReferencesToFadeDisable, Script_ReferencesToDelete;
 
@@ -3658,7 +3603,7 @@ void BSSimpleList_TESObjectREFR_RemoveAll(ReferenceList *, void *, void *);
 static inline void releaseNode(ReferenceList *node) {
   node->m_pkNext = 0;
   BSSimpleList_TESObjectREFR_RemoveAll(node, 0, 0);
-  MemoryManager::Instance().Deallocate(node, false);
+  operator delete(node);
 }
 static inline void popFront(ReferenceList &head) {
   ReferenceList *second = head.m_pkNext;
@@ -3782,16 +3727,12 @@ struct TESDataHandler {
 // The data handler.  src: reasoned
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-// A console script.  src: RTTI
-class Script {
-public:
-    // Script::ClearAllProfilerTimers  // src: modding community (Buffout 4 PDB)
-    static void ClearAllProfilerTimers();
-};
+}   // namespace ns_Script_ClearAllProfilerTimers
 
 // Clears the profiler timers of every script.
 void Script::ClearAllProfilerTimers()
 {
+    using namespace ns_Script_ClearAllProfilerTimers;
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
         for (TESForm* script : BSTSingletonSDMBase_pinstanceS_TESDataHandler->scripts) {
             if (script && !ClearProfilerTimersFunctor(script)) {
@@ -3800,7 +3741,7 @@ void Script::ClearAllProfilerTimers()
         }
     }
 }
-}   // namespace ns_Script_ClearAllProfilerTimers
+
 
 // @f4 0x1404e5190  shared/tesforms/gameplay/TESScript.cpp:3210
 namespace ns_Script_ClearOptimizations {
@@ -4349,7 +4290,7 @@ void BSSimpleList_ACTION_OBJECT_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ACTION_OBJECT_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4378,7 +4319,7 @@ void BSSimpleList_SCRIPT_LOCAL_ptr::BSSimpleList_SCRIPT_LOCAL_dtor()
         BSSimpleList_SCRIPT_LOCAL_ptr* node = m_pkNext;
         if (node) {
             node->BSSimpleList_SCRIPT_LOCAL_dtor();
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         m_pkNext = following;
     }
@@ -4397,7 +4338,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4416,7 +4357,7 @@ void BSSimpleList_ScriptVariable_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ScriptVariable_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4476,7 +4417,7 @@ void SCRIPT_REFERENCED_OBJECT_dtor(SCRIPT_REFERENCED_OBJECT* apArg1)
     void* obj = apArg1->cEditorID.pString;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete[](obj);
         apArg1->cEditorID.pString = nullptr;
     }
 }
@@ -4495,7 +4436,7 @@ void ScriptVariable_dtor(ScriptVariable* object)
     void* allocation = object->cName_pString;
     if (allocation != NULL)
     {
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
         object->cName_pString = NULL;
     }
 }
@@ -4524,7 +4465,7 @@ void* BSSimpleList_ACTION_OBJECT_scalar_deleting_dtor(void* object, uint32_t fla
     BSSimpleList_ACTION_OBJECT_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4540,7 +4481,7 @@ void* BSSimpleList_SCRIPT_LOCAL_scalar_deleting_dtor(void* object, uint32_t flag
     BSSimpleList_SCRIPT_LOCAL_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4557,7 +4498,7 @@ ConditionList* BSSimpleList_SCRIPT_REFERENCED_OBJECT_scalar_deleting_dtor(Condit
     BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(object, nullptr, nullptr);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4579,7 +4520,7 @@ Cls* Cls::BSSimpleList_ScriptVariable_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ScriptVariable_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4609,7 +4550,7 @@ ConcreteFormFactory<Script, 22>* ConcreteFormFactory_Script_22_scalar_deleting_d
 {
     object->ConcreteFormFactory<Script, 22>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4640,7 +4581,7 @@ ConcreteFormFactory<Script, 22>* ConcreteObjectFormFactory_Script_22_66_9_scalar
 {
     object->ConcreteFormFactory<Script, 22>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4702,7 +4643,7 @@ void* DestroyScriptAndOptionallyFree(void* script, unsigned int flags)
     BSSimpleList_SCRIPT_REFERENCED_OBJECT_dtor(static_cast<char*>(script) + 0x60);
     TESForm_dtor(script);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(script, false);
+        operator delete(script);
     }
     return script;
 }
@@ -4753,7 +4694,7 @@ void BSSimpleList_ACTION_OBJECT_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -4798,7 +4739,7 @@ void BSSimpleList_ACTION_OBJECT_ptr::BSSimpleList_ACTION_OBJECT_AddTail(void* co
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ACTION_OBJECT_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_ACTION_OBJECT_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ACTION_OBJECT_ptr(item) : NULL;
         return;
     }
@@ -4842,7 +4783,7 @@ void BSSimpleList_SCRIPT_LOCAL_ptr::BSSimpleList_SCRIPT_LOCAL_AddTail(void* cons
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_SCRIPT_LOCAL_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_SCRIPT_LOCAL_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_SCRIPT_LOCAL_ptr(item) : NULL;
         return;
     }
@@ -4886,7 +4827,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr::BSSimpleList_SCRIPT_REFERENCED_O
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr(item) : NULL;
         return;
     }
@@ -4930,7 +4871,7 @@ void BSSimpleList_ScriptVariable_ptr::BSSimpleList_ScriptVariable_AddTail(void* 
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ScriptVariable_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_ScriptVariable_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ScriptVariable_ptr(item) : NULL;
         return;
     }
@@ -4961,7 +4902,7 @@ Script* ConcreteFormFactory<Script, static_cast<ENUM_FORM_ID>(22)>::DoCreate()
     const int initialized = 2;
 
     const size_t objectSize = 0x80;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return Script_ctor(storage);
     }
@@ -5615,7 +5556,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr::BSSimpleList_SCRIPT_REFERENCED_O
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_SCRIPT_REFERENCED_OBJECT_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(doomed, false);
+            operator delete(doomed);
         }
         m_pkNext = pkSave;
     }
@@ -5643,7 +5584,7 @@ void BSSimpleList_ScriptVariable_ptr::BSSimpleList_ScriptVariable_RemoveAll(void
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_ScriptVariable_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_ScriptVariable_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(doomed, false);
+            operator delete(doomed);
         }
         m_pkNext = pkSave;
     }
@@ -5690,7 +5631,7 @@ void SimpleList::BSSimpleList_ACTION_OBJECT_RemoveHead(NodeDeleter apDeallocateF
         else
         {
             BSSimpleList_ACTION_OBJECT_dtor(pkNext);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -5725,7 +5666,7 @@ void BSSimpleList_SCRIPT_LOCAL_RemoveHead(BSSimpleList_SCRIPT_LOCAL_ptr* head, R
             return apDeallocateFn(pkNext, apArg);
         }
         BSSimpleList_SCRIPT_LOCAL_dtor(pkNext);
-        return MemoryManager::Instance().Deallocate(pkNext, false);
+        return operator delete(pkNext);
     }
     head->m_item = 0;
 }
@@ -5768,7 +5709,7 @@ void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveHead(ItemList* list, NodeCallba
         else
         {
             BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -5815,7 +5756,7 @@ void BSSimpleList_ScriptVariable_RemoveHead(ItemList* list, NodeCallback apDeall
         else
         {
             BSSimpleList_ScriptVariable_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

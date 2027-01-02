@@ -1752,9 +1752,9 @@ struct Scaleform_ArrayDataBase {
 };
 
 struct Elem {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* TransformParent;
+    void* Obj;
+    void* OriginalParent;
 };
 
 extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Scaleform_ArrayDataBase* self)
@@ -1762,15 +1762,15 @@ extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Scaleform_ArrayDa
     Elem* elem = reinterpret_cast<Elem*>(
         reinterpret_cast<uint8_t*>(self->Data) - 0x20 + (self->Size << 5));
     for (uint64_t n = self->Size; n != 0; --n) {
-        void* p10 = elem->unk10;
+        void* p10 = elem->OriginalParent;
         if (p10 != nullptr) {
             Scaleform_RefCountNTSImpl_Release(p10);
         }
-        void* p08 = elem->unk08;
+        void* p08 = elem->Obj;
         if (p08 != nullptr) {
             Scaleform_RefCountNTSImpl_Release(p08);
         }
-        void* p00 = elem->unk00;
+        void* p00 = elem->TransformParent;
         if (p00 != nullptr) {
             if (--*reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p00) + 8) == 0) {
                 Scaleform_Render_ContextImpl_Entry_destroyHelper(p00);
@@ -2187,9 +2187,7 @@ namespace ns_Scaleform_ArrayDataDH_dtor_InteractiveObject {
 // Destroys the owned objects of a pointer array from last to first, then frees the array storage to the heap at
 // Scaleform_Memory_pGlobalHeap.
 
-struct Element
-{
-};
+struct Element;
 
 void Scaleform_RefCountNTSImpl_Release(Element* a_element);
 
@@ -9682,9 +9680,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -9694,8 +9692,8 @@ Arg1* Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_GFx_PlayerImpl(void*, Arg1*
 {
 	apArg1->u0 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	apArg1->u14 = 0x3f800000;
 	Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_Render();
 	return apArg1;
@@ -9792,6 +9790,18 @@ Scaleform_GFx_DisplayObject* FocusGroupDescr::GetModalClip(void* proot)
 
 // @f4 0x142101320  Scaleform/gfx/GFx_PlayerImpl.cpp:4377
 namespace ns_Scaleform_GFx_MovieImpl_GetModalClip {
+namespace Scaleform
+{
+namespace GFx
+{
+struct DisplayObject
+{
+    char pad0[0x8];
+    int RefCount; // +0x8
+};
+}
+}
+
 uint64_t Scaleform_GFx_CharacterHandle_ResolveCharacter(uint64_t, uint64_t);
 void Scaleform_RefCountNTSImpl_Release(uint64_t);
 
@@ -9804,7 +9814,7 @@ int64_t Scaleform_GFx_MovieImpl_GetModalClip(int64_t self,uint64_t controllerIdx
   if (value1 != 0) {
     value1 = Scaleform_GFx_CharacterHandle_ResolveCharacter((uint64_t)(value1),(uint64_t)(self));
     if (value1 != 0) {
-      ++*(int *)(value1 + 8);
+      ++reinterpret_cast<Scaleform::GFx::DisplayObject*>(value1)->RefCount;
       Scaleform_RefCountNTSImpl_Release((uint64_t)(value1));
       return value1;
     }
@@ -11382,9 +11392,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -11428,17 +11435,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -11459,9 +11459,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -11719,9 +11716,6 @@ namespace Scaleform { namespace GFx {
 class FileTypeConstants
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -11746,9 +11740,6 @@ public:
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -12233,11 +12224,7 @@ void Scaleform_Render_Matrix3x4_float_Invert(Rows* self)
 
 // @f4 0x1421032b0  Scaleform/gfx/GFx_PlayerImpl.cpp:261
 namespace ns_Scaleform_GFx_Movie_Invoke {
-// src: reasoned name
-struct Object
-{
-    void** m_pVtable;  // 0x00
-};
+struct Object;
 
 // src: reasoned name
 struct Scaleform_GFx_Movie
@@ -12922,17 +12909,17 @@ unsigned Scaleform_GFx_MovieImpl_IsMovieFocused(MovieImpl* self) { return (self-
 // @f4 0x142103850  Scaleform/render/render_types2d.h:408
 struct TargetStruct
 {
-    float field_00;
-    float field_04;
-    float field_08;
-    float field_0c;
+    float x1;
+    float y1;
+    float x2;
+    float y2;
 };
 
 extern "C" bool Scaleform_Render_Rect_float_IsNormal(const TargetStruct* self)
 {
-    if (self->field_08 >= self->field_00)
+    if (self->x2 >= self->x1)
     {
-        if (self->field_0c >= self->field_04)
+        if (self->y2 >= self->y1)
         {
             return true;
         }
@@ -13312,9 +13299,6 @@ namespace Scaleform {
 typedef size_t              UPInt;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -13358,17 +13342,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -13494,9 +13468,6 @@ enum GStatRenderer
 }
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 enum StatMovieView
@@ -13619,9 +13590,6 @@ class FileTypeConstants
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 };
@@ -13640,9 +13608,6 @@ namespace ContextImpl {
     using ContextImpl::Context;
 }}
 namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
 class Context
 {
 };
@@ -13650,13 +13615,6 @@ class Context
 namespace Scaleform {
 namespace GFx {
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
-                          public LogBase<DisplayObjectBase>
 {
 };
 }}
@@ -14368,9 +14326,6 @@ typedef long                SInt32;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -14414,17 +14369,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -14449,9 +14397,6 @@ class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -14555,9 +14500,6 @@ enum GStatRenderer
 }
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 enum StatMovieView
@@ -14784,9 +14726,6 @@ namespace Scaleform { namespace GFx {
 class FileTypeConstants
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -14794,9 +14733,6 @@ class MovieDefImpl;
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -14823,9 +14759,6 @@ public:
 };
 }}}
 namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
 class TreeContainer : public TreeNode
 {
 };
@@ -15673,6 +15606,18 @@ extern "C" void Scaleform_GFx_CharacterHandle_Release(CharacterHandle* self)
 
 // @f4 0x142107210  Scaleform/gfx/GFx_PlayerImpl.cpp:310
 namespace ns_Scaleform_GFx_Movie_Release {
+namespace Scaleform
+{
+namespace GFx
+{
+struct Movie
+{
+    char pad0[0x18];
+    __int64 pASMovieRoot; // +0x18
+};
+}
+}
+
 struct ASMovieRootBase {
     virtual void s0();
     virtual void s1();
@@ -15749,7 +15694,7 @@ void Scaleform_GFx_Movie_Release(__int64 self, __int64 a1)
     t1 = (__int64)&*(int*)((char*)(self) + 8);
     t3 = (__int64)_InterlockedDecrement((long*)(t1));
     if (t3 == (__int64)0) {
-        v1004 = *(__int64*)((char*)(self) + 24);
+        v1004 = reinterpret_cast<Scaleform::GFx::Movie*>(self)->pASMovieRoot;
         memoryContext = ((ASMovieRootBase*)(v1004))->GetMemoryContext();
         if (memoryContext != (__int64)0) {
             Scaleform_RefCountImpl_AddRef(memoryContext);
@@ -17020,6 +16965,24 @@ void FocusGroupDescr::ResetFocus()
 
 // @f4 0x142107eb0  Scaleform/gfx/GFx_PlayerImpl.cpp:4698
 namespace ns_Scaleform_GFx_MovieImpl_ResetFocusForChar {
+namespace Scaleform
+{
+struct RefCountWeakSupportImpl
+{
+    char pad0[0x8];
+    int RefCount; // +0x8
+};
+}
+
+namespace Scaleform
+{
+struct WeakPtrProxy
+{
+    char pad0[0x8];
+    __int64 pObject; // +0x8
+};
+}
+
 namespace Scaleform { struct AtomicInt { volatile int Value; void operator++(int) { Value++; } }; struct RefCountImplCore { void* vtbl; AtomicInt RefCount; }; }
 struct MemoryHeap {
     virtual void s0();
@@ -17127,11 +17090,11 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
     __int64 v1013;
     __int64 v1015;
     __int64 v1017;
-    __int64 v1018;
+    __int64 proxy;
     __int64 v1019;
     unsigned int v1020;
     unsigned char v1008; unsigned int v1008s;
-    __int64 v1065;
+    __int64 proxy2;
     __int64 v1066;
     __int64 v1067;
     unsigned int v1068;
@@ -17149,7 +17112,7 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
     struct { unsigned int rz_v; } v1108;
     __int64 controllerCount;
     unsigned int v1126;
-    __int64 v1157;
+    __int64 proxy3;
     __int64 t2;
     v1010 = (unsigned int)0;
     if ((unsigned int)*(int*)((char*)(self) + 12112) > v1010) {
@@ -17158,12 +17121,12 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
             t2 = (__int64)(v1010 << 1);
             v1015 = (unsigned int)0;
             v1017 = (self + (__int64)10616) + (v1013 << (unsigned char)5);
-            v1018 = *(__int64*)((char*)(v1017));
-            if (v1018 != (__int64)0) {
-                v1019 = *(__int64*)((char*)(v1018) + 8);
+            proxy = *(__int64*)((char*)(v1017));
+            if (proxy != (__int64)0) {
+                v1019 = reinterpret_cast<Scaleform::WeakPtrProxy*>(proxy)->pObject;
                 if (v1019 != (__int64)0) {
-                    v1015 = (*(__int64*)((char*)(v1018) + 8));
-                    v1020 = (unsigned int)(*(int*)((char*)(v1019) + 8));
+                    v1015 = (*(__int64*)((char*)(proxy) + 8));
+                    v1020 = (unsigned int)(reinterpret_cast<Scaleform::RefCountWeakSupportImpl*>(v1019)->RefCount);
                     if (v1020 == (unsigned int)0) {
                         v1015 = (unsigned int)0;
                     } else {
@@ -17172,9 +17135,9 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                         Scaleform_RefCountNTSImpl_Release(v1015);
                     }
                 } else {
-                    *(int*)((char*)(v1018)) -= 1;
-                    if (*(int*)((char*)(v1018)) == 0) {
-                        ((MemoryHeap*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(v1018);
+                    *(int*)((char*)(proxy)) -= 1;
+                    if (*(int*)((char*)(proxy)) == 0) {
+                        ((MemoryHeap*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(proxy);
                     }
                     *(__int64*)((char*)(v1017)) = v1015;
                 }
@@ -17184,13 +17147,13 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                 Scaleform_RefCountNTSImpl_Release(v1015);
             }
             if (v1008 != (unsigned char)0) {
-                v1065 = *(__int64*)((char*)(v1017));
+                proxy2 = *(__int64*)((char*)(v1017));
                 v1066 = (unsigned int)0;
-                if (v1065 != (__int64)0) {
-                    v1067 = *(__int64*)((char*)(v1065) + 8);
+                if (proxy2 != (__int64)0) {
+                    v1067 = reinterpret_cast<Scaleform::WeakPtrProxy*>(proxy2)->pObject;
                     if (v1067 != (__int64)0) {
-                        v1066 = (*(__int64*)((char*)(v1065) + 8));
-                        v1068 = (unsigned int)(*(int*)((char*)(v1067) + 8));
+                        v1066 = (*(__int64*)((char*)(proxy2) + 8));
+                        v1068 = (unsigned int)(reinterpret_cast<Scaleform::RefCountWeakSupportImpl*>(v1067)->RefCount);
                         if (v1068 == (unsigned int)0) {
                             v1066 = (unsigned int)0;
                             goto LCopy;
@@ -17238,19 +17201,19 @@ void Scaleform_GFx_MovieImpl_ResetFocusForChar(__int64 self, __int64 ch)
                             v1098 = v1098 >> 1;
                         }
                     } else {
-                        *(int*)((char*)(v1065)) -= 1;
-                        if (*(int*)((char*)(v1065)) == 0) {
-                            ((vc2*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(v1065);
+                        *(int*)((char*)(proxy2)) -= 1;
+                        if (*(int*)((char*)(proxy2)) == 0) {
+                            ((vc2*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(proxy2);
                         }
                         *(__int64*)((char*)(v1017)) = v1066;
                     }
                 }
                 LCopy:;
-                v1157 = *(__int64*)((char*)(v1017));
-                if (v1157 != (__int64)0) {
-                    *(int*)((char*)(v1157)) -= 1;
-                    if (*(int*)((char*)(v1157)) == 0) {
-                        ((vc3*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(v1157);
+                proxy3 = *(__int64*)((char*)(v1017));
+                if (proxy3 != (__int64)0) {
+                    *(int*)((char*)(proxy3)) -= 1;
+                    if (*(int*)((char*)(proxy3)) == 0) {
+                        ((vc3*)(*(__int64*)Scaleform_Memory_pGlobalHeap))->Free(proxy3);
                     }
                 }
                 *(__int64*)((char*)(v1017)) = (__int64)0;
@@ -17551,9 +17514,6 @@ namespace Scaleform {
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -17610,17 +17570,10 @@ private:
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -17639,9 +17592,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -17905,9 +17855,6 @@ namespace Scaleform { namespace GFx {
 class FileTypeConstants
 {
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -17915,9 +17862,6 @@ class MovieDefImpl;
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -17949,9 +17893,6 @@ class DisplayHandle : public RTHandle
 {
 };
 class Entry
-{
-};
-class EntryData
 {
 };
 class Context
@@ -17996,9 +17937,7 @@ class Value : public ListNode<Value>
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 typedef Render::DisplayHandle<Render::TreeRoot> MovieDisplayHandle;
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -18026,16 +17965,6 @@ class MovieDefRootNode;
 }}
 namespace Scaleform {
 namespace GFx {
-class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, StatMV_MovieClip_Mem>,
-                          public LogBase<DisplayObjectBase>
-{
-};
-class DisplayObject : public DisplayObjectBase
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
 class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
     public StateBag,
     public LogBase<StateBagImpl>
@@ -18043,14 +17972,7 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
 };
 }}
 namespace Scaleform { namespace GFx {
-class InteractiveObject : public DisplayObject
-{
-};
-}}
-namespace Scaleform { namespace GFx {
-class MouseState
-{
-};
+class InteractiveObject;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -18524,12 +18446,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
 };
 
 template <class C>

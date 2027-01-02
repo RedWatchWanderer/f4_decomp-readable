@@ -14,7 +14,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140785810  shared/pathfinding/searches/NavMeshSearchFitSphere.cpp:32
 namespace ns_NavMeshSearchFitSphere_ctor {
@@ -1645,7 +1645,7 @@ void* AStarNode_BSFastNavmeshTriLocation_void_scalar_deleting_dtor(void* apArg1,
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1659,7 +1659,7 @@ void* AStarSearch_BSFastNavmeshTriLocation_void_3_scalar_deleting_dtor(void* apA
     AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1673,7 +1673,7 @@ void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NavMeshSearchFitSphere_scalar_deleting_dtor(void** self, uint32_t flags) {

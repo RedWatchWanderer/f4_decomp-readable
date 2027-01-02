@@ -38,7 +38,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406d8760  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -185,9 +185,9 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0xd0];
-    float md0; // +0xd0
-    float md4; // +0xd4
-    float md8; // +0xd8
+    float data_Location_x; // +0xd0
+    float data_Location_y; // +0xd4
+    float data_Location_z; // +0xd8
 };
 
 struct BGSProcessParams
@@ -244,9 +244,9 @@ void BGSProcedureFlightGrab_InitActorLocation(void* apArg1, BGSProcessContext* a
     {
         Actor* ractor = arContext->rParams->rProcessingActor;
         TESObjectREFR* value8 = (TESObjectREFR*)tmp;
-        elevatedPos.x = tmp->md0;
-        elevatedPos.y = tmp->md4;
-        elevatedPos.z = tmp->md8 + 1e+03f;
+        elevatedPos.x = tmp->data_Location_x;
+        elevatedPos.y = tmp->data_Location_y;
+        elevatedPos.z = tmp->data_Location_z + 1e+03f;
 
         TESObjectREFR_SetLocationOnReference(ractor, &elevatedPos);
         void* pintcell = value8->pParentCell;
@@ -1324,7 +1324,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlightGrab(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1342,7 +1342,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlightGrab(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1358,7 +1358,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFlightGrabParamTypes(void
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1375,7 +1375,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFlightGrabExecState(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1400,7 +1400,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlightGrab_ScalarDeleting
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1424,7 +1424,7 @@ void* BGSProcedureFlightGrab::BGSProcedureFlightGrab_scalar_deleting_dtor(unsign
 {
 	this->BGSProcedureFlightGrab::~BGSProcedureFlightGrab();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1462,7 +1462,7 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
     }
     self->vtable = (void**)&IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

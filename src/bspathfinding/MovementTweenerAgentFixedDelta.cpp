@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CreatorObject.h"
 #include "shared/DispatchObject.h"
 #include "shared/FactoryBase.h"
@@ -18,6 +18,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "fields/MovementTweenerAgentFixedDelta.h"
 #include "IMovementState.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424f7ec0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:53
 namespace ns_IMovementSetCorrectionData_dtor {
@@ -542,7 +543,7 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
     const float* fields = reinterpret_cast<const float*>(object);
     float second = fields[0x64 / 4];
     float first = fields[0x5C / 4];
-    float end = first > second ? first : second;
+    float end = BSMAX(first, second);
     float left = end - fields[2];
     if (left > 0.0f) {
         return left;
@@ -701,7 +702,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentFixedDelta_S
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -724,7 +725,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -747,7 +748,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -770,7 +771,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementTweenerAgentFixedDelta_Mov
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -793,7 +794,7 @@ void* IMovementQueryTweenerState::IMovementQueryTweenerState_scalar_deleting_dto
 {
 	this->IMovementQueryTweenerState::~IMovementQueryTweenerState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -817,7 +818,7 @@ void* IMovementSetCorrectionData::IMovementSetCorrectionData_scalar_deleting_dto
 {
 	this->IMovementSetCorrectionData::~IMovementSetCorrectionData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -832,7 +833,7 @@ void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apAr
     MovementTweenerAgentFixedDelta_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -852,7 +853,7 @@ MovementAgent* MovementTweenerAgentFixedDelta_ctor(void* memory);  // MovementTw
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
+    void* memory = operator new(0xa0);
     if (memory) {
         return MovementTweenerAgentFixedDelta_ctor(memory);
     }

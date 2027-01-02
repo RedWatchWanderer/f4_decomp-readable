@@ -13,6 +13,7 @@
 #include "types/PathingRequestStopMoving.h"
 #include "types/PathingRequestRotate.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140799960  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:34
 namespace ns_BuildZeroLengthPath {
@@ -259,7 +260,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest(Polymor
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -277,7 +278,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -295,7 +296,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMovi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -524,9 +525,7 @@ struct BSTSmartPointer_PathingRequestStopMoving { PathingRequestStopMoving* pPtr
 extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
 
-struct PathBuilderStopMovingPath {
-    RefCounted* ptr;
-};
+struct PathBuilderStopMovingPath;
 
 extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, BSTSmartPointer_PathingRequestStopMoving* arg, void* aspRetSolution)
 {

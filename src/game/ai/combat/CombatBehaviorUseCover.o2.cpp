@@ -6094,7 +6094,7 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 struct Cls {
     uint8_t unk00[0x08];
     void* data;
-    uint32_t unk10;
+    uint32_t iBufferSize;
     uint32_t size;
 };
 
@@ -6105,7 +6105,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallback
     RandomChanceChildSelector_SaveGame(base + 4, apSaveGameBuffer);
     uint32_t value = *reinterpret_cast<uint32_t*>(base + 8);
     uint32_t newSize = apSaveGameBuffer->size + 4;
-    if (newSize > apSaveGameBuffer->unk10) {
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
     uint32_t pos = apSaveGameBuffer->size;
@@ -6240,14 +6240,6 @@ public:
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -6324,14 +6316,6 @@ class CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSa
 public:
     // CombatObjectT<CombatSharedObject,CombatObjectSharedSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void Save(BGSSaveGameBuffer* buffer, CombatSharedObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI
@@ -6825,7 +6809,6 @@ public:
     void FinishedSearch();
 };
 
-class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     BSNavmesh* pNavMesh;        // +0x00
     uint16_t usTriangle;   // +0x08
@@ -6833,7 +6816,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -7097,7 +7080,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }

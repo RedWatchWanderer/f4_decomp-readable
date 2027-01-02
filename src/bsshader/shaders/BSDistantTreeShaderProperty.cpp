@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <d3d11.h>
 #include <DirectXMath.h>
@@ -61,13 +61,6 @@ protected:
 
 class NiObject {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 
     virtual void _dtorSlot0();
     virtual void DeleteThis() throw(); // Q14:
@@ -410,7 +403,7 @@ void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProper
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

@@ -22,7 +22,7 @@
 #include "types/BSCriticalSection.h"
 #include "types/BSFixedStringCS.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c48880  game/interface/PipboyWorkshopData.cpp:59
 namespace ns_PipboyWorkshopData_DoClearSink {
@@ -286,14 +286,6 @@ struct PipboyValueChangedEvent;
 
 // src: PC_PDB_2019 _RTL_CRITICAL_SECTION
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION {
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned __int64 SpinCount;
-};
 
 
 class PipboyThrottleManager;
@@ -663,7 +655,6 @@ public:
     PipboyPrimitiveValue(const T& value, PipboyValue* parent) : PipboyValue(reinterpret_cast<uint64_t>(parent)), value(value) {}
     virtual ~PipboyPrimitiveValue();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
 private:

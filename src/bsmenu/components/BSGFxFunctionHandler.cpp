@@ -7,7 +7,7 @@
 #include "fields/BSGFxFunctionBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSGFxFunctionBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1420f0190  bsmenu/components/BSGFxFunctionHandler.cpp:30
 namespace ns_BSGFxFunctionHandler_ctor {
@@ -368,7 +368,7 @@ void* BSGFxFunctionBase_scalar_deleting_dtor(BSGFxFunctionBase* apArg1, int apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

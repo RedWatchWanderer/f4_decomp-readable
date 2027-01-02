@@ -30,6 +30,7 @@
 #include "types/CombatPath.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -86,16 +87,6 @@ private:
     NiPointer(const NiPointer&);
 };
 
-
-// src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
-// The sixteen byte aligned point.
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-    NiPoint3A() { }
-    NiPoint3A(float afX, float afY, float afZ) : NiPoint3(afX, afY, afZ) { }
-    ~NiPoint3A() { }
-};
 
 // The invalid point every pathing goal starts out aimed at, and the one a face target that only
 // names an angle carries.
@@ -763,8 +754,7 @@ void CombatBehaviorHover::Enter()
         spPath = CombatPathUtilities::CreateHoverPath(attacker, destinationArray, 5);
         spPath->Start();
 
-        void* const pStorage = MemoryManager::Instance().Allocate(
-            sizeof(CombatTrackTargetAimController), 0, false);
+        void* const pStorage = operator new(sizeof(CombatTrackTargetAimController));
 
         CombatTrackTargetAimController* pAimController;
         if (pStorage != 0)

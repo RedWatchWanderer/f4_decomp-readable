@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/RefBase.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -368,7 +368,7 @@ BGSLensFlareFormFactory* BGSLensFlareFormFactory_DeletingDestructor(BGSLensFlare
     IFormFactory_UnregisterFormFactory(0x9b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -398,7 +398,7 @@ ConcreteFormFactory<BGSLensFlare, 155>* ConcreteObjectFormFactory_BGSLensFlare_1
 {
     object->ConcreteFormFactory<BGSLensFlare, 155>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -425,7 +425,7 @@ NiRefObject** NiPointer_BSLensFlareSpriteRenderData_scalar_deleting_dtor(NiRefOb
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -442,7 +442,7 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLensFlare_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -519,7 +519,7 @@ struct BGSLensFlare : TESForm, BSLensFlareRenderData {
 // ConcreteFormFactory<BGSLensFlare,155>::Create  // src: PC_PDB_2019 0x1402f0130
 TESForm* ConcreteFormFactory_BGSLensFlare_155_Create(void*)
 {
-    BGSLensFlare* pForm = (BGSLensFlare*)MemoryManager::Instance().Allocate(sizeof(BGSLensFlare), 0, false);
+    BGSLensFlare* pForm = (BGSLensFlare*)operator new(sizeof(BGSLensFlare));
     return pForm != nullptr ? new (pForm) BGSLensFlare : nullptr;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create

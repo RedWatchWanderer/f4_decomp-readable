@@ -23,7 +23,7 @@
 #include "types/TeleportPath.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a50d30  game/interface/hud/HUDDataModel.cpp:49
 namespace ns_GameUIModel_ctor {
@@ -2356,7 +2356,7 @@ void* BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor(BSTVal
 {
     p->BSTValueEventSource<HUDEnemyHealthDisplayEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor

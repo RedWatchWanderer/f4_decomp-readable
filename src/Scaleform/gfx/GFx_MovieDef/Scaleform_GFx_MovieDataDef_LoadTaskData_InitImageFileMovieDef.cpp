@@ -24,11 +24,7 @@ typedef unsigned char  UInt8;
 typedef unsigned short UInt16;
 typedef unsigned int   UInt32;
 
-struct AllocInfo
-{
-    unsigned StatId;
-    AllocInfo(unsigned statId, const char* = 0, unsigned = 0) : StatId(statId) {}
-};
+struct AllocInfo;
 
 class MemoryHeap
 {

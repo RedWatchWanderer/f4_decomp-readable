@@ -22,6 +22,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402c9b20  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:27
 namespace ns_BGSAudioEffectChain_ctor {
@@ -766,7 +767,7 @@ BSMemStorageAllocated_BSMemStorageScrapAllocator* BSMemStorageAllocated_BSMemSto
     BSMemStorage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -789,7 +790,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -819,7 +820,7 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>* ConcreteFormFactory_BGSAudioEffec
 {
     object->ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -850,7 +851,7 @@ ConcreteFormFactory<BGSAudioEffectChain, 149>* ConcreteObjectFormFactory_scalar_
 {
     object->ConcreteFormFactory<BGSAudioEffectChain, 149>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -867,7 +868,7 @@ void* BGSAudioEffectChain_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSAudioEffectChain_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -884,7 +885,7 @@ BSIAudioEffectChain* BSIAudioEffectChain_scalar_deleting_dtor(BSIAudioEffectChai
     BSIAudioEffectChain_dtor(chain);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(chain, false);
+        operator delete(chain);
     }
     return chain;
 }

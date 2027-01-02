@@ -10,7 +10,7 @@
 #include "BSFixedString.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b72c0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:26
 // Same code as 0x1413f1340 (matched). Original: GameScript::(anonymous namespace)::mem_ShaderParticleGeometry_Apply
@@ -101,7 +101,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryDat
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

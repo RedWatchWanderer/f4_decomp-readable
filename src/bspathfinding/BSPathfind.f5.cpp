@@ -42,6 +42,7 @@
 #include "types/BSPathingNumericIDVisitor.h"
 #include "types/BSVirtualPathingNode.h"
 #include "enums/ANGLE_DIRECTION.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14248d0a0  bspathfinding/BSPathfind.cpp:512
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
@@ -837,7 +838,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(BSPathingLocation &aLocation,
         float dy = triangleCenter.y - searchCenter.y;
         float dz = triangleCenter.z - searchCenter.z;
         float excessHeight = fabsf(dz) - 256.0f;
-        float weightedHeight = excessHeight > 0.0f ? excessHeight : 0.0f;
+        float weightedHeight = BSMAX(excessHeight, 0.0f);
         weightedHeight *= real_40400000;
         if (dx * dx + dy * dy + weightedHeight * weightedHeight > fsearchRadiusSquared) {
           ++itriangle;

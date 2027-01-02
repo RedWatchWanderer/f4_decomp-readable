@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
@@ -58,8 +58,6 @@ public:
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

@@ -67,7 +67,7 @@ struct hkbSetWorldFromModelModifier
     char pad08[0x48];
     unsigned char m_enable;
     char pad51[0xf];
-    unsigned char m60;
+    unsigned char m_translation;
     char pad61[0x7];
 };
 
@@ -83,13 +83,19 @@ void* hkbSetWorldFromModelModifier_ctor(hkbSetWorldFromModelModifier* apArg1, hk
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m_enable = that->m_enable;
     apArg1->m0 = hkbSetWorldFromModelModifier_vftable;
-    hkString_memCpy(&apArg1->m60, &that->m60, 0x22);
+    hkString_memCpy(&apArg1->m_translation, &that->m_translation, 0x22);
     return apArg1;
 }
 }   // namespace ns_hkbSetWorldFromModelModifier_ctor_2
 
 // @f4 0x141ef5dd0  Havok/behavior/behavior/modifier/setworldfrommodel/hkbSetWorldFromModelModifier.cpp:38
 namespace ns_hkbSetWorldFromModelModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbSetWorldFromModelModifier_ctor(uint64_t, uint64_t);
@@ -97,7 +103,7 @@ extern void hkbSetWorldFromModelModifier_ctor(uint64_t, uint64_t);
 void hkbSetWorldFromModelModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x90);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x90);
   if (value1 == 0) {
     return;
   }

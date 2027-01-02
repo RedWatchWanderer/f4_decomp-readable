@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -302,7 +302,7 @@ namespace ns_NiCullingProcess_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Scene-graph culling pass.

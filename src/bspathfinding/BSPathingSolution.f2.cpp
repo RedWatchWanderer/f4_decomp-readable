@@ -19,6 +19,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSNavmeshMath.h"
 #include "NiPoint3A.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14249cbd0  bspathfinding/BSPathingSolution.cpp:134
 namespace ns_BSPathingSolution_ComputeVirtualPathLength_uint {
@@ -1028,16 +1029,14 @@ void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline *path, Curve
         if (arFunctor(arPoint, lastPoint, newPoint, pointOnSegment, hitDistance, fpercent) && hitDistance <= fsmallestDistance) {
             fsmallestDistance = hitDistance;
             fsmallestParameter = afStartParam + fpercent * fdeltaParam;
-            if (fsmallestParameter > 1.0f) fsmallestParameter = 1.0f;
-            else if (fsmallestParameter < 0.0f) fsmallestParameter = 0.0f;
+            BSClamp(fsmallestParameter, 0.0f, 1.0f);
             closestPoint = pointOnSegment;
         }
         lastPoint = newPoint;
         afStartParam = fnextParam;
         fdeltaParam = fparamIncrement;
         fnextParam += fparamIncrement;
-        if (fnextParam > 1.0f) fnextParam = 1.0f;
-        else if (fnextParam < 0.0f) fnextParam = 0.0f;
+        BSClamp(fnextParam, 0.0f, 1.0f);
     }
     arfReturnParameter = fsmallestParameter;
     arReturnPoint = closestPoint;

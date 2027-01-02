@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -29,7 +30,6 @@ public:
  enum PRIMITIVE_TYPE { NONE=0,BOX=1 };
  PRIMITIVE_TYPE eType;NiPoint3 Radii;NiPointer<BSFadeNode> spNode;
  BGSPrimitive():eType(NONE){}
- static void* operator new(size_t bytes)throw(){return MemoryManager::Instance().Allocate(bytes,0,false);}
  static BGSPrimitiveBox* CreateBox(const NiPoint3& aSize,const NiColorA& aColor);
 };
 class BGSPrimitiveBox:public BGSPrimitive {public:BGSPrimitiveBox(){eType=BOX;}};
@@ -146,8 +146,7 @@ struct BGSPrimitiveEllipsoid : public BGSPrimitive {
 BGSPrimitiveEllipsoid* BGSPrimitive_CreateEllipsoid(NiPoint3 const& aSize, NiColorA const& aColor)
 {
     ContextGuard guard(0x1d);
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
-    BGSPrimitiveEllipsoid* result = mem ? new (mem) BGSPrimitiveEllipsoid() : 0;
+    BGSPrimitiveEllipsoid* result = new BGSPrimitiveEllipsoid();
 
     NiPoint3 size;
     float scale = 0.5f;

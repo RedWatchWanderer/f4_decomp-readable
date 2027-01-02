@@ -39,13 +39,6 @@ public:
     virtual ~TESBoundObject();
     uint8_t pad30[0x38];
 };
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
@@ -57,14 +50,6 @@ public:
     virtual void CopyComponent(BaseFormComponent*, TESForm*);
     virtual void CopyComponent(BaseFormComponent*);
     BGSLocalizedString fullName;   // +08
-};
-// A form's model with material swaps.  src: PC_PDB_2019 (class name)
-class BGSModelMaterialSwap : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSModelMaterialSwap();
-    virtual ~BGSModelMaterialSwap();
-    uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
@@ -89,31 +74,10 @@ public:
     virtual ~BGSKeywordForm();
     uint8_t pad10[0x10];
 };
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESRaceForm : public BaseFormComponent {

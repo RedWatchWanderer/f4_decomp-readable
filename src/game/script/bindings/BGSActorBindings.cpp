@@ -43,6 +43,7 @@
 #include "shared/Shared.h"
 #include "shared/Form.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSStorage.h"
 #include "shared/EffectSetting.h"
 #include "shared/BGSObjectInstance.h"
@@ -1190,11 +1191,7 @@ enum CAUSE_OF_DEATH
 };
 }
 
-class BGSBodyPartData
-{
-public:
-    BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
+class BGSBodyPartData;
 
 
 class HitData
@@ -1974,17 +1971,6 @@ namespace ns_GameScript_mem_Actor_IsAlarmed {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 TESPackages.h
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;               // 0
-    int8_t cPackType;                  // 4
-    int8_t cInterruptOverrideType;     // 5
-    int8_t ucMaxSpeed;                  // 6
-    uint16_t iFOBehaviorFlags;         // 8
-    uint16_t iPackageSpecificFlags;    // A
-};
-
 // src: RTTI (TESPackage), members after CommonLibF4 TESPackages.h
 class TESPackage
 {
@@ -2094,131 +2080,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-    virtual TESActorBase* GetTemplateActorBase();
-    virtual void SetTemplateActorBase(TESActorBase*);
-    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
-    virtual BSFaceGenNiNode* GetFaceNode();
-    virtual bool ClampToGround();
-    virtual bool DetachHavok(NiAVObject* ap3d);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
-    virtual bool ShouldBackgroundClone() const;
-    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;
-    virtual NiAVObject* GetFullyLoaded3D() const;
-    virtual bool Is3rdPersonVisible() const;
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260> >& arProjectFilenameA) const;
-    virtual TESModel* GetTESModel() const;
-    virtual TESRace* GetVisualsRace() const;
-    virtual void GetPhysicsTransform(NiTransform& arOutTransform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;
-    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-    virtual void OnHeadInitialized();
-    virtual bool InitNonNPCAnimation(NiNode& arNodeForAnim);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest);
-    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData&);
-    virtual bool ShouldSaveAnimationOnUnloading() const;
-    virtual bool ShouldSaveAnimationOnSaving() const;
-    virtual bool ShouldPerformRevert() const;
-    virtual void UpdateAnimation(float afDelta);
-    virtual void CollectPickNodes();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& aspBiped);
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
-    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-    virtual void CreateInventoryList(const TESContainer* apContainer);
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow(bool);
-    virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void MoveHavok(bool abForceRec);
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-    virtual void ApplyMovementDelta(float afTimeDelta, const NiPoint3A& arDelta, const NiPoint3& arAngleDelta);
-    virtual void SetActionComplete(bool);
-    virtual void SetMovementComplete(bool);
-    virtual void Disable();
-    virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual Explosion* IsExplosion();
-    virtual const Explosion* IsExplosion() const;
-    virtual Projectile* IsProjectile();
-    virtual const Projectile* IsProjectile() const;
-    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual bool TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry(bool);
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual TESObjectCELL* GetSaveParentCell() const;
-    virtual void SetParentCell(TESObjectCELL* apCell);
-    virtual bool IsDead(bool) const;
-};
 
 namespace GameScript {
 
@@ -3239,70 +3100,7 @@ uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, lay
 
 // @f4 0x14138a790  game/script/bindings/BGSActorBindings.cpp:2075
 namespace ns_GameScript_mem_Actor_SetAllowFlying {
-// Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
-    virtual void Slot00() {}
-    virtual void SetLoader() {}
-    virtual void SetLinkedCallback() {}
-    virtual void Update() {}
-    virtual void UpdateTasklets() {}
-    virtual void SetOverstressed() {}
-    virtual void IsCompletelyFrozen() {}
-    virtual void RegisterObjectType() {}
-    virtual void Slot08() {}
-    virtual void Slot09() {}
-    virtual void Slot10() {}
-    virtual void Slot11() {}
-    virtual void GetTypeIDForScriptObject() {}
-    virtual void GetScriptObjectsWithATypeID() {}
-    virtual void GetParentNativeType() {}
-    virtual void TypeIsValid() {}
-    virtual void ReloadType() {}
-    virtual void TasksToJobs() {}
-    virtual void CalculateFullReloadList() {}
-    virtual void GetScriptStructType() {}
-    virtual void GetScriptStructTypeNoLoad() {}
-    virtual void GetChildStructTypes() {}
-    virtual void Slot22() {}
-    virtual void Slot23() {}
-    virtual void CreateStruct() {}
-    virtual void Slot25() {}
-    virtual void Slot26() {}
-    virtual void BindNativeMethod() {}
-    virtual void Slot28() {}
-    virtual void Slot29() {}
-    virtual void ForEachBoundObject() {}
-    virtual void FindBoundObject() {}
-    virtual void MoveBoundObjects() {}
-    virtual void ResetAllBoundObjects() {}
-    virtual void CastObject() {}
-    virtual void SetPropertyValue() {}
-    virtual void GetPropertyValue() {}
-    virtual void Slot37() {}
-    virtual void Slot38() {}
-    virtual void HandleImplementsEvent() {}
-    virtual void AddEventRelay() {}
-    virtual void RemoveEventRelay() {}
-    virtual void RemoveAllEventRelays() {}
-    virtual void SendEvent() {}
-    virtual void DispatchStaticCall() {}
-    virtual void Slot45() {}
-    virtual void Slot46() {}
-    virtual void DispatchUnboundMethodCall() {}
-    virtual void IsWaitingOnLatent() {}
-    virtual void ReturnFromLatent() {}
-    virtual void GetErrorLogger() {}
-    virtual void Slot51() {}
-    virtual void Slot52() {}
-    virtual void Slot53() {}
-    virtual void Slot54() {}
-    virtual void GetSavePatcherInterface() {}
-    virtual void RegisterForLogEvent() {}
-    virtual void UnregisterForLogEvent() {}
-    virtual void RegisterForStatsEvent() {}
-    virtual void UnregisterForStatsEvent() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
-};
+struct VirtualMachine;
 
 struct Actor {
     unsigned char field_00[0x10];
@@ -3714,7 +3512,7 @@ struct Actor
 struct Object2
 {
     uint8_t pad0[0xd0];
-    unsigned char md0;
+    unsigned char data_Location;
 };
 
 struct IVirtualMachine
@@ -3816,7 +3614,7 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor
         {
             if (arg2 != 0)
             {
-                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
+                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->data_Location, 1.17549435e-38f, 1.0f, 1.0f);
                 void* currentProcess = apSelf->pCurrentProcess;
                 AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(apArg4, &tmp));
                 TESObjectREFR_SetTargeted(apArg4, 1);
@@ -4314,9 +4112,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
 
 // @f4 0x14138b500  game/script/bindings/BGSActorBindings.cpp:2561
 namespace ns_GameScript_mem_Actor_SetUnconscious {
-struct VirtualMachine {
-    void** vtable;
-};
+struct VirtualMachine;
 
 struct HandlerOwner;
 
@@ -4536,7 +4332,7 @@ void GameScript_mem_Actor_StartFrenzyAttack(int apVM, float auiStackID, Actor* a
         void* pContainer = apSelf->pCombatController;
         if (pContainer != NULL)
         {
-            void* pNew = MemoryManager::Instance().Allocate(sizeof(TargetSelector), false, false);
+            void* pNew = operator new(sizeof(TargetSelector));
             if (pNew != NULL)
                 pNew = CombatTargetSelectorRandom_ctor(pNew, pContainer, CombatTargetSelector_PRIORITY::HIGH, arg1, arg2);
 
@@ -4723,7 +4519,7 @@ void BSFixedString_dtor(BSFixedString* name);
 void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, int arg1)
 {
     if ((unsigned int)arg1 < 44) {
-        apSelf->UnequipArmorFromSlot((unsigned int)arg1, nullptr);
+        apSelf->UnequipArmorFromSlot(static_cast<BIPED_OBJECT>(arg1), nullptr);
     } else {
         char sbuffer[0x400];
         FormatTextBuffer(sbuffer, 0x400, "Slot of %u is out of range", arg1);
@@ -4917,7 +4713,7 @@ struct Data {
 
 struct DefaultObjectManager {
     unsigned char field_0000[0x1a0];
-    void* field_01a0;
+    void* pObjectArray_48;
 };
 
 struct TESActionData {
@@ -4950,7 +4746,7 @@ void GameScript_mem_Actor_StartSneaking(VirtualMachine* apVM, unsigned int auiSt
     Data zero;
     zero.fData = 0.0f;
     TESActionData actionData;
-    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->field_01a0, nullptr, zero);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->pObjectArray_48, nullptr, zero);
     BSFixedString_ctor(&actionData.field_28);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.field_40 = _mm_setzero_si128();
@@ -5008,136 +4804,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-    virtual TESActorBase* GetTemplateActorBase();
-    virtual void SetTemplateActorBase(TESActorBase*);
-    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
-    virtual BSFaceGenNiNode* GetFaceNode();
-    virtual bool ClampToGround();
-    virtual bool DetachHavok(NiAVObject* ap3d);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
-    virtual bool ShouldBackgroundClone() const;
-    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;
-    virtual NiAVObject* GetFullyLoaded3D() const;
-    virtual bool Is3rdPersonVisible() const;
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260> >& arProjectFilenameA) const;
-    virtual TESModel* GetTESModel() const;
-    virtual TESRace* GetVisualsRace() const;
-    virtual void GetPhysicsTransform(NiTransform& arOutTransform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;
-    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-    virtual void OnHeadInitialized();
-    virtual bool InitNonNPCAnimation(NiNode& arNodeForAnim);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest);
-    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData&);
-    virtual bool ShouldSaveAnimationOnUnloading() const;
-    virtual bool ShouldSaveAnimationOnSaving() const;
-    virtual bool ShouldPerformRevert() const;
-    virtual void UpdateAnimation(float afDelta);
-    virtual void CollectPickNodes();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& aspBiped);
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
-    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-    virtual void CreateInventoryList(const TESContainer* apContainer);
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow(bool);
-    virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void MoveHavok(bool abForceRec);
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-    virtual void ApplyMovementDelta(float afTimeDelta, const NiPoint3A& arDelta, const NiPoint3& arAngleDelta);
-    virtual void SetActionComplete(bool);
-    virtual void SetMovementComplete(bool);
-    virtual void Disable();
-    virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual Explosion* IsExplosion();
-    virtual const Explosion* IsExplosion() const;
-    virtual Projectile* IsProjectile();
-    virtual const Projectile* IsProjectile() const;
-    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual bool TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry(bool);
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual TESObjectCELL* GetSaveParentCell() const;
-    virtual void SetParentCell(TESObjectCELL* apCell);
-    virtual bool IsDead(bool) const;
-    virtual bool ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime);
-    virtual bool ApplyCurrent(float, const hkVector4f&, const hkVector4f&);
-    virtual BGSDecalGroup* GetDecalGroup() const;
-    virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
-};
 
 // The virtual functions an actor adds, in the order of its table
 
@@ -5196,7 +4862,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -6732,65 +6398,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-};
 
 namespace GameScript {
 
@@ -6974,136 +6581,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-    virtual TESActorBase* GetTemplateActorBase();
-    virtual void SetTemplateActorBase(TESActorBase*);
-    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
-    virtual BSFaceGenNiNode* GetFaceNode();
-    virtual bool ClampToGround();
-    virtual bool DetachHavok(NiAVObject* ap3d);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
-    virtual bool ShouldBackgroundClone() const;
-    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;
-    virtual NiAVObject* GetFullyLoaded3D() const;
-    virtual bool Is3rdPersonVisible() const;
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260> >& arProjectFilenameA) const;
-    virtual TESModel* GetTESModel() const;
-    virtual TESRace* GetVisualsRace() const;
-    virtual void GetPhysicsTransform(NiTransform& arOutTransform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;
-    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-    virtual void OnHeadInitialized();
-    virtual bool InitNonNPCAnimation(NiNode& arNodeForAnim);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest);
-    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData&);
-    virtual bool ShouldSaveAnimationOnUnloading() const;
-    virtual bool ShouldSaveAnimationOnSaving() const;
-    virtual bool ShouldPerformRevert() const;
-    virtual void UpdateAnimation(float afDelta);
-    virtual void CollectPickNodes();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& aspBiped);
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
-    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-    virtual void CreateInventoryList(const TESContainer* apContainer);
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow(bool);
-    virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void MoveHavok(bool abForceRec);
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-    virtual void ApplyMovementDelta(float afTimeDelta, const NiPoint3A& arDelta, const NiPoint3& arAngleDelta);
-    virtual void SetActionComplete(bool);
-    virtual void SetMovementComplete(bool);
-    virtual void Disable();
-    virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual Explosion* IsExplosion();
-    virtual const Explosion* IsExplosion() const;
-    virtual Projectile* IsProjectile();
-    virtual const Projectile* IsProjectile() const;
-    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual bool TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry(bool);
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual TESObjectCELL* GetSaveParentCell() const;
-    virtual void SetParentCell(TESObjectCELL* apCell);
-    virtual bool IsDead(bool) const;
-    virtual bool ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime);
-    virtual bool ApplyCurrent(float, const hkVector4f&, const hkVector4f&);
-    virtual BGSDecalGroup* GetDecalGroup() const;
-    virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
-};
 
 // The virtual functions an actor adds, in the order of its table
 class Actor : public TESObjectREFR
@@ -7353,46 +6830,6 @@ namespace Movement
 }
 
 // The movement state of an actor: its virtual functions in the order of the table, up to the one called here
-struct IMovementState : public IMovementInterface
-{
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual void unresolved_vfunc_8();
-    virtual void unresolved_vfunc_9();
-    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arRetMaxSpeeds) const;
-    virtual float DoGetMovementRadius() const;
-    virtual float DoGetMovementWidth() const;
-    virtual float DoGetMovementLength() const;
-    virtual float DoGetMovementHeight() const;
-    virtual void unresolved_vfunc_15();
-    virtual float DoGetLookingHeight() const;
-    virtual float DoGetPathingRadius() const;
-    virtual void unresolved_vfunc_18();
-    virtual void unresolved_vfunc_19();
-    virtual float DoGetFlightAngleGain() const;
-    virtual void unresolved_vfunc_21();
-    virtual void unresolved_vfunc_22();
-    virtual void unresolved_vfunc_23();
-    virtual bool DoCanRotate() const;
-    virtual void unresolved_vfunc_25();
-    virtual void DoGetFaceTargetSource(NiPoint3& arLocation, NiPoint3& arOrientation) const;
-    virtual void unresolved_vfunc_27();
-    virtual bool DoShouldDecelerateToStop(float afCurrentSpeed, float& arfStopDistance) const;
-    virtual void DoGetMaxAngles(NiPoint3& arMaxAngles) const;
-    virtual void unresolved_vfunc_30();
-    virtual bool DoGetSprinting() const;
-};
-class ActorState : public IMovementState
-{
-public:
-    unsigned int uiMovementFlags;
-    unsigned int uiWeaponFlags;
-};
 
 namespace GameScript {
 
@@ -8076,7 +7513,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -8360,8 +7797,8 @@ BSContainer::ForEachResult ContainerObjectLambda::BGSActorBindings_lambda_16c8da
     if (apContObj)
     {
         BGSInventoryItem& rItem = ritem;
-        const unsigned int uiCount = apContObj->uiCount;
-        rItem.pObject = apContObj->pObject;
+        const unsigned int uiCount = apContObj->i_count;
+        rItem.pObject = apContObj->pObj;
         if (rItem.pStackData)
             rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
         eResult = rFunctor(ritem);
@@ -9482,8 +8919,8 @@ public:
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
-            const unsigned int uiCount = apObject->uiCount;
-            rItem.pObject = apObject->pObject;
+            const unsigned int uiCount = apObject->i_count;
+            rItem.pObject = apObject->pObj;
             if (rItem.pStackData)
                 rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);
@@ -10122,9 +9559,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
 extern "C" uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-struct IVirtualMachine {
-    uint8_t unk00[0x1e0];
-};
+struct IVirtualMachine;
 
 struct CachedErrorMessage {
     void* vftable;
@@ -11481,7 +10916,7 @@ AttachAshPileFunctorFactory* AttachAshPileFunctorFactory_ScalarDeletingDestructo
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -11507,7 +10942,7 @@ MoveToPackLocFunctorFactory* MoveToPackLocFunctorFactory_ScalarDeletingDestructo
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -11533,7 +10968,7 @@ ResurrectFunctorFactory* ResurrectFunctorFactory_ScalarDeletingDestructor(Resurr
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -11550,7 +10985,7 @@ Obj* BSScript_NativeFunction0_Actor_int_scalar_deleting_dtor(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11567,7 +11002,7 @@ Obj* BSScript_NativeFunction0_Actor_unsigned_int_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11584,7 +11019,7 @@ Obj* BSScript_NativeFunction0_Actor_float_scalar_deleting_dtor(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11601,7 +11036,7 @@ Obj* BSScript_NativeFunction0_Actor_Actor_scalar_deleting_dtor(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11618,7 +11053,7 @@ Obj* BSScript_NativeFunction0_Actor_TESFaction_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11635,7 +11070,7 @@ Obj* BSScript_NativeFunction0_Actor_TESNPC_scalar_deleting_dtor(Obj* self, int f
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11654,7 +11089,7 @@ void* NativeFunction0_VActor_TESObjectARMO_Delete(void* function, unsigned int f
     BSScript_NF_util_NativeFunctionBase_dtor(function);
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(function, false);
+        operator delete(function);
     }
     return function;
 }
@@ -11671,7 +11106,7 @@ Obj* BSScript_NativeFunction0_Actor_TESObjectREFR_scalar_deleting_dtor(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11688,7 +11123,7 @@ Obj* BSScript_NativeFunction0_Actor_TESPackage_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11705,7 +11140,7 @@ Obj* BSScript_NativeFunction0_Actor_TESRace_scalar_deleting_dtor(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11722,7 +11157,7 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_Actor_ArrayWrapper(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11739,7 +11174,7 @@ Obj* BSScript_NativeFunction0_Actor_void_scalar_deleting_dtor(Obj* self, int fla
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11756,7 +11191,7 @@ Obj* BSScript_NativeFunction0_Actor_bool_scalar_deleting_dtor(Obj* self, int fla
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11773,7 +11208,7 @@ Obj* BSScript_NativeFunction1_Actor_int_unsigned_int_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11790,7 +11225,7 @@ Obj* BSScript_NativeFunction1_Actor_int_Actor_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11807,7 +11242,7 @@ void* BSScript_NativeFunction1_Actor_int_TESFaction_scalar_deleting_dtor(void* t
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -11825,7 +11260,7 @@ Obj* BSScript_NativeFunction1_Actor_unsigned_int_Actor_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11842,7 +11277,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_Actor_TESObjectREFR(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11859,7 +11294,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_SpellItem(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11876,7 +11311,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectWEAP(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11893,7 +11328,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BSFixedString_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11910,7 +11345,7 @@ Obj* BSScript_NativeFunction1_Actor_void_unsigned_int_scalar_deleting_dtor(Obj* 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11927,7 +11362,7 @@ Obj* BSScript_NativeFunction1_Actor_void_Actor_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11944,7 +11379,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSKeyword_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11961,7 +11396,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSPerk_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11978,7 +11413,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSTextureSet_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11995,7 +11430,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSVoiceType_scalar_deleting_dtor(Obj* 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12012,7 +11447,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESCombatStyle_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12029,7 +11464,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESFaction_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12046,7 +11481,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESForm_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12063,7 +11498,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESObjectREFR_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12080,7 +11515,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESRace_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12097,7 +11532,7 @@ Obj* BSScript_NativeFunction1_Actor_void_bool_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12114,7 +11549,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BSFixedString_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12131,7 +11566,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_Actor_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12148,7 +11583,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSKeyword_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12165,7 +11600,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSPerk_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12182,7 +11617,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_EffectSetting_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12199,7 +11634,7 @@ ManagedObject* BSScript_NativeFunction1_Actor_bool_SpellItem_scalar_deleting_dto
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12216,7 +11651,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESFaction_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12233,7 +11668,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESForm_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12250,7 +11685,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESIdleForm_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12267,7 +11702,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12284,7 +11719,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_bool_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12301,7 +11736,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_SpellItem_TESObjectREFR
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12318,7 +11753,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_BSFixedString_float(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12335,7 +11770,7 @@ Obj* BSScript_NativeFunction2_Actor_void_float_float_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12349,7 +11784,7 @@ void BSScript_NF_util_NativeFunctionBase_dtor(Resource* resource);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct Resource
@@ -12382,7 +11817,7 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_int_scalar_deleting_dtor(Obj* sel
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12399,7 +11834,7 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_bool_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12416,7 +11851,7 @@ Obj* BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12438,7 +11873,7 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_Actor_void_BGSPerk_bool_sca
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12455,7 +11890,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor(Obj* self, int flag)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12475,7 +11910,7 @@ NativeFunctionBase* NativeFunctionBase::BSScript_NativeFunction2_Actor_void_TESF
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12492,7 +11927,7 @@ Obj* BSScript_NativeFunction2_Actor_void_TESForm_int_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12506,7 +11941,7 @@ void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* resource);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct NativeFunction
@@ -12539,7 +11974,7 @@ Obj* BSScript_NativeFunction2_Actor_void_bool_bool_scalar_deleting_dtor(Obj* sel
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12556,7 +11991,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAction(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12573,7 +12008,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAssociationType(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12590,7 +12025,7 @@ Obj* BSScript_NativeFunction2_Actor_bool_SpellItem_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12607,7 +12042,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_TESIdleForm(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12624,7 +12059,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_bool_float(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12641,7 +12076,7 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_BGSHeadPart(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12658,7 +12093,7 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_Actor_TESForm(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12675,7 +12110,7 @@ Obj* BSScript_NativeFunction3_Actor_void_bool_bool_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12692,7 +12127,7 @@ Obj* BSScript_NativeFunction4_scalar_deleting_dtor_Actor_BSFixedString(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12707,7 +12142,7 @@ void* BSScript_NativeLatentFunction0_Actor_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12722,7 +12157,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_Actor(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12761,7 +12196,7 @@ void* GameScript_AttachAshPileFunctor_scalar_deleting_dtor(AttachAshPileFunctor*
     GameScript_DelayFunctor_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12799,7 +12234,7 @@ MoveToPackLocFunctor* MoveToPackLocFunctor::operator()(uint32_t move)
     }
     GameScript_DelayFunctor_dtor(this);
     if (move & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12823,7 +12258,7 @@ void* GameScript_ResurrectFunctor_scalar_deleting_dtor(FunctorObject* object, un
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -13420,9 +12855,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -13623,9 +13056,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -13738,9 +13169,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -14432,9 +13861,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -16075,7 +15502,7 @@ extern const void* const GameScript_AttachAshPileFunctor_vftable[];
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -16290,7 +15717,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -16362,7 +15789,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }

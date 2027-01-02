@@ -1,20 +1,10 @@
 #include "f4_common.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140048b90
 // Shared/FormComponents/BGSAttachParentArray.cpp
 
-
-inline void* operator new[](size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-inline void operator delete[](void* apData)
-{
-    MemoryManager::Instance().Deallocate(apData, false);
-}
 
 class BGSTypedKeywordValue
 {

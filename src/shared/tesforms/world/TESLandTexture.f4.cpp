@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403ab150  shared/tesforms/world/TESLandTexture.cpp:100
 namespace ns_TESLandTexture_InitItemImpl {
@@ -95,7 +96,7 @@ void TESLandTexture::InitItemImpl() {
               previous->m_pkNext = node->m_pkNext;
               node->m_pkNext = 0;
               BSSimpleList_TESGrass_RemoveAll(node, 0, 0);
-              MemoryManager::Instance().Deallocate(node, false);
+              operator delete(node);
             }
             break;
           }
@@ -110,7 +111,7 @@ void TESLandTexture::InitItemImpl() {
         node->m_item = next->m_item;
         next->m_pkNext = 0;
         BSSimpleList_TESGrass_RemoveAll(next, 0, 0);
-        MemoryManager::Instance().Deallocate(next, false);
+        operator delete(next);
       } else
         node->m_item = 0;
     }

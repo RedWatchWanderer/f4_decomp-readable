@@ -26,6 +26,7 @@
 #include "types/ScrapHeap.h"
 #include "types/CombatAnimation.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140ffa4a0  game/ai/combat/CombatAnimation.cpp:435
 namespace ns_CombatAnimation_CalculateEventTime {
@@ -160,8 +161,7 @@ float CombatAnimation::CalculateEventTime(const Actor& arActor, const BSFixedStr
                 float feventTime = 0.0f;
                 if (clipData.GetEventTime(arEvent, feventTime) && feventTime > clip.localTime) {
                     float time = (feventTime - clip.localTime) / clip.playbackSpeed;
-                    if (time <= eventTime)
-                        eventTime = time;
+                    eventTime = BSMIN(eventTime, time);
                 }
             }
         }

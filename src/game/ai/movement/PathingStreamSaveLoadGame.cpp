@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/PathingStreamSaveLoadGame in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1026,7 +1027,7 @@ struct BSTSmartPointer_BSPathingSolution
             if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 BSPathingSolution_dtor(object);
-                MemoryManager::Instance().Deallocate(object, false);
+                operator delete(object);
             }
         }
     }
@@ -1262,7 +1263,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* o
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1283,7 +1284,7 @@ void* BSPathingStreamRead::PathingStreamLoadGame_scalar_deleting_dtor(unsigned i
 {
 	this->BSPathingStreamRead::~BSPathingStreamRead();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1304,7 +1305,7 @@ void* BSPathingStreamWrite::PathingStreamSaveGame_scalar_deleting_dtor(unsigned 
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

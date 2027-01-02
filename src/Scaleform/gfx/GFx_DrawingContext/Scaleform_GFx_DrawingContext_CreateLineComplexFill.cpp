@@ -13,9 +13,6 @@ typedef unsigned long       UInt32;
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -111,7 +108,7 @@ class Memory
 public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -401,12 +398,6 @@ namespace ContextImpl {
 }}
 namespace Scaleform { namespace Render { namespace ContextImpl {
 class Entry
-{
-};
-class EntryData
-{
-};
-struct EntryPageBase : public ListNode<EntryPageBase>
 {
 };
 class Context

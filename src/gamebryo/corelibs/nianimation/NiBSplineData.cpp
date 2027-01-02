@@ -8,7 +8,7 @@
 #include <float.h>
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
@@ -762,7 +762,7 @@ NiBSplineData* NiBSplineData::NiBSplineData_scalar_deleting_dtor(uint32_t flags)
     this->NiBSplineData::~NiBSplineData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -14,6 +14,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410a6580  game/ai/combat/CombatThreatMap.cpp:298
 extern "C" float sinf_2(float x);
@@ -177,7 +178,7 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
   afStartTime = afStartTime > fThreatStart ? afStartTime : fThreatStart;
   afStartTime = afStartTime < fThreatEnd ? afStartTime : fThreatEnd;
   float fDuration = afEndTime - afStartTime;
-  fDuration = fDuration < fThreatEnd ? fDuration : fThreatEnd;
+  fDuration = BSMIN(fDuration, fThreatEnd);
 
   float fLeadTime;
   float fSpeed = CachedLinearVelocity.Dot(CachedLinearVelocity) > 0.0001f ? CachedLinearVelocity.Length() : 0.0f;
@@ -318,7 +319,7 @@ struct CombatThreatMelee
 struct Sub
 {
     char pad000[0x44];
-    unsigned char m_b44;  // 0x44
+    unsigned char cCellState;  // 0x44
 };
 
 // The candidate object.  src: reasoned name
@@ -332,7 +333,7 @@ bool CombatThreatMelee_CheckValid(const CombatThreatMelee* self, TESObjectREFR* 
         Sub* sub = (Sub*)apThreat->pParentCell;
         if (sub != NULL)
         {
-            if (sub->m_b44 == 8)
+            if (sub->cCellState == 8)
             {
                 if (AITimer_fTimer < self->fEndTimeStamp)
                     return Actor_IsStartingMeleeAttack(apThreat->cFormType == ACHR_ID ? apThreat : NULL);

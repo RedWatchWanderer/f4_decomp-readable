@@ -1,7 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -10,24 +10,6 @@
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x140042ee0: the engine's global array allocation over its memory manager.
-inline void* operator new[](unsigned __int64 apSize)
-{
-    return MemoryManager::Instance().Allocate(apSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140021bd0: the engine's global array release over its memory manager.
-inline void operator delete[](void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global scalar release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class NiCloningProcess;
 

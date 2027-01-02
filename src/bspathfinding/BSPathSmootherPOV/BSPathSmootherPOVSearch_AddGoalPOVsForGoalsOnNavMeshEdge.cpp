@@ -38,16 +38,15 @@ public:
 };
 
 
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+template <> class BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> {
 public:
-  BSTSmartPointer(T *apPtr) : pPtr(apPtr) {
+  BSTSmartPointer(BSNavmesh *apPtr) : pPtr(apPtr) {
     if (pPtr)
       _InterlockedIncrement(reinterpret_cast<long *>(&pPtr->uiRefCount));
   }
 
   ~BSTSmartPointer() {
-    T *p = pPtr;
+    BSNavmesh *p = pPtr;
     if (p) {
       unsigned int count = p->DecRef();
       if (count == 0)
@@ -55,7 +54,7 @@ public:
     }
   }
   operator bool() const { return pPtr != 0; }
-  T *pPtr;
+  BSNavmesh *pPtr;
 };
 
 struct BSFastNavmeshTriHandle {
@@ -102,7 +101,7 @@ struct AngleSinCos {
 
 class BSPathing {
 public:
-  bool FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh> &aspMesh, const NiPoint3 &arLocation, float afMaxRadius,
+  bool FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &aspMesh, const NiPoint3 &arLocation, float afMaxRadius,
                                  float afMaxHeightBelow, float afMaxHeightAbove, unsigned char aucActorTraversalFlags,
                                  BSScrapArray<BSFastNavmeshEdgeLocation> &arRetEdges);
 };
@@ -173,7 +172,7 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
   BSFastNavmeshTriLocation startTriLoc(StartTriLocation);
   StartTriLocation.pNavMesh->ComputeTriangleZForLocation(StartTriLocation.usTriangle, StartTriLocation.Location,
                                           startTriLoc.Location.z);
-  BSTSmartPointer<BSNavmesh> spstartMesh(startTriLoc.pNavMesh);
+  BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spstartMesh(startTriLoc.pNavMesh);
   BSScrapArray<BSFastNavmeshEdgeLocation> edgesCloseToStart;
   if (spstartMesh && BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindIntersectingOpenEdges(spstartMesh, startTriLoc.Location, fRadius, 64.0f, 180.0f,
                                                               rRequest.ActorAttributes.GetTraversalFlags(), edgesCloseToStart)) {
@@ -216,7 +215,7 @@ void BSPathSmootherPOVSearch::AddGoalPOVsForGoalsOnNavMeshEdge() {
   BSFastNavmeshTriLocation goalTriLoc(GoalTriLocation);
   GoalTriLocation.pNavMesh->ComputeTriangleZForLocation(GoalTriLocation.usTriangle, GoalTriLocation.Location,
                                           goalTriLoc.Location.z);
-  BSTSmartPointer<BSNavmesh> spgoalMesh(goalTriLoc.pNavMesh);
+  BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spgoalMesh(goalTriLoc.pNavMesh);
   BSScrapArray<BSFastNavmeshEdgeLocation> edgesCloseToGoal;
   if (spgoalMesh && BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindIntersectingOpenEdges(spgoalMesh, goalTriLoc.Location, fRadius, 64.0f, 180.0f,
                                                              rRequest.ActorAttributes.GetTraversalFlags(), edgesCloseToGoal)) {

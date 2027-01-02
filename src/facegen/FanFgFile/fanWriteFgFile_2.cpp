@@ -1,8 +1,7 @@
-#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "GameOperatorNew.h"
 
 template<class T> class FR2MatrixVTC { unsigned char matrixStorage[32]; };
@@ -18,7 +17,6 @@ extern bool writeCoordData(FutBinaryFileC& file, unsigned int egmKey, unsigned i
                           unsigned int a4, unsigned int a5,
                           const FR2MatrixVTC<float>& m00, const FR2MatrixVTC<float>& m01,
                           const FR2MatrixVTC<float>& m10, const FR2MatrixVTC<float>& m11);
-
 
 // src: PC_PDB_2019 0x1429305e0
 bool fanWriteFgFile(const std::string& fname, unsigned int egmKey, unsigned int egtKey,

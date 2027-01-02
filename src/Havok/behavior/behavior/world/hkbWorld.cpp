@@ -1332,12 +1332,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct hkMemoryAllocator
-{
-    virtual void* v00();
-    virtual void* blockAlloc(unsigned int bytes);
-};
-
 struct ThreadData
 {
     char before[0x58];
@@ -1360,12 +1354,6 @@ namespace ns_hkAllocateChunk_hkbContext {
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-struct hkMemoryAllocator
-{
-    virtual void* v00();
-    virtual void* blockAlloc(unsigned int bytes);
-};
 
 struct ThreadData
 {
@@ -1525,13 +1513,6 @@ void* hkAllocateStack_hkbSceneCharacters_SceneCharacterInfo(int n)
 namespace ns_hkDeallocateChunk_hkbWorld_StepWorkingData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* arg, uint32_t offset);
-};
-
 struct ThreadData
 {
     uint64_t unk00;
@@ -1626,13 +1607,6 @@ void hkDeallocateChunk_hkbContext(void* ptr, uint32_t numberOfObjects)
 // @f4 0x1418c45c0  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_hkbGeneratorOutput {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct hkMemoryAllocator
-{
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* arg, uint32_t tableIndex) = 0;
-};
 
 struct ThreadContext
 {
@@ -2534,13 +2508,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2576,13 +2543,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2605,13 +2565,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2636,13 +2589,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2665,13 +2611,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2696,13 +2635,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2726,13 +2658,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2755,13 +2680,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -3068,7 +2986,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -3076,7 +2994,7 @@ void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
     hkbContext_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->blockFree(arg, 0x60);
+        tls->m_heap->blockFree(arg, 0x60);
     }
     return arg;
 }

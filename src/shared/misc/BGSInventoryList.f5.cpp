@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <windows.h>
@@ -71,18 +71,7 @@ public:
     int32_t iRefCount;
 };
 
-class TESBoundObject : public TESForm {
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t ObjectTemplate_ItemA_pBuffer;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t PreviewTransform_pTransform;
-    uint64_t SoundTagComponent;
-};
+class TESBoundObject;
 
 class BGSInventoryItem {
 public:
@@ -91,12 +80,6 @@ public:
         virtual ~Stack();
         Stack(const Stack& arOther);
 
-        static void* operator new(size_t aSize) {
-            return MemoryManager::Instance().Allocate(aSize, 0, false);
-        }
-        static void operator delete(void* apMem) {
-            MemoryManager::Instance().Deallocate(apMem, false);
-        }
 
         void IncRef() {
             _InterlockedIncrement(reinterpret_cast<long*>(&iRefCount));

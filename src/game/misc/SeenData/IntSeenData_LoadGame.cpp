@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140d57280
 // Game/misc/SeenData.cpp
@@ -41,11 +41,6 @@ extern "C"
 {
     void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* apBuffer, void* apData, unsigned int auiSize, unsigned int auiElemSize);
     unsigned int BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadFormBuffer* apBuffer);
-}
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 void IntSeenData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)

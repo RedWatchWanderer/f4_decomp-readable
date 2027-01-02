@@ -6,7 +6,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -334,7 +334,7 @@ void BGSSceneActionDialogue_KillSDM()
             } while (remaining != 0);
             slot = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
         }
-        MemoryManager::Instance().Deallocate(slot, false);
+        ourFree(slot);
         BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable = 0;
     }
     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize = 0;
@@ -625,7 +625,7 @@ int BSInputEnableLayer_DecRef(SharedBlock* block) throw();   // drops a referenc
 
 inline void FreeBlock(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // A counted handle to the shared block.
@@ -1044,7 +1044,7 @@ void BSTScatterTableBase_KillTable_BGSSceneActionDialogue(PoolOwner* owner, void
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -1182,7 +1182,7 @@ void BSTScatterTableBase_dtor_BGSSceneActionDialogue(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1226,7 +1226,7 @@ void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_2633b694
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1239,7 +1239,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BGSSceneActionDialogue(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSceneActionDialogue
 
@@ -1247,7 +1247,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSceneActionDialogue(ArrayAllocato
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue {
 void BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue
 
@@ -1574,9 +1574,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(Entry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -1602,7 +1600,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSceneActionDialogue

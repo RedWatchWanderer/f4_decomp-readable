@@ -6,7 +6,7 @@
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <cmath>
@@ -29,6 +29,12 @@
 #include "fields/TESNPC.h"
 
 // @f4 0x1405b4500  shared/tesforms/character/TESNPC.cpp:5991
+struct TESNPC
+{
+    char pad0[0x2F8];
+    __int64 pMorphSliderValues; // +0x2F8
+};
+
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -55,7 +61,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     __int64 v1062;
     __int64 v1064;
     __int64 v1065;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1079;
     __int64 v1093;
     __int64 v1094;
@@ -103,9 +109,9 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 } else {
                     v1030 = v1039;
                 }
-                *(__int64*)((char*)(self) + 760) = v1030;
+                reinterpret_cast<TESNPC*>(self)->pMorphSliderValues = v1030;
             }
-            v1045 = *(__int64*)((char*)(self) + 760) + (__int64)8;
+            v1045 = reinterpret_cast<TESNPC*>(self)->pMorphSliderValues + (__int64)8;
             BSCRC32_GenerateCRC_2((void *)(&lframe), (int)(v1005), (int)(0));
             v1059 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
             v1060 = *(__int64*)((char*)(v1045) + 32);
@@ -113,8 +119,8 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
             v1062 = (__int64)&auiSliderID;
             v1064 = (__int64)&afValue;
             v1065 = v1045;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1059), v1062, v1064, v1061);
-            while (!noOpPreviousValueFunctor) {
+            inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1059), v1062, v1064, v1061);
+            while (!inserted) {
                 v1079 = v1045;
                 BSTScatterTableBase_Rehash_uint_float(v1079);
                 v1093 = *(__int64*)((char*)(v1045) + 32);
@@ -123,7 +129,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 v1096 = (__int64)&auiSliderID;
                 v1097 = v1059;
                 v1098 = v1045;
-                noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
+                inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
             }
         } else {
         morphSliderValues = reinterpret_cast<__int64&>(reinterpret_cast<fields::TESNPC *>(self)->pMorphSliderValues);
@@ -768,7 +774,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
     if (C9F0Became(apLoadGameBuffer, 11)) {
         void* cache = object->pHeadRelatedData;
         if (cache) {
-            MemoryManager::Instance().Deallocate(cache, false);
+            operator delete(cache);
             object->pHeadRelatedData = NULL;
         }
         cresetFlags |= 8;
@@ -819,8 +825,6 @@ public:
 		static_cast<BSTArrayHeapAllocatorParts*>(static_cast<Allocator*>(this))->BSTArrayHeapAllocator_dtor();
 	}
 
-	void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	void AddDefault(uint32_t auiCount)
 	{
@@ -875,7 +879,7 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 			if (pArray)
 			{
 				pArray->~BSTArray();
-				MemoryManager::Instance().Deallocate(pArray, false);
+				operator delete(pArray);
 			}
 			pMorphRegionSliderValuesA = 0;
 		}

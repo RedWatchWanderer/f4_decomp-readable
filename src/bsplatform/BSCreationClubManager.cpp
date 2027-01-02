@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmemory>
 #include <cstdint>
 #include "shared/CallbackBase.h"
@@ -84,14 +85,14 @@ struct TargetObject
     uint64_t unk00;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint8_t bInitialized;
     uint8_t unk0b;
 };
 
 extern "C" bool BSPlatform_BSCreationClubManager_IsPlatformInitialized(TargetObject* self)
 {
     TargetObject* target = (TargetObject*)self->unk00;
-    if (target != nullptr && target->unk0a != 0)
+    if (target != nullptr && target->bInitialized != 0)
     {
         return true;
     }
@@ -2106,7 +2107,7 @@ struct GameAllocator
         void* ptr = 0;
         if (count != 0
             && (((size_t)(-1) / sizeof(T) < count)
-                || (ptr = MemoryManager::Instance().Allocate(count * sizeof(T), 0, false)) == 0))
+                || (ptr = operator new(count * sizeof(T))) == 0))
             std::_Xbad_alloc();
         return (T*)ptr;
     }
@@ -2303,7 +2304,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
 struct Func : FuncBase { __forceinline Func(const void* lambda); };
 Func::Func(const void* lambda) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_19d063ef;
     p->a = *(const uint64_t*)lambda;
@@ -2326,7 +2327,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_4af6dde3;
     p->a = *(const uint64_t*)_Func;
@@ -2344,7 +2345,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_5168267b;
     p->a = *(const uint64_t*)_Func;
@@ -2362,7 +2363,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_5e1d7808;
     p->a = *(const uint64_t*)_Func;
@@ -2419,7 +2420,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_72b2a867;
     p->a = *(const uint64_t*)_Func;
@@ -2548,7 +2549,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_ac270bf7;
     p->a = *(const uint64_t*)_Func;
@@ -2566,7 +2567,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_d0a2a575;
     p->a = *(const uint64_t*)_Func;
@@ -2584,7 +2585,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_e3889e3f;
     p->a = *(const uint64_t*)_Func;
@@ -2718,7 +2719,7 @@ struct FuncImpl { void* vtable; uint64_t a, b, c; };
 struct FuncBase { uint8_t pad[0x18]; FuncImpl* impl; ~FuncBase(); };
 struct Func : FuncBase { Func(const void* lambda); };
 Func::Func(const void* _Func) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_fe01bf3e;
     p->a = *(const uint64_t*)_Func;
@@ -6306,7 +6307,7 @@ Element* std_Allocate_lambda_0334f482(size_t _Count)
     {
         if (_Count <= 0x7ffffffffffffffULL)
         {
-            _Ptr = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)operator new(_Count * sizeof(Element));
         }
         if (!_Ptr)
             std::_Xbad_alloc();
@@ -6330,7 +6331,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_07bd1a2a(size_t _Count)
@@ -6360,7 +6361,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_0bac696f(size_t _Count)
@@ -6381,7 +6382,7 @@ struct AllocatedEntry;
 
 inline void* Allocate(size_t bytes)
 {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
+    return operator new(bytes);
 }
 
 AllocatedEntry* std_Allocate_lambda_0fb5607c(size_t _Count)
@@ -6403,7 +6404,7 @@ AllocatedEntry* std_Allocate_lambda_0fb5607c(size_t _Count)
 // @f4 0x1425ce4f0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_19d063ef {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_19d063ef(size_t _Count) {
     void* _Ptr = 0;
@@ -6419,7 +6420,7 @@ void* std_Allocate_lambda_19d063ef(size_t _Count) {
 // @f4 0x1425ce560  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_4af6dde3 {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_4af6dde3(size_t _Count) {
     void* _Ptr = 0;
@@ -6435,7 +6436,7 @@ void* std_Allocate_lambda_4af6dde3(size_t _Count) {
 // @f4 0x1425ce5d0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_5168267b {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_5168267b(size_t _Count) {
     void* _Ptr = 0;
@@ -6451,7 +6452,7 @@ void* std_Allocate_lambda_5168267b(size_t _Count) {
 // @f4 0x1425ce640  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_5e1d7808 {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_5e1d7808(size_t _Count) {
     void* _Ptr = 0;
@@ -6484,7 +6485,7 @@ void* std_Allocate_lambda_686312c7(size_t _Count)
     if (_Count) {
         if (_Count > (size_t)-1 / sizeof(HeapItem))
             goto bad_alloc;
-        block = MemoryManager::Instance().Allocate(_Count * sizeof(HeapItem), 0, false);
+        block = operator new(_Count * sizeof(HeapItem));
         if (!block)
             goto bad_alloc;
     }
@@ -6505,7 +6506,7 @@ struct CallableStorage
 
 inline void* AllocateCallableStorage(size_t count)
 {
-    return MemoryManager::Instance().Allocate(count * sizeof(CallableStorage), 0, false);
+    return operator new(count * sizeof(CallableStorage));
 }
 
 CallableStorage* std_Allocate_lambda_72b2a867(size_t _Count)
@@ -6538,7 +6539,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_7f629fda(size_t _Count)
@@ -6568,7 +6569,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_95f5adb3(size_t _Count)
@@ -6598,7 +6599,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_a48f425a(size_t _Count)
@@ -6628,7 +6629,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_a4dff8ae(size_t _Count)
@@ -6658,7 +6659,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_a9ebd384(size_t _Count)
@@ -6676,7 +6677,7 @@ Item* std_Allocate_lambda_a9ebd384(size_t _Count)
 // @f4 0x1425ce9c0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_ac270bf7 {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_ac270bf7(size_t _Count) {
     void* _Ptr = 0;
@@ -6692,7 +6693,7 @@ void* std_Allocate_lambda_ac270bf7(size_t _Count) {
 // @f4 0x1425cea30  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_d0a2a575 {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_d0a2a575(size_t _Count) {
     void* _Ptr = 0;
@@ -6708,7 +6709,7 @@ void* std_Allocate_lambda_d0a2a575(size_t _Count) {
 // @f4 0x1425ceaa0  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_e3889e3f {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_e3889e3f(size_t _Count) {
     void* _Ptr = 0;
@@ -6740,7 +6741,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_f0b55f18(size_t _Count)
@@ -6758,7 +6759,7 @@ Item* std_Allocate_lambda_f0b55f18(size_t _Count)
 // @f4 0x1425ceb80  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_fe01bf3e {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_fe01bf3e(size_t _Count) {
     void* _Ptr = 0;
@@ -6779,7 +6780,7 @@ extern char std_Func_impl_vftable_lambda_0334f482;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_0334f482(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0334f482;
@@ -6797,7 +6798,7 @@ extern char std_Func_impl_vftable_lambda_19d063ef;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_19d063ef(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_19d063ef;
@@ -6815,7 +6816,7 @@ extern char std_Func_impl_vftable_lambda_4af6dde3;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_4af6dde3(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_4af6dde3;
@@ -6833,7 +6834,7 @@ extern char std_Func_impl_vftable_lambda_5168267b;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_5168267b(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_5168267b;
@@ -6863,7 +6864,7 @@ extern const void* std_Func_impl_vftable_lambda_5e1d7808[];
 void std_Func_class_Do_alloc_lambda_5e1d7808(Callback* callback, const CallbackCapture* _Val)
 {
     CallbackImplementation* implementation = static_cast<CallbackImplementation*>(
-        MemoryManager::Instance().Allocate(sizeof(CallbackImplementation), 0, false));
+        operator new(sizeof(CallbackImplementation)));
     if (!implementation)
         std::_Xbad_alloc();
 
@@ -6881,7 +6882,7 @@ extern char std_Func_impl_vftable_lambda_72b2a867;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_72b2a867(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_72b2a867;
@@ -6899,7 +6900,7 @@ extern char std_Func_impl_vftable_lambda_ac270bf7;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_ac270bf7(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_ac270bf7;
@@ -6917,7 +6918,7 @@ extern char std_Func_impl_vftable_lambda_d0a2a575;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_d0a2a575(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d0a2a575;
@@ -6935,7 +6936,7 @@ extern char std_Func_impl_vftable_lambda_e3889e3f;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_e3889e3f(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_e3889e3f;
@@ -6953,7 +6954,7 @@ extern char std_Func_impl_vftable_lambda_fe01bf3e;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_fe01bf3e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_fe01bf3e;
@@ -6971,7 +6972,7 @@ extern char std_Func_impl_vftable_lambda_0334f482;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_0334f482(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0334f482;
@@ -6989,7 +6990,7 @@ extern char std_Func_impl_vftable_lambda_19d063ef;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_19d063ef(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_19d063ef;
@@ -7007,7 +7008,7 @@ extern char std_Func_impl_vftable_lambda_4af6dde3;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_4af6dde3(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_4af6dde3;
@@ -7025,7 +7026,7 @@ extern char std_Func_impl_vftable_lambda_5168267b;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_5168267b(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_5168267b;
@@ -7043,7 +7044,7 @@ extern char std_Func_impl_vftable_lambda_5e1d7808;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_5e1d7808(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_5e1d7808;
@@ -7089,7 +7090,7 @@ struct std__Func_class
 void std__Func_class::std_Func_class_Reset_lambda_72b2a867(const CreationCallback& _Val)
 {
     CallbackImplementation* callable = static_cast<CallbackImplementation*>(
-        MemoryManager::Instance().Allocate(sizeof(CallbackImplementation), 0, false));
+        operator new(sizeof(CallbackImplementation)));
     if (!callable)
         std::_Xbad_alloc();
 
@@ -7129,7 +7130,7 @@ struct std__Func_class
 void std_Func_class_Reset_lambda_ac270bf7(std__Func_class* storage, const CallbackCapture& _Val)
 {
     ResultCallback* callback = static_cast<ResultCallback*>(
-        MemoryManager::Instance().Allocate(sizeof(ResultCallback), 0, false));
+        operator new(sizeof(ResultCallback)));
     if (!callback)
         std::_Xbad_alloc();
 
@@ -7148,7 +7149,7 @@ extern char std_Func_impl_vftable_lambda_d0a2a575;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_d0a2a575(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d0a2a575;
@@ -7166,7 +7167,7 @@ extern char std_Func_impl_vftable_lambda_e3889e3f;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_e3889e3f(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_e3889e3f;
@@ -7184,7 +7185,7 @@ extern char std_Func_impl_vftable_lambda_fe01bf3e;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_fe01bf3e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_fe01bf3e;
@@ -7202,7 +7203,7 @@ extern char std_Func_impl_vftable_lambda_0334f482;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_0334f482(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0334f482;
@@ -7220,7 +7221,7 @@ extern char std_Func_impl_vftable_lambda_19d063ef;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_19d063ef(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_19d063ef;
@@ -7259,7 +7260,7 @@ struct CreationListFunction {
 // holding a lambda): stores a heap copy of the lambda in the function object.
 void ResetCreationListFunction(CreationListFunction* function, const CreationListCallback* _Val)
 {
-    CreationListCallbackImpl* impl = static_cast<CreationListCallbackImpl*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    CreationListCallbackImpl* impl = static_cast<CreationListCallbackImpl*>(operator new(0x20));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_4af6dde3;
@@ -7276,7 +7277,7 @@ extern char std_Func_impl_vftable_lambda_5168267b;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_5168267b(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_5168267b;
@@ -7294,7 +7295,7 @@ extern char std_Func_impl_vftable_lambda_5e1d7808;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_5e1d7808(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_5e1d7808;
@@ -7312,7 +7313,7 @@ extern char std_Func_impl_vftable_lambda_72b2a867;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_72b2a867(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_72b2a867;
@@ -7330,7 +7331,7 @@ extern char std_Func_impl_vftable_lambda_ac270bf7;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_ac270bf7(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_ac270bf7;
@@ -7348,7 +7349,7 @@ extern char std_Func_impl_vftable_lambda_d0a2a575;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_d0a2a575(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d0a2a575;
@@ -7366,7 +7367,7 @@ extern char std_Func_impl_vftable_lambda_e3889e3f;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_e3889e3f(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_e3889e3f;
@@ -7408,7 +7409,7 @@ struct H180 {
 
 void std_Func_class_Reset_alloc_lambda_fe01bf3e(H180* self, P2_180* _Val)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     if (!mem) {
         std::_Xbad_alloc();
     }
@@ -9380,7 +9381,7 @@ ManagedObject* ManagedObject::BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BST
     BSPlatform_BSAsyncRequest_dtor_uint(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9395,7 +9396,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSTArray_BSCreation(void* a
     BSPlatform_BSAsyncRequest_dtor_BSTArray_BSCreation(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9410,7 +9411,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSCreation(void* apArg1, in
     BSPlatform_BSAsyncRequest_dtor_BSCreation(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9425,7 +9426,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_int(void* apArg1, int apArg
     BSPlatform_BSAsyncRequest_dtor_int(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9447,7 +9448,7 @@ void* bnet_CallbackBind_scalar_deleting_dtor_BSCreationClubManager(TriggerEnterE
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -9468,7 +9469,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9489,7 +9490,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9510,7 +9511,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9531,7 +9532,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9552,7 +9553,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9573,7 +9574,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9594,7 +9595,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9615,7 +9616,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -9628,7 +9629,7 @@ extern uint8_t std_Func_base_vftable_BSTArray_uint[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BSTArray(void** self, uint32_t flags) {
@@ -9647,7 +9648,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_20[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreationClubManager(void** self, uint32_t flags) {
@@ -9666,7 +9667,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_18[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSCreationClubManager(void** self, uint32_t flags) {
@@ -9692,7 +9693,7 @@ PlatformResultCallbackBase* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetRe
     handler->vtable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_19;
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(handler, false);
+        operator delete(handler);
     }
     return handler;
 }
@@ -9705,7 +9706,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_18[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_0334f482(void** self, uint32_t flags) {
@@ -9724,7 +9725,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_07bd1a2a(void** self, uint32_t flags) {
@@ -9743,7 +9744,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_0bac696f(void** self, uint32_t flags) {
@@ -9770,7 +9771,7 @@ void* FunctionImpl::std_Func_impl_scalar_deleting_dtor_lambda_0fb5607c(uint32_t 
     std_Func_impl_dtor_lambda_0fb5607c();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9792,7 +9793,7 @@ CreationResultsCallback* std_Func_impl_scalar_deleting_dtor_lambda_19d063ef(Crea
     callback->dispatch = &std_Func_base_vftable_BSPlatform_BNetResult_uint64_20;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(callback, false);
+        operator delete(callback);
     }
     return callback;
 }
@@ -9805,7 +9806,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_20[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_4af6dde3(void** self, uint32_t flags) {
@@ -9835,7 +9836,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_5168267b(uint32_
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_20;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9848,7 +9849,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_5e1d7808(void** self, uint32_t flags) {
@@ -9867,7 +9868,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_686312c7(void** self, uint32_t flags) {
@@ -9886,7 +9887,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_20[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_72b2a867(void** self, uint32_t flags) {
@@ -9916,7 +9917,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_7f629fda(uint32_
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_11;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9929,7 +9930,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_95f5adb3(void** self, uint32_t flags) {
@@ -9948,7 +9949,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_a48f425a(void** self, uint32_t flags) {
@@ -9967,7 +9968,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_a4dff8ae(void** self, uint32_t flags) {
@@ -9986,7 +9987,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_a9ebd384(void** self, uint32_t flags) {
@@ -10005,7 +10006,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_15[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_ac270bf7(void** self, uint32_t flags) {
@@ -10024,7 +10025,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_20[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_d0a2a575(void** self, uint32_t flags) {
@@ -10054,7 +10055,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_e3889e3f(uint32_
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_19;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10069,7 +10070,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_f0b55f18(void* apArg1, int apArg
     std_Func_impl_dtor_uint(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10082,7 +10083,7 @@ extern uint8_t std_Func_base_vftable_BSTArray_uint[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_fe01bf3e(void** self, uint32_t flags) {
@@ -11846,7 +11847,6 @@ bnet::UniquePtr<LegalCallback> LegalCallbackBind::MakePtr() {
 // @f4 0x1425d63e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:76
 namespace ns_bnet_CallbackBind_MakePtr_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager {
 namespace BSPlatform { class BSCreationClubManager; }
-namespace bnet_std { struct void_t {}; }
 namespace bnet {
 class HttpResponseInfo;
 namespace _impl {
@@ -12732,7 +12732,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0334f482(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -12755,7 +12755,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_07bd1a2a(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -12777,7 +12777,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_0bac696f(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -12854,7 +12854,7 @@ struct Callable {
 struct Allocator {
     void* allocate(unsigned __int64 count)
     {
-        void* ptr = MemoryManager::Instance().Allocate(count * 0x38, 0, false);
+        void* ptr = operator new(count * 0x38);
         if (ptr == 0)
             std::_Xbad_alloc();
         return ptr;
@@ -12906,7 +12906,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_19d063ef(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -12940,7 +12940,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_4af6dde3(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -12974,7 +12974,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5168267b(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -13008,7 +13008,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5e1d7808(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -13031,7 +13031,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_686312c7(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -13064,7 +13064,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_72b2a867(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -13087,7 +13087,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_7f629fda(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -13109,7 +13109,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_95f5adb3(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -13131,7 +13131,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_a48f425a(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -13153,7 +13153,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_a4dff8ae(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -13175,7 +13175,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_a9ebd384(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -13208,7 +13208,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_ac270bf7(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -13242,7 +13242,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_d0a2a575(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -13334,7 +13334,7 @@ struct CreationClubCallbackImpl : CallbackImplBase {
 // src: reasoned name, the engine allocation path used by the callback allocator.
 inline void* AllocateCallback(size_t size)
 {
-    void* memory = MemoryManager::Instance().Allocate(size, 0, false);
+    void* memory = operator new(size);
     if (!memory)
         std::_Xbad_alloc();
     return memory;
@@ -13374,7 +13374,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_fe01bf3e(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -13397,7 +13397,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13433,7 +13433,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13469,7 +13469,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13505,7 +13505,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13541,7 +13541,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13577,7 +13577,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13613,7 +13613,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13649,7 +13649,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -13685,7 +13685,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 

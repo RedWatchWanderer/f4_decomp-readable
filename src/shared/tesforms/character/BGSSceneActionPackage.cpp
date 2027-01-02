@@ -330,7 +330,7 @@ class TESQuest;
 struct Object3
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
 };
 
 struct Actor
@@ -386,11 +386,11 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
         Object6* value14 = (Object6*)spref;
         if (value3 != 0)
         {
-            Actor* value11 = (Actor*)(spref->m1a == 0x41 ? spref : 0);
+            Actor* value11 = (Actor*)(spref->cFormType == 0x41 ? spref : 0);
             void* value12 = spref;
-            if ((spref->m1a == 0x41 ? spref : 0) != 0)
+            if ((spref->cFormType == 0x41 ? spref : 0) != 0)
             {
-                Actor* pactor = (Actor*)(spref->m1a == 0x41 ? spref : 0);
+                Actor* pactor = (Actor*)(spref->cFormType == 0x41 ? spref : 0);
                 void* value9 = spref;
                 void* value10 = pactor->pCurrentProcess;
                 if (pactor->pCurrentProcess != 0 && pactor->pCurrentProcess->CurrentPackage_pPackage == value3)

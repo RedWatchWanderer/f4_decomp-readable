@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiUnionBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
@@ -273,10 +273,6 @@ public:
     NiUnionBV(const NiUnionBV& other) throw();
     virtual ~NiUnionBV();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x28 - 0x8];
@@ -632,7 +628,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiBoundingVolume(void** self, uint32_t flags) {
@@ -667,7 +663,7 @@ NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*> >::NiTPrimitiv
     this->NiTArray::~NiTArray();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -681,7 +677,7 @@ extern const unsigned char NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundi
 extern const unsigned char NiBoundingVolume_vftable[];
 void NiFree_NiMemoryDefines(void*);
 struct NiUnionBV{const void* vptr;const void* secondary;void* m_kBoundingVolume_m_pBase;void NiUnionBV_RemoveAllBoundingVolumes();NiUnionBV* NiUnionBV_scalar_deleting_dtor(unsigned);};
-NiUnionBV* NiUnionBV::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=m_kBoundingVolume_m_pBase;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+NiUnionBV* NiUnionBV::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=m_kBoundingVolume_m_pBase;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_NiUnionBV_scalar_deleting_dtor
 
 // @f4 0x141bf2f30  gamebryo/corelibs/nimain/NiTArray.inl:209

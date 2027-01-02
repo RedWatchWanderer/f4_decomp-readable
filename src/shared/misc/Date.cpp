@@ -8,6 +8,7 @@
 #include "enums/CALENDAR_MONTH.h"
 #include "enums/HOLIDAY.h"
 #include "layout/Date.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401ce2e0  shared/misc/Date.cpp:47
 namespace ns_Date_ctor {
@@ -491,7 +492,7 @@ uint32_t Date_CalculateDate_ushort(uint16_t aDay, uint16_t aMonth) {
         clamped = 1;
     }
     int32_t lastDay = Date_DaysInMonth[clamped] - 1;
-    return (adjustedDay < lastDay ? adjustedDay : lastDay) + Date_DaysBeforeMonth[clamped];
+    return (BSMIN(adjustedDay, lastDay)) + Date_DaysBeforeMonth[clamped];
 }
 }   // namespace ns_Date_CalculateDate_ushort
 

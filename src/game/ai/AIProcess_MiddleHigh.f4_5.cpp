@@ -134,20 +134,6 @@ enum DEFAULT_OBJECT
     DO_ACTION_STAGGER_START = 0x3F
 };
 
-// src: PDB 1.10.155 (nested enumerators, PRESET_DYNAMIC)
-class hknpMotionPropertiesId
-{
-public:
-    enum Preset
-    {
-        PRESET_STATIC = 0,
-        PRESET_DYNAMIC = 1,
-        PRESET_KEYFRAMED = 2,
-        PRESET_FROZEN = 3,
-        PRESET_DEBRIS = 4
-    };
-};
-
 // src: PDB 1.10.155 (enumerators Stop, Continue and SkipChildren)
 namespace BSContainer
 {
@@ -256,19 +242,6 @@ public:
 
     // IAnimationGraphManagerHolderX::SetGraphVariable (src: PDB 1.10.155 0x14081d3f0)
     bool IAnimationGraphManagerHolder_SetGraphVariable_int(const BSFixedString& arVariable, int aiValue);
-};
-
-// src: PDB 1.10.155 (size 0x10, members at their offsets, the constructor and its parameters)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags) : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
 };
 
 // src: PDB 1.10.155 (the virtual destructor, member cFormType; the size, 0x20); its other slots by their offset
@@ -580,18 +553,6 @@ struct RACE_DATA
     uint8_t unknown024[0x100 - 0x24];
 };
 
-// src: PDB 1.10.155 (base, member Data, QNoKnockedDowns; the size, 0x6D8)
-class TESRace : public TESFormX
-{
-public:
-    bool QNoKnockedDowns() const { return (Data.iFlags >> 22) & 1; }
-
-private:
-    uint8_t unknown020[0x180 - 0x20];
-    RACE_DATA Data;
-    uint8_t unknown280[0x6D8 - 0x280];
-};
-
 // src: PDB 1.10.155 (the flags template and its member)
 template <class T, class THolder>
 class NiTFlags
@@ -667,16 +628,6 @@ public:
     uint8_t unknown000[0x328];
     float fFallStartHeight;
     uint8_t unknown32c[0x450 - 0x32c];
-};
-
-// src: PDB 1.10.155 (Initialize and its parameters); its FUN_ placeholders have no map names
-class bhkRagdollPenetrationUtil
-{
-public:
-    bool Initialize(NiAVObject* apRoot, int aiGroup);
-
-private:
-    uint8_t unknown000[0x50];
 };
 
 // src: PDB 1.10.155 (GetbhkWorld; the size, 0xF0)

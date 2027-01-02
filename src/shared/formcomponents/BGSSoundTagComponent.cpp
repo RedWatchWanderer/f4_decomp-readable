@@ -22,7 +22,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "BaseFormComponent.h"
 #include "shared/NoOpPreviousValueFunctor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSSoundTagSet.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
@@ -754,7 +754,7 @@ BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* BSTScatterTabl
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -782,7 +782,7 @@ BGSSoundTagComponent_scalar_deleting_dtor::BGSSoundTagComponent_scalar_deleting_
     BGSSoundTagComponent_ClearDataComponent(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_BGSSoundTagComponent_scalar_deleting_dtor

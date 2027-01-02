@@ -10,7 +10,7 @@
 // src: PC_PDB_2019 0x140145b20
 extern __declspec(thread) unsigned int etMemContextS;
 
-class TESFile {};
+class TESFile;
 
 class BGSOverridePackCollection {
 public:

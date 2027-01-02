@@ -1,10 +1,11 @@
+#define _VARIADIC_MAX 10
 // Functions of bsplatform/BSCoreServicesManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmemory>
 #include <stdint.h>
 #include <memory>
@@ -15,6 +16,7 @@
 #include "shared/CallbackMove.h"
 #include "shared/DeleterPtrStub.h"
 #include "BSFixedString.h"
+#include <functional>
 
 // @f4 0x1425dc180  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_CMS {
@@ -796,7 +798,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSExternalServerStatusInfo(
     BSPlatform_BSAsyncRequest_dtor_BSExternalServerStatusInfo(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -817,7 +819,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -838,7 +840,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -859,7 +861,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -932,10 +934,6 @@ typedef CallbackBind<Callback<UniquePtr<Status::ExtServerStatusResult>, HttpResp
 // The game's memory manager and the operator delete that returns memory to it. The manager's
 // init-state helper is protected: it is the allocation entry points, declared friends, that call it.
 
-inline void operator delete(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
-}
-
 // src: PC_PDB_2019 0x1425dcfe0
 // Destroys the bound callback, then returns the object to the memory manager when the caller asked
 // for the storage to be freed (flag bit 0); the object's address is always returned.
@@ -955,7 +953,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_21[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSCoreServicesManager(void** self, uint32_t flags) {
@@ -974,7 +972,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_12[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_b868380e(void** self, uint32_t flags) {
@@ -993,7 +991,7 @@ extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_21[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_d63480f7(void** self, uint32_t flags) {
@@ -1915,7 +1913,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_b868380e(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -1949,7 +1947,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_d63480f7(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -1972,7 +1970,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -2008,7 +2006,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -2085,19 +2083,11 @@ void std_Func_impl_Do_call_lambda_d63480f7(Captures* captures, const int* code, 
 }
 
 // @f4 0x1425dd990  VC/functional:516
-class std___Func_class {
-public:
-    bool std_Func_class_Empty_BSExternalServerStatusInfo();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Empty_BSExternalServerStatusInfo()
-{
-    return _Impl == 0;
+namespace BSPlatform {
+    enum BNetResult : int;
+    struct BSExternalServerStatusInfo;
 }
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Empty(void) const;
 
 // @f4 0x1425dd9a0  VC/xrefwrap:326
 void* std_Callable_base_lambda_b868380e_0_Get_BSCoreServicesManager(void* value)
@@ -2170,7 +2160,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_b868380e(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -2204,7 +2194,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d63480f7(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -2276,7 +2266,7 @@ void* std_Func_impl_Target_type_lambda_d63480f7()
 // @f4 0x1425ddba0  VC/xmemory0:590
 namespace ns_std_allocator_allocate_lambda_b868380e {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_allocator_allocate_lambda_b868380e(void* self, size_t _Count) {
     void* ptr = 0;
@@ -2291,7 +2281,7 @@ void* std_allocator_allocate_lambda_b868380e(void* self, size_t _Count) {
 
 // @f4 0x1425ddc10  VC/xmemory0:590
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_allocator_allocate_BSExternalServerStatusInfo(void* self, size_t count) {
     void* ptr = 0;
@@ -2307,7 +2297,7 @@ void* std_allocator_allocate_BSExternalServerStatusInfo(void* self, size_t count
 namespace ns_std_allocator_deallocate_lambda_b868380e {
 void std_allocator_deallocate_lambda_b868380e(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_b868380e
 
@@ -2315,7 +2305,7 @@ void std_allocator_deallocate_lambda_b868380e(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_lambda_d63480f7 {
 void std_allocator_deallocate_lambda_d63480f7(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_d63480f7
 

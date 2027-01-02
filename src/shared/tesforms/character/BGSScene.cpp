@@ -7,7 +7,7 @@
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <stddef.h>
@@ -71,6 +71,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/BGSScene.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -232,7 +233,7 @@ struct BSTScatterTableEntry
 template <class Entry>
 struct BSTScatterTableHeapAllocator
 {
-    void Deallocate(Entry* apEntries) const { MemoryManager::Instance().Deallocate(apEntries, false); }
+    void Deallocate(Entry* apEntries) const { ourFree(apEntries); }
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -876,10 +877,6 @@ public:
     void InitItem(BGSScene* scene);
     void GetQuestStages(unsigned short& begin, unsigned short& end) const;
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 enum SCENE_ACTION_TYPE {
@@ -1234,51 +1231,6 @@ void BGSScene::InitItemImpl()
 
 // @f4 0x14058c480  shared/tesforms/character/BGSScene.cpp:3087
 namespace ns_BGSScene_SetAltered {
-class TESForm {
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered(bool active);
-};
 
 class BGSScene {
 public:
@@ -1849,10 +1801,7 @@ struct BGSBaseAlias
     uint8_t flags;
 };
 
-struct TESQuest
-{
-    BGSBaseAlias* GetAlias(unsigned int aliasID) const;
-};
+class TESQuest;
 
 struct BGSScene
 {
@@ -2935,7 +2884,7 @@ struct BGSScene {
 
 void BGSScene::StartWalkAway()
 {
-    uint32_t* cursor = (uint32_t*)((char*)this + 0xcc);
+    uint32_t* cursor = &((fields::BGSScene*)this)->iCurrentActivePhase;
     uint32_t limit = PhasesA_iSize;
 
     if (*cursor >= limit)
@@ -7367,7 +7316,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSScene {
 struct BSTScatterTableEntry_BGSScene_ptr_float { char pad00[0x10]; BSTScatterTableEntry_BGSScene_ptr_float* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene(BSTScatterTableEntry_BGSScene_ptr_float* self, uint32_t flags) {
@@ -7387,7 +7336,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_BGSKeywordForm(OwnedObj
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7398,7 +7347,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGE
 struct BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA { char pad00[0x10]; BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGEDATA(BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* self, uint32_t flags) {
@@ -7422,7 +7371,7 @@ void* DeleteConcreteEventCallbackFactoryOfSceneResultsCallBack(void* object, uin
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7439,7 +7388,7 @@ void* DeleteConcreteFormFactoryOfBGSScene(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(126);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7454,7 +7403,7 @@ void* BGSScene_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSScene_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7470,7 +7419,7 @@ void* BGSScenePhase_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSScenePhase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7486,7 +7435,7 @@ void* SceneResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flags)
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7571,8 +7520,6 @@ class IEventCallback : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IEventCallback();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class IEventCallbackFactory
@@ -7634,7 +7581,7 @@ BGSScene* ConcreteFormFactory<BGSScene, static_cast<ENUM_FORM_ID>(126)>::DoCreat
     const int initialized = 2;
 
     const size_t objectSize = 0xe8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSScene_ctor(storage);
     }

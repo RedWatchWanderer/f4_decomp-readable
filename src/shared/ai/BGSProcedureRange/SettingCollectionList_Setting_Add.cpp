@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
 
@@ -37,7 +37,7 @@ void SettingCollectionList<Setting>::Add(Setting* apSetting)
     {
         if (list->m_item != 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+            void* memory = operator new(0x10);
             BSSimpleList<Setting*>* newNode;
             if (memory != 0)
             {

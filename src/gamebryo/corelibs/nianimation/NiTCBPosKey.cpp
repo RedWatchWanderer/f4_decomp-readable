@@ -12,6 +12,7 @@
 #include "shared/NiBinaryStream.h"
 #include "fields/NiStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c52d50  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 
@@ -188,9 +189,9 @@ void NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
     fields::NiStream* pNiStream = reinterpret_cast<fields::NiStream*>(stream);
     NiPosKey_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x10, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t ostr = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(pkKey + 0x10, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
@@ -264,7 +265,7 @@ void NiTCBPosKey_DeleteArray(void* apArg1)
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 

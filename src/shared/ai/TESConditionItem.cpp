@@ -1,6 +1,6 @@
 // Functions of shared/ai/TESConditionItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -92,10 +92,7 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
         do {
             if (*param && TESParameters::GetParamIsString(*this, i)) {
                 BSFixedString* pstring = (BSFixedString*)*param;
-                if (pstring) {
-                    pstring->~BSFixedString();
-                    MemoryManager::Instance().Deallocate(pstring, false);
-                }
+                delete pstring;
                 *param = nullptr;
             }
             ++i;

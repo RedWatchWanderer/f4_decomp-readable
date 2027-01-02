@@ -1,7 +1,7 @@
 // Functions of bspathfinding/BSPathingAvoidNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x142519a90  bspathfinding/BSPathingAvoidNode.cpp:126
@@ -32,7 +32,7 @@ void BSTArray_CopyTo_BSPathingAvoidNode(ChildOwner* owner, BSPathingAvoidNodeArr
 
 // Creates a child list and registers it with owner.
 BSPathingAvoidNodeArray* BSPathingAvoidNodeArray_Clone(ChildOwner* owner) {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
+    void* memory = operator new(sizeof(BSPathingAvoidNodeArray));
     BSPathingAvoidNodeArray* list = memory ? new (memory) BSPathingAvoidNodeArray() : 0;
     BSTArray_CopyTo_BSPathingAvoidNode(owner, list);
     return list;

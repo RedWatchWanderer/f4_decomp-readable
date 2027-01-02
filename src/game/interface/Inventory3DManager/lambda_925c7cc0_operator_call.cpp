@@ -1,15 +1,13 @@
-#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <string>
 #include "types/TESFullName.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x14128ef00
 // Inventory3DManager lambda (Game/Interface/Inventory3DManager.cpp): folds the name of each attached mod into a
 // running hash, using the standard library's string hash.
-
 
 
 

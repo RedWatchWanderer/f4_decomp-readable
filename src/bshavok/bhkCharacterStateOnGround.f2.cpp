@@ -8,6 +8,7 @@
 #include "hkcdRay.h"
 #include "shared/hknpQueryFilterData.h"
 #include "types/bhkICharOrientationController.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141e15890  bshavok/bhkCharacterStateOnGround.cpp:47
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -477,8 +478,7 @@ void bhkCharacterStateOnGround::Update(bhkCharacterController& arInput) throw() 
                 const float fAcceleration =
                     -(fcastLenToHit / (arInput.StepInfo.m_deltaTime * arInput.StepInfo.m_deltaTime));
                 const float fScale = fAcceleration / gravityZComponent;
-                if (fGravityScale >= fScale)
-                    fGravityScale = fScale;
+                fGravityScale = BSMIN(fGravityScale, fScale);
             }
             gravity.mul(fGravityScale);
             if (pickData.npResult.m_normal(2) < arInput.fMaxSlope)

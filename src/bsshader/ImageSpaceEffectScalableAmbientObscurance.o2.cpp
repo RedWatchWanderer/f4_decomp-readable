@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/ImageSpaceEffect.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 
 // @f4 0x1428719a0  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:35
@@ -165,7 +165,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffectScalableAmbientObscurance*, unsi
 
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -177,9 +177,6 @@ struct ImageSpaceTexture {
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
     bool AcquiredTarget;
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size,0,false);
-    }
     ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
                      iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
 };
@@ -495,7 +492,7 @@ void* ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_dtor(void* apArg
     ImageSpaceEffectScalableAmbientObscurance_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

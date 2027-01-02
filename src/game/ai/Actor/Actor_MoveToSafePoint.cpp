@@ -9,20 +9,15 @@
 #include "BSPointerHandle.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "AIProcess.h"
 
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
 
 #include <DirectXMath.h>
 #include "types/BSPathingAvoidNode.h"
-#include "types/BSNavmesh.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/IAITarget.h"
 #include "types/IVisitProcedures.h"

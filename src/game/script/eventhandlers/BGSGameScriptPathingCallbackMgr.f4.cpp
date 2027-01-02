@@ -667,8 +667,8 @@ struct IVirtualMachine {
 
 struct Entry {
     uint64_t m_00;
-    uint64_t m_08;
-    IVirtualMachine* m_10;
+    uint64_t Value;
+    IVirtualMachine* Value_spVM;
     uint64_t pNext;
 };
 
@@ -699,8 +699,8 @@ void PathingCallbackMgr::DropAllRunningData() {
         while (n != 0) {
             --n;
             if (e->pNext) {
-                BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback(e, &e->m_08);
-                IVirtualMachine* r = e->m_10;
+                BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback(e, &e->Value);
+                IVirtualMachine* r = e->Value_spVM;
                 e->pNext = 0;
                 if (r && _InterlockedDecrement(&r->refCount) == 0) {
                     r->v0(1);

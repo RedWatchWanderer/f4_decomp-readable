@@ -44,6 +44,7 @@
 #include "types/bhkCharacterController.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
@@ -721,7 +722,7 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
       fchanceReducer += fVATSRangedPercentTargetNoThreat_uValue_str;
     float frandomPercent = CombatFormulas_GetRandomBetween(0.f, 100.f);
     float percent = distance / (fVATSRangedLongDistance_uValue_str * .01f);
-    if (frandomPercent > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - fchanceReducer)
+    if (frandomPercent > (BSMAX(fVATSRangedPercentMin_uValue_str, percent)) - fchanceReducer)
       return false;
   }
   return true;
@@ -894,7 +895,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
       if (abSyncedAnim != (bool)0) {
           v1001 = (__int64)(arVATSTarget->m_pObject);
           v1009 = (unsigned int)0;
-          v1010 = ((&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009;
+          v1010 = ((&reinterpret_cast<TESObjectREFR*>(v1001)->cFormType)[0] == (unsigned char)65) ? v1001 : v1009;
           sptarget = v1010;
           if (v1010 != (__int64)0) {
               t4 = (__int64)&*(int*)((char*)(v1010) + 40);
@@ -983,7 +984,7 @@ void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
             }
             if (abFillBar && fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
                 ++uicurrCritCount;
-            pPlayer->SetVATSCriticalCount(uimaxCritCount < uicurrCritCount ? uimaxCritCount : uicurrCritCount);
+            pPlayer->SetVATSCriticalCount(BSMIN(uimaxCritCount, uicurrCritCount));
         }
     }
     if (abFillBar)

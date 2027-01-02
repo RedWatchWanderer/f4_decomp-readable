@@ -582,15 +582,11 @@ namespace ns_hknpScaledConvexShapeBase_queryPointImpl {
 // declared here.
 
 
-struct hknpPointQuery
-{
-};
+struct hknpPointQuery;
 
 
 
-class hknpCollisionQueryCollector
-{
-};
+class hknpCollisionQueryCollector;
 
 
 class hknpShapeUtil
@@ -980,9 +976,7 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& massConfig
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x1416e2a40  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:625
-struct BuildConfig {
-    unsigned int m_enum;
-};
+struct BuildConfig;
 
 struct Geometry {
     unsigned int version;

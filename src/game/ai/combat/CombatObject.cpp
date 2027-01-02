@@ -19,7 +19,7 @@
 #include "shared/OwnedRef.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiRefObj.h"
 #include "NiPointer.h"
 #include "shared/CombatObjectBase.h"
@@ -326,21 +326,14 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableKernel
 
 // @f4 0x14108aa00  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatObjectBase_operator_assign {
+// Only the counted base of the class matters here.
+class CombatObjectBase : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatObjectBase_operator_assign
+template NiPointer<ns_NiPointer_CombatObjectBase_operator_assign::CombatObjectBase>&
+    NiPointer<ns_NiPointer_CombatObjectBase_operator_assign::CombatObjectBase>::operator=(
+        const NiPointer<ns_NiPointer_CombatObjectBase_operator_assign::CombatObjectBase>&);
+
 
 // @f4 0x14108aa70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase {
@@ -349,7 +342,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 
@@ -1049,7 +1042,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1301,7 +1293,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1549,7 +1540,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 
@@ -1788,7 +1778,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 
@@ -2038,11 +2027,6 @@ protected:
 };
 
 class BGSLoadFormBuffer;
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    char pad18[0x18];
-};
 
 template <class T1, class T2, class T3, class T4>
 class CombatObjectT : public CombatObjectBase {

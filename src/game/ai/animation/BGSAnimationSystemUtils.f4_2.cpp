@@ -496,7 +496,7 @@ template <class A, class B> struct BSTTuple { A first; B second; };
 class BSTObjectArena : private BSTObjectArenaScrapAllocBase {
 public:
   typedef BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> Value;
-  struct Page { Value cBuffer[32]; Page *pNext; };
+  struct Page;
   Page *pHead;
   Page **ppTail;
   Page *pCurr;

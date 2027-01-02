@@ -3,6 +3,7 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -136,7 +137,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_13df97d2(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);
@@ -183,7 +184,7 @@ struct NiExtraDataContainer {
 NiExtraDataContainer* NiExtraDataContainer_scalar_deleting_dtor(NiExtraDataContainer* self, uint32_t flags) {
     self->~NiExtraDataContainer();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -5,7 +5,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "ScriptLocals.h"
 #include "types/Script.h"
@@ -181,7 +181,7 @@ public:
         BSScript::Object* p = pPtr;
         if (p && p->DecRef() == 0) {
             p->~Object();
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
     BSScript::Object* pPtr;

@@ -8,6 +8,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include "shared/ArrayCount.h"
 #include "shared/BSTArrayIterator.h"
@@ -34,6 +35,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "BSTObjectArena.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -2041,7 +2043,7 @@ void* BSTEventSink<ShowingLongSubtitleEvent>::BSTEventSink_ShowingLongSubtitleEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2091,7 +2093,7 @@ BSTValueEventSink<ShowingLongSubtitleEvent>* BSTValueEventSink_ShowingLongSubtit
 {
     sink->BSTValueEventSink<ShowingLongSubtitleEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2124,7 +2126,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2142,7 +2144,7 @@ void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2169,7 +2171,7 @@ std_unique_ptr_HUDCompassDirectionMarker* std_unique_ptr_scalar_deleting_dtor_HU
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -2196,7 +2198,7 @@ std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassM
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -2211,7 +2213,7 @@ void* HUDCompass_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDCompass_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2226,7 +2228,7 @@ void* HUDCompassBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDCompassBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2242,7 +2244,7 @@ Node* PowerArmorHUDCompass_scalar_deleting_dtor(Node* node, uint32_t deletionFla
     HUDCompassBase_dtor(node);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
     }
     return node;
 }
@@ -3028,7 +3030,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3036,10 +3037,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ProcessEvent

@@ -8,7 +8,7 @@
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "ActorState.h"
@@ -70,7 +70,6 @@ public:
 class BSPathingSolution {
 public:
   ~BSPathingSolution();
-  void operator delete(void *mem) { MemoryManager::Instance().Deallocate(mem, false); }
   volatile long refCount;
 };
 class IMovementPlayIdleResult {
@@ -253,14 +252,12 @@ class CombatController {
 public:
   CombatController(Actor *apActor, CombatGroup *apGroup);
   void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-  void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   char data[0x190];
 };
 class Perks {
 public:
   Perks() : pPerkRankA(0), pPermanentPerksA(0), pTemporaryPerksA(0) {}
   void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-  void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   void *pPerkRankA;
   void *pPermanentPerksA;
   void *pTemporaryPerksA;

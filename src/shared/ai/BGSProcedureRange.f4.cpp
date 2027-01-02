@@ -9,7 +9,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "Setting.h"
@@ -764,7 +764,6 @@ public:
     friend class BGSRangeFormationsSingleton;
 
 public:
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 private:
     void Regroup(BSPointerHandle<Actor> ahLeader);
@@ -985,7 +984,6 @@ public:
 class RangeFollowerInfo
 {
 public:
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     AITimeStamp fExpiration;
     int iGroup;
@@ -1433,8 +1431,6 @@ public:
 
 class RangeFollowerInfo {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
 
@@ -1447,8 +1443,6 @@ public:
 
 class RangeLeaderInfo {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     AITimeStamp fExpiration;
     BSTArray<BSPointerHandle<Actor> > FollowersA;
@@ -1743,8 +1737,6 @@ public:
 
 class RangeFollowerInfo {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
 

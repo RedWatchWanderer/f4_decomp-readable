@@ -18,7 +18,7 @@
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -45,18 +45,6 @@ inline float LengthXM(const NiPoint3A& arPoint)
     __m128 splat = _mm_shuffle_ps(sum, sum, 0);
     __m128 length = _mm_sqrt_ps(splat);
     return _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(length, DirectX_g_XMInfinity), length));
-}
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
 // src: PC_PDB_2019 0x140bdd3e0 (function name, parameter and the locals)

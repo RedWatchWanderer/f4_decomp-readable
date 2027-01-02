@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <type_traits>
 #include "Setting.h"
@@ -315,7 +316,7 @@ unsigned int BGSStoryEventManager::RegisterEvent(const char* apName, const char*
     }
     const unsigned int uiindex = index;
     if (nameBuffer)
-        MemoryManager::Instance().Deallocate(nameBuffer, false);
+        operator delete[](nameBuffer);
     const unsigned int hash = BSTScatterTableDefaultHashPolicy<unsigned int>::Hash(eventID);
     RegisteredEventIDMap.SetAt(hash, uiID, uiindex);
     return index;
@@ -1074,7 +1075,7 @@ void BGSRegisteredStoryEvent_dtor(BGSRegisteredStoryEvent* object)
     void* allocation = object->Name_pString;
     if (allocation != NULL)
     {
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
         object->Name_pString = NULL;
     }
 }
@@ -1203,7 +1204,7 @@ public:
     ~BSStringT() {
         Char* buffer = pString;
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             pString = 0;
         }
     }

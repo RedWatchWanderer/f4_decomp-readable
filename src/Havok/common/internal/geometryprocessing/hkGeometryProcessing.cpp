@@ -3643,8 +3643,8 @@ static inline hkMemoryAllocator* alloc()
 struct hkgpIndexedMesh {
     void** vptr;            // 0x00
     uint8_t pad08[8];       // 0x08
-    uint8_t m10[0x18];      // 0x10
-    uint8_t m28[0x18];      // 0x28
+    uint8_t m_vertices[0x18];      // 0x10
+    uint8_t m_triangles[0x18];      // 0x28
     Arr m_vMap;      // 0x40
     Arr m_eMap;      // 0x50
     uint8_t pad60[8];       // 0x60
@@ -3709,10 +3709,10 @@ void hkgpIndexedMesh_dtor(hkgpIndexedMesh* mesh)
     hkMapBase_clearAndDeallocate_uint64(&mesh->m_vMap, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&mesh->m_vMap);
     mesh->vptr = (void**)hkgpAbstractMesh_vftable_hkgpIndexedMeshDefinitions;
-    hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_Triangle(&mesh->m28);
-    hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Triangle(&mesh->m28);
-    hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_VertexBase(&mesh->m10);
-    hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Vertex(&mesh->m10);
+    hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_Triangle(&mesh->m_triangles);
+    hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Triangle(&mesh->m_triangles);
+    hkgpAbstractMeshDefinitions_List_reset_hkgpIndexedMeshDefinitions_VertexBase(&mesh->m_vertices);
+    hkGeometryProcessing_PoolAllocator_dtor_hkgpIndexedMeshDefinitions_Vertex(&mesh->m_vertices);
     mesh->vptr = (void**)hkBaseObject_vftable;
 }
 }   // namespace ns_hkgpIndexedMesh_dtor
@@ -4210,12 +4210,6 @@ public:
     virtual void bufFree(void* block, uint32_t size);
 };
 
-struct Item {
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-
 struct hkArrayBase {
     ItemList* m_data;   // 0x00
     uint32_t m_size;              // 0x08
@@ -4512,7 +4506,7 @@ hkResult* hkArrayBase_reserve_hkGeometryProcessingInternals(hkArrayBase* table, 
 
 // @f4 0x14180daf0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_HashedEdgeValue {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkResult {
     int m_enum;
     hkResult(int e = 0) : m_enum(e) {}
@@ -4948,14 +4942,6 @@ template void hkArray<ns_hkArray_clearAndDeallocate_hkGeometryProcessing::EdgeMa
 // @f4 0x14180e550  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkGeometryProcessing_2 {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14180e550)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -6941,7 +6927,6 @@ namespace hkcdDynamicTree
 
 	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -7156,9 +7141,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -7183,39 +7165,11 @@ public:
 	int m_initialCapacity;
 };
 
-struct hkcdTreeQueriesStacks
-{
-	template <int N, typename T>
-	struct Dynamic
-	{
-		__forceinline Dynamic() : m_stack(N) {}
-		__forceinline T& push() { return m_stack.expandOne(); }
-		__forceinline const T& pop()
-		{
-			const int s = m_stack.getSize() - 1;
-			const T& top = *(m_stack.begin() + s);
-			m_stack.popBack();
-			return top;
-		}
-		hkLocalArray<T> m_stack;
-	};
-};
-
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>

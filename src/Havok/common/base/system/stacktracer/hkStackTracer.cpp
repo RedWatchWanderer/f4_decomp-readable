@@ -62,10 +62,7 @@ namespace hkStackTracer
 class CallTree
 {
  public:
-    struct Node
-    {
-        uint64_t data[3];
-    };
+    struct Node;
 
     void operator=(CallTree const& rhs);
 
@@ -687,7 +684,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x90];
-    void* m90; // +0x90
+    void* pRtlCaptureStackBackTrace; // +0x90
 };
 
 extern Object* s_impl;
@@ -696,9 +693,9 @@ void hkStackTracerImpl_ensureInitialized(void*, void*, int, int);
 int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* trace, int maxtrace, int framesToSkip)
 {
     hkStackTracerImpl_ensureInitialized(s_impl, trace, maxtrace, framesToSkip);
-    if (s_impl->m90 != 0)
+    if (s_impl->pRtlCaptureStackBackTrace != 0)
     {
-        return ((unsigned short (*)(int, int, void*, int))s_impl->m90)(framesToSkip, maxtrace, trace, 0);
+        return ((unsigned short (*)(int, int, void*, int))s_impl->pRtlCaptureStackBackTrace)(framesToSkip, maxtrace, trace, 0);
     }
     return 0;
 }
@@ -907,12 +904,6 @@ namespace ns_hkStackTracer_scalar_deleting_dtor {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkStackTracer_dtor();
-
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
 
 struct ThreadData {
     void* unk00;

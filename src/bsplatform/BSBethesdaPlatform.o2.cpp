@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <utility>
 #include "BSTArray.h"
@@ -383,25 +383,25 @@ void BSBethesdaPlatform::Shutdown()
     void* coreServices = this->pCoreServicesManager;
     if (coreServices) {
         BSPlatform_BSCoreServicesManager_dtor(coreServices);
-        MemoryManager::Instance().Deallocate(coreServices, false);
+        operator delete(coreServices);
     }
     void* contentManager = this->pCreationClubManager;
     this->pCoreServicesManager = 0;
     if (contentManager) {
         BSPlatform_BSCreationClubManager_dtor(contentManager);
-        MemoryManager::Instance().Deallocate(contentManager, false);
+        operator delete(contentManager);
     }
     void* modsManager = this->pModsManager;
     this->pCreationClubManager = 0;
     if (modsManager) {
         BSPlatform_BSModsManager_dtor(modsManager);
-        MemoryManager::Instance().Deallocate(modsManager, false);
+        operator delete(modsManager);
     }
     void* accountManager = this->pAccountManager;
     this->pModsManager = 0;
     if (accountManager) {
         BSPlatform_BSBNetAccountManager_dtor(accountManager);
-        MemoryManager::Instance().Deallocate(accountManager, false);
+        operator delete(accountManager);
     }
     this->pAccountManager = 0;
 }
@@ -3690,14 +3690,7 @@ struct BSCriticalSectionLock {
 
 namespace BSPlatform {
 
-class BSAsyncRequestBase {
-public:
-    virtual ~BSAsyncRequestBase();
-    uint8_t asyncProxy[32];
-    __int64 iCreateTime;
-    uint64_t sName;
-    unsigned int uNameCrc32;
-};
+class BSAsyncRequestBase;
 
 class BSBethesdaPlatform : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer> {
 public:

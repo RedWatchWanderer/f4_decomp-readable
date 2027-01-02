@@ -2340,10 +2340,7 @@ void Element64Vector::std_vector_clear_32_0()
 
 // @f4 0x14268a380
 namespace ns_std_vector_erase_32_0 {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -2619,18 +2616,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_key_m_dynamicBuffer__Myfirst;
+    void* m_key_m_dynamicBuffer__Mylast;
+    void* m_key_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_value_m_dynamicBuffer__Myfirst;
+    void* m_value_m_dynamicBuffer__Mylast;
+    void* m_value_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_Wrap_alloc_destroy_Catalog(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -2638,22 +2635,22 @@ extern "C" void std_Wrap_alloc_destroy_Catalog(std_Wrap_alloc_destroy_ExternalId
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_value_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_value_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_value_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_value_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_key_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_key_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_key_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_key_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_std_Wrap_alloc_destroy_Catalog
@@ -2664,18 +2661,18 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_key_m_dynamicBuffer__Myfirst;
+    void* m_key_m_dynamicBuffer__Mylast;
+    void* m_key_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_value_m_dynamicBuffer__Myfirst;
+    void* m_value_m_dynamicBuffer__Mylast;
+    void* m_value_m_dynamicBuffer__Myend;
 };
 
 extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
@@ -2683,22 +2680,22 @@ extern "C" void std_allocator_traits_destroy_Catalog(std_Wrap_alloc_destroy_Exte
     if (obj == nullptr)
         return;
 
-    void* p48 = obj->unk48;
+    void* p48 = obj->m_value_m_dynamicBuffer__Myfirst;
     if (p48 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p48);
-        obj->unk48 = nullptr;
-        obj->unk50 = nullptr;
-        obj->unk58 = nullptr;
+        obj->m_value_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_value_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_value_m_dynamicBuffer__Myend = nullptr;
     }
 
-    void* p00 = obj->unk00;
+    void* p00 = obj->m_key_m_dynamicBuffer__Myfirst;
     if (p00 != nullptr)
     {
         bnet_impl_detail_ToValue_ctor_helper(p00);
-        obj->unk00 = nullptr;
-        obj->unk08 = nullptr;
-        obj->unk10 = nullptr;
+        obj->m_key_m_dynamicBuffer__Myfirst = nullptr;
+        obj->m_key_m_dynamicBuffer__Mylast = nullptr;
+        obj->m_key_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_std_allocator_traits_destroy_Catalog
@@ -3002,9 +2999,7 @@ struct Item
 	}
 };
 
-struct Allocator
-{
-};
+struct Allocator;
 
 void std_vector_Destroy_Fulfillment(Allocator* a_alloc, Item* first, Item* last)
 {
@@ -6620,13 +6615,6 @@ enum LoggerSeverity {
 
 class BdkMemoryLogT;
 
-// The library's logger.
-class Logger {
-public:
-    template <class T>
-    static void Log(LoggerSeverity aeSeverity, const char* apCategory, ...);
-};
-
 }  // namespace bnet
 
 extern void* bnet_Logger_s_logFct;          // the log sink, when one is set
@@ -7385,10 +7373,7 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(ItemPoo
 
 // @f4 0x14269c4b0
 namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_erase {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -8060,8 +8045,8 @@ struct Storage
 
 struct Element
 {
-	void* unk00;
-	void* unk08;
+	void* m_url_m_dynamicBuffer__Myfirst;
+	void* m_url_m_dynamicBuffer__Mylast;
 	Storage storage;
 };
 
@@ -8072,10 +8057,10 @@ Element* std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(Element* first, E
 	for (; first != last; ++first, ++destination) {
 		destination->storage.unk08 = 0;
 		destination->storage.unk10 = 0;
-		destination->unk08 = (&destination->unk00)[0];
+		destination->m_url_m_dynamicBuffer__Mylast = (&destination->m_url_m_dynamicBuffer__Myfirst)[0];
 
 		unsigned long long size = first->storage.unk08;
-		void* buffer = first->storage.unk00 == first->unk00 ? &first->storage.unk10 : first->unk00;
+		void* buffer = first->storage.unk00 == first->m_url_m_dynamicBuffer__Myfirst ? &first->storage.unk10 : first->m_url_m_dynamicBuffer__Myfirst;
 		bnet_impl_detail_FixedString_Append_300_uint64(destination, buffer, size);
 		destination->storage.unk140 = first->storage.unk140;
 		destination->storage.unk148 = first->storage.unk148;
@@ -9217,13 +9202,6 @@ enum LoggerSeverity {
 };
 
 class BdkMemoryLogT;
-
-// The library's logger.
-class Logger {
-public:
-    template <class T>
-    static void Log(LoggerSeverity aeSeverity, const char* apCategory, ...);
-};
 
 }  // namespace bnet
 
@@ -11237,9 +11215,7 @@ Record::Record(Record&& a_other) :
 {
 }
 
-struct Allocator
-{
-};
+struct Allocator;
 
 extern void std_Wrap_alloc_destroy_MediaLink(Allocator* a_alloc, Record* a_record);
 
@@ -12130,12 +12106,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -12180,12 +12151,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -12230,12 +12196,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -12305,12 +12266,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator

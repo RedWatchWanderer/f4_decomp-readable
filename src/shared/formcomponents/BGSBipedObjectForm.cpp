@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -341,7 +341,7 @@ BaseFormComponent* BGSBipedObjectForm_scalar_deleting_dtor(BaseFormComponent* ob
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

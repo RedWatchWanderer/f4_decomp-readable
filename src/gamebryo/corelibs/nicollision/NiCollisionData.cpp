@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -304,7 +305,7 @@ namespace ns_NiCollisionData_dtor {
 // src: FNV nicollisiondata.cpp teardown; target layout and vtable binding.
 extern const unsigned char NiCollisionData_vftable[];
 
-inline void FreeBuffer(void* data){MemoryManager::Instance().Deallocate(data,false);}
+inline void FreeBuffer(void* data){operator delete[](data);}
 struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virtual void Delete(unsigned);};struct NiOBBRoot{virtual void Delete(unsigned);};
 struct NiCollisionData{const void* vptr;void* field8;void* m_pkSceneObject;void* field18;void* field20;void* field28;void* field30;NiBoundingVolume* m_pkModelABV;NiBoundingVolume* m_pkWorldABV;NiOBBRoot* m_pkOBBRoot;void* m_pfnCollideCallback;void* m_pvCollideCallbackData;void* m_pkWorldVertex;void* m_pkWorldNormal;void NiCollisionObject_dtor();void NiCollisionData_dtor();};
 void NiCollisionData::NiCollisionData_dtor(){void* buffer=m_pkWorldVertex;vptr=NiCollisionData_vftable;FreeBuffer(buffer);FreeBuffer(m_pkWorldNormal);if(m_pkModelABV)m_pkModelABV->Delete(1);if(m_pkWorldABV)m_pkWorldABV->Delete(1);if(m_pkOBBRoot)m_pkOBBRoot->Delete(1);m_pkOBBRoot=0;NiCollisionObject_dtor();}
@@ -343,7 +344,7 @@ struct NiCollisionData {
 extern "C" void NiCollisionData_DestroyWorldVertices(NiCollisionData* self)
 {
     void* p = self->m_pkWorldVertex;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
     self->m_pkWorldVertex = nullptr;
     self->m_bWorldVerticesNeedUpdate = 0;
 }
@@ -1210,7 +1211,7 @@ void* ScalarDeletingDestructor(NiCollisionData* object, unsigned int flags)
 {
     NiCollisionData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

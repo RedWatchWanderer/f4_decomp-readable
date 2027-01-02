@@ -47,7 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14070b820  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -990,12 +990,6 @@ public:
 
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1034,18 +1028,6 @@ public:
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
-};
-
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
 };
 
 // src: RTTI (IAIWorldLocation)
@@ -1250,14 +1232,7 @@ public:
 
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1374,19 +1349,6 @@ struct BSTSmartPointer
     }
 
     T* m_pointer;
-};
-
-
-// src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
-struct PathingStreamLoadGame
-{
-    void PathingStreamLoadGame_ctor(BGSLoadGameBuffer* buffer);                // constructor
-    void PathingStreamLoadGame_dtor();                                         // destructor
-
-    BSPathingStreamRead& Stream() { return *reinterpret_cast<BSPathingStreamRead*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSLoadGameBuffer* m_buffer;    // 08
 };
 
 
@@ -2365,13 +2327,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>::BGSP
 namespace ns_BGSProcedureUseMagic_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseMagic)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -2431,7 +2386,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2449,7 +2404,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2465,7 +2420,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseMagicParamTypes(void* 
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2482,7 +2437,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2507,7 +2462,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureUseMagic_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2524,7 +2479,7 @@ void* BSTEventSink_TESSpellCastEvent_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2547,7 +2502,7 @@ BGSProcedureUseMagic* BGSProcedureUseMagic_ScalarDeletingDestructor(BGSProcedure
 {
     procedure->BGSProcedureUseMagic::~BGSProcedureUseMagic();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(procedure, false);
+        operator delete(procedure);
     }
     return procedure;
 }
@@ -2580,7 +2535,7 @@ void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(BGSProcedureUseMagicExe
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

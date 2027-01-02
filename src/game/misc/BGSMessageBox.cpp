@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -36,7 +36,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSCoreMessage::Event>* object, unsig
 {
     object->BSTEventSink<BSCoreMessage::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -71,7 +71,7 @@ void* ScalarDeletingDestructor(BGSGameWarningsHandler::GameWarningsSink* object,
 {
     object->BGSGameWarningsHandler::GameWarningsSink::~GameWarningsSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

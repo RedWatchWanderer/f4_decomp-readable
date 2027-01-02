@@ -1,5 +1,7 @@
 // Functions of shared/formulas/GamePlayFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "shared/bscoremath.h"
+#include "ActorValue.h"
 
 // @f4 0x140663c30  shared/formulas/GamePlayFormulas.cpp:658
 namespace ns_GamePlayFormulas_GetActorWalkSpeed {
@@ -81,8 +83,8 @@ uint32_t GamePlayFormulas_GetHackingWordCount(float afPlayerIntelligence) {
     uint32_t iminWords = iHackingMinWords_uValue_str;
     if (imaxWords > 20) imaxWords = 20;
     if (imaxWords < iminWords) iminWords = imaxWords;
-    float lo = afPlayerIntelligence > 1.0f ? afPlayerIntelligence : 1.0f;
-    float intel = lo < 10.0f ? lo : 10.0f;
+    float lo = BSMAX(afPlayerIntelligence, 1.0f);
+    float intel = BSMIN(lo, 10.0f);
     float t = (1.0f - (intel - 1.0f) * 0.11111111f) * (float)(imaxWords - iminWords);
     int whole = (int)t;
     float rounded = (float)(whole + ((t - (float)whole) >= 0.5f));
@@ -127,8 +129,8 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int aeActivity, int aeDiff
             lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f50);
         xmm6 = p->unk08;
     } else {
-        void* instance3 = BSTSingletonImplicit_ActorValue_QInstance();
-        if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance3) + 0xd0)) {
+        ActorValue* instance3 = reinterpret_cast<ActorValue*>(BSTSingletonImplicit_ActorValue_QInstance());
+        if (rbx == instance3->pEXPERIENCE) {
             Cls* p = *reinterpret_cast<Cls**>(
                 lambda_1472f570_operator_call_helper + static_cast<int64_t>(aeDifficulty) * 8 + 0x3729f88);
             xmm6 = p->unk08;

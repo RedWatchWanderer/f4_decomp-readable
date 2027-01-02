@@ -510,10 +510,6 @@ __forceinline void hkMonitorStream::TimerCommand::setTime()
 	m_time0 = (unsigned int)__rdtsc();
 }
 
-// src: PDB 1.10.155 (the discriminant type name of the body id handle)
-struct hknpBodyIdBaseDiscriminant {};
-
-
 // src: PDB 1.10.155 (the state, the enabled flag, the two access methods and the size, 0x38)
 class hknpThreadSafetyCheck
 {
@@ -979,7 +975,6 @@ namespace ns_hknpVehicleInstance_calcKMPH {
 #undef hkSse_floatHalf
 class WorldReadAccess { hknpThreadSafetyCheck* check; public: WorldReadAccess(hknpThreadSafetyCheck& value):check(&value){check->acquireReadAccess();} ~WorldReadAccess(){check->releaseReadAccess();} };
 struct hknpBodyId { int m_value; };
-struct hknpMotionId { int m_value; };
 class hknpBody { public: unsigned char unknown00[104]; hknpMotionId m_motionId; unsigned char unknown6c[36]; };
 struct hknpBodyManager { unsigned char unknown00[16]; hkArray<hknpBody> m_bodies; };
 struct hknpMotionManager { unsigned char unknown00[8]; hkArray<hknpMotion> m_motions; };
@@ -1014,7 +1009,6 @@ namespace ns_hknpVehicleInstance_calcMPH {
 #undef hkSse_floatHalf
 class WorldReadAccess { hknpThreadSafetyCheck* check; public: WorldReadAccess(hknpThreadSafetyCheck& value):check(&value){check->acquireReadAccess();} ~WorldReadAccess(){check->releaseReadAccess();} };
 struct hknpBodyId { int m_value; };
-struct hknpMotionId { int m_value; };
 class hknpBody { public: unsigned char unknown00[104]; hknpMotionId m_motionId; unsigned char unknown6c[36]; };
 struct hknpBodyManager { unsigned char unknown00[16]; hkArray<hknpBody> m_bodies; };
 struct hknpMotionManager { unsigned char unknown00[8]; hkArray<hknpMotion> m_motions; };
@@ -1610,27 +1604,12 @@ class hknpVehicleInstance;
 
 class hknpVehicleDriverInput {
 public:
-    struct FilteredDriverInputOutput {
-        float m_acceleratorPedalInput;
-        float m_brakePedalInput;
-        float m_steeringWheelInput;
-        char m_handbrakeOn;
-        char m_tryingToReverse;
-    };
+    struct FilteredDriverInputOutput;
 };
 
 class hknpVehicleTransmission {
 public:
-    struct TransmissionOutput {
-        float m_transmissionRPM;
-        float m_mainTransmittedTorque;
-        float* m_wheelsTransmittedTorque;
-        char m_numWheelsTramsmittedTorque;
-        char m_isReversing;
-        char m_currentGear;
-        char m_delayed;
-        float m_clutchDelayCountdown;
-    };
+    struct TransmissionOutput;
 };
 
 class hknpVehicleEngine {
@@ -1716,7 +1695,7 @@ public:
 
 class hknpVehicleDriverInput {
 public:
-    struct FilteredDriverInputOutput {};
+    struct FilteredDriverInputOutput;
 };
 
 class hknpVehicleInstance;
@@ -2018,9 +1997,6 @@ public:
 	char m_currentGear;
 	hkBool m_delayed;
 	float m_clutchDelayCountdown;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
@@ -3414,9 +3390,6 @@ public:
 	hkBool m_delayed;
 	float m_clutchDelayCountdown;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -4735,7 +4708,7 @@ void hknpVehicleInstance::applyDampingToChassisAccumulator(float deltaTime,
 namespace ns_hknpVehicleInstance_applyFrictionSolver {
 struct hkpVehicleStepInfo { float m_deltaTime; float m_invDeltaTime; };
 struct hkpVehicleFrictionDescription { char unk[8]; };
-struct hkpVehicleFrictionSolverParams { char unk[8]; };
+struct hkpVehicleFrictionSolverParams;
 struct hknpVehicleData { char unk00[0xb0]; hkpVehicleFrictionDescription m_frictionDescription; };
 void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo&, const hkpVehicleFrictionDescription&, hkpVehicleFrictionSolverParams&, hkpVehicleFrictionStatus&);
 class hknpWorld;
@@ -4867,22 +4840,7 @@ namespace ns_hknpVehicleInstance_applyResultsToWheelInfo {
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
-struct hknpBodyIdBaseDiscriminant {};
-struct hknpMotionIdBaseDiscriminant {};
 
-class hknpBody
-{
-public:
-	hkTransformf m_transform;
-	int m_flags;
-	unsigned int m_collisionFilterInfo;
-	hknpShape* m_shape;
-	unsigned char unknown050[0x10];
-	unsigned int m_id;
-	unsigned int m_nextAttachedBodyId;
-	hknpMotionId m_motionId;
-	unsigned char unknown06c[0x24];
-};
 class hknpMotion
 {
 public:

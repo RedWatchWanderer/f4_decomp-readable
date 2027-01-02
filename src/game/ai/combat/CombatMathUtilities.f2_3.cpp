@@ -777,11 +777,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float Distance;
-};
+class HalfSpace;
 class AABB : public ShapeT<AABB> {
 public:
   NiPoint3 Min;
@@ -3687,11 +3683,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float m_Plane_fPosition;
-};
+class HalfSpace;
 class Point : public ShapeT<Point> {
 public:
   NiPoint3 Position;
@@ -4026,11 +4018,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class Box : public ShapeT<Box> {
-public:
-  NiPoint3 Normal;
-  float Distance;
-};
+class Box;
 class AABB : public ShapeT<AABB> {
 public:
   NiPoint3 Min;
@@ -4385,11 +4373,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class Cone : public ShapeT<Cone> {
-public:
-  NiPoint3 Segment_Start;
-  float Segment_Vector_x;
-};
+class Cone;
 class AABB : public ShapeT<AABB> {
 public:
   NiPoint3 Min;
@@ -4543,11 +4527,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float m_Plane_fPosition;
-};
+class HalfSpace;
 class AABB : public ShapeT<AABB> {
 public:
   NiPoint3 Min;
@@ -5930,11 +5910,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float m_Plane_fPosition;
-};
+class HalfSpace;
 class AABB : public ShapeT<AABB> {
 public:
   NiPoint3 Min;
@@ -6125,11 +6101,7 @@ public:
   NiPoint3 Vector;
   float fSquaredLength;
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float m_Plane_fPosition;
-};
+class HalfSpace;
 
 class Capsule : public ShapeT<Capsule> {
 public:
@@ -6293,11 +6265,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float Distance;
-};
+class HalfSpace;
 class Point : public ShapeT<Point> {
 public:
   NiPoint3 m_Point;
@@ -6464,11 +6432,7 @@ class __declspec(align(16)) NiMatrix3 {
 public:
   float m_pEntry[3][4];
 };
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-  NiPoint3 Normal;
-  float Distance;
-};
+class HalfSpace;
 class AABB : public ShapeT<AABB> {
 public:
   NiPoint3 Min;

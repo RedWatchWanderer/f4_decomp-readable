@@ -15,7 +15,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400f41d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -663,7 +663,7 @@ void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles::DeletingDtor(u
         delete block;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -695,7 +695,7 @@ ReferenceList* ReferenceList::BSSimpleList_NiPointer_ImageSpaceModifierInstance_
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -723,7 +723,7 @@ void* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTAr
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -740,7 +740,7 @@ void* BSTEventSink_PositionPlayerEvent_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -758,7 +758,7 @@ void* BSTEventSink_BSResource_Archive2_StreamOpenedEvent_scalar_deleting_dtor(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -773,7 +773,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSDistantObjectBlock(void* object, 
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -787,7 +787,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSDistantTreeBlock(void* object, un
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -801,7 +801,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainChunk(void* object, unsign
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -834,7 +834,7 @@ extern "C" NiPointer_TESObjectREFR* NiPointer_TESObjectREFR_scalar_deleting_dtor
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -859,7 +859,7 @@ extern "C" SettingT_INIPrefSettingCollection* SettingT_INIPrefSettingCollection_
     reinterpret_cast<INIPrefSettingCollection*>(mgr)->Remove(reinterpret_cast<Setting*>(self));
     Setting_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -873,7 +873,7 @@ void QueuedFile_dtor(AddCellGrassTask* task);
 
 inline void FreeTaskMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 AddCellGrassTask* AddCellGrassTask_scalar_deleting_dtor(AddCellGrassTask* task, uint32_t deleteFlags)
@@ -894,7 +894,7 @@ void* BGSAutoWater_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BGSAutoWater_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -909,7 +909,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSMaterialDB(void* apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -928,7 +928,7 @@ void* INIPrefSettingCollection::INIPrefSettingCollection_scalar_deleting_dtor(un
 {
     SettingCollectionList_Setting_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -941,7 +941,7 @@ void* ModelLoader_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     ModelLoader_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -954,7 +954,7 @@ void* TES_ParticleObjectCache_scalar_deleting_dtor(void* object, unsigned int fl
 {
     TES_ParticleObjectCache_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -973,7 +973,7 @@ void* TES::TES_scalar_deleting_dtor(unsigned int flags)
 {
     TES_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -987,7 +987,7 @@ void* TESDataHandler_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESDataHandler_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1001,7 +1001,7 @@ void* TESIdleManager_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESIdleManager_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1015,7 +1015,7 @@ void* TESWaterSystem_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESWaterSystem_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

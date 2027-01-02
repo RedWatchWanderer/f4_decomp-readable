@@ -11,6 +11,7 @@
 #include <math.h>
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c63020  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:255
 namespace ns_NiPSysEmitter_IsEqual {
@@ -233,8 +234,7 @@ void NiPSysEmitter::EmitParticles(float fTime, unsigned int uiNumParticles, cons
     for (unsigned int ui = 0; ui < uiNewParticles; ui++)
     {
         float fAge = pfAges[ui];
-        if (fAge <= 0.0f)
-            fAge = 0.0f;
+        fAge = BSMAX(fAge, 0.0f);
 
         float fLifeSpan = m_fLifeSpan + (BSRandom::Float0To1() - 0.5f) * m_fLifeSpanVar;
         if (fLifeSpan <= 0.0f)

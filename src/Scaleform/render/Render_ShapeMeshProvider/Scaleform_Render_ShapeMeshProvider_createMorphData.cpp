@@ -116,7 +116,7 @@ public:
     static void* __stdcall Realloc(void *p, UPInt newSize)         { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -127,16 +127,10 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -397,9 +391,7 @@ namespace Scaleform { namespace Render {
 class Image;
 }}
 namespace Scaleform { namespace Render {
-class GradientRecord
-{
-};
+class GradientRecord;
 class GradientData : public RefCountBase<GradientData, StatGroup_GFxMovieData+1>
 {
 public:
@@ -410,11 +402,6 @@ private:
     GradientRecord*     pRecords;
     float               FocalRatio;
     const GradientData* pMorphTo;
-};
-}}
-namespace Scaleform { namespace Render {
-class StateData
-{
 };
 }}
 namespace Scaleform { namespace Render {

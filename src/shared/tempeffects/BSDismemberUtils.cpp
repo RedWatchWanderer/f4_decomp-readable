@@ -23,6 +23,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "shared/ArrayCount.h"
 #include "shared/DispatchObject.h"
@@ -1868,6 +1869,12 @@ uint32_t BSDismemberUtils_lambda_b23c6cc7_operator_call(lambda_b23c6cc7* self, l
 
 // @f4 0x14029dc00  shared/tempeffects/BSDismemberUtils.cpp:1274
 namespace ns_BSDismemberUtils_lambda_7f50d6b8_operator_call {
+struct BSSubIndexTriShape
+{
+    char pad0[0x28];
+    uint64_t m_pkParent; // +0x28
+};
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1897,7 +1904,7 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
 {
     const uint64_t psitri = reinterpret_cast<NiObject*>(apGeometry)->IsSubIndexTriShape();
     if (psitri != 0) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(psitri + 0x28);
+        const uint64_t value301 = reinterpret_cast<BSSubIndexTriShape*>(psitri)->m_pkParent;
         const uint64_t skinnedDecalNode = FixedStrings_strSkinnedDecalNode;
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + 0x10);
         if (value411 != skinnedDecalNode) {
@@ -1915,6 +1922,12 @@ uint32_t BSDismemberUtils_lambda_7f50d6b8_operator_call(uint64_t self, uint64_t 
 
 // @f4 0x14029dc80  shared/tempeffects/BSDismemberUtils.cpp:1282
 namespace ns_BSDismemberUtils_lambda_c15769e4_operator_call {
+struct BSGeometrySegmentData
+{
+    char pad0[0x10];
+    uint64_t spSharedData; // +0x10
+};
+
 struct lambda_c15769e4 { bool* abRecalculate; Actor** apActor; };   // the members used here
 
 uint64_t BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(uint64_t);
@@ -1928,23 +1941,23 @@ uint32_t BSDismemberUtils_lambda_c15769e4_operator_call(lambda_c15769e4* self, l
 {
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(self->abRecalculate);
     if (value191 != 0) {
-        BSSubIndexTriShape* value241 = arShape->m_pObject;
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(value241);
-        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(value241));
+        BSSubIndexTriShape* subIndexTriShape = arShape->m_pObject;
+        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(subIndexTriShape);
+        const uint64_t callResult301 = (*reinterpret_cast<const MemberCallback_1e*>(value271 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape));
         if (callResult301 != 0) {
-            BSSubIndexTriShape* value411 = arShape->m_pObject;
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value411);
-            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(value411));
-            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult471 + 0x10);
+            BSSubIndexTriShape* subIndexTriShape2 = arShape->m_pObject;
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(subIndexTriShape2);
+            const uint64_t callResult471 = (*reinterpret_cast<const MemberCallback_2f*>(value441 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape2));
+            const uint64_t value531 = reinterpret_cast<BSGeometrySegmentData*>(callResult471)->spSharedData;
             if (value531 != 0) {
                 BSGeometrySegmentSharedData_ClearValidCutOffsets(value531);
             }
-            BSSubIndexTriShape* value671 = arShape->m_pObject;
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value671);
-            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(value671));
-            const uint64_t value791 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x10);
+            BSSubIndexTriShape* subIndexTriShape3 = arShape->m_pObject;
+            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(subIndexTriShape3);
+            const uint64_t callResult731 = (*reinterpret_cast<const MemberCallback_49*>(value701 + 0x1d8))(reinterpret_cast<uint64_t>(subIndexTriShape3));
+            const uint64_t value791 = reinterpret_cast<BSGeometrySegmentData*>(callResult731)->spSharedData;
             if (value791 != 0) {
-                *reinterpret_cast<uint8_t*>(value791 + 0x60) = 0;
+                reinterpret_cast<BSGeometrySegmentSharedData*>(value791)->bProcessedCutOffsets = 0;
             }
         }
     }
@@ -3134,9 +3147,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96ea360c {
 extern "C" void BSDismember_CalculateBoneOriginOffset_BSGeometry(void* a, void* g);
 
 struct NiNode;
-struct BSGeometry {
-
-};
+class BSGeometry;
 struct NiAVObject {
     virtual void v0();
     virtual void DeleteThis();
@@ -3187,6 +3198,14 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 
 // @f4 0x14029f1f0  bsmain/bsnodevisitation.h:92
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7 {
+struct NiNode
+{
+    char pad0[0x100];
+    void* m_spCollisionObject; // +0x100
+    char pad108[0x2A];
+    unsigned short m_kChildren_m_usSize; // +0x132
+};
+
 void BSDismemberUtils_lambda_2a0e6c0b_operator_call(void* arg1, void* arg2, uint32_t arg3);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visitor)
@@ -3196,11 +3215,11 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(void* ap3D, void* visit
     if (ap3D != 0) {
         void* node = ((void* (__fastcall**)(void*))*(void**)ap3D)[4](ap3D);
         if (node != 0) {
-            if (*(void**)((char*)node + 0x100) != 0) {
+            if (reinterpret_cast<NiNode*>(node)->m_spCollisionObject != 0) {
                 BSDismemberUtils_lambda_2a0e6c0b_operator_call(*(void**)visitor, node, **(uint32_t**)((char*)visitor + 8));
             }
 
-            uint32_t count = *(uint16_t*)((char*)node + 0x132);
+            uint32_t count = reinterpret_cast<NiNode*>(node)->m_kChildren_m_usSize;
             uint32_t index = 0;
             if (count != 0) {
                 uintptr_t offset = 0;
@@ -3531,11 +3550,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3546,9 +3565,9 @@ void* BSTObjectArena_ctor_BSSubIndexTriShape(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3562,11 +3581,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3577,9 +3596,9 @@ void* BSTObjectArena_ctor_BSDismember(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4291,15 +4310,11 @@ void BSTObjectArena_dtor_BSDismember(void* apArg1)
 
 // @f4 0x1402a0300  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSubIndexTriShape_dtor {
-struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long m_uiRefCount; };
-struct NiPointer_BSSubIndexTriShape { BSSubIndexTriShape* m_pObject; };
-void NiPointer_BSSubIndexTriShape_dtor(NiPointer_BSSubIndexTriShape* self)
-{
-    BSSubIndexTriShape* o = self->m_pObject;
-    if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
-        o->vt[1](o);
-}
+// Only the counted base of the class matters here.
+class BSSubIndexTriShape : public NiRefObject {};
 }   // namespace ns_NiPointer_BSSubIndexTriShape_dtor
+template NiPointer<ns_NiPointer_BSSubIndexTriShape_dtor::BSSubIndexTriShape>::~NiPointer();
+
 
 // @f4 0x1402a0320  VC/functional:148
 namespace ns_std_Func_base_dtor_BSContainer {
@@ -4312,64 +4327,20 @@ void std_Func_base_dtor_BSContainer(void** apObject)
 }   // namespace ns_std_Func_base_dtor_BSContainer
 
 // @f4 0x1402a0330  VC/functional:516
-namespace ns_std_Func_class_dtor_BSFlattenedBoneTree {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSFlattenedBoneTree(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1402a0370  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_BSFlattenedBoneTree {
+namespace BSContainer { enum ForEachResult {}; }
+class BSFlattenedBoneTree;
+}   // namespace ns_std_function_dtor_BSFlattenedBoneTree
+template std::function<ns_std_function_dtor_BSFlattenedBoneTree::BSContainer::ForEachResult(const ns_std_function_dtor_BSFlattenedBoneTree::BSFlattenedBoneTree&,
+    int)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSFlattenedBoneTree();
-};
-
-void ObjectStub::std_function_dtor_BSFlattenedBoneTree()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x1402a03c0  shared/tempeffects/BSDismemberUtils.cpp:675
 namespace ns_BSDismember_ConnectedTRI_dtor {
@@ -4712,42 +4683,11 @@ NiColorA NiColorA::NiColorA_operator_add(const NiColorA& d) const {
 }   // namespace ns_NiColorA_operator_add
 
 // @f4 0x1402a0830  VC/functional:516
-namespace ns_std_Func_class_operator_call_BSFlattenedBoneTree {
-// The callable's vtable: slot 2 takes the value and the referenced argument.  src: reasoned name
-struct CallableVtbl
-{
-    void* m_pad00[2];
-    void (*slot2)(void* self, int a2, int& a3);   // +0x10
-};
-
-// The callable stored by the functor.  src: reasoned name
-struct Callable
-{
-    CallableVtbl* m_pVtable;   // +0x00
-};
-
-// The functor that owns the callable.  src: reasoned name
-struct std__Func_class
-{
-    uint8_t   m_pad00[0x18];
-    Callable* _Impl;     // +0x18
-};
-
-// Reports a call on an empty functor.  src: symbol (std::_Xbad_function_call)
-namespace std {
-__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_function_call();
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-
-// Invokes the stored callable.  src: reasoned name
-void std_Func_class_operator_call_BSFlattenedBoneTree(std__Func_class* self, int _Vx0, int _Vx1)
-{
-    Callable* pCallable = self->_Impl;
-    if (pCallable == NULL)
-        std::_Xbad_function_call();
-
-    pCallable->m_pVtable->slot2(pCallable, _Vx0, _Vx1);
-}
-}   // namespace ns_std_Func_class_operator_call_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template BSContainer::ForEachResult std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(const BSFlattenedBoneTree &, int) const;
 
 // @f4 0x1402a0870
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
@@ -4769,7 +4709,7 @@ NiRefObject** NiPointer_BSSubIndexTriShape_scalar_deleting_dtor(NiRefObject** ob
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4787,7 +4727,7 @@ void* std_Func_base_scalar_deleting_dtor_BSFlattenedBoneTree(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4873,7 +4813,7 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
     BSDismember_DismembermentData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6399,21 +6339,11 @@ void* std_Func_impl_Get_BSFlattenedBoneTree(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_BSFlattenedBoneTree
 
 // @f4 0x1402a2390  VC/functional:516
-namespace ns_std_Func_class_Local_BSFlattenedBoneTree {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSFlattenedBoneTree();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSFlattenedBoneTree()
-{
-    return _Impl == this;
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Local_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template bool std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1402a23a0  VC/functional:239
 namespace ns_std_Func_impl_Move_BSFlattenedBoneTree {
@@ -6460,37 +6390,11 @@ void* std_Func_impl_Target_type_BSFlattenedBoneTree()
 }
 
 // @f4 0x1402a2440  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSFlattenedBoneTree {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSFlattenedBoneTree(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSFlattenedBoneTree
+class BSFlattenedBoneTree;
+template void std::_Func_class<enum BSContainer::ForEachResult,BSFlattenedBoneTree const &,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1402a2470  VC/xmemory0:590
 namespace ns_std_allocator_allocate_BSFlattenedBoneTree {

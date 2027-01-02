@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSTEventSource.h"
 #include <windows.h>
@@ -33,6 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1956,7 +1958,7 @@ void PipboyArray_AddElement(unsigned __int64, unsigned __int64);
 
 unsigned __int64 PipboyArray_CreateElement_PipboyArray(unsigned __int64 auiArg0)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x80, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x80);
 	unsigned __int64 result;
 	if (r1)
 	{
@@ -1995,7 +1997,7 @@ void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -3220,7 +3222,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PerkPointIncrease
     BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3236,7 +3238,7 @@ void* DeletePipboyPrimitiveValueChar(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_char_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3254,7 +3256,7 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
 {
     PipboyPlayerInfoData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3391,7 +3393,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3399,10 +3400,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >::Proce
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PerkPointIncreaseEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent

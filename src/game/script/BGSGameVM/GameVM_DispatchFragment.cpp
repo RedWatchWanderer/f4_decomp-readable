@@ -1,6 +1,7 @@
 #include "f4_common.h"
 
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
@@ -156,7 +157,6 @@ namespace
 struct EventCallbackAdapter : public BSScript::IStackCallbackFunctor
 {
     EventCallbackAdapter(const BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>& callback);
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     unsigned char pad[0x28];
 };

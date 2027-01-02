@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <math.h>
@@ -70,7 +71,6 @@ namespace Interface3D {
 class Renderer {
 public:
     static void KillSDM();
-    static void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 private:
     ~Renderer();
 };
@@ -146,7 +146,7 @@ Renderer* LocalFn(void* astrName, uint32_t aeDepth, float aFOV, uint8_t aAlwaysR
     BSReadWriteLock_LockForWrite(&Interface3D_RenderersRWLock);
     Renderer* pr = Interface3D_Renderer_GetByName(astrName);
     if (!pr) {
-        void* mem = MemoryManager::Instance().Allocate(0x248, 0, false);
+        void* mem = operator new(0x248);
         pr = mem ? Interface3D_Renderer_ctor(mem, astrName, aFOV, aAlwaysRenderWhenEnabled) : 0;
         MsgAe59b0 msg(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &Interface3D_Renderers);
         int32_t idx = BSTArrayBase_AddUninitialized(&Interface3D_Renderers.count, &msg, Interface3D_Renderers.cap, 8);
@@ -169,10 +169,6 @@ namespace Interface3D
     {
     public:
         void Release();
-        void operator delete(void* pMemory)
-        {
-            MemoryManager::Instance().Deallocate(pMemory, false);
-        }
     private:
         ~Renderer();
     };
@@ -466,16 +462,12 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiAVObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiAVObject : public NiRefObject {};
 
 // An object holding a counted pointer at +0x78.  src: reasoned name
 struct Renderer {
     char unknown000[0x78];
-    NiAVObject* spWorldAttachedElementRoot;
+    NiPointer<NiAVObject> spWorldAttachedElementRoot;
 
     void Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* other);
 };
@@ -483,14 +475,7 @@ struct Renderer {
 // Takes a reference to the new object and releases the old one.
 void Renderer::Interface3D_Renderer_MainScreen_SetWorldAttached3D(NiAVObject* apRoot3D)
 {
-    NiAVObject* old = spWorldAttachedElementRoot;
-    if (old != apRoot3D) {
-        if (apRoot3D)
-            _InterlockedIncrement(&apRoot3D->m_uiRefCount);
-        spWorldAttachedElementRoot = apRoot3D;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spWorldAttachedElementRoot = apRoot3D;
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D
 
@@ -656,7 +641,7 @@ struct Object2
 
 struct Object3
 {
-    NiAVObject* m0; // +0x0
+    NiAVObject* m_pObject; // +0x0
     NiRefObject* m8; // +0x8
 };
 
@@ -702,11 +687,11 @@ void Renderer::MainScreen_ClearLights()
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
                     NiAVObject* __restrict value7;
-                    value7 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m_uiRefCount) == 0)
+                    value7 = cur->m_pObject;
+                    if (_InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount) == 0)
                     {
                         value7->DeleteThis();
                     }
@@ -989,30 +974,18 @@ void Renderer::Offscreen_Set3D(NiAVObject* ap3D)
 
 // @f4 0x140ae64f0  game/interface/Interface3DRenderer.cpp:456
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedObject {
-public:
-    virtual ~CountedObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CountedObject : public NiRefObject {};
 
 // src: reasoned name. An object holding a counted reference at +0x88.
 struct HolderAt88 {
     char unk00[0x88];
-    CountedObject* spOffscreenElement;  // 88
+    NiPointer<CountedObject> spOffscreenElement;  // 88
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x88 and releases it.
 void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88* holder)
 {
-    CountedObject* held = holder->spOffscreenElement;
-    if (held) {
-        holder->spOffscreenElement = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spOffscreenElement = 0;
 }
 
 // @f4 0x140ae6960  game/interface/Interface3DRenderer.cpp:544
@@ -1044,7 +1017,7 @@ struct Object2
 
 struct Object3
 {
-    Object5* m0; // +0x0
+    Object5* m_pObject; // +0x0
     NiRefObject* m8; // +0x8
 };
 
@@ -1088,10 +1061,10 @@ void Renderer::Offscreen_ClearLights()
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    Object5* value7 = cur->m0;
-                    if (0 == _InterlockedDecrement((long*)&cur->m0->m8))
+                    Object5* value7 = cur->m_pObject;
+                    if (0 == _InterlockedDecrement((long*)&cur->m_pObject->m8))
                     {
                         value7->DeleteThis();
                     }
@@ -1171,7 +1144,7 @@ void Renderer::Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen)
 
     VatsEffectControl_ClearTargets();
 
-    VatsEffectTarget* target = (VatsEffectTarget*)MemoryManager::Instance().Allocate(0xa8, 0, false);
+    VatsEffectTarget* target = (VatsEffectTarget*)operator new(0xa8);
     if (nullptr != target)
         target = VatsEffectTarget_ctor(target, highlightedElement);
 
@@ -1737,19 +1710,19 @@ struct Renderer
     NiRefObject* spCamera_NativeAspect;
     NiRefObject* spCamera_NativeAspect_LongRange;
     uint8_t pad1c0[0x8];
-    unsigned char m1c8;
+    unsigned char MainLightsA;
     uint8_t pad1c9[0x17];
-    unsigned char m1e0;
+    unsigned char OffscreenLightsA;
     uint8_t pad1e1[0x27];
-    unsigned char m208;
+    unsigned char strName;
     uint8_t pad209[0x7];
-    unsigned char m210;
+    unsigned char strScreenGeomName;
     uint8_t pad211[0x7];
-    unsigned char m218;
+    unsigned char strScreenMaterialName;
     uint8_t pad219[0x7];
-    unsigned char m220;
+    unsigned char strMaskedGeomName;
     uint8_t pad221[0x7];
-    unsigned char m228;
+    unsigned char strMaskedMaterialName;
     uint8_t pad229[0xf];
     NiRefObject* spScreenSSN;
     NiRefObject* spOffscreenSSN;
@@ -1781,13 +1754,13 @@ void Renderer::Interface3D_Renderer_dtor()
     Interface3D_Renderer_Reset(this);
     DecRef(this->spOffscreenSSN);
     DecRef(this->spScreenSSN);
-    BSFixedString_dtor(&this->m228);
-    BSFixedString_dtor(&this->m220);
-    BSFixedString_dtor(&this->m218);
-    BSFixedString_dtor(&this->m210);
-    BSFixedString_dtor(&this->m208);
-    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->m1e0);
-    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->m1c8);
+    BSFixedString_dtor(&this->strMaskedMaterialName);
+    BSFixedString_dtor(&this->strMaskedGeomName);
+    BSFixedString_dtor(&this->strScreenMaterialName);
+    BSFixedString_dtor(&this->strScreenGeomName);
+    BSFixedString_dtor(&this->strName);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->OffscreenLightsA);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->MainLightsA);
     DecRef(this->spCamera_NativeAspect_LongRange);
     DecRef(this->spCamera_NativeAspect);
     DecRef(this->spCamera_PipboyAspect);
@@ -1862,13 +1835,13 @@ struct Renderer
     int fMenuDiffuseIntensityWA;
     int fMenuEmitIntensityWA;
     uint8_t pad208[0x8];
-    unsigned char m210;
+    unsigned char strScreenGeomName;
     uint8_t pad211[0x7];
-    unsigned char m218;
+    unsigned char strScreenMaterialName;
     uint8_t pad219[0x7];
-    unsigned char m220;
+    unsigned char strMaskedGeomName;
     uint8_t pad221[0x7];
-    unsigned char m228;
+    unsigned char strMaskedMaterialName;
     uint8_t pad229[0x7];
     void* pDirectionalLight;
     void Reset();
@@ -1898,8 +1871,8 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 extern Object5* Interface3D_spOffscreenMenuDebugModeGeom;
@@ -1945,7 +1918,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m210, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strScreenGeomName, BSFixedString_QEmptyString_empty);
 
     int guard2 = BSFixedString_QEmptyString_local_static_guard;
     if ((guard2 & 1) == 0)
@@ -1954,7 +1927,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m218, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strScreenMaterialName, BSFixedString_QEmptyString_empty);
 
     int guard3 = BSFixedString_QEmptyString_local_static_guard;
     if ((guard3 & 1) == 0)
@@ -1963,7 +1936,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m220, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strMaskedGeomName, BSFixedString_QEmptyString_empty);
 
     int guard4 = BSFixedString_QEmptyString_local_static_guard;
     if ((guard4 & 1) == 0)
@@ -1972,7 +1945,7 @@ void Renderer::Reset()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&thisPtr->m228, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&thisPtr->strMaskedMaterialName, BSFixedString_QEmptyString_empty);
 
     if (thisPtr->spWorldAttachedElementRoot != 0)
     {
@@ -2016,10 +1989,10 @@ void Renderer::Reset()
         {
             Object5* value22 = Interface3D_spOffscreenMenuDebugModeGeom;
             (&Interface3D_spOffscreenMenuDebugModeGeom)[0] = 0;
-            long count22 = _InterlockedDecrement((long*)&value22->m8);
+            long count22 = _InterlockedDecrement((long*)&value22->m_uiRefCount);
             if (count22 == 0)
             {
-                value22->vf1();
+                value22->DeleteThis();
             }
         }
     }
@@ -3079,12 +3052,12 @@ struct Object3
 {
     void* m0;
     uint8_t pad8[0x8];
-    int m10;
+    int iSize;
 };
 
 struct Object4
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -3115,16 +3088,16 @@ void Renderer::DisableDisplays()
     {
         unsigned __int64 value11 = (unsigned __int64)this;
         Object4* value12 = (Object4*)sub2->m0;
-        if (sub2->m10 != 0)
+        if (sub2->iSize != 0)
         {
             Object4* cur2 = (Object4*)sub2->m0;
-            unsigned __int64 cur3 = (unsigned int)sub2->m10;
+            unsigned __int64 cur3 = (unsigned int)sub2->iSize;
             do
             {
-                if (cur2->m0 != 0)
+                if (cur2->m_pObject != 0)
                 {
-                    NiRefObject* value10 = cur2->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur2->m0->m_uiRefCount);
+                    NiRefObject* value10 = cur2->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur2->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value10->DeleteThis();
@@ -3137,7 +3110,7 @@ void Renderer::DisableDisplays()
             value12 = cur2;
         }
         BSTArrayHeapAllocator_Deallocate(sub2);
-        sub2->m10 = 0;
+        sub2->iSize = 0;
         value13 = value11;
         value14 = value12;
     }
@@ -3252,7 +3225,7 @@ void Interface3DRenderer_lambda_b1e03932_operator_call(void* unused, void* pR)
 
     Interface3D_Renderer_dtor(pR);
 
-    MemoryManager::Instance().Deallocate(pR, false);
+    operator delete(pR);
 }
 }   // namespace ns_Interface3DRenderer_lambda_b1e03932_operator_call
 
@@ -3264,7 +3237,7 @@ void Interface3DRenderer_lambda_b1e03932_helper_func_cdecl(void* pR)
 {
     if (pR != 0) {
         Interface3D_Renderer_dtor(pR);
-        MemoryManager::Instance().Deallocate(pR, false);
+        operator delete(pR);
     }
 }
 
@@ -3544,9 +3517,9 @@ struct Object2
     uint8_t pad0[0xbc];
     int mbc;
     uint8_t padc0[0x48];
-    unsigned __int64 m108;
+    unsigned __int64 m_uFlags;
     uint8_t pad110[0x90];
-    int m1a0;
+    int fCurrentFade;
 };
 
 int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, NiNode* apNode)
@@ -3557,8 +3530,8 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, NiNode* apNo
         Object2* result = apNode->IsFadeNode(apNode);
         if (result != 0)
         {
-            result->m1a0 = 0x3f800000;
-            (&result->m108)[0] |= 0x800;
+            result->fCurrentFade = 0x3f800000;
+            (&result->m_uFlags)[0] |= 0x800;
             result->mbc = 0x3f800000;
         }
     }
@@ -4036,10 +4009,7 @@ unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
     for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->unk4c != 0) {
             Interface3D::Renderer* r = Interface3D_Renderers[i];
-            if (r) {
-                r->~Renderer();
-                MemoryManager::Instance().Deallocate(r, false);
-            }
+            delete r;
             ++uicount;
         }
     }
@@ -4706,80 +4676,14 @@ void LightParams::Interface3D_Renderer_LightParams_dtor()
 }   // namespace ns_Interface3D_Renderer_LightParams_dtor
 
 // @f4 0x140aeb9c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ShadowSceneNode_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
+template NiPointer<ShadowSceneNode>& NiPointer<ShadowSceneNode>::operator=(ShadowSceneNode*);
 
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
-}   // namespace ns_NiPointer_ShadowSceneNode_operator_assign
 
 // @f4 0x140aebae0  VC/functional:515
-namespace ns_std_Func_class_operator_call_Interface3D {
-// std::_Func_class<void, Interface3D::Renderer *>::operator()
-// src: PDB 1.10.155
-
-namespace Interface3D
-{
-// src: PDB 1.10.155
-class Renderer;
-} // namespace Interface3D
-
-// Type-erased target of a std::function<void(Interface3D::Renderer *)>.
-// The virtual slots follow std::_Func_base of this toolset: _Copy, _Move, _Do_call, _Target_type, _Delete_this.
-class RendererCallableBase
-{
-public:
-	virtual RendererCallableBase* Copy(void* where) = 0;
-	virtual RendererCallableBase* Move(void* where) = 0;
-	virtual void DoCall(Interface3D::Renderer*& renderer) = 0;
-	virtual const std::type_info& TargetType() const = 0;
-	virtual void DeleteThis(bool deallocate) = 0;
-};
-
-// std::function<void(Interface3D::Renderer *)>: inline storage for a small target, then the target itself.
-class std__Func_class
-{
-public:
-	void operator()(Interface3D::Renderer* renderer) const;
-
-	void* _Space[3];
-	RendererCallableBase* _Impl;
-};
-
-void std__Func_class::operator()(Interface3D::Renderer* renderer) const
-{
-	RendererCallableBase* const impl = _Impl;
-	if (impl == nullptr)
-		std::_Xbad_function_call();
-	impl->DoCall(renderer);
+namespace Interface3D {
+    class Renderer;
 }
-}   // namespace ns_std_Func_class_operator_call_Interface3D
+template void std::_Func_class<void,Interface3D::Renderer *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(Interface3D::Renderer *) const;
 
 // @f4 0x140aebb10
 namespace ns_Interface3D_Renderer_LightParams_scalar_deleting_dtor {
@@ -4830,7 +4734,7 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4845,7 +4749,7 @@ void* Interface3D_Renderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     Interface3D_Renderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4912,28 +4816,28 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->Type;
-	v2->u4 = aValue->fSpotFOV;
-	v2->u8 = aValue->LookAtPos_x;
-	v2->uc = aValue->LookAtPos_y;
-	v2->u10 = aValue->LookAtPos_z;
-	v2->p18 = aValue->spLookAtObject;
+	ploc->u0 = aValue->Type;
+	ploc->u4 = aValue->fSpotFOV;
+	ploc->u8 = aValue->LookAtPos_x;
+	ploc->uc = aValue->LookAtPos_y;
+	ploc->u10 = aValue->LookAtPos_z;
+	ploc->p18 = aValue->spLookAtObject;
 	NiAVObject* p182 = aValue->spLookAtObject;
 	if (p182)
 	{
 	_InterlockedIncrement(&p182->m_uiRefCount);
 	}
-	v2->p18 = p182;
-	v2->p20 = aValue->spLight;
+	ploc->p18 = p182;
+	ploc->p20 = aValue->spLight;
 	NiLight* p202 = aValue->spLight;
 	if (p202)
 	{
 	_InterlockedIncrement(&p202->m_uiRefCount);
 	}
-	v2->p20 = p202;
+	ploc->p20 = p202;
 	}
 	}
 	return iindex;

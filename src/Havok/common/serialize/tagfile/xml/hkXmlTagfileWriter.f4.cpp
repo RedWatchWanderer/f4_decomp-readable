@@ -24,17 +24,9 @@ namespace ns_hkXmlTagfileWriter_save {
 class hkTagfileWriter : public hkReferencedObject
 {
 public:
-    class AddDataObjectListener : public hkReferencedObject
-    {
-    };
+    class AddDataObjectListener;
 
-    struct Options
-    {
-        hkBool m_verbose;
-        hkBool m_exact;
-        hkBool m_writeSerializeIgnored;
-        hkArray<unsigned short, hkContainerHeapAllocator> m_truePredicates;
-    };
+    struct Options;
 
     virtual hkResult save(hkDataObject const& obj, hkStreamWriter* stream, AddDataObjectListener* userListener, Options const& options) = 0;
 };

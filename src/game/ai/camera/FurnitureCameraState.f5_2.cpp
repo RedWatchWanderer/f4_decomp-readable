@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "types/NiCamera.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1412461e0  game/ai/camera/FurnitureCameraState.cpp:101
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -461,10 +462,7 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
                     pparent->m_kLocal.m_Translate = NiPoint3_ZERO;
                 } else {
                     float fPercent = PlayerCamera::GetSingleton()->fCollisionDistPercent;
-                    if (fPercent > 1.0f)
-                        fPercent = 1.0f;
-                    else if (fPercent < 0.5f)
-                        fPercent = 0.5f;
+                    BSClamp(fPercent, 0.5f, 1.0f);
                     fPercent -= 1.0f;
                     NiPoint3 offset(ptargetBone->m_kLocal.m_Translate.x, ptargetBone->m_kLocal.m_Translate.y, 0.0f);
                     offset.x *= fPercent;

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSTEventSink.h"
@@ -1015,8 +1016,6 @@ namespace BSResource { namespace Archive2
         {
         }
         const BSResource::Archive2::ReaderStream& operator=(const BSResource::Archive2::ReaderStream&);
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-        static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
         virtual ~ReaderStream();
         virtual BSResource::ErrorCode DoOpen();
@@ -1582,8 +1581,6 @@ namespace BSResource {
                     reinterpret_cast<BSFixedString*>(kNameStorage)->~BSFixedString();
                 }
             }
-
-            static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
             uint8_t unk000[0x156];
             uint16_t usState;
@@ -3566,9 +3563,6 @@ struct Cursor : BSBTreeFile::IndexTree::Cursor {
   __forceinline Cursor(Directory2Root *apRoot)
       : uiOffset(0), E_NameID_uiDir(0), uiLimit(0x100000), pIndex(&apRoot->pager) {}
 
-  static void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
 };
 
 template <class T> struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {

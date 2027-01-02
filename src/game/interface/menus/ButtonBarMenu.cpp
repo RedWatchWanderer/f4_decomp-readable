@@ -12,7 +12,7 @@
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BSFixedStringCS.h"
 #include "types/UIMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
@@ -735,6 +735,12 @@ ButtonBarMenu::ButtonBarMenu()
 }   // namespace ns_ButtonBarMenu_ctor
 
 // @f4 0x140b05de0  game/interface/menus/ButtonBarMenu.cpp:89
+struct ButtonHintDataVector
+{
+    char pad0[0x18];
+    unsigned __int64 DataAux; // +0x18
+};
+
 uint64_t BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(uint64_t, uint32_t, float);
 uint64_t ButtonHintDataVector_SetSourceButtons(uint64_t, uint64_t);
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
@@ -759,7 +765,7 @@ void ButtonBarMenu_SetButtonHintData(uint64_t self, uint64_t arSourceButtonBar)
     localState1.value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     localState1.value3 = value10;
-    localState1.value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    localState1.value4 = reinterpret_cast<ButtonHintDataVector*>(value1)->DataAux;
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
     if ((static_cast<uint8_t>((value14 >> 6)) & 1) == 0) {
         const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x90);
@@ -1206,11 +1212,6 @@ public:
 
     virtual void Call(void* params);
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     Fn pFunc;       // 0x20
     T* pOwner;      // 0x30
 };
@@ -1295,7 +1296,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the hint into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_ButtonHintDataWithClone(ButtonHintDataWithClone* arOwner, HintFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(HintFunction), 0, false);
+    void* memory = operator new(sizeof(HintFunction));
     HintFunction* function = memory ? ConstructHintFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -1519,7 +1520,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* sou
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_36(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)

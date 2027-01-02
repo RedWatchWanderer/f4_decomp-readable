@@ -708,10 +708,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -757,11 +753,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
@@ -777,7 +768,7 @@ public:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1192,10 +1183,6 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
 }}}
 namespace Scaleform
 {
@@ -1300,12 +1287,6 @@ namespace Abc
         NS_PackageInternal
     };
     typedef SInt32 SInd;
-    class MiInd
-    {
-    };
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -1330,9 +1311,7 @@ namespace InstanceTraits
 class CheckResult
 {
 };
-struct ThunkInfo
-{
-};
+struct ThunkInfo;
 class Value
 {
 public:
@@ -1591,9 +1570,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-class MethodInfo : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
 class File;
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -1628,9 +1604,7 @@ namespace Instances { namespace fl
 {
     class XMLList;
 }}
-class Multiname
-{
-};
+class Multiname;
 class PropRef
 {
 };
@@ -2058,7 +2032,7 @@ namespace Scaleform
     public:
     };
 
-    class MemAddressStub {};
+    struct MemAddressStub;
     typedef MemAddressStub* MemAddress;
 
     struct ArrayDefaultPolicy

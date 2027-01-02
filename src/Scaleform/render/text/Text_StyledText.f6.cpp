@@ -9,12 +9,7 @@ namespace Scaleform {
 class MsgFormat
 {
 public:
-    class Sink
-    {
-    public:
-        int Type;
-        void* SinkData[2];
-    };
+    class Sink;
     MsgFormat(const Sink& r);
     virtual ~MsgFormat();
     void Parse(const char* fmt);
@@ -57,12 +52,7 @@ namespace Scaleform
     class MsgFormat
     {
     public:
-        class Sink
-        {
-        public:
-            int Type;
-            void* SinkData[2];
-        };
+        class Sink;
 
         MsgFormat(const Sink& r);
         virtual ~MsgFormat();
@@ -131,12 +121,7 @@ namespace Scaleform {
 class MsgFormat
 {
 public:
-    class Sink
-    {
-    public:
-        int Type;
-        void* SinkData[2];
-    };
+    class Sink;
     MsgFormat(const Sink& r);
     virtual ~MsgFormat();
     void Parse(const char* fmt);
@@ -172,12 +157,7 @@ namespace Scaleform {
 class MsgFormat
 {
 public:
-    class Sink
-    {
-    public:
-        int Type;
-        void* SinkData[2];
-    };
+    class Sink;
     MsgFormat(const Sink& r);
     virtual ~MsgFormat();
     void Parse(const char* fmt);

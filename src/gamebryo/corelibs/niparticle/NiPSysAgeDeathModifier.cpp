@@ -11,6 +11,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiPSysAgeDeathModifier.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c69ee0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:104
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
@@ -45,7 +46,7 @@ struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAgeDeathModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAgeDeathModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysAgeDeathModifier));
 	NiPSysAgeDeathModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -172,18 +173,7 @@ void NiPSysAgeDeathModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c6a0b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:167
-class OutputStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual uint64_t DoWrite(const void* data, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
+class OutputStream;
 
 class SaveContext {
 public:
@@ -447,7 +437,7 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,8 +1,9 @@
 #include <cstdint>
 #include <cstddef>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define _VARIADIC_MAX 10
 
+void __cdecl operator delete(void* p) throw();
 
 #include <functional>
 #include "f4_common.h"
@@ -13,11 +14,6 @@ namespace BSPlatform {
 enum BNetResult { BNET_SUCCESS = 0 };
 
 class BSBNetAccountInfo;
-class BSUserContent {
-public:
-    enum AbuseType { kAbuse_Default = 0 };
-    void Clear();
-};
 
 typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 } // namespace BSPlatform

@@ -59,6 +59,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406f2fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1213,12 +1214,6 @@ public:
 };
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -2163,10 +2158,7 @@ int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(BSTArray_SandBoxTarge
 
 // @f4 0x1406fbe20  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_b3b0934e {
-struct Element
-{
-    uint8_t unknown000[0x8];
-};
+struct Element;
 
 bool IsTargetRefAllowed(void* context, Element* element, uint32_t flags);
 
@@ -2840,7 +2832,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSandbox(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2858,7 +2850,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSandbox(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2874,7 +2866,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureSandboxParamTypes(void* a
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2891,7 +2883,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSandboxExecState(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2915,7 +2907,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSandbox_ScalarDeletingDes
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2938,7 +2930,7 @@ void* BGSProcedureSandbox::BGSProcedureSandbox_scalar_deleting_dtor(unsigned int
 {
 	this->BGSProcedureSandbox::~BGSProcedureSandbox();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2953,7 +2945,7 @@ void* BGSProcedureSandboxExecState_scalar_deleting_dtor(void* apArg1, int apArg2
     BGSProcedureSandboxExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2987,7 +2979,7 @@ SandboxFurnitureInfo* SandboxFurnitureInfo::SandboxFurnitureInfo_scalar_deleting
         delete current;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

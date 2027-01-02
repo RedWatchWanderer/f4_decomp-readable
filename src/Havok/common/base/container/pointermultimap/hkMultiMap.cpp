@@ -338,14 +338,14 @@ void hkMultiMap_clear_hkMultiMapOperations(layout::hkMultiMap_unsigned_int64_uns
   int64_t index;
 
   int value1 = self->m_hashMod + 1;
-  int64_t value3 = (int64_t)value1;
+  int64_t i = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      --value3;
+      --i;
       index += 0x10;
-    } while (value3 != 0);
+    } while (i != 0);
   }
   self->m_numElems &= 0x80000000;
 }
@@ -356,14 +356,14 @@ void hkMultiMap_clear_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_i
   int64_t index;
 
   int value1 = self->m_hashMod + 1;
-  int64_t value3 = (int64_t)value1;
+  int64_t i = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      --value3;
+      --i;
       index += 0x10;
-    } while (value3 != 0);
+    } while (i != 0);
   }
   self->m_numElems &= 0x80000000;
 }
@@ -807,13 +807,7 @@ class Dummy;
 
 
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
+class hkMemoryAllocator;
 
 namespace hkMath
 {
@@ -1419,11 +1413,7 @@ template<typename KEY, typename VAL, typename OPS, typename Allocator>
 class hkMultiMap
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     typedef class Dummy* Iterator;
 
@@ -1805,11 +1795,7 @@ template <typename KEY, typename VALUE, typename OPS, typename ALLOC>
 class hkMultiMap
 {
 public:
-    struct Pair
-    {
-        KEY m_key;
-        VALUE m_value;
-    };
+    struct Pair;
 
     void reserve(int numElements);
 

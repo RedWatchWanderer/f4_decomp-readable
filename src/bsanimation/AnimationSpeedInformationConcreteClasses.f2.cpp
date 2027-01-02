@@ -15,6 +15,7 @@
 #include "types/BSSpeedSampleStateData.h"
 #include "enums/AnimationSpeedInformationTypes.h"
 #include "types/IndividualClipAnimationSpeedContour.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -125,10 +126,7 @@ bool IndividualClipAnimationSpeedContour::GetOptimalSpeedsForDirectionImpl(float
     if (0.0f == movement.x && 0.0f == movement.y)
         return false;
     float angle = afDirectionC - movement.GetZAngleFromVector();
-    if (angle > 3.1415927f)
-        angle = fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
-    else if (!(angle >= -3.1415927f))
-        angle = fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
+    BSWrap(angle, -3.1415927f, 3.1415927f);
     const float magnitude = fabs(angle);
     if (!(magnitude >= fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformationConcreteClasses))
     {
@@ -696,15 +694,9 @@ bool CollectionAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(
 namespace ns_CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper {
 namespace AnimationSpeedInformationTypes
 {
-    struct RequestedSpeed
-    {
-        float fRequestedSpeed;
-    };
+    struct RequestedSpeed;
 
-    struct GraphSpeedInput
-    {
-        float fGraphSpeedInput;
-    };
+    struct GraphSpeedInput;
 
     enum class GraphSpeedInputResponse
     {
@@ -828,11 +820,7 @@ extern float fDirectionAngleDifferenceToUseBinForSC;
 bool DirectionCloseEnough(float* arElementInArray, float* arElementToAdd)
 {
     float fdirectionDiff = *arElementInArray - *arElementToAdd;
-    if (fdirectionDiff > 3.1415927f) {
-        fdirectionDiff = fmodf(fdirectionDiff - -3.1415927f, 6.2831855f) - 3.1415927f;
-    } else if (fdirectionDiff < -3.1415927f) {
-        fdirectionDiff = fmodf(fdirectionDiff - -3.1415927f, 6.2831855f) + 3.1415927f;
-    }
+    BSWrap(fdirectionDiff, -3.1415927f, 3.1415927f);
     return fDirectionAngleDifferenceToUseBinForSC > fabsf(fdirectionDiff);
 }
 

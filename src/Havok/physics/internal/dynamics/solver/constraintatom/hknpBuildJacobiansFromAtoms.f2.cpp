@@ -229,12 +229,6 @@ namespace ns_NpJacobianBuilder_buildJacobianFromCogWheelAtom {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 
-// src: Havok 2014.1.0 SDK, Physics/Constraint/Atom/hkpConstraintAtom.h
-struct hkpConstraintAtom
-{
-    hkUint16 m_type;
-};
-
 // src: Havok 2014.1.0 SDK, Physics/Constraint/Atom/hkpConstraintAtom.h (hkpCogWheelConstraintAtom)
 struct hkpCogWheelConstraintAtom : public hkpConstraintAtom
 {
@@ -870,7 +864,7 @@ struct hkp2AngJacobian {
 struct hkp1dMotorSolverInfo {
   float m_maxImpulsePerSubstep, m_minImpulsePerSubstep, m_velocity, m_tau, m_damping;
 };
-struct hkpJacobianSchema {};
+class hkpJacobianSchema;
 struct hkpJacobian1dAngularMotorSchema {
   hkp2AngJacobian m_jac;
   hkp1dMotorSolverInfo m_motorSolverInfo;

@@ -1,4 +1,7 @@
 // Functions of game/script/eventhandlers/BGSGameScriptLOSEventHandler in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +11,7 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSStringT.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
@@ -33,6 +37,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -381,7 +387,7 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 
         BSTArray_ConditionalRemove_lambda_2dc86873(pArray, &predicate, true);
         if (!bfound) {
-            LOSDirectEventData* pNew = (LOSDirectEventData*)MemoryManager::Instance().Allocate(0x40, 0, false);
+            LOSDirectEventData* pNew = (LOSDirectEventData*)operator new(0x40);
             LOSEventData* pEvent =
                 pNew != nullptr
                     ? GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(pNew, apObject, aViewer, aTarget, aeType, asSourceNode, asTargetNode)
@@ -839,12 +845,7 @@ bool LOSDirectEventData::Update(bool& arPerformedLOSCheck, const BSScript::IObje
 
 // @f4 0x141331d80  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:563
 namespace ns_GameScript_Internal_LOSDirectEventData_PreSave {
-// The save string table.  src: PC_PDB_2019
-class WritableStringTable
-{
-public:
-    void AddToStringTable(BSFixedString const& str);
-};
+class WritableStringTable;
 
 // The save/load interface.  src: PC_PDB_2019
 class IVMSaveLoadInterface
@@ -890,10 +891,7 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 // @f4 0x141331de0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:575
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
 
-struct WritableStringTable
-{
-    uint64_t spStringTable;
-};
+struct WritableStringTable;
 
 struct IVMSaveLoadInterface
 {
@@ -3025,66 +3023,22 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_dtor(void* object)
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_dtor
 
 // @f4 0x141334c70  VC/functional:516
-namespace ns_std_Func_class_dtor_Object_TESObjectREFR {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_Object_TESObjectREFR(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_dtor_Object_TESObjectREFR
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+class TESObjectREFR;
+template std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x141334cc0  VC/functional:637
-namespace ns_std_function_dtor_bool_TESObjectREFR {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_bool_TESObjectREFR();
-};
-
-void std_function::std_function_dtor_bool_TESObjectREFR()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_function_dtor_bool_TESObjectREFR
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+class TESObjectREFR;
+template std::function<void(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *)>::~function(void);
 
 // @f4 0x141334d20
 namespace ns_GameScript_Internal_LOSDirectEventData_dtor {
@@ -3133,26 +3087,14 @@ void GameScript_Internal_LOSEventData_dtor(LOSEventData* self)
 
 // @f4 0x141334dd0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_LOSEventData {
-struct LOSEventData
+struct LOSEventData : public BSIntrusiveRefCounted
 {
 	virtual ~LOSEventData();
-	long uiRefCount;
 };
-
-LOSEventData** BSTSmartPointer_operator_assign_LOSEventData(LOSEventData** apThis, LOSEventData* apRhs)
-{
-	LOSEventData* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_LOSEventData
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_LOSEventData::LOSEventData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_LOSEventData::LOSEventData, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_LOSEventData::LOSEventData*);
 
 // @f4 0x141334e10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler {
@@ -3182,38 +3124,13 @@ layout::BSTSmartPointer_Object* BSTSmartPointer_operator_assign_BGSGameScriptLOS
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler
 
 // @f4 0x141334f30  VC/functional:516
-namespace ns_std_Func_class_operator_call_Object_TESObjectREFR {
-namespace std
-{
-    // The standard bad-function-call handler.  src: CRT
-    __declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-
-// The stored callback object.  src: reasoned name
-struct Callback
-{
-    virtual void _Copy();  // 0x00
-    virtual void _Move();  // 0x08
-    virtual void _Do_call(int a2, unsigned char& a3, void*& a4, void*& a5);  // 0x10
-};
-
-// The owner.  src: reasoned name
-struct std__Func_class
-{
-    char pad000[0x18];
-    Callback* _Impl;  // 0x18
-};
-
-// Invokes the stored callback with the forwarded arguments.
-// src: reasoned name
-void std_Func_class_operator_call_Object_TESObjectREFR(std__Func_class* self, int _Vx0, unsigned char _Vx1, void* _Vx2, void* _Vx3)
-{
-    if (self->_Impl == NULL)
-        std::_Xbad_function_call();
-
-    self->_Impl->_Do_call(_Vx0, _Vx1, _Vx2, _Vx3);
-}
-}   // namespace ns_std_Func_class_operator_call_Object_TESObjectREFR
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+class TESObjectREFR;
+template void std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::operator()(const BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> &, bool, TESObjectREFR *, TESObjectREFR *) const;
 
 // @f4 0x141334f70
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_LOSEventData {
@@ -3241,7 +3158,7 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -3268,7 +3185,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3294,7 +3211,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3320,7 +3237,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3344,7 +3261,7 @@ NamedValue* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda
     BSScript_ICachedErrorMessage_dtor(object);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3370,7 +3287,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3396,7 +3313,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3420,7 +3337,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR(ui
     vftable = std_Func_base_vftable_Object_TESObjectREFR;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3483,7 +3400,7 @@ void* GameScript_Internal_LOSDetectionEventData_scalar_deleting_dtor(void* objec
 {
     GameScript_Internal_LOSEventData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3511,7 +3428,7 @@ void* GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor(LOSDirectEvent
     GameScript_Internal_LOSEventData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3529,7 +3446,7 @@ void* GameScript_Internal_LOSEventData_scalar_deleting_dtor(void* apArg1, int ap
     GameScript_Internal_LOSEventData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3574,7 +3491,7 @@ void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, i
     BSTSingletonSDMBase_pinstanceS_LOSEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4572,21 +4489,13 @@ void* std_Func_impl_Get_lambda_ec6ecb62(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_ec6ecb62
 
 // @f4 0x141336190  VC/functional:516
-namespace ns_std_Func_class_Local_Object_TESObjectREFR {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_Object_TESObjectREFR();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_Object_TESObjectREFR()
-{
-    return _Impl == this;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_Local_Object_TESObjectREFR
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+class TESObjectREFR;
+template bool std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1413361a0  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_5016f41b {
@@ -4699,37 +4608,13 @@ void* std_Func_impl_Target_type_lambda_ec6ecb62()
 }   // namespace ns_std_Func_impl_Target_type_lambda_ec6ecb62
 
 // @f4 0x1413362e0  VC/functional:516
-namespace ns_std_Func_class_Tidy_Object_TESObjectREFR {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_Object_TESObjectREFR(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_Tidy_Object_TESObjectREFR
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+class TESObjectREFR;
+template void std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x141336310  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_5016f41b {

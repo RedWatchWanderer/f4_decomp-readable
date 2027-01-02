@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -283,20 +283,9 @@ void FlashExplosiveIndicators::FlashExplosiveIndicators_ProcessActiveExplosives(
 // @f4 0x140b35210  game/interface/menus/HUDFlashObjects.cpp:262
 namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_OnExplosiveIndicatorActive {
 namespace Scaleform {
-namespace GFx {
-class Value {
-public:
-  void *pObjectInterface;
-  unsigned Type;
-  void *mValue;
-  unsigned __int64 DataAux;
-};
-} // namespace GFx
+ // namespace GFx
 } // namespace Scaleform
 
-class BSGFxObject : public Scaleform::GFx::Value {
-  char handler[24];
-};
 class BSGFxDisplayObjectScopedUpdate {
   __declspec(align(16)) char displayInfo[464];
 
@@ -759,15 +748,7 @@ namespace ns_BSGFxDisplayObject_AddChild_FlashExplosiveIndicators {
 class BSGFxDisplayObject
 {
 public:
-    struct DisplayObjectInit
-    {
-        char initDisplayInfo[224];       // 0x00
-        char symbolName[8];          // 0xe0
-        char instanceName[8];        // 0xe8
-        int depth;                   // 0xf0
-        char m_pad0f8[0x10];            // 0xf8
-        char m_kInitArgs[8];            // 0x108
-    };
+    struct DisplayObjectInit;
 };
 
 namespace FlashExplosiveIndicators
@@ -796,11 +777,7 @@ BSGFxDisplayObject_AddChild_FlashExplosiveIndicators(BSGFxDisplayObject* pThis, 
               BSGFxDisplayObject::DisplayObjectInit const& arInit)
 {
     FlashExplosiveIndicators::SingleExplosiveIndicator* pChild;
-    void* pMemory = MemoryManager::Instance().Allocate(sizeof(FlashExplosiveIndicators::SingleExplosiveIndicator), 0, false);
-    if (pMemory != NULL)
-        pChild = new (pMemory) FlashExplosiveIndicators::SingleExplosiveIndicator(*pThis, arInit);
-    else
-        pChild = NULL;
+    pChild = new FlashExplosiveIndicators::SingleExplosiveIndicator(*pThis, arInit);
 
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(&arArray.m_kAllocator);
     const unsigned int uiIndex = arArray.m_kBase.AddUninitialized(kFunctor, arArray.m_kAllocator.capacity, 8);
@@ -1324,7 +1301,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ConditionBoyEvent>* object, unsigned
 {
     object->BSTEventSink<ConditionBoyEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1340,7 +1317,7 @@ void* DeleteBSTFunctionOfFlashHitIndicator(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_FlashHitIndicator_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1383,7 +1360,7 @@ void* BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor(BSTValueEventSink
     apArg1->m0 = BSTEventSink_ConditionBoyEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1404,7 +1381,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicato
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1425,7 +1402,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators(st
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1452,7 +1429,7 @@ FlashDirectionalHitIndicators* FlashDirectionalHitIndicators_scalar_deleting_dto
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1479,7 +1456,7 @@ FlashExplosiveIndicators* FlashExplosiveIndicators_scalar_deleting_dtor(FlashExp
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1497,7 +1474,7 @@ void* ScalarDeletingDestructor(FlashHitIndicator* object, unsigned int flags)
 {
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1516,10 +1493,6 @@ public:
 class FlashLocationText : public UIElement_HUDComponentBase_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* FlashLocationText_scalar_deleting_dtor(uint32_t flags);
 
@@ -1547,7 +1520,7 @@ void* ScalarDeletingDestructor(FlashStealth* object, unsigned int flags)
 {
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1565,7 +1538,7 @@ void* ScalarDeletingDestructor(FlashVaultBoyCondition* object, unsigned int flag
 {
     FlashVaultBoyCondition_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1587,7 +1560,7 @@ SingleDirectionalHitIndicator* FlashDirectionalHitIndicators_SingleDirectionalHi
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1606,7 +1579,7 @@ extern "C" void* FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleti
     BSGFxDisplayObject_dtor(self + 0xB0);
     BSGFxShaderFXTarget_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

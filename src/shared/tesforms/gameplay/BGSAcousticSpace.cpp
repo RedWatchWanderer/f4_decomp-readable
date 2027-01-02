@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
@@ -254,32 +254,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class BGSSoundDescriptorForm;
 class TESRegion;
@@ -721,7 +695,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteFormFactory_BGSAcousticSpace_
 {
     object->ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -752,7 +726,7 @@ ConcreteFormFactory<BGSAcousticSpace, 19>* ConcreteObjectFormFactory_BGSAcoustic
 {
     object->ConcreteFormFactory<BGSAcousticSpace, 19>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -777,7 +751,7 @@ void* BGSAcousticSpace::BGSAcousticSpace_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSAcousticSpace::~BGSAcousticSpace();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -831,7 +805,7 @@ public:
 template <>
 BGSAcousticSpace* ConcreteFormFactory<BGSAcousticSpace, 0x13>::DoCreate()
 {
-    BGSAcousticSpace* form = static_cast<BGSAcousticSpace*>(MemoryManager::Instance().Allocate(0x88, 0, false));
+    BGSAcousticSpace* form = static_cast<BGSAcousticSpace*>(operator new(0x88));
     if (form)
     {
         form->TESBoundObject_ctor();

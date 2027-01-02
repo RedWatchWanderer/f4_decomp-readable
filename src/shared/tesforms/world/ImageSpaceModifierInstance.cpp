@@ -10,6 +10,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "NiBound.h"
@@ -631,6 +632,12 @@ void ImageSpaceModifierInstanceForm_SetPreviousCrossFadeFromSaveGame(void* objec
 
 // @f4 0x140396f60  shared/tesforms/world/ImageSpaceModifierInstance.cpp:282
 namespace ns_ImageSpaceModifierInstanceForm_TriggerCrossFade {
+struct ImageSpaceModifierInstanceForm
+{
+    char pad0[0x24];
+    unsigned int uiFlags; // +0x24
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -667,7 +674,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
     if (oldCurrentCrossFadeInstance != 0) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = oldCurrentCrossFadeInstance;
         *(int*)(oldCurrentCrossFadeInstance + 0x24) &= -3;
-        *(int*)(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance + 0x24) |= 4;
+        reinterpret_cast<ImageSpaceModifierInstanceForm*>(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->uiFlags |= 4;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }
@@ -960,9 +967,6 @@ namespace ns_ImageSpaceModifierInstanceDOF_Trigger {
 extern __declspec(thread) unsigned etMemContextS;
 
 struct HeapAllocated {
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct NiObject;
 void NiObject_ctor(NiObject *) throw();
@@ -1444,39 +1448,9 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
 }   // namespace ns_ImageSpaceModifierInstance_dtor
 
 // @f4 0x140398250  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ImageSpaceModifierInstance>&
+    NiPointer<ImageSpaceModifierInstance>::operator=(ImageSpaceModifierInstance*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1403982d0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:146
 namespace ns_ImageSpaceModifierFinder_operator_call {
@@ -1510,7 +1484,7 @@ void* ImageSpaceModifierInstance_scalar_deleting_dtor(void* object, uint32_t fla
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1526,7 +1500,7 @@ void* ImageSpaceModifierInstanceDOF_scalar_deleting_dtor(void* object, uint32_t 
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1550,7 +1524,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::ImageSpaceModifi
 {
     ImageSpaceModifierInstanceForm_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1566,7 +1540,7 @@ void* ImageSpaceModifierInstanceRB_scalar_deleting_dtor(void* object, uint32_t f
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1587,7 +1561,7 @@ void* ImageSpaceModifierInstanceTemp_scalar_deleting_dtor(void* object, uint32_t
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1649,7 +1623,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(BSSimpleList_NiPo
             }
             else
             {
-                void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance), 0, false);
+                void* storage = operator new(sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance));
                 pkCur->m_pkNext = storage ? new (storage) BSSimpleList_NiPointer_ImageSpaceModifierInstance(item) : 0;
             }
         }
@@ -1781,7 +1755,6 @@ class BSSimpleList
 public:
 	~BSSimpleList();
 	void Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<T>*, void*), void* apArg);
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	T m_item;
 	BSSimpleList<T>* m_pkNext;

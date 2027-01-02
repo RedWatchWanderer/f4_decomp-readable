@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
@@ -209,7 +209,7 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 // @f4 0x141c1de10  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
 namespace ns_NiFloatInterpolator_CreateObject {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -346,14 +346,7 @@ bool NiFloatInterpolator_IsFloatValueSupported()
 }
 
 // @f4 0x141c1e040  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:157
-class RefCountedObject
-{
-public:
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    int32_t m_uiRefCount;
-};
+class RefCountedObject : public NiRefObject {};
 
 class FloatHolder_141c1e040
 {
@@ -362,18 +355,12 @@ public:
     uint64_t field08;
     uint64_t unk10;
     float m_fFloatValue;
-    RefCountedObject* m_spFloatData;
+    NiPointer<RefCountedObject> m_spFloatData;
 };
 
 void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float fPoseValue)
 {
-    RefCountedObject* object = self->m_spFloatData;
-    if (object)
-    {
-        self->m_spFloatData = 0;
-        if (_InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
-            object->DeleteThis();
-    }
+    self->m_spFloatData = 0;
     self->m_fFloatValue = fPoseValue;
 }
 
@@ -665,39 +652,8 @@ void NiFloatInterpolator_dtor(NiFloatInterpolator* apThis)
 }   // namespace ns_NiFloatInterpolator_dtor
 
 // @f4 0x141c1e360  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiFloatData>& NiPointer<NiFloatData>::operator=(NiFloatData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c1e3b0
 namespace ns_NiFloatInterpolator_scalar_deleting_dtor {
@@ -733,7 +689,7 @@ void* ScalarDeletingDestructor(NiFloatInterpolator* object, unsigned int flags)
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -764,37 +720,19 @@ int NiInterpolator_IsNiBoolInterpolator()
 
 // @f4 0x141c1e4a0  gamebryo/corelibs/nianimation/NiFloatInterpolator.inl:22
 namespace ns_NiFloatInterpolator_SetFloatData {
-extern "C" long _InterlockedIncrement(long* addend);
-extern "C" long _InterlockedDecrement(long* addend);
 
-struct NiFloatData
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct NiFloatData : public NiRefObject {};
 
 struct NiFloatInterpolator
 {
     uint8_t unknown000[0x20];
-    NiFloatData* m_spFloatData;
+    NiPointer<NiFloatData> m_spFloatData;
     void SetFloatData(NiFloatData* object);
 };
 
 void NiFloatInterpolator::SetFloatData(NiFloatData* pkFloatData)
 {
-    NiFloatData* oldObject = m_spFloatData;
-    if (oldObject != pkFloatData)
-    {
-        if (pkFloatData != NULL)
-            _InterlockedIncrement(&pkFloatData->m_uiRefCount);
-        m_spFloatData = pkFloatData;
-        if (oldObject != NULL)
-        {
-            if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-                oldObject->DeleteThis();
-        }
-    }
+    m_spFloatData = pkFloatData;
 }
 }   // namespace ns_NiFloatInterpolator_SetFloatData
 

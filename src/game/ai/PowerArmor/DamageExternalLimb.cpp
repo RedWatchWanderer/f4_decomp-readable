@@ -98,12 +98,6 @@ public:
     int eAVType;
 };
 
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM
-{
-};
-}
 
 class BGSBodyPart
 {

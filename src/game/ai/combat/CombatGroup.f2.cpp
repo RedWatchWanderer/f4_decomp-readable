@@ -20,6 +20,7 @@
 #include "shared/CombatMember.h"
 #include "shared/CombatState.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -33,6 +34,7 @@
 #include "enums/BSContainer.h"
 #include "enums/PROCESS_TYPE.h"
 #include "layout/CombatTarget.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141024ba0  game/ai/combat/CombatGroup.cpp:446
 namespace ns_CombatSearchLocation_GetModifiedScore {
@@ -64,8 +66,7 @@ float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* arMember
         base = -1.0f;
     float d = BGSWorldLocation_GetDistanceSquared(arMemberWorldLoc, this);
     float m = fCombatSearchLocationScoreMaxRadius_uValue_str * fCombatSearchLocationScoreMaxRadius_uValue_str;
-    if (d >= m)
-        d = m;
+    d = BSMIN(d, m);
     return base - d / (fCombatSearchLocationScoreRadius_uValue_str * fCombatSearchLocationScoreRadius_uValue_str);
 }
 }   // namespace ns_CombatSearchLocation_GetModifiedScore
@@ -1073,7 +1074,7 @@ BSPathingAvoidNodeArray *CombatGroup::CreateFlankingAvoidNodeArray(
     fRadius = sqrtf(fboundingSphereRadiusSquared);
   BSPathingAvoidNodeArray *result = apExistingAvoidNodeArray;
   if (!result) {
-    void *storage = MemoryManager::Instance().Allocate(32, 0, false);
+    void *storage = operator new(32);
     result = new (storage) BSPathingAvoidNodeArray;
   }
   result->push_back(BSPathingAvoidNode(center, fRadius, fMovementTargetAvoidCost_uValue_str * 4.0f));

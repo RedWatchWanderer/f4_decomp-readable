@@ -39,12 +39,6 @@ struct hknpShapeInstanceIdDiscriminant;
 typedef hkHandle<hkInt16, 0x7fff, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
 
 // src: PDB 1.10.155 (class and members)
-struct hknpCollisionQueryType
-{
-    enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
-};
-
-// src: PDB 1.10.155 (class and members)
 struct hknpCollisionDispatchType
 {
     enum Enum { NONE, CONVEX, COMPOSITE, DISTANCE_FIELD, USER };
@@ -60,46 +54,11 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-// src: PDB 1.10.155 (class and members)
-class hknpShapeKeyPath
-{
-public:
-    hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
-
-    hknpShapeKey getKey() const { return m_key; }
-
-    hknpShapeKey m_key;
-    int m_size;
-};
-
-// src: PDB 1.10.155 (class and members)
-struct hknpShapeQueryInfo
-{
-    hknpShapeQueryInfo() {}
-
-    hkPadSpu<const hknpBody*> m_body;
-    hkPadSpu<const hknpShape*> m_rootShape;
-    hkPadSpu<const hknpShape*> m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    hkPadSpu<const hkTransformf*> m_shapeToWorld;
-    hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-    hkPadSpu<float> m_shapeConvexRadius;
-    hkPadSpu<hkUint32> m_shapeIsScaled;
-    hkPadSpu<hkUint32> m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-};
+struct hknpShapeQueryInfo;
 
 // src: PDB 1.10.155 (class and members)
 class hknpShapeTagCodec;
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    unsigned int m_externallyAllocatedTriangles;
-};
+struct hknpCollisionQueryContext;
 
 // src: PDB 1.10.155 (class and members)
 struct hknpCollisionQuery
@@ -109,28 +68,18 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-// src: PDB 1.10.155 (class and members)
-struct hknpAabbQuery : public hknpCollisionQuery
-{
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 // src: PDB 1.10.155 (class and members)
 class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
-    struct MassConfig
-    {
-    };
+    struct MassConfig;
 
-    struct BuildSurfaceGeometryConfig
-    {
-    };
+    struct BuildSurfaceGeometryConfig;
 
-    struct SdfQuery
-    {
-    };
+    struct SdfQuery;
 
     struct SdfContactPoint
     {
@@ -560,13 +509,6 @@ public:
     __m128 m_quad;
 
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
-};
-
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
 };
 
 class hkAabb {
@@ -1038,13 +980,6 @@ public:
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
 };
 
-class hkSimdFloat32 {
-public:
-    __m128 m_real;
-
-    __forceinline void operator=(const hkSimdFloat32& o) { m_real = o.m_real; }
-};
-
 class hkAabb {
 public:
     hkVector4f m_min;
@@ -1475,12 +1410,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUint64> m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_size;
-};
-
 class hkRefCountedProperties;
 class hknpShape
 {
@@ -1757,14 +1686,7 @@ inline HeapAllocator& containerAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-};
+struct Element;
 
 struct hkAabb {
     __m128 m_min;
@@ -2194,12 +2116,6 @@ struct hknpQueryFilterData
     hknpMaterialId m_materialId;
     hkPadSpu<unsigned int> m_collisionFilterInfo;
     hkPadSpu<hkUint64> m_userData;
-};
-
-struct hknpShapeKeyPath
-{
-    hkUint32 m_key;
-    int m_size;
 };
 
 class hknpShape
@@ -3189,7 +3105,6 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
-struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -3464,7 +3379,6 @@ void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::UnaryTrampoline<hkc
 
 // @f4 0x141563da0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:1263
 namespace ns_hknpCompoundShapeInternals_queryAabbImpl_1_hkArray {
-class hknpCollisionQueryCollector {};
 
 namespace hkcdStaticTree {
     class DynamicStorage6 {};
@@ -3762,7 +3676,6 @@ void hknpCompoundShapeInternals_queryAabbImpl_1_hknpCollisionQueryCollector(
 
 // @f4 0x141564160  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:1263
 namespace ns_hknpCompoundShapeInternals_queryAabbImpl_hkArray_uint {
-class hknpCollisionQueryCollector {};
 
 namespace hkcdStaticTree {
     class DynamicStorage6 {};
@@ -5761,7 +5674,6 @@ public:
 
 // src: PC_PDB_2019 (hknpshapetype.h)
 struct hknpCollisionDispatchType { enum Enum {}; };
-struct hknpShapeType { enum Enum {}; };
 struct hknpCollisionQueryType { enum Enum { CAST_RAY = 1 }; };
 
 // src: PC_PDB_2019 (hknpshape.h:45, size 0x30)
@@ -6992,7 +6904,6 @@ public:
     virtual void bufFree(void* p, int numBytes);
 };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
 class hkMemoryRouter {
 public:
     static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(imp_TlsGetValue(hkMemoryRouter_s_memoryRouter)); }

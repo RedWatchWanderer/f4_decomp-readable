@@ -28,6 +28,7 @@
 #include "types/TESBoundObject.h"
 #include "layout/BGSObjectInstance.h"
 #include "layout/EquippedItem.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1404c6dc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5035
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -1227,42 +1228,6 @@ bool Cmd_IsRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 
 // @f4 0x1404cf050  shared/tesforms/gameplay/TESConditionFunctions.cpp:5428
 namespace ns_Script_IsSprintingConditionFunction {
-// stand-in: ActorState (the movement state of an actor)
-class ActorState {
-public:
-    virtual void vf000();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual void DoGetLookingHeight();
-    virtual void DoGetPathingRadius();
-    virtual void DoMakeDefaultMovementParameters();
-    virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain();
-    virtual void DoGetCharacterState();
-    virtual void DoGetUseVelocityObstacles();
-    virtual void DoGetCollisionFilter();
-    virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest();
-    virtual void DoGetFaceTargetSource();
-    virtual void DoGetFaceTargetAllowRoll();
-    virtual void DoShouldDecelerateToStop();
-    virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation();
-    virtual bool DoGetSprinting();               // f8 whether the actor is sprinting
-};
 
 class Actor;
 
@@ -1909,12 +1874,6 @@ bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& arData, void* ap
 
 // @f4 0x1404d0a90  shared/tesforms/gameplay/TESConditionFunctions.cpp:6677
 namespace ns_Script_IsCarryableConditionFunction {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -2672,10 +2631,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 			value = 0.0f;
 			goto store;
 		}
-		if (value > 360.0f)
-			value = fmodf(value, 360.0f);
-		else if (value < 0.0f)
-			value = fmodf(value, 360.0f) + 360.0f;
+		BSWrap(value, 0.0f, 360.0f);
 	store:
 		*afReturnValue = value;
 		if (Script_m_bSystemOutput)
@@ -2820,10 +2776,7 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionCheckParams *arData,
           degrees = 0.0f;
           break;
         }
-        if (degrees > 360.0f)
-          degrees = fmodf(degrees, 360.0f);
-        else if (degrees < 0.0f)
-          degrees = fmodf(degrees, 360.0f) + 360.0f;
+        BSWrap(degrees, 0.0f, 360.0f);
         afReturnValue = degrees;
         if (Script_m_bSystemOutput)
           ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
@@ -2884,10 +2837,7 @@ bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1,
         if (pactor) {
             if (pactor->m_currentProcess) {
                 float freturnValue = pactor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
-                if (freturnValue > 360.0f)
-                    freturnValue = fmodf(freturnValue, 360.0f);
-                else if (freturnValue < 0)
-                    freturnValue = fmodf(freturnValue, 360.0f) + 360.0f;
+                BSWrap(freturnValue, 0, 360.0f);
                 afReturnValue = freturnValue;
                 if (Script_m_bSystemOutput)
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection >> %0.2f", freturnValue);

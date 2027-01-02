@@ -60,6 +60,7 @@
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hkcdRayQueryFlags.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d72ae0  game/ai/Actor.cpp:17934
 namespace ns_Actor_IsOnMovingObject {
@@ -959,7 +960,7 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   if (BSTSingletonSDMBase_pinstanceS_VATS->mode) {
     float minimum = location.z + fVATSSmartCameraCheckHeightMin_uValue_str;
     float raised = fromPos.z + fVATSSmartCameraCheckHeightOffset_uValue_str;
-    fromPos.z = raised > minimum ? raised : minimum;
+    fromPos.z = BSMAX(raised, minimum);
   } else
     fromPos.z += fDialogueSmartCameraCheckHeightOffset_uValue_str;
   NiPoint3A direction;
@@ -2287,7 +2288,6 @@ public:
 
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 
 class TESObjectCELL;

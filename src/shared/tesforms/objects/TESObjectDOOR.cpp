@@ -31,7 +31,7 @@
 #include "NiAVObject.h"
 #include "Actor.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -77,6 +77,8 @@
 #include "layout/TESObjectCELL.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct AutoLoadDoorRolloverEvent;
@@ -1914,8 +1916,7 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR *apDoor1,
     return;
   float distance = fRandomDoorDistance_uValue_str;
   float automatic = fAutoDoorActivateDistance_uValue_str + 100.0f;
-  if (distance > automatic)
-    automatic = distance;
+  automatic = BSMAX(distance, automatic);
   float f180 = DEG_TO_RAD_TESObjectDOOR * 180.0f;
 
   ptel1->hLinkedDoor = apDoor2->GetHandle();
@@ -3184,7 +3185,7 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -3204,7 +3205,7 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -4544,7 +4545,7 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteFormFactory_TESObjectDOOR_32_sca
 {
     object->ConcreteFormFactory<TESObjectDOOR, 32>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4575,7 +4576,7 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteObjectFormFactory_TESObjectDOOR_
 {
     object->ConcreteFormFactory<TESObjectDOOR, 32>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4594,7 +4595,7 @@ void* DeleteEventSourceOfAutoLoadDoorRolloverEvent(void* object, uint32_t flags)
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4612,7 +4613,7 @@ void* DeleteEventSourceOfClearQuickContainerEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4629,7 +4630,7 @@ void* AutoDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4645,7 +4646,7 @@ void* AutoLoadDoorRolloverData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4662,7 +4663,7 @@ void* IFadeDoneCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4680,7 +4681,7 @@ void* NormalDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4697,7 +4698,7 @@ void* TESObjectDOOR_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectDOOR_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4779,7 +4780,7 @@ TESObjectDOOR* ConcreteFormFactory<TESObjectDOOR, static_cast<ENUM_FORM_ID>(32)>
     const int initialized = 2;
 
     const size_t formSize = 0x150;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectDOOR_ctor(storage);
     }
@@ -5121,7 +5122,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5129,10 +5129,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::Pr
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent
@@ -5181,7 +5178,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ClearQuickContainerEvent >* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5189,10 +5185,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent) {
-        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent

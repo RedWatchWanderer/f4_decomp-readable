@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/BGSSaveLoadFileEntry.h"
 #include "shared/BSSystemFile.h"
 #include "types/BGSSaveLoadFile.h"
@@ -39,7 +40,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
     holder->unk110 = 0;
     holder->flag = 0;
     if (!pSaveLoadManager->disabled) {
-        void* memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+        void* memory = operator new(0x1b0);
         holder->pFile = memory ? BSFile_ctor_char(memory, apFileName, abWrite != 0, aiBufferSize, false) : 0;
     }
     return holder;
@@ -73,14 +74,7 @@ struct BSFileVtbl {
     __int64(__fastcall* DoWrite)(void* apFile, const void* apBuffer, unsigned __int64 aiBytes);
 };
 
-struct BSFile {
-    BSFileVtbl* vtable;             // 0x00
-    __int64 m_uiAbsoluteCurrentPos; // 0x08
-
-    __int64 DoWrite(const void* apBuffer, unsigned __int64 aiBytes) {
-        return vtable->DoWrite(this, apBuffer, aiBytes);
-    }
-};
+class BSFile;
 
 // src: PDB 1.10.155
 struct BGSSaveLoadFile {
@@ -181,7 +175,7 @@ class BSFile;
 struct Type
 {
 	char pad00[0x3c];
-	unsigned char u3c;
+	unsigned char bSimulatedMode;
 };
 
 struct BGSSaveLoadFile
@@ -212,7 +206,7 @@ extern unsigned int NiFile_ms_iSeekSet;
 
 void BGSSaveLoadFile::SeekSet(int aiPosition)
 {
-	if (pSaveLoadManager->u3c)
+	if (pSaveLoadManager->bSimulatedMode)
 	{
 	iSimulatedFilePosition = (unsigned int)aiPosition;
 	return;
@@ -230,7 +224,7 @@ class BSFile;
 struct Type
 {
 	char pad00[0x3c];
-	unsigned char u3c;
+	unsigned char bSimulatedMode;
 };
 
 struct BGSSaveLoadFile
@@ -260,7 +254,7 @@ extern unsigned int NiFile_ms_iSeekCur;
 
 void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 {
-	if (pSaveLoadManager->u3c)
+	if (pSaveLoadManager->bSimulatedMode)
 	{
 	iSimulatedFilePosition += (unsigned int)aiPosition;
 	return;
@@ -780,7 +774,7 @@ extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
 extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t a = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x44);
+    uint32_t a = reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self)->iScreenshotWidth;
     BGSSaveLoadFileEntry_LoadData(self);
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x48);
     return (a * b) << 2;
@@ -930,13 +924,13 @@ extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEnt
     char* ptr = static_cast<char*>(self->pFileName);
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, ptr)) {
         void* rbx = self->pLocation;
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         int64_t len = -1;
         char* rax = static_cast<char*>(self->pFileName);
         do {
             ++len;
         } while (rax[len] != 0);
-        void* mem = MemoryManager::Instance().Allocate((uint64_t)(len + 1), 0, false);
+        void* mem = operator new[]((uint64_t)(len + 1));
         self->pLocation = mem;
         strcpy_s(static_cast<char*>(mem), (size_t)(len + 1), static_cast<const char*>(self->pFileName));
     }

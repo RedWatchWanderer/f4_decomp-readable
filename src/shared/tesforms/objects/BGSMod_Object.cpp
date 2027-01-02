@@ -36,6 +36,7 @@
 #include "shared/TraversalNode.h"
 #include "ENUM_FORM_ID.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSLocalizedString.h"
 #include "BSExtraData.h"
 #include "NiObjectNET.h"
@@ -70,6 +71,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "fields/TESObjectMISC.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -583,7 +585,7 @@ extern "C" void BGSMod_Attachment_Mod_dtor(Mod* self)
     self->vtbl48 = &BGSMod_Attachment_Mod_vftable_BGSModelMaterialSwap;
     BGSMod_Attachment_Mod_ClearData(self);
     void* rsi = self->FilterKeywords_pArray;
-    MemoryManager::Instance().Deallocate(rsi, false);
+    operator delete[](rsi);
     self->FilterKeywords_pArray = nullptr;
     self->FilterKeywords_uiSize = 0;
     BGSAttachParentArray_dtor(&self->unk98);
@@ -1264,24 +1266,6 @@ struct TESDescription : BaseFormComponent
     char pad08[0x10];
 };
 
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;             // 08
-    void* pTexturesA;                 // 10
-    void* pMaterialsA;                // 18
-    void* pAddonsA;                   // 20
-    unsigned char uiNumTextures;      // 28
-    unsigned char uiNumTexturesSRGB;  // 29
-    unsigned char uiNumAddons;        // 2A
-    unsigned char NumMaterials;       // 2B
-    unsigned char cFlags;             // 2C
-
-    virtual const char* GetModel() const;        // 07
-    virtual void SetModel(const char* a_model);  // 08
-    virtual void* GetAsModelMaterialSwap();      // 09
-};
-
-
 template <unsigned int N>
 struct FixedLengthMemoryManagementPol
 {
@@ -1360,24 +1344,6 @@ namespace ns_BGSMod_Attachment_Mod_GetFirstPersonModel {
 struct TESFullName : BaseFormComponent
 {
     char pad08[0x08];
-};
-
-
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;             // 08
-    void* pTexturesA;                 // 10
-    void* pMaterialsA;                // 18
-    void* pAddonsA;                   // 20
-    unsigned char uiNumTextures;      // 28
-    unsigned char uiNumTexturesSRGB;  // 29
-    unsigned char uiNumAddons;        // 2A
-    unsigned char NumMaterials;       // 2B
-    unsigned char cFlags;             // 2C
-
-    virtual const char* GetModel() const;        // 07
-    virtual void SetModel(const char* a_model);  // 08
-    virtual void* GetAsModelMaterialSwap();      // 09
 };
 
 
@@ -1481,7 +1447,7 @@ namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiD
 template <int N> struct BGSTypedKeywordValue { unsigned short usIndex; };
 template <int N> struct BGSTypedKeywordValueArray
 {
-    static void Free(void* apData) { MemoryManager::Instance().Deallocate(apData, false); }
+    static void Free(void* apData) { operator delete[](apData); }
     void Clear()
     {
         Free(pArray);
@@ -2768,7 +2734,7 @@ void* BGSMod_Attachment_Mod_AddModAssociationArray(const void* apThis)
     void* existing = BGSMod_Attachment_Mod_GetModAssociationArray(apThis);
     if (existing)
         return existing;
-    void* p = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* p = operator new(0x10);
     void* pretarray;
     if (p)
     {
@@ -3013,14 +2979,14 @@ uint64_t BGSMod_Attachment_Mod_Attach3D_NiNode(uint64_t, uint64_t, uint64_t, uin
 bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObject)
 
 {
-  uint32_t niNode;
+  uint32_t attachResult;
   int64_t ppotParent;
 
   if (apObject != nullptr) {
     ppotParent = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
-      niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
-      *(uint32_t *)self[1] = niNode;
+      attachResult = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
+      *(uint32_t *)self[1] = attachResult;
     }
   }
   return *(int *)self[1] == 0;
@@ -3226,7 +3192,7 @@ uint32_t ModChanceEvaluator::BGSMod_Object_lambda_92c7de05_operator_call(BGSKeyw
                 }
                 else
                 {
-                    *uichance = (*uichance > auiChance) ? *uichance : auiChance;
+                    *uichance = BSMAX(*uichance, auiChance);
                 }
             }
             else if (*apParentMod != nullptr && (*apParentMod)->keywords.HasKeyword(apKey))
@@ -3238,7 +3204,7 @@ uint32_t ModChanceEvaluator::BGSMod_Object_lambda_92c7de05_operator_call(BGSKeyw
                 }
                 else
                 {
-                    *uichance = (*uichance > remaining) ? *uichance : remaining;
+                    *uichance = BSMAX(*uichance, remaining);
                 }
             }
         }
@@ -4523,7 +4489,7 @@ struct BGSTypedKeywordValueArray_4
 
 inline void FreeStorage(void* storage)
 {
-    MemoryManager::Instance().Deallocate(storage, false);
+    operator delete[](storage);
 }
 
 void BGSTypedKeywordValueArray_4_dtor(BGSTypedKeywordValueArray_4* array)
@@ -4545,7 +4511,7 @@ struct BGSTypedKeywordValueArray_5
 void BGSTypedKeywordValueArray_5_dtor(BGSTypedKeywordValueArray_5* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -4734,7 +4700,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4760,7 +4726,7 @@ BSTScatterTableEntry_BGSMod_Attachment_Mod_ptr_TESObjectMISC_ptr* BSTScatterTabl
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4784,7 +4750,7 @@ BGSModAttachmentModFormFactory* BGSModAttachmentModFormFactory_DeletingDestructo
     IFormFactory_UnregisterFormFactory(0x90);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -4812,7 +4778,7 @@ void *ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMod(void *thisPtr, int s
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -4829,7 +4795,7 @@ void* BGSMod_Attachment_Mod_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMod_Attachment_Mod_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4864,7 +4830,7 @@ struct BGSTypedKeywordValueArray_4
 void BGSTypedKeywordValueArray_4_Clear(BGSTypedKeywordValueArray_4* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -4881,7 +4847,7 @@ struct BGSTypedKeywordValueArray_5
 void BGSTypedKeywordValueArray_5_Clear(BGSTypedKeywordValueArray_5* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -4914,7 +4880,7 @@ BGSMod::Attachment::Mod* ConcreteFormFactory<BGSMod::Attachment::Mod, static_cas
     const int initialized = 2;
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSMod_Attachment_Mod_ctor_BGSMod_Object(storage);
     }

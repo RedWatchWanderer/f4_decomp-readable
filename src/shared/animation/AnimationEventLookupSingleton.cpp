@@ -35,6 +35,8 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct AnimationDataCleanupEvent;
@@ -1963,7 +1965,7 @@ typedef unsigned int uint32_t;
 
 inline void FreeMemory(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    ourFree(block);
 }
 
 // BSTScatterTable's bookkeeping (field names after CommonLibF4); a private stand-in until include/ has the type.
@@ -2044,7 +2046,7 @@ struct Self {
 
 static void log_release(void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
 }
 
 void BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer(Self* self, void* aFunctor, bool abFreeMemory)
@@ -2783,7 +2785,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -2910,7 +2912,7 @@ int BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData(void*, vo
         }
         BSTArrayBase_dtor(&apItem->EventDataA_iSize);
         BSTArrayHeapAllocator_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return true;
 }
@@ -2927,7 +2929,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_8
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2945,7 +2947,7 @@ void* BSTEventSink_AnimationDataCleanupEvent_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2963,7 +2965,7 @@ void* BSTEventSink_AnimationDataSetupEvent_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2981,7 +2983,7 @@ void* BSTEventSink_BSTGlobalEvent_KillSDMEvent_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2998,7 +3000,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BehaviorGraphSpecificData(void* 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3031,7 +3033,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3051,7 +3053,7 @@ void* BSTGlobalEvent_EventSource_AnimationDataSetupEvent_scalar_deleting_dtor(Ev
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3064,7 +3066,7 @@ void* BSFixedString_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSFixedString_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3100,7 +3102,7 @@ ArrayOwner* DestroyArrayOwner(ArrayOwner* self, uint32_t flags)
     BSTArrayHeapAllocator_dtor(&self->allocator);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3114,7 +3116,7 @@ void* BehaviorGraphSpecificDataLookupSingleton_scalar_deleting_dtor(void* object
 {
     BehaviorGraphSpecificDataLookupSingleton_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3135,7 +3137,7 @@ IAnimationEventDataForEachFunctor* IAnimationEventDataForEachFunctor_scalar_dele
 {
     object->IAnimationEventDataForEachFunctor::~IAnimationEventDataForEachFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3153,7 +3155,7 @@ void* ImportantEventData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3237,7 +3239,7 @@ struct BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntryAllocator 
 // Allocates the entry block for count entries.
 void* BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BehaviorGraphSpecificData(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringAnonymous_namespace_BehaviorGraphSpecificDataEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BehaviorGraphSpecificData
 
@@ -3386,7 +3388,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8::BSTArrayAllocatorFun
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData {
 void BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BehaviorGraphSpecificData
 
@@ -3815,7 +3817,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent >* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3823,10 +3824,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AnimationDataSetupEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<AnimationDataSetupEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent
@@ -3921,9 +3919,7 @@ void BSTScatterTable<uint64_t, uint64_t, EarlyFormTableTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(Entry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -3949,7 +3945,7 @@ void BSTScatterTable<uint64_t, uint64_t, EarlyFormTableTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BehaviorGraphSpecificData

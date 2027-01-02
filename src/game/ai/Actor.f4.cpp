@@ -11,6 +11,7 @@
 #include <BSSpinLock.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "BSScrapArray.h"
@@ -86,6 +87,7 @@
 #include "types/ActionInput.h"
 #include "types/MovementMessageFreezeDirection.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -2650,10 +2652,6 @@ public:
 class AIProcess
 {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     AIProcess();
@@ -2913,7 +2911,7 @@ void Actor::HideDroppedItems() {
             pdroplist->m_item.iBits = pNext->m_item.iBits;
             pNext->m_pkNext = 0;
             BSSimpleList_RemoveAll(pNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pNext, false);
+            operator delete(pNext);
         } else {
             pdroplist->m_item.iBits = 0;
         }
@@ -4262,8 +4260,7 @@ void Actor::StartFurnitureScaleAnim(float afNewScale)
     BSSimpleScaleController* pCtrl =
         static_cast<BSSimpleScaleController*>(p3D->GetController(&BSSimpleScaleController_ms_RTTI));
     if (!pCtrl) {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(BSSimpleScaleController), 0, false);
-        pCtrl = pMem ? new (pMem) BSSimpleScaleController() : 0;
+        pCtrl = new BSSimpleScaleController();
         pCtrl->SetTarget(p3D);
     }
     pCtrl->fStartScale = Get3D()->m_kLocal_m_fScale;
@@ -6402,8 +6399,6 @@ class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 class TESBoundObject;
 
@@ -10459,11 +10454,7 @@ public:
   bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
 
-class AIProcess {
-public:
-  char data[0xdf];
-  unsigned char ucProcessLevel;
-};
+class AIProcess;
 
 class Calendar;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -16873,14 +16864,6 @@ namespace BSResource
     class IEntryDB
     {
     public:
-        class PostFlushNotify
-        {
-        public:
-            virtual ~PostFlushNotify();
-
-        private:
-            uint8_t unknown008[0x10];
-        };
 
     private:
         uint8_t unknown000[0x100];
@@ -18774,7 +18757,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apActor;
-    int64_t v2;
+    int64_t package;
     bool isInterruptPackage;
     uint64_t v5;
     uint8_t *v6;
@@ -18787,7 +18770,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(Actor *)(self));
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), true);
         v5 = *(int64_t *)(self + 0x300);
-        v2 = *(int64_t *)(v5 + 0x20);
+        package = *(int64_t *)(v5 + 0x20);
         if (v5 > 0) {
             v5 = AIProcess_GetPackageThatIsRunning_2(v5);
             if (v5 != 0) {
@@ -18813,8 +18796,8 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargReference((TESObjectREFR *)(a1));
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargValue(0);
-        if (v2 != 0) {
-            if (bit_21(*(uint32_t *)(v2 + 0x20))) {
+        if (package != 0) {
+            if (bit_21(*(uint32_t *)(package + 0x20))) {
                 *(uint32_t *)(v6 + 0x20) |= 0x200000;
             }
             else {
@@ -20233,18 +20216,12 @@ void Actor::Actor_SetLooking(float afAngle)
         if (state >= 3 && state <= 4)
             fmaxLookingDown = fSittingMaxLookingDown.uValue.f * DEG_1_Actor;
     }
-    if (afAngle > fmaxLookingDown)
-        afAngle = fmaxLookingDown;
-    else if (!(afAngle >= maxUp))
-        afAngle = maxUp;
+    BSClamp(afAngle, maxUp, fmaxLookingDown);
     if (this == TESObjectREFR_pPlayerRefr)
     {
         float playerDown = -(fPlayerMaxLookDown.uValue.f * DEG_TO_RAD_Actor);
         float playerUp = -(fPlayerMaxLookUp.uValue.f * DEG_TO_RAD_Actor);
-        if (afAngle > playerDown)
-            afAngle = playerDown;
-        else if (!(afAngle >= playerUp))
-            afAngle = playerUp;
+        BSClamp(afAngle, playerUp, playerDown);
     }
     TESObjectREFR_SetAngleOnReferenceX(afAngle);
     if (this == TESObjectREFR_pPlayerRefr || (sprider.m_pObject && sprider.m_pObject == pPlayer))
@@ -23038,9 +23015,6 @@ public:
 class Container {
 public:
   ~Container();
-  void operator delete(void *mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
-  }
   volatile long refCount;
 };
 class IMovementPlayIdleResult {
@@ -23506,7 +23480,6 @@ struct Unknown_Lambda
 class AIProcess
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMem);
 
     AIProcess();
@@ -24258,7 +24231,6 @@ void Actor::AddFactionMajorCrime(int aiNum)
 namespace ns_Actor_GetFactionFightReaction_TESFaction {
 class ExtraDataList;
 class TESFaction;
-class TESForm { unsigned char formData[0x20]; };
 
 enum FIGHT_REACTION {
     FIGHT_REACTION_NEUTRAL = 0,
@@ -24826,13 +24798,6 @@ public:
   char flagsAndID[0x1a - 8];
   unsigned char cFormType;
 };
-struct TESFullName {
-  struct Methods {
-    void *baseMethods[8];
-    const char *(*GetFullName)(const TESFullName *);
-  } *methods;
-  const char *GetFullName() const { return methods->GetFullName(this); }
-};
 class TESFaction : public TESForm {
 public:
   TESFullName fullName;
@@ -25113,7 +25078,7 @@ extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* su
 void LocalFn(Actor* self, void* apPerk) {
     ScopedWriteLock guard(&self->PerkArrayLock);
     if (!self->pPerks) {
-        Perks* mem = (Perks*)MemoryManager::Instance().Allocate(0x18, 0, false);
+        Perks* mem = (Perks*)operator new(0x18);
         if (mem) {
             mem->q0 = 0;
             mem->q8 = 0;
@@ -25823,7 +25788,7 @@ extern "C" PathingRequestFlyTakeOff* PathingRequestFlyTakeOff_ctor(void* storage
 
 inline PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(PathingRequestFlyTakeOff), 0, false);
+    void* storage = operator new(sizeof(PathingRequestFlyTakeOff));
     return storage ? PathingRequestFlyTakeOff_ctor(storage) : nullptr;
 }
 
@@ -26633,9 +26598,6 @@ public:
 
 class MovementControllerNPC : public ProcedureExecState {
 public:
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     MovementControllerNPC(Actor* actor) throw();
 
@@ -27726,11 +27688,6 @@ private:
 class BSFixedString;
 extern "C" const BSFixedString IMovementQueryPathFollowing_TypeString;
 
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
-
 class IMovementQueryPathFollowing : public IMovementInterface {
 public:
     virtual bool IsFinished() const = 0;
@@ -28342,12 +28299,6 @@ public:
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
-};
-
-class MovementMessage {
-public:
-    virtual ~MovementMessage();
-    void* pad08;
 };
 
 class MovementMessageWarpToLocation : public MovementMessage {
@@ -29135,7 +29086,6 @@ public:
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class IAnimationGraphManagerHolder
 {
@@ -30946,9 +30896,6 @@ class ExtraRaceData : public BSExtraData {
 public:
   BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> spParent;
   ExtraRaceData();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
@@ -32375,7 +32322,6 @@ void Actor::RemoveTorch(BGSEquipIndex aEquipIndex)
 // @f4 0x140dbb400  game/ai/Actor.cpp:7576
 namespace ns_Actor_ConstructAnimationGraph {
 extern __declspec(thread) int etMemContextS;
-struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Config{char fields[0x1a0];unsigned flags;bool HasFlag()const{return(flags>>7)&1;}};struct Provider{char fields[0x1b8];Config* config;};
@@ -32398,7 +32344,7 @@ public:
 };
 
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Channel names kept as globals.
@@ -32823,9 +32769,6 @@ extern ExtraRefractionProperty *ExtraDataList_GetRefractionPropertyExtra(ExtraDa
 class ExtraDataList {
 public:
   ~ExtraDataList() { ExtraDataList_dtor(this); }
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
   long refCount;
 };
 
@@ -34964,10 +34907,6 @@ public:
         }
     }
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }

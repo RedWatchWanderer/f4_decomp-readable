@@ -10,7 +10,7 @@
 #include <string.h>
 #include <atomic>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/BShkNonTransformController.h"
 #include "shared/DispatchSink.h"
@@ -605,39 +605,8 @@ void BGShkPhonemeController_dtor(uint64_t self)
 }   // namespace ns_BGShkPhonemeController_dtor
 
 // @f4 0x1406672a0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiRefObject>& NiPointer<NiRefObject>::operator=(NiRefObject*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiRefObject_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1406672f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGShkPhonemeController {
@@ -657,7 +626,7 @@ IBSTCreator<BShkNonTransformController>* AutoRegisterCreator_BGShkPhonemeControl
 {
     creator->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -681,7 +650,7 @@ IBSTCreator<BShkNonTransformController>* AutoRegisterFactory_BSTDerivedCreator_B
 {
     object->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -704,7 +673,7 @@ IBSTCreator<BShkNonTransformController>* BSTDerivedCreator_BGShkPhonemeControlle
 {
     creator->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -720,7 +689,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BShkNonTransformController(void*
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -742,7 +711,7 @@ IBSTCreator<BShkNonTransformController>* IBSTCreator_BShkNonTransformController_
 {
     creator->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -785,7 +754,7 @@ void* DestroyPhonemeController(BGShkPhonemeController* self, unsigned int flags)
         ref->DeleteThis();
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -820,7 +789,7 @@ BShkFloatController* BShkFloatController_scalar_deleting_dtor(BShkFloatControlle
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -854,7 +823,7 @@ BShkNonTransformController* BShkNonTransformController_scalar_deleting_dtor(BShk
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -911,11 +880,6 @@ public:
         flags = 6;
     }
     virtual ~BGShkPhonemeController();
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     uint8_t sub[0x8];       // 0x18
     uint8_t pad20[2];

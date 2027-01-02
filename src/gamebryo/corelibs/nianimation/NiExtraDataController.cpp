@@ -7,7 +7,7 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
@@ -243,12 +243,12 @@ struct NiExtraDataController {
 
 void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
-    const uint64_t value181 = typed1->m_spExtraData;
-    if (value181 != 0) {
+    const uint64_t extraData = typed1->m_spExtraData;
+    if (extraData != 0) {
         typed1->m_spExtraData = 0;
-        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
+        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(extraData)->value));
         if (atomicValue381 == 0) {
-            reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(extraData)->DeleteThis();
         }
     }
     NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
@@ -256,22 +256,22 @@ void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkT
         return;
     } else {
         const uint64_t callResult741 = NiObjectNET_GetExtraData(typed1->m_pkTarget, reinterpret_cast<uintptr_t>(typed1) + 0x50);
-        const uint64_t value791 = typed1->m_spExtraData;
-        if (value791 == callResult741) {
+        const uint64_t extraData2 = typed1->m_spExtraData;
+        if (extraData2 == callResult741) {
             return;
         } else {
             if (callResult741 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
             typed1->m_spExtraData = callResult741;
-            if (value791 == 0) {
+            if (extraData2 == 0) {
                 return;
             } else {
-                const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value791)->value));
+                const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(extraData2)->value));
                 if (atomicValue1061 != 0) {
                     return;
                 } else {
-                    reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_73*>(extraData2)->DeleteThis();
                     return;
                 }
             }
@@ -649,39 +649,8 @@ bool NiExtraDataController::InterpTargetIsCorrectType(NiObjectNET* pkTarget) con
 }   // namespace ns_NiExtraDataController_InterpTargetIsCorrectType
 
 // @f4 0x141c55510  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiExtraData>& NiPointer<NiExtraData>::operator=(NiExtraData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiExtraData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c55550
 namespace ns_NiExtraDataController_scalar_deleting_dtor {
@@ -742,7 +711,7 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -754,11 +723,7 @@ struct NiExtraData;
 
 void* NiObjectNET_GetExtraData(void* owner, void* key);
 
-struct NiExtraData {
-    virtual void unk00();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct NiExtraData : public NiRefObject {};
 
 class NiObjectNET;
 struct NiExtraDataController {
@@ -766,25 +731,14 @@ struct NiExtraDataController {
     NiObjectNET* m_pkTarget;
     uint8_t unk40[0x10];
     void* m_kExtraDataName;
-    NiExtraData* m_spExtraData;
+    NiPointer<NiExtraData> m_spExtraData;
     void GetExtraDataPointerFromName();
 };
 
 void NiExtraDataController::GetExtraDataPointerFromName()
 {
     NiExtraData* found = (NiExtraData*)NiObjectNET_GetExtraData(m_pkTarget, &m_kExtraDataName);
-    NiExtraData* previous = m_spExtraData;
-
-    if (previous != found)
-    {
-        if (found != 0)
-            _InterlockedIncrement(&found->m_uiRefCount);
-
-        m_spExtraData = found;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    m_spExtraData = found;
 }
 }   // namespace ns_NiExtraDataController_GetExtraDataPointerFromName
 

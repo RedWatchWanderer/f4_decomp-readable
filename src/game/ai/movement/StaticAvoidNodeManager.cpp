@@ -33,6 +33,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140f4d2e0  game/ai/movement/StaticAvoidNodeManager.cpp:43
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -820,7 +821,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_StaticAvoidNodeArray {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Heap object holding a non-owning pointer at 0x10.
@@ -853,7 +854,7 @@ MenuShaderTarget* IStaticAvoidNodeManager_scalar_deleting_dtor(MenuShaderTarget*
     IStaticAvoidNodeManager_dtor(target);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(target, false);
+        operator delete(target);
     }
     return target;
 }
@@ -880,7 +881,7 @@ void* StaticAvoidNodeArray_scalar_deleting_dtor(StaticAvoidNodeArray* object, ui
     BSTArrayBase_dtor(&object->AvoidNodes_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -916,7 +917,7 @@ StaticAvoidNodeManager* StaticAvoidNodeManager_ScalarDeletingDestructor(StaticAv
     object->vtable08 = BSTEventSink_CellAttachDetachEvent_vftable;
     IStaticAvoidNodeManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

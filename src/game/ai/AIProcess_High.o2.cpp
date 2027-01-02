@@ -1,6 +1,9 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "NiPoint2.h"
@@ -18,6 +21,7 @@
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <windows.h>
@@ -138,6 +142,8 @@
 #include "AITimeStamp.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -1011,12 +1017,6 @@ int AIProcess_High_lambda_a0e9cc4b_operator_call(Target** slot)
 namespace ns_AIProcessPriv_FindDoorsToSendYellAlarm {
 struct TESBoundObject;
 
-struct TESBoundObject
-{
-	char pad00[0x1a];
-	unsigned char cFormType;
-};
-
 unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*, unsigned __int64, unsigned int);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(unsigned __int64, void*);
 
@@ -1335,7 +1335,7 @@ extern "C" void ClearAvoidAreas(List* arpAvoidAreas)
         do {
             Node* todelete = pcurr;
             pcurr = pcurr->pNext;
-            MemoryManager::Instance().Deallocate(todelete, false);
+            operator delete(todelete);
         } while (pcurr != nullptr);
         arpAvoidAreas->head = pcurr;
     } else {
@@ -2904,18 +2904,18 @@ extern "C" void ClipGeneratorData_ForEachEvent_lambda_2b9d4475(void* self, void*
 extern "C" void BoundAnimationData_ForEachEvent_lambda_2b9d4475(void* self, void* out);
 
 struct AIProcess_High_lambda_a10c58fc_operator_call_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pClipData;
+    uint64_t pAnimData;
 };
 
 extern "C" int AIProcess_High_lambda_a10c58fc_operator_call(AIProcess_High_lambda_a10c58fc_operator_call_Struct* self, AIProcess_High_lambda_a10c58fc_operator_call_Struct* arData)
 {
-    uint64_t value = self->unk00;
-    void* p = reinterpret_cast<void*>(arData->unk00);
+    uint64_t value = self->pClipData;
+    void* p = reinterpret_cast<void*>(arData->pClipData);
     if (p != nullptr) {
         ClipGeneratorData_ForEachEvent_lambda_2b9d4475(p, &value);
     }
-    void* q = reinterpret_cast<void*>(arData->unk08);
+    void* q = reinterpret_cast<void*>(arData->pAnimData);
     if (q != nullptr) {
         BoundAnimationData_ForEachEvent_lambda_2b9d4475(q, &value);
     }
@@ -5267,19 +5267,16 @@ int Closure::AIProcess_High_lambda_898fbaca_operator_call(Item* arEquippedItem)
 
 // @f4 0x140e65ae0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlee(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;
@@ -5485,7 +5482,7 @@ struct BlockArray
 void BlockArray::ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     clear(abFreeMemory);
 }
 }   // namespace ns_ClearArray_QueuedDialogueType_BSTArrayHeapAllocator
@@ -6207,7 +6204,7 @@ struct BlockArray
 uint32_t BlockArray::BSTArray_ForEach_QueuedDialogueType()
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_QueuedDialogueType
@@ -7735,6 +7732,12 @@ extern "C" BSFixedString* AnimationSpeedInformationTypes_AnimationStateAdjustmen
 }   // namespace ns_AnimationSpeedInformationTypes_AnimationStateAdjustment_ctor_AIProcess_High
 
 // @f4 0x140e69030  game/ai/AIProcess_High.cpp:6856
+struct Crime
+{
+    char pad0[0xC];
+    uint32_t hCriminal; // +0xC
+};
+
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
 struct FindActorsToRespondCrimeAlarmVisitor {
@@ -7750,7 +7753,7 @@ extern "C" FindActorsToRespondCrimeAlarmVisitor* FindActorsToRespondCrimeAlarmVi
     self->rActor = a;
     self->rCrime = b;
     self->rDoorsA = c;
-    uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(b) + 0xC);
+    uint32_t v = reinterpret_cast<Crime*>(b)->hCriminal;
     self->spCriminal = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&v, &self->spCriminal);
     self->bReported = 0;
@@ -8319,64 +8322,18 @@ void SmallArray::BSTSmallArray_DEFAULT_OBJECT_2_dtor()
 
 // @f4 0x140e6a7b0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_High {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_PathingRequestFlee {
-    RefObject* pPtr;
-
-    BSTSmartPointer_PathingRequestFlee* BSTSmartPointer_operator_assign_AIProcess_High(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_PathingRequestFlee* BSTSmartPointer_PathingRequestFlee::BSTSmartPointer_operator_assign_AIProcess_High(RefObject* apRhs)
+struct PathingRequestFlee : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~PathingRequestFlee();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_AIProcess_High
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_AIProcess_High::PathingRequestFlee*);
 
 // @f4 0x140e6a7f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ActorKnowledge>& NiPointer<ActorKnowledge>::operator=(ActorKnowledge*);
 
-struct NiPointer_ActorKnowledge {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_ActorKnowledge* NiPointer_ActorKnowledge_operator_assign_AIProcess_High(NiPointer_ActorKnowledge* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High
 
 // @f4 0x140e6a830  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_StandardDetectionListener_operator_assign {
@@ -8704,7 +8661,7 @@ long DecrementCounter(volatile long* counter)
 namespace ns_BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call {
 int BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call(void* apArg1, void* apThing)
 {
-    MemoryManager::Instance().Deallocate(apThing, false);
+    operator delete(apThing);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_QueuedDialogueType_operator_call
@@ -8730,7 +8687,7 @@ void* BSPathfindingTemporary_PathingRequestCover_scalar_deleting_dtor(BSPathfind
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8755,7 +8712,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSEventProcessedEvent>* object, uns
 {
     object->BSTEventSink<BGSEventProcessedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8782,7 +8739,7 @@ void* ScalarDeletingDestructor(BSTEventSink<FirstThirdPersonSwitch::Event>* obje
 {
     object->BSTEventSink<FirstThirdPersonSwitch::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8796,7 +8753,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeyword_AITimeStamp(OwnedObje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8828,7 +8785,7 @@ BSTTuple_unsigned_int_NiPointer_ActorKnowledge* BSTTuple_unsigned_int_NiPointer_
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -8843,7 +8800,7 @@ void* AnimationSpeedInformationTypes_AnimationStateAdjustment_scalar_deleting_dt
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8861,7 +8818,7 @@ void* CachedValues_scalar_deleting_dtor(void* apArg1, int apArg2)
     CachedValues_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8875,7 +8832,7 @@ void* Crime_scalar_deleting_dtor(void* apArg1, int apArg2)
     Crime_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8899,7 +8856,7 @@ DetectionListener* DetectionListener::DetectionListener_scalar_deleting_dtor(int
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8932,7 +8889,7 @@ void* ScalarDeletingDestructor(HandlePlayerPerspectiveSwitchForEyeTracking* obje
 {
     object->HandlePlayerPerspectiveSwitchForEyeTracking::~HandlePlayerPerspectiveSwitchForEyeTracking();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8947,7 +8904,7 @@ void* HighProcessData_scalar_deleting_dtor(void* apArg1, int apArg2)
     HighProcessData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8962,7 +8919,7 @@ void* MiddleHighProcessData_scalar_deleting_dtor(void* apArg1, int apArg2)
     MiddleHighProcessData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8988,7 +8945,7 @@ namespace AIProcess
 	{
 		this->PendingActorHeadData::~PendingActorHeadData();
 		if (flags & 1) {
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 		return this;
 	}
@@ -9020,7 +8977,7 @@ void* ScalarDeletingDestructor(RandomDialogueStoryEventProcessor* object, unsign
 {
     object->RandomDialogueStoryEventProcessor::~RandomDialogueStoryEventProcessor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9044,7 +9001,7 @@ StandardDetectionListener* StandardDetectionListener::StandardDetectionListener_
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9257,7 +9214,7 @@ void BSSimpleList_ObjectstoAcquire_ptr::BSSimpleList_ObjectstoAcquire_AddTail(vo
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ObjectstoAcquire_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_ObjectstoAcquire_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ObjectstoAcquire_ptr(item) : NULL;
         return;
     }

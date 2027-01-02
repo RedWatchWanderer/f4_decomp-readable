@@ -20,6 +20,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/Collector.h"
 #include "shared/EntryManager.h"
@@ -66,6 +67,7 @@
 #include "types/Hazard.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/TaskQueueInterface.h"
+#include "types/BSTextureSet.h"
 #include "SCRIPT_PARAMETER.h"
 #include "TESObjectREFR.h"
 #include "types/SCRIPT_FUNCTION.h"
@@ -6993,7 +6995,7 @@ void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, v
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* entries = aTable->pTable;
-			MemoryManager::Instance().Deallocate(entries, false);
+			ourFree(entries);
 			aTable->uiSize = 0;
 			aTable->pTable = nullptr;
 		}
@@ -7506,7 +7508,7 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
     table->pTerminator = reinterpret_cast<BSTScatterTableEntry*>(&BSTScatterTableKernel_deadbeef_NiNodeSetHashPolicy);
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(size_t(capacity) << 4, 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(ourMalloc(size_t(capacity) << 4));
     } else {
         entries = 0;
     }
@@ -7555,8 +7557,8 @@ struct NiRefObject
 
 struct Object2
 {
-    NiRefObject* m0;
-    void* m8;
+    NiRefObject* Item;
+    void* pNext;
 };
 
 struct Object
@@ -7579,11 +7581,11 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     {
         for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            if (pTable->m8 != zero)
+            if (pTable->pNext != zero)
             {
                 BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                NiRefObject* value = pTable->m0;
-                pTable->m8 = zero;
+                NiRefObject* value = pTable->Item;
+                pTable->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
@@ -7596,7 +7598,7 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
             pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
         apArg1->pTable = zero;
         apArg1->uiLastFree = 0;
@@ -7659,39 +7661,8 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 }
 
 // @f4 0x140d64fa0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSTextureSet {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTextureSet>& NiPointer<BSTextureSet>::operator=(BSTextureSet*);
 
-struct RefCell42a {
-    BSTextureSet* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a* self, BSTextureSet* apObject)
-{
-    BSTextureSet* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140d65020  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call {
@@ -7733,7 +7704,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -7748,7 +7719,7 @@ void* HitData_scalar_deleting_dtor(void* apArg1, int apArg2)
     HitData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7763,7 +7734,7 @@ void* BSJobs_JobList_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSJobs_JobList_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7775,7 +7746,7 @@ void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8117,7 +8088,7 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
                 ++pentry;
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy

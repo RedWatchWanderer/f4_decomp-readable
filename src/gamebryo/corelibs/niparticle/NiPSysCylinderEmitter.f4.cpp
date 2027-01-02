@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c62190  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:68
 namespace ns_NiPSysCylinderEmitter_CreateClone {
@@ -29,7 +29,6 @@ public:
     NiPSysCylinderEmitter() : m_fEmitterRadius(0), m_fEmitterHeight(0) {}
     virtual ~NiPSysCylinderEmitter();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float m_fEmitterRadius;
     float m_fEmitterHeight;
 };
@@ -83,9 +82,5 @@ public:
 NiObject* NiPSysCylinderEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysCylinderEmitter), 0, false);
-    if (memory) {
-        return new (memory) NiPSysCylinderEmitter;
-    }
-    return 0;
+    return new NiPSysCylinderEmitter;
 }

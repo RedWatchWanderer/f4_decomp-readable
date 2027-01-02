@@ -241,11 +241,11 @@ struct Object2;
 
 struct Object
 {
-    void* m0;
-    void* m8;
+    void* m_name_m_dynamicBuffer__Myfirst;
+    void* m_name_m_dynamicBuffer__Mylast;
     uint8_t pad10[0x8];
-    void* m18;
-    unsigned char m20;
+    void* m_name_m_length;
+    unsigned char m_name_m_buffer_0;
     uint8_t pad21[0x47];
     unsigned char m68;
 };
@@ -267,9 +267,9 @@ void bnet_impl_detail_FixedString_Append_70_uint64(Object*, void*, void*);
 
 Object* bnet_MediaImage_operator_assign(Object* apArg1, Object2* apArg2)
 {
-    apArg1->m18 = 0;
-    (&apArg1->m20)[0] = 0;
-    (&apArg1->m8)[0] = apArg1->m0;
+    apArg1->m_name_m_length = 0;
+    (&apArg1->m_name_m_buffer_0)[0] = 0;
+    (&apArg1->m_name_m_dynamicBuffer__Mylast)[0] = apArg1->m_name_m_dynamicBuffer__Myfirst;
     void* __restrict value = apArg2->m10;
     Object2* other = apArg2;
     Object* dest = apArg1;
@@ -277,7 +277,7 @@ Object* bnet_MediaImage_operator_assign(Object* apArg1, Object2* apArg2)
     if (value != (&other->m0)[0])
     {
         std_vector_char_bnet_impl_StdAllocator_char_operator_assign(dest, src);
-        apArg1->m18 = (&apArg2->m18)[0];
+        apArg1->m_name_m_length = (&apArg2->m18)[0];
     }
     else
     {

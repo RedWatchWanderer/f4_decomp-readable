@@ -419,10 +419,7 @@ namespace MatrixPoolImpl {
 namespace Scaleform { namespace Render {
 class TextureManager;
 class HAL;
-class ThreadCommandQueue
-{
-public:
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 typedef Size<UInt32> ImageSize;

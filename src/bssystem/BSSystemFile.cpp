@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <intrin.h>
 #include <new>
@@ -156,7 +156,7 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 {
     object->BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

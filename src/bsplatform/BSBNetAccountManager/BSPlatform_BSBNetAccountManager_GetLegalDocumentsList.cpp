@@ -1,8 +1,9 @@
 #include <cstdint>
 #include <cstddef>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define _VARIADIC_MAX 10
 
+void __cdecl operator delete(void* p) throw();
 
 #include <functional>
 #include "f4_common.h"

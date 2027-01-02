@@ -15,7 +15,7 @@
 #include "shared/NiColorA.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14288bc50  bsshader/shaders/BSWaterShader.cpp:68
 namespace ns_BSWaterShader_ctor {
@@ -1233,7 +1233,7 @@ BSWaterShader* BSWaterShader_ScalarDeletingDestructor(BSWaterShader* object, uin
     BSWaterShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

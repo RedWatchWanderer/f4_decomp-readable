@@ -1,6 +1,4 @@
-#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
-#include "MemoryManager.h"
-
+#include "NewOverloads.h"
 
 #include <streambuf>
 namespace std {

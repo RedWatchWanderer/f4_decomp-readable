@@ -3,7 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/IFormFactory.h"
 #include "shared/Member38_Object.h"
@@ -54,9 +54,15 @@ BGSColorForm* BGSColorForm_ctor(BGSColorForm* apThis)
 
 // @f4 0x1404a8810  shared/tesforms/gameplay/BGSColorForm.cpp:32
 // src: PDB 1.10.155 name BGSColorForm::InitializeData; description (ours): initializes the selected object fields to their observed default values.
+struct BGSColorForm
+{
+    char pad0[0x40];
+    unsigned int uiFlags; // +0x40
+};
+
 void BGSColorForm_InitializeData(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 64) = 0;
+    reinterpret_cast<BGSColorForm*>(fields)->uiFlags = 0;
 }
 
 // @f4 0x1404a8820  shared/tesforms/gameplay/BGSColorForm.cpp:39
@@ -449,7 +455,7 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteFormFactory_BGSColorForm_137_sca
 {
     object->ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -480,7 +486,7 @@ ConcreteFormFactory<BGSColorForm, 137>* ConcreteObjectFormFactory_BGSColorForm_1
 {
     object->ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -515,7 +521,7 @@ BGSColorForm* BGSColorForm_scalar_deleting_dtor(BGSColorForm* apThis, unsigned i
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -581,7 +587,7 @@ template<>
 // src: PC_PDB_2019 0x1404a8d30
 TESForm* ConcreteFormFactory<BGSColorForm, 137>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSColorForm), 0, false);
+    void* storage = operator new(sizeof(BGSColorForm));
     return new (storage) BGSColorForm;
 }
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_Create

@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include "shared/NiQuaternion.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c37dd0  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:190
 extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* other);
@@ -17,7 +17,7 @@ extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* oth
 struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
 {
     uint8_t unk00[0x60];
-    uint32_t unk60;
+    uint32_t m_afCompScalars_0;
     uint32_t unk64;
     uint32_t unk68;
     uint32_t unk6c;
@@ -28,7 +28,7 @@ struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
 extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTransformInterpolator_CopyMembers_Struct* self, NiBSplineCompTransformInterpolator_CopyMembers_Struct* pkDest)
 {
     NiBSplineTransformInterpolator_CopyMembers(self, pkDest);
-    pkDest->unk60 = self->unk60;
+    pkDest->m_afCompScalars_0 = self->m_afCompScalars_0;
     pkDest->unk64 = self->unk64;
     pkDest->unk68 = self->unk68;
     pkDest->unk6c = self->unk6c;
@@ -243,7 +243,7 @@ void* NiBSplineCompTransformInterpolator_scalar_deleting_dtor(void* apArg1, int 
     NiBSplineInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

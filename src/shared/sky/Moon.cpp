@@ -14,6 +14,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x140646eb0  shared/sky/Moon.cpp:453
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
@@ -600,77 +603,23 @@ NiBillboardNode* NiBillboardNode_ctor(NiBillboardNode* apThis)
 
 // @f4 0x140648810  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiAlphaProperty_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_NiAlphaProperty {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiAlphaProperty* NiPointer_NiAlphaProperty_operator_assign(NiPointer_NiAlphaProperty* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class NiAlphaProperty : public NiRefObject {};
 }   // namespace ns_NiPointer_NiAlphaProperty_operator_assign
+template NiPointer<ns_NiPointer_NiAlphaProperty_operator_assign::NiAlphaProperty>&
+    NiPointer<ns_NiPointer_NiAlphaProperty_operator_assign::NiAlphaProperty>::operator=(
+        ns_NiPointer_NiAlphaProperty_operator_assign::NiAlphaProperty*);
+
 
 // @f4 0x140648850  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiBillboardNode_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_NiBillboardNode {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiBillboardNode* NiPointer_NiBillboardNode_operator_assign(NiPointer_NiBillboardNode* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class NiBillboardNode : public NiRefObject {};
 }   // namespace ns_NiPointer_NiBillboardNode_operator_assign
+template NiPointer<ns_NiPointer_NiBillboardNode_operator_assign::NiBillboardNode>&
+    NiPointer<ns_NiPointer_NiBillboardNode_operator_assign::NiBillboardNode>::operator=(
+        ns_NiPointer_NiBillboardNode_operator_assign::NiBillboardNode*);
+
 
 // @f4 0x140648920
 
@@ -682,7 +631,7 @@ void* Moon_scalar_deleting_dtor(void* object, uint32_t flags)
     Moon_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

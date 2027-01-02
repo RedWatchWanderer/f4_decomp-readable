@@ -444,14 +444,6 @@ void CreationClubMenu::OnRightStickInput(float afXDelta, float afYDelta)
 
 // @f4 0x140b4b130  game/interface/menus/CreationClubMenu.cpp:153
 namespace ns_CreationClubPluginUtility_GetPluginFilesFromManifest {
-class BSStorage {
-public:
-    virtual ~BSStorage();
-    virtual size_t GetSize() const;
-    virtual size_t GetPosition() const;
-    virtual int Seek(size_t offset, int origin) const;
-    virtual int Read(size_t size, unsigned char* destination) const;
-};
 
 
 extern void** AssignStringHandle(void** handle, const char* value);
@@ -776,131 +768,7 @@ namespace ns_CreationClub_SteamAuthLoginCallback {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The system's platform services (Steam on PC).  src: PC_PDB_2019 (class name)
@@ -1414,11 +1282,7 @@ public:
     void ObjectRelease(Value* a_value, void* a_data);
 };
 
-class MovieRoot
-{
-public:
-    void UIUtils_CreateManagedString(Value* a_value, const char* a_text);
-};
+class MovieRoot;
 
 inline Value::~Value()
 {
@@ -2453,134 +2317,7 @@ namespace ns_CreationClub_GetCreationDetails {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Null = 1,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsUndefined() const { return GetType() == VT_Undefined; }
-    bool IsNull() const { return GetType() == VT_Null; }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // src: PC_PDB_2019 (bound name)
@@ -4652,7 +4389,7 @@ struct Movie;
 struct Value;
 struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
-struct ObjectInterface { void* methods; Movie* movie; };
+struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
@@ -6391,131 +6128,7 @@ namespace ns_CreationClub_WaitingOnAsyncTask {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 

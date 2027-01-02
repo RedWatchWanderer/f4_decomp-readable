@@ -1,6 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectBlurCS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/ImageSpaceEffectParam.h"
@@ -12,9 +12,6 @@ class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];
   ImageSpaceShaderParam();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam *, int, int);
 template <class T> struct EffectArray {

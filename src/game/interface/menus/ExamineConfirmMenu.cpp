@@ -29,7 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTScatterTable.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b14ba0  game/interface/menus/ExamineConfirmMenu.cpp:37
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -1581,7 +1581,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu(OwnedObject* 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1684,7 +1684,7 @@ extern "C" InitData* ExamineConfirmMenu_InitData_scalar_deleting_dtor(InitData* 
     BSFixedStringCS_dtor(&self->ButtonLabel);
     BSFixedString_dtor(&self->ConfirmQuestion);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1727,7 +1727,7 @@ InitDataBuild* ExamineConfirmMenu_InitDataBuild_scalar_deleting_dtor(InitDataBui
     BSFixedString_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1760,7 +1760,7 @@ void* ExamineConfirmMenu_InitDataRepairFailure_scalar_deleting_dtor(InitDataRepa
     BSFixedString_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1775,7 +1775,7 @@ void* ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor(void* apArg1, int ap
     ExamineConfirmMenu_InitDataScrap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

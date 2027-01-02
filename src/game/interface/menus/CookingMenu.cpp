@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -2029,7 +2029,7 @@ void* WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor(void* apArg1, int apA
     WorkbenchMenuBase_ModChoiceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -57,6 +57,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "enums/WEAPON_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410aebd0  game/ai/combat/CombatUtilities.cpp:864
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -2377,7 +2378,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
     }
   }
   float limit = arRange.fMaxRange - fCombatRangeSize_uValue_str;
-  limit = limit > 0.f ? limit : 0.f;
+  limit = BSMAX(limit, 0.f);
   arRange.fMinRange = arRange.fMinRange < limit ? arRange.fMinRange : limit;
 }
 }   // namespace ns_CombatUtilities_CalculateItemRanges
@@ -2387,12 +2388,7 @@ namespace ns_CombatUtilities_CalculateItemAccurateRange {
 extern "C" void CombatUtilities_CalculateItemRanges(void* self, void* a, void* out);
 extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a, void* b);
 
-struct Actor {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-    uint8_t unk1b[0x2cf - 0x1b];
-    uint8_t unk2cf;
-};
+class Actor;
 
 extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, void* apTarget, void** b)
 {
@@ -2529,10 +2525,7 @@ void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arf
     }
     arfVerticalAngle = -fPitch;
 
-    if (arfHorizontalAngle > 3.14159265f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) - 3.14159265f;
-    else if (arfHorizontalAngle < -3.1415927f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) + 3.14159265f;
+    BSWrap(arfHorizontalAngle, -3.1415927f, 3.14159265f);
 }
 }   // namespace ns_CombatUtilities_GetAimAnglesFromVector
 
@@ -2974,8 +2967,8 @@ typedef uint64_t code_t(...);
 struct LambdaClosure
 {
     uint64_t field0; // +0x0
-    uint64_t field8; // +0x8
-    uint64_t field10; // +0x10
+    uint64_t arRangeFunctor; // +0x8
+    uint64_t frange; // +0x10
 
     uint64_t CombatUtilities_lambda_dc037346_operator_call(uint64_t apArg2);
 };
@@ -2988,15 +2981,15 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
     LambdaClosure& self = *this;
     char enabled = (char)CombatUtilities_IsOffensiveItem(arEquippedItem);
     if (enabled != 0) {
-        uint64_t* __restrict actorPtr = ((uint64_t**)self.field8)[0];
+        uint64_t* __restrict actorPtr = ((uint64_t**)self.arRangeFunctor)[0];
         __declspec(align(8)) uint64_t rangeBits = 0;
         CombatUtilities_CalculateItemRanges(*(0 + actorPtr), arEquippedItem, (CombatRange*)&rangeBits, 0);
-        float value = *(float*)self.field10;
+        float value = *(float*)self.frange;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {
             value = limit;
         }
-        *(float*)self.field10 = value;
+        *(float*)self.frange = value;
     }
     return BSContainer::Continue;
 }

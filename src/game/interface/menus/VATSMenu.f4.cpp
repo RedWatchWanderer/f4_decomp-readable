@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -166,12 +167,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -1276,7 +1272,6 @@ public:
   void AddTargetObject(const NiPointer<NiAVObject> &);
   long IncRef() { return _InterlockedIncrement(&refCount); }
   long DecRef() { return _InterlockedDecrement(&refCount); }
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 template <class T, template <class> class Policy> class BSTSmartPointer {
@@ -1598,7 +1593,7 @@ struct MemoryContext {
 void VatsMenuObj::RefreshActionPointMeter() {
   MemoryContext context;
   void *storage =
-      MemoryManager::Instance().Allocate(sizeof(HUDActionPointData), 0, false);
+      operator new(sizeof(HUDActionPointData));
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
   Actor *player = pPlayer;
@@ -2246,9 +2241,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -2274,10 +2266,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
     BSGFxDisplayObject(const Scaleform::GFx::Value& value);
@@ -2641,15 +2630,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-
-// One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    // HUDComponentBase::HUDComponentBase  // src: PC_PDB_2019 0x140a22a70
-    HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params);
-
-    uint8_t padB0[0x48];
-};
 
 // Changes a display object's display info and writes it back when it goes out of scope.  src: PC_PDB_2019 (class
 // name); size src: reasoned (the frame)

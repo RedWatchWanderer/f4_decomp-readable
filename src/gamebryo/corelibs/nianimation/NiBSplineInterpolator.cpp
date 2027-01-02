@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 #include "BSFixedString.h"
@@ -655,90 +655,20 @@ struct RefCountedPtr { RefObj* m_pObject; RefCountedPtr(RefObj* apObject); };
 RefCountedPtr::RefCountedPtr(RefObj* apObject) : m_pObject(apObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
 
 // @f4 0x141c55f70  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_NiBSplineBasisData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<NiBSplineBasisData>::~NiPointer();
 
-void NiPointer_NiBSplineBasisData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_NiBSplineBasisData_dtor
 
 // @f4 0x141c55f90  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_NiBSplineData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<NiBSplineData>::~NiPointer();
 
-void NiPointer_NiBSplineData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_NiBSplineData_dtor
 
 // @f4 0x141c55fb0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiBSplineBasisData>& NiPointer<NiBSplineBasisData>::operator=(NiBSplineBasisData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c55ff0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiBSplineData>& NiPointer<NiBSplineData>::operator=(const NiPointer<NiBSplineData>&);
+
 
 // @f4 0x141c56050
 namespace ns_NiBSplineInterpolator_scalar_deleting_dtor {
@@ -795,7 +725,7 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, 
     NiInterpolator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

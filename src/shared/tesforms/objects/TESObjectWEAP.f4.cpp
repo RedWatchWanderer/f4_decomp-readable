@@ -54,7 +54,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSMessageIcon.h"
 #include "types/BGSPickupPutdownSounds.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14034a9d0  shared/tesforms/objects/TESObjectWEAP.cpp:2510
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1808,7 +1808,7 @@ extern __declspec(thread) int32_t etMemContextS; // current allocation context o
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Remembers the thread's allocation context while another one is active.
@@ -2028,19 +2028,6 @@ class TESObjectREFR
 public:
     char cBases[0x50];                  // TESForm .. IAnimationGraphManagerHolder
     IKeywordFormBase KeywordBase;       // +0x50
-};
-
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFormComponentType() const;   // slot 1
-    virtual void InitializeDataComponent();               // slot 2
-    virtual void ClearDataComponent();                    // slot 3
-    virtual void InitComponent(TESForm* apForm);          // slot 4
-    virtual void CopyComponent(BaseFormComponent* apComponent, TESForm* apForm);   // slot 5
-    virtual void CopyComponent(BaseFormComponent* apComponent);                    // slot 6
-    virtual const char* GetModel();                       // slot 7
-    char cData[0x28];
 };
 
 class TESRace : public TESForm

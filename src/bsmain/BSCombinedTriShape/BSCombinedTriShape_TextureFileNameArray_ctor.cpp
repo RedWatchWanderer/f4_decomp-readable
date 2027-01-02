@@ -1,15 +1,11 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 
 // The engine's array allocation front end (inlined into its callers).
 // src: PC_PDB_2019 0x1400030f0 (operator new[])
-inline void* operator new[](size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)

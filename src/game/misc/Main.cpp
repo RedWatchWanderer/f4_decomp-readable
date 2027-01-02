@@ -664,11 +664,7 @@ struct Object;
 struct BSTBTreePolicy;
 struct Object3;
 
-struct Object
-{
-    uint8_t pad0[0x120];
-    uint8_t m120;
-};
+struct Object;
 
 struct BSTBTreePolicy
 {
@@ -871,12 +867,7 @@ template <class K, class V>
 class BSTHashMap
 {
 public:
-    struct Entry
-    {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
 
     explicit BSTHashMap(const uint32_t* apSentinel) : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(apSentinel), pEntries(0) {}
 
@@ -7390,7 +7381,7 @@ struct PositionPlayerEvent {
 struct Unknown_Handler {
     uint64_t unk00;
     uint16_t unk08;
-    bool unk0a;
+    bool bSendMessages;
 };
 
 extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler;
@@ -7406,9 +7397,9 @@ BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const 
 {
     Unknown_ContextScope scope(0x47);
     if (arEvent.eType == ::PositionPlayerEvent::PRE_POSITION_PLAYER) {
-        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = false;
+        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->bSendMessages = false;
     } else if (arEvent.eType == ::PositionPlayerEvent::POST_POSITION_PLAYER) {
-        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = true;
+        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->bSendMessages = true;
     }
     return Continue;
 }

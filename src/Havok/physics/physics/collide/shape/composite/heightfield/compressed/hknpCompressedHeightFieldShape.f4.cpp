@@ -115,17 +115,7 @@ hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape(
 // @f4 0x1414fe5c0  Havok/physics/physics/collide/shape/composite/heightfield/compressed/hknpCompressedHeightFieldShape.cpp:65
 namespace ns_hknpCompressedHeightFieldShape_ctor_hkArray_ushort {
 
-class hknpHeightFieldShapeCinfo
-{
-public:
-    hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
-    hkVector4f m_scale;
-    int m_xRes;
-    int m_zRes;
-    int m_minMaxTreeCoarseness;
-    float m_minHeight;
-    float m_maxHeight;
-};
+class hknpHeightFieldShapeCinfo;
 
 class hknpHeightFieldShape : public hkReferencedObject
 {

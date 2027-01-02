@@ -13,6 +13,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
@@ -884,11 +885,7 @@ namespace BGSMod
 {
 namespace Property
 {
-class BridgeI
-{
-public:
-    virtual void Unk00() = 0;
-};
+class BridgeI;
 
 class Mod
 {
@@ -3033,11 +3030,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3048,9 +3045,9 @@ void* BSTObjectArena_ctor_Instance(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3504,7 +3501,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(BSTDataBuffer_2_BSData
     void* allocation = object->pBuffer;
     if (allocation != NULL)
     {
-        MemoryManager::Instance().Deallocate(allocation, false);
+        ourFree(allocation);
     }
     object->pBuffer = NULL;
     object->uiSize = 0;
@@ -3829,7 +3826,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(BSTDataBuffer_2_BS
 
     uint32_t size = auiSize + 8;
 
-    uint32_t* data = (uint32_t*)MemoryManager::Instance().Allocate(size, 0, false);
+    uint32_t* data = (uint32_t*)ourMalloc(size);
     buffer->pBuffer = data;
 
     uint32_t* end;

@@ -10,7 +10,7 @@
 struct Tracks
 {
     uint8_t pad0[0x14];
-    int16_t m14;
+    int16_t m_trackHeaders_0_m_dataOffset;
     uint8_t pad16[8];
 };
 
@@ -48,10 +48,10 @@ void hkbMoveCharacterModifierUtils::modifyInternal(hkbMoveCharacterModifier& mod
     __m128 wide = _mm_set1_ps(elapsed);
     __m128 offsetMS = _mm_mul_ps(wide, mod.m_offsetPerSecondMS);
     Tracks* tracks = inOut.m_tracks;
-    hkQuaternionf* rot = (hkQuaternionf*)((uint8_t*)tracks + 0x10 + tracks->m14);
+    hkQuaternionf* rot = (hkQuaternionf*)((uint8_t*)tracks + 0x10 + tracks->m_trackHeaders_0_m_dataOffset);
     hkVector4f offsetWS;
     hkVector4f_setRotatedDir_hkQuaternionf(&offsetWS, rot, (const hkVector4f*)&offsetMS);
     Tracks* outTracks = inOut.m_tracks;
-    __m128* dst = (__m128*)((uint8_t*)outTracks + outTracks->m14);
+    __m128* dst = (__m128*)((uint8_t*)outTracks + outTracks->m_trackHeaders_0_m_dataOffset);
     _mm_store_ps((float*)dst, _mm_add_ps(_mm_load_ps((const float*)dst), *(__m128*)&offsetWS));
 }

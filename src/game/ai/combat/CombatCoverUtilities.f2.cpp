@@ -26,6 +26,7 @@
 #include "types/CombatCoverUtilities.h"
 #include "enums/ACTOR_STANCE_LOCATION.h"
 #include "enums/ACTOR_STANCE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141008880  game/ai/combat/CombatCoverUtilities.cpp:305
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
@@ -351,7 +352,7 @@ float CombatCoverSearchData::GetCoverOffset(const CombatCoverEdgeSegment& arCove
     {
         float fMaxOffset = arCoverEdgeSegment.fOffsetArray[1] - afActorRadius - 0.0001f;
         float fOffset = afEdgeOffset + afActorOffset;
-        return fOffset >= fMaxOffset ? fMaxOffset : fOffset;
+        return BSMIN(fOffset, fMaxOffset);
     }
     else
     {
@@ -1127,11 +1128,7 @@ public:
     T* pPtr;
 };
 
-class BSNavmeshInfo
-{
-public:
-    bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& arNavmesh) const throw();
-};
+class BSNavmeshInfo;
 
 struct BSNavmeshEdgeHandle
 {

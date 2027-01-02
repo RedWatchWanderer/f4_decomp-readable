@@ -1,6 +1,6 @@
 // Functions of shared/ai/PackageDataEscort in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -102,7 +102,7 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
         void* value8 = 0;
         if (pcopy->pSearchLocation != 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+            void* memory = operator new(0 + 0x20);
             void* value6 = 0;
             if (memory != 0)
             {
@@ -273,7 +273,7 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
     if (bhasLocation)
     {
-        void* extra = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* extra = operator new(0x20);
         if (extra)
             extra = PackageLocation_ctor(extra);
 
@@ -312,7 +312,7 @@ void* TESEscortPackageData_scalar_deleting_dtor(TESEscortPackageData* apArg1, in
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

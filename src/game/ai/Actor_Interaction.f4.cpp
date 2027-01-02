@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "BSTSingletonImplicit.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTEventSource.h"
@@ -45,18 +46,6 @@
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_Actor_StopInteractingQuick {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e0eaa0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names and the layouts of the stand-in
@@ -416,13 +405,7 @@ class MagicTarget
 {
 public:
     struct AddTargetData;
-    struct SpellDispelData
-    {
-        const MagicItem* pSpell;   // 00
-        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;   // 08
-        BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> spActiveEffect;   // 10
-        MagicTarget::SpellDispelData* pNext;   // 18
-    };
+    struct SpellDispelData;
 
     virtual ~MagicTarget();
     virtual bool AddTarget(MagicTarget::AddTargetData&);
@@ -592,17 +575,6 @@ public:
 
 
 // src: PDB 1.10.155 (the destructor, virtual slots 1 to 6 (overload groups in descending slot order), the size, 0x8)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 7 to 73 (overload groups in descending slot order), the overrides declared, parameter names, static members, the size, 0x20, gaps named by their offset)
 
@@ -2435,20 +2407,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char formData[0x50 - 8];
-};
 
 class RefrInteraction;
 struct BSTSmartPointerIntrusiveRefCount;

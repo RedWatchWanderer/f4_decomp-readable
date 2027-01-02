@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c72980  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:201
 
@@ -31,7 +31,7 @@ public:
 NiObject* NiPSysGravityFieldModifier::CreateObject()
 {
     MemoryContextScope context(62);
-    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);  // sizeof(NiPSysGravityFieldModifier)
+    void* memory = operator new(0x68);  // sizeof(NiPSysGravityFieldModifier)
     if (memory) {
         return static_cast<NiPSysGravityFieldModifier*>(memory)->NiPSysGravityFieldModifier_ctor();
     }

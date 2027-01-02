@@ -1,7 +1,7 @@
 // Functions of game/ai/custompackages/PatrolPackage in the original source (src: PDB 1.10.155).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <type_traits>
 #include <intrin.h>
@@ -170,6 +170,12 @@ PatrolActorPackageData::PatrolActorPackageData()
 
 // @f4 0x140f574f0  game/ai/custompackages/PatrolPackage.cpp:40
 namespace ns_PatrolActorPackageData_dtor {
+struct TESDataHandler
+{
+    char pad0[0x100D];
+    char bClearingData; // +0x100D
+};
+
 extern uint8_t PatrolActorPackageData_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -182,7 +188,7 @@ extern void BSTArrayHeapAllocator_dtor(uint64_t);
 void PatrolActorPackageData_dtor(uint64_t *self)
 {
   *self = reinterpret_cast<uint64_t>(PatrolActorPackageData_vftable);
-  if (*(char *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == '\0') {
+  if (reinterpret_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->bClearingData == '\0') {
     PatrolActorPackageData_ClearReservedPatrolRef();
   }
   if (self[3] != 0) {
@@ -225,7 +231,7 @@ struct Actor
     uint8_t unk00[0x28];
     uint32_t m_uiRefCount;
     uint8_t unk2c[0xa4];
-    uint8_t unkd0;
+    uint8_t data_Location;
 };
 
 struct BSPointerHandle_TESObjectREFR
@@ -262,7 +268,7 @@ uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* apActo
     uint8_t bvalid = PatrolActorPackageData_BuildReferenceArray(state, &local, abRepeatable);
     PatrolActorPackageData_SetCurrentReference(state, 0, abWaitForOccupiedPoints);
     if (bvalid && abStartAtNearestPoint)
-        PatrolActorPackageData_StartAtNearestPoint(state, &apActor->unkd0, abRepeatable, abWaitForOccupiedPoints);
+        PatrolActorPackageData_StartAtNearestPoint(state, &apActor->data_Location, abRepeatable, abWaitForOccupiedPoints);
     return bvalid;
 }
 }   // namespace ns_PatrolActorPackageData_Init
@@ -1241,7 +1247,7 @@ void* ScalarDeletingDestructor(PatrolActorPackageData* object, unsigned int flag
 {
     PatrolActorPackageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

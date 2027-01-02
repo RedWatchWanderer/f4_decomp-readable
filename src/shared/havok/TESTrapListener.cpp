@@ -32,6 +32,7 @@
 #include "fields/TrapEntry.h"
 #include "types/hknpEvent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
 #include "types/hknpEventType.h"
@@ -200,6 +201,12 @@ TESTrapListener::TESTrapListener()
 }   // namespace ns_TESTrapListener_ctor
 
 // @f4 0x140641000  shared/havok/TESTrapListener.cpp:820
+struct bhkWorld
+{
+    char pad0[0x160];
+    void* pTrapListener; // +0x160
+};
+
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 
 struct Cell {
@@ -214,7 +221,7 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
         if (pcell != nullptr) {
             void* pw = TESObjectCELL_GetbhkWorld(pcell);
             if (pw != nullptr) {
-                void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pw) + 0x160);
+                void* p = reinterpret_cast<bhkWorld*>(pw)->pTrapListener;
                 if (p != nullptr) {
                     return reinterpret_cast<uint8_t*>(p) - 0x10;
                 }
@@ -531,11 +538,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1414b2500, 0x1414b2640
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpEventHandlerInput;
 struct hknpEvent;
@@ -2536,7 +2538,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(listener, false);
+        operator delete(listener);
     }
     return listener;
 }
@@ -2552,7 +2554,7 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
     ZoneEntry_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2563,7 +2565,7 @@ namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
@@ -2921,10 +2923,6 @@ class TrapEntry : public TrapBase_ZoneEntry_ctor {
 public:
     TrapEntry(BSPointerHandle_TESObjectREFR handle, hknpBodyId flags) throw() : TrapBase_ZoneEntry_ctor(handle, flags) {}
     virtual ~TrapEntry();
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 // src: RTTI (TESTrapListener, virtual slot 1)

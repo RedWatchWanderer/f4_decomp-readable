@@ -1,6 +1,9 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <intrin.h>
@@ -13,7 +16,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "shared/ArenaPage.h"
 #include "shared/BSFixedString_dtor_.h"
@@ -54,6 +57,12 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPointer.h"
+#include "types/BSCloneReserver.h"
+#include "types/EquippedWeaponData.h"
+#include "types/bhkCharacterController.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -299,11 +308,7 @@ namespace ns_hkArrayUtil_construct_hknpMotionCinfo {
 // Resets the record.  src: reasoned name
 extern "C" void hknpMotionCinfo_ctor(void* aRecord);
 
-// The record, 0x70 bytes.  src: reasoned name
-struct hknpMotionCinfo
-{
-    char m_auData[0x70];
-};
+struct hknpMotionCinfo;
 
 // Resets a run of records.
 // src: reasoned name
@@ -488,11 +493,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -503,9 +508,9 @@ void* BSTObjectArena_BSClothExtraData_BSTObjectArenaScrapAlloc_32_ctor(void* apA
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -519,11 +524,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -534,9 +539,9 @@ void* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -550,11 +555,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -565,9 +570,9 @@ void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_ctor(void* a
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -800,11 +805,6 @@ void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void AnimationStanceFireLocationData_NiPoint3_dtor(void*);
-
-struct Element
-{
-    uint8_t pad0[0x30];
-};
 
 struct BSTArray
 {
@@ -1291,224 +1291,51 @@ void SitSleepUtilData_dtor(SitSleepUtilData* self) {
 // @f4 0x140e8c1e0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IAnimationStanceData {
+struct IAnimationStanceData : public BSIntrusiveRefCounted {
     virtual ~IAnimationStanceData();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IAnimationStanceData {
-    IAnimationStanceData* pPtr;
-
-    BSTSmartPointer_IAnimationStanceData* BSTSmartPointer_operator_assign_AIProcess_MiddleHigh(const BSTSmartPointer_IAnimationStanceData& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IAnimationStanceData* BSTSmartPointer_IAnimationStanceData::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh(const BSTSmartPointer_IAnimationStanceData& aRhs)
-{
-    IAnimationStanceData* newObject = aRhs.pPtr;
-    IAnimationStanceData* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh::IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh::IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_AIProcess_MiddleHigh::IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140e8c220  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2(RefObject* other);
+struct IAnimationStanceData : public BSIntrusiveRefCounted
+{
+    virtual ~IAnimationStanceData();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_AIProcess_MiddleHigh_2(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>::operator=(IAnimationStanceData*);
+
 
 // @f4 0x140e8c260  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct bhkRagdollPenetrationUtil {
+struct bhkRagdollPenetrationUtil : public BSIntrusiveRefCounted {
     virtual ~bhkRagdollPenetrationUtil();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_bhkRagdollPenetrationUtil {
-    bhkRagdollPenetrationUtil* pPtr;
-
-    BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh(const BSTSmartPointer_bhkRagdollPenetrationUtil& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetrationUtil::BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh(const BSTSmartPointer_bhkRagdollPenetrationUtil& aRhs)
-{
-    bhkRagdollPenetrationUtil* newObject = aRhs.pPtr;
-    bhkRagdollPenetrationUtil* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh::bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh::bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_AIProcess_MiddleHigh::bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140e8c2a0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSCloneReserver>& NiPointer<BSCloneReserver>::operator=(BSCloneReserver*);
 
-struct NiPointer_BSCloneReserver {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSCloneReserver* NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh(NiPointer_BSCloneReserver* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSCloneReserver_operator_assign_AIProcess_MiddleHigh
 
 // @f4 0x140e8c2e0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_EquippedWeaponData_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<EquippedWeaponData>& NiPointer<EquippedWeaponData>::operator=(EquippedWeaponData*);
 
-struct NiPointer_EquippedWeaponData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_EquippedWeaponData* NiPointer_EquippedWeaponData_operator_assign(NiPointer_EquippedWeaponData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_EquippedWeaponData_operator_assign
 
 // @f4 0x140e8c320  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<bhkCharacterController>&
+    NiPointer<bhkCharacterController>::operator=(const NiPointer<bhkCharacterController>&);
+
 
 // @f4 0x140e8c360  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<bhkCharacterController>& NiPointer<bhkCharacterController>::operator=(bhkCharacterController*);
 
-struct NiPointer_bhkCharacterController {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_bhkCharacterController* NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2(NiPointer_bhkCharacterController* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_bhkCharacterController_operator_assign_AIProcess_MiddleHigh_2
 
 // @f4 0x140e8c3a0  game/ai/combat/HitData.h:59
 void HitData_Copy(void* apThis);
@@ -1573,8 +1400,7 @@ template <> AnimationSystemUtils::TESModelAndAnimationHandles& BSAutoQueuedResou
 {
     if (!spResource)
     {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(AnimationSystemUtils::TESModelAndAnimationHandles), 0, false);
-        spResource = new (pMemory) AnimationSystemUtils::TESModelAndAnimationHandles(ePriority, pParent);
+        spResource = new AnimationSystemUtils::TESModelAndAnimationHandles(ePriority, pParent);
     }
     return *spResource;
 }
@@ -1653,7 +1479,7 @@ OwnedMember140e8* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_
 {
     AnimationStanceFireLocationData_NiPoint3_dtor(obj->member);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }
@@ -1690,7 +1516,7 @@ void* AIPerkData_scalar_deleting_dtor(AIPerkData* object, uint32_t flags)
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1706,7 +1532,7 @@ void* AimModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     AimModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1761,7 +1587,7 @@ void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1796,7 +1622,7 @@ EditorDeadClothCacheExtraData* EditorDeadClothCacheExtraData_scalar_deleting_dto
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1820,7 +1646,7 @@ EquippedItemData* EquippedItemData::EquippedItemData_scalar_deleting_dtor(int fl
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1838,7 +1664,7 @@ void* ScalarDeletingDestructor(EquippedWeaponData* object, unsigned int flags)
 {
     EquippedWeaponData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1875,7 +1701,7 @@ void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1890,7 +1716,7 @@ void* SubGraphIdleRootData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1936,12 +1762,12 @@ unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
-	if (v1)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
+	if (ploc)
 	{
-	v1->u0 = 0;
-	v1->u0 = aValue->hCommandedActor;
-	v1->u8 = aValue->pActiveEffect;
+	ploc->u0 = 0;
+	ploc->u0 = aValue->hCommandedActor;
+	ploc->u8 = aValue->pActiveEffect;
 	}
 	}
 	return r0;
@@ -3566,7 +3392,6 @@ void BSSimpleList_TESObjectREFR_dtor(BSSimpleList_TESObjectREFR_ptr* node);
 // A node of a singly linked list, freed through the engine's heap.
 struct BSSimpleList_TESObjectREFR_ptr {
     ~BSSimpleList_TESObjectREFR_ptr() { BSSimpleList_TESObjectREFR_dtor(this); }
-    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void* m_item;
     BSSimpleList_TESObjectREFR_ptr* m_pkNext;

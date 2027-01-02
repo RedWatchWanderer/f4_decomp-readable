@@ -44,6 +44,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140060f10  shared/havok/HeightFieldCaster.cpp:539
 class HeightField {
@@ -833,11 +834,6 @@ struct hknpCollisionQuery {
     hknpQueryFilterData m_filterData;          // 0x08
     hkUint8 m_levelOfDetail;                   // 0x18
     hkUint8 m_pad19[7];                        // 0x19
-};
-
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
 };
 
 class hknpBody {
@@ -2433,7 +2429,7 @@ public:
             if (abFreeMemory)
             {
                 Entry* pTable = m_pTable;
-                MemoryManager::Instance().Deallocate(pTable, false);
+                ourFree(pTable);
                 m_uiCapacity = 0;
                 m_pTable = 0;
             }
@@ -2781,13 +2777,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster(
 namespace ns_hkAllocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x140064450
 
-class hkMemoryAllocator
-{
-public:
-	virtual void* blockAlloc(int numBytes) = 0;
-	virtual void blockFree(void* p, int numBytes) = 0;
-};
-
 class hkcdVertex;
 
 template <typename T>
@@ -2842,13 +2831,6 @@ template hkcdVertex* hkAllocateStack<hkcdVertex>(int n, const char* what);
 // @f4 0x1400644a0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x1400644a0
-
-class hkMemoryAllocator
-{
-public:
-	virtual void* blockAlloc(int numBytes) = 0;
-	virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 class hkcdVertex;
 
@@ -3129,12 +3111,7 @@ struct Node {
     Node* next;
 };
 
-struct Block {
-    char pad[0x30];
-    Node* slots[8];
-    char pad2[0x68 - 0x70 + 0x40];
-    unsigned int count;
-};
+struct Block;
 
 struct BSTBTreePolicy {
     void* pScrapHeap;
@@ -3187,41 +3164,13 @@ template BSTSet<TESObjectCELL const*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1400653a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1400653a0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct hknpCollisionResult
+{
+    char unknown[0x60];
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[12];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor::hknpCollisionResult, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x140065410  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hknpCollisionResult_10_hkContainerHeapAllocator_dtor {
@@ -3530,7 +3479,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePoli
     apArg1->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3542,7 +3491,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_TESObjectREFR(void* apArg1, unsigne
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4149,9 +4098,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;
@@ -4282,9 +4231,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

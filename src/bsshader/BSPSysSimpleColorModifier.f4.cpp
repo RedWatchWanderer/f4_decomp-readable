@@ -1,7 +1,7 @@
 // Functions of bsshader/BSPSysSimpleColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
 class BSDynamicTriShape;
@@ -62,36 +62,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };
@@ -101,7 +71,6 @@ public:
 class NiPSysModifier : public NiObject
 {
 public:
-    virtual const NiRTTI* GetRTTI() const;
     void CopyMembers(NiPSysModifier* clone, NiCloningProcess& kCloning);
 
 protected:
@@ -119,7 +88,6 @@ public:
           fColor2StartPct(0), fColor2EndPct(0), fColor3StartPct(0),
           bSetupSystem(false) {}
 
-    virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
     void CopyMembers(BSPSysSimpleColorModifier* clone, NiCloningProcess& kCloning);
 

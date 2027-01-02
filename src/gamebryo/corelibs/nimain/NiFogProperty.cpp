@@ -5,7 +5,7 @@
 #include <new>
 #include <cstddef>
 #include <cstdint>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -49,7 +49,7 @@ struct NiFogProperty
 
 inline void* AllocateFogProperty()
 {
-    return MemoryManager::Instance().Allocate(sizeof(NiFogProperty), 0, false);
+    return operator new(sizeof(NiFogProperty));
 }
 
 NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(NiCloningProcess* kCloning)
@@ -186,31 +186,19 @@ extern NiPointer<NiRefObject> NiFogProperty_ms_spDefault;
 
 // Creates the singleton and stores it.
 void NiFogProperty_SDMInit() {
-    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
+    void* memory = operator new(0x48);
     NiRefObject* object = memory ? NiFogProperty_ctor(memory) : 0;
     NiFogProperty_ms_spDefault = object;
 }
 
 // @f4 0x141bd20b0  gamebryo/corelibs/nimain/NiFogProperty.cpp:161
 namespace ns_NiFogProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiFogProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiFogProperty_ms_spDefault;
 
 void NiFogProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiFogProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiFogProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiFogProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiFogProperty_SDMShutdown
 
@@ -420,7 +408,7 @@ void* ScalarDeletingDestructor(NiFogProperty* object, unsigned int flags)
 {
     NiObjectNET_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/IGCQueue.h"
@@ -7,12 +7,6 @@
 
 // src: PDB 1.10.155 0x140d2ccf0 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
-
-// src: PDB 1.10.155 (the game's global delete over the memory manager, its parameter)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (member, the constructor, IncRef and DecRef); the count changed atomically
 struct BSIntrusiveRefCounted

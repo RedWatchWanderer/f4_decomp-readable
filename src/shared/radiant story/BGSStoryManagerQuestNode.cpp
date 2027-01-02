@@ -31,7 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407f4ec0  shared/radiant story/BGSStoryManagerQuestNode.cpp:51
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -1291,6 +1291,14 @@ void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_Acc
 
 // @f4 0x1407f5fa0  shared/radiant story/BGSStoryManagerQuestNode.cpp:461
 namespace ns_BGSStoryManagerQuestNode_GetQuestsStarted {
+struct BGSStoryTeller
+{
+    char pad0[0x50];
+    unsigned int QueuedStartQuestsA_iSize; // +0x50
+    char pad54[0x2C];
+    unsigned int QueuedStopQuestsA_iSize; // +0x80
+};
+
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
@@ -1315,7 +1323,7 @@ int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
 finish:
         value2 = 0xffffffff;
         index2 = 0;
-        if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50) != 0) {
+        if (reinterpret_cast<BGSStoryTeller*>(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller)->QueuedStartQuestsA_iSize != 0) {
           index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
@@ -1329,7 +1337,7 @@ finish:
         }
         value2 = 0xffffffff;
         index2 = 0;
-        if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80) != 0) {
+        if (reinterpret_cast<BGSStoryTeller*>(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller)->QueuedStopQuestsA_iSize != 0) {
           index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
@@ -1871,7 +1879,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableD
 struct BSTScatterTableEntry_TESQuest_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESQuest_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESQuest_ptr_unsigned_int* self, uint32_t flags) {
@@ -1898,7 +1906,7 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableEntry_scalar_deleting_dt
 {
     holder->~BSTScatterTableEntry_TESQuest_ptr_float();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -1933,7 +1941,7 @@ StoryManagerQuestNodeFactory* StoryManagerQuestNodeFactory::ConcreteFormFactory_
     ConcreteFormFactory<BGSStoryManagerQuestNode, 0x75>::~ConcreteFormFactory();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1949,7 +1957,7 @@ void* BGSStoryManagerQuestNode_scalar_deleting_dtor(void* object, uint32_t flags
     BGSStoryManagerQuestNode_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1986,7 +1994,7 @@ public:
 // Allocates and constructs a new BGSStoryManagerQuestNode.
 TESForm* BGSStoryManagerQuestNodeFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0xE0, 0, false);  // sizeof(BGSStoryManagerQuestNode)
+    void* memory = operator new(0xE0);  // sizeof(BGSStoryManagerQuestNode)
     if (memory) {
         return static_cast<BGSStoryManagerQuestNode*>(memory)->BGSStoryManagerQuestNode_ctor();
     }

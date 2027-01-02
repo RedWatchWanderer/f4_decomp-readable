@@ -15,7 +15,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTPoint2.h"
@@ -66,6 +66,7 @@
 #include "layout/ButtonEvent.h"
 #include "layout/Interface3D_Renderer.h"
 #include "layout/PipboyManager.h"
+#include "types/OldScreenEffectControl.h"
 
 // @f4 0x140c1ecc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -1275,7 +1276,7 @@ void PipboyManager::LowerPipboy(int aeReason)
         {
             if (bResult)
             {
-                void* memory = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
+                void* memory = operator new(0 + 0x28);
                 Object2* pparams;
                 if (memory != 0)
                 {
@@ -1446,9 +1447,9 @@ struct Sub18_C1FB30 {
 
 struct Global67220E8 {
     uint64_t pad00[3];
-    Sub18_C1FB30* m18; // +0x18
+    Sub18_C1FB30* pEffectList_m_pBase; // +0x18
     uint64_t pad20[(0x1b0 - 0x20) / 8];
-    uint32_t m1b0;     // +0x1b0
+    uint32_t ForceNoBokehDepthOfField;     // +0x1b0
 };
 
 struct PipboyManager {
@@ -1528,8 +1529,8 @@ void match(PipboyManager* self) {
         ImageSpaceEffectGetHit_bDisable = 0;
         ImageSpaceEffectTemporalAA_MaskS = 0;
         BSGraphics_RenderTargetManager_SetEnableDynamicResolution(BSGraphics_gRenderTargetManager, 1);
-        ImageSpaceManager_pInstance->m1b0--;
-        ImageSpaceManager_pInstance->m18->m50->m08 = self->_WasMotionBlurActive;
+        ImageSpaceManager_pInstance->ForceNoBokehDepthOfField--;
+        ImageSpaceManager_pInstance->pEffectList_m_pBase->m50->m08 = self->_WasMotionBlurActive;
         self->_WasMotionBlurActive = 0;
     }
     typedef bool (*VFn7F0)(PlayerCharacter*);
@@ -2033,8 +2034,8 @@ extern "C" void PipboyManager_TriggerLargeBurst()
         float one = fPipboyLargeBurstIntensity_uValue_str;
         float four = fPipboyLargeBurstFadeRate_uValue_str;
         void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstState = one;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstFadeRate = four;
     }
 }
 }   // namespace ns_PipboyManager_TriggerLargeBurst
@@ -2055,8 +2056,8 @@ extern "C" void PipboyManager_TriggerSmallBurst()
         float one = fPipboySmallBurstIntensity_uValue_str;
         float four = fPipboySmallBurstFadeRate_uValue_str;
         void* result = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x44) = one;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(result) + 0x48) = four;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstState = one;
+        reinterpret_cast<OldScreenEffectControl*>(result)->fBurstFadeRate = four;
     }
 }
 }   // namespace ns_PipboyManager_TriggerSmallBurst
@@ -2071,10 +2072,10 @@ extern "C" float fPipboyShudderDuration_uValue_str;
 
 struct Cls {
     uint8_t unk00[0x4c];
-    uint32_t u4c;
+    uint32_t fShudderState;
     uint8_t unk50[0xc];
-    float f5c;
-    float f60;
+    float fShudderScale;
+    float fShudderLength;
 };
 
 extern "C" void PipboyManager_TriggerShudder()
@@ -2085,9 +2086,9 @@ extern "C" void PipboyManager_TriggerShudder()
         float f6 = fPipboyShudderIntensity_uValue_str;
         float f7 = fPipboyShudderDuration_uValue_str;
         Cls* c = static_cast<Cls*>(Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer));
-        c->f5c = f6;
-        c->f60 = f7;
-        c->u4c = 0;
+        c->fShudderScale = f6;
+        c->fShudderLength = f7;
+        c->fShudderState = 0;
     }
 }
 }   // namespace ns_PipboyManager_TriggerShudder
@@ -2108,8 +2109,8 @@ extern "C" void PipboyManager_TriggerVHold()
         float f6 = fPipboyVerticalHoldCount_uValue_str;
         float f7 = fPipboyVerticalHoldRate_uValue_str;
         void* c = Interface3D_Renderer_Offscreen_QPipboyEffectControl(prenderer);
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x58) = f6;
-        *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(c) + 0x64) = f7;
+        reinterpret_cast<OldScreenEffectControl*>(c)->fVHoldState = f6;
+        reinterpret_cast<OldScreenEffectControl*>(c)->fVHoldRate = f7;
     }
 }
 }   // namespace ns_PipboyManager_TriggerVHold
@@ -2373,13 +2374,9 @@ struct NiPointer_NiNode { // src: PDB 1.10.155
     NiAVObject* m_pObject; // +0x00
 };
 
-struct PlayerCharacter { // src: PDB 1.10.155
-    void* vtable; // +0x00
-};
+class PlayerCharacter;
 
-struct PowerArmorGeometry { // src: PDB 1.10.155
-    char pad0[1];
-};
+class PowerArmorGeometry;
 
 struct EffectControl { // src: PDB 1.10.155
     char pad0[0x40];
@@ -3679,7 +3676,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveE
 {
     object->BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3699,7 +3696,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<IsPipboyActiveEvent>* object,
 {
     BSTValueEventSource_IsPipboyActiveEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3714,7 +3711,7 @@ void* PipboyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     PipboyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "shared/BSTDerivedCreator.h"
 
@@ -3302,7 +3303,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ActionActivateDoneHandler, BS
 {
     object->AutoRegisterCreator<ActionActivateDoneHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3362,7 +3363,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AddRagdollHandler, BSTCreateF
 {
     object->AutoRegisterCreator<AddRagdollHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3422,7 +3423,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AlertStateChangeHandler, BSTC
 {
     object->AutoRegisterCreator<AlertStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3482,7 +3483,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AllowRotationHandler, BSTCrea
 {
     object->AutoRegisterCreator<AllowRotationHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3542,7 +3543,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimatedCameraDeltaStartHandl
 {
     object->AutoRegisterCreator<AnimatedCameraDeltaStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3602,7 +3603,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimatedCameraEndHandler, BST
 {
     object->AutoRegisterCreator<AnimatedCameraEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3662,7 +3663,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimatedCameraStartHandler, B
 {
     object->AutoRegisterCreator<AnimatedCameraStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3722,7 +3723,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimationDrivenHandler, BSTCr
 {
     object->AutoRegisterCreator<AnimationDrivenHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3782,7 +3783,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimationObjectDrawHandler, B
 {
     object->AutoRegisterCreator<AnimationObjectDrawHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3842,7 +3843,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnimationObjectLoadHandler, B
 {
     object->AutoRegisterCreator<AnimationObjectLoadHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3902,7 +3903,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AnticipateAttackHandler, BSTC
 {
     object->AutoRegisterCreator<AnticipateAttackHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3962,7 +3963,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ArrowAttachHandler, BSTCreate
 {
     object->AutoRegisterCreator<ArrowAttachHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4022,7 +4023,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ArrowDetachHandler, BSTCreate
 {
     object->AutoRegisterCreator<ArrowDetachHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4082,7 +4083,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttachReferenceHandler, BSTCr
 {
     object->AutoRegisterCreator<AttachReferenceHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4142,7 +4143,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler0, BS
 {
     object->AutoRegisterCreator<AttackStateChangeHandler0, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4202,7 +4203,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler1, BS
 {
     object->AutoRegisterCreator<AttackStateChangeHandler1, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4262,7 +4263,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler2, BS
 {
     object->AutoRegisterCreator<AttackStateChangeHandler2, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4322,7 +4323,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler3, BS
 {
     object->AutoRegisterCreator<AttackStateChangeHandler3, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4382,7 +4383,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler4, BS
 {
     object->AutoRegisterCreator<AttackStateChangeHandler4, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4442,7 +4443,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStateChangeHandler, BST
 {
     object->AutoRegisterCreator<AttackStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4502,7 +4503,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackStopHandler, BSTCreateF
 {
     object->AutoRegisterCreator<AttackStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4562,7 +4563,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackWinEndHandler, BSTCreat
 {
     object->AutoRegisterCreator<AttackWinEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4622,7 +4623,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AttackWinStartHandler, BSTCre
 {
     object->AutoRegisterCreator<AttackWinStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4682,7 +4683,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundFadeHandler, BSTCre
 {
     object->AutoRegisterCreator<AwakeSoundFadeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4742,7 +4743,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundPauseHandler, BSTCr
 {
     object->AutoRegisterCreator<AwakeSoundPauseHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4802,7 +4803,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundResumeHandler, BSTC
 {
     object->AutoRegisterCreator<AwakeSoundResumeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4862,7 +4863,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<AwakeSoundStopHandler, BSTCre
 {
     object->AutoRegisterCreator<AwakeSoundStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4922,7 +4923,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BedEnterHandler, BSTCreateFac
 {
     object->AutoRegisterCreator<BedEnterHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4982,7 +4983,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BedFurnitureExitHandler, BSTC
 {
     object->AutoRegisterCreator<BedFurnitureExitHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5042,7 +5043,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowDrawnHandler, BSTCreateFac
 {
     object->AutoRegisterCreator<BowDrawnHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5102,7 +5103,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowReleaseHandler, BSTCreateF
 {
     object->AutoRegisterCreator<BowReleaseHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5162,7 +5163,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowZoomStartHandler, BSTCreat
 {
     object->AutoRegisterCreator<BowZoomStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5222,7 +5223,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BowZoomStopHandler, BSTCreate
 {
     object->AutoRegisterCreator<BowZoomStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5282,7 +5283,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CameraOverrideStartHandler, B
 {
     object->AutoRegisterCreator<CameraOverrideStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5342,7 +5343,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CameraOverrideStopHandler, BS
 {
     object->AutoRegisterCreator<CameraOverrideStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5402,7 +5403,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CameraShakeHandler, BSTCreate
 {
     object->AutoRegisterCreator<CameraShakeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5462,7 +5463,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ChairEnterHandler, BSTCreateF
 {
     object->AutoRegisterCreator<ChairEnterHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5522,7 +5523,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ChairFurnitureExitHandler, BS
 {
     object->AutoRegisterCreator<ChairFurnitureExitHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5582,7 +5583,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CullFurnitureBoneHandler, BST
 {
     object->AutoRegisterCreator<CullFurnitureBoneHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5642,7 +5643,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CullWeaponsHandler, BSTCreate
 {
     object->AutoRegisterCreator<CullWeaponsHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5702,7 +5703,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DeathEmoteHandler, BSTCreateF
 {
     object->AutoRegisterCreator<DeathEmoteHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5762,7 +5763,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DeathStopHandler, BSTCreateFa
 {
     object->AutoRegisterCreator<DeathStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5822,7 +5823,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DesyncInteractionHandler, BST
 {
     object->AutoRegisterCreator<DesyncInteractionHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5882,7 +5883,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DisableCharacterBumperHandler
 {
     object->AutoRegisterCreator<DisableCharacterBumperHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5942,7 +5943,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DisableCharacterPitchHandler,
 {
     object->AutoRegisterCreator<DisableCharacterPitchHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6002,7 +6003,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DisableCollisionHandler, BSTC
 {
     object->AutoRegisterCreator<DisableCollisionHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6062,7 +6063,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<DoNotInterruptAnimationHandle
 {
     object->AutoRegisterCreator<DoNotInterruptAnimationHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6084,7 +6085,7 @@ ActorHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_EjectShellCasingHa
     creator->methods = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -6144,7 +6145,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EnableCharacterBumperHandler,
 {
     object->AutoRegisterCreator<EnableCharacterBumperHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6204,7 +6205,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EnableCharacterPitchHandler, 
 {
     object->AutoRegisterCreator<EnableCharacterPitchHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6264,7 +6265,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EnableCollisionHandler, BSTCr
 {
     object->AutoRegisterCreator<EnableCollisionHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6324,7 +6325,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<EndSummonAnimationHandler, BS
 {
     object->AutoRegisterCreator<EndSummonAnimationHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6384,7 +6385,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FaceEmotionalIdleHandler, BST
 {
     object->AutoRegisterCreator<FaceEmotionalIdleHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6444,7 +6445,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionEndHandler, BSTCr
 {
     object->AutoRegisterCreator<FlightActionEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6504,7 +6505,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionEntryEndHandler, 
 {
     object->AutoRegisterCreator<FlightActionEntryEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6564,7 +6565,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionGrabHandler, BSTC
 {
     object->AutoRegisterCreator<FlightActionGrabHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6624,7 +6625,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionHandler, BSTCreat
 {
     object->AutoRegisterCreator<FlightActionHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6684,7 +6685,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightActionReleaseHandler, B
 {
     object->AutoRegisterCreator<FlightActionReleaseHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6744,7 +6745,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightCrashLandStartHandler, 
 {
     object->AutoRegisterCreator<FlightCrashLandStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6804,7 +6805,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightCruisingHandler, BSTCre
 {
     object->AutoRegisterCreator<FlightCruisingHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6864,7 +6865,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightHoveringHandler, BSTCre
 {
     object->AutoRegisterCreator<FlightHoveringHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6924,7 +6925,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightLandEndHandler, BSTCrea
 {
     object->AutoRegisterCreator<FlightLandEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6984,7 +6985,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightLandHandler, BSTCreateF
 {
     object->AutoRegisterCreator<FlightLandHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7044,7 +7045,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightLandingHandler, BSTCrea
 {
     object->AutoRegisterCreator<FlightLandingHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7104,7 +7105,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightPerchingHandler, BSTCre
 {
     object->AutoRegisterCreator<FlightPerchingHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7164,7 +7165,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<FlightTakeOffHandler, BSTCrea
 {
     object->AutoRegisterCreator<FlightTakeOffHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7224,7 +7225,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<GetUpEndHandler, BSTCreateFac
 {
     object->AutoRegisterCreator<GetUpEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7284,7 +7285,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<GetUpStartHandler, BSTCreateF
 {
     object->AutoRegisterCreator<GetUpStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7344,7 +7345,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<GunDownStateChangeHandler, BS
 {
     object->AutoRegisterCreator<GunDownStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7404,7 +7405,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingOffHandler, BSTCr
 {
     object->AutoRegisterCreator<HeadTrackingOffHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7464,7 +7465,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingOnHandler, BSTCre
 {
     object->AutoRegisterCreator<HeadTrackingOnHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7524,7 +7525,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingRotationOffHandle
 {
     object->AutoRegisterCreator<HeadTrackingRotationOffHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7584,7 +7585,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HeadTrackingRotationOnHandler
 {
     object->AutoRegisterCreator<HeadTrackingRotationOnHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7644,7 +7645,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HitFrameHandler, BSTCreateFac
 {
     object->AutoRegisterCreator<HitFrameHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7704,7 +7705,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<HolotapeLoadedHandler, BSTCre
 {
     object->AutoRegisterCreator<HolotapeLoadedHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7764,7 +7765,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<IdleDialogueEnterHandler, BST
 {
     object->AutoRegisterCreator<IdleDialogueEnterHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7824,7 +7825,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<IdleDialogueExitHandler, BSTC
 {
     object->AutoRegisterCreator<IdleDialogueExitHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7884,7 +7885,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<IdleFlavorHandler, BSTCreateF
 {
     object->AutoRegisterCreator<IdleFlavorHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7944,7 +7945,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<InterruptCastHandler, BSTCrea
 {
     object->AutoRegisterCreator<InterruptCastHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8004,7 +8005,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<JumpAnimEventHandler, BSTCrea
 {
     object->AutoRegisterCreator<JumpAnimEventHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8064,7 +8065,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KillActorHandler, BSTCreateFa
 {
     object->AutoRegisterCreator<KillActorHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8124,7 +8125,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KillMoveEndHandler, BSTCreate
 {
     object->AutoRegisterCreator<KillMoveEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8184,7 +8185,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KillMoveStartHandler, BSTCrea
 {
     object->AutoRegisterCreator<KillMoveStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8244,7 +8245,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KnockdownHandler, BSTCreateFa
 {
     object->AutoRegisterCreator<KnockdownHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8304,7 +8305,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<KnockdownTargetHandler, BSTCr
 {
     object->AutoRegisterCreator<KnockdownTargetHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8364,7 +8365,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<LeftHandSpellCastHandler, BST
 {
     object->AutoRegisterCreator<LeftHandSpellCastHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8424,7 +8425,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<LeftHandSpellFireHandler, BST
 {
     object->AutoRegisterCreator<LeftHandSpellFireHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8484,7 +8485,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<LoopingActivateHandler, BSTCr
 {
     object->AutoRegisterCreator<LoopingActivateHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8544,7 +8545,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MotionDrivenHandler, BSTCreat
 {
     object->AutoRegisterCreator<MotionDrivenHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8604,7 +8605,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MountDismountEndHandler, BSTC
 {
     object->AutoRegisterCreator<MountDismountEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8624,7 +8625,7 @@ HandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_NPCAttachHandler(Handle
     creator->vtable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -8684,7 +8685,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<NPCDetachHandler, BSTCreateFa
 {
     object->AutoRegisterCreator<NPCDetachHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8744,7 +8745,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PairedAttackDialogueHandler, 
 {
     object->AutoRegisterCreator<PairedAttackDialogueHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8804,7 +8805,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PairedStopHandler, BSTCreateF
 {
     object->AutoRegisterCreator<PairedStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8864,7 +8865,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PerformActivationHandler, BST
 {
     object->AutoRegisterCreator<PerformActivationHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8924,7 +8925,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PickNewIdleHandler, BSTCreate
 {
     object->AutoRegisterCreator<PickNewIdleHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8984,7 +8985,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PipboyBootSequenceHandler, BS
 {
     object->AutoRegisterCreator<PipboyBootSequenceHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9044,7 +9045,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PitchOverrideEndHandler, BSTC
 {
     object->AutoRegisterCreator<PitchOverrideEndHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9104,7 +9105,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PitchOverrideStartHandler, BS
 {
     object->AutoRegisterCreator<PitchOverrideStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9164,7 +9165,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerBedEnterHandler, BSTCre
 {
     object->AutoRegisterCreator<PlayerBedEnterHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9178,7 +9179,7 @@ class IHandlerFunctor;
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for actor event handlers. The delete flag controls whether storage is released.
@@ -9256,7 +9257,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerFastEquipSoundHandler, 
 {
     object->AutoRegisterCreator<PlayerFastEquipSoundHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9316,7 +9317,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerFurnitureExitHandler, B
 {
     object->AutoRegisterCreator<PlayerFurnitureExitHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9376,7 +9377,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerSightedStateChangeHandl
 {
     object->AutoRegisterCreator<PlayerSightedStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9436,7 +9437,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerSneakStateChangeHandler
 {
     object->AutoRegisterCreator<PlayerSneakStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9496,7 +9497,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<PlayerTerminalEnterHandler, B
 {
     object->AutoRegisterCreator<PlayerTerminalEnterHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9556,7 +9557,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RagdollAndGetUpHandler, BSTCr
 {
     object->AutoRegisterCreator<RagdollAndGetUpHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9616,7 +9617,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RagdollStartHandler, BSTCreat
 {
     object->AutoRegisterCreator<RagdollStartHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9676,7 +9677,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReadyStateChangeHandler, BSTC
 {
     object->AutoRegisterCreator<ReadyStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9736,7 +9737,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RecoilStopHandler, BSTCreateF
 {
     object->AutoRegisterCreator<RecoilStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9796,7 +9797,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReevaluateGraphStateHandler, 
 {
     object->AutoRegisterCreator<ReevaluateGraphStateHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9856,7 +9857,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RelaxedStateChangeHandler, BS
 {
     object->AutoRegisterCreator<RelaxedStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9916,7 +9917,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReloadCompleteHandler, BSTCre
 {
     object->AutoRegisterCreator<ReloadCompleteHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9976,7 +9977,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ReloadStateChangeHandler, BST
 {
     object->AutoRegisterCreator<ReloadStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10003,7 +10004,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::AutoRegisterCreator_scalar_
     this->IBSTCreator::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10063,7 +10064,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RightHandSpellCastHandler, BS
 {
     object->AutoRegisterCreator<RightHandSpellCastHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10123,7 +10124,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<RightHandSpellFireHandler, BS
 {
     object->AutoRegisterCreator<RightHandSpellFireHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10183,7 +10184,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SandManKillHandler, BSTCreate
 {
     object->AutoRegisterCreator<SandManKillHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10243,7 +10244,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SightedStateChangeHandler, BS
 {
     object->AutoRegisterCreator<SightedStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10303,7 +10304,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SneakStateChangeHandler, BSTC
 {
     object->AutoRegisterCreator<SneakStateChangeHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10363,7 +10364,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StaggeredStopHandler, BSTCrea
 {
     object->AutoRegisterCreator<StaggeredStopHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10423,7 +10424,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StartFloatingHandler, BSTCrea
 {
     object->AutoRegisterCreator<StartFloatingHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10483,7 +10484,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StartPCapVoiceHandler, BSTCre
 {
     object->AutoRegisterCreator<StartPCapVoiceHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10543,7 +10544,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StopFloatingHandler, BSTCreat
 {
     object->AutoRegisterCreator<StopFloatingHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10603,7 +10604,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<StopMountCameraHandler, BSTCr
 {
     object->AutoRegisterCreator<StopMountCameraHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10663,7 +10664,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<SyncDeferDeathHandler, BSTCre
 {
     object->AutoRegisterCreator<SyncDeferDeathHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10687,7 +10688,7 @@ ActorStringHandlerCreator* AutoRegisterCreator_scalar_deleting_dtor_SyncEarlyExi
     creator->vtable = &IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -10747,7 +10748,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullBoneHandler, BSTCreateF
 {
     object->AutoRegisterCreator<UncullBoneHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10807,7 +10808,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullFurnitureBoneHandler, B
 {
     object->AutoRegisterCreator<UncullFurnitureBoneHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10867,7 +10868,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UncullWeaponsHandler, BSTCrea
 {
     object->AutoRegisterCreator<UncullWeaponsHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10957,7 +10958,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UseStealthBoyHandler, BSTCrea
 {
     object->AutoRegisterCreator<UseStealthBoyHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11017,7 +11018,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<UseStimpakHandler, BSTCreateF
 {
     object->AutoRegisterCreator<UseStimpakHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11077,7 +11078,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<VoiceSpellCastHandler, BSTCre
 {
     object->AutoRegisterCreator<VoiceSpellCastHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11137,7 +11138,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<VoiceSpellFireHandler, BSTCre
 {
     object->AutoRegisterCreator<VoiceSpellFireHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11197,7 +11198,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponAttachHandler, BSTCreat
 {
     object->AutoRegisterCreator<WeaponAttachHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11257,7 +11258,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponBeginDrawHandler, BSTCr
 {
     object->AutoRegisterCreator<WeaponBeginDrawHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11317,7 +11318,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponBeginSheatheHandler, BS
 {
     object->AutoRegisterCreator<WeaponBeginSheatheHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11377,7 +11378,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponDetachHandler, BSTCreat
 {
     object->AutoRegisterCreator<WeaponDetachHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11437,7 +11438,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponDrawHandler, BSTCreateF
 {
     object->AutoRegisterCreator<WeaponDrawHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11497,7 +11498,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponFireHandler, BSTCreateF
 {
     object->AutoRegisterCreator<WeaponFireHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11557,7 +11558,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponSheatheHandler, BSTCrea
 {
     object->AutoRegisterCreator<WeaponSheatheHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11617,7 +11618,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<WeaponSwingHandler, BSTCreate
 {
     object->AutoRegisterCreator<WeaponSwingHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11677,7 +11678,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<ZeroPitchHandler, BSTCreateFa
 {
     object->AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11728,7 +11729,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ActionActiv
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ActionActivateDoneHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11779,7 +11780,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AddRagdollH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11830,7 +11831,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AlertStateC
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AlertStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11881,7 +11882,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AllowRotati
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AllowRotationHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11932,7 +11933,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimatedCam
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraDeltaStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11983,7 +11984,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimatedCam
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12034,7 +12035,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimatedCam
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnimatedCameraStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12085,7 +12086,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimationDr
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnimationDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12136,7 +12137,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimationOb
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnimationObjectDrawHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12187,7 +12188,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnimationOb
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnimationObjectLoadHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12238,7 +12239,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AnticipateA
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AnticipateAttackHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12250,7 +12251,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ArrowAttachHandler {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -12327,7 +12328,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ArrowDetach
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ArrowDetachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12378,7 +12379,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttachRefer
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttachReferenceHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12429,7 +12430,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler0, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12480,7 +12481,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler1, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12531,7 +12532,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler2, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12582,7 +12583,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12633,7 +12634,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler4, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12684,7 +12685,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackState
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12735,7 +12736,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackStopH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12786,7 +12787,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackWinEn
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackWinEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12837,7 +12838,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AttackWinSt
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AttackWinStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12888,7 +12889,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundF
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AwakeSoundFadeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12939,7 +12940,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundP
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AwakeSoundPauseHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12990,7 +12991,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundR
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AwakeSoundResumeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13041,7 +13042,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<AwakeSoundS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<AwakeSoundStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13092,7 +13093,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BedEnterHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13143,7 +13144,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BedFurnitur
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BedFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13194,7 +13195,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowDrawnHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BowDrawnHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13245,7 +13246,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowReleaseH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BowReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13296,7 +13297,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowZoomStar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BowZoomStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13347,7 +13348,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BowZoomStop
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BowZoomStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13398,7 +13399,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CameraOverr
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13449,7 +13450,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CameraOverr
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CameraOverrideStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13500,7 +13501,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CameraShake
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CameraShakeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13551,7 +13552,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ChairEnterH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13602,7 +13603,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ChairFurnit
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ChairFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13653,7 +13654,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CullFurnitu
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13704,7 +13705,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CullWeapons
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13755,7 +13756,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DeathEmoteH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DeathEmoteHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13806,7 +13807,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DeathStopHa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DeathStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13857,7 +13858,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DesyncInter
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DesyncInteractionHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13908,7 +13909,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DisableChar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DisableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -13959,7 +13960,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DisableChar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DisableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14010,7 +14011,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DisableColl
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DisableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14061,7 +14062,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<DoNotInterr
 {
     object->AutoRegisterFactory<BSTDerivedCreator<DoNotInterruptAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14112,7 +14113,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EjectShellC
 {
     object->AutoRegisterFactory<BSTDerivedCreator<EjectShellCasingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14163,7 +14164,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EnableChara
 {
     object->AutoRegisterFactory<BSTDerivedCreator<EnableCharacterBumperHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14214,7 +14215,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EnableChara
 {
     object->AutoRegisterFactory<BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14265,7 +14266,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EnableColli
 {
     object->AutoRegisterFactory<BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14316,7 +14317,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<EndSummonAn
 {
     object->AutoRegisterFactory<BSTDerivedCreator<EndSummonAnimationHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14367,7 +14368,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FaceEmotion
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FaceEmotionalIdleHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14418,7 +14419,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightActionEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14469,7 +14470,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightActionEntryEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14520,7 +14521,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightActionGrabHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14571,7 +14572,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightActionHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14622,7 +14623,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightActio
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightActionReleaseHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14673,7 +14674,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightCrash
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightCrashLandStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14724,7 +14725,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightCruis
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightCruisingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14775,7 +14776,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightHover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightHoveringHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14826,7 +14827,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightLandE
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightLandEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14877,7 +14878,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightLandH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightLandHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14928,7 +14929,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightLandi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightLandingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14979,7 +14980,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightPerch
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightPerchingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15030,7 +15031,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<FlightTakeO
 {
     object->AutoRegisterFactory<BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15081,7 +15082,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<GetUpEndHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<GetUpEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15132,7 +15133,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<GetUpStartH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<GetUpStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15183,7 +15184,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<GunDownStat
 {
     object->AutoRegisterFactory<BSTDerivedCreator<GunDownStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15234,7 +15235,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
 {
     object->AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOffHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15285,7 +15286,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
 {
     object->AutoRegisterFactory<BSTDerivedCreator<HeadTrackingOnHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15336,7 +15337,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
 {
     object->AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOffHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15387,7 +15388,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HeadTrackin
 {
     object->AutoRegisterFactory<BSTDerivedCreator<HeadTrackingRotationOnHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15438,7 +15439,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HitFrameHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<HitFrameHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15489,7 +15490,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<HolotapeLoa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<HolotapeLoadedHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15540,7 +15541,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<IdleDialogu
 {
     object->AutoRegisterFactory<BSTDerivedCreator<IdleDialogueEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15591,7 +15592,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<IdleDialogu
 {
     object->AutoRegisterFactory<BSTDerivedCreator<IdleDialogueExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15642,7 +15643,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<IdleFlavorH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<IdleFlavorHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15693,7 +15694,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<InterruptCa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<InterruptCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15744,7 +15745,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<JumpAnimEve
 {
     object->AutoRegisterFactory<BSTDerivedCreator<JumpAnimEventHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15795,7 +15796,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KillActorHa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<KillActorHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15846,7 +15847,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KillMoveEnd
 {
     object->AutoRegisterFactory<BSTDerivedCreator<KillMoveEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15897,7 +15898,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KillMoveSta
 {
     object->AutoRegisterFactory<BSTDerivedCreator<KillMoveStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15948,7 +15949,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KnockdownHa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<KnockdownHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -15999,7 +16000,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<KnockdownTa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<KnockdownTargetHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16050,7 +16051,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<LeftHandSpe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16101,7 +16102,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<LeftHandSpe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<LeftHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16152,7 +16153,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<LoopingActi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<LoopingActivateHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16203,7 +16204,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MotionDrive
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MotionDrivenHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16254,7 +16255,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MountDismou
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MountDismountEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16305,7 +16306,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<NPCAttachHa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<NPCAttachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16356,7 +16357,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<NPCDetachHa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<NPCDetachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16407,7 +16408,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PairedAttac
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16458,7 +16459,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PairedStopH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16509,7 +16510,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PerformActi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16560,7 +16561,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PickNewIdle
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16611,7 +16612,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PipboyBootS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16662,7 +16663,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PitchOverri
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16713,7 +16714,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PitchOverri
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16764,7 +16765,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerBedEn
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16815,7 +16816,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerChair
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16866,7 +16867,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerFastE
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16917,7 +16918,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerFurni
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -16968,7 +16969,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerSight
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17019,7 +17020,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerSneak
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17070,7 +17071,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<PlayerTermi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17088,8 +17089,6 @@ template <class T>
 struct IBSTCreator
 {
     virtual ~IBSTCreator() {}
-
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     void* AutoRegisterFactory_scalar_deleting_dtor_RagdollAndGetUpHandler(uint32_t flags);
 };
@@ -17151,7 +17150,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RagdollStar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17202,7 +17201,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReadyStateC
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17253,7 +17252,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RecoilStopH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17304,7 +17303,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReevaluateG
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17355,7 +17354,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RelaxedStat
 {
     object->AutoRegisterFactory<BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17406,7 +17405,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ReloadCompl
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17434,7 +17433,7 @@ IBSTCreator<ActorStringHandler>::AutoRegisterFactory_scalar_deleting_dtor_Reload
     this->IBSTCreator::~IBSTCreator();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -17485,7 +17484,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RemoveRagdo
 {
     object->AutoRegisterFactory<BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17536,7 +17535,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RightHandSp
 {
     object->AutoRegisterFactory<BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17587,7 +17586,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<RightHandSp
 {
     object->AutoRegisterFactory<BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17638,7 +17637,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SandManKill
 {
     object->AutoRegisterFactory<BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17689,7 +17688,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SightedStat
 {
     object->AutoRegisterFactory<BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17740,7 +17739,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SneakStateC
 {
     object->AutoRegisterFactory<BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17791,7 +17790,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StaggeredSt
 {
     object->AutoRegisterFactory<BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17842,7 +17841,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StartFloati
 {
     object->AutoRegisterFactory<BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17893,7 +17892,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StartPCapVo
 {
     object->AutoRegisterFactory<BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17944,7 +17943,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<StopFloatin
 {
     object->AutoRegisterFactory<BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17956,7 +17955,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_StopMountCameraHandler {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -18004,7 +18003,7 @@ SyncDeferDeathHandlerFactory* SyncDeferDeathHandlerFactory::AutoRegisterFactory_
     dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -18055,7 +18054,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<SyncEarlyEx
 {
     object->AutoRegisterFactory<BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18081,7 +18080,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_UncullBoneHandler(UncullBoneHandl
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -18107,7 +18106,7 @@ public:
 IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* AutoRegisterFactory_scalar_deleting_dtor_UncullFurnitureBoneHandler(IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >* creator, uint32_t flags) {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -18158,7 +18157,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UncullWeapo
 {
     object->AutoRegisterFactory<BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18209,7 +18208,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UpdateSight
 {
     object->AutoRegisterFactory<BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18260,7 +18259,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UseStealthB
 {
     object->AutoRegisterFactory<BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18311,7 +18310,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<UseStimpakH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18362,7 +18361,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<VoiceSpellC
 {
     object->AutoRegisterFactory<BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18413,7 +18412,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<VoiceSpellF
 {
     object->AutoRegisterFactory<BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18425,7 +18424,7 @@ template <class Receiver, class Argument> class IHandlerFunctor;
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Destroys the creator and releases its storage when requested.
@@ -18494,7 +18493,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponBegin
 {
     object->AutoRegisterFactory<BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18520,7 +18519,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_WeaponBeginSheatheHandler(WeaponB
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -18571,7 +18570,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponDetac
 {
     object->AutoRegisterFactory<BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18622,7 +18621,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponDrawH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18673,7 +18672,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponFireH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18724,7 +18723,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponSheat
 {
     object->AutoRegisterFactory<BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18775,7 +18774,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<WeaponSwing
 {
     object->AutoRegisterFactory<BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18826,7 +18825,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHa
 {
     object->AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>, BSTCreateFactoryManager<BSFixedString, IHandlerFunctor<Actor, BSFixedString>, 256>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18851,7 +18850,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ActionActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -18891,7 +18890,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<AddRagdollHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<AddRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18916,7 +18915,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AlertState
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -18937,7 +18936,7 @@ ActorStringHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AllowRotationH
 
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18962,7 +18961,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimatedCa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -18987,7 +18986,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimatedCa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19013,7 +19012,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_AnimatedCameraStartHandler(Animated
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -19038,7 +19037,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationD
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -19063,7 +19062,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationO
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19088,7 +19087,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AnimationO
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19113,7 +19112,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_Anticipate
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19138,7 +19137,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ArrowAttac
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -19163,7 +19162,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ArrowDetac
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19188,7 +19187,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttachRefe
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19213,7 +19212,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19238,7 +19237,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19263,7 +19262,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -19303,7 +19302,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<AttackStateChangeHandler3, IHan
 {
     object->BSTDerivedCreator<AttackStateChangeHandler3, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -19328,7 +19327,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19353,7 +19352,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStat
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19378,7 +19377,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackStop
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19403,7 +19402,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AttackWinE
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -19430,7 +19429,7 @@ IBSTCreator<ActorEventHandler>* IBSTCreator<ActorEventHandler>::BSTDerivedCreato
     this->IBSTCreator::~IBSTCreator();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -19453,7 +19452,7 @@ AwakeSoundFadeCreator* BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundFadeHand
     thisPtr->vftable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -19478,7 +19477,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AwakeSound
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19503,7 +19502,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_AwakeSound
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19523,7 +19522,7 @@ HandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_AwakeSoundStopHandler(Han
     creator->dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19548,7 +19547,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BedEnterHa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19573,7 +19572,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BedFurnitu
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19598,7 +19597,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowDrawnHa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19623,7 +19622,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowRelease
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19648,7 +19647,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowZoomSta
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19673,7 +19672,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_BowZoomSto
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19713,7 +19712,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CameraOverrideStartHandler, IHa
 {
     object->BSTDerivedCreator<CameraOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -19738,7 +19737,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CameraOver
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19763,7 +19762,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CameraShak
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19788,7 +19787,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ChairEnter
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19813,7 +19812,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_ChairFurni
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19838,7 +19837,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CullFurnit
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19863,7 +19862,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_CullWeapon
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19888,7 +19887,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DeathEmote
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19913,7 +19912,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DeathStopH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19938,7 +19937,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DesyncInte
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19971,7 +19970,7 @@ DisableCharacterBumperHandlerCreator* BSTDerivedCreator_scalar_deleting_dtor_Dis
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -19996,7 +19995,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DisableCha
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -20019,7 +20018,7 @@ FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_DisableCo
     dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -20044,7 +20043,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_DoNotInter
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }

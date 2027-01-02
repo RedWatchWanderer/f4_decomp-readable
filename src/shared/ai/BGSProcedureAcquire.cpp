@@ -43,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "types/BGSProcessParams.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406c1a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -155,7 +156,7 @@ void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(execState + 0x18);
     if (value4 != 0) {
         const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(processingActor + 0x300);
+        const uint64_t value7 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(processingActor)->pCurrentProcess);
         if (value7 != 0) {
             BGSProcedureAcquire_ProcessHigh(self, arContext, processingActor);
             return;
@@ -837,20 +838,6 @@ public:
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
-};
-
-
-
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
 {
@@ -1051,7 +1038,7 @@ struct BGSProcedureAcquireExecState {
     uint32_t hAcquireRef;
     uint8_t unk10[0x10];
     BGSProcedureActivateExecState* pActivateExecState;
-    uint8_t unk28[0x18];
+    uint8_t TargetWrapper[0x18];
     PackageTarget* TargetWrapper_Pointer;
 };
 
@@ -1063,7 +1050,7 @@ extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExe
     PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, &value);
     void* p = self->pActivateExecState;
     if (p != nullptr) {
-        BGSProcedureActivateExecState_SetExternalTarget(p, &self->unk28);
+        BGSProcedureActivateExecState_SetExternalTarget(p, &self->TargetWrapper);
     }
 }
 }   // namespace ns_BGSProcedureAcquireExecState_InitLoadGame
@@ -1607,7 +1594,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureAcquire_ScalarDeletingD
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1624,7 +1611,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureAcquire(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1640,7 +1627,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureAcquireParamTypes(void* a
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1657,7 +1644,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureAcquireExecState(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1681,7 +1668,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureAcquire_ScalarDeletingDes
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1704,7 +1691,7 @@ void* BGSProcedureAcquire::BGSProcedureAcquire_scalar_deleting_dtor(unsigned int
 {
 	this->BGSProcedureAcquire::~BGSProcedureAcquire();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1720,7 +1707,7 @@ void BGSPackageDataPointerTemplate_dtor_IAITarget(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BGSProcedureAcquireExecState_scalar_deleting_dtor(void** self, uint32_t flags) {

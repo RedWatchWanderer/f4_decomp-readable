@@ -41,7 +41,7 @@
 #include "types/NiPathInterpolator.h"
 #include "layout/NiPointer_NiFloatData.h"
 #include "layout/NiPointer_NiPosData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c21070  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:761
 namespace ns_NiPathInterpolator_CreateClone {
@@ -118,7 +118,7 @@ NiPathInterpolator* NiPathInterpolator_CreateClone(NiPathInterpolator* self, voi
     AllocationContextScope_141c21070 scope;
     scope.Enter(0x74);
 
-    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);
+    NiPathInterpolator* clone = (NiPathInterpolator*)operator new(0x78);
     if (clone != 0)
     {
         NiKeyBasedInterpolator_ctor(clone);
@@ -294,7 +294,7 @@ struct SharedObject_141c214a0
     virtual void DeleteThis();
     long refCount;
     uint32_t unk0c;
-    int32_t unk10;
+    int32_t m_uiNumKeys;
     uint32_t unk14;
     void* m_pkKeys;
     int32_t unk20;
@@ -371,7 +371,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
     SharedObject_141c214a0* valueObject = object->m_spPathData;
     if (valueObject != 0)
     {
-        unsigned int uiNumPathKeys = valueObject->unk10;
+        unsigned int uiNumPathKeys = valueObject->m_uiNumKeys;
         void* context = valueObject->m_pkKeys;
         if (uiNumPathKeys != 0)
         {
@@ -1172,19 +1172,9 @@ struct KeyGroup
     uint8_t keySize;
 };
 
-// src: RTTI (NiPosData); its key group as nif.xml names it (Data)
-class NiPosData : public NiObject
-{
-public:
-    KeyGroup data;
-};
+class NiPosData;
 
-// src: RTTI (NiFloatData); its key group as nif.xml names it (Data)
-class NiFloatData : public NiObject
-{
-public:
-    KeyGroup data;
-};
+class NiFloatData;
 
 // Makes a float data's keys cover a time range.
 void NiFloatData_GuaranteeKeysAtStartAndEnd(NiFloatData* data, float start, float end);
@@ -1733,39 +1723,14 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 }   // namespace ns_NiPosData_ctor
 
 // @f4 0x141c23720  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_NiPosData_operator_assign {
+// Only the counted base of the class matters here.
+class NiPosData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiPosData_operator_assign
+template NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>&
+    NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>::operator=(
+        ns_NiPointer_NiPosData_operator_assign::NiPosData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c23790
 extern int MemoryManager_Instance_uiinitFence;
@@ -1778,7 +1743,7 @@ void* NiPathInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPathInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1794,7 +1759,7 @@ void* NiPosData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPosData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

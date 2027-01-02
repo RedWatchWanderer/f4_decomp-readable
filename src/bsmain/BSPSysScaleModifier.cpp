@@ -15,7 +15,8 @@
 #include "shared/NiQuaternion.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "NiPointer.h"
 
 // @f4 0x141cfe280  bsmain/BSPSysScaleModifier.cpp:80
 uint64_t NiPSysModifier_CopyMembers();
@@ -81,7 +82,7 @@ void BSTableCurve_LoadBinary(void*, void*);
 void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 {
     NiPSysModifier_LoadBinary(apArg1, kStream);
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+    void* memory = operator new(0 + 0x20);
     Object2* value5 = (Object2*)memory;
     if (memory != 0)
     {
@@ -191,7 +192,7 @@ void* BSPSysScaleModifier_CreateObject()
 {
     Marker marker;
 
-    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)operator new(0x38);
     if (pkObject != nullptr)
     {
         NiPSysModifier_ctor(pkObject);
@@ -368,56 +369,12 @@ void CreateNS_BSPSysScaleModifier_Create(void)
 }
 
 // @f4 0x141cfe6d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSTableCurve>& NiPointer<BSTableCurve>::operator=(const NiPointer<BSTableCurve>&);
+
 
 // @f4 0x141cfe710  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTableCurve>& NiPointer<BSTableCurve>::operator=(BSTableCurve*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141cfe770
 namespace ns_BSPSysScaleModifier_scalar_deleting_dtor {
@@ -468,7 +425,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

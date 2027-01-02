@@ -26,7 +26,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BGSAttractionRule.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -828,7 +828,7 @@ void BSTScatterTableBase_KillTable_BGSAttractionRule(PoolOwner* owner, void (*aF
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -999,7 +999,7 @@ void BSTScatterTableBase_dtor_BGSAttractionRule(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1066,7 +1066,7 @@ BSTScatterTableEntry_BGSKeyword_ptr_BGSAttractionRule_ptr* BSTScatterTableEntry_
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1101,7 +1101,7 @@ KeywordFactory* KeywordFactory::ConcreteObjectFormFactory_BGSKeyword_4_70_4_scal
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1131,7 +1131,7 @@ void* BGSKeyword_scalar_deleting_dtor(BGSKeyword* apArg1, int apArg2)
     TESForm_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1151,7 +1151,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BGSAttractionRule(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 
 // @f4 0x140569e80  bscore/BSTArray.inl:1188
@@ -1197,7 +1197,7 @@ public:
 template <>
 BGSKeyword* ConcreteFormFactory<BGSKeyword, 4>::DoCreate()  // src: RTTI
 {
-    BGSKeyword* keyword = static_cast<BGSKeyword*>(MemoryManager::Instance().Allocate(sizeof(BGSKeyword), 0, false));
+    BGSKeyword* keyword = static_cast<BGSKeyword*>(operator new(sizeof(BGSKeyword)));
     if (keyword)
     {
         TESForm_ctor(keyword);
@@ -1216,7 +1216,7 @@ BGSKeyword* ConcreteFormFactory<BGSKeyword, 4>::DoCreate()  // src: RTTI
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule {
 void BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSAttractionRule
 
@@ -1566,9 +1566,7 @@ void BSTScatterTable<uint64_t, uint64_t, CellWorldHandleMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(Entry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -1594,7 +1592,7 @@ void BSTScatterTable<uint64_t, uint64_t, CellWorldHandleMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSAttractionRule

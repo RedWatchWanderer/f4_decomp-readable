@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HashMap.h"
 #include "shared/BGSChangeFlags.h"
 #include "types/BGSFormChanges.h"
@@ -643,7 +643,7 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
             if (pentry->pNext != 0)
             {
                 void* pBlock = pentry->Value_UnloadedFormBuffer;
-                MemoryManager::Instance().Deallocate(pBlock, false);
+                operator delete[](pBlock);
                 pentry->Value_UnloadedFormBuffer = NULL;
                 pentry->pNext = 0;
             }
@@ -653,7 +653,7 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
         if (abFreeMemory)
         {
             void* pSlots = self->m_pSlots;
-            MemoryManager::Instance().Deallocate(pSlots, false);
+            ourFree(pSlots);
             self->m_uiCount = 0;
             self->m_pSlots = NULL;
         }
@@ -687,7 +687,7 @@ struct BGSFormChanges
 
 inline void ReleaseAllocation(void* allocation)
 {
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete[](allocation);
 }
 
 void DeleteFormChangesBufferFunctor_operator_call(DeleteFormChangesBufferFunctor* context, const ReleaseEvent* event, BGSFormChanges* arChanges)
@@ -710,7 +710,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSFormChanges(BSTScatterTableEn
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -729,7 +729,7 @@ class BGSUnloadedFormBuffer;
 void BGSUnloadedFormBuffer_DeleteBuffer(BGSUnloadedFormBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    operator delete[](lValue);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BGSUnloadedFormBuffer_DeleteBuffer

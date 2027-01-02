@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysModifierCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <atomic>
@@ -119,11 +119,6 @@ void NiPSysModifierCtlr_RegisterStreamables(void)
 // @f4 0x141c64890  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:154
 namespace ns_NiPSysModifierCtlr_SaveBinary {
 struct NiPSysModifierCtlr;
-
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiPSysModifierCtlr
 {
@@ -526,10 +521,6 @@ NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* ap
 
 // @f4 0x141c64c10  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:30
 namespace ns_NiPSysModifierCtlr_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiPSysModifierCtlr
 {
@@ -599,15 +590,6 @@ struct NiObjectNET : NiObject
     NiTimeController* m_spControllers;          // 0x18
     NiExtraDataContainer* pExtra;                   // 0x20
 };
-
-struct NiTimeController : NiObject
-{
-    char m_kFlagsAndTimes[0x38 - sizeof(NiObject)];
-    NiObjectNET* m_pkTarget;        // 0x38
-    NiTimeController* m_spNext;                 // 0x40
-};
-
-
 
 struct NiPSysModifier : NiObject
 {
@@ -725,7 +707,7 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

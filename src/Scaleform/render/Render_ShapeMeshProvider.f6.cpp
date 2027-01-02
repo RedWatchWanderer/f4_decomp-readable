@@ -103,7 +103,7 @@ public:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -323,14 +323,6 @@ typedef Matrix2x4<float> Matrix2F;
 namespace Scaleform { namespace Render {
 class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
-class Image : public ImageBase
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class StateData
 {
 };
 }}
@@ -985,7 +977,7 @@ public:
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1002,12 +994,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -4045,12 +4031,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4061,13 +4042,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>
@@ -4271,12 +4246,8 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-struct FillStyleType
-{
-};
-struct StrokeStyleType
-{
-};
+struct FillStyleType;
+struct StrokeStyleType;
 class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
 {
 public:
@@ -4308,9 +4279,7 @@ struct Scale9GridInfo : public RefCountBase<Scale9GridInfo, StatRender_TreeCache
 };
 }}
 namespace Scaleform { namespace Render {
-struct ToleranceParams
-{
-};
+struct ToleranceParams;
 }}
 namespace Scaleform { namespace Render {
 typedef float CoordType;

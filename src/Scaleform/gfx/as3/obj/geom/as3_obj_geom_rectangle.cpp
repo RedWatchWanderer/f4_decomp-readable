@@ -5217,7 +5217,7 @@ struct VM {
     uint8_t HandleException;
 };
 
-struct Value {};
+struct Value;
 
 struct Scaleform_GFx_AS3_UnboxArgV0 {
     VM* Vm;         // +0x00
@@ -5401,14 +5401,7 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_PerspectiveProjection {
 // Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> >::~UnboxArgV0
 // src: PDB 1.10.155
 
-// ActionScript value: type flags and a 16-byte payload. // src: PDB 1.10.155
-struct Value
-{
-    unsigned int Flags; // +0x00
-    int pad04;          // +0x04
-    void* pad08;        // +0x08
-    void* pad10;        // +0x10
-};
+struct Value;
 
 // ActionScript virtual machine: HandleException is set while an ActionScript
 // exception is pending and no result may be produced. // src: PDB 1.10.155
@@ -6874,6 +6867,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_dtor(Vector3D* object) {
 
 // @f4 0x1423c7f00
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_geom
+{
+struct Vector3D
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_GFx_AS3_Class_dtor(void* self);
 
@@ -6891,9 +6905,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
         if ((reinterpret_cast<uintptr_t>(p60) & 1) != 0) {
             self->Z_AXIS = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p60) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p60) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p60)->RefCount;
             if ((v & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p60) + 0x20) = v - 1;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p60)->RefCount = v - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p60);
             }
         }
@@ -6903,9 +6917,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
         if ((reinterpret_cast<uintptr_t>(p58) & 1) != 0) {
             self->Y_AXIS = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p58) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p58) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p58)->RefCount;
             if ((v & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p58) + 0x20) = v - 1;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p58)->RefCount = v - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p58);
             }
         }
@@ -6917,9 +6931,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
             Scaleform_GFx_AS3_Class_dtor(self);
             return;
         }
-        uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p50) + 0x20);
+        uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p50)->RefCount;
         if ((v & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p50) + 0x20) = v - 1;
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p50)->RefCount = v - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p50);
         }
     }
@@ -12306,12 +12320,7 @@ public:
 
 namespace Instances { namespace fl_geom {
 
-class Point : public fl::Object
-{
-public:
-    double x; // +0x40
-    double y; // +0x48
-};
+class Point;
 
 class Rectangle : public fl::Object
 {
@@ -13781,15 +13790,7 @@ public:
 
 namespace AS3 {
 
-// A script value.  src: PC_PDB_2019
-class Value
-{
-public:
-    uint32_t Flags;                  // 0x00
-    uint32_t m_pad004;               // 0x04
-    GFx::ASStringNode* m_pStringNode; // 0x08
-    char m_pad010[0x10];             // 0x10
-};
+class Value;
 
 class VM
 {

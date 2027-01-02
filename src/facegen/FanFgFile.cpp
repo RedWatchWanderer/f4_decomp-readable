@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <xmemory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdint.h>
 #include <xutility>
@@ -19,6 +20,7 @@
 #include <emmintrin.h>
 #include "types/FanFgResidualS.h"
 #include "enums/FutErrorCodeE.h"
+#include <memory>
 
 // @f4 0x142931af0  facegen/FanFgFile.cpp:336
 namespace ns_readBuffer {
@@ -130,7 +132,7 @@ unsigned char* AllocateCharArray(unsigned __int64 _Count)
         void* pObject = 0;
         if (_Count <= static_cast<unsigned __int64>(-1))
         {
-            pObject = MemoryManager::Instance().Allocate(_Count, 0, false);
+            pObject = operator new(_Count);
         }
 
         if (pObject)
@@ -153,7 +155,7 @@ void* std_Allocate_short(uint64_t _Count)
     void* result = 0;
     if (_Count != 0 && _Count <= 0x7fffffffffffffffULL)
     {
-        result = MemoryManager::Instance().Allocate(_Count * 2, 0, false);
+        result = operator new(_Count * 2);
     }
     if (result == 0 && _Count != 0)
         std::_Xbad_alloc();
@@ -170,7 +172,7 @@ namespace ns_std_Allocate_FanFgResidualS {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
@@ -206,9 +208,6 @@ uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, ui
 namespace ns_std_Move_FanFgResidualS_FanFgResidualS {
 #define _HAS_EXCEPTIONS 0
 
-// The engine routes global new/delete to its MemoryManager in this unit.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 // A dense matrix over a vector of values.  src: PC_PDB_2019 (class name).  Reasoned members.
 template <class T>
@@ -628,26 +627,7 @@ FanFgResidualS* FanFgResidualS_ctor_FanFgFile_2(FanFgResidualS* object)
 }   // namespace ns_FanFgResidualS_ctor_FanFgFile_2
 
 // @f4 0x142932d70  VC/vector:899
-namespace ns_std_vector_short_std_allocator_short_dtor {
-// A heap buffer: the block pointer followed by two fields that are cleared when the block is released.
-struct std_vector_short {
-    void* _Myfirst;
-    uint64_t _Mylast;
-    uint64_t _Myend;
-};
-
-// std_vector_short_std_allocator_short_dtor: releases the heap block of a buffer and clears the buffer.  src: reasoned name (placeholder kept)
-void std_vector_short_std_allocator_short_dtor(std_vector_short* buffer)
-{
-    void* block = buffer->_Myfirst;
-    if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
-        buffer->_Myfirst = 0;
-        buffer->_Mylast = 0;
-        buffer->_Myend = 0;
-    }
-}
-}   // namespace ns_std_vector_short_std_allocator_short_dtor
+template std::vector<short,std::allocator<short> >::~vector(void);
 
 // @f4 0x142932dd0
 namespace ns_FanFgResidualS_operator_assign {
@@ -859,69 +839,11 @@ void uchar_Vector::_Reserve(size_t _Count)
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Reserve
 
 // @f4 0x142933750  VC/vector:1525
-namespace ns_std_vector_short_std_allocator_short_Reserve {
-namespace std {
-__declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
-}
-struct Element {
-    char data[0x2];
-};
-struct std_vector_short {
-    Element* _Myfirst;
-    Element* _Mylast;
-    Element* _Myend;
-};
-void std_vector_short_std_allocator_short_Reallocate(std_vector_short* vector, size_t capacity);
-
-// The capacity to grow to for count elements (half again, at least count).
-inline size_t GrowTo(const std_vector_short* vector, size_t count)
-{
-    size_t capacity = vector->_Myend - vector->_Myfirst;
-    capacity = 0x7FFFFFFFFFFFFFFF - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
-    if (capacity < count) {
-        capacity = count;
-    }
-    return capacity;
-}
-
-// Makes room for count more 0x2-byte elements (reallocation by std_vector_short_std_allocator_short_Reallocate).
-void std_vector_short_std_allocator_short_Reserve(std_vector_short* vector, size_t _Count)
-{
-    if (static_cast<size_t>(vector->_Myend - vector->_Mylast) < _Count) {
-        size_t size = vector->_Mylast - vector->_Myfirst;
-        if (0x7FFFFFFFFFFFFFFF - size < _Count) {
-            std::_Xlength_error("vector<T> too long");
-        }
-        std_vector_short_std_allocator_short_Reallocate(vector, GrowTo(vector, size + _Count));
-    }
-}
-}   // namespace ns_std_vector_short_std_allocator_short_Reserve
+template void std::vector<short,std::allocator<short> >::_Reserve(unsigned __int64);
 
 // @f4 0x1429337e0  VC/vector:1525
-namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve {
-namespace std {
-__declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
-}
-struct std_vector_FanFgResidualS {
-    FanFgResidualS* _Myfirst;
-    FanFgResidualS* _Mylast;
-    FanFgResidualS* _Myend;
-};
-size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(std_vector_FanFgResidualS* vector, size_t count);
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(std_vector_FanFgResidualS* vector, size_t capacity);
-
-// Makes room for count more 0x88-byte elements (growth from std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to, reallocation by std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate).
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve(std_vector_FanFgResidualS* vector, size_t _Count)
-{
-    if (static_cast<size_t>(vector->_Myend - vector->_Mylast) < _Count) {
-        size_t size = vector->_Mylast - vector->_Myfirst;
-        if (0x1E1E1E1E1E1E1E1 - size < _Count) {
-            std::_Xlength_error("vector<T> too long");
-        }
-        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(vector, std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(vector, size + _Count));
-    }
-}
-}   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve
+struct FanFgResidualS;
+template void std::vector<FanFgResidualS,std::allocator<FanFgResidualS> >::_Reserve(unsigned __int64);
 
 // @f4 0x142933880  VC/vector:1535
 namespace ns_std_vector_short_std_allocator_short_Tidy {
@@ -939,7 +861,7 @@ void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 	unsigned __int64 oldMyfirst = apThis->_Myfirst;
 	if (oldMyfirst)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldMyfirst, false);
+	operator delete((void*)oldMyfirst);
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
@@ -993,7 +915,7 @@ unsigned char* MemoryManager::std_Wrap_alloc_std_allocator_unsigned_char_allocat
 {
     unsigned char* block = nullptr;
     if (_Count != 0 && _Count <= (unsigned __int64)-1) {
-        block = static_cast<unsigned char*>(::MemoryManager::Instance().Allocate(_Count, 0, false));
+        block = static_cast<unsigned char*>(operator new(_Count));
     }
     if (_Count != 0 && block == nullptr)
         std::_Xbad_alloc();
@@ -1015,7 +937,7 @@ void* AllocateWordRun(void* /*manager, unused*/, size_t _Count)
     void* block = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7fffffffffffffffull) {
-            block = MemoryManager::Instance().Allocate(_Count * 2, 0, false);
+            block = operator new(_Count * 2);
         }
         if (block == nullptr)
             std::_Xbad_alloc();
@@ -1033,7 +955,7 @@ namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -1054,46 +976,7 @@ FanFgResidualS* Allocator::std_Wrap_alloc_std_allocator_FanFgResidualS_allocate(
 }   // namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_allocate
 
 // @f4 0x142933ad0  VC/xmemory0:590
-namespace ns_std_allocator_unsigned_char_allocate {
-namespace std {
-
-template <class T>
-class allocator;
-
-__declspec(noreturn, dllimport) void _Xbad_alloc();
-
-} // namespace std
-
-namespace std {
-
-template <class T>
-class allocator {
-public:
-    T* allocate(unsigned __int64 count);
-};
-
-// src: PC_PDB_2019 0x142933ad0
-template <>
-unsigned char* allocator<unsigned char>::allocate(unsigned __int64 _Count)
-{
-    unsigned char* block = 0;
-    if (_Count != 0) {
-        if (_Count > (unsigned __int64)-1) {
-            goto bad_alloc;
-        }
-        block = static_cast<unsigned char*>(MemoryManager::Instance().Allocate(_Count, 0, false));
-        if (block == 0) {
-            goto bad_alloc;
-        }
-    }
-    return block;
-
-bad_alloc:
-    _Xbad_alloc();
-}
-
-} // namespace std
-}   // namespace ns_std_allocator_unsigned_char_allocate
+template unsigned char *std::allocator<unsigned char>::allocate(unsigned __int64);
 
 // @f4 0x142933b30  VC/xmemory0:590
 namespace ns_std_allocator_short_allocate {
@@ -1151,7 +1034,7 @@ void* std_allocator_FanFgResidualS_allocate(void* unused, size_t _Count)
         if (_Count > (size_t)-1 / sizeof(Element))
             goto fail;
 
-        block = MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
+        block = operator new(_Count * sizeof(Element));
         if (block == NULL)
             goto fail;
     }
@@ -1248,7 +1131,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void std_Wrap_alloc_std_allocator_short_deallocate(void*, void* block, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x142933e00  VC/xmemory0:585
@@ -1261,7 +1144,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void std_allocator_short_deallocate(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x142933fa0  VC/vector:1381

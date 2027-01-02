@@ -4,7 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "types/TESTopicInfo.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14144ede0  game/script/bindings/BGSTESTopicInfoBindings.cpp:48
 
@@ -98,7 +98,6 @@ class IFunction : public BSIntrusiveRefCounted {
 public:
     virtual ~IFunction();
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 };
 

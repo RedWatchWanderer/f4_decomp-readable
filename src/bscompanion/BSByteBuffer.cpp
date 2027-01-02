@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -37,7 +38,7 @@ extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t aCapacit
     self->vftable = &BSByteBuffer_vftable;
     BSFixedString_ctor_2(&self->unk08, arName);
     self->ExpansionFactor = aExpansionFactor;
-    void* mem = MemoryManager::Instance().Allocate(aCapacity, false, false);
+    void* mem = operator new[](aCapacity);
     self->Capacity = aCapacity;
     self->Offset = 0;
     self->pData = mem;
@@ -67,7 +68,7 @@ BSByteBuffer::~BSByteBuffer()
 {
     void* block = this->pData;
     this->vtable = BSByteBuffer_vftable;
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
     BSFixedString_dtor(this->subobject08);
 }
 
@@ -125,10 +126,10 @@ void BSCoreMessage_Warning(void*, unsigned __int64);
 void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 {
 	unsigned __int64 newCapacity = Capacity + aAmount;
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(newCapacity, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new[](newCapacity);
 	memcpy_s((void*)r1, newCapacity, (const void*)pData, Capacity);
 	unsigned __int64 u182 = pData;
-	MemoryManager::Instance().Deallocate((void*)u182, false);
+	operator delete[]((void*)u182);
 	pData = r1;
 	Capacity = newCapacity;
 	unsigned __int64 r5 = BSFixedString_QString(&Name);
@@ -137,64 +138,11 @@ void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 }   // namespace ns_BSByteBuffer_ExpandBy
 
 // @f4 0x141b0a970  VC/functional:516
-namespace ns_std_Func_class_dtor_uchar_uint64 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_uchar_uint64(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_uchar_uint64
+template std::_Func_class<void,unsigned char *,unsigned __int64,unsigned __int64 &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x141b0a9a0  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+template std::function<void(unsigned char*, unsigned __int64, unsigned __int64&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor();
-};
-
-void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x141b0a9f0  VC/functional:516
 // Invokes the stored callable with the two values.
@@ -235,37 +183,7 @@ BSByteBuffer* BSByteBuffer_scalar_deleting_dtor(BSByteBuffer* apArg1, int apArg2
 }   // namespace ns_BSByteBuffer_scalar_deleting_dtor
 
 // @f4 0x141b0ab00  VC/functional:516
-namespace ns_std_Func_class_Tidy_uchar_uint64 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_uchar_uint64(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_uchar_uint64
+template void std::_Func_class<void,unsigned char *,unsigned __int64,unsigned __int64 &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x142aec7d0  bscompanion/BSByteBuffer.cpp:19
 namespace ns_init_BSByteBuffer_DEFAULT_NAME {

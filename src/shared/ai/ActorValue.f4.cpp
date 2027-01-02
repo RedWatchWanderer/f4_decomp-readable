@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "Setting.h"
 #include "shared/BGSLocalizedString.h"
@@ -138,7 +139,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
                                                uint32_t auiSortIndex, uint32_t auFlags, DerivationFunction apDerivationFunction,
                                                uint32_t auiNumDependentActorValues, ...)
 {
-    ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(MemoryManager::Instance().Allocate(0x190, 0, false));
+    ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(operator new(0x190));
     ActorValueInfo* pinfo;
     if (pMemory != nullptr)
         pinfo = ActorValueInfo_ctor_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);
@@ -254,21 +255,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
 };
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {

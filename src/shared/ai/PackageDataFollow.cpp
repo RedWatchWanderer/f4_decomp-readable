@@ -1,6 +1,6 @@
 // Functions of shared/ai/PackageDataFollow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -78,7 +78,7 @@ void TESFollowPackageData::Copy(TESPackageData* apCopy) {
             target = 0;
         }
         if (pcopy->target) {
-            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+            void* memory = operator new(0x20);
             target = memory ? static_cast<PackageTarget*>(memory)->PackageLocation_ctor() : 0;
             target->PackageLocation_Copy(pcopy->target, false);
         }
@@ -208,7 +208,7 @@ void TESFollowPackageData::TESFollowPackageData_LoadGame(BGSLoadFormBuffer* apLo
     bool bhasLocation = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
     if (bhasLocation) {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         LoadedData* loaded = memory ? PackageLocation_ctor(memory) : 0;
         pStartLocation = loaded;
         PackageLocation_LoadGame(loaded, apLoadGameBuffer);
@@ -245,7 +245,7 @@ void* TESFollowPackageData_scalar_deleting_dtor(TESFollowPackageData* apArg1, in
     apArg1->m0 = TESPackageData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

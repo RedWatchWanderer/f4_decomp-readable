@@ -1,6 +1,7 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <time.h>
 #include <windows.h>
@@ -25,6 +26,7 @@
 #include "NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
@@ -41,7 +43,7 @@ void BSTEventSource_MainStatus_StageEvent_Notify(void* p, int* a);
 
 static inline void* HeapAlloc_FUN(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct ContextSave {
@@ -210,7 +212,7 @@ extern IOManager* pIOManager;
 
 struct Flags940_FUN {
     char unk000[0x940];
-    bool unk940;
+    bool kQueuedTargetLoc_bIsValid;
 };
 extern Flags940_FUN* pPlayer;
 extern bool bPipboyCompanionEnabled_uValue_str;
@@ -658,7 +660,7 @@ bool Main_StartUp()
         SendState(2);
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
-            if (!pPlayer->unk940) {
+            if (!pPlayer->kQueuedTargetLoc_bIsValid) {
                 void* pstartcell = 0;
                 startGame = Main_InitStartCell(&pstartcell);
                 if (!startGame) {
@@ -1678,7 +1680,7 @@ void Main::OnIdle()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler)
         BSPlatform_BSBethesdaPlatform_Update(BSTSingletonSDMBase_pinstanceS_BSPlatform);
 
-    Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
+    Main_OnIdle_UpdateHighActorsArraySorted(this, BSMAX(fMaxFocusShadowMapDistance_uValue_str, fMaxActorVegetationCollisionDistance_uValue_str));
     Main_Swap(this);
 
     bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);
@@ -1756,6 +1758,12 @@ void Main::OnIdle()
 // Main_LaunchVisibilityQueries: 201 bytes.
 // src: reasoned name (unknown; placeholder accepted, flagged Q9)
 
+struct SceneGraph
+{
+    char pad0[0x140];
+    void* spCamera; // +0x140
+};
+
 extern "C" {
 float PlayerCamera_GetAdjustedWorldFOV(void* self);
 unsigned char UI_UseFreezeFrameMenuBackground(void* self);
@@ -1800,7 +1808,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
         if (bFreezeFrameTargetCopied != 0) return;
     L95:
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
-        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
+        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, reinterpret_cast<SceneGraph*>(Main_spWorldRoot)->spCamera);
     }
 }
 
@@ -2067,47 +2075,23 @@ void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 
 // @f4 0x140d3c710  game/misc/Main.cpp:6833
 namespace ns_Main_FreeMenuRootNode {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_spMenuRoot;
+extern NiPointer<NiRefObject> Main_spMenuRoot;
 
 void Main_FreeMenuRootNode()
 {
-	NiRefObject* pObject = Main_spMenuRoot;
-	if (pObject)
-	{
-		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_spMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode
 
 // @f4 0x140d3c740  game/misc/Main.cpp:6828
 namespace ns_Main_FreeMenuRootNode3D {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_sp3DMenuRoot;
+extern NiPointer<NiRefObject> Main_sp3DMenuRoot;
 
 void Main_FreeMenuRootNode3D()
 {
-	NiRefObject* pObject = Main_sp3DMenuRoot;
-	if (pObject)
-	{
-		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_sp3DMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode3D
 

@@ -4,6 +4,7 @@
 #include "MagicTarget.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -351,8 +352,6 @@ class CombatPathingSearchArea : public CombatObject, public CombatMathUtilities:
 {
 public:
     CombatPathingSearchArea();
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 };
 
@@ -464,9 +463,6 @@ public:
 // src: PC_PDB_2019 (class CombatPathingSearchArea, vftable ??_7CombatPathingSearchArea@@6B@)
 class CombatPathingSearchArea {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     CombatPathingSearchArea();
     virtual void Unk00();
     virtual void DeleteThis();
@@ -1273,7 +1269,7 @@ template<class Derived, class Base> struct BSTDerivedCreator : IBSTCreator<Base>
 };
 // src: PC_PDB_2019 0x1411f47f0
 template<> CombatObjectBase* BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatPathingDebugData), 0, false);
+    void* storage = operator new(sizeof(CombatPathingDebugData));
     return storage ? new(storage) CombatPathingDebugData(EmptyName()) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create
@@ -1339,7 +1335,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1411f4a70
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 

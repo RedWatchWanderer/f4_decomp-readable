@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
@@ -308,11 +308,11 @@ void BGSProcedureBase::Load(TESFile* apFile)
     const uint32_t uiCount = GetParameterCount();
     Parameters.Load(apFile, uiCount);
     if (apFile->GetTESChunk() == CHUNK_PFO2) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageFlagOverrides));
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load(apFile);
     } else if (apFile->GetTESChunk() == CHUNK_PFOR) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageFlagOverrides));
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load_DEPRECATED(apFile);
     }
@@ -585,7 +585,7 @@ extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, BGSPac
 {
     void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
-        MemoryManager::Instance().Deallocate(oldPtr, false);
+        operator delete(oldPtr);
     }
     self->pFlagOverrides = apOverrides;
 }
@@ -1536,7 +1536,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureDone_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1558,7 +1558,7 @@ ProcedureCreator* ProcedureCreator::AutoRegisterFactory_scalar_deleting_dtor_BGS
     dispatch = IBSTCreator_IProcedure_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1573,7 +1573,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDoneParamTypes(void* apAr
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1596,7 +1596,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureDone_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1619,7 +1619,7 @@ void* BGSProcedureDone::BGSProcedureDone_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSProcedureDone::~BGSProcedureDone();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

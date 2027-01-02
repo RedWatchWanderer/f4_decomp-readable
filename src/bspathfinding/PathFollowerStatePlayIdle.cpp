@@ -1,4 +1,6 @@
 // Functions of bspathfinding/PathFollowerStatePlayIdle in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -11,6 +13,9 @@
 #include "types/PathFollowerStatePlayIdle.h"
 #include "types/BSPathingStreamWrite.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x142567a40  bspathfinding/PathFollowerStatePlayIdle.cpp:31
 uint64_t MovementCorrection_Write(uint64_t);
@@ -345,10 +350,8 @@ namespace ns_BSTSmartPointer_operator_assign_PathFollowerStatePlayIdle {
 // Counted-pointer assignment: when the object changes, adds a reference to the new one (count at +0x00), stores it
 // and releases the old one.
 
-struct PathIdleData
-{
-	long uiRefCount;  // 00
-};
+struct PathIdleData : public BSIntrusiveRefCounted
+{};
 
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* a_object);
 
@@ -364,9 +367,7 @@ BSTSmartPointer_PathIdleData* BSTSmartPointer_PathIdleData::BSTSmartPointer_oper
 	PathIdleData* object = aRhs.pPtr;
 	PathIdleData* old = pPtr;
 	if (object != old) {
-		if (object)
-			_InterlockedIncrement(&object->uiRefCount);
-		pPtr = object;
+		pPtr = BSTSmartPointerIntrusiveRefCount<PathIdleData>::Acquire(object);
 		BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
 	}
 	return this;
@@ -384,7 +385,7 @@ void* PathFollowerStatePlayIdle_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathFollowerStatePlayIdle_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

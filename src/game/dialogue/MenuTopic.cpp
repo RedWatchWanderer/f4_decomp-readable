@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -238,7 +239,7 @@ void MenuTopicManager_dtor(MenuTopicManager* apThis)
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
 	if (!decRef)
 	{
-	MemoryManager::Instance().Deallocate((void*)u202, false);
+	operator delete((void*)u202);
 	}
 	}
 	apThis->pVtable8 = BSTEventSink_PositionPlayerEvent_vftable;
@@ -540,7 +541,7 @@ void MenuTopicManager::ClearData()
         pInputLayer = nullptr;
         if (BSInputEnableLayer_DecRef(pLayer) == 0)
         {
-            MemoryManager::Instance().Deallocate(pLayer, false);
+            operator delete(pLayer);
         }
     }
 
@@ -818,8 +819,8 @@ unsigned char MenuTopicManager_IsCraftingMenuOpen()
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 workshopMenu = InterfaceStrings_QWorkshopMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
+	if (!menuOpen)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
@@ -941,8 +942,8 @@ void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
     if (apActor != 0) {
-        uint32_t value3 = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
-        self->hLastSpeaker.iBits = value3;
+        uint32_t bits = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
+        self->hLastSpeaker.iBits = bits;
         return;
     }
     self->hLastSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;
@@ -1818,7 +1819,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_0183a108(void** self, uint32_t flags) {
@@ -1841,7 +1842,7 @@ void* ScalarDeletingDestructor(MenuTopicManager* object, unsigned int flags)
 {
     MenuTopicManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

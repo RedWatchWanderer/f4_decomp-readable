@@ -30,7 +30,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/ClosestQuestTarget.h"
 #include "types/ActiveEffect.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c5daf0  game/magic/GuideEffect.cpp:117
 namespace ns_FindNearestObjective {
@@ -398,8 +398,6 @@ public:
     ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     virtual ~ActiveEffect();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
@@ -538,17 +536,6 @@ private:
     BSScopedHandleRef(const BSScopedHandleRef&);
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
-
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not used here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
-
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
 // src: modding-community layout (the members)

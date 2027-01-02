@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -387,11 +388,11 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
             if (target != 0)
             {
                 TESQuestTarget_dtor(target);
-                MemoryManager::Instance().Deallocate(target, false);
+                operator delete(target);
             }
         }
         void* targets = apThis->pTargetsA;
-        MemoryManager::Instance().Deallocate(targets, false);
+        operator delete[](targets);
         apThis->pTargetsA = 0;
         apThis->uiNumTargets = 0;
     }
@@ -559,7 +560,7 @@ void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* arTarget
 
 // @f4 0x1405779c0  shared/tesforms/character/BGSQuestObjective.cpp:261
 namespace ns_BGSQuestObjective_UpdateCurrentTargetList_BSScrapArray {
-struct TESQuest {};
+class TESQuest;
 
 template <class T>
 struct BSScrapArray
@@ -1473,8 +1474,7 @@ template BSTObjectArena<BGSQuestObjective*, BSTObjectArenaScrapAlloc, 32>::~BSTO
 
 // @f4 0x140578b40  shared/tesforms/character/BGSQuestObjective.cpp:212
 namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
-class TESQuest {};
-struct REF_DATA {};
+class TESQuest;
 
 namespace BSContainer {
 enum ForEachResult {
@@ -1628,7 +1628,7 @@ void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     TESQuestTarget_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

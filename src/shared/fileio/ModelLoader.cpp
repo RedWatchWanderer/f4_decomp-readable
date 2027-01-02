@@ -81,6 +81,7 @@
 #include "types/QueuedReference.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/AttachDistant3DTask.h"
 
 namespace Scaleform { class SysAllocBase; }
 
@@ -233,17 +234,25 @@ uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 // @f4 0x1400e0ef0  shared/fileio/ModelLoader.cpp:309
 namespace ns_QueuedModel_RequestBaseModel {
+struct QueuedModel
+{
+    char pad0[0xC0];
+    unsigned int HandlesA_iSize; // +0xC0
+    char padC4[0xC];
+    unsigned int uiBaseModelIndex; // +0xD0
+};
+
 uint64_t TESModelDB_TESQueuedHandles_AddRequest();
 
 void QueuedModel_RequestBaseModel(uint64_t self)
 {
-    const uint32_t uioldSize = *reinterpret_cast<const uint32_t*>(self + 0xc0);
+    const uint32_t uioldSize = reinterpret_cast<QueuedModel*>(self)->HandlesA_iSize;
     TESModelDB_TESQueuedHandles_AddRequest();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     if (uioldSize >= value3) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0xd0) = uioldSize;
+    reinterpret_cast<QueuedModel*>(self)->uiBaseModelIndex = uioldSize;
 }
 }   // namespace ns_QueuedModel_RequestBaseModel
 
@@ -340,6 +349,12 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
 
 // @f4 0x1400e0fd0  shared/fileio/ModelLoader.cpp:345
 namespace ns_QueuedReference_dtor {
+struct TESObjectREFR
+{
+    char pad0[0xF0];
+    __int64 pLoadedData; // +0xF0
+};
+
 struct QueuedReference
 {
     char pad0[0x308];
@@ -417,7 +432,7 @@ void QueuedReference_dtor(__int64 self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
     v1026 = spref;
     if (v1026 != (__int64)0) {
-        if (*(__int64*)((char*)(v1026) + 240) == v1010) {
+        if (reinterpret_cast<TESObjectREFR*>(v1026)->pLoadedData == v1010) {
             v1028 = v1026 + (__int64)72;
             hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
@@ -452,7 +467,7 @@ void QueuedReference_dtor(__int64 self)
     attachDistant3DTask = *(__int64*)((char*)(self) + 792);
     v1111 = (unsigned int)(1);
     if (attachDistant3DTask != (__int64)0) {
-        t26 = (__int64)&*(int*)((char*)(attachDistant3DTask) + 48);
+        t26 = (__int64)&((AttachDistant3DTask*)attachDistant3DTask)->iRefCount;
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == 0) {
             v1113 = v1111;
@@ -461,7 +476,7 @@ void QueuedReference_dtor(__int64 self)
     }
     oldCloned3D = *(__int64*)((char*)(self) + 784);
     if (oldCloned3D != (__int64)0) {
-        t33 = (__int64)&*(int*)((char*)(oldCloned3D) + 8);
+        t33 = (__int64)&((NiAVObject*)oldCloned3D)->m_uiRefCount;
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == 0) {
             ((vc3*)(oldCloned3D))->DeleteThis();
@@ -865,7 +880,7 @@ struct TESObjectREFR
 struct Object5
 {
     uint8_t pad0[0xb8];
-    void* mb8;
+    void* pParentCell;
 };
 
 struct Object6
@@ -922,18 +937,18 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
             value8->Set3D(0, 1);
             value10 = (Object5*)value8;
         }
-        if (value10->mb8 != 0)
+        if (value10->pParentCell != 0)
         {
-            TESObjectCELL_DecQueuedRefCount(value10->mb8);
+            TESObjectCELL_DecQueuedRefCount(value10->pParentCell);
             unsigned char result6 = TESObjectREFR_Is3DCritical(value10);
             if (result6 != 0)
             {
-                TESObjectCELL_DecCriticalQueuedRefCount(value10->mb8);
+                TESObjectCELL_DecCriticalQueuedRefCount(value10->pParentCell);
             }
             unsigned char result8 = TESObjectREFR_GetVisibleDistant(value10);
             if (result8 != 0)
             {
-                TESObjectCELL_DecQueuedDistantRefCount(value10->mb8, value10);
+                TESObjectCELL_DecQueuedDistantRefCount(value10->pParentCell, value10);
             }
         }
         value16 = (Object6*)value10;
@@ -1930,7 +1945,7 @@ struct TaskCounters
     uint8_t  unk1360[0x28];
     volatile uint32_t iRunningCount;  // 1388
     uint8_t  unk138c[0xa4];
-    volatile uint32_t unk1430;  // 1430: tasks queued
+    volatile uint32_t uiQueuedCount;  // 1430: tasks queued
 };
 
 // The main window (only its handle is used here).
@@ -1978,7 +1993,7 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
 
     TaskCounters* counters = pBackgroundProcessThread;
     uint32_t ibackgroundProcessingCount = counters->iRunningCount + counters->ProcessTaskQueue_uiCount;
-    uint32_t iqueuedCount = pIOManager->unk1430;
+    uint32_t iqueuedCount = pIOManager->uiQueuedCount;
     uint32_t ipostProcessingCount = pIOManager->ProcessTaskQueue_uiCount;
     if (iqueuedCount == 0 && ibackgroundProcessingCount == 0 && iqueuedReferenceCount == 0 && ipostProcessingCount == 0) {
         if (bjustDisplayedDebugText) {
@@ -3235,6 +3250,20 @@ unsigned int GetExternalCountCallback()
 }   // namespace ns_GetExternalCountCallback
 
 // @f4 0x1400e6910  shared/fileio/ModelLoader.cpp:1727
+struct ModelLoader
+{
+    char pad0[0x1300];
+    uint8_t* pBackgroundProcessThread; // +0x1300
+};
+
+struct BackgroundProcessThread
+{
+    char pad0[0x40];
+    unsigned int m_ThreadID; // +0x40
+    char pad44[0x133C];
+    void* PauseEvent; // +0x1380
+};
+
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void BSTaskThread_SignalTask(void* worker);
@@ -3246,11 +3275,11 @@ __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(
 // src: reasoned name
 void WaitForWorkerThread()
 {
-    uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
-    uint32_t threadId = *reinterpret_cast<uint32_t*>(worker + 0x40);
+    uint8_t* worker = reinterpret_cast<ModelLoader*>(BSTSingletonSDMBase_pinstanceS_ModelLoader)->pBackgroundProcessThread;
+    uint32_t threadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (threadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        WaitForSingleObjectEx(*reinterpret_cast<void**>(worker + 0x1380), 0xffffffffUL, 0);
+        WaitForSingleObjectEx(reinterpret_cast<BackgroundProcessThread*>(worker)->PauseEvent, 0xffffffffUL, 0);
     }
 }
 
@@ -3265,11 +3294,11 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 // src: reasoned name
 void SignalWorkerFromOtherThread()
 {
-    uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
-    uint32_t workerThreadId = *reinterpret_cast<uint32_t*>(worker + 0x40);
+    uint8_t* worker = reinterpret_cast<ModelLoader*>(BSTSingletonSDMBase_pinstanceS_ModelLoader)->pBackgroundProcessThread;
+    uint32_t workerThreadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (workerThreadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        SetEvent(*reinterpret_cast<void**>(worker + 0x1380));
+        SetEvent(reinterpret_cast<BackgroundProcessThread*>(worker)->PauseEvent);
     }
 }
 
@@ -6441,11 +6470,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -6456,9 +6485,9 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor(void* apArg
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -6714,15 +6743,15 @@ extern unsigned char BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vf
 void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value191 != 0) {
-        QueuedFile_QueueMe(value191);
+    const uint64_t collection = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (collection != 0) {
+        QueuedFile_QueueMe(collection);
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value331 != 0) {
-        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
+    const uint64_t collection2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (collection2 != 0) {
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(collection2 + 0x30)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            reinterpret_cast<IOTask*>(value331)->Invoke(1);
+            reinterpret_cast<IOTask*>(collection2)->Invoke(1);
         }
     }
 }
@@ -7281,10 +7310,7 @@ int BSEventFlag_dtor(BSEventFlag* apThis)
 
 // @f4 0x1400eaae0  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSCombinedCellGeometryDB {
-struct Object {
-    uint8_t pad0[0x18];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Object* obj);
@@ -10562,6 +10588,15 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(BSQueuedResour
 
 // @f4 0x1400ee490  bsmain/BSTextureDB.h:289
 // src: PDB 1.10.155 name BSTextureDB::QueuedHandlesWithCallback::DoOnCollectionFinished.
+namespace BSTextureDB
+{
+struct QueuedHandlesWithCallback
+{
+    char pad0[0xD0];
+    void* pArg; // +0xD0
+};
+}
+
 typedef void (*CompletionCallback)(void*);
 
 extern "C" void BSQueuedResourceCollectionBase_DoOnCollectionFinished(void* self);
@@ -10574,7 +10609,7 @@ void BSTextureDB_QueuedHandlesWithCallback_DoOnCollectionFinished(void* self)
     unsigned char* object = static_cast<unsigned char*>(self);
     CompletionCallback callback = *reinterpret_cast<CompletionCallback*>(object + 0xd8);
     if (callback)
-        callback(*reinterpret_cast<void**>(object + 0xd0));
+        callback(reinterpret_cast<BSTextureDB::QueuedHandlesWithCallback*>(object)->pArg);
 }
 
 // @f4 0x1400ee4c0  shared/fileio/ModelLoader.cpp:251
@@ -10625,19 +10660,19 @@ void** BSTHashMapBase_End_TESObjectREFR(char* apThis, void** apOut)
 // @f4 0x1400ee520  bscore/BSTObjectArena.h:535
 uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t curr = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
     const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
+    if (curr == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    if (pcurrPos < (value1 + 0xc00)) {
+    if (pcurrPos < (curr + 0xc00)) {
         *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0xc00));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((curr + 0xc00));
     *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
     *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
     return arg2;
@@ -11946,10 +11981,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -12059,10 +12091,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -12172,10 +12201,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -12637,11 +12663,7 @@ inline void* LocalMemoryManager::Alloc(unsigned char size, unsigned char align)
     return MemoryManager_Instance_cbuffer_address.Allocate(size, align, true);
 }
 
-struct SysAllocMalloc
-{
-    void* vtbl;
-    void* pad;
-};
+struct SysAllocMalloc;
 
 void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc* self, void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align)
 {

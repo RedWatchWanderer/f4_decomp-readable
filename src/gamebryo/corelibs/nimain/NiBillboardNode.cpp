@@ -453,16 +453,7 @@ void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess& kCull
 }
 
 // @f4 0x141bb8e70  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
-struct Stream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
-	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-};
+struct Stream;
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* is, void* apValue, unsigned int auiNumEls)
 {

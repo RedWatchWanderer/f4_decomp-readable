@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/objects/BGSStaticCollection in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -9,6 +11,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <string.h>
 #include <functional>
@@ -62,6 +65,8 @@
 #include "NiAVObject.h"
 #include "enums/COL_LAYER.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -387,32 +392,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: symbol map (BGSLocalizedString)
 struct BGSLocalizedString
 {
@@ -668,7 +647,7 @@ void BGSStaticCollection::BGSStaticCollection_ClearDataMap() {
         AnimHolder* old = holder;
         if (old) {
             BSTScatterTableBase_dtor_BGSStaticCollection(reinterpret_cast<AnimGraph*>(old->graph));
-            MemoryManager::Instance().Deallocate(old, false);
+            operator delete(old);
         }
         holder = 0;
     }
@@ -886,11 +865,6 @@ public:
 	typedef BSTScatterTableEntry<TKeyType, TValueType, BSTScatterTableDefaultKVStorage> EntryType;
 	typedef BSTScatterTableKernel<BSTScatterTableTraits<TKeyType, TValueType, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TKeyType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TKeyType, TValueType, BSTScatterTableDefaultKVStorage> >, 8> > KernelType;
 
-	static void* operator new(size_t uiSize)
-	{
-		return MemoryManager::Instance().Allocate(uiSize, 0, false);
-	}
-
 	bool Get(TKeyType apKey, TValueType& arValue) const
 	{
 		unsigned int uiHash;
@@ -1038,7 +1012,7 @@ void BGSStaticCollection::AddRefToDataMap(TESObjectREFR* apRef, const NiPoint3& 
 	BSSimpleList<REF_COL_DATA>* plist;
 	if (!pDataMap->Get(apRef->data.pObjectReference, plist) || !plist)
 	{
-		RefList* storage = static_cast<RefList*>(MemoryManager::Instance().Allocate(sizeof(RefList), 0, false));
+		RefList* storage = static_cast<RefList*>(operator new(sizeof(RefList)));
 		if (storage)
 		{
 			plist = storage;
@@ -1080,7 +1054,7 @@ extern void BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(RefList *self) th
 
 static __forceinline void DeleteList(RefList *p) throw() {
   BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(p);
-  MemoryManager::Instance().Deallocate(p, false);
+  operator delete(p);
 }
 
 struct BGSStaticCollection::DataMap {
@@ -1838,7 +1812,7 @@ BSXFlags* BGSStaticCollection_lambda_9ad1a97a_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1858,7 +1832,7 @@ BSXFlags* BGSStaticCollection_lambda_9ad1a97a_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1915,9 +1889,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2753,7 +2724,7 @@ namespace ns_NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -2860,7 +2831,7 @@ struct NiObjectNET {
 void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
     if (!pExtra) {
-        void* mem = MemoryManager::Instance().Allocate(sizeof(SubMap), 0, false);
+        void* mem = operator new(sizeof(SubMap));
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
         if (_InterlockedCompareExchange64((long long*)&pExtra, (long long)created, 0) != 0 && created) {
             {
@@ -2914,7 +2885,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimple
                     void* data = entry->Value;
                     if (data) {
                         BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -2923,7 +2894,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimple
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3531,7 +3502,7 @@ void BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(BSSimpleList<BGSStaticCo
         BSSimpleList<BGSStaticCollection::REF_COL_DATA>* pNode = apList->m_pkNext;
         if (pNode) {
             BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(pNode);
-            MemoryManager::Instance().Deallocate(pNode, false);
+            operator delete(pNode);
         }
         apList->m_pkNext = pNext;
     }
@@ -3761,31 +3732,13 @@ void std_Func_class_dtor_TESBoundObject(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_TESBoundObject
 
 // @f4 0x140302900  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_TESBoundObject {
+class TESBoundObject;
+namespace BGSStaticCollection { class REF_COL_DATA; }
+}   // namespace ns_std_function_dtor_TESBoundObject
+template std::function<void(ns_std_function_dtor_TESBoundObject::TESBoundObject*,
+    const ns_std_function_dtor_TESBoundObject::BGSStaticCollection::REF_COL_DATA&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_TESBoundObject();
-};
-
-void ObjectStub::std_function_dtor_TESBoundObject()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140302b10
 namespace ns_BSMeshCombiner_dtor {
@@ -3961,10 +3914,8 @@ void BGSStaticCollection_RootFacade_dtor(RootFacade* self) {
 
 // @f4 0x140302da0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSStaticCollection {
-struct BGSStaticCollection_RootFacade_HandleArray
-{
-    long uiRefCount;
-};
+struct BGSStaticCollection_RootFacade_HandleArray : public BSIntrusiveRefCounted
+{};
 
 struct BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray
 {
@@ -3979,9 +3930,7 @@ BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray* BSTSmartPointer_oper
     BGSStaticCollection_RootFacade_HandleArray* oldObject = self->pPtr;
     if (newObject != oldObject)
     {
-        if (newObject != NULL)
-            _InterlockedIncrement(&newObject->uiRefCount);
-        self->pPtr = newObject;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<BGSStaticCollection_RootFacade_HandleArray>::Acquire(newObject);
         BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(oldObject);
     }
     return self;
@@ -4346,7 +4295,7 @@ struct LazyObjectOwner3032d0
 NiPointer<IOTask>& LazyObjectOwner3032d0::BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_operator_arrow()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+		void* memory = operator new(0xd8);
 		IOTask* object = memory ? QueuedBGSStaticCollection_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -4372,7 +4321,7 @@ int BSContainer_HashMapDeleter_operator_call_TESBoundObject(void* apArg1, void* 
     if (apItem != 0)
     {
         BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -4435,7 +4384,7 @@ StaticCollectionRequest* BSAutoQueuedResourceCollection_scalar_deleting_dtor_Que
     request->Destroy();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(request, false);
+        operator delete(request);
     }
     return request;
 }
@@ -4451,7 +4400,7 @@ void* BSSimpleList_BGSStaticCollection_REF_COL_DATA_scalar_deleting_dtor(void* o
     BSSimpleList_BGSStaticCollection_REF_COL_DATA_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4466,7 +4415,7 @@ void* BSTHashMap_scalar_deleting_dtor_TESBoundObject(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_BGSStaticCollection((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4475,7 +4424,7 @@ void* BSTHashMap_scalar_deleting_dtor_TESBoundObject(void* apArg1, int apArg2)
 // @f4 0x1403035f0
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSStaticCollection(void** self, uint32_t flags) {
@@ -4510,7 +4459,7 @@ ConcreteFormFactory<BGSStaticCollection, 37>* ConcreteFormFactory_BGSStaticColle
 {
     object->ConcreteFormFactory<BGSStaticCollection, 37>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4541,7 +4490,7 @@ ConcreteFormFactory<BGSStaticCollection, 37>* ConcreteObjectFormFactory_scalar_d
 {
     object->ConcreteFormFactory<BGSStaticCollection, 37>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4568,7 +4517,7 @@ NiRefObject** NiPointer_BSTriShape_scalar_deleting_dtor(NiRefObject** object, un
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4595,7 +4544,7 @@ NiRefObject** NiPointer_NiNode_scalar_deleting_dtor(NiRefObject** object, unsign
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4651,7 +4600,7 @@ void* RHandleType_CArgs_ScalarDeletingDestructor(LocalHandleList* self, unsigned
     }
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4667,7 +4616,7 @@ void* BGSStaticCollection_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSStaticCollection_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4683,7 +4632,7 @@ void* BSMeshCombiner_DescEntry_scalar_deleting_dtor(void* object, uint32_t flags
     BSMeshCombiner_DescEntry_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4702,7 +4651,7 @@ extern "C" void* BGSStaticCollection_RootFacade_HandleArray_scalar_deleting_dtor
     BSTArrayBase_dtor(p + 0x18);
     BSTArrayHeapAllocator_dtor(p + 8);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4718,7 +4667,7 @@ void* QueuedBGSStaticCollection_scalar_deleting_dtor(void* object, uint32_t flag
     QueuedBGSStaticCollection_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4759,7 +4708,7 @@ NiRefObject** BSMeshCombiner_ShapeEntry_scalar_deleting_dtor(NiRefObject** objec
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5265,7 +5214,7 @@ void BGSModelMaterialSwap_ctor(uint64_t);
 uint64_t * ConcreteFormFactory_BGSStaticCollection_37_Create(void)
 
 {
-  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)operator new((uint64_t)(0xb0));
   if (destination1 != nullptr) {
     TESBoundObject_ctor((uint64_t)(destination1));
     BGSModelMaterialSwap_ctor((uint64_t)(destination1 + 0xd));
@@ -5827,7 +5776,7 @@ void BSTScatterTableBase_Rehash_BGSStaticCollection(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -5847,7 +5796,7 @@ void BSTScatterTableBase_Rehash_BGSStaticCollection(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSStaticCollection
@@ -6115,37 +6064,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimple
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2
 
 // @f4 0x140305ba0  VC/functional:516
-namespace ns_std_Func_class_Tidy_TESBoundObject {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
+class TESBoundObject;
+class BGSStaticCollection {
+public:
+    struct REF_COL_DATA;
 };
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_TESBoundObject(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_TESBoundObject
+template void std::_Func_class<void,TESBoundObject *,BGSStaticCollection::REF_COL_DATA const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140305bd0  bscore/BSTObjectArena.h:555
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::begin() const;

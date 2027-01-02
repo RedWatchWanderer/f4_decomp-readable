@@ -7,6 +7,7 @@
 #include "shared/FormFactoryBase.h"
 #include "types/TESTexture.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402ef830  shared/tesforms/objects/BGSLensFlare.cpp:97
 namespace ns_BGSLensFlare_Load {
@@ -156,7 +157,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 namespace BGSMod {

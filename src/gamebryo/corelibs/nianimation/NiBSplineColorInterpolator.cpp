@@ -11,7 +11,8 @@
 #include "shared/NiColorA.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiBSplineColorInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "NiPointer.h"
 
 // @f4 0x141c36410  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:147
 namespace ns_NiBSplineColorInterpolator_CopyMembers {
@@ -278,13 +279,6 @@ bool NiBSplineColorInterpolator_IsColorAValueSupported(const NiBSplineColorInter
 // @f4 0x141c36810  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:108
 namespace ns_NiBSplineColorInterpolator_SetPoseValue {
 // Reference-counted object: the count at +0x08, DeleteThis in vtable slot 1.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
 
 // Four 32-bit values copied as a block.
 struct NiColorA {
@@ -300,7 +294,7 @@ struct NiBSplineColorInterpolator {
     void* unk08;
     void* unk10;
     void* unk18;
-    NiRefObject* m_spData;
+    NiPointer<NiRefObject> m_spData;
     NiBSplineBasisData* m_spBasisData;
     NiColorA m_kColorAValue;
     uint32_t m_kColorACPHandle;
@@ -318,8 +312,6 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const N
     if (current) {
         m_kColorACPHandle = 0xFFFF;
         m_spData = 0;
-        if (_InterlockedDecrement(&current->m_uiRefCount) == 0)
-            current->DeleteThis();
     }
 }
 }   // namespace ns_NiBSplineColorInterpolator_SetPoseValue
@@ -470,39 +462,14 @@ void NiBSplineColorInterpolator_dtor(void)
 }
 
 // @f4 0x141c36950  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_NiBSplineData_operator_assign {
+// Only the counted base of the class matters here.
+class NiBSplineData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiBSplineData_operator_assign
+template NiPointer<ns_NiPointer_NiBSplineData_operator_assign::NiBSplineData>&
+    NiPointer<ns_NiPointer_NiBSplineData_operator_assign::NiBSplineData>::operator=(
+        ns_NiPointer_NiBSplineData_operator_assign::NiBSplineData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c369c0
 void NiBSplineInterpolator_dtor(void*, int);
@@ -512,7 +479,7 @@ void* NiBSplineColorInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBSplineInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

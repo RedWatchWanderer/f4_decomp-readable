@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/AllocatorStub.h"
 #include "shared/ManagedObject.h"
@@ -34,29 +35,29 @@ void StreamingInstallMenu_dtor(char* self)
     *reinterpret_cast<char**>(((self + 0x128) - 0x128)) = StreamingInstallMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x128) - 0x118)) = StreamingInstallMenu_vftable_BSInputEventUser;
     BSTArray_dtor_CreationClubMenu((self + 0x128));
-    char* value2 = reinterpret_cast<char*&>(pThis->pBackgroundScreen);
-    if (value2 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value2);
+    char* backgroundScreen = reinterpret_cast<char*&>(pThis->pBackgroundScreen);
+    if (backgroundScreen != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(backgroundScreen);
     }
-    char* value6 = reinterpret_cast<char*&>(pThis->pLoadingIcon);
-    if (value6 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value6);
+    char* loadingIcon = reinterpret_cast<char*&>(pThis->pLoadingIcon);
+    if (loadingIcon != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(loadingIcon);
     }
-    char* value10 = reinterpret_cast<char*&>(pThis->pFilterHolder);
-    if (value10 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value10);
+    char* filterHolder = reinterpret_cast<char*&>(pThis->pFilterHolder);
+    if (filterHolder != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(filterHolder);
     }
-    char* value14 = reinterpret_cast<char*&>(pThis->pProgressPercentCharTextbox);
-    if (value14 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value14);
+    char* progressPercentCharTextbox = reinterpret_cast<char*&>(pThis->pProgressPercentCharTextbox);
+    if (progressPercentCharTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressPercentCharTextbox);
     }
-    char* value18 = reinterpret_cast<char*&>(pThis->pProgressNumberTextbox);
-    if (value18 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value18);
+    char* progressNumberTextbox = reinterpret_cast<char*&>(pThis->pProgressNumberTextbox);
+    if (progressNumberTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressNumberTextbox);
     }
-    char* value22 = reinterpret_cast<char*&>(pThis->pProgressTextTextbox);
-    if (value22 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value22);
+    char* progressTextTextbox = reinterpret_cast<char*&>(pThis->pProgressTextTextbox);
+    if (progressTextTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressTextTextbox);
     }
     GameMenuBase_dtor(self);
 }
@@ -761,7 +762,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, v
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_30(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
@@ -1037,7 +1038,7 @@ void atexit_StreamingInstallMenu_VideoToPlay()
     void* rbx = StreamingInstallMenu_VideoToPlay;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         StreamingInstallMenu_VideoToPlay = 0;
     }
 }
@@ -1052,7 +1053,7 @@ void atexit_StreamingInstallMenu_VideoToPlaySuffixToTry()
     void* rbx = StreamingInstallMenu_VideoToPlaySuffixToTry;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         StreamingInstallMenu_VideoToPlaySuffixToTry = 0;
     }
 }

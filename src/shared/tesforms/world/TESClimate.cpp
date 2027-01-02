@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -529,7 +529,7 @@ void* BSSimpleList_WeatherEntry_scalar_deleting_dtor(void* object, int flags)
 {
     BSSimpleList_WeatherEntry_RemoveAll(object, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -559,7 +559,7 @@ ConcreteFormFactory<TESClimate, 58>* ConcreteFormFactory_TESClimate_58_scalar_de
 {
     object->ConcreteFormFactory<TESClimate, 58>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -578,7 +578,7 @@ void* DeleteConcreteObjectFormFactoryOfTESClimate(void* object, uint32_t flags) 
     IFormFactory_UnregisterFormFactory(58);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -595,7 +595,7 @@ TESClimate* TESClimate_scalar_deleting_dtor(TESClimate* climate, uint32_t delete
     TESClimate_dtor(climate);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(climate, false);
+        operator delete(climate);
     }
     return climate;
 }
@@ -619,7 +619,7 @@ void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** item, ValueC
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -651,7 +651,7 @@ TESClimate* ConcreteFormFactory<TESClimate, static_cast<ENUM_FORM_ID>(58)>::DoCr
     const int initialized = 2;
 
     const size_t formSize = 0x88;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESClimate_ctor(storage);
     }
@@ -749,7 +749,7 @@ struct ChainNode
 
 inline void FreeNode(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor visitor, void* context);

@@ -16,6 +16,7 @@
 #include "shared/HandleManager.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065cbf0  shared/formulas/AiFormulas.cpp:846
 namespace ns_AiFormulas_GetSpeechChallengeChance {
@@ -110,8 +111,7 @@ float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_
     useMinimum:
         freturn = fAVDCharismaMin.uValue.f;
     }
-    if (freturn >= fAVDCharismaMax.uValue.f)
-        freturn = fAVDCharismaMax.uValue.f;
+    freturn = BSMIN(freturn, fAVDCharismaMax.uValue.f);
     BGSObjectInstance instance(apRefTarget, nullptr);
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer, &instance, &freturn);
     return freturn;

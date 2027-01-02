@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
@@ -24,7 +24,7 @@ struct Context { int previous;Context(int value):previous(etMemContextS){etMemCo
 
 struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 extern void* ScriptEffect_vftable[];struct Base_ActiveEffect_ctor{void** vtable;char fields[0x90];Base_ActiveEffect_ctor(void*,void*,EffectItem*);};
-struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_ActiveEffect_ctor(a,b,c){vtable=ScriptEffect_vftable;item=c->GetScript();extra=0;}static void* operator new(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}};
+struct Object:Base_ActiveEffect_ctor{void* item;void* extra;Object(void* a,void*b,EffectItem*c):Base_ActiveEffect_ctor(a,b,c){vtable=ScriptEffect_vftable;item=c->GetScript();extra=0;}};
 Object* ScriptEffect_Instantiate(Actor* apCaster,MagicItem* apSpell,EffectItem*apEffect){Context context(0x5c);return new Object(apCaster,apSpell,apEffect);}
 }   // namespace ns_ScriptEffect_Instantiate
 
@@ -362,7 +362,7 @@ class EffectItem;
 class MagicItem;
 
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;

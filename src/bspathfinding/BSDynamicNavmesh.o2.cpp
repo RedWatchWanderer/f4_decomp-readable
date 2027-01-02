@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSDynamicNavmesh in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -20,6 +22,8 @@
 #include "types/TESObjectCELL.h"
 #include "shared/Visitor.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class NavMesh;
@@ -415,7 +419,7 @@ struct BSTSmartPointer_NavMesh {
 int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const BSTArray_NavMesh_BSScrapArrayAllocator* arArray, const BSTSmartPointer_NavMesh* arValue) {
     uint32_t iSize = arArray->base.size;
     int result = -1;
-    uint32_t v4 = 0;
+    uint32_t i = 0;
     __int64 index = 0;
 
     if (iSize != 0) {
@@ -424,10 +428,10 @@ int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAl
             if (result != -1)
                 break;
             if (*(void**)((char*)arArray->allocator.data + index) == arValue->pPtr)
-                result = v4;
-            ++v4;
+                result = i;
+            ++i;
             index += 8;
-        } while (v4 < iSize);
+        } while (i < iSize);
     }
     return result;
 }
@@ -931,11 +935,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -946,9 +950,9 @@ void* BSTObjectArena_ctor_NavMesh(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1324,11 +1328,7 @@ struct RefB {
     volatile long refCount;
 };
 
-struct Entry {
-    RefA* first;
-    RefB* second;
-    uint8_t tail[0x10];
-};
+struct Entry;
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -1842,9 +1842,7 @@ extern "C" void DynamicNavmesh_OperationRecord_dtor(OperationRecord* self)
 
 // @f4 0x1424e3f80  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSDynamicNavmesh {
-struct DynamicNavmesh_BuildTask {
-    uint32_t uiRefCount;
-};
+struct DynamicNavmesh_BuildTask : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_DynamicNavmesh_BuildTask {
     DynamicNavmesh_BuildTask* pPtr;
@@ -1858,9 +1856,7 @@ BSTSmartPointer_DynamicNavmesh_BuildTask* BSTSmartPointer_operator_assign_Dynami
     DynamicNavmesh_BuildTask* incoming = aRhs->pPtr;
     DynamicNavmesh_BuildTask* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<DynamicNavmesh_BuildTask>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             DynamicNavmesh_BuildTask_dtor(ptmp);
             MemoryManager::Instance().Deallocate(ptmp, false);

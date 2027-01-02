@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "types/BSPortalGraph.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1427d4f90  bsshader/BSShaderManager.cpp:383
 namespace ns_BSShaderManager_Initialize {
@@ -23,7 +24,7 @@ extern __declspec(thread) int etMemContextS;
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct NiRefObject {
@@ -337,7 +338,7 @@ void BSShaderManager::Initialize()
     BSLight_InitSDM();
     BSShadowLight_fFadeDistance = fShadowDistance_uValue_str;
     BSShadowLight_fFadeDistanceSquared = powf(fShadowDistance_uValue_str, 2.0f);
-    BSShadowLight_fDirShadowDistance = fDirShadowDistance_uValue_str > 1000.0f ? fDirShadowDistance_uValue_str : 1000.0f;
+    BSShadowLight_fDirShadowDistance = BSMAX(fDirShadowDistance_uValue_str, 1000.0f);
     BSShadowLight_fDepthBiasScale = 1.0f;
     BSShadowLight_fSecondSplitBiasScale = 1.0f;
     BSShadowLight_fSunShadowBlend = !(fBlendSplitDirShadow_uValue_str >= 0.0f) ? 0.0f : fBlendSplitDirShadow_uValue_str;

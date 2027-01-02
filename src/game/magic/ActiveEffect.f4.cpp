@@ -4,6 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include "BSSimpleList.h"
@@ -310,7 +311,7 @@ void ActiveEffect::InstantiateHitEffects()
     }
     else
     {
-        BSSimpleList<ReferenceEffect*>* pList = static_cast<BSSimpleList<ReferenceEffect*>*>(MemoryManager::Instance().Allocate(sizeof(BSSimpleList<ReferenceEffect*>), 0, false));
+        BSSimpleList<ReferenceEffect*>* pList = static_cast<BSSimpleList<ReferenceEffect*>*>(operator new(sizeof(BSSimpleList<ReferenceEffect*>)));
         if (pList)
         {
             pList->m_item = 0;
@@ -348,9 +349,6 @@ extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern unsigned int BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer *self);
 extern void SaveGameWarning_char(char const *arg0, ...);
 struct HeapAllocated {
-  static void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
 };
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};
@@ -540,7 +538,7 @@ void ActiveEffect::GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_
     void* allocated = func.cBuffer_pString;
     if (allocated != 0)
     {
-        MemoryManager::Instance().Deallocate(allocated, false);
+        operator delete[](allocated);
     }
 }
 }   // namespace ns_ActiveEffect_GetDescription

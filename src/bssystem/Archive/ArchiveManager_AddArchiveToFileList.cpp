@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "types/BSCriticalSection.h"
 
@@ -33,9 +33,6 @@ public:
     };
     BSHash(const char* apString, HASHPROCESS aeProcess = HASH_DEFAULT);
     int32_t WildCardCompare(BSHash& arOther);
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     uint64_t uiHash;
 };
 
@@ -65,10 +62,6 @@ public:
     __declspec(noalias) bool FindDirectory(BSHash& arDirHash, uint64_t& aruiDirIndex, const char* apDebugName); // Q14: same TU (BSArchive.cpp); MSVC C2 intramodule escape analysis sees &uiDirIndex does not escape
     char* GetFileString(uint64_t auiDirIndex, uint64_t auiFileIndex);
 };
-
-__forceinline void* AllocMemory(size_t aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 class ArchiveManager {
 public:
@@ -150,13 +143,13 @@ BSHash** ArchiveManager::AddArchiveToFileList(
                 size_t ulFileLen = strlen(pfileName);
                 size_t ulPrefixLen = strlen(apBaseFilename);
                 size_t ifoundLen = ulPrefixLen + 1 + ulFileLen;
-                char* pFullPath = static_cast<char*>(MemoryManager::Instance().Allocate(ifoundLen, 0, false));
+                char* pFullPath = static_cast<char*>(operator new[](ifoundLen));
                 strcpy_s(pFullPath, ifoundLen, apBaseFilename);
                 strcat_s(pFullPath, ifoundLen, pfileName);
                 if (pFullPath) {
                     if (apFileNameList->m_item) {
                         BSSimpleList<const char*>* pRaw = static_cast<BSSimpleList<const char*>*>(
-                            AllocMemory(sizeof(BSSimpleList<const char*>)));
+                            operator new(sizeof(BSSimpleList<const char*>)));
                         BSSimpleList<const char*>* pNode;
                         if (pRaw) {
                             const char* pOldItem = apFileNameList->m_item;

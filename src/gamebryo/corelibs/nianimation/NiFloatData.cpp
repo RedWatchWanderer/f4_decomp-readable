@@ -8,6 +8,8 @@
 #include "shared/VirtualObject.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
@@ -356,20 +358,20 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         apArg4->m_pObject = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -460,21 +462,14 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* kStream, void* context)
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d900  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiFloatData_operator_assign {
+// Only the counted base of the class matters here.
+class NiFloatData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiFloatData_operator_assign
+template NiPointer<ns_NiPointer_NiFloatData_operator_assign::NiFloatData>&
+    NiPointer<ns_NiPointer_NiFloatData_operator_assign::NiFloatData>::operator=(
+        const NiPointer<ns_NiPointer_NiFloatData_operator_assign::NiFloatData>&);
+
 
 // @f4 0x142af0a20  gamebryo/corelibs/nianimation/NiFloatData.cpp:20
 struct TypeRegistration;

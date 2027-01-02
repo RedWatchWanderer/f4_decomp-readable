@@ -4,7 +4,7 @@
 #include <string.h>
 #include "BSTSingletonImplicit.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410013b0  game/ai/combat/CombatBlackboard.cpp:33
 namespace ns_CombatBlackboardFlag_ctor {
@@ -40,7 +40,7 @@ CombatBlackboardFlag::CombatBlackboardFlag(const char* apName, unsigned int auiI
 namespace ns_CombatBlackboard_dtor {
 static inline void DeallocateMemory(void* apMemory)
 {
-    MemoryManager::Instance().Deallocate(apMemory, false);
+    operator delete[](apMemory);
 }
 
 class CombatBlackboardMemberBase

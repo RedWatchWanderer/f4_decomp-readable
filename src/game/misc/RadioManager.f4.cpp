@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "shared/BSAudio.h"
 #include "shared/BSAudioManager.h"
@@ -1400,9 +1401,7 @@ struct FileID {
     unsigned int uiExt;
 };
 
-struct ID : public FileID {
-    unsigned int uiDir;
-};
+struct ID;
 }
 
 class BGSSoundOutputBase {
@@ -3382,8 +3381,6 @@ public:
     __forceinline long IncRef() { return _InterlockedIncrement(&uiRefCount); }
     __forceinline long DecRef() { return _InterlockedDecrement(&uiRefCount); }
     __forceinline void DeleteThis() { delete this; }
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     long uiRefCount;
     BSPathingStart Start;
@@ -3426,8 +3423,6 @@ class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 public:
     __forceinline BSActorPathingMessageQueue() {}
     __forceinline void DeleteThis() { BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1); }  // the scalar deleting destructor
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     PathingMessageArray MessagesA;
     BSSpinLock MessagesALock;

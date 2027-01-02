@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -413,12 +414,6 @@ extern BSGraphics::Renderer BSGraphics_gRenderer; // BSGraphics renderer instanc
 struct BSMergeInstancedTriShape_ShapeData
 {
     BSMergeInstancedTriShape_ShapeData() { Transform.m_fScale = 1.0f; }
-    void* operator new[](size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    void operator delete[](void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     NiTransform Transform;
     float LookUpScale;
@@ -559,7 +554,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
 
     BSPackedCombinedGeomDataExtra* skinData = 0;
     if (bGenerateExtra) {
-        void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+        void* memory = operator new(0xb0);
         skinData = memory ? (BSPackedCombinedGeomDataExtra*)BSPackedCombinedGeomDataExtra_ctor(memory) : 0;
         if (Entry.bHasExtraLeafAnimData) {
             skinData->SetLeafAnimParams(Entry.fExtraLeafAnimData[0], Entry.fExtraLeafAnimData[1]);

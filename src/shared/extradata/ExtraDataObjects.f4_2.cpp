@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -220,9 +221,6 @@ struct DismemberedLimb {
       : fOffset(0), eLimb(0), bExploded(false), bHidden(false), bUnused(false),
         bApplied(false) {}
 
-  static void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
 };
 
 extern void BipedAnim_BuildObjectArray(BipedAnim *self,
@@ -597,9 +595,6 @@ struct REF_ACTIVATE_DATA {
         hActivateRef.iBits = 0;
     }
 
-    void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 void FreeActivateList(BSSimpleList<REF_ACTIVATE_DATA*>* apList);
@@ -615,7 +610,7 @@ static inline void AddHeadActivateList(BSSimpleList<REF_ACTIVATE_DATA*>& arList,
             arList.m_item = arItem;
         } else {
             BSSimpleList<REF_ACTIVATE_DATA*>* pNew = static_cast<BSSimpleList<REF_ACTIVATE_DATA*>*>(
-                MemoryManager::Instance().Allocate(sizeof(BSSimpleList<REF_ACTIVATE_DATA*>), 0, false));
+                operator new(sizeof(BSSimpleList<REF_ACTIVATE_DATA*>)));
             if (pNew) {
                 pNew->m_item = arList.m_item;
                 pNew->m_pkNext = 0;
@@ -799,9 +794,6 @@ public:
     TextPairArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
-    }
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1973,7 +1965,7 @@ void* ExtraLinkedRefChildren_scalar_deleting_dtor(ExtraLinkedRefChildren* p, uns
 {
     p->ExtraLinkedRefChildren::~ExtraLinkedRefChildren();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_ExtraLinkedRefChildren_scalar_deleting_dtor

@@ -5,14 +5,11 @@
 
 #include "IKeywordFormBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "shared/TESCondition.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 
-static inline void *HeapAllocate(size_t size) {
-  return MemoryManager::Instance().Allocate(size, 0, false);
-}
-static inline void HeapFree(void *mem) { MemoryManager::Instance().Deallocate(mem, false); }
 
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
@@ -231,7 +228,7 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     if (chunkid == kKSIZ) {
       if (!pKeywordData) {
-        void *mem = HeapAllocate(sizeof(BGSKeywordForm));
+        void *mem = operator new(sizeof(BGSKeywordForm));
         pKeywordData = mem ? new (mem) BGSKeywordForm : 0;
       }
       const BGSScene *key = this;
@@ -303,14 +300,11 @@ bool BGSScene::Load(TESFile *apFile) {
       break;
     case kHNAM: {
       MemoryContext phaseContext(107);
-      void *mem = HeapAllocate(sizeof(BGSScenePhase));
+      void *mem = operator new(sizeof(BGSScenePhase));
       BGSScenePhase *pphase = mem ? new (mem) BGSScenePhase : 0;
       if (bsuccess && BGSScenePhase_Load(pphase, apFile)) {
         Append(PhasesA, pphase);
-      } else if (pphase) {
-        pphase->~BGSScenePhase();
-        HeapFree(pphase);
-      }
+      } else delete pphase;
       break;
     }
     case kLNAM: {

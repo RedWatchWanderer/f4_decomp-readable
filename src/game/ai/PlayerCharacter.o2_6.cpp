@@ -964,11 +964,7 @@ extern "C" void Actor_ForEachMagicCaster_Show1stPersonMagicCasterVisitor(void* s
 // Receives a value together with its one-character kind tag.  src: reasoned name
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bb364c99(void* pReceiver, char cTag, void*** ppValue);
 
-// The object a value is forwarded for.  src: reasoned name
-struct AIProcess
-{
-    uint8_t m_uiUnk000[0x10];
-};
+class AIProcess;
 
 // Forwards a value to the receiver tagged '+'.  src: reasoned name
 void ForwardValue(AIProcess* pReceiver, void* pValue)

@@ -131,7 +131,7 @@ namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian {
 
 
 
-struct hknpCollisionCacheStream {};
+class hknpCollisionCacheStream;
 
 
 

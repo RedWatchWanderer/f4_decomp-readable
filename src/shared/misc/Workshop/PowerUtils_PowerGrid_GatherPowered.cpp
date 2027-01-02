@@ -6,6 +6,7 @@
 #include "ActorValue.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "PowerUtils_GridConnection.h"
 #include <new>
@@ -406,7 +407,7 @@ struct NodeFunction {
     NodeVisitor* target;
 
     explicit NodeFunction(const GatherNodes& gather) {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(NodeVisitor), 0, false);
+        void* storage = operator new(sizeof(NodeVisitor));
         if (!storage)
             std::_Xbad_alloc();
         target = new (storage) NodeVisitor(gather);

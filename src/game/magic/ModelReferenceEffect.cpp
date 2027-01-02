@@ -14,7 +14,7 @@
 #include <stddef.h>
 #include "BSHandleRefObject.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "BSPointerHandle.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -112,7 +112,7 @@ struct ModelReferenceEffect
     bhkWorld* HitEffectArtData_pHavokWorld; // +0x98
     int HitEffectArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
-    unsigned char ma8; // +0xa8
+    unsigned char HitEffectArtData_TechniqueSuffix; // +0xa8
     uint8_t pada9[0x7];
     void* LoadedDataSubBuffer; // +0xb0
     BGSArtObject* pArtObject; // +0xb8
@@ -144,7 +144,7 @@ void* ModelReferenceEffect_ctor(ModelReferenceEffect* apArg1)
     apArg1->HitEffectArtData_pHavokWorld = 0;
     apArg1->HitEffectArtData_uiCollisionGroup = 0;
     apArg1->m68 = RefAttachTechniqueInput_vftable;
-    BSFixedString_ctor(&apArg1->ma8);
+    BSFixedString_ctor(&apArg1->HitEffectArtData_TechniqueSuffix);
     apArg1->LoadedDataSubBuffer = 0;
     apArg1->pArtObject = 0;
     apArg1->spCloneTask = 0;
@@ -305,33 +305,6 @@ class BGSArtObjectCloneTask;
 // src: RTTI class names. Unused virtual slots are reserved in these partial declarations.
 #define RESERVED_VIRTUAL(slot) virtual void ReservedVirtual##slot();
 
-
-class TESForm {
-    RESERVED_VIRTUAL(000) RESERVED_VIRTUAL(001) RESERVED_VIRTUAL(002) RESERVED_VIRTUAL(003) RESERVED_VIRTUAL(004)
-    RESERVED_VIRTUAL(005) RESERVED_VIRTUAL(006) RESERVED_VIRTUAL(007) RESERVED_VIRTUAL(008) RESERVED_VIRTUAL(009)
-    RESERVED_VIRTUAL(010) RESERVED_VIRTUAL(011) RESERVED_VIRTUAL(012) RESERVED_VIRTUAL(013) RESERVED_VIRTUAL(014)
-    RESERVED_VIRTUAL(015) RESERVED_VIRTUAL(016) RESERVED_VIRTUAL(017) RESERVED_VIRTUAL(018) RESERVED_VIRTUAL(019)
-    RESERVED_VIRTUAL(020) RESERVED_VIRTUAL(021) RESERVED_VIRTUAL(022) RESERVED_VIRTUAL(023) RESERVED_VIRTUAL(024)
-    RESERVED_VIRTUAL(025) RESERVED_VIRTUAL(026) RESERVED_VIRTUAL(027) RESERVED_VIRTUAL(028) RESERVED_VIRTUAL(029)
-    RESERVED_VIRTUAL(030) RESERVED_VIRTUAL(031) RESERVED_VIRTUAL(032) RESERVED_VIRTUAL(033) RESERVED_VIRTUAL(034)
-    RESERVED_VIRTUAL(035) RESERVED_VIRTUAL(036) RESERVED_VIRTUAL(037) RESERVED_VIRTUAL(038) RESERVED_VIRTUAL(039)
-    RESERVED_VIRTUAL(040) RESERVED_VIRTUAL(041) RESERVED_VIRTUAL(042) RESERVED_VIRTUAL(043) RESERVED_VIRTUAL(044)
-    RESERVED_VIRTUAL(045) RESERVED_VIRTUAL(046) RESERVED_VIRTUAL(047) RESERVED_VIRTUAL(048) RESERVED_VIRTUAL(049)
-    RESERVED_VIRTUAL(050) RESERVED_VIRTUAL(051) RESERVED_VIRTUAL(052) RESERVED_VIRTUAL(053) RESERVED_VIRTUAL(054)
-    RESERVED_VIRTUAL(055) RESERVED_VIRTUAL(056) RESERVED_VIRTUAL(057) RESERVED_VIRTUAL(058) RESERVED_VIRTUAL(059)
-    RESERVED_VIRTUAL(060) RESERVED_VIRTUAL(061) RESERVED_VIRTUAL(062) RESERVED_VIRTUAL(063) RESERVED_VIRTUAL(064)
-    RESERVED_VIRTUAL(065) RESERVED_VIRTUAL(066) RESERVED_VIRTUAL(067) RESERVED_VIRTUAL(068) RESERVED_VIRTUAL(069)
-    RESERVED_VIRTUAL(070) RESERVED_VIRTUAL(071) RESERVED_VIRTUAL(072) RESERVED_VIRTUAL(073) RESERVED_VIRTUAL(074)
-    RESERVED_VIRTUAL(075) RESERVED_VIRTUAL(076) RESERVED_VIRTUAL(077) RESERVED_VIRTUAL(078) RESERVED_VIRTUAL(079)
-    RESERVED_VIRTUAL(080) RESERVED_VIRTUAL(081) RESERVED_VIRTUAL(082) RESERVED_VIRTUAL(083)
-
-private:
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 template <class T>
 class NiPointer {
@@ -1148,7 +1121,7 @@ void ModelReferenceEffect::DetachImpl()
     }
 
     char* pBuffer = LoadedDataSubBuffer.pBuffer;
-    MemoryManager::Instance().Deallocate(pBuffer, false);
+    operator delete[](pBuffer);
     LoadedDataSubBuffer.pBuffer = 0;
 }
 }   // namespace ns_ModelReferenceEffect_DetachImpl
@@ -1680,7 +1653,7 @@ void ModelReferenceEffect::RestoreLoadedAnimationData()
     }
 
     void* oldBuffer = *bufferSlot;
-    MemoryManager::Instance().Deallocate(oldBuffer, false);
+    operator delete[](oldBuffer);
     *bufferSlot = 0;
 }
 }   // namespace ns_ModelReferenceEffect_RestoreLoadedAnimationData
@@ -2030,7 +2003,7 @@ void* ConcreteTempEffectFactory_ModelReferenceEffect_9_scalar_deleting_dtor(Obje
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2048,7 +2021,7 @@ void* ScalarDeletingDestructor(ModelReferenceEffect* object, unsigned int flags)
 {
     ModelReferenceEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2060,7 +2033,7 @@ void ModelReferenceEffect_ctor(void*);
 
 void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(216, 0, false);
+    void* result = operator new(216);
     if (result != 0) {
         ModelReferenceEffect_ctor(result);
     }

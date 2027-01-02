@@ -16,7 +16,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413fabb0  game/script/bindings/BGSTESObjectMISCBindings.cpp:27
 namespace ns_GameScript_mem_MiscObject_GetObjectComponentCount {
@@ -225,7 +225,7 @@ public:
 void GameScript_BindTESObjectMISCToScript(IVirtualMachine** apVM)
 {
     MemoryContextScope context(0x17);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NativeFunction), 0, false);
+    void* memory = operator new(sizeof(NativeFunction));
     NativeFunction* function =
         memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor("GetObjectComponentCount", "MiscObject", GameScript_mem_MiscObject_GetObjectComponentCount, apVM) : NULL;
     (*apVM)->BindNativeMethod(function);
@@ -597,12 +597,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

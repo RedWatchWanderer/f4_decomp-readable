@@ -147,7 +147,7 @@ struct Object3;
 struct CachedValues
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    unsigned char pActorValueCache; // +0x30
     uint8_t pad31[0x17];
     unsigned char m48; // +0x48
 };
@@ -172,7 +172,7 @@ void* BSTArrayHeapAllocator_dtor(void*);
 
 void CachedValues_dtor(CachedValues* apArg1)
 {
-    Object2* sub = (Object2*)&apArg1->m30;
+    Object2* sub = (Object2*)&apArg1->pActorValueCache;
     if (sub->m0 != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);

@@ -3,7 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -70,7 +70,6 @@ public:
     __forceinline bhkPhysicsSystem() {}
     virtual ~bhkPhysicsSystem();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     struct State {
@@ -230,8 +229,6 @@ class bhkPhysicsSystem : public NiObject {
 public:
     bhkPhysicsSystem() : ActivateOnAdd(false) {}
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
     void CopyMembers(bhkPhysicsSystem* apDest, NiCloningProcess& arCloning);
 
@@ -389,7 +386,6 @@ class hknpPhysicsSystem : public hkReferencedObject {};
 
 class NiObject : public NiRefObject {
 public:
-  void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
 protected:
   NiObject();
@@ -802,8 +798,6 @@ class hknpPhysicsSystemData : public hkReferencedObject {
 class bhkPhysicsSystem : public NiObject {
 public:
     bhkPhysicsSystem() : ActivateOnAdd(false) {}
-
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
 

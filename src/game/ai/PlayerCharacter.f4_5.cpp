@@ -13,6 +13,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "BSSpinLock.h"
@@ -21,6 +22,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140e986d0  game/ai/PlayerCharacter.cpp:1094
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -363,8 +365,6 @@ public:
         m_item = T();
     }
 
-    void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
-
     T m_item;
     BSSimpleList<T>* m_pkNext;
 };
@@ -515,7 +515,6 @@ class BSTHashMap : public BSTHashMapBase<BSTScatterTableTraits<MapKey, MapValue,
 class QuestTargetArray : public BSTArray<QuestTarget, BSTArrayHeapAllocator>
 {
 public:
-    void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 };
 
 // src: PDB 1.10.155 (the handle members and Release); IsValid and Stop are bound through their placeholders below
@@ -553,7 +552,6 @@ class TeleportPath
 public:
     ~TeleportPath();
     void Clear();
-    void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 
     BSTArray<ParentSpaceNode, BSTArrayHeapAllocator> Spaces;
     BSTArray<TeleportLink, BSTArrayHeapAllocator> Doors;
@@ -569,7 +567,6 @@ public:
     ~ViewCaster();
 };
 
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
 class PlayerCamera
 {
@@ -577,7 +574,6 @@ public:
     virtual ~PlayerCamera();
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class UIManager
 {
@@ -698,7 +694,6 @@ public:
     public:
         ~Entries() { Clear(); }
         void Clear();
-        void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 
         BSTArray<Entry*, BSTArrayHeapAllocator> EntriesA;
     };
@@ -773,7 +768,6 @@ class AIProcess
 {
 public:
     ~AIProcess();
-    void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 
     uint8_t unknown000[0xE8];
 };
@@ -1064,16 +1058,8 @@ PlayerCharacter::~PlayerCharacter()
     delete pLastUsedPowerArmorMarkerPath;
     pLastUsedPowerArmorMarkerPath = nullptr;
 
-    if (BSTSingletonSDMBase_pinstanceS_ViewCaster)
-    {
-        BSTSingletonSDMBase_pinstanceS_ViewCaster->~ViewCaster();
-        BSTSingletonSDMBase_pinstanceS_ViewCaster = nullptr;
-    }
-    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera)
-    {
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->~PlayerCamera();
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera = nullptr;
-    }
+    BSTSingletonSDM<ViewCaster, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unknown018.UnregisterSink(static_cast<BSTEventSink<MenuOpenCloseEvent>*>(this));

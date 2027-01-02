@@ -9,7 +9,7 @@
 #include "BSPointerHandle.h"
 #include "AITimer.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <math.h>
 #include "NiPoint3.h"
@@ -208,7 +208,7 @@ public:
   CombatCoverSearchResult(CombatCoverSearch *);
 };
 template <class T> inline void *AllocateObject() {
-  return MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+  return operator new(sizeof(T));
 }
 
 class CombatPathingRequest {

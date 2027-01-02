@@ -34,7 +34,8 @@
 #include "enums/BSContainer.h"
 #include "types/hkRefCountedProperties.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "types/NiCollisionObject.h"
 
 // @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -316,6 +317,18 @@ void CellHfCollision_LoadChunkData(TESFile& reader, Sink* arLoadHfDataA)
 
 // @f4 0x14005cc80  shared/havok/CellHfCollision.cpp:83
 namespace ns_CellHfCollision_lambda_99ec5571_operator_call {
+struct NiAVObject
+{
+    char pad0[0x100];
+    uint64_t m_spCollisionObject; // +0x100
+};
+
+struct bhkNPCollisionObject
+{
+    char pad0[0x10];
+    uint64_t m_pkSceneObject; // +0x10
+};
+
 class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -368,21 +381,22 @@ public:
 
 uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
+    const uint64_t value61 = reinterpret_cast<bhkNPCollisionObject*>(pcolObj)->m_pkSceneObject;
+    NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(value61);
     if (value61 != 0) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (value151 != 0) {
-            *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
-            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
+        const uint64_t collisionObject = pNiAVObject->m_spCollisionObject;
+        if (collisionObject != 0) {
+            pNiAVObject->m_spCollisionObject = 0;
+            const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(collisionObject + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
-                reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(collisionObject)->DeleteThis();
             }
         }
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (value501 != 0) {
-            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
+        const uint64_t collisionObject2 = pNiAVObject->m_spCollisionObject;
+        if (collisionObject2 != 0) {
+            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(collisionObject2 + 0x10);
             if (value621 != value61) {
-                reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
+                reinterpret_cast<NiCollisionObject*>(collisionObject2)->SetSceneGraphObject(value61);
             }
         }
     }
@@ -392,6 +406,18 @@ uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t p
 
 // @f4 0x14005ccf0  shared/havok/CellHfCollision.cpp:87
 namespace ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl {
+struct NiAVObject
+{
+    char pad0[0x100];
+    uint64_t m_spCollisionObject; // +0x100
+};
+
+struct bhkNPCollisionObject
+{
+    char pad0[0x10];
+    uint64_t m_pkSceneObject; // +0x10
+};
+
 class NiCollisionObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -444,11 +470,11 @@ public:
 
 uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
+    const uint64_t value61 = reinterpret_cast<bhkNPCollisionObject*>(pcolObj)->m_pkSceneObject;
     if (value61 != 0) {
         const uint64_t oldCollisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
         if (oldCollisionObject != 0) {
-            *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
+            reinterpret_cast<NiAVObject*>(value61)->m_spCollisionObject = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldCollisionObject + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
                 reinterpret_cast<NiRefObject*>(oldCollisionObject)->DeleteThis();
@@ -1255,14 +1281,6 @@ void hkArrayUtil::destruct<hknpConstraintCinfo>(hknpConstraintCinfo* elements, i
 
 // @f4 0x14005d760  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hknpMaterial {
-// A plain pointer to a constant string; its destructor lives in another unit.
-class hkStringPtr
-{
-public:
-    ~hkStringPtr();
-
-    const char* m_pString;           // 0x00
-};
 
 
 namespace hkTrait {
@@ -1478,17 +1496,6 @@ struct hkVector4f {
 struct hkQuaternionf {
     hkVector4f m_vec;
 };
-// A rotation matrix as three columns.  src: modding community (Buffout 4 PDB)
-struct hkRotationf {
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-// A rotation and a translation.  src: modding community (Buffout 4 PDB)
-struct hkTransformf {
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
 class hkStringPtr {
@@ -1537,10 +1544,6 @@ hknpBodyCinfo::hknpBodyCinfo(const hknpBodyCinfo& other) :
 
 // @f4 0x14005de80  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSystem.h:30
 namespace ns_hknpPhysicsSystemData_ctor_CellHfCollision {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hknpPhysicsSystemData
 {
@@ -1634,79 +1637,12 @@ void BSTArray_NiPointer_bhkNPCollisionObject::BSTArray_NiPointer_bhkNPCollisionO
 }   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14005dfc0  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_dtor {
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-typedef void (*Fn)(void*, void*, uint32_t);
+template hkArray<unsigned short, hkContainerHeapAllocator>::~hkArray();
 
-struct hkArray_unsigned_short {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArray_unsigned_short_hkContainerHeapAllocator_dtor(hkArray_unsigned_short* self)
-{
-    uint32_t n = self->m_capacityAndFlags;
-    self->m_size = 0;
-    if ((int)n >= 0) {
-        ((Fn*)hkContainerHeapAllocator_s_alloc)[4]((void*)&hkContainerHeapAllocator_s_alloc, self->m_data, (n & 0x3fffffffu) * 2u);
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
-}   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_dtor
 
 // @f4 0x14005e020  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_dtor {
-// Empties an hkArray of 4-byte elements and gives its buffer back to the container allocator, unless the array
-// does not own its buffer.
+template hkArray<unsigned int, hkContainerHeapAllocator>::~hkArray();
 
-
-// src: CommonLibF4 (RE/Havok/hkMemoryAllocator.h); a private stand-in until include/ has the type.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(int32_t numBytes);
-    virtual void BlockFree(void* block, int32_t numBytes);
-    virtual void* BufAlloc(int32_t& numBytes);
-    virtual void bufFree(void* buffer, int32_t numBytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-
-// src: CommonLibF4 (RE/Havok/hkArray.h); a private stand-in until include/ has the type.
-class hkArray
-{
-public:
-    enum
-    {
-        kCapacityMask = 0x3FFFFFFF,
-        kDontDeallocate = (int32_t)0x80000000
-    };
-
-    void hkArray_unsigned_int_hkContainerHeapAllocator_dtor();
-
-    uint32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArray::hkArray_unsigned_int_hkContainerHeapAllocator_dtor()
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & kDontDeallocate) == 0)
-        ContainerAllocator().bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(uint32_t));
-    m_data = 0;
-    m_capacityAndFlags = kDontDeallocate;
-}
-}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x14005e080  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMinMaxQuadTree_MinMaxLevel_hkContainerHeapAllocator_dtor {
@@ -1759,26 +1695,13 @@ void hkArray_hknpMinMaxQuadTree_MinMaxLevel_hkContainerHeapAllocator_dtor(HavokA
 
 // @f4 0x14005e220  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor {
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-typedef void (*Fn)(void*, void*, uint32_t);
-
-struct hkArray_hknpMotionCinfo {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor(hkArray_hknpMotionCinfo* self)
+struct hknpMotionCinfo
 {
-    uint32_t n = self->m_capacityAndFlags;
-    self->m_size = 0;
-    if ((int)n >= 0) {
-        ((Fn*)hkContainerHeapAllocator_s_alloc)[4]((void*)&hkContainerHeapAllocator_s_alloc, self->m_data, (n & 0x3fffffffu) * 0x70);
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
+    char unknown[0x70];
+};
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_dtor::hknpMotionCinfo, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x14005e280  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_dtor_CellHfCollision {
@@ -2591,13 +2514,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree(void* object, unsigned int size);
-};
-
 struct ThreadData
 {
     uint8_t unknown000[0x58];
@@ -2729,39 +2645,8 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 }   // namespace ns_hknpPhysicsSystemData_operator_delete
 
 // @f4 0x14005ed00  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiCollisionObject>& NiPointer<NiCollisionObject>::operator=(NiCollisionObject*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14005ee40
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
@@ -2783,7 +2668,7 @@ NiRefObject** NiPointer_bhkNPCollisionObject_scalar_deleting_dtor(NiRefObject** 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2830,7 +2715,7 @@ void* DestroyCellHfCollision(void* object, uint32_t flags)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2898,7 +2783,7 @@ NiRefObject* NiRefObject::NiRefObject_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -16,6 +16,7 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1408217b0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:80
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
@@ -130,9 +131,6 @@ public:
                                           SimpleAnimationGraphManagerHolder* holder)
         : IAnimationGraphManagerLoadingTask(files, priority), holder(holder) {}
     virtual ~SimpleAnimationGraphManagerLoadingTask();
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 private:
     SimpleAnimationGraphManagerHolder* holder;
 };

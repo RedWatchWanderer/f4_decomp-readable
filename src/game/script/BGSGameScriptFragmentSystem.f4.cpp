@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -335,7 +336,6 @@ class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
     Fragment(const BSFixedString& asObjectName, const BSFixedString& asFunctionName) : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSFixedString sObjectName;
@@ -347,7 +347,6 @@ public:
     QuestStageFragments() {}
     ~QuestStageFragments() { kFragments.table.Destroy(BSTScatterTableKernel_NoOpFunctor_Fragment); }
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSTHashMap<unsigned int, BSTSmartPointer<Fragment>, BSTDefaultScatterTable> kFragments;
@@ -427,8 +426,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -511,8 +508,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -1090,8 +1085,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -1174,8 +1167,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -1550,7 +1541,6 @@ class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
     Fragment(const BSFixedString& asObjectName, const BSFixedString& asFunctionName) : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSFixedString sObjectName;
@@ -1924,8 +1914,6 @@ class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
     Fragment(const BSFixedString& asObjectName, const BSFixedString& asFunctionName) : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSFixedString sObjectName;
     BSFixedString sFunctionName;
@@ -1935,7 +1923,6 @@ class GameScript::FragmentSystem::BeginEndFragments : public BSIntrusiveRefCount
 public:
     ~BeginEndFragments();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSTSmartPointer<Fragment> spBeginFragment;
@@ -2131,9 +2118,6 @@ public:
     BSFixedString sObjectName, sFunctionName;
     Fragment(const BSFixedString &object, const BSFixedString &function)
         : uiRefCount(0), sObjectName(object), sFunctionName(function) {}
-    static void *operator new(size_t size) throw() {
-      return MemoryManager::Instance().Allocate(size, 0, false);
-    }
   };
   class BeginEndFragments {
   public:
@@ -2141,9 +2125,6 @@ public:
     Fragment *begin, *end;
     BeginEndFragments() : refs(0), begin(0), end(0) {}
     ~BeginEndFragments();
-    static void *operator new(size_t size) throw() {
-      return MemoryManager::Instance().Allocate(size, 0, false);
-    }
   };
   typedef BSTSmartPointer<BeginEndFragments> PhaseRef;
   typedef BSTScatterTableEntry<unsigned, PhaseRef,
@@ -2743,8 +2724,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -2828,8 +2807,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -2913,8 +2890,6 @@ public:
     public:
         Fragment(const BSFixedString& a_objectName, const BSFixedString& a_functionName)
             : refCount(0), objectName(a_objectName), functionName(a_functionName) {}
-        static void* operator new(size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-        static void operator delete(void* a_ptr) { MemoryManager::Instance().Deallocate(a_ptr, false); }
 
         volatile long refCount;                                                 // +0x00
         BSFixedString objectName;                                               // +0x08
@@ -4065,7 +4040,6 @@ class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
     Fragment(const BSFixedString& asObjectName, const BSFixedString& asFunctionName) : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSFixedString sObjectName;
@@ -4450,7 +4424,6 @@ class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
     Fragment(const BSFixedString& asObjectName, const BSFixedString& asFunctionName) : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSFixedString sObjectName;
@@ -4922,9 +4895,6 @@ public:
         kStages.ClearTable(BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         MemoryManager::Instance().Deallocate(this, false);
     }
-    static __forceinline void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 }
 
@@ -5047,9 +5017,6 @@ public:
         kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         MemoryManager::Instance().Deallocate(this, false);
     }
-    static __forceinline void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 }
 
@@ -5171,9 +5138,6 @@ public:
     __forceinline void Destroy() {
         kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         MemoryManager::Instance().Deallocate(this, false);
-    }
-    static __forceinline void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
 };
 }

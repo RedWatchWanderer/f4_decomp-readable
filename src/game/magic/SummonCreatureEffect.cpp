@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <atomic>
@@ -84,6 +85,14 @@ bool SummonCreatureEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 
 // @f4 0x140c851c0  game/magic/SummonCreatureEffect.cpp:399
 namespace ns_SummonCreatureEffect_ctor {
+struct SummonCreatureEffect
+{
+    char pad0[0xB0];
+    uint32_t hSummonedCreature; // +0xB0
+    char padB4[0x4];
+    char* spSummonVisual; // +0xB8
+};
+
 void ActiveEffect_ctor(char*);
 extern char SummonCreatureEffect_vftable[];
 extern float NiPoint3_ZERO;
@@ -95,8 +104,8 @@ char* SummonCreatureEffect_ctor(char* self)
 {
     ActiveEffect_ctor(self);
     *reinterpret_cast<char**>(self) = SummonCreatureEffect_vftable;
-    *reinterpret_cast<uint32_t*>((self + 0xB0)) = 0;
-    *reinterpret_cast<char**>((self + 0xB8)) = 0;
+    reinterpret_cast<SummonCreatureEffect*>(self)->hSummonedCreature = 0;
+    reinterpret_cast<SummonCreatureEffect*>(self)->spSummonVisual = 0;
     *reinterpret_cast<uint16_t*>((self + 0xC0)) = static_cast<uint16_t>(0);
     *((self + 0xC2)) = static_cast<uint8_t>(0);
     *reinterpret_cast<float*>((self + 0x98)) = NiPoint3_ZERO;
@@ -147,12 +156,18 @@ void SummonCreatureEffect_dtor(ActiveEffect *self) // SummonCreatureEffect::~Sum
 }   // namespace ns_SummonCreatureEffect_dtor
 
 // @f4 0x140c852c0  game/magic/SummonCreatureEffect.cpp:412
+struct SummonCreatureEffect
+{
+    char pad0[0xB8];
+    char* spSummonVisual; // +0xB8
+};
+
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void SummonCreatureEffect_ClearTargetImpl(char* self)
 {
-    char* summonVisual = *reinterpret_cast<char**>((self + 0xB8));
+    char* summonVisual = reinterpret_cast<SummonCreatureEffect*>(self)->spSummonVisual;
     if (summonVisual != 0) {
         *reinterpret_cast<char**>((summonVisual + 0x30)) = 0;
     }
@@ -660,7 +675,7 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x300];
-    void* m300; // +0x300
+    void* pCurrentProcess; // +0x300
 };
 
 struct Object6
@@ -736,7 +751,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, pownerActor);
             value12 = (Object5*)value9;
         }
-        AIProcess_SetCommandingActor(value12->m300, &tmp3, value12, apThis);
+        AIProcess_SetCommandingActor(value12->pCurrentProcess, &tmp3, value12, apThis);
         value17 = value12;
     }
     else
@@ -1024,6 +1039,18 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
 
 // @f4 0x140c86ad0  game/magic/SummonCreatureEffect.cpp:214
 namespace ns_SummonPlacementEffect_Init {
+struct SummonPlacementEffect
+{
+    char pad0[0x20];
+    float fAge; // +0x20
+    char pad24[0xC];
+    uint64_t pController; // +0x30
+    char pad38[0x8];
+    uint8_t bFinished; // +0x40
+    char pad41[0x27];
+    uint64_t pArtObject; // +0x68
+};
+
 uint64_t BGSArtObjectCloneTask_Create(uint64_t, uint64_t);
 uint64_t SummonPlacementEffect_CheckArtReady(uint64_t);
 class ReferenceEffectController {
@@ -1047,13 +1074,14 @@ public:
 
 uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value1 != 0) {
-        const float callResult1 = reinterpret_cast<ReferenceEffectController*>(value1)->GetElapsedTime();
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        *reinterpret_cast<float*>(self + 0x20) = callResult1;
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->GetEffectPersists();
-        *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
+    SummonPlacementEffect* pSummonPlacementEffect = reinterpret_cast<SummonPlacementEffect*>(self);
+    const uint64_t controller = pSummonPlacementEffect->pController;
+    if (controller != 0) {
+        const float callResult1 = reinterpret_cast<ReferenceEffectController*>(controller)->GetElapsedTime();
+        const uint64_t controller2 = pSummonPlacementEffect->pController;
+        pSummonPlacementEffect->fAge = callResult1;
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(controller2)->GetEffectPersists();
+        pSummonPlacementEffect->bFinished = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
         if (value9 != 0) {
             BGSArtObjectCloneTask_Create(self + 0x90, value9);
@@ -1062,7 +1090,7 @@ uint8_t SummonPlacementEffect_Init(uint64_t self)
         }
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t value2 = pSummonPlacementEffect->pArtObject;
     if (value2 != 0) {
         const uint64_t callResult1 = BGSArtObjectCloneTask_Create(self + 0x90, value2);
         const uint64_t callResult2 = SummonPlacementEffect_CheckArtReady(self);
@@ -1675,7 +1703,7 @@ void SummonPlacementEffect_FinishLoadGame(SummonPlacementEffect* apThis, void* a
 
     BGSLoadGameSubBuffer* sub = (BGSLoadGameSubBuffer*)((uint8_t*)apThis + 0x88);
     void* buffer = sub->Buffer;
-    MemoryManager::Instance().Deallocate(buffer, false);
+    operator delete[](buffer);
     sub->Buffer = 0;
 }
 }   // namespace ns_SummonPlacementEffect_FinishLoadGame
@@ -2243,7 +2271,7 @@ void* ConcreteTempEffectFactory_SummonPlacementEffect_11_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2266,7 +2294,7 @@ void* ScalarDeletingDestructor(BSPathing::CheckLineOfSightFilter* object, unsign
 {
     object->BSPathing::CheckLineOfSightFilter::~CheckLineOfSightFilter();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2295,7 +2323,7 @@ void* ScalarDeletingDestructor(CheckLineOfSightFilterMisc* object, unsigned int 
 {
     object->CheckLineOfSightFilterMisc::~CheckLineOfSightFilterMisc();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2336,10 +2364,6 @@ public:
 class SummonCreatureEffect : public Base_ActiveEffect_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~SummonCreatureEffect() throw();
     void ActiveEffect_ClearTarget() throw();
@@ -2374,7 +2398,7 @@ void* ScalarDeletingDestructor(SummonPlacementEffect* object, unsigned int flags
 {
     SummonPlacementEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2435,7 +2459,7 @@ SummonPlacementEffect* ConcreteTempEffectFactory<SummonPlacementEffect, static_c
     const int initialized = 2;
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return SummonPlacementEffect_ctor_SummonCreatureEffect(storage);
     }

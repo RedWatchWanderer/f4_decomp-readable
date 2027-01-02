@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <intrin.h>
@@ -17,6 +17,8 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiStream.h"
 #include "types/NiProperty.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
@@ -55,14 +57,9 @@ struct NiAlphaProperty : SceneProperty
 
 void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, NiCloningProcess* context);
 
-inline void* AllocateProperty(uint32_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 NiAlphaProperty* NiAlphaProperty::CreateClone(NiCloningProcess* kCloning) const
 {
-    NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
+    NiAlphaProperty* copy = new NiAlphaProperty;
     NiProperty_CopyMembers(this, copy, kCloning);
     copy->m_uFlags.Flags = m_uFlags.Flags;
     copy->m_ucAlphaTestRef = m_ucAlphaTestRef;
@@ -288,7 +285,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
     guard.m_saved = etMemContextS;
     etMemContextS = 0x3b;
 
-    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    NiAlphaProperty* property = (NiAlphaProperty*)operator new(0x30);
     if (property)
     {
         NiObjectNET_ctor(property);
@@ -371,24 +368,12 @@ void NiAlphaProperty_SDMInit()
 
 // @f4 0x141bab3a0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:216
 namespace ns_NiAlphaProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiAlphaProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiAlphaProperty_ms_spDefault;
 
 void NiAlphaProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiAlphaProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiAlphaProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiAlphaProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiAlphaProperty_SDMShutdown
 

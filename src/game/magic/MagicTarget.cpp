@@ -1,5 +1,8 @@
 // Functions of game/magic/MagicTarget in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSSoundHandle.h"
@@ -8,6 +11,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
@@ -68,6 +72,7 @@
 #include "layout/EffectSetting_EffectSettingData.h"
 #include "BSTArray.inl"
 #include "BSHandleRefObject.h"
+#include "BSTSmartPointer.h"
 
 namespace StartSpellHelpers { class SpellEffectGatherFunctor; }
 
@@ -518,7 +523,7 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
         if (pfunction) {
             result = pfunction(apCaster, apSpell, apEffectItem);
         } else {
-            void* mem = MemoryManager::Instance().Allocate(0x98, 0, false);
+            void* mem = operator new(0x98);
             if (mem)
                 result = ActiveEffect_ctor((ActiveEffect*)mem, apCaster, apSpell, apEffectItem);
         }
@@ -557,7 +562,6 @@ public:
             if (object && _InterlockedDecrement(&object->refCount) == 0)
                 delete object;
         }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         void* unk00;
         void* unk08;
@@ -1269,7 +1273,7 @@ struct Localm28
 struct Result0
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char ucIterating;
 };
 
 unsigned __int64 BSTArray_ForEach_lambda_aeb720c5(Result0*, void*);
@@ -1284,9 +1288,9 @@ unsigned __int64 MagicTarget::Dispel(unsigned __int64 apSetting, unsigned __int6
 	unsigned __int64 result = (unsigned __int64)r0;
 	if (r0)
 	{
-	++r0->u18;
+	++r0->ucIterating;
 	unsigned __int64 aeb720c = BSTArray_ForEach_lambda_aeb720c5(r0, &kLocalm28);
-	--r0->u18;
+	--r0->ucIterating;
 	result = aeb720c;
 	}
 	return result;
@@ -1417,7 +1421,7 @@ struct Localm28
 struct Result0
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char ucIterating;
 };
 
 unsigned __int64 BSTArray_ForEach_lambda_f184e560(Result0*, void*);
@@ -1432,9 +1436,9 @@ unsigned __int64 MagicTarget::Dispel(unsigned int aeID, unsigned __int64 apCaste
 	unsigned __int64 result = (unsigned __int64)r0;
 	if (r0)
 	{
-	++r0->u18;
+	++r0->ucIterating;
 	unsigned __int64 f184e = BSTArray_ForEach_lambda_f184e560(r0, &kLocalm28);
-	--r0->u18;
+	--r0->ucIterating;
 	result = f184e;
 	}
 	return result;
@@ -1933,15 +1937,6 @@ public:
     EnchantmentItem* GetEnchantment() const;
 };
 
-
-class ActiveEffectReferenceEffectController
-{
-public:
-    virtual ~ActiveEffectReferenceEffectController();
-    ActiveEffect* activeEffect;
-    NiPoint3 explosionLocation;
-    bool useExplosionLocation;
-};
 
 class ActiveEffect : public BSIntrusiveRefCounted
 {
@@ -2558,9 +2553,7 @@ namespace ns_MagicTarget_HandleTransferEffect {
 extern "C" void ActiveEffectList_Insert(void* self, void* arg);
 extern "C" void ActiveEffectList_Remove(void* self, void* arg);
 
-struct MagicTarget {
-    void* vtable;
-};
+class MagicTarget;
 
 struct Cls_b {
     void* vtable;
@@ -3919,7 +3912,7 @@ public:
 struct Result0
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char ucIterating;
 };
 
 void BSTArray_ForEach_lambda_02bc31ec(Result0*, void*);
@@ -3935,9 +3928,9 @@ unsigned __int64 MagicTarget::FindEffect(unsigned int aeID, bool abIncludeInacti
 	Result0* r0 = GetActiveEffectList();
 	if (r0)
 	{
-	++r0->u18;
+	++r0->ucIterating;
 	BSTArray_ForEach_lambda_02bc31ec(r0, &kLocalm28);
-	--r0->u18;
+	--r0->ucIterating;
 	}
 	return pfound.u0;
 }
@@ -4364,9 +4357,9 @@ uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t 
     bool v2;
     uint32_t home_10;
 
-    int64_t v1 = *(int64_t *)a1;
-    if (((((v1 != 0) && (!bit_18(*(uint32_t *)(v1 + 0x84)))) && (*(int64_t *)(v1 + 0x48) == *(int64_t *)self)) && (*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(v1 + 0x38) == *(int *)(self + 8)))) && (*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(v1 + 0x60)))) {
-        if ((*(uint8_t **)(self + 0x18) != nullptr) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(v1 + 0x50))), v2)) {
+    int64_t activeEffect = *(int64_t *)a1;
+    if (((((activeEffect != 0) && (!bit_18(*(uint32_t *)(activeEffect + 0x84)))) && (*(int64_t *)(activeEffect + 0x48) == *(int64_t *)self)) && (*(int *)(self + 8) == BSUntypedPointerHandle_21_5_hNull || (*(int *)(activeEffect + 0x38) == *(int *)(self + 8)))) && (*(int64_t *)(self + 0x10) == 0 || (*(int64_t *)(self + 0x10) == *(int64_t *)(activeEffect + 0x60)))) {
+        if ((*(uint8_t **)(self + 0x18) != nullptr) && (v2 = ((EffectItem *)(*(uint8_t **)(self + 0x18)))->Compare((EffectItem const *)(*(uint8_t **)(activeEffect + 0x50))), v2)) {
             return BSContainer::Continue;
         }
         if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)a1 + 0x90) == *(int *)(self + 0x28))) {
@@ -4429,7 +4422,7 @@ void MagicTarget::MagicTarget_QueueSpellDispel(void* apSpell, const uint32_t& ah
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x5c;
-    void* memory = MemoryManager::Instance().Allocate(sizeof(SpellDispelData), 0, false);
+    void* memory = operator new(sizeof(SpellDispelData));
     SpellDispelData* entry;
     if (memory) {
         entry = static_cast<SpellDispelData*>(memory);
@@ -4492,7 +4485,6 @@ public:
         BSPointerHandle<Actor> hCaster;
         BSTSmartPointer_ActiveEffect spActiveEffect;
         SpellDispelData* pNext;
-        static __forceinline void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     };
     virtual ~MagicTarget();
     bool Dispel(const MagicItem* apSpell, BSPointerHandle<Actor> ahCaster, ActiveEffect* apEffect);
@@ -4857,10 +4849,10 @@ uint32_t MagicTarget_lambda_0269be6f_operator_call(lambda_0269be6f* self, layout
     if (reinterpret_cast<uint64_t>(activeEffect->pEffect) != value3) {
         return BSContainer::Continue;
     }
-    const uint64_t value5 = reinterpret_cast<uint64_t>(self->fresult);
+    const uint64_t fresult2 = reinterpret_cast<uint64_t>(self->fresult);
     const float callResult1 = ActiveEffect_GetMagnitude(reinterpret_cast<uint64_t>(activeEffect), value3);
-    const float value7 = *reinterpret_cast<const float*>(value5);
-    *reinterpret_cast<float*>(value5) = (callResult1 + value7);
+    const float value7 = *reinterpret_cast<const float*>(fresult2);
+    *reinterpret_cast<float*>(fresult2) = (callResult1 + value7);
     return BSContainer::Continue;
 }
 }   // namespace ns_MagicTarget_lambda_0269be6f_operator_call
@@ -6101,21 +6093,27 @@ unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(BSTSmartPointer_Activ
 
 // @f4 0x140c6efc0  game/magic/MagicTarget.cpp:1692
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+struct FindActiveEffectByIDFunctor
+{
+    char pad0[0x8];
+    char* spFoundEffect; // +0x8
+};
+
 uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    if (activeEffect != 0) {
         uint16_t value2 = *reinterpret_cast<uint16_t*>(arg0);
-        uint16_t value3 = *reinterpret_cast<uint16_t*>((value1 + 0x8C));
+        uint16_t value3 = *reinterpret_cast<uint16_t*>((activeEffect + 0x8C));
         if (value3 == value2) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-            if (value1 != value4) {
-                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
+            char* value4 = reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect;
+            if (activeEffect != value4) {
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((activeEffect + 0x8)));
+                reinterpret_cast<FindActiveEffectByIDFunctor*>(arg0)->spFoundEffect = activeEffect;
                 if (value4 != 0) {
                     long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
                     if (interlockedDecrement == 0) {
-                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(value4))[0](value4, 1, value1, arg0);
+                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(value4))[0](value4, 1, activeEffect, arg0);
                     }
                 }
             }
@@ -8756,10 +8754,10 @@ struct Object6
 struct Object7
 {
     uint8_t pad0[0x48];
-    void* m48;
+    void* pSpell;
     void* m50;
     uint8_t pad58[0x2c];
-    uint32_t m84;
+    uint32_t uiFlags;
 };
 
 extern "C" bool EffectItem_IsUsageMonitorEffect(void* obj);
@@ -8789,9 +8787,9 @@ int BSTArray_ForEach_lambda_fcde67ea(BSTArray* arr, Object3* functor)
             Object7* effect = (Object7*)it->ptr;
             if (effect != nullptr)
             {
-                if (effect->m48 == functor->apSpell->m0)
+                if (effect->pSpell == functor->apSpell->m0)
                 {
-                    uint8_t bit = (uint8_t)(effect->m84 >> 15);
+                    uint8_t bit = (uint8_t)(effect->uiFlags >> 15);
                     bit = ~bit;
                     if ((bit & 1) != 0)
                     {
@@ -8915,14 +8913,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 struct Unknown_Functor {
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
-};
-
-// ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
-struct ActiveEffectReferenceEffectController {
-    void* vtable;
-    ActiveEffect* pEffect;
-    void* unk10;
-    void* unk18;
 };
 
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)
@@ -11516,38 +11506,13 @@ void BSTArray_dtor_ActiveEffect(RefCountedItemArray* array)
 // @f4 0x140c72490  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct ActiveEffect {
+struct ActiveEffect : public BSIntrusiveRefCounted {
     virtual ~ActiveEffect();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_ActiveEffect {
-    ActiveEffect* pPtr;
-
-    BSTSmartPointer_ActiveEffect* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_ActiveEffect* BSTSmartPointer_ActiveEffect::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const BSTSmartPointer_ActiveEffect& aRhs)
-{
-    ActiveEffect* newObject = aRhs.pPtr;
-    ActiveEffect* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget::ActiveEffect, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget::ActiveEffect, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget::ActiveEffect, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140c724d0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
@@ -11695,19 +11660,19 @@ ForEachResult FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arg1);
+    if (activeEffect != 0) {
         char* value2 = *reinterpret_cast<char**>(arg0);
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x50));
+        char* value3 = *reinterpret_cast<char**>((activeEffect + 0x50));
         if (value3 == value2) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
-            if (value1 != value4) {
-                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-                *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
-                if (value4 != 0) {
-                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+            char* foundEffect = *reinterpret_cast<char**>((arg0 + 0x8));
+            if (activeEffect != foundEffect) {
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((activeEffect + 0x8)));
+                *reinterpret_cast<char**>((arg0 + 0x8)) = activeEffect;
+                if (foundEffect != 0) {
+                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((foundEffect + 0x8)));
                     if (interlockedDecrement == 0) {
-                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(value4))[0](value4, 1, value1, arg0);
+                        (*reinterpret_cast<void (***)(char*, uint32_t, char*, char*)>(foundEffect))[0](foundEffect, 1, activeEffect, arg0);
                     }
                 }
             }
@@ -11972,6 +11937,11 @@ extern "C" int KeywordDispelFunctor_operator_call_BSTSmartPointer(KeywordDispelF
 
 // @f4 0x140c727f0  game/magic/MagicTarget.cpp:239
 namespace ns_KeywordDispelFunctor_operator_call_BGSKeyword {
+struct KeywordDispelFunctor
+{
+    char* spThisEffect; // +0x0
+};
+
 uint8_t BGSKeyword_IsType(char*, uint32_t);
 void BSTArray_ForEach_KeywordDispelFunctor(char*, char*);
 
@@ -11981,12 +11951,12 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* apKeywo
     if (apKeyword != 0) {
         uint8_t isType = BGSKeyword_IsType(apKeyword, BGSKeyword::DispelEffect);
         if (isType != 0) {
-            char* value2 = *reinterpret_cast<char**>(arg0);
+            char* value2 = reinterpret_cast<KeywordDispelFunctor*>(arg0)->spThisEffect;
             char* value3 = *reinterpret_cast<char**>((value2 + 0x58));
             if (value3 != 0) {
                 *reinterpret_cast<char**>((arg0 + 0x8)) = apKeyword;
-                char* value4 = *reinterpret_cast<char**>((value2 + 0x58));
-                char* activeEffectList = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value4)->GetActiveEffectList());
+                char* target = *reinterpret_cast<char**>((value2 + 0x58));
+                char* activeEffectList = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(target)->GetActiveEffectList());
                 if (activeEffectList != 0) {
                     *((activeEffectList + 0x18)) += 1;
                     BSTArray_ForEach_KeywordDispelFunctor(activeEffectList, arg0);
@@ -12108,14 +12078,14 @@ void BSTArray_Add_ActiveEffect(char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, char* arspEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(arspEffect);
-    if (value1 != 0) {
+    char* activeEffect = *reinterpret_cast<char**>(arspEffect);
+    if (activeEffect != 0) {
         char* value2 = *reinterpret_cast<char**>((arg0 + 0x18));
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x48));
+        char* value3 = *reinterpret_cast<char**>((activeEffect + 0x48));
         if (value3 == value2) {
-            uint8_t value4 = *((value1 + 0x86));
+            uint8_t value4 = *((activeEffect + 0x86));
             if ((value4 & 1) == 0) {
-                BSTArray_Add_ActiveEffect(arg0, arspEffect, value1);
+                BSTArray_Add_ActiveEffect(arg0, arspEffect, activeEffect);
             }
         }
     }
@@ -12142,7 +12112,7 @@ extern "C" BSTSmartPointer_ActiveEffect* BSTSmartPointer_scalar_deleting_dtor_Ac
         }
     }
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12174,7 +12144,7 @@ void* ScalarDeletingDestructor(FindEffectKeywordOnTargetFunctor* object, unsigne
 {
     object->FindEffectKeywordOnTargetFunctor::~FindEffectKeywordOnTargetFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12192,7 +12162,7 @@ void* ScalarDeletingDestructor(MagicTarget* object, unsigned int flags)
 {
     MagicTarget_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12220,7 +12190,7 @@ extern "C" SpellDispelData* MagicTarget_SpellDispelData_scalar_deleting_dtor(Spe
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

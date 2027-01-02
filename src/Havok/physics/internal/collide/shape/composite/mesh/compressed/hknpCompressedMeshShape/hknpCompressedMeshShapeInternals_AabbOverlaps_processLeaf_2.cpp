@@ -81,9 +81,7 @@ public:
   } m_quadIsFlat;
 };
 namespace hkcdStaticTree {
-struct Codec3Axis4 {
-  unsigned char m_xyz[3], m_data;
-};
+struct Codec3Axis4;
 class DynamicStorage4 {};
 template <class Storage> class Tree {
 public:

@@ -47,6 +47,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140af9a80  game/interface/menus/BarterMenu.cpp:234
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -520,10 +521,6 @@ class IUIMessageData : public UIMessage {};
 
 class OpenBarterMenuMessage : public IUIMessageData {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     explicit OpenBarterMenuMessage(Actor& vendor) : vendorHandle(vendor.GetActorHandle()) {}
 
@@ -722,15 +719,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -1235,8 +1224,6 @@ namespace nsBarterMenu {
     // Invests the caps if the player confirms.  src: PC_PDB_2019 (class name); layout src: reasoned
     class ConfirmInvestmentCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         ConfirmInvestmentCallback(BarterMenu* menu, unsigned int caps) : pBarterMenu(menu), uiCaps(caps) {}
         virtual ~ConfirmInvestmentCallback();
         BarterMenu* pBarterMenu;   // +10
@@ -2018,8 +2005,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& object);
 };
 
-class PlayerCharacter : public Actor {
-};
+class PlayerCharacter;
 // The player.  src: reasoned
 extern PlayerCharacter* pPlayer;
 

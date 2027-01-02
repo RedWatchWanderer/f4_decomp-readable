@@ -2,12 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
+#include "NewOverloads.h"
 
 template<class T>
 class BSStaticArray

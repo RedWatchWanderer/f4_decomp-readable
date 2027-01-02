@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c250d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:141
 namespace ns_NiBlendFloatInterpolator_CreateClone {
@@ -36,10 +36,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };
@@ -127,8 +123,7 @@ NiObject* NiBlendFloatInterpolator::CreateObject()
 {
     AllocationScope scope;
     scope.Enter(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiBlendFloatInterpolator), 0, false);
-    NiObject* result = memory ? new (memory) NiBlendFloatInterpolator : 0;
+    NiObject* result = new NiBlendFloatInterpolator;
     scope.Leave();
     return result;
 }

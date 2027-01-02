@@ -105,7 +105,7 @@ public:
     static void* __stdcall AllocAutoHeap(const void *p, UPInt size, const AllocInfo& info)              { return Scaleform_Memory_pGlobalHeap->AllocAutoHeap(p, size, &info); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -136,9 +136,6 @@ class RefCountVImpl : public RefCountImplCore
 {
 public:
     virtual void      AddRef();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base

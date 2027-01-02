@@ -136,14 +136,6 @@ struct WorkItem
     uint16_t queueIndex;
 };
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void blockAlloc(uint32_t operation);
-    virtual void blockFree(WorkItem* item, uint32_t queueIndex);
-};
-
 struct ThreadContext
 {
     uint8_t threadState[0x58];

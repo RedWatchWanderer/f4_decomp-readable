@@ -3,7 +3,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14276d6b0  bsscript/BSScriptPropertyTypeInfo.cpp:33
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetName {
@@ -847,7 +847,7 @@ extern "C" AutoPropGetFunction* BSScript_Internal_AutoPropGetFunction_scalar_del
     BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -871,7 +871,7 @@ extern "C" AutoPropSetFunction* BSScript_Internal_AutoPropSetFunction_scalar_del
     BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

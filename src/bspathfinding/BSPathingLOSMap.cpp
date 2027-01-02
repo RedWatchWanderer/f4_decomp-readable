@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stdarg.h>
@@ -90,7 +90,7 @@ void BSPathingLOSMap_dtor(BSPathingLOSMap* apThis)
 	unsigned __int64 u302 = apThis->pTriangleScores;
 	if (u302)
 	{
-	MemoryManager::Instance().Deallocate((void*)u302, false);
+	operator delete((void*)u302);
 	}
 	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k38);
 	BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&apThis->k8);
@@ -218,10 +218,10 @@ bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
   }
   char *previous = pTriangleScores;
   if (previous)
-    MemoryManager::Instance().Deallocate(previous, false);
+    operator delete(previous);
   size_t count = iTotalTriangleCount;
   pTriangleScores =
-      static_cast<char *>(MemoryManager::Instance().Allocate(count, 0, false));
+      static_cast<char *>(operator new[](count));
   for (unsigned i = 0; i < iTotalTriangleCount; ++i)
     pTriangleScores[i] = 127;
   return true;

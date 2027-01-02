@@ -1,6 +1,9 @@
 // Functions of gamebryo/corelibs/nicollision/NiCollisionTraversals in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
@@ -14,7 +17,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiAVObject.h"
@@ -32,6 +35,7 @@
 #include "enums/BSContainer.h"
 #include "types/NiCollisionTraversals_IFindIntersections.h"
 #include "layout/BSTSmartPointer_IFindIntersections.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x141bdc230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:102
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -291,7 +295,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
     } else {
         void* v = p->IsGeometry();
         if (v) {
-            void* p2 = MemoryManager::Instance().Allocate(0x78, 0, false);
+            void* p2 = operator new(0x78);
             NiCollisionData_CreateWorldVertices(p2 ? NiCollisionData_ctor_NiAVObject(p2, p) : nullptr);
         }
     }
@@ -3387,38 +3391,13 @@ void BSTArray_dtor_NiCollisionTraversals(ScrapObjectArray* self, void* unused)
 // @f4 0x141bdefe0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IFindIntersections {
+struct IFindIntersections : public BSIntrusiveRefCounted {
     virtual ~IFindIntersections();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_NiCollisionTraversals_IFindIntersections {
-    IFindIntersections* pPtr;
-
-    BSTSmartPointer_NiCollisionTraversals_IFindIntersections* BSTSmartPointer_operator_assign_NiCollisionTraversals(const BSTSmartPointer_NiCollisionTraversals_IFindIntersections& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_NiCollisionTraversals_IFindIntersections* BSTSmartPointer_NiCollisionTraversals_IFindIntersections::BSTSmartPointer_operator_assign_NiCollisionTraversals(const BSTSmartPointer_NiCollisionTraversals_IFindIntersections& aRhs)
-{
-    IFindIntersections* newObject = aRhs.pPtr;
-    IFindIntersections* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NiCollisionTraversals::IFindIntersections, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x141bdf0d0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:52
 namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call {
@@ -3465,7 +3444,7 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
 // @f4 0x141bdf140
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, uint32_t flags) {
@@ -3495,7 +3474,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 {
     object->NiCollisionTraversals::IFindIntersections::~IFindIntersections();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

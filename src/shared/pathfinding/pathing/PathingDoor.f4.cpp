@@ -14,7 +14,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IBSTCreator.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
@@ -1321,9 +1321,6 @@ public:
 
 class PathingDoor : public BSPathingDoor {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     PathingDoor(unsigned int id);
     virtual bool GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchingDoor) const;
     unsigned int DoorID;
@@ -1515,7 +1512,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1407795e0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 

@@ -1,7 +1,6 @@
 #define _VARIADIC_MAX 10
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
-
 
 #include <functional>
 #include "GameOperatorNew.h"

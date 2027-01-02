@@ -43,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
 
@@ -393,16 +394,12 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 
 // @f4 0x140685560  shared/facegen/BSFaceGenNiNode.cpp:105
 // A reference-counted object that frees itself.  src: reasoned name
-struct BSFaceGenAnimationData {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSFaceGenAnimationData : public NiRefObject {};
 
 // An object holding a counted pointer at +0x170.  src: reasoned name
 struct Holder {
     char unknown000[0x170];
-    BSFaceGenAnimationData* spAnimationData;
+    NiPointer<BSFaceGenAnimationData> spAnimationData;
 
     void BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData);
 };
@@ -410,14 +407,7 @@ struct Holder {
 // Takes a reference to the new object and releases the old one.
 void Holder::BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData)
 {
-    BSFaceGenAnimationData* old = spAnimationData;
-    if (old != apData) {
-        if (apData)
-            _InterlockedIncrement(&apData->m_uiRefCount);
-        spAnimationData = apData;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spAnimationData = apData;
 }
 
 // @f4 0x1406855a0  shared/facegen/BSFaceGenNiNode.cpp:113
@@ -1393,76 +1383,24 @@ template BSTScrapHashMap<BSFixedString, NiAVObject*>::BSTScrapHashMap(unsigned i
 template BSTDefaultScrapScatterTable<BSFixedString, NiAVObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140686e80  gamebryo/corelibs/nimain/nismartpointer.h:143
-// Private stand-in for NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode (Q5 debt until a shared header lands):
-// a reference-counted object; the count lives at +0x8.
-class Counted {
-public:
-    virtual void acquire();              // vft[0]
-    virtual void DeleteThis();              // vft[1] — called when the count drops
-    long m_uiRefCount;                 // 0x08
-};
+namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign {
+// Only the counted base of the class matters here.
+class BSFaceGenAnimationData : public NiRefObject {};
+}   // namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign
+template NiPointer<ns_NiPointer_BSFaceGenAnimationData_operator_assign::BSFaceGenAnimationData>&
+    NiPointer<ns_NiPointer_BSFaceGenAnimationData_operator_assign::BSFaceGenAnimationData>::operator=(
+        const NiPointer<ns_NiPointer_BSFaceGenAnimationData_operator_assign::BSFaceGenAnimationData>&);
 
-class Handle {
-public:
-    Counted* m_pObject;               // 0x00
-};
-
-// Shared-reference assignment: retain the new object, reseat, then release
-// the previous one, destroying it when the last reference drops.
-Handle* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode(Handle* self, Handle* arPtr)
-{
-    Counted* next = arPtr->m_pObject;
-    Counted* ptmp = self->m_pObject;
-
-    if (ptmp != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->m_uiRefCount);
-        }
-        self->m_pObject = next;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis();
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140686ec0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign_2 {
+// Only the counted base of the class matters here.
+class BSFaceGenAnimationData : public NiRefObject {};
+}   // namespace ns_NiPointer_BSFaceGenAnimationData_operator_assign_2
+template NiPointer<ns_NiPointer_BSFaceGenAnimationData_operator_assign_2::BSFaceGenAnimationData>&
+    NiPointer<ns_NiPointer_BSFaceGenAnimationData_operator_assign_2::BSFaceGenAnimationData>::operator=(
+        ns_NiPointer_BSFaceGenAnimationData_operator_assign_2::BSFaceGenAnimationData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenAnimationData_operator_assign_BSFaceGenNiNode_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140686f20  shared/facegen/BSFaceGenNiNode.cpp:629
 namespace ns_DoClearMorphingData_operator_call {
@@ -1487,7 +1425,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_NiAVObject(void* a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

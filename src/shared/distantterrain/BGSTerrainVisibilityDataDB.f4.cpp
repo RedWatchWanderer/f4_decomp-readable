@@ -1,7 +1,7 @@
 // Functions of shared/distantterrain/BGSTerrainVisibilityDataDB in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "types/BGSTerrainVisibilityData.h"
@@ -41,7 +41,6 @@ public:
   }
   void Delete() throw() { BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(this, 1); }
   unsigned int *GetData() throw() { return uiArraySize > 1 ? pBits : reinterpret_cast<unsigned int *>(&pBits); }
-  static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 };
 
 class BGSTerrainVisibilityData;
@@ -49,7 +48,6 @@ class BGSTerrainVisibilityData {
 public:
   void *pVisData;
   explicit BGSTerrainVisibilityData(BSBitField<BSBitFieldHeapAllocator> *apBits) throw();
-  static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   static void operator delete(void *) throw();
 };
 
@@ -604,10 +602,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -905,10 +900,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

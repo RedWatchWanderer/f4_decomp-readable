@@ -377,16 +377,6 @@ public:
     void    Unlock();
     bool    IsLockedByAnotherThread();
 
-    // Locker class, used for automatic locking
-    class Locker
-    {
-    public:
-        Mutex*  pMutex;
-
-        Locker(Mutex* pmutex)   { pMutex = pmutex; pMutex->DoLock(); }
-        ~Locker()               { pMutex->Unlock(); }
-    };
-
     virtual bool IsSignaled() const;
     virtual AcquireInterface* GetAcquireInterface();
 
@@ -569,7 +559,7 @@ enum StatBasicValues
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -583,9 +573,6 @@ protected:
     int    RefCount;
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -771,17 +758,6 @@ public:
     typedef void (*WaitHandler)(void* pdata);
 
 protected:
-    class HandlerStruct
-    {
-    public:
-        WaitHandler Handler;
-        void*       pUserData;
-
-        HandlerStruct()
-            { Handler = 0; pUserData = 0; }
-        HandlerStruct(WaitHandler h, void* pd)
-            { Handler = h; pUserData = pd; }
-    };
 
     // Handler array and lock are allocated in a separate ref-counted object
     // so that their lifetime can be extended past the waitable object in case

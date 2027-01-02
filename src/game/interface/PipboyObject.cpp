@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -1588,11 +1589,7 @@ public:
 
 template <class Key, class Value>
 struct BSTHashMap {
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* next;
-    };
+    struct Entry;
 
     uintptr_t traitsState;
     unsigned reserved;
@@ -2099,7 +2096,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue(void* apArg1, int ap
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2117,7 +2114,7 @@ void* ScalarDeletingDestructor(PipboyObject* object, unsigned int flags)
 {
     PipboyObject_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

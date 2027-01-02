@@ -21,6 +21,7 @@
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -78,6 +79,7 @@
 #include "types/NavMeshArray.h"
 #include "layout/TESObjectLAND.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -817,7 +819,7 @@ struct Local {
     long long tail1; long long tail2;
 };
 
-struct TESObjectLAND { void* unused; };
+class TESObjectLAND;
 
 #ifdef __clang__
 void* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* arg)
@@ -3116,8 +3118,8 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
       apTexWeightA[itex][vertex] = apTexWeightA[itex - 1][vertex];
     }
     int remainder = 255 - iinvbaseweight;
-    remainder = remainder < 0 ? 0 : remainder;
-    apTexWeightA[0][vertex] = static_cast<unsigned char>(remainder > 255 ? 255 : remainder);
+    remainder = BSMAX(0, remainder);
+    apTexWeightA[0][vertex] = static_cast<unsigned char>(BSMIN(255, remainder));
   }
 }
 }   // namespace ns_TESObjectLAND_MergeMatchingTextures
@@ -3358,10 +3360,10 @@ extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* 
 // @f4 0x1403a7000  shared/tesforms/world/TESLand.cpp:835
 void TESObjectLAND_SetNormal_CHAR_NORM(layout::TESObjectLAND* self, uint64_t aiBlock, uint64_t index, CHAR_NORM* arNorm)
 {
-    layout::TESObjectLAND_LoadedLandData* value1 = self->pLoadedData;
-    if (value1 != 0) {
+    layout::TESObjectLAND_LoadedLandData* loadedData = self->pLoadedData;
+    if (loadedData != 0) {
         const uint8_t cX = arNorm->cX;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(value1) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(cX));
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(loadedData) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(cX));
         layout::TESObjectLAND_LoadedLandData* value4 = self->pLoadedData;
         const uint8_t cY = arNorm->cY;
         *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value4) + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(cY));
@@ -3579,9 +3581,6 @@ public:
     LoadedLandData *pNext;
 
     static void Release(LoadedLandData *apLoadedLandData) throw();
-    static void operator delete(void *p) throw() {
-      MemoryManager::Instance().Deallocate(p, false);
-    }
 
   private:
     ~LoadedLandData() throw();
@@ -4599,7 +4598,7 @@ ConcreteFormFactory<TESObjectLAND, 75>* ConcreteFormFactory_TESObjectLAND_75_sca
 {
     object->ConcreteFormFactory<TESObjectLAND, 75>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4636,7 +4635,7 @@ void* TESObjectLAND_LoadedLandData_scalar_deleting_dtor(void* object, uint32_t f
     TESObjectLAND_LoadedLandData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4653,7 +4652,7 @@ void* TESChildCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4670,7 +4669,7 @@ void* TESObjectLAND_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectLAND_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4740,7 +4739,7 @@ struct LandFormFactory
 
 TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x48, 0, false);
+    void* storage = operator new(0x48);
     return storage ? TESObjectLAND_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create
@@ -5057,16 +5056,12 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 // @f4 0x1403aa920  gamebryo/corelibs/nimain/BSGeometry.h:135
 namespace ns_BSGeometry_SetProperty {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiShadeProperty {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiShadeProperty : public NiRefObject {};
 
 // An object holding a counted pointer at +0x138.  src: reasoned name
 struct BSGeometry {
     char unknown000[0x138];
-    NiShadeProperty* object;
+    NiPointer<NiShadeProperty> object;
 
     void BSGeometry_SetProperty(NiShadeProperty* other);
 };
@@ -5074,14 +5069,7 @@ struct BSGeometry {
 // Takes a reference to the new object and releases the old one.
 void BSGeometry::BSGeometry_SetProperty(NiShadeProperty* apProp)
 {
-    NiShadeProperty* old = object;
-    if (old != apProp) {
-        if (apProp)
-            _InterlockedIncrement(&apProp->m_uiRefCount);
-        object = apProp;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    object = apProp;
 }
 }   // namespace ns_BSGeometry_SetProperty
 

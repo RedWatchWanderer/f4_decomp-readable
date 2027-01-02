@@ -15,6 +15,7 @@
 #include "AITimer.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <math.h>
 #include "shared/HandleManager.h"
@@ -887,41 +888,6 @@ public:
     BSPointerHandle(unsigned int aiVal);
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    unsigned char unknown030[0xe0];
-};
-
-class ActorState
-{
-public:
-    unsigned char unknown000[8];
-    unsigned int nMoveMode : 14;
-    unsigned int nFlyState : 3;
-    unsigned int nLifeState : 4;
-    unsigned int nKnockState : 4;
-    unsigned int nMeleeAttackState : 3;
-    unsigned int bTalkingToPlayer : 1;
-    unsigned int bForceRun : 1;
-    unsigned int bForceSneak : 1;
-    unsigned int bHeadTracking : 1;
-    unsigned int bReanimating : 1;
-    unsigned int nWeaponState : 3;
-    unsigned int bWantBlocking : 1;
-    unsigned int bFlightBlocked : 1;
-    unsigned int nRecoil : 2;
-    unsigned int bAllowFlying : 1;
-    unsigned int bStaggered : 1;
-    unsigned int bInWrongProcessLevel : 1;
-    unsigned int nStance : 3;
-    unsigned int nGunState : 4;
-    unsigned int nInteractingState : 2;
-    unsigned int bHeadTrackRotation : 1;
-    unsigned int bInSyncAnim : 1;
-};
-
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class TUntyped>
@@ -1228,10 +1194,6 @@ public:
         }
     }
 
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     long m_uiRefCount;
 };
 
@@ -1440,7 +1402,7 @@ protected:
 
 // src: PC_PDB_2019 0x1411bd800
 void CombatBehaviorFindCover::StartPath() {
-    void* enterMem = MemoryManager::Instance().Allocate(sizeof(CombatEnterCoverPathController), 0, false);
+    void* enterMem = operator new(sizeof(CombatEnterCoverPathController));
     float defaultParam = real_ff7fffff;
     CombatEnterCoverPathController* penterCoverController = enterMem
         ? ::new (enterMem) CombatEnterCoverPathController(
@@ -1711,13 +1673,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
-
 enum ATTACK_STATE_ENUM
 {
 	ATTACK_STATE_2 = 2
@@ -1932,7 +1887,6 @@ extern float AITimer_fTimer;
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatCoverEdge
@@ -1952,16 +1906,6 @@ public:
 	int16_t sFlags6e;
 	uint8_t pad70[0xb0 - 0x70];
 	float fHeight;
-};
-
-class CombatCoverSearch : public RefCounted
-{
-};
-
-class CombatCoverSearchResult : public RefCounted
-{
-public:
-	bool GetResult(NiPointer<CombatCoverLocation>& arspLocation);
 };
 
 class CombatPathController : public CombatObject
@@ -2017,13 +1961,6 @@ public:
 	uint8_t pad10[0x34 - 0x10];
 	uint32_t uiFlags;
 	AITimer Timer;
-};
-
-class CombatDisableAimController : public CombatAimController
-{
-public:
-	CombatDisableAimController(CombatController* apController, PRIORITY aePriority, CombatFlagsT<int> aFlags);
-
 };
 
 class CombatPath : public CombatObject
@@ -2479,13 +2416,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
-
 enum ATTACK_STATE_ENUM
 {
 	ATTACK_STATE_2 = 2
@@ -2657,13 +2587,6 @@ struct CombatBehaviorStack
 
 		template <class T> T* Get() const { return pStack->GetData<T>(uiPosition); }
 	};
-};
-
-class CombatState
-{
-public:
-	uint8_t pad00[0x22];
-	bool bFlag22;
 };
 
 class CombatAimController
@@ -3404,77 +3327,14 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileArray* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class TESObjectCELL;
 class TESBoundObject;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    void* pUnknown030;
-    void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
-    void* pUnknown060;
-    void* pUnknown068;
-    void* pUnknown070;
-    void* pUnknown078;
-    void* pUnknown080;
-    void* pUnknown088;
-    void* pUnknown090;
-    void* pUnknown098;
-    void* pUnknown0A0;
-    void* pUnknown0A8;
-    void* pUnknown0B0;
-    TESObjectCELL* pUnknown0B8;
-    void* pUnknown0C0;
-    void* pUnknown0C8;
-    void* pUnknown0D0;
-    void* pUnknown0D8;
-    TESBoundObject* pUnknown0E0;
-    void* pUnknown0E8;
-    LOADED_REF_DATA* pUnknown0F0;
-    BGSInventoryList* pUnknown0F8;
-    ExtraDataList* pUnknown100;
-    void* pUnknown108;
-};
 
-
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
-
-class ActorState : public IMovementState {
-public:
-    // Bits 25-27 of the first flags word.
-    unsigned int GetFlags1Bits25() const { return (uiFlags1 >> 25) & 7; }
-
-    unsigned int uiFlags1;    // +0x08
-    unsigned int uiFlags2;    // +0x0c
-};
 
 class HandleManager;
 
@@ -3755,10 +3615,7 @@ public:
 };
 typedef CombatBehaviorTreeNode_ctor_ TreeNode;
 
-class CombatBehaviorTree {
-public:
-    class CombatBehaviorAttacker {};
-};
+class CombatBehaviorTree;
 
 class CombatBehaviorForceFail;
 class CombatBehaviorBlindFireFromCover;
@@ -4754,7 +4611,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -4934,7 +4791,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1411cf3d0
 CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(SharedPath), 0, false);
+    void* storage = operator new(sizeof(SharedPath));
     return new (storage) SharedPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover
@@ -4993,7 +4850,7 @@ public:
 // src: PC_PDB_2019 0x1411cf660
 BSPathingRequest* BSTDerivedCreator<FlankRequest, BSPathingRequest>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(FlankRequest), 0, false);
+    void* storage = operator new(sizeof(FlankRequest));
     return new (storage) FlankRequest;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover
@@ -5236,14 +5093,8 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>::Exit(CombatBehav
 
 // @f4 0x1411d3ef0  game/ai/combat/CombatBehaviorTreeNode.inl:367
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_LoadGame {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
+class BGSLoadGameBuffer;
+class BGSLoadFormBuffer;
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};
@@ -5283,7 +5134,6 @@ public:
 };
 
 class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {
@@ -5882,15 +5732,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
-
 
 struct BSIntrusiveRefCounted
 {

@@ -1,6 +1,7 @@
 // Functions of bscompanion/BSCompanionConnection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "shared/BSTListHeapAllocator.h"
@@ -57,7 +58,7 @@ void BSCompanionConnection::QueueMessage(const uint8_t* apMessage, uint64_t aSiz
 {
     uint8_t* pBuffer = nullptr;
     if (aSize != 0 && apMessage != nullptr) {
-        pBuffer = static_cast<uint8_t*>(MemoryManager::Instance().Allocate(aSize, 0, false));
+        pBuffer = static_cast<uint8_t*>(operator new[](aSize));
         memcpy_s(pBuffer, aSize, apMessage, aSize);
     }
     {
@@ -142,7 +143,7 @@ void BSCompanionConnection::Send()
         SendData(const_cast<unsigned char*>(message.pData), message.Length);
 
     if (message.DeleteOnConsume) {
-        MemoryManager::Instance().Deallocate(const_cast<unsigned char*>(message.pData), false);
+        operator delete(const_cast<unsigned char*>(message.pData));
     }
 }
 }   // namespace ns_BSCompanionConnection_Send

@@ -15,7 +15,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -38,7 +38,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectMISC(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

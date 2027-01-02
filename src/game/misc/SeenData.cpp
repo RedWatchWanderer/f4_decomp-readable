@@ -11,7 +11,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d56b70  game/misc/SeenData.cpp:40
 namespace ns_SeenData_ctor {
@@ -369,7 +369,7 @@ void* IntSeenData_scalar_deleting_dtor(IntSeenData* apArg1, int apArg2)
     apArg1->m0 = SeenData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -390,7 +390,7 @@ void* SeenData::SeenData_scalar_deleting_dtor(unsigned int flags)
 {
 	this->SeenData::~SeenData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

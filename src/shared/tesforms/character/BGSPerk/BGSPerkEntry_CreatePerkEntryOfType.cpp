@@ -5,12 +5,7 @@
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/BGSPerk.h"
 #include "enums/PERK_ENTRY_TYPE.h"
-#include "MemoryManager.h"
-
-void* operator new(size_t a_size)
-{
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}
+#include "NewOverloads.h"
 
 class BGSPerkEntry
 {

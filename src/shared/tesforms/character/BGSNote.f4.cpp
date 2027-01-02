@@ -11,6 +11,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
@@ -508,7 +509,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

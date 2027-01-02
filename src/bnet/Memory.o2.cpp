@@ -4817,7 +4817,7 @@ extern "C" void* bnet_impl_detail_ToValue_ctor_helper;
 struct Cls {
     uint8_t* begin;
     uint8_t* end;
-    uint8_t* unk10;
+    uint8_t* _Myend;
 };
 
 extern "C" void bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_VCCS_Catalog_Item(Cls* self)
@@ -4839,7 +4839,7 @@ extern "C" void bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_VCCS_Catalog_Item(
         reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self->begin);
         self->begin = nullptr;
         self->end = nullptr;
-        self->unk10 = nullptr;
+        self->_Myend = nullptr;
     }
     reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper)(self);
 }

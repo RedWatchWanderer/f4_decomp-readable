@@ -1437,7 +1437,6 @@ public:
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }

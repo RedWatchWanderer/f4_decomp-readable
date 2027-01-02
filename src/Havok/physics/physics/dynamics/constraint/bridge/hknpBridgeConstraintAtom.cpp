@@ -212,7 +212,7 @@ struct hknpMalleableConstraintData
 {
     uint8_t pad0[0x18];
     hkpConstraintData* m_constraintData; // +0x18
-    unsigned char m20; // +0x20
+    unsigned char m_atom; // +0x20
 };
 
 struct hkpConstraintData
@@ -236,7 +236,7 @@ struct ConstraintInfo
 void hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
 {
     apArg1->m_constraintData->getConstraintInfo(info);
-    info->m_atoms = &apArg1->m20;
+    info->m_atoms = &apArg1->m_atom;
     info->m_sizeOfAllAtoms = 0x18;
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
@@ -278,11 +278,7 @@ namespace ns_hknpMalleableConstraintData_getRuntimeInfo {
 class hkpConstraintData
 {
 public:
-    struct RuntimeInfo
-    {
-        int m_sizeOfExternalRuntime;  // 0x00
-        int m_numSolverResults;       // 0x04
-    };
+    struct RuntimeInfo;
 
     virtual void V00();
     virtual void V01();
@@ -486,13 +482,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

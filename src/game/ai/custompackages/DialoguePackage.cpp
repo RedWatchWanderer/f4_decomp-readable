@@ -403,7 +403,7 @@ struct DialoguePackage
 struct Object2
 {
     uint8_t pad0[0x300];
-    void* m300; // +0x300
+    void* pCurrentProcess; // +0x300
 };
 
 struct Object3
@@ -721,7 +721,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         }
         value8 = tmp;
         value9 = tmp2;
-        if (tmp->m300 != 0)
+        if (tmp->pCurrentProcess != 0)
         {
             value4 = tmp;
             value5 = tmp2;

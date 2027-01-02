@@ -32,7 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTBTreePolicy_unsigned_int64_AStarNode_ParentSpaceNode.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -581,8 +581,8 @@ struct Object3
 {
     float m0;
     uint8_t pad4[0x44];
-    Object4* m48;
-    Object5* m50;
+    Object4* ppPrevNode;
+    Object5* pNextNode;
 };
 
 struct Object4
@@ -627,16 +627,16 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConst
         }
         else
         {
-            if (node->m48 != 0)
+            if (node->ppPrevNode != 0)
             {
-                node->m48->m0 = node->m50;
+                node->ppPrevNode->m0 = node->pNextNode;
             }
-            if (node->m50 != 0)
+            if (node->pNextNode != 0)
             {
-                node->m50->m48 = node->m48;
+                node->pNextNode->m48 = node->ppPrevNode;
             }
-            node->m48 = 0;
-            node->m50 = 0;
+            node->ppPrevNode = 0;
+            node->pNextNode = 0;
             apArg5->m0->m0 = arHelper;
             ++result;
         }
@@ -1820,7 +1820,7 @@ void* AStarNode_ParentSpaceNode_TeleportLink_scalar_deleting_dtor(void* apArg1, 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1835,7 +1835,7 @@ void* AStarSearch_ParentSpaceNode_TeleportLink_1_scalar_deleting_dtor(void* apAr
     AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1851,7 +1851,7 @@ extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_scalar_del
     _InterlockedDecrement(&self->refCount);
     PathingDoor_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1865,7 +1865,7 @@ void AStarSearch_ParentSpaceNode_TeleportLink_1_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* TeleportDoorSearch_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2540,23 +2540,23 @@ namespace ns_BSTObjectArena_ClearFront_ParentSpaceNode {
 extern "C" void BSTObjectArena_RemoveHeadPage_ParentSpaceNode(void* self);
 
 struct BSTObjectArena_ClearFront_ParentSpaceNode_Struct {
-    uint64_t unk00;
+    uint64_t pHead;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
 extern "C" void BSTObjectArena_ClearFront_ParentSpaceNode(BSTObjectArena_ClearFront_ParentSpaceNode_Struct* self)
 {
-    uint64_t limit = self->unk00 + 0xB000;
-    self->unk28 += 0x58;
-    if (self->unk28 >= limit) {
+    uint64_t limit = self->pHead + 0xB000;
+    self->pCurrHeadPos += 0x58;
+    if (self->pCurrHeadPos >= limit) {
         BSTObjectArena_RemoveHeadPage_ParentSpaceNode(self);
     }
-    --self->unk30;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_ParentSpaceNode
 

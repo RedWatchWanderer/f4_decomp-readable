@@ -10,6 +10,7 @@
 #include <chrono>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -155,14 +156,14 @@ struct TargetObject
     uint64_t unk00;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint8_t bInitialized;
     uint8_t unk0b;
 };
 
 extern "C" bool BSPlatform_BSBNetAccountManager_IsPlatformInitialized(TargetObject* self)
 {
     TargetObject* target = (TargetObject*)self->unk00;
-    if (target != nullptr && target->unk0a != 0)
+    if (target != nullptr && target->bInitialized != 0)
     {
         return true;
     }
@@ -806,9 +807,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, Func&& arCb)
@@ -989,7 +987,7 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -1807,16 +1805,13 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -1950,16 +1945,13 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -2395,16 +2387,6 @@ public:
 
     virtual ~BSAsyncRequestBase();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
 private:
     bnet::AsyncOperationProxy operation;
     int64_t iCreateTime;
@@ -2565,9 +2547,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, Func&& arCb)
@@ -2707,16 +2686,13 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSEntitlement; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -2860,10 +2836,7 @@ public:
     UniquePtr<User> user;
 };
 
-class AccountAuthenticationStatus {
-public:
-    unsigned char m_systems[3000];
-};
+class AccountAuthenticationStatus;
 } // namespace bnet
 
 extern "C" const char* bnet_User_GetId(bnet::User*);

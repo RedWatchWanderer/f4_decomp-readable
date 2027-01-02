@@ -391,14 +391,6 @@ public:
     hkInt16 m_numMaxPartitions;
 };
 
-class hkbGenerator : public hkbNode
-{
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;
-    hkbGeneratorSyncInfo* m_syncInfo;
-    char m_pad[4]; // the Havok header's own member
-};
-
 class hkbClipTriggerArray;
 class hkaDefaultAnimationControlListener;
 class hkaDefaultAnimationControlMapperData;
@@ -537,9 +529,7 @@ public:
     unsigned short m_state;
 };
 
-class hkaAnimationBinding
-{
-};
+class hkaAnimationBinding;
 
 struct hkArray
 {

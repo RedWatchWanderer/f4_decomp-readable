@@ -11,6 +11,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "shared/NavmeshSearchEdgeLengthFilter.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142519dd0  bspathfinding/BSNavmeshSearchFilters.cpp:71
 namespace ns_BSNavmeshSearchFilters_ctor {
@@ -277,10 +278,7 @@ bool NavmeshSearchEdgeLengthFilter::CanCrossEdge(const NavmeshSearchTraversalDat
     float dy = kA.y - b.y;
     float fLength = sqrtf(dy * dy + dx * dx);
     float fratio = 1.0f - fLength / fMaxEdgeLength;
-    if (fratio > 1.0f)
-        fratio = 1.0f;
-    else if (fratio < 0.0f)
-        fratio = 0.0f;
+    BSClamp(fratio, 0.0f, 1.0f);
     arfInOutCost = (fratio + 1.0f) * 0.5f * arfInOutCost;
     return true;
 }

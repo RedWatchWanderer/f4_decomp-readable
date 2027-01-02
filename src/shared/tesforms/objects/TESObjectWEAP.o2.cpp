@@ -42,7 +42,7 @@
 #include "enums/MELEE_ATTACK_SPEED.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -115,7 +115,7 @@ TESObjectWEAP* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>
     const int initialized = 2;
 
     const size_t objectSize = 0x300;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESObjectWEAP_ctor(storage);
     }
@@ -342,10 +342,6 @@ float BGSProjectile_GetExplosionTimer(const layout::BGSProjectile* self)
 
 // @f4 0x140359800  shared/tesforms/objects/TESObjectWEAP.h:711
 namespace ns_TESObjectWEAP_GetFiringRumbleDuration {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x14.  src: reasoned name
 struct RangedData {
@@ -370,10 +366,6 @@ float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleDuration() const
 
 // @f4 0x140359820  shared/tesforms/objects/TESObjectWEAP.h:701
 namespace ns_TESObjectWEAP_GetFiringRumbleLeftMotorStrength {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0xc.  src: reasoned name
 struct RangedData {
@@ -409,10 +401,6 @@ int TESObjectWEAP::GetFiringRumblePeriod() { return WeaponData_pRangedData ? *(i
 
 // @f4 0x140359860  shared/tesforms/objects/TESObjectWEAP.h:706
 namespace ns_TESObjectWEAP_GetFiringRumbleRightMotorStrength {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x10.  src: reasoned name
 struct RangedData {

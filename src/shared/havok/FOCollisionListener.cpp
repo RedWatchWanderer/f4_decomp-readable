@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -25,6 +25,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "types/hknpContactSolverEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x140630aa0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -744,15 +745,15 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         return;
     }
     ActorCause_DecRefCount(oldCause);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 == 0) {
+    const uint64_t body = *reinterpret_cast<const uint64_t*>(self);
+    if (body == 0) {
         return;
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(body + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(body)->DeleteThis();
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
@@ -885,9 +886,9 @@ struct BSTArray_FOCollisionListener_ObjectDamageImpactData
 
 struct Object2
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* spBody; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* spCause; // +0x10
 };
 
 struct NiRefObject
@@ -916,14 +917,14 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
             unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
-                if (cur->m10 != 0)
+                if (cur->spCause != 0)
                 {
-                    ActorCause_DecRefCount(cur->m10);
+                    ActorCause_DecRefCount(cur->spCause);
                 }
-                if (cur->m0 != 0)
+                if (cur->spBody != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->spBody;
+                    long count0 = _InterlockedDecrement((long*)&cur->spBody->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -944,39 +945,8 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
 }   // namespace ns_BSTArray_dtor_FOCollisionListener
 
 // @f4 0x140631aa0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<bhkNPCollisionObject>& NiPointer<bhkNPCollisionObject>::operator=(bhkNPCollisionObject*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140631b20
 namespace ns_FOCollisionListener_scalar_deleting_dtor {
@@ -1002,7 +972,7 @@ void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int 
     BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1041,7 +1011,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
     }
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

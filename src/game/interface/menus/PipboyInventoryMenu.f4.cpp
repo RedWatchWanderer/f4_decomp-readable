@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/MemberValue.h"
 #include "shared/PipboyPrimitiveValue.h"
 #include "shared/BSTArrayConstIterator.h"
@@ -1647,7 +1647,7 @@ public:
     ~BSStringT() {
         char* pBuffer = pString;
         if (pBuffer)
-            MemoryManager::Instance().Deallocate(pBuffer, false);
+            operator delete[](pBuffer);
     }
 };
 

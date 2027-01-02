@@ -1511,9 +1511,9 @@ struct hkTypeManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
-    unsigned char m68; // +0x68
+    unsigned char m_classMap; // +0x68
     uint8_t pad69[0x17];
-    unsigned char m80; // +0x80
+    unsigned char m_typeMultiMap; // +0x80
     uint8_t pad81[0xf];
     unsigned char m_typeFreeList[0x70]; // +0x90
 };
@@ -1529,9 +1529,9 @@ void* hkTypeManager_dtor(hkTypeManager* apArg1)
 {
     apArg1->m0 = hkTypeManager_vftable;
     hkFreeList_freeAllMemory(apArg1->m_typeFreeList);
-    hkMultiMap_dtor_hkMultiMapOperations(&apArg1->m80);
-    hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(&apArg1->m68);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m68);
+    hkMultiMap_dtor_hkMultiMapOperations(&apArg1->m_typeMultiMap);
+    hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(&apArg1->m_classMap);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_classMap);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -1618,9 +1618,7 @@ struct hkContainerHeapAllocator
 class hkTypeManager
 {
 public:
-    struct Type
-    {
-    };
+    struct Type;
 };
 
 template<class T, class Alloc>
@@ -2157,10 +2155,7 @@ void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey();
 void hkString_strFree_hkMemoryAllocator(void* self, const char* name);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy(void* self, void* arg);
 
-struct Object
-{
-    void* m_map_m_elem;
-};
+struct Object;
 
 void hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_remove(Object* self, void* it)
 {

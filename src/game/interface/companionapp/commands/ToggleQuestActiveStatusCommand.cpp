@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/ToggleQuestActiveStatusCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSBaseAlias.h"
 #include "types/ToggleQuestActiveStatusCommand.h"
 #include "enums/QUEST_TYPE.h"
@@ -139,7 +139,7 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 				success = false;
 		}
 	}
-	void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+	void* memory = operator new(0x10);
 	if (memory)
 		return static_cast<PipboyCommandResult*>(memory)->PipboyCommandResult_ctor(uiId, success, false);
 	return 0;
@@ -156,7 +156,7 @@ void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, uns
 void ToggleQuestActiveStatusCommand_DoExecute(ToggleQuestActiveStatusCommand* apThis)
 {
 	QuestMenuUtils_ToggleQuestActiveStatus(apThis->uiQuestId, apThis->uiInstanceId, apThis->eQuestType);
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -173,7 +173,7 @@ void* ToggleQuestActiveStatusCommand_scalar_deleting_dtor(void* apArg1, int apAr
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

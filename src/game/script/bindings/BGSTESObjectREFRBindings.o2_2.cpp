@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSSpinLock.h"
@@ -653,9 +654,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -2145,8 +2144,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2254,8 +2251,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2365,7 +2360,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_ClearDestructionFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2549,7 +2544,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_Create(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2629,8 +2624,7 @@ public:
 // Creates a new disable functor and stores it in the given smart pointer.
 void DisableFunctorFactory::GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor(BSTSmartPointer_GameScript_DelayFunctor& apNewObj) const
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(DisableFunctor), 0, false);
-    apNewObj = memory ? new (memory) DisableFunctor() : 0;
+    apNewObj = new DisableFunctor();
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor
 
@@ -2690,8 +2684,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2790,8 +2782,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2962,10 +2952,6 @@ public:
     {
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 }
@@ -3051,8 +3037,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3138,7 +3122,7 @@ struct FunctorObj {
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToNearestNavmeshLocFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(operator new(0x20));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3222,7 +3206,7 @@ struct FunctorFactory;
 
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToOwnEditorLocFunctor(FunctorFactory*, BSTSmartPointer_GameScript_DelayFunctor& apNewObj)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MoveToEditorLocation), 0, false);
+    void* memory = operator new(sizeof(MoveToEditorLocation));
     BSTSmartPointer_GameScript_DelayFunctor temporary(memory ? new (memory) MoveToEditorLocation : 0);
     apNewObj.Swap(temporary);
 }
@@ -3269,7 +3253,7 @@ struct FunctorObj {
 void CreateFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(operator new(0x20));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3343,8 +3327,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3401,7 +3383,7 @@ extern const void* const GameScript_RemoveItemFunctor_vftable[];
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -3719,8 +3701,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3820,8 +3800,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3907,9 +3885,6 @@ struct WaitFor3DFunctorLayout : public DelayFunctorLayout {
     bool bFlag;
     char cPad21[7];
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     WaitFor3DFunctorLayout()
@@ -4015,9 +3990,6 @@ struct WaitForResourceRecalcFunctorLayout : public DelayFunctorLayout {
     bool bFlag;
     char cPad21[7];
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     WaitForResourceRecalcFunctorLayout()
@@ -4181,7 +4153,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType(void* apArg1, vo
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(akValue);
     return apArg1;
@@ -4197,7 +4169,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR(void* apArg1, void* a
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(akValue);
     return apArg1;
@@ -4628,10 +4600,7 @@ struct VMRefHandle
     uint64_t value10;
 };
 
-struct Object
-{
-    uint64_t handle;
-};
+struct Object;
 
 struct VirtualMachine
 {
@@ -9101,18 +9070,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -10504,18 +10462,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -10583,18 +10530,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -11723,16 +11659,7 @@ template bool NativeFunction1<TESObjectREFR, bool, bool>::MarshallAndDispatch(
 // @f4 0x14143eee0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_GameScript_RefrOrInventoryObj_TESForm {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint32_t uintVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -12241,18 +12168,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -12493,15 +12409,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -12692,18 +12599,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -12854,18 +12750,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -13330,7 +13215,7 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_bool {
 
 struct Item {
     void* unk00;
-    void* unk08;
+    void* uiValue;
 };
 
 struct StackFrame {
@@ -13381,7 +13266,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     {
         Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
         if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::BOOL)
-            p2 = item->unk08 != 0;
+            p2 = item->uiValue != 0;
         else
             p2 = false;
     }
@@ -13409,15 +13294,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 
@@ -13607,18 +13483,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -13928,18 +13793,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -14009,18 +13863,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -14655,18 +14498,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -14909,14 +14741,7 @@ bool BSScript_NativeFunction3_MarshallAndDispatch_GameScript(BSScript_NativeFunc
 // @f4 0x141441270  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_GameScript_RefrOrInventoryObj_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -15057,16 +14882,7 @@ bool BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR(BSScript_NativeF
 // @f4 0x141441540  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint32_t uintVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -15164,7 +14980,7 @@ struct Element {
     union {
         void* pointer;
         float number;
-    } unk08;
+    } uiValue;
 };
 
 struct StackFrame {
@@ -15221,7 +15037,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
     if (arStackFrame->uiSize > 1) {
         Element* second = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame), 1, uipageHint));
         if (BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(second)) == BSScript::TypeInfo_RawType::BOOL) {
-            p2 = second->unk08.pointer != 0;
+            p2 = second->uiValue.pointer != 0;
         } else {
             p2 = false;
         }
@@ -15232,7 +15048,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
     float p3;
     if (arStackFrame->uiSize > 2) {
         Element* third = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame), 2, uipageHint));
-        p3 = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->unk08.number : 0.0f;
+        p3 = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->uiValue.number : 0.0f;
     } else {
         p3 = 0.0f;
     }
@@ -15244,14 +15060,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
 // @f4 0x141441820  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction3_MarshallAndDispatch_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -15416,18 +15225,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -15679,15 +15477,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 
@@ -16054,15 +15843,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 
@@ -16850,15 +16630,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -17041,15 +16812,7 @@ bool NativeFunction5<TESObjectREFR, void, float, float, BGSSoundOutput*, bool, b
 // @f4 0x141442cf0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_bool_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;

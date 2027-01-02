@@ -9,7 +9,7 @@ struct File;
 struct LibPNGInput
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char Context; // +0x8
     uint8_t pad9[0x8b];
     unsigned char m94; // +0x94
     uint8_t pad95[0x103];
@@ -55,7 +55,7 @@ void* Scaleform_Render_PNG_LibPNGInput_ctor(LibPNGInput* apArg1, File* pin)
         unsigned char isValid = pin->IsValid();
         if (isValid != 0)
         {
-            memset_2(&apArg1->m8, 0, 0x190);
+            memset_2(&apArg1->Context, 0, 0x190);
             strcpy_s_2(&apArg1->m94, 0x100, pin->GetFilePath());
             int result6 = pin->Read(pbSig, 8);
             if (result6 == 8)

@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScaleformExternalTexture.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include <stdarg.h>
@@ -54,7 +55,7 @@ public:
   }
   ~BSStringT() {
     if (pString)
-      MemoryManager::Instance().Deallocate(pString, false);
+      operator delete[](pString);
   }
 };
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysFieldModifier.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c71c40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:61
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
@@ -35,7 +35,7 @@ struct NiPSysFieldAttenuationCtlr
 NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldAttenuationCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysFieldAttenuationCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysFieldAttenuationCtlr));
 	NiPSysFieldAttenuationCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -280,7 +280,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_scalar_deleting_dtor(NiPS
 {
     NiPSysModifierCtlr_dtor(controller);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(controller, false);
+        operator delete(controller);
     }
     return controller;
 }

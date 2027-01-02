@@ -8,6 +8,7 @@
 #include "types/BGSKeyword.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140148170  shared/formcomponents/TESActorBaseData.cpp:130
 namespace ns_TESActorBaseData_dtor {
@@ -152,7 +153,7 @@ void* CALCED_OBJECT_scalar_deleting_dtor(CALCED_OBJECT* p, unsigned int uiFlags)
 {
     p->CALCED_OBJECT::~CALCED_OBJECT();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_CALCED_OBJECT_scalar_deleting_dtor

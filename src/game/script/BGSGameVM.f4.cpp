@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include <intrin.h>
@@ -37,6 +38,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSContainer.h"
 #include "types/TESObjectCELL.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141370d60  game/script/BGSGameVM.cpp:846
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -552,8 +554,6 @@ public:
     Store() : pFile(0), bUnk38(false), bUnk39(true) {}
     virtual ~Store();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pFile;
     BSTSmartPointer<BSStorage> spUnk28;
@@ -842,18 +842,9 @@ GameVM::GameVM()
     TESObjectREFR_Events_RegisterForInitScript(this);
     TESObjectREFR_Events_RegisterForFormIDRemap(this);
 
-    if (fVMUpdateBudgetMS.uValue.f > 10.0f)
-        fVMUpdateBudgetMS.uValue.f = 10.0f;
-    else if (!(fVMUpdateBudgetMS.uValue.f >= 0.1f))
-        fVMUpdateBudgetMS.uValue.f = 0.1f;
-    if (fVMExtraTaskletBudgetMS.uValue.f > 10.0f)
-        fVMExtraTaskletBudgetMS.uValue.f = 10.0f;
-    else if (!(fVMExtraTaskletBudgetMS.uValue.f >= 0.1f))
-        fVMExtraTaskletBudgetMS.uValue.f = 0.1f;
-    if (fVMPostLoadUpdateTimeMS.uValue.f > 10000.0f)
-        fVMPostLoadUpdateTimeMS.uValue.f = 10000.0f;
-    else if (!(fVMPostLoadUpdateTimeMS.uValue.f >= 0.1f))
-        fVMPostLoadUpdateTimeMS.uValue.f = 0.1f;
+    BSClamp(fVMUpdateBudgetMS.uValue.f, 0.1f, 10.0f);
+    BSClamp(fVMExtraTaskletBudgetMS.uValue.f, 0.1f, 10.0f);
+    BSClamp(fVMPostLoadUpdateTimeMS.uValue.f, 0.1f, 10000.0f);
 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> messageBuffer;
     messageBuffer.SPrintF("Update budget: %fms (Extra tasklet budget: %fms, Load screen budget: %fms)",
@@ -1114,10 +1105,6 @@ public:
   virtual ~Logger();
   Logger(const char *name)
       : ErrorLogger(name), sLogFolder("Logs/Script/User"), pLog(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
 };
 } // namespace GameScript
 extern bool ValidateUserLogName(const BSFixedString &);
@@ -2236,6 +2223,15 @@ NotifyControl GameVM::ProcessEvent(const TESUniqueIDChangeEvent& arEvt, EventSou
 
 // @f4 0x141373ab0  game/script/BGSGameVM.cpp:1665
 namespace ns_GameVM_SaveGame {
+namespace BSStorageDefs
+{
+struct StreamBuffer
+{
+    char pad0[0x10];
+    uint16_t* pHead; // +0x10
+};
+}
+
 class BSStorage;
 class GameVM;
 namespace BSStorageDefs {
@@ -2275,7 +2271,7 @@ public:
 void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
 {
     int64_t *v2;
-    int64_t v3;
+    int64_t upStreamBuffer;
     bool bsaveSucceded;
     uint32_t EVar6;
     uint16_t home_18;
@@ -2312,9 +2308,9 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
             if (!((arStorage[0x18] == (uint8_t)0x0) || (*(int64_t *)(arStorage + 0x10) == 0))) {
                 EVar6 = ((uint32_t)(((BSStorage *)(arStorage))->PrepareStreamBuffer(2)));
                 if (EVar6 == 0) {
-                    v3 = *(int64_t *)(arStorage + 0x10);
-                    **(uint16_t **)(v3 + 0x10) = home_18;
-                    v2 = (int64_t *)(v3 + 0x10);
+                    upStreamBuffer = *(int64_t *)(arStorage + 0x10);
+                    *reinterpret_cast<BSStorageDefs::StreamBuffer*>(upStreamBuffer)->pHead = home_18;
+                    v2 = (int64_t *)(upStreamBuffer + 0x10);
                     *v2 += 2;
                     return;
                 }
@@ -2443,8 +2439,6 @@ extern TES* tes;
 class IMessageBoxCallback {
 public:
     IMessageBoxCallback() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     const void* pVTable;
     uint32_t uiRefCount;
@@ -2994,7 +2988,6 @@ struct BSCounterStorage {
 template <class Allocator>
 class BSMemStorageAllocated : public BSStorage {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     explicit BSMemStorageAllocated(uint64_t auiSize);
     char pad20[0x38 - 0x18];
 };
@@ -3264,8 +3257,6 @@ namespace BSScript
     public:
         virtual ~IStackCallbackFunctor();
 
-        static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     };
 
     class TypeInfo

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
@@ -602,8 +602,8 @@ public:
 struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
-    uint8_t unk78[0x38];   // 78
-    uint8_t unkB0[8];      // B0 (a handle)
+    uint8_t AvoidNodes[0x38];   // 78
+    uint8_t spRequest[8];      // B0 (a handle)
     float fErrorDistanceThreshold;           // B8
     float fErrorTimeThreshold;           // BC
     uint32_t eState;        // C0
@@ -617,8 +617,8 @@ void BSPathingStream_Trait_Write_BSPathingAvoidNode(BSPathingStreamWrite* stream
 void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* arStream)
 {
     MovementErrorTracker_Write(agent->unk40, arStream);
-    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->unk78);
-    arStream->DoWritePathingRequest(agent->unkB0);
+    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->AvoidNodes);
+    arStream->DoWritePathingRequest(agent->spRequest);
     arStream->WriteFloat(agent->fErrorDistanceThreshold);
     arStream->WriteFloat(agent->fErrorTimeThreshold);
     arStream->WriteUInt32(agent->eState);
@@ -651,8 +651,8 @@ public:
 struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
-    uint8_t unk78[0x38];   // 78
-    uint8_t unkB0[8];      // B0 (a handle)
+    uint8_t AvoidNodes[0x38];   // 78
+    uint8_t spRequest[8];      // B0 (a handle)
     float fErrorDistanceThreshold;           // B8
     float fErrorTimeThreshold;           // BC
     uint32_t eState;        // C0
@@ -667,8 +667,8 @@ void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, 
 void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& arStream)
 {
     MovementErrorTracker_Read(agent->unk40, &arStream);
-    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->unk78);
-    arStream.DoReadPathingRequest(agent->unkB0);
+    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->AvoidNodes);
+    arStream.DoReadPathingRequest(agent->spRequest);
     arStream.ReadFloat(&agent->fErrorDistanceThreshold);
     arStream.ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;
@@ -990,7 +990,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentStaticAv
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1013,7 +1013,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1036,7 +1036,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1059,7 +1059,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentStaticAvoi
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1082,7 +1082,7 @@ void* IMovementQueryStaticAvoider::IMovementQueryStaticAvoider_scalar_deleting_d
 {
 	this->IMovementQueryStaticAvoider::~IMovementQueryStaticAvoider();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1106,7 +1106,7 @@ void* IMovementSetStaticAvoider::IMovementSetStaticAvoider_scalar_deleting_dtor(
 {
 	this->IMovementSetStaticAvoider::~IMovementSetStaticAvoider();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1121,7 +1121,7 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
     MovementPathManagerAgentStaticAvoider_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1191,7 +1191,7 @@ MovementAgent* MovementPathManagerAgentStaticAvoider_ctor(void* memory);  // Mov
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xc8, 0, false);
+    void* memory = operator new(0xc8);
     if (memory) {
         return MovementPathManagerAgentStaticAvoider_ctor(memory);
     }

@@ -26,7 +26,7 @@
 #include "shared/CombatBehaviorStack.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141001360  game/ai/combat/CombatBlackboard.cpp:20
 namespace ns_CombatBlackboardMemberBase_ctor {
@@ -1032,7 +1032,7 @@ void CombatBehaviorStack_dtor(const CombatBehaviorStack* storage)
 {
     void* block = storage->pBuffer;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 }
 }   // namespace ns_CombatBehaviorStack_dtor
 
@@ -1049,7 +1049,7 @@ BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int *BSTScatterTabl
 {
     object->pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1062,7 +1062,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatBlackboardMemberBase_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1090,7 +1090,7 @@ struct CombatBehaviorStack {
 extern "C" void CombatBehaviorStack_Clear(CombatBehaviorStack* self)
 {
     void* node = self->pBuffer;
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete[](node);
     self->pBuffer = nullptr;
     self->unk08 = nullptr;
 }

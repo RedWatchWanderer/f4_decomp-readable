@@ -31,10 +31,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -146,33 +142,6 @@ public:
     T* m_pntr;
 };
 
-class hkbVariableBindingSet : public hkReferencedObject {
-};
-// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
-class hkbBindable : public hkReferencedObject {
-public:
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
-    uint8_t m_cachedBindables[0x10];                       // +18
-    bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanged;                               // +29
-};
-// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
-class hkbNode : public hkbBindable {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    hkbNode(const hkbNode& other);
-public:
-    uint64_t m_userData;    // +30
-    const char* m_name;     // +38
-    uint8_t pad40[0x10];
-};
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 class hkVector4f {
 public:

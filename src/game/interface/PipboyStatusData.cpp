@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include <type_traits>
@@ -2973,7 +2974,7 @@ void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_float(unsigned __int64 auiArg0, float aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -3458,7 +3459,7 @@ void* ScalarDeletingDestructor(PipboyStatusData* object, unsigned int flags)
 {
     PipboyStatusData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -9,6 +9,7 @@
 #include "AITimer.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "Setting.h"
 #include <math.h>
@@ -18,6 +19,7 @@
 #include "shared/CombatViewController.h"
 #include "types/CombatAimController.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410e1810  game/ai/combat/CombatBehaviorAvoidThreat.cpp:494
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -231,7 +233,6 @@ public:
   enum PRIORITY { VERY_LOW = 1 };
   CombatAimController(CombatController *apController, PRIORITY aePriority);
   void SetAim(const NiPoint3 &arAimLocation);
-  static void *operator new(size_t s) { return MemoryManager::Instance().Allocate(s, 0, false); }
   char data[0x40 - sizeof(CombatObject)];
 };
 
@@ -460,7 +461,7 @@ void CombatBehaviorDodgeThreat::Enter() {
         float fHeadingDot = delta.Dot(threatHeading);
         float fProj = fDistSq / fHeadingDot;
         float fSideSq = fProj * fProj - fDistSq;
-        float fthreatPerpDistance = sqrtf(fSideSq > 0.0f ? fSideSq : 0.0f);
+        float fthreatPerpDistance = sqrtf(BSMAX(fSideSq, 0.0f));
         float fSideSign = Cross(delta, NiPoint3::UNIT_Z).Dot(threatHeading);
         if (fSideSign < 0.0f)
           fthreatPerpDistance = -fthreatPerpDistance;
@@ -722,7 +723,7 @@ class CombatDisableAimController : public CombatAimController {
 struct CombatObject : NiRefObject {};
 struct CombatViewControllerGlance : CombatObject {
     static __forceinline void *Allocate() {
-        return MemoryManager::Instance().Allocate(sizeof(CombatViewControllerGlance), 0, false);
+        return operator new(sizeof(CombatViewControllerGlance));
     }
     char viewState[64 - sizeof(CombatObject)];
 };

@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include <cstdint>
@@ -2202,10 +2203,7 @@ void PlayerCharacter::FilterDampenedOutput(const MovementData&, MovementData& ar
 namespace ns_PlayerCharacter_ForceWalkBeforeRun {
 extern "C" bool Actor_UseScreenSpaceMovement(void* self);
 
-struct PlayerCharacter {
-    void* vtable;
-    uint8_t unk08[0x468];
-};
+class PlayerCharacter;
 
 struct Vtbl {
     void* unk00[0x8e];
@@ -4672,6 +4670,12 @@ void ClearAllWaterEffects()
 
 // @f4 0x140ec4e50  game/ai/PlayerCharacter.cpp:2017
 namespace ns_SetZoneAttachDetachTimes {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    uint8_t* pParentCell; // +0xB8
+};
+
 class TESObjectREFR;
 class TESWorldSpace;
 void SetZoneAttachDetachTimes(uint8_t *a1);
@@ -4695,7 +4699,7 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
     uint8_t *worldSpace;
 
     uint8_t *self = nullptr;
-    if (*(uint8_t **)(pPlayer + 0xb8) != nullptr) {
+    if (reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell != nullptr) {
         self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0(pPlayer)))->GetEncounterZone()));
     }
     else {
@@ -5754,8 +5758,8 @@ unsigned char PerkUtilities_CanHighlightObjects()
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 vATSMenu = InterfaceStrings_QVATSMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
+	if (!menuOpen)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
@@ -6204,7 +6208,7 @@ struct StringBufferReleaser : public MemoryManager
     {
         if (apData)
         {
-            MemoryManager::Instance().Deallocate(apData, false);
+            operator delete[](apData);
         }
     }
 };
@@ -6619,20 +6623,20 @@ uint64_t BGSInventoryItem_SumStackCounts(layout::BGSInventoryItem*);
 uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, layout::ContainerObject* apContObj)
 {
     if (apContObj != 0) {
-        layout::BGSInventoryItem* value111 = self->ritem;
+        layout::BGSInventoryItem* ritem2 = self->ritem;
         const uint32_t value181 = apContObj->i_count;
-        value111->pObject = apContObj->pObj;
-        if (value111->spStackData.pPtr != 0) {
-            value111->spStackData.pPtr->uiCount = (value181 < 1) ? 1 : value181;
+        ritem2->pObject = apContObj->pObj;
+        if (ritem2->spStackData.pPtr != 0) {
+            ritem2->spStackData.pPtr->uiCount = (value181 < 1) ? 1 : value181;
         }
         layout::BGSInventoryItem* value541 = self->ritem;
-        const lambda_6dd04e6c* value571 = self->arFunctor;
+        const lambda_6dd04e6c* functor = self->arFunctor;
         if (value541->pObject != 0) {
-            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value571->evalidFormType);
+            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(functor->evalidFormType);
             if (static_cast<uint32_t>(value541->pObject->cFormType) == value771) {
-                const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
+                const uint64_t uiammoCount2 = reinterpret_cast<uint64_t>(functor->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
-                *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
+                *reinterpret_cast<uint32_t*>(uiammoCount2) = (*reinterpret_cast<const uint32_t*>(uiammoCount2) + static_cast<uint32_t>(callResult891));
             }
         }
     }
@@ -10005,7 +10009,6 @@ unsigned int FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lam
 // @f4 0x140ecdba0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_247a5d98 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
 class MagicItem {public:const IKeywordFormBase& Keywords()const{return *reinterpret_cast<const IKeywordFormBase*>(reinterpret_cast<const char*>(this)+128);}};
 class ActiveEffect {public:
  MagicItem* Spell()const{return *reinterpret_cast<MagicItem*const*>(reinterpret_cast<const char*>(this)+72);}
@@ -10204,11 +10207,6 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
 
 // @f4 0x140ecdf80  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c {
-struct TESBoundObject
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct BGSInventoryItem
 {
@@ -10800,18 +10798,7 @@ class TESBoundObject;
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
 public:
-    class Stack {
-    public:
-        enum {
-            kFlag_EquippedMask = 7
-        };
-
-        uint8_t unk00[0x10];
-        Stack* spNextStack;
-        ExtraDataList* spExtra;
-        unsigned int uiCount;
-        uint8_t cFlags;
-    };
+    class Stack;
 
     unsigned int SumStackCounts() const;
 

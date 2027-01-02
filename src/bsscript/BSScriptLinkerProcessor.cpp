@@ -11,6 +11,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/ArrayCount.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
@@ -8338,8 +8339,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -8360,9 +8361,9 @@ void BSTScatterTableBase_dtor_BSTScrapHashMap_IFunction(BSTScatterTableBase* con
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_IFunction(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScrapHashMap_IFunction(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -8454,8 +8455,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -8476,9 +8477,9 @@ void BSTScatterTableBase_dtor_TypeInfo(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_TypeInfo(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_TypeInfo(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -9124,37 +9125,8 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_dtor()
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f5d7b5b7_dtor
 
 // @f4 0x1427a6fc0  VC/functional:514
-namespace ns_std_Func_class_dtor_BSScriptLinkerProcessor {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSScriptLinkerProcessor(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_BSScriptLinkerProcessor
+class BSFixedString;
+template std::_Func_class<BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1427a7020  VC/functional:637
 namespace ns_std_function_BSFixedString_cdecl_void_dtor {
@@ -9184,13 +9156,25 @@ extern "C" void* BSTScrapHashMap_operator_new_IFunction(void* auiBytes)
 
 // @f4 0x1427a7180
 namespace ns_BSScript_UnlinkedTypes_ObjVariable_operator_assign {
+namespace BSScript
+{
+namespace UnlinkedTypes
+{
+struct ObjVariable
+{
+    char pad0[0x8];
+    unsigned int uiUserFlags; // +0x8
+};
+}
+}
+
 void BSFixedString_operator_assign(void*, void*);
 
 void* BSScript_UnlinkedTypes_ObjVariable_operator_assign(void* apArg1, void* apArg2)
 {
     BSFixedString_operator_assign(apArg1, apArg2);
-    int value = *(int*)((uint8_t*)apArg2 + 8);
-    *(int*)((uint8_t*)apArg1 + 8) = value;
+    int value = reinterpret_cast<BSScript::UnlinkedTypes::ObjVariable*>(apArg2)->uiUserFlags;
+    reinterpret_cast<BSScript::UnlinkedTypes::ObjVariable*>(apArg1)->uiUserFlags = value;
     uint8_t flag = *((uint8_t*)apArg2 + 0xc);
     *((uint8_t*)apArg1 + 0xc) = flag;
     return apArg1;
@@ -9226,39 +9210,8 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap(void* a, void*
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BSTScrapHashMap
 
 // @f4 0x1427a7360  VC/functional:514
-namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor {
-struct CallResult {
-    uint64_t first;
-    uint64_t second;
-};
-
-// The callable stored by a std::function-style wrapper.
-class CallableImpl {
-public:
-    virtual void _Copy();
-    virtual void _Move();
-    virtual CallResult _Do_call();
-};
-
-// A std::function<CallResult()> layout stand-in: small-buffer space, then the callable.
-class std__Func_class {
-public:
-    CallResult std_Func_class_operator_call_BSScriptLinkerProcessor() const;
-
-    uint64_t space00;
-    uint64_t space08;
-    uint64_t space10;
-    CallableImpl* _Impl;
-};
-
-// Calls the stored callable; throws bad_function_call when empty.
-CallResult std__Func_class::std_Func_class_operator_call_BSScriptLinkerProcessor() const {
-    if (!_Impl) {
-        std::_Xbad_function_call();
-    }
-    return _Impl->_Do_call();
-}
-}   // namespace ns_std_Func_class_operator_call_BSScriptLinkerProcessor
+class BSFixedString;
+template BSFixedString std::_Func_class<BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::operator()(void) const;
 
 // @f4 0x1427a7390
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTScrapHashMap_IFunction {
@@ -9270,7 +9223,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTScrapHashMap_IFunction(void* 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9302,7 +9255,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSScr
     }
     BSFixedString_dtor(self);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -9323,7 +9276,7 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_PropertyTypeInfo(Object* apThi
 	BSTScatterTableDefaultKVStorage_dtor_PropertyTypeInfo(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -9339,7 +9292,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TypeInfo(void* apArg1, int apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9389,11 +9342,6 @@ class CachedErrorMessageImpl_1ab21519 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_1ab21519* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -9417,7 +9365,7 @@ void* DeleteCachedErrorMessage(void* message, unsigned int flags) {
     BSFixedString_dtor(static_cast<unsigned char*>(message) + 0x10);
     BSScript_ICachedErrorMessage_dtor(message);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(message, false);
+        operator delete(message);
     }
     return message;
 }
@@ -9450,11 +9398,6 @@ class CachedErrorMessageImpl_216c63ee : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_216c63ee* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -9497,11 +9440,6 @@ class CachedErrorMessageImpl_22821478 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_22821478* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -9534,7 +9472,7 @@ CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dto
     BSScript_ICachedErrorMessage_dtor(message);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(message, false);
+        operator delete(message);
     }
     return message;
 }
@@ -9567,11 +9505,6 @@ class CachedErrorMessageImpl_45e5f2e4 : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_45e5f2e4* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -9614,11 +9547,6 @@ class CachedErrorMessageImpl_4c8747d9 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_4c8747d9* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -9660,11 +9588,6 @@ class CachedErrorMessageImpl_4d412be8 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_4d412be8* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -9700,7 +9623,7 @@ CachedErrorMessageImpl* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting
     BSScript_ICachedErrorMessage_dtor(self);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -9762,11 +9685,6 @@ class CachedErrorMessageImpl_71dece70 : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_71dece70* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -9855,11 +9773,6 @@ class CachedErrorMessageImpl_86f5c463 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_86f5c463* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -9900,11 +9813,6 @@ class CachedErrorMessageImpl_a2400bae : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_a2400bae* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -9947,11 +9855,6 @@ class CachedErrorMessageImpl_a7eab265 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_a7eab265* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -9992,11 +9895,6 @@ class CachedErrorMessageImpl_af63e1f7 : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_af63e1f7* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -10039,11 +9937,6 @@ class CachedErrorMessageImpl_aff48f6c : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_aff48f6c* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -10084,11 +9977,6 @@ class CachedErrorMessageImpl_ca150dd4 : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_ca150dd4* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -10131,11 +10019,6 @@ class CachedErrorMessageImpl_ca49331d : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_ca49331d* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -10176,11 +10059,6 @@ class CachedErrorMessageImpl_cd1bdde0 : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_cd1bdde0* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -10223,11 +10101,6 @@ class CachedErrorMessageImpl_d33580e7 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_d33580e7* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -10268,11 +10141,6 @@ class CachedErrorMessageImpl_d95749bd : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_d95749bd* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -10361,11 +10229,6 @@ class CachedErrorMessageImpl_e0106635 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_e0106635* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -10406,11 +10269,6 @@ class CachedErrorMessageImpl_e8d4e30e : public CachedErrorMessage
 {
 public:
     CachedErrorMessageImpl_e8d4e30e* ScalarDeletingDestructor(unsigned int flags);
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
 
     BSFixedString sCachedValue;  // 10
 };
@@ -10453,11 +10311,6 @@ class CachedErrorMessageImpl_edce4f99 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_edce4f99* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -10499,11 +10352,6 @@ class CachedErrorMessageImpl_f5d7b5b7 : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_f5d7b5b7* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -10524,7 +10372,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString_2[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSScriptLinkerProcessor(void** self, uint32_t flags) {
@@ -10543,7 +10391,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString_2[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_193429bc(void** self, uint32_t flags) {
@@ -10562,7 +10410,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString_2[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_42508bb0(void** self, uint32_t flags) {
@@ -10581,7 +10429,7 @@ extern uint8_t std_Func_base_vftable_TypeInfo[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_ba854661(void** self, uint32_t flags) {
@@ -10602,7 +10450,7 @@ void* BSScript_LinkerProcessor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_LinkerProcessor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10754,8 +10602,8 @@ struct BSTScatterTableBase {
 
 struct Elem {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t Value;
+    void* pNext;
 };
 
 extern "C" uint32_t BSTScatterTableBase_ClearImpl_uchar(BSTScatterTableBase* self, uint8_t abFreeMemory)
@@ -10764,9 +10612,9 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_uchar(BSTScatterTableBase* sel
     uint32_t result = 0;
     if (elem != nullptr) {
         for (uint32_t n = self->uiSize; n-- != 0;) {
-            if (elem->unk10 != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(elem, &elem->unk08);
-                elem->unk10 = nullptr;
+            if (elem->pNext != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(elem, &elem->Value);
+                elem->pNext = nullptr;
                 BSFixedString_dtor(elem);
             }
             elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x18);
@@ -10938,9 +10786,6 @@ public:
     long refCount;
     void BSScript_PropertyGroupInfo_dtor() throw();
     ~PropertyGroupInfo() { BSScript_PropertyGroupInfo_dtor(); }
-    static void operator delete(void* storage) {
-        MemoryManager::Instance().Deallocate(storage, false);
-    }
 };
 
 }
@@ -11663,13 +11508,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_a7eab265_GetErrorMsg(Messag
 
 // @f4 0x1427a96d0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_af63e1f7_GetErrorMsg {
-// The error object this cache reads its message parts from. Only the members this function
-// touches are named; the rest of its layout is unknown.
-struct ErrorInfo {
-    void* asCurProperty;
-    void* apCurInfo;
-    void* aUnlinkedClass;
-};
+struct ErrorInfo;
 
 // A lazily formatted script error message. src: RTTI
 // (?$CachedErrorMessageImpl@V<lambda_...>@@@Internal@BSScript, virtual function slot 1).

@@ -3,7 +3,7 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include <cstdlib>
@@ -26,6 +26,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/FaceEmotionalIdles_InstanceData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140667cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenAnimationData_lambda_3917b636_operator_call {
@@ -632,10 +633,10 @@ extern "C" void FaceEmotionalIdles_TransitionToState(void* a, void* b, float c);
 struct BSFaceGenAnimationData {
     uint8_t unk00[0x2a0];
     uint32_t fCurrentSpeechTime;
-    uint8_t unk2a4[0x1c];
+    uint8_t EmotionalIdleHandle[0x1c];
     void* hLipSynchAnim;
     uint8_t unk2c8[8];
-    uint8_t unk2d0[0x10];
+    uint8_t sExpression[0x10];
     uint32_t ucLipSynchState;
 };
 
@@ -649,14 +650,14 @@ extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(BSFaceGenAnimatio
         std::atomic_signal_fence(std::memory_order_seq_cst);
         v += 0xd0000000U;
         if ((v & 0xefffffffU) == 0) {
-            FaceEmotionalIdles_TransitionForDialogue(&self->unk2d0, &self->unk2a4, 0.5f);
+            FaceEmotionalIdles_TransitionForDialogue(&self->sExpression, &self->EmotionalIdleHandle, 0.5f);
             self->ucLipSynchState = 1;
             self->fCurrentSpeechTime = 0;
             return;
         }
     }
     if (self->ucLipSynchState != 3U) {
-        FaceEmotionalIdles_TransitionToState(&self->unk2d0, &self->unk2a4, 0.1f);
+        FaceEmotionalIdles_TransitionToState(&self->sExpression, &self->EmotionalIdleHandle, 0.1f);
         self->ucLipSynchState = 2;
     }
 }
@@ -841,8 +842,7 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
         float elapsed = ftotalTime - fstartingDelay;
         float weight = elapsed / fblendInTime;
         float lips = elapsed / fBlendInTimeAtStartOfLineGeneratedLips_uValue_str;
-        if (lips > 1.0f) lips = 1.0f;
-        else if (!(lips >= 0.0f)) lips = 0.0f;
+        BSClamp(lips, 0.0f, 1.0f);
         BlendInLipFile_float_uint(weight, lips, arData.pSpeechChannelData, arData.uiNumChannels, pdata->IsOldVersion());
         if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
           float emotional = 1.0f - weight;
@@ -1101,7 +1101,7 @@ void* BSFaceGenAnimationData_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenAnimationData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

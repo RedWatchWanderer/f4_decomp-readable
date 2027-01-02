@@ -6,7 +6,7 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "types/BSTriShape.h"
 #include "types/BSDistantObjectInstanceDataBlock.h"
@@ -91,10 +91,6 @@ class BSDistantObjectInstanceRenderer {
 public:
   struct ID {
     unsigned value;
-    static void *operator new[](size_t n) {
-      return MemoryManager::Instance().Allocate(n,
-                           0, false);
-    }
   };
   struct InstanceBlock {
     unsigned uiHandle, uiInstanceCount, uiActiveInstanceCount;

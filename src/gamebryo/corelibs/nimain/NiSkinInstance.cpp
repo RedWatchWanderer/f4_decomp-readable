@@ -201,7 +201,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v6 = uint;
     }
     uint64_t t10 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
-    uint32_t t11 = *(uint32_t*)((uint8_t*)t10 + 0x58);
+    uint32_t t11 = reinterpret_cast<NiSkinData*>(t10)->m_uiBones;
     uint8_t* uint2 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms = (uint64_t)uint2;
     if (t11 != 0) {
@@ -875,7 +875,7 @@ struct Matrix44 {
     float f5, f6, f7;
     uint32_t f8;
     float f9, f10, f11;
-    uint32_t f12, f13, f14, f15;
+    uint32_t m_Translate_x, f13, f14, m_fScale;
 };
 
 struct BoneNode {
@@ -902,7 +902,7 @@ void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* pkBone, BoneNode* p
             uint32_t a = src[0]; float d = *(float*)&src[3], c = *(float*)&src[2], b = *(float*)&src[1];
             dst[0] = a; *(float*)&dst[1] = b; *(float*)&dst[2] = c; *(float*)&dst[3] = d;
         }
-        kTransform->f12 = r->f12; kTransform->f13 = r->f13; kTransform->f14 = r->f14; kTransform->f15 = r->f15;
+        kTransform->m_Translate_x = r->m_Translate_x; kTransform->f13 = r->f13; kTransform->f14 = r->f14; kTransform->m_fScale = r->m_fScale;
     }
 }
 
@@ -1217,18 +1217,6 @@ public:
 template <class TLookup, class TStored, template <class, class> class TTable>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTable<TLookup, TStored> > >
 {
-};
-
-// src: PDB 1.10.155 (class NiObjectNET and its enumerators)
-class NiObjectNET
-{
-public:
-    enum CopyType
-    {
-        COPY_NONE = 0,
-        COPY_EXACT = 1,
-        COPY_UNIQUE = 2
-    };
 };
 
 // src: PDB 1.10.155 (class NiCloningProcess: its nested table type, the members at their offsets, the size, 0x78)
@@ -1650,112 +1638,20 @@ void NiSkinInstance_operator_delete(void* ptr)
 }
 
 // @f4 0x141bcee70  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSkinData_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiSkinData>& NiPointer<NiSkinData>::operator=(const NiPointer<NiSkinData>&);
+
 
 // @f4 0x141bceeb0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiSkinData>& NiPointer<NiSkinData>::operator=(NiSkinData*);
 
-struct NiPointer_NiSkinData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiSkinData* NiPointer_NiSkinData_operator_assign_NiSkinInstance_2(NiPointer_NiSkinData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiSkinData_operator_assign_NiSkinInstance_2
 
 // @f4 0x141bceef0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSkinPartition_operator_assign_NiSkinInstance(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiSkinPartition>& NiPointer<NiSkinPartition>::operator=(const NiPointer<NiSkinPartition>&);
+
 
 // @f4 0x141bcef30  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiSkinPartition>& NiPointer<NiSkinPartition>::operator=(NiSkinPartition*);
 
-struct NiPointer_NiSkinPartition {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiSkinPartition* NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2(NiPointer_NiSkinPartition* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiSkinPartition_operator_assign_NiSkinInstance_2
 
 // @f4 0x141bcefb0  gamebryo/corelibs/nimain/NiSkinInstance.cpp:442
 namespace ns_FindFlattenedBoneReferenceFromWorldPointer_operator_call {

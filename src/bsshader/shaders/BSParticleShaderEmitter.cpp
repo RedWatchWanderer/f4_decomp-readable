@@ -32,7 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14284a840  bsshader/shaders/BSParticleShaderEmitter.cpp:180
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -50,7 +50,7 @@ extern "C" void BSParticleShaderEmitter_dtor(BSParticleShaderEmitter* self)
 {
     void* rdi = self->pTextureAnims;
     self->vtable = &BSParticleShaderEmitter_vftable;
-    MemoryManager::Instance().Deallocate(rdi, false);
+    operator delete[](rdi);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -777,6 +777,11 @@ bool BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl(void* apArg)
 
 // @f4 0x14284b570  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BonePair {
+struct BSFlattenedBoneRef
+{
+    __int64 spBaseObj; // +0x0
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -813,11 +818,11 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     unsigned int iindex = BSTArrayBase_AddUninitialized(obj + 16, value2, value, 32);
     if (iindex != -1) {
-        ptr = *(__int64*)aP1;
+        ptr = reinterpret_cast<BSFlattenedBoneRef*>(aP1)->spBaseObj;
         if (ptr != 0) {
             _InterlockedIncrement((long*)(ptr + 8));
         }
-        baseObj = *(__int64*)aP0;
+        baseObj = reinterpret_cast<BSFlattenedBoneRef*>(aP0)->spBaseObj;
         locals.third = ptr;
         locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)aP1)->iBone;
         if (baseObj != 0) {
@@ -829,13 +834,13 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
         locals.seventh = iBone2;
         BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, iindex, 1, sixth2, (__int64)&locals.third);
     }
-    __int64 ptr3 = *(__int64*)aP0;
+    __int64 ptr3 = reinterpret_cast<BSFlattenedBoneRef*>(aP0)->spBaseObj;
     if (ptr3 != 0) {
         if (_InterlockedDecrement((long*)(ptr3 + 8)) == 0) {
             ((NiRefObject*)ptr3)->DeleteThis();
         }
     }
-    __int64 ptr4 = *(__int64*)aP1;
+    __int64 ptr4 = reinterpret_cast<BSFlattenedBoneRef*>(aP1)->spBaseObj;
     if (ptr4 != 0) {
         interlockedDecrement = _InterlockedDecrement((long*)(ptr4 + 8));
         if (interlockedDecrement == 0) {
@@ -1054,7 +1059,7 @@ void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1
     BSParticleShaderGeometryEmitter_BonePair_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1289,7 +1294,7 @@ void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate

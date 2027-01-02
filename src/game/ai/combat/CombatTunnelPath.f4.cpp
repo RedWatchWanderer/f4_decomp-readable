@@ -4,6 +4,7 @@
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <float.h>
 #include "TESForm.h"
@@ -1444,7 +1445,7 @@ void CombatTunnelPathController::EnterTunnel(Actor* apActor, CombatPath* apPath)
         if (pTarget && apActor->pCombatController)
         {
             Actor_ForceDetect(apActor, pTarget, false, fTime);
-            void* pMemory = MemoryManager::Instance().Allocate(0x38, 0, false);
+            void* pMemory = operator new(0x38);
             spTargetSelector = pMemory
                 ? new (pMemory) CombatTargetSelectorPreferred(apActor->pCombatController, pTarget,
                                                              static_cast<CombatTargetSelector::PRIORITY>(CombatTargetSelector_PRIORITY::HIGH))

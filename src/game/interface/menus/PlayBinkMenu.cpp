@@ -6,7 +6,7 @@
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
@@ -25,6 +25,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BinkMovieStoppedPlayingEvent;
@@ -640,7 +641,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 {
     object->BSTEventSink<BinkMovieStoppedPlayingEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -657,7 +658,7 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -675,7 +676,7 @@ extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor(void* self,
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -848,7 +849,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >* BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -856,10 +856,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent >:
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BinkMovieStoppedPlayingEvent_ProcessEvent

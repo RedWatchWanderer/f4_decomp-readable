@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include <string.h>
@@ -12,12 +12,6 @@
 #include "BSTArray_inst.h"
 #include "types/BSPathingCell.h"
 #include "types/BSNavmesh.h"
-
-// src: PC_PDB_2019 0x140042ee0 (operator new[])
-inline void* __cdecl operator new[](unsigned __int64 aSize)
-{
-  return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 class BSPathingStreamRead {
 public:
@@ -161,7 +155,6 @@ class BSCompressedNavmeshBounds {
 public:
   BSCompressedNavmeshBounds();
   void FromBSNavmeshBounds(const BSNavmeshBounds& arBounds);
-  static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
   uint64_t unk00;
   uint64_t unk08;

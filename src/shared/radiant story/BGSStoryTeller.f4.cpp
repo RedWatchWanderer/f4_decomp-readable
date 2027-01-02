@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -623,7 +624,7 @@ void BGSStoryTeller::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
       stages->clear();
     } else {
       void *storage =
-          MemoryManager::Instance().Allocate(sizeof(StageArray), 0, false);
+          operator new(sizeof(StageArray));
       stages = new (storage) StageArray;
     }
     const unsigned count = apLoadGameBuffer->LoadVariableSizedValue();
@@ -674,7 +675,6 @@ public:
 
     static void* operator new(size_t, void* memory) { return memory; }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint32_t Add(const T& item)
     {

@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
@@ -84,7 +85,7 @@ struct Object
 {
 	char pad00[0x18];
 	Member18_Object k18;
-	unsigned int u24;
+	unsigned int Radius;
 };
 
 void BSMultiBoundShape_CopyMembers();
@@ -93,7 +94,7 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSMultiBoundShape_CopyMembers();
 	apArg1->SetCenter(&apThis->k18);
-	unsigned int u242 = apThis->u24;
+	unsigned int u242 = apThis->Radius;
 	apArg1->Radius = u242;
 }
 
@@ -211,7 +212,7 @@ struct BSMultiBoundSphere {
 // src: RTTI / reasoned name - factory that allocates and constructs a BSMultiBoundSphere
 BSMultiBoundSphere* CreateBSMultiBoundSphere()
 {
-    void* block = MemoryManager::Instance().Allocate(0x28u, 0u, 0u);
+    void* block = operator new(0x28u);
     if (block) {
         BSMultiBoundShape_ctor(block);
         new (block) BSMultiBoundSphere();

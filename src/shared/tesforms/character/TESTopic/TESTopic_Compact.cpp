@@ -7,22 +7,11 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/TESTopicInfo.h"
 #include "types/DIALOGUE_DATA.h"
-#include "MemoryManager.h"
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete[](void* ptr)
-{
-    MemoryManager::Instance().Deallocate(ptr, false);
-}
+#include "NewOverloads.h"
 
 class TESFileArray;
 
 class BSStringPool { public: class Entry; };
-class BSFixedStringCS { BSStringPool::Entry* pData; };
 
 class TESQuest;
 class BGSKeyword;

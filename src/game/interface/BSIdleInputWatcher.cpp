@@ -24,7 +24,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct IdleInputEvent;
@@ -49,13 +49,13 @@ struct State
 
 int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 {
-    void* a = *(void**)InterfaceStrings_QLoadingMenu();
+    void* a = ((BSFixedString*)(InterfaceStrings_QLoadingMenu()))->pData;
     if (arEvent->MenuName != a)
     {
-        void* b = *(void**)InterfaceStrings_QConsole();
+        void* b = ((BSFixedString*)(InterfaceStrings_QConsole()))->pData;
         if (arEvent->MenuName != b)
         {
-            void* c = *(void**)InterfaceStrings_QMainMenu();
+            void* c = ((BSFixedString*)(InterfaceStrings_QMainMenu()))->pData;
             if (arEvent->MenuName != c)
                 return Continue;
         }
@@ -417,7 +417,7 @@ BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatch
     object->vtable10 = BSTEventSink_MenuOpenCloseEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

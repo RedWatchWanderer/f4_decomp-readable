@@ -23,7 +23,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413a83f0  game/script/bindings/BGSBGSKeywordBindings.cpp:58
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
@@ -310,14 +310,14 @@ struct VMHolder {
 // src: reasoned name
 void BindBGSKeywordToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(operator new(0x58));
     if (obj1) {
         new (obj1) NativeLatentFn("SendStoryEventAndWait", "Keyword", &GameScript_latentMem_Keyword_SendStoryEventAndWait, holder, 5);
     } else {
@@ -381,16 +381,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -657,16 +647,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -1080,12 +1060,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

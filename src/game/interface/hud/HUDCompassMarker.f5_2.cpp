@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Scaleform_GFx_Value.h"
 #include <memory>
 #include "shared/ScaleformHeap.h"
@@ -94,7 +94,6 @@ class BSGFxDisplayObject : public BSGFxObject {
                 Scaleform_Memory_pGlobalHeap->Free(data);
         }
     };
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void *);
     BSGFxDisplayObject(BSGFxDisplayObject &, const DisplayObjectInit &);
     BSGFxDisplayObject(const Value &);

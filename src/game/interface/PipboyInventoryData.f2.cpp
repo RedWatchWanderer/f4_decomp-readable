@@ -395,14 +395,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c04260 (GetSize); src: PDB 1.10.155 (class PipboyArray: base, Elements; size 0x80)
-class PipboyArray : public PipboyValue
-{
-public:
-    unsigned int GetSize() const;
-
-    BSTArray<PipboyValue*, BSTArrayHeapAllocator> Elements;  // 18
-    uint8_t unknown030[0x50];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm
@@ -991,11 +983,7 @@ public:
     T Value;   // 18
 };
 
-// src: RTTI (PipboyObject, reduced)
-class PipboyObject : public PipboyValue
-{
-public:
-};
+class PipboyObject;
 
 PipboyPrimitiveValue<int>* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(PipboyObject* apObject, const BSFixedString& aName);     // PipboyObject::GetPrimitiveMember<int>
 PipboyPrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float(PipboyObject* apObject, const BSFixedString& aName);   // PipboyObject::GetPrimitiveMember<float>

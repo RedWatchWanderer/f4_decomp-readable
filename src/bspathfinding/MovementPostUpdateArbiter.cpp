@@ -17,7 +17,7 @@
 #include "stddef.h"
 #include "types/IMovementQueryDeltas.h"
 #include "types/IMovementDeltaStore.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 
 // @f4 0x1425391d0  bspathfinding/MovementPostUpdateArbiter.cpp:37
@@ -326,9 +326,9 @@ struct MovementPostUpdateArbiter
     uint8_t pad54[0xc];
     int State_LastOutputData_fTimeDelta; // +0x60
     uint8_t pad64[0xc];
-    unsigned char m70; // +0x70
+    unsigned char State_LastLocation; // +0x70
     uint8_t pad71[0xb];
-    unsigned char m7c; // +0x7c
+    unsigned char State_LastOrientation; // +0x7c
     uint8_t pad7d[0xb];
     int State_fLastFrameDelta; // +0x88
     uint8_t pad8c[0x10];
@@ -361,8 +361,8 @@ void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg
     _mm_store_ps((float*)&apArg1->State_LastOutputData_RotationSpeed, _mm_load_ps((const float*)&arUpdateData.HandlerOutputData_RotationSpeed));
     apArg1->State_LastOutputData_fMovementSpeed = arUpdateData.HandlerOutputData_fMovementSpeed;
     apArg1->State_LastOutputData_fTimeDelta = arUpdateData.HandlerOutputData_fTimeDelta;
-    apArg1->pMovementState->DoGetLocation(&apArg1->m70);
-    apArg1->pMovementState->DoGetEulerAngles(&apArg1->m7c);
+    apArg1->pMovementState->DoGetLocation(&apArg1->State_LastLocation);
+    apArg1->pMovementState->DoGetEulerAngles(&apArg1->State_LastOrientation);
     apArg1->State_fLastFrameDelta = arUpdateData.HandlerOutputData_fTimeDelta;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta
@@ -984,7 +984,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1009,7 +1009,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1034,7 +1034,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1058,7 +1058,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPostUpdateArbiter_Moveme
 {
     object->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1081,7 +1081,7 @@ void* IMovementDeltaStore::IMovementDeltaStore_scalar_deleting_dtor(unsigned int
 {
 	this->IMovementDeltaStore::~IMovementDeltaStore();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1105,7 +1105,7 @@ void* IMovementQueryDeltas::IMovementQueryDeltas_scalar_deleting_dtor(unsigned i
 {
 	this->IMovementQueryDeltas::~IMovementQueryDeltas();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1120,7 +1120,7 @@ void* MovementPostUpdateArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPostUpdateArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1140,7 +1140,7 @@ MovementArbiter* MovementPostUpdateArbiter_ctor(void* memory);  // MovementPostU
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     if (memory) {
         return MovementPostUpdateArbiter_ctor(memory);
     }

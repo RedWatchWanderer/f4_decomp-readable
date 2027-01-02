@@ -1,6 +1,9 @@
 // Functions of shared/ai/BGSProcedureFlee in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -57,6 +60,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406d3c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -851,47 +857,6 @@ public:
   virtual void InitiateGetUpPackage() throw();
   char refrData[0x120];
 };
-class ActorState {
-public:
-  virtual void state00();
-  virtual void state01();
-  virtual void state02();
-  virtual void state03();
-  virtual void state04();
-  virtual void state05();
-  virtual void state06();
-  virtual void state07();
-  virtual void state08();
-  virtual void state09();
-  virtual void state0a();
-  virtual void state0b();
-  virtual void state0c();
-  virtual void state0d();
-  virtual void state0e();
-  virtual void state0f();
-  virtual void state10();
-  virtual void state11();
-  virtual void state12();
-  virtual void state13();
-  virtual void state14();
-  virtual void state15();
-  virtual void state16();
-  virtual void state17();
-  virtual void state18();
-  virtual void state19();
-  virtual void state1a();
-  virtual void state1b();
-  virtual void state1c();
-  virtual void state1d();
-  virtual void state1e();
-  virtual void state1f();
-  virtual void state20();
-  virtual void state21();
-  virtual void state22();
-  virtual void state23();
-  virtual unsigned int DoGetSitSleepState() const throw();
-  char stateData[8];
-};
 class Actor : public RefrStub, public ActorState {
 public:
   bool IsInSittingSleepingState(bool abIncludeMount) throw();
@@ -1298,6 +1263,12 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState_ctor(BGSProcedureFleeExecSt
 
 // @f4 0x1406d4660  shared/ai/BGSProcedureFlee.cpp:536
 namespace ns_BGSProcedureFleeExecState_dtor {
+struct BGSProcedureFleeExecState
+{
+    char pad0[0x50];
+    unsigned int AvoidRefsA_iSize; // +0x50
+};
+
 uint64_t BGSProcedureFleeExecState_RecycleChildren();
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -1318,7 +1289,7 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
     const uint64_t avoidRefsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (avoidRefsBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x40);
-        *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+        reinterpret_cast<BGSProcedureFleeExecState*>(self)->AvoidRefsA_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x50);
     BSTArrayHeapAllocator_dtor(self + 0x40);
@@ -1584,11 +1555,6 @@ public:
 };
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1843,14 +1809,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -3018,13 +2977,10 @@ int BGSProcedureFlee_lambda_93b267aa_operator_call(TypeMatcher* matcher, Form** 
 
 // @f4 0x1406d7a60  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest {
-extern "C" long _InterlockedIncrement(long* value);
-extern "C" long _InterlockedDecrement(long* value);
 
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
     virtual ~BSPathingRequest();
-    long uiRefCount;
 };
 
 struct SharedPointer
@@ -3036,12 +2992,10 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 {
     BSPathingRequest* newObject = aRhs->object;
     BSPathingRequest* ptmp = destination->object;
-    if (newObject)
-        _InterlockedIncrement(&newObject->uiRefCount);
-    destination->object = newObject;
+    destination->object = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(newObject);
     if (ptmp)
     {
-        if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+        if (ptmp->DecRef() == 0)
             delete ptmp;
     }
     return destination;
@@ -3050,20 +3004,17 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 
 // @f4 0x1406d7aa0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -3356,7 +3307,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureFlee_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3373,7 +3324,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlee(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3389,7 +3340,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFleeParamTypes(void* apAr
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3406,7 +3357,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFleeExecState(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3444,7 +3395,7 @@ BSTArrayRefCounted_BSPathingAvoidNode* BSTArrayRefCounted_scalar_deleting_dtor_B
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3468,7 +3419,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlee_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3491,7 +3442,7 @@ BGSProcedureFlee* BGSProcedureFlee_scalar_deleting_dtor(BGSProcedureFlee* self, 
     self->vftable = BGSProcedureFlee_vftable;
     BGSProcedureBase_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3506,7 +3457,7 @@ void* BGSProcedureFleeExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureFleeExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -184,7 +184,7 @@ void BGSCameraPathManager::CreateDefaultPath()
         CameraPathObj* cast = (CameraPathObj*)RTDynamicCast(form, 0, &TESForm_RTTI_Type_Descriptor, &BGSCameraPath_RTTI_Type_Descriptor, 0);
         BGSCameraPathManager_pDefaultPath = cast;
         if (cast == nullptr) {
-            void* found = MemoryManager::Instance().Allocate(0x58, 0, false);
+            void* found = operator new(0x58);
             if (found != nullptr) {
                 path = (CameraPathObj*)BGSCameraPath_ctor(found);
                 BGSCameraPathManager_pDefaultPath = path;
@@ -679,7 +679,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_BGSCameraPath(void** self, uint32_t flags) {
@@ -705,7 +705,7 @@ void *NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor(void *pThis, int a2)
     NiFree_NiMemoryDefines(*(void **)((char *)pThis + 8));
     if ((a2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(pThis, false);
+        operator delete(pThis);
     }
     return pThis;
 }

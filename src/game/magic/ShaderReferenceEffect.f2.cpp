@@ -143,9 +143,6 @@ public:
   virtual bool Update(float) throw();
   bool CheckAge() const throw();
 };
-struct NiColorA {
-  float r, g, b, a;
-};
 class TESEffectShader {
 public:
   float GetFullEffectTime() const throw();

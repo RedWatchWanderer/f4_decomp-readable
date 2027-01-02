@@ -4,7 +4,7 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
 #include "types/TBO_InstanceData.h"
@@ -172,7 +172,7 @@ void ExtraDataList::GetDroppedWeapon(NiPointer<TESObjectREFR>& aspDroppedWeapOut
                         pNode->m_item = pNext->m_item;
                         pNext->m_pkNext = 0;
                         BSSimpleList_RemoveAll(pNext, 0, 0);
-                        MemoryManager::Instance().Deallocate(pNext, false);
+                        operator delete(pNext);
                     }
                     else
                     {

@@ -287,14 +287,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The Pipboy menu's pages.  src: RTTI
-class PipboySubMenu {
-public:
-    template <class G, class P>
-    static void UpdateSimpleDataEntry(PipboyObject* object, const BSFixedString& memberName, const BSFixedStringCS& fieldName,
-                       Scaleform::GFx::Value& out);
-};
-
 // PipboySubMenu::UpdateSimpleDataEntry<double,float>: copies a primitive member of the Pipboy data into a field of the menu's object.
 // src: modding community (Buffout 4 PDB)
 void PipboySubMenu_UpdateSimpleDataEntry_double_float(PipboyObject* apDataSource, const BSFixedString& aKeyToUse, const BSFixedStringCS& aScaleformKeyToUse,

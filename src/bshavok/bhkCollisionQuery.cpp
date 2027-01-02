@@ -96,6 +96,12 @@ void bhkCollisionQuery_InitSDM()
 
 // @f4 0x141dbcc20  bshavok/bhkCollisionQuery.cpp:325
 namespace ns_bhkCollisionQuery_KillSDM {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -118,7 +124,7 @@ void bhkCollisionQuery_KillSDM()
     if (instance) {
         hkSemaphore_dtor(instance);
         char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockFree(instance, 8);
+        (reinterpret_cast<hkMemoryRouter*>(router)->m_heap)->blockFree(instance, 8);
     }
     pBusyWaitSema = 0;
 }
@@ -998,9 +1004,7 @@ namespace ns_InitializeCollisionFilter {
 // src: PC_PDB_2019 0x141dbf680
 class hkMemoryAllocator {};
 
-struct hknpCollisionFilter {
-    void* vtable;
-};
+class hknpCollisionFilter;
 
 struct ReadAccessScope {
     hknpThreadSafetyCheck* pCheck;
@@ -1023,12 +1027,6 @@ struct hknpBSWorld {
 struct bhkWorld {
     uint64_t reserved0[0x60 / 8];
     hknpBSWorld* spWorldNP;
-};
-
-struct hknpQueryFilterData {
-    uint32_t m_filterInfo;
-    uint32_t m_collisionFilterInfo;
-    uint64_t m_userData;
 };
 
 struct hknpCollisionQuery {
@@ -2380,31 +2378,13 @@ void hkArray_hknpShape_hkContainerHeapAllocator_dtor(hkArray_hknpShape_ptr* arra
 
 // @f4 0x141dc05d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpClosestPointsQuery {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct hknpClosestPointsQuery
+{
+    char unknown[0x38];
 };
-
-void hkArray_hknpClosestPointsQuery::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x38);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpClosestPointsQuery_hkContainerHeapAllocator_dtor::hknpClosestPointsQuery, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141dc0630  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpRayCastQuery_hkContainerHeapAllocator_dtor {
@@ -2445,45 +2425,23 @@ void hkArray_hknpRayCastQuery::hkArray_hknpRayCastQuery_hkContainerHeapAllocator
 
 // @f4 0x141dc0690  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpShapeCastQuery {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hknpShapeCastQuery
+{
+    char unknown[0x80];
 };
-
-void hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor(hkArray_hknpShapeCastQuery* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 128);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpShapeCastQuery_hkContainerHeapAllocator_dtor::hknpShapeCastQuery, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141dc06f0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkRotationf {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkRotationf
+{
+    char unknown[0x30];
 };
-
-void hkArray_hkRotationf_hkContainerHeapAllocator_dtor(hkArray_hkRotationf* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkRotationf_hkContainerHeapAllocator_dtor::hkRotationf, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141dc0750  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpBSCustomCollisionFilter_hkContainerHeapAllocator_dtor {
@@ -2689,10 +2647,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
-
-struct hknpCollisionResult {
-    uint8_t unk00[32];
-};
 
 struct hknpFixedClosestHitCollector {
     const void* const* vtable;
@@ -2954,9 +2908,9 @@ struct Object2
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
-    int m20; // +0x20
-    unsigned char m24; // +0x24
+    void* CollideAgainstLayers; // +0x18
+    int CustomFilter; // +0x20
+    unsigned char IgnoreNoCollisionFlag; // +0x24
 };
 
 extern unsigned char hknpBSCustomCollisionFilter_vftable[];
@@ -2974,9 +2928,9 @@ void* hkArrayBase_hknpBSCustomCollisionFilter_expandOne(hkArrayBase_hknpBSCustom
         sub->m8 = 0xffff0001;
         sub->m10 = 4;
         sub->m0 = hknpBSCustomCollisionFilter_vftable;
-        sub->m18 = 0;
-        sub->m20 = 0;
-        sub->m24 = 0;
+        sub->CollideAgainstLayers = 0;
+        sub->CustomFilter = 0;
+        sub->IgnoreNoCollisionFlag = 0;
     }
     void* value5 = (uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40;
     ++apArg1->m_size;

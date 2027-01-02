@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <locale.h>
@@ -316,11 +316,6 @@ struct Member8
 	char data[0x30];
 };
 
-struct SubgraphIdentifier
-{
-	char ulIdentifier[0x8];
-};
-
 struct AnimationSpeedInformationDBData
 {
 	void** pVtable;
@@ -518,7 +513,7 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_AnimationSpeedInformationDBD
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -541,7 +536,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_A
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -565,7 +560,7 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_AnimationSpeedInformationDBDat
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -585,7 +580,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedIn
     object->pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -620,7 +615,7 @@ void* AnimationSpeedInformationDBData_scalar_deleting_dtor(AnimationSpeedInforma
     AnimationSpeedInformation_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -648,7 +643,7 @@ AnimationSpeedInformationHelperSingleton* AnimationSpeedInformationHelperSinglet
     BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -684,7 +679,7 @@ void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 
 Result1* BSTDerivedCreator_Create_AnimationSpeedInformationDBData()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x40));
 	if (r1)
 	{
 	AnimationSpeedInformation_ctor(&r1->k8);

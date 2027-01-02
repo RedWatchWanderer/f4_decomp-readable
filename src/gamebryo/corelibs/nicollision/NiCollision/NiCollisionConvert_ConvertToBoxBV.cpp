@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
@@ -14,12 +14,6 @@ class NiTransform;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// src: PDB 1.10.155 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 
 // NiPoint3::ZERO, UNIT_X, UNIT_Y, UNIT_Z and UNIT_ALL (src: PDB 1.10.155), static members the shared map does not name

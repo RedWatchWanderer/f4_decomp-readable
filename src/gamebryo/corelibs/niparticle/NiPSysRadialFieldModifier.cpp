@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c771a0  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:250
 namespace ns_NiPSysRadialFieldModifier_LoadBinary {
@@ -254,7 +254,7 @@ void* NiPSysRadialFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

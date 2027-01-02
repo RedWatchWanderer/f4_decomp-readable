@@ -6,7 +6,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
@@ -26,6 +26,8 @@
 #include "layout/BSParticleShaderCubeEmitter.h"
 #include "BSTArray.inl"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -310,32 +312,6 @@ public:
     const char* pData;
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: symbol map (BSTArray<SETTING_VALUE>::SetSize)
 struct BSTArray_SETTING_VALUE
 {
@@ -523,7 +499,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
-                MemoryManager::Instance().Deallocate(pString, false);
+                operator delete[](pString);
                 strtmp.pString = nullptr;
             }
         }
@@ -809,9 +785,9 @@ struct BSShaderTextureSet;
 struct BSShaderData
 {
     uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+    unsigned char rootMaterialPath; // +0x58
     uint8_t pad59[0x17];
-    unsigned char m70; // +0x70
+    unsigned char materialPath; // +0x70
     uint8_t pad71[0x57];
     void* pLightingFloatControllerA_pBuffer; // +0xc8
     uint8_t padd0[0x8];
@@ -895,45 +871,14 @@ void BSShaderData_dtor(BSShaderData* apThis)
     }
     BSTArrayBase_dtor(&apThis->pLightingFloatControllerA_iSize);
     BSTArrayHeapAllocator_dtor(&apThis->pLightingFloatControllerA_pBuffer);
-    BSFixedString_dtor(&apThis->m70);
-    BSFixedString_dtor(&apThis->m58);
+    BSFixedString_dtor(&apThis->materialPath);
+    BSFixedString_dtor(&apThis->rootMaterialPath);
 }
 }   // namespace ns_BSShaderData_dtor
 
 // @f4 0x140390340  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSGeometry {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSGeometry>& NiPointer<BSGeometry>::operator=(BSGeometry*);
 
-struct RefCell42a {
-    BSGeometry* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, BSGeometry* apObject)
-{
-    BSGeometry* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1403903d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -959,7 +904,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteFormFactory_scal
 {
     object->ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -990,7 +935,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteObjectFormFactor
 {
     object->ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1007,7 +952,7 @@ void* BGSShaderParticleGeometryData_scalar_deleting_dtor(void* object, uint32_t 
     BGSShaderParticleGeometryData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1029,7 +974,7 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::BSParticleShaderCubeEm
     BSParticleShaderEmitter_dtor(this);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1045,7 +990,7 @@ void* BSParticleShaderEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
     BSParticleShaderEmitter_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1061,7 +1006,7 @@ BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_scalar_deleting_dtor(BS
     BSParticleShaderEmitter_dtor(emitter);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(emitter, false);
+        operator delete(emitter);
     }
     return emitter;
 }
@@ -1077,7 +1022,7 @@ void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t fl
     BSParticleShaderEmitter_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1141,10 +1086,6 @@ public:
     TESForm() throw();
     virtual ~TESForm();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];

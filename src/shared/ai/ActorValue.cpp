@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include <string.h>
@@ -2872,7 +2872,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_ActorValueOwner(size_t _Count)
@@ -2902,7 +2902,7 @@ void* std_Allocate_Actor(size_t _Count)
     {
         if (_Count > 0xAAAAAAAAAAAAAAALL)
             goto bad_alloc;
-        result = MemoryManager::Instance().Allocate(_Count * 24, 0, false);
+        result = operator new(_Count * 24);
         if (result == nullptr)
         {
 bad_alloc:
@@ -3004,128 +3004,33 @@ void ConcreteObjectFormFactory_ActorValueInfo_98_119_4_dtor(ConcreteFormFactoryA
 }   // namespace ns_ConcreteObjectFormFactory_ActorValueInfo_98_119_4_dtor
 
 // @f4 0x1406a1190  VC/functional:516
-namespace ns_std_Func_class_dtor_ActorValueOwner {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_ActorValueOwner(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_ActorValueOwner
+class ActorValueOwner;
+class ActorValueInfo;
+template std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1406a11c0  VC/functional:516
-namespace ns_std_Func_class_dtor_Actor {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_Actor(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_Actor
+class Actor;
+class ActorValueInfo;
+template std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1406a1210  VC/functional:637
 namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor {
-struct std_function_float_ActorValueOwner_ActorValueInfo
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor();
-};
-
-void std_function_float_ActorValueOwner_ActorValueInfo::std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class ActorValueOwner;
+class ActorValueInfo;
 }   // namespace ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor
+template std::function<float(const ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor::ActorValueOwner*,
+    const ns_std_function_float_cdecl_ActorValueOwner_ActorValueInfo_dtor::ActorValueInfo&)>::~function();
+
 
 // @f4 0x1406a1260  VC/functional:637
 namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor {
-struct std_function_void_Actor_ActorValueInfo_float_float_Actor
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor();
-};
-
-void std_function_void_Actor_ActorValueInfo_float_float_Actor::std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+class Actor;
+class ActorValueInfo;
 }   // namespace ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor
+template std::function<void(ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::Actor*,
+    const ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::ActorValueInfo&, float,
+    float, ns_std_function_void_cdecl_Actor_ActorValueInfo_float_float_Actor_dtor::Actor*)>::~function();
+
 
 // @f4 0x1406a12b0  VC/functional:652
 class FuncImpl
@@ -3286,7 +3191,7 @@ void* DeleteConcreteFormFactoryOfActorValueInfo(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(98);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3304,7 +3209,7 @@ void* DeleteConcreteObjectFormFactoryOfActorValueInfo(void* object, uint32_t fla
     IFormFactory_UnregisterFormFactory(98);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3321,7 +3226,7 @@ void* std_Func_base_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3339,7 +3244,7 @@ void* std_Func_base_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3357,7 +3262,7 @@ void* std_Func_impl_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3375,7 +3280,7 @@ void* std_Func_impl_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3392,7 +3297,7 @@ void* ActorValueInfo_scalar_deleting_dtor(void* object, uint32_t flags)
     ActorValueInfo_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3415,7 +3320,7 @@ ActorValueInfo* ActorValueInfo_ctor(void* storage);
 
 ActorValueInfo* ConcreteFormFactory_ActorValueInfo_98_Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x190, 0, false);
+    void* storage = operator new(0x190);
     return storage ? ActorValueInfo_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_Create
@@ -3718,7 +3623,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_ActorValueOwner(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3740,7 +3645,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_Actor(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3762,7 +3667,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -3806,25 +3711,15 @@ void ActorValueCallbackImpl::_Delete_this(bool _Deallocate)
 {
     this->~ActorValueCallbackImpl();
     if (_Deallocate) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_Actor
 
 // @f4 0x1406a1af0  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08).
-struct std_Func_impl_Do_call_ActorValueOwner_Callback
-{
-    void* unk00;
-    void* (*function)(void* object, void* argument); // 0x08
-
-    void* std_Func_impl_Do_call_ActorValueOwner(void* const* object, void* argument) const;
-};
-
-void* std_Func_impl_Do_call_ActorValueOwner_Callback::std_Func_impl_Do_call_ActorValueOwner(void* const* object, void* argument) const
-{
-    return function(*object, argument);
-}
+class ActorValueOwner;
+class ActorValueInfo;
+template float std::_Func_impl<std::_Callable_fun<float (*const)(ActorValueOwner const *,ActorValueInfo const &),0>,std::allocator<std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(const ActorValueOwner *&&, const ActorValueInfo &);
 
 // @f4 0x1406a1b00  VC/functional:239
 namespace ns_std_Func_impl_Do_call_Actor {
@@ -3865,38 +3760,14 @@ void* std_Func_impl_Get_Actor(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_Actor
 
 // @f4 0x1406a1ba0  VC/functional:516
-namespace ns_std_Func_class_Local_ActorValueOwner {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_ActorValueOwner();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_ActorValueOwner()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_ActorValueOwner
+class ActorValueOwner;
+class ActorValueInfo;
+template bool std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1406a1bb0  VC/functional:516
-namespace ns_std_Func_class_Local_Actor {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_Actor();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_Actor()
-{
-    return _Impl == this;
-}
-}   // namespace ns_std_Func_class_Local_Actor
+class Actor;
+class ActorValueInfo;
+template bool std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1406a1bc0  VC/functional:239
 namespace ns_std_Func_impl_Move_ActorValueOwner {
@@ -3909,7 +3780,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_ActorValueOwner(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3931,7 +3802,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_Actor(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -4009,70 +3880,14 @@ void* std_Func_impl_Target_type_Actor()
 }
 
 // @f4 0x1406a1da0  VC/functional:516
-namespace ns_std_Func_class_Tidy_ActorValueOwner {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_ActorValueOwner(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_ActorValueOwner
+class ActorValueOwner;
+class ActorValueInfo;
+template void std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1406a1dd0  VC/functional:516
-namespace ns_std_Func_class_Tidy_Actor {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_Actor(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_Actor
+class Actor;
+class ActorValueInfo;
+template void std::_Func_class<void,Actor *,ActorValueInfo const &,float,float,Actor *,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x1406a1e00  VC/xmemory0:590
 namespace ns_std_allocator_allocate_ActorValueOwner {
@@ -4087,7 +3902,7 @@ struct ListAllocator;
 inline ListNode* AllocateNodes(size_t count)
 {
     return static_cast<ListNode*>(
-        MemoryManager::Instance().Allocate(count * sizeof(ListNode), 0, false));
+        operator new(count * sizeof(ListNode)));
 }
 
 ListNode* std_allocator_allocate_Callable_fun(ListAllocator*, size_t _Count)
@@ -4115,7 +3930,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
     void* memory = nullptr;
     if (_Count != 0) {
         if (_Count <= SIZE_MAX / elementSize) {
-            memory = MemoryManager::Instance().Allocate(_Count * elementSize, 0, false);
+            memory = operator new(_Count * elementSize);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -4129,7 +3944,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 namespace ns_std_allocator_deallocate_ActorValueOwner {
 void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_ActorValueOwner
 
@@ -4137,7 +3952,7 @@ void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_Actor {
 void std_allocator_deallocate_Actor(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Actor
 

@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -1533,8 +1533,8 @@ struct BSTScatterTableBase
 struct Object2
 {
     uint8_t pad0[0x8];
-    IOTask* m8;
-    void* m10;
+    IOTask* Value;
+    void* pNext;
 };
 
 struct IOTask
@@ -1552,11 +1552,11 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
     {
         for (uint32_t uisize = apArg1->uiSize; uisize-- != 0;)
         {
-            if (pentry->m10 != zero)
+            if (pentry->pNext != zero)
             {
                 ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
-                IOTask* value = pentry->m8;
-                pentry->m10 = zero;
+                IOTask* value = pentry->Value;
+                pentry->pNext = zero;
                 if (value != nullptr)
                 {
                     long refCount = _InterlockedDecrement(&value->iRefCount);
@@ -1571,7 +1571,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -2383,7 +2383,7 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
+        ourFree((OwnedObject*)block);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -2631,12 +2631,12 @@ struct BSSubBehaviorGraphSingletonData
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    unsigned char m40; // +0x40
+    unsigned char SharedData; // +0x40
     uint8_t pad41[0x117];
     IOTask* spSubBehaviorHandles_m_pObject; // +0x158
-    unsigned char m160; // +0x160
+    unsigned char LoadedBehaviorFileA; // +0x160
     uint8_t pad161[0x17];
-    unsigned char m178; // +0x178
+    unsigned char AnimationPathA; // +0x178
     uint8_t pad179[0x17];
     unsigned char m190; // +0x190
 };
@@ -2675,7 +2675,7 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
 {
     apThis->m0 = BSSubBehaviorGraphSingletonData_vftable;
     BSFixedString_dtor(&apThis->m190);
-    Object2* sub = (Object2*)&apThis->m178;
+    Object2* sub = (Object2*)&apThis->AnimationPathA;
     void* value10 = sub->m0;
     if (sub->m0 != 0)
     {
@@ -2698,7 +2698,7 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
     }
     BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
-    Object3* sub2 = (Object3*)&apThis->m160;
+    Object3* sub2 = (Object3*)&apThis->LoadedBehaviorFileA;
     void* value21 = sub2->m0;
     if (sub2->m0 != 0)
     {
@@ -2730,7 +2730,7 @@ void BSSubBehaviorGraphSingletonData_dtor(BSSubBehaviorGraphSingletonData* apThi
             subBehaviorHandles->vf0(1);
         }
     }
-    SharedBehaviorGraphData_dtor(&apThis->m40);
+    SharedBehaviorGraphData_dtor(&apThis->SharedData);
     IOTask_dtor(apThis);
 }
 }   // namespace ns_BSSubBehaviorGraphSingletonData_dtor
@@ -3109,7 +3109,7 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
         block->DeleteThis(1);
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3148,7 +3148,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphHandle(BSTScatterTableEn
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3215,7 +3215,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3230,7 +3230,7 @@ void* CleanupQueue_scalar_deleting_dtor_BSSubBehaviorGraphSingletonDataQueuePoli
     CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3244,7 +3244,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSSubBehaviorGraphSingletonData_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3291,7 +3291,7 @@ BSSubBehaviorGraphSingleton* BSSubBehaviorGraphSingleton_scalar_deleting_dtor(BS
     BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3309,7 +3309,7 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonData* object, unsigned
 {
     BSSubBehaviorGraphSingletonData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3327,7 +3327,7 @@ void* ScalarDeletingDestructor(BSSubBehaviorGraphSingletonDataAddToDeferredDelet
 {
     BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3366,7 +3366,7 @@ extern "C" void* QueuedSubBehaviorHandles_scalar_deleting_dtor(QueuedSubBehavior
 
     if ((deleting & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

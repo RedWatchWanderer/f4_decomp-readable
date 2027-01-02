@@ -16,6 +16,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x14039a040  shared/tesforms/world/TESImageSpaceModifier.cpp:231
 extern "C" {
@@ -111,9 +113,6 @@ struct TESImageSpaceModifier {
   InterpolatorRef<NiFloatInterpolator> MotionBlurStrengthInterpolator;
   void *cFormEditorID_pString;
 };
-static inline void freeMemory(void *memory) {
-  MemoryManager::Instance().Deallocate(memory, false);
-}
 
 extern void TESImageSpaceModifier_ClearData(TESImageSpaceModifier *);
 
@@ -121,7 +120,7 @@ extern void TESImageSpaceModifier_ClearData(TESImageSpaceModifier *);
 TESImageSpaceModifier::~TESImageSpaceModifier() {
   TESImageSpaceModifier_ClearData(this);
   if (cFormEditorID_pString) {
-    freeMemory(cFormEditorID_pString);
+    operator delete[](cFormEditorID_pString);
     cFormEditorID_pString = 0;
   }
   MotionBlurStrengthInterpolator.release();
@@ -528,78 +527,12 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESImageSpaceModifier_93_dtor
 
 // @f4 0x14039bda0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiColorInterpolator_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiColorInterpolator>& NiPointer<NiColorInterpolator>::operator=(NiColorInterpolator*);
 
-struct NiPointer_NiColorInterpolator {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiColorInterpolator* NiPointer_NiColorInterpolator_operator_assign(NiPointer_NiColorInterpolator* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiColorInterpolator_operator_assign
 
 // @f4 0x14039bde0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiFloatInterpolator_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiFloatInterpolator>& NiPointer<NiFloatInterpolator>::operator=(NiFloatInterpolator*);
 
-struct NiPointer_NiFloatInterpolator {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiFloatInterpolator* NiPointer_NiFloatInterpolator_operator_assign(NiPointer_NiFloatInterpolator* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiFloatInterpolator_operator_assign
 
 // @f4 0x14039be50  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_NiColorInterpolator_operator_cast_NiColorInterpolator {
@@ -714,7 +647,7 @@ ImageSpaceModifierFactory* ConcreteFormFactory_TESImageSpaceModifier_93_scalar_d
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -744,7 +677,7 @@ ConcreteFormFactory<TESImageSpaceModifier, 93>* ConcreteObjectFormFactory_scalar
 {
     object->ConcreteFormFactory<TESImageSpaceModifier, 93>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -761,7 +694,7 @@ void* NiColorData_scalar_deleting_dtor(void* object, uint32_t flags)
     NiColorData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -774,7 +707,7 @@ void NiFloatData_dtor(NiFloatData* data);
 
 inline void FreeFloatDataMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 NiFloatData* NiFloatData_scalar_deleting_dtor(NiFloatData* data, uint32_t deleteFlags)
@@ -797,7 +730,7 @@ void* TESImageSpaceModifier_scalar_deleting_dtor(void* object, uint32_t flags)
     TESImageSpaceModifier_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -826,7 +759,7 @@ TESImageSpaceModifier* ConcreteFormFactory<TESImageSpaceModifier, static_cast<EN
     const int initialized = 2;
 
     const size_t formSize = 0x2f8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESImageSpaceModifier_ctor(storage);
     }

@@ -21,7 +21,9 @@
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSCRC32.h"
 #include "types/NiFile.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "types/BSNodeReferences.h"
+#include "types/BSReference.h"
 
 // @f4 0x141cdfb40  bsmain/BSStream.cpp:185
 namespace ns_BSStream_ObjectRefRec {
@@ -482,7 +484,7 @@ void BSStream_RegisterLoadersINI(const char* apINIFilePath)
                     if (factory)
                     {
                         size_t uilen = strlen(ptPtr);
-                        char* pdude = (char*)MemoryManager::Instance().Allocate(uilen + 1, 0, false);
+                        char* pdude = (char*)operator new[](uilen + 1);
                         strcpy_s(pdude, uilen + 1, ptPtr);
                         NiStream_RegisterLoader(pdude, factory);
                     }
@@ -1462,78 +1464,12 @@ uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(u
 }
 
 // @f4 0x141ce1410  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSNodeReferences_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSNodeReferences>& NiPointer<BSNodeReferences>::operator=(BSNodeReferences*);
 
-struct NiPointer_BSNodeReferences {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSNodeReferences* NiPointer_BSNodeReferences_operator_assign(NiPointer_BSNodeReferences* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSNodeReferences_operator_assign
 
 // @f4 0x141ce1450  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSReference_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSReference>& NiPointer<BSReference>::operator=(BSReference*);
 
-struct NiPointer_BSReference {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSReference* NiPointer_BSReference_operator_assign(NiPointer_BSReference* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSReference_operator_assign
 
 // @f4 0x141ce1500
 extern "C" {
@@ -1542,7 +1478,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1562,7 +1498,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTPrimitiveArray_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1584,7 +1520,7 @@ void* BSNodeReferences_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNodeReferences_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1613,7 +1549,7 @@ BSReference* BSReference_scalar_deleting_dtor(BSReference* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1626,7 +1562,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_NiObjectNET(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObjectNET
 
@@ -1911,7 +1847,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1940,7 +1876,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObjectNET

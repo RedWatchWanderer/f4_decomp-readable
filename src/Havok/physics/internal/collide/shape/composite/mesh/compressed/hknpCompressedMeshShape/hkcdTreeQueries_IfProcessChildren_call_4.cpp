@@ -79,13 +79,6 @@ public:
     };
 };
 
-struct hkcdStaticMeshTreeBase
-{
-    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
-    {
-    };
-};
-
 struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
 {
 };

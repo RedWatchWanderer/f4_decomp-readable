@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <string.h>
 #include <new>
@@ -394,7 +395,6 @@ public:
     QuestTargetArray(const BSScrapArray<TESQuestTarget*>& arTargets);
     bool CheckRepath();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
     uint64_t uiNextRepath;   // +0x18

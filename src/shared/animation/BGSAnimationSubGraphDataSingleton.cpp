@@ -40,6 +40,7 @@
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 
@@ -3089,14 +3090,14 @@ S* BSTSmallArray_BGSKeyword_1_ctor_BGSAnimationSubGraphDataSingleton_2(S* self)
 namespace ns_SubGraphDataArray_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
-struct SubGraphDataArray { char b10[0x10]; char f10; char b11[7]; char f18; char b19[0xf]; char f28; };
+struct SubGraphDataArray { char b10[0x10]; char f10; char b11[7]; char ActorKeywordCountStartIndexA; char b19[0xf]; char f28; };
 
 SubGraphDataArray* SubGraphDataArray_ctor(SubGraphDataArray* self)
 {
     char* sub = (char*)self + 0x10;
     BSTArrayHeapAllocator_ctor(sub - 0x10);
     BSTArrayBase_ctor(sub);
-    BSTArrayHeapAllocator_ctor(&self->f18);
+    BSTArrayHeapAllocator_ctor(&self->ActorKeywordCountStartIndexA);
     BSTArrayBase_ctor(&self->f28);
     return self;
 }
@@ -3582,7 +3583,7 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3596,7 +3597,7 @@ void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     RaceSubGraphData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3610,7 +3611,7 @@ void* SubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     SubGraphData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

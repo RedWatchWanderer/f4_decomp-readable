@@ -1,6 +1,9 @@
 // Functions of game/ai/combat/CombatPathBuilder in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSIntrusiveRefCounted.h"
@@ -10,6 +13,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "NiPoint3.h"
 #include <type_traits>
@@ -71,6 +75,7 @@
 #include "layout/CombatPathBuilder.h"
 #include "BSTArray.inl"
 #include "Actor.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -3250,7 +3255,7 @@ struct CombatNavmeshSearch
     uint8_t pad179[0x17];
     unsigned char m190; // +0x190
     uint8_t pad191[0x17];
-    unsigned char m1a8; // +0x1a8
+    unsigned char WaypointArray; // +0x1a8
     uint8_t pad1a9[0xf];
     unsigned char m1b8; // +0x1b8
     uint8_t pad1b9[0x7];
@@ -3325,7 +3330,7 @@ void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, CombatPathBuilder* a
     tmp2.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp2.m8 = sub2;
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp2, 0x18 + 8, 0x18);
-    BSTArrayHeapAllocator_ctor(&apThis->m1a8);
+    BSTArrayHeapAllocator_ctor(&apThis->WaypointArray);
     BSTArrayBase_ctor(&apThis->m1b8);
     apThis->pAlternateGoalNode = 0;
     apThis->eState = ::CombatNavmeshSearch::NONE;
@@ -4069,20 +4074,17 @@ Unknown* Unknown::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_C
 
 // @f4 0x1411e8210  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -5875,10 +5877,7 @@ struct BSIntrusiveRefCounted {
 
 template <class T, class Allocator, unsigned int PageCapacity>
 class __declspec(align(16)) BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageCapacity];
-        Page* next;
-    };
+    struct Page;
 
     Page* head;
     Page** tailLink;
@@ -6797,62 +6796,25 @@ void BSRayCastPathRequest::BSRayCastPathRequest_dtor()
 
 // @f4 0x1411ead00  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch {
-struct CombatNavmeshSearch
+struct CombatNavmeshSearch : public BSIntrusiveRefCounted
 {
 	virtual ~CombatNavmeshSearch();
-	long uiRefCount;
 };
-
-CombatNavmeshSearch** BSTSmartPointer_operator_assign_CombatNavmeshSearch(CombatNavmeshSearch** apThis, CombatNavmeshSearch* apRhs)
-{
-	CombatNavmeshSearch* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch::CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch::CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_CombatNavmeshSearch::CombatNavmeshSearch*);
 
 // @f4 0x1411ead40  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_CombatPathBuilder {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct CombatPathingRequest {
+struct CombatPathingRequest : public BSIntrusiveRefCounted {
     virtual ~CombatPathingRequest();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_CombatPathingRequest {
-    CombatPathingRequest* pPtr;
-
-    BSTSmartPointer_CombatPathingRequest* BSTSmartPointer_operator_assign_CombatPathBuilder(const BSTSmartPointer_CombatPathingRequest& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_CombatPathingRequest* BSTSmartPointer_CombatPathingRequest::BSTSmartPointer_operator_assign_CombatPathBuilder(const BSTSmartPointer_CombatPathingRequest& aRhs)
-{
-    CombatPathingRequest* newObject = aRhs.pPtr;
-    CombatPathingRequest* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_CombatPathBuilder
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatPathBuilder::CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatPathBuilder::CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CombatPathBuilder::CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1411eadb0
 namespace ns_BSPathingNode_operator_assign {
@@ -6903,7 +6865,7 @@ void* CombatPathMovementMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6934,7 +6896,7 @@ void* CheckNavmeshPathFilter::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CheckNavmeshPathFilter::~CheckNavmeshPathFilter();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6949,7 +6911,7 @@ void* CombatNavmeshSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6964,7 +6926,7 @@ void* CombatPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6986,7 +6948,7 @@ CombatPathBuilderOpen* CombatPathBuilderOpen_scalar_deleting_dtor(CombatPathBuil
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -7038,7 +7000,7 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::CombatPathBuilderStandard_
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7053,7 +7015,7 @@ void* CombatPathMovementMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7068,7 +7030,7 @@ void* IPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

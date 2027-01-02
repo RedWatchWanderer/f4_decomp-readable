@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/OwnedRef.h"
 #include "NiPointer.h"
 #include "shared/NiTMapItem.h"
@@ -478,58 +478,12 @@ void NiKeyframeManager::NiKeyframeManager_dtor()
 }   // namespace ns_NiKeyframeManager_dtor
 
 // @f4 0x141c3b9b0  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_NiSequence_operator_assign_NiKeyframeManager
+template NiPointer<NiSequence>& NiPointer<NiSequence>::operator=(const NiPointer<NiSequence>&);
+
 
 // @f4 0x141c3b9f0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiSequence>& NiPointer<NiSequence>::operator=(NiSequence*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c3ba50
 void NiTMapBase_RemoveAll_NiPointer(void* map);
@@ -542,7 +496,7 @@ void* DeleteNiTMapBaseNiTPointerAllocatorUnsignedInt64CharConstNiPointerNiSequen
     NiTMapBase_RemoveAll_NiPointer(object);
     NiFree_NiMemoryDefines(object->m_ppkHashTable);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -562,7 +516,7 @@ void* DeleteNiTPointerMapCharConstNiPointerNiSequence(void* object, uint32_t fla
     NiTMapBase_RemoveAll_NiPointer(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -577,7 +531,7 @@ void* NiTStringPointerMap_NiPointer_NiSequence_scalar_deleting_dtor(void* apArg1
     NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -592,7 +546,7 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTPointerMap(void* apArg1, int 
     NiTStringTemplateMap_dtor_NiPointer(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -606,7 +560,7 @@ void NiTimeController_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiKeyframeManager_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

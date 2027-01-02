@@ -3,6 +3,9 @@
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -11,6 +14,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include <atomic>
 #include <stdlib.h>
@@ -34,6 +38,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "NiPointer.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1405fabe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestTarget_lambda_3917b636_operator_call {
@@ -1313,26 +1319,14 @@ uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
 }   // namespace ns_TESQuestTarget_REF_DATA_dtor
 
 // @f4 0x1405fc9d0  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_QuestPathingRequest(RefObject* other);
+struct QuestPathingRequest : public BSIntrusiveRefCounted
+{
+    virtual ~QuestPathingRequest();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_QuestPathingRequest(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount>::operator=(QuestPathingRequest*);
+
 
 // @f4 0x1405fca90  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_call {
@@ -1366,7 +1360,7 @@ unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_ca
 	}
 	}
 	TeleportPath_dtor(apThing);
-	MemoryManager::Instance().Deallocate(apThing, false);
+	operator delete(apThing);
 	}
 	return BSContainer::Continue;
 }
@@ -1405,7 +1399,7 @@ void* TESQuestTarget_REF_DATA_scalar_deleting_dtor(REF_DATA* apArg1, int apArg2)
     TeleportPath_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

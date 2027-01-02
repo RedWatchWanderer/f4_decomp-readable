@@ -20,7 +20,7 @@
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/NiColor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleManager.h"
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
@@ -137,12 +137,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -373,9 +368,6 @@ extern void SendHUDMessage_PopHudMode(HUDModeType const &arHUDMode);
 extern unsigned BSInputEnableLayer_DecRef(BSInputEnableLayer *self);
 class BSInputEnableLayer {
 public:
-  static void operator delete(void *ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
-  }
 };
 struct InputLayerPtr {
   BSInputEnableLayer *ptr;
@@ -878,7 +870,6 @@ struct SleepWaitRequest {
     bool Sleeping;
 
     SleepWaitRequest(const BSPointerHandle<TESObjectREFR>& ref, bool sleep) : hFurnitureRef(ref), Sleeping(sleep) {}
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 static_assert(sizeof(SleepWaitRequest) == 8, "Sleep/wait message payload layout");
 

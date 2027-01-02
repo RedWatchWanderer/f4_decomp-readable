@@ -23,6 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/TESObjectCELL.h"
 #include "types/CameraCollisionRig.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1412565e0  game/ai/camera/VATSCameraState.cpp:57
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -439,8 +440,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
                         casterOrigin += actorUp * fHeight;
                 } else {
                     const float fMinHeight = fCameraCasterMinTargetHeight_G.uValue.f + pcamRef->GetPosition().z;
-                    if (fMinHeight > casterOrigin.z)
-                        casterOrigin.z = fMinHeight;
+                    casterOrigin.z = BSMAX(fMinHeight, casterOrigin.z);
                 }
                 if (ptargetActor)
                     uicollisionGroup = ptargetActor->GetCollisionFilter().QSystemGroup();

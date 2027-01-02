@@ -192,10 +192,6 @@ template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
     class Writer;
-    class Writer : public hkBlockStreamBase::Writer
-    {
-    public:
-    };
 };
 namespace hkBlockStreamBase {
     class Range
@@ -233,39 +229,7 @@ class hknpInplaceTriangleShape
 public:
     unsigned char m_buffer[240];   // 0x0
 };
-class hknpSimulationThreadContext
-{
-public:
-    hkPadSpu<hknpWorld *> m_world;   // 0x0
-    hkPadSpu<hknpBodyQuality const *> m_qualities;   // 0x8
-    hkPadSpu<unsigned int> m_numQualities;   // 0x10
-    hkPadSpu<hknpMaterial const *> m_materials;   // 0x18
-    hkPadSpu<unsigned int> m_numMaterials;   // 0x20
-    hkPadSpu<hknpMotionProperties const *> m_motionProperties;   // 0x28
-    hkPadSpu<hknpModifierManager *> m_modifierManager;   // 0x30
-    hkPadSpu<hknpShapeTagCodec const *> m_shapeTagCodec;   // 0x38
-    hknpContactSolverType::Enum m_contactSolverType;   // 0x40
-    unsigned char pad_0044[0xc];
-    hknpInplaceTriangleShape m_triangleShapePrototype0;   // 0x50
-    hknpInplaceTriangleShape m_triangleShapePrototype1;   // 0x140
-    hkPadSpu<hknpTriangleShape *> m_triangleShapePrototypes[2];   // 0x230
-    hkPadSpu<hknpDeactivationThreadData *> m_deactivationData;   // 0x240
-    hkPadSpu<hknpSolverStepInfo *> m_solverStepInfo;   // 0x248
-    hkPadSpu<hknpDeactivationStepInfo *> m_deactivationStepInfo;   // 0x250
-    hkPadSpu<hknpGrid<hknpIdxRange> *> m_cellIdxToGlobalSolverId;   // 0x258
-    hkPadSpu<hknpSpaceSplitterData *> m_spaceSplitterData;   // 0x260
-    hkPadSpu<bool> m_useHeapMemoryForJacobians;   // 0x268
-    hkPadSpu<hkThreadLocalBlockStreamAllocator *> m_tempAllocator;   // 0x270
-    hkPadSpu<hkThreadLocalBlockStreamAllocator *> m_heapAllocator;   // 0x278
-    hkPadSpu<hkThreadLocalBlockStreamAllocator *> m_jacobianAllocator;   // 0x280
-    hknpCsContactJacInjector* m_jacInjectors[3];   // 0x288
-    hkBlockStream<hkCommand> m_commandBlockStream;   // 0x2a0
-    hkPadSpu<hkBlockStreamCommandWriter *> m_commandWriter;   // 0x3a0
-    hkPadSpu<hknpCommandGrid *> m_commandGrid;   // 0x3a8
-    hkBlockStreamBase::LinkedRange m_currentGridEntryRange;   // 0x3b0
-    int m_currentGridEntryDebug;   // 0x3d0
-    unsigned char pad_03d4[0xc];
-};
+class hknpSimulationThreadContext;
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -685,57 +649,7 @@ public:
     unsigned __int64 m_userData;   // 0x40
     hkBool m_isShared;   // 0x48
 };
-class hknpMotionProperties
-{
-public:
-    enum FlagsEnum {};   // enumerators are not in the PDB facts
-    unsigned int m_isExclusive;   // 0x0
-    hkFlags<hknpMotionProperties::FlagsEnum,unsigned int> m_flags;   // 0x4
-    float m_gravityFactor;   // 0x8
-    float m_timeFactor;   // 0xc
-    float m_maxLinearSpeed;   // 0x10
-    float m_maxAngularSpeed;   // 0x14
-    float m_linearDamping;   // 0x18
-    float m_angularDamping;   // 0x1c
-    float m_solverStabilizationSpeedThreshold;   // 0x20
-    float m_solverStabilizationSpeedReduction;   // 0x24
-    float m_maxDistSqrd;   // 0x28
-    float m_maxRotSqrd;   // 0x2c
-    float m_invBlockSize;   // 0x30
-    short m_pathingUpperThreshold;   // 0x34
-    short m_pathingLowerThreshold;   // 0x36
-    unsigned char m_numDeactivationFrequencyPasses;   // 0x38
-    unsigned char m_deactivationVelocityScaleSquare;   // 0x39
-    unsigned char m_minimumPathingVelocityScaleSquare;   // 0x3a
-    unsigned char m_spikingVelocityScaleThresholdSquared;   // 0x3b
-    unsigned char m_minimumSpikingVelocityScaleSquared;   // 0x3c
-};
-class hknpModifierManager
-{
-public:
-    struct ModifierEntries;
-    struct ModifierEntry;
-    struct ModifierEntry
-    {
-        hknpCollisionFlags m_enablingFlags;   // 0x0
-        hknpModifier* m_modifier;   // 0x8
-    };
-    struct ModifierEntries
-    {
-        int m_allEnablingFlags;   // 0x0
-        int m_numModifiers;   // 0x4
-        hknpModifierManager::ModifierEntry m_entries[8];   // 0x8
-    };
-    hknpModifierManager::ModifierEntries m_modifiersPerFunction[10];   // 0x0
-    hknpWeldingModifier* m_neighborWeldingModifier;   // 0x550
-    hknpWeldingModifier* m_motionWeldingModifier;   // 0x558
-    hknpWeldingModifier* m_triangleWeldingModifier;   // 0x560
-    hknpConstraintSolver* m_constraintSolvers[8];   // 0x568
-    hknpCollisionDetector* m_collisionDetectors[8];   // 0x5a8
-    hkRefPtr<hknpCollisionFilter> m_collisionFilter;   // 0x5e8
-    hknpCollisionFlags m_globalBodyFlags;   // 0x5f0
-    unsigned char m_globalBodyFlagCounts[32];   // 0x5f4
-};
+class hknpModifierManager;
 class hknpShapeTagCodec : public hkReferencedObject
 {
 public:

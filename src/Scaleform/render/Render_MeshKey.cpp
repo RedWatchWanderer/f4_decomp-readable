@@ -164,7 +164,7 @@ struct MeshKeySet
     uint8_t pad8[0x10];
     void* pManager; // +0x18
     void* pDelegate; // +0x20
-    unsigned char m28; // +0x28
+    unsigned char Meshes; // +0x28
 };
 
 struct Object2
@@ -185,8 +185,8 @@ void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* manager, void* 
     }
     (&apArg1->pManager)[0] = manager;
     apArg1->pDelegate = provider;
-    Object2* sub = (Object2*)&apArg1->m28;
-    sub->m0 = &apArg1->m28;
+    Object2* sub = (Object2*)&apArg1->Meshes;
+    sub->m0 = &apArg1->Meshes;
     sub->m8 = sub;
     return apArg1;
 }
@@ -673,7 +673,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -786,9 +786,7 @@ class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -1946,12 +1944,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2149,9 +2142,7 @@ class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -2325,9 +2316,6 @@ private:
 };
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -2386,22 +2374,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2464,9 +2437,7 @@ class MeshKeySetHandle
     AtomicPtr<MeshKeyManager> pManager;
     MeshKeySet* pKeySet;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -2525,12 +2496,12 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(Scaleform::Render::MeshKeySet* self)
 {
-    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pDelegate);
-    if (value1 == 0) {
+    const uint64_t delegate = reinterpret_cast<const uint64_t&>(self->pDelegate);
+    if (delegate == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(value1 + 0x20) = 0;
-    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0));
+    *reinterpret_cast<uint64_t*>(delegate + 0x20) = 0;
+    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(delegate + 0x18)->exchange(static_cast<uint64_t>(0));
     if (atomicValue3 == 0) {
         reinterpret_cast<uint64_t&>(self->pDelegate) = 0;
         return;

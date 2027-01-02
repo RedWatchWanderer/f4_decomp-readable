@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <new>
@@ -905,7 +906,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern __declspec(thread) unsigned etMemContextS;
 
 static inline void freeGrassMemory(void *object) {
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 
 template <class T>

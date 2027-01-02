@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicTrackFormWrapper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -199,32 +199,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class BSIMusicTrack
 {
@@ -932,7 +906,7 @@ BGSMusicTrackFormWrapperFormFactory* BGSMusicTrackFormWrapperFormFactory_Deletin
     IFormFactory_UnregisterFormFactory(0x78);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -967,7 +941,7 @@ MusicTrackFactory* MusicTrackFactory::ConcreteObjectFormFactory_scalar_deleting_
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -997,7 +971,7 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_dtor(BGSMusicTrackForm
     self->vtable20 = &BSIMusicTrack_vftable;
     TESForm_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

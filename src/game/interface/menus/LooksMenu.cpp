@@ -7,7 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -221,14 +221,14 @@ void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
     if (pChargen0)
     {
         BGSChargenUtils_dtor(pChargen0);
-        MemoryManager::Instance().Deallocate(pChargen0, false);
+        operator delete(pChargen0);
     }
 
     void *pChargen1 = LooksMenuUtils_pChargenUtils[1];
     if (pChargen1)
     {
         BGSChargenUtils_dtor(pChargen1);
-        MemoryManager::Instance().Deallocate(pChargen1, false);
+        operator delete(pChargen1);
     }
 
     LooksMenuUtils_pChargenUtils[1] = LooksMenuUtils_pChargenUtils[0] = nullptr;
@@ -1196,10 +1196,10 @@ public:
 
 struct LambdaCtx
 {
-    void*              f0;      // +0x00
-    Scaleform::GFx::Value* f8;  // +0x08
-    Scaleform::GFx::Value* f10; // +0x10
-    Scaleform::GFx::Value* f18; // +0x18
+    void*              __this;      // +0x00
+    Scaleform::GFx::Value* newItemObj;  // +0x08
+    Scaleform::GFx::Value* tempVal; // +0x10
+    Scaleform::GFx::Value* rfeatureList; // +0x18
 };
 
 extern "C" void Scaleform_GFx_Movie_CreateObject(void*, void*, unsigned int, unsigned int, unsigned int);
@@ -1218,9 +1218,9 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
 {
     LambdaCtx* const ctx = (LambdaCtx*)this;
 
-    Scaleform_GFx_Movie_CreateObject(*(void**)((char*)ctx->f0 + 0x40), ctx->f8, 0, 0, 0);
+    Scaleform_GFx_Movie_CreateObject(*(void**)((char*)ctx->__this + 0x40), ctx->newItemObj, 0, 0, 0);
 
-    Scaleform::GFx::Value* textVal = ctx->f10;
+    Scaleform::GFx::Value* textVal = ctx->tempVal;
     unsigned int tf = textVal->Type;
     if (((tf >> 6) & 1) ? true : false)
     {
@@ -1231,10 +1231,10 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
     textVal->mValue.ptr = (void*)apText;
 
     {
-        Scaleform::GFx::Value* target = ctx->f8;
+        Scaleform::GFx::Value* target = ctx->newItemObj;
         unsigned int af = target->Type;
         bool isDisplayObj = ((af & 0x8f) == 0xa);
-        target->pObjectInterface->SetMember(target->mValue.ptr, "text", *ctx->f10, isDisplayObj);
+        target->pObjectInterface->SetMember(target->mValue.ptr, "text", *ctx->tempVal, isDisplayObj);
     }
 
     {
@@ -1243,7 +1243,7 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
         boolVal.Type = 2;
         boolVal.mValue.uc = aApplied;
 
-        Scaleform::GFx::Value* target = ctx->f8;
+        Scaleform::GFx::Value* target = ctx->newItemObj;
         unsigned int af = target->Type;
         bool isDisplayObj = ((af & 0x8f) == 0xa);
         target->pObjectInterface->SetMember(target->mValue.ptr, "applied", boolVal, isDisplayObj);
@@ -1255,8 +1255,8 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
         }
     }
 
-    Scaleform::GFx::Value* arr = ctx->f18;
-    return arr->pObjectInterface->PushBack(arr->mValue.ptr, *ctx->f8);
+    Scaleform::GFx::Value* arr = ctx->rfeatureList;
+    return arr->pObjectInterface->PushBack(arr->mValue.ptr, *ctx->newItemObj);
 }
 }   // namespace ns_LooksMenu_lambda_67582782_operator_call
 
@@ -1951,7 +1951,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_46(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_46
@@ -2015,7 +2015,7 @@ struct IDEvent
     InputEvent* pNext; // +0x18
     unsigned int uiTimeCode; // +0x20
     int eHandled; // +0x24
-    unsigned char m28; // +0x28
+    unsigned char strUserEvent; // +0x28
     uint8_t pad29[0x7];
     unsigned int iIDCode; // +0x30
     unsigned char bDisabled; // +0x34
@@ -2044,7 +2044,7 @@ IDEvent* IDEvent_ctor(IDEvent* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_ctor_2(&apArg1->m28, BSFixedString_QEmptyString_empty);
+    BSFixedString_ctor_2(&apArg1->strUserEvent, BSFixedString_QEmptyString_empty);
     apArg1->iIDCode = 0xffffffff;
     apArg1->bDisabled = 0;
     return apArg1;
@@ -2127,7 +2127,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ChargenCharacterUpdateEvent>* object
 {
     object->BSTEventSink<ChargenCharacterUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2136,7 +2136,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ChargenCharacterUpdateEvent>* object
 // @f4 0x140b44590
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType(void** self, uint32_t flags) {
@@ -2156,7 +2156,7 @@ void* BGSChargenUtils_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSChargenUtils_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2169,11 +2169,6 @@ class InputEvent
 {
 public:
     virtual ~InputEvent() {}
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     char pad08[0x28 - 0x8];
 };
@@ -2229,7 +2224,7 @@ void* ScalarDeletingDestructor(LooksMenuUtils::ChangePresetConfirmCallback* obje
 {
     object->LooksMenuUtils::ChangePresetConfirmCallback::~ChangePresetConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2257,7 +2252,7 @@ void* ScalarDeletingDestructor(LooksMenuUtils::ExitConfirmCallback* object, unsi
 {
     object->LooksMenuUtils::ExitConfirmCallback::~ExitConfirmCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2273,7 +2268,7 @@ extern "C" InputEvent* IDEvent_scalar_deleting_dtor(InputEvent* self, uint32_t f
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2293,7 +2288,7 @@ void* ScalarDeletingDestructor(InputEvent* object, unsigned int flags)
 {
     object->InputEvent::~InputEvent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2319,7 +2314,7 @@ void* ScalarDeletingDestructor(LooksInputRepeatHandler* object, unsigned int fla
 {
     object->LooksInputRepeatHandler::~LooksInputRepeatHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2365,7 +2360,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 16;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType
 

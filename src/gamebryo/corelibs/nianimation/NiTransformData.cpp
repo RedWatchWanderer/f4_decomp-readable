@@ -9,7 +9,7 @@
 #include "types/NiRotKey.h"
 #include "types/NiPosKey.h"
 #include "types/NiFloatKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c2ee00  gamebryo/corelibs/nianimation/NiTransformData.cpp:293
 namespace ns_NiTransformData_LoadBinary {
@@ -792,7 +792,7 @@ void* NiTransformData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTransformData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

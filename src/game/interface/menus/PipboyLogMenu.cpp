@@ -4,7 +4,7 @@
 #include "NiObject.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -330,7 +330,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PipboyValueChangedEvent>* object, un
 {
     object->BSTEventSink<PipboyValueChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -367,7 +367,7 @@ void* ScalarDeletingDestructor(PipboyLogMenu* object, unsigned int flags)
 {
     object->PipboyLogMenu::~PipboyLogMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

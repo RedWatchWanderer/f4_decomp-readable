@@ -22,6 +22,7 @@
 #include "fields/BSMultiStreamInstanceTriShape.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
@@ -555,7 +556,7 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue()
                 IRendererResourceManager_pInstance->DecRefVertexBuffer(pGroup->pVertexStream);
                 pGroup->__vftable = NiRefObject_vftable;
                 _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
-                MemoryManager::Instance().Deallocate(pGroup, false);
+                operator delete(pGroup);
                 iSize = BSMultiStreamInstanceTriShape_GroupAttachQueue_iSize;
             }
 
@@ -929,7 +930,7 @@ void* BSMultiStreamInstanceTriShape_InstanceGroup_scalar_deleting_dtor(InstanceG
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

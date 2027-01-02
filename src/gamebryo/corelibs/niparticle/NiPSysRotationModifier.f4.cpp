@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c78420  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
 namespace ns_NiPSysRotationModifier_CreateObject {
@@ -48,7 +48,7 @@ struct AllocationTagScope {
 // Allocates and constructs a particle-system rotation modifier under allocation tag 0x3e.
 NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     AllocationTagScope tag(0x3e);
-    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager::Instance().Allocate(0x50, 0, false));
+    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(operator new(0x50));
     if (pkObject) {
         NiPSysModifier_ctor(pkObject);
         pkObject->vtable = &NiPSysRotationModifier_vftable;

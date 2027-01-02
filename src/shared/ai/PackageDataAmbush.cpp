@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/TESPackageData.h"
 #include "TESForm.h"
@@ -55,7 +55,7 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
         void* value8 = 0;
         if (pcopy->pAmbushLocation != 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+            void* memory = operator new(0 + 0x20);
             void* value6 = 0;
             if (memory != 0)
             {
@@ -206,7 +206,7 @@ void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer
     if (!bhasLocation)
         return;
 
-    void* object = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* object = operator new(0x20);
     if (object)
         object = PackageLocation_ctor(object);
 
@@ -221,7 +221,7 @@ namespace ns_TESAmbushPackageData_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -259,7 +259,7 @@ namespace ns_TESPackageData_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Base of package data blocks.

@@ -10,7 +10,7 @@
 #include "shared/PapyrusVariable.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b11e0  game/script/bindings/BGSBGSMusicTypeBindings.cpp:25
 namespace ns_GameScript_mem_MusicType_Add {
@@ -101,7 +101,7 @@ void* BSScript_NativeFunction0_BGSMusicType_void_scalar_deleting_dtor(void* apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

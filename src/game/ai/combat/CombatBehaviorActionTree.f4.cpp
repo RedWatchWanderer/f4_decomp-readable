@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
@@ -365,7 +366,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_COMBAT_WEAPON_TYPE(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {
@@ -460,7 +461,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_COMBAT_WEAPON_TYPE(const char* apName, const WeaponTypeConstantExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	WeaponTypeConstantValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(WeaponTypeConstantValueNode), 0, false)) WeaponTypeConstantValueNode(apNode, *arValue);
+	WeaponTypeConstantValueNode* node = new (operator new(sizeof(WeaponTypeConstantValueNode))) WeaponTypeConstantValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
@@ -806,8 +807,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

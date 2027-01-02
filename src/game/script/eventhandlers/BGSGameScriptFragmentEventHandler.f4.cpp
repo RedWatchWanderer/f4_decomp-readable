@@ -23,6 +23,7 @@
 #include "enums/TESSceneEvent_SceneEventType.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141307f50  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:262
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
@@ -1330,8 +1331,7 @@ namespace BSScript {
         void Cleanup();
     };
 
-    class IVirtualMachine : public BSIntrusiveRefCounted {
-    };
+    class IVirtualMachine;
 }
 
 class TESFileArray;
@@ -1540,7 +1540,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -1668,7 +1668,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

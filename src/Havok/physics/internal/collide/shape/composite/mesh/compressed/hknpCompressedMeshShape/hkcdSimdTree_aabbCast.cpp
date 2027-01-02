@@ -1258,12 +1258,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape
 		return convexShape;
 	}
 
-	// src: PDB 1.10.155 (struct and members)
-	struct KeyMask : public hknpShapeKeyMask
-	{
-		const hknpCompressedMeshShape* m_shape;
-		hkArray<hkUint32, hkContainerHeapAllocator> m_filter;
-	};
+	struct KeyMask;
 
 	// src: PDB 1.10.155 (struct and members)
 	struct BaseUnaryQuery : public hknpCompressedMeshShapeTree::BaseUnaryQuery

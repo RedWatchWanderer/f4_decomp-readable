@@ -853,9 +853,7 @@ ShaderVariant* BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros(const Sha
 
 // @f4 0x142803970  bsshader/shaders/bsimagespaceshadervls.h:71
 namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros {
-struct BSImagespaceShaderVLSSliceCoord {
-    char m_pad[1];
-};
+class BSImagespaceShaderVLSSliceCoord;
 void* BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceCoord* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros
 

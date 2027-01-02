@@ -9,7 +9,7 @@
 #include "shared/BSSystemFile.h"
 #include "types/NiFile.h"
 #include "layout/NiFile.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b3e8f0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:143
 namespace ns_NiFile_dtor {
@@ -23,7 +23,7 @@ struct NiFile {
     void* vtable;
     uint8_t unk08[0x28];
     void* m_pBuffer;
-    uint8_t unk38[0x14];
+    uint8_t m_kSystemFile[0x14];
     uint8_t m_bGood;
 };
 
@@ -34,7 +34,7 @@ extern "C" void NiFile_dtor(NiFile* self)
         NiFile_Flush(self);
     }
     NiFree_NiMemoryDefines(self->m_pBuffer);
-    BSSystemFile_dtor(&self->unk38);
+    BSSystemFile_dtor(&self->m_kSystemFile);
     NiBinaryStream_dtor(self);
 }
 }   // namespace ns_NiFile_dtor
@@ -404,7 +404,7 @@ NiFile* NiFile_scalar_deleting_dtor(NiFile* apArg1, int apArg2)
     NiBinaryStream_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

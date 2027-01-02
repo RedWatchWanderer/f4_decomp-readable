@@ -134,33 +134,6 @@ public:
     BSTSmallArray<uint16_t, 4> usStackIndexA;        // +08
 };
 
-// The entries of one inventory as a menu lists them.  src: PC_PDB_2019 (class name); layout src: reasoned (the
-// entries at +60, a flag at +78)
-class InventoryUserUIInterface {
-public:
-    // Visits each entry while the functor goes on and the list has not changed.  src: reasoned
-    template <class F>
-    void ForEachEntry(const F& functor) const
-    {
-        InventoryUserUIInterfaceEntry* it = entryCount == 0 ? 0 : entries;
-        InventoryUserUIInterfaceEntry* last = entryCount == 0 ? 0 : entries + entryCount;
-        for (; it != last && !listChanged; ++it) {
-            if (functor(*it) == BSContainer::Stop) {
-                break;
-            }
-        }
-    }
-
-    uint8_t pad00[0x60];
-    InventoryUserUIInterfaceEntry* entries;   // +60
-    uint32_t entryCapacity;
-    uint32_t pad6C;
-    uint32_t entryCount;                      // +70
-    uint32_t pad74;
-    bool listChanged;                         // +78
-    uint8_t pad79[7];
-};
-
 // An item in an inventory.  src: PC_PDB_2019 (class name)
 class BGSInventoryItem {
 public:

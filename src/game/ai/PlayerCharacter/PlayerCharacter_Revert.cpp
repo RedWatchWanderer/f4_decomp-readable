@@ -10,7 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "Actor.h"
 #include "AITimeStamp.h"
@@ -222,7 +222,7 @@ static __forceinline void ClearRevertListLinks(BSSimpleList<Item>& list,
         if (node)
         {
             removeItems(node, nullptr, nullptr);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list.m_pkNext = next;
     }
@@ -423,7 +423,7 @@ static __forceinline void ClearPlayerQuestTargetStorage(PlayerCharacter& player)
         if (pcurrQTA)
         {
             pcurrQTA->~QuestTargetArray();
-            MemoryManager::Instance().Deallocate(pcurrQTA, false);
+            operator delete(pcurrQTA);
         }
         ++it;
     }

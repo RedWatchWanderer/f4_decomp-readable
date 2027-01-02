@@ -211,12 +211,8 @@ template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 public:
 private:
-  struct PageType
-  {
-  };
-  struct NodeType
-  {
-  };
+  struct PageType;
+  struct NodeType;
 protected:
 public:
 private:
@@ -357,9 +353,7 @@ template<class C, int ItemsPerPage>
 class PagedItemBuffer
 {
 public:
-  struct Page
-  {
-  };
+  struct Page;
 private:
   Page*   pPages;
   Page*   pLast;
@@ -496,10 +490,7 @@ private:
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-class Cxform
-{
-public:
-};
+class Cxform;
 }}
 namespace Scaleform { namespace Render {
 namespace MatrixPoolImpl {
@@ -510,10 +501,7 @@ namespace MatrixPoolImpl {
 namespace Scaleform { namespace Render {
 class TextureManager;
 class HAL;
-class ThreadCommandQueue
-{
-public:
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 typedef Size<UInt32> ImageSize;

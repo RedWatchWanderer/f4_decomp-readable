@@ -880,30 +880,18 @@ CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatPa
 // @f4 0x140882d70  game/ai/combat/CombatBehaviorMovementRequest.cpp:263
 namespace ns_CombatMovementRequestFollowActor_Clear {
 // src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CombatPath {
-public:
-    virtual ~CombatPath();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CombatPath : public NiRefObject {};
 
 // src: PDB 1.10.155 (name). An object holding a counted reference at +0x18.
 struct CombatMovementRequestFollowActor {
     char unk00[0x18];
-    CombatPath* spPath;  // 18
+    NiPointer<CombatPath> spPath;  // 18
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x18 and releases it.
 void CombatMovementRequestFollowActor_Clear(CombatMovementRequestFollowActor* holder)
 {
-    CombatPath* held = holder->spPath;
-    if (held) {
-        holder->spPath = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spPath = 0;
 }
 }   // namespace ns_CombatMovementRequestFollowActor_Clear
 
@@ -2498,7 +2486,7 @@ extern "C" void* CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireReso
 struct CombatBehaviorTreeNodeObject2 {
     void* vtable;
     uint8_t unk08[0x20];
-    uint64_t unk28;
+    uint64_t Data1;
     uint32_t unk30;
 };
 
@@ -2506,7 +2494,7 @@ extern "C" CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2_ctor_Com
 {
     CombatBehaviorTreeNode_ctor(self);
     self->vtable = &CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireResource;
-    BSFixedString_ctor_2(&self->unk28, arData1);
+    BSFixedString_ctor_2(&self->Data1, arData1);
     self->unk30 = *arData2;
     return self;
 }
@@ -2958,10 +2946,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextMovementRequest(vo
 
 // @f4 0x140884bb0
 namespace ns_CombatBehaviorTreeNodeObject2_dtor_CombatBehaviorAcquireResource {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void CombatBehaviorTreeNode_dtor(Object* obj);
@@ -3211,21 +3196,14 @@ void CombatMovementRequestFollowActor_dtor(CombatMovementRequestFollowActor* hol
 }   // namespace ns_CombatMovementRequestFollowActor_dtor
 
 // @f4 0x140884e80  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatMovementRequest_operator_assign {
+// Only the counted base of the class matters here.
+class CombatMovementRequest : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatMovementRequest_operator_assign
+template NiPointer<ns_NiPointer_CombatMovementRequest_operator_assign::CombatMovementRequest>&
+    NiPointer<ns_NiPointer_CombatMovementRequest_operator_assign::CombatMovementRequest>::operator=(
+        const NiPointer<ns_NiPointer_CombatMovementRequest_operator_assign::CombatMovementRequest>&);
+
 
 // @f4 0x140884ef0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMovementRequestFollowActor {

@@ -353,13 +353,6 @@ namespace hkcdGsk {
 }
 struct hknpContactFrictionJacobian;
 struct hknpContactJacobianTypes;
-namespace hkcdGsk {
-	struct Cache
-	{
-		unsigned char m_vertexIds[4];
-		unsigned char m_dimAb;
-	};
-}
 struct hknpContactFrictionJacobian
 {
 	float m_frictionEffMass[3];

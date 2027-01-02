@@ -1,14 +1,10 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSDebris.h"
 
 
 // The engine's allocation front end (inlined into its callers).
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // src: PC_PDB_2019 (BGSModelMaterialSwap), 64 bytes
 class BGSModelMaterialSwap {

@@ -11,6 +11,7 @@
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiTransform.h"
 #include "BSFixedString.h"
@@ -39,6 +40,7 @@
 #include "types/BSPathingNode.h"
 #include "types/BSPathingFaceTarget.h"
 #include "types/IMovementSelectIdle.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142503e40  bspathfinding/MovementAgentPathFollowerStandard.cpp:3344
 namespace ns_CheckGoalReachedFunctor_IsEndReached {
@@ -433,9 +435,8 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
       float unusedTime = 0, maxlookAheadDistance = 0;
       MovementUtils_ComputeTimeAndDistanceToStop(currentSpeed, aMaxDecelerationC, &unusedTime, &maxlookAheadDistance);
       float movementRadius = follower->agent->methods->DoGetPathingRadius(follower->agent);
-      movementRadius = movementRadius > 10.f ? movementRadius : 10.f;
-      if (!(maxlookAheadDistance > movementRadius))
-        maxlookAheadDistance = movementRadius;
+      movementRadius = BSMAX(movementRadius, 10.f);
+      maxlookAheadDistance = BSMAX(maxlookAheadDistance, movementRadius);
       if (maxlookAheadDistance > aDistanceToGoalC)
         maxlookAheadDistance = aDistanceToGoalC;
       unsigned numSteps = static_cast<unsigned>(maxlookAheadDistance / movementRadius);
@@ -460,10 +461,10 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(Movemen
           startParameter = forwardParameter;
           if (aYawRotationSpeedC >= 0.f) {
             aYawRotationSpeedC -= rotationSpeedChangePerStep;
-            aYawRotationSpeedC = aYawRotationSpeedC > 0.f ? aYawRotationSpeedC : 0.f;
+            aYawRotationSpeedC = BSMAX(aYawRotationSpeedC, 0.f);
           } else {
             aYawRotationSpeedC += rotationSpeedChangePerStep;
-            aYawRotationSpeedC = aYawRotationSpeedC < 0.f ? aYawRotationSpeedC : 0.f;
+            aYawRotationSpeedC = BSMIN(aYawRotationSpeedC, 0.f);
           }
         }
       }
@@ -1486,7 +1487,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() throw() {
           fdistanceToGoal, fNextActionSpeed, correct, idleData, correction, required);
       if (picked) {
         void *storage =
-            MemoryManager::Instance().Allocate(sizeof(PathIdleData), 0, false);
+            operator new(sizeof(PathIdleData));
         PathIdleData *idle = storage ? ::new (storage) PathIdleData : 0;
         PathIdleData *previous = spStoredIdle;
         if (idle != previous) {

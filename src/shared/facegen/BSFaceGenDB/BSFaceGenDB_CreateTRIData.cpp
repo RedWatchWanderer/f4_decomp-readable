@@ -1,10 +1,9 @@
-#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "Setting.h"
 #include <string>
 #include <stdio.h>
 #include "types/FutBinaryFileC.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "GameOperatorNew.h"
 
 enum MEM_CONTEXT
@@ -24,7 +23,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
 
 namespace BSResource { class Stream; }
 struct BSTSmartPointerIntrusiveRefCount;
@@ -63,7 +61,7 @@ TRI::TriData* CreateTRIData(StreamPtr& arspStream, const char* apNameText,
     TRI::TriData* presult = 0;
     BSResourceFaceGenBinaryFile facegenFile(arID);
     if (facegenFile.openForRead(apNameText, arspStream)) {
-        void* memory = MemoryManager::Instance().Allocate(96, 0, false);
+        void* memory = operator new(96);
         presult = new (memory) TRI::TriData(facegenFile, apNameText, arArgs);
     }
     return presult;

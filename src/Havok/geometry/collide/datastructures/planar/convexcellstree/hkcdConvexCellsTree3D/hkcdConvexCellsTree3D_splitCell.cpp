@@ -296,20 +296,7 @@ public:
 	hkRefPtr<VertexStorage> m_vertices;
 };
 
-class hkcdPlanarSolid : public hkcdPlanarEntity
-{
-public:
-	struct Node {};
-	struct NodeIdDiscriminant {};
-	struct NodeStorage : public hkReferencedObject
-	{
-		hkArray<Node, hkContainerHeapAllocator> m_storage;
-		hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> m_firstFreeNodeId;
-	};
-	hkRefPtr<NodeStorage> m_nodes;
-	hkRefPtr<const hkcdPlanarGeometryPlanesCollection> m_planes;
-	hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> m_rootNodeId;
-};
+class hkcdPlanarSolid;
 
 template<> class hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkcdConvexCellsCollection::CellId, hkcdConvexCellsCollection> : public hkcdPlanarEntity
 {

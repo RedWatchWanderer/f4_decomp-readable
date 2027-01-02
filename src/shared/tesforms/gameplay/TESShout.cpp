@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
@@ -27,6 +27,7 @@
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1405583c0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -272,15 +273,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESFullName
 {
@@ -914,8 +906,8 @@ void TESShout::Rumble(VariationID aeVariation)
         break;
     }
 
-    fbigMotorFrequency = (fbigMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fbigMotorFrequency) ? fbigMotorFrequency : 0.0f);
-    fsmallMotorFrequency = (fsmallMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fsmallMotorFrequency) ? fsmallMotorFrequency : 0.0f);
+    BSClamp(fbigMotorFrequency, 0.0f, 1.0f);
+    BSClamp(fsmallMotorFrequency, 0.0f, 1.0f);
 
     if (fbigMotorFrequency > 0.0f && fbigMotorDuration > 0.0f)
         Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, fbigMotorFrequency, fbigMotorDuration);
@@ -1247,7 +1239,7 @@ TESShoutFormFactory* TESShoutFormFactory_DeletingDestructor(TESShoutFormFactory*
     IFormFactory_UnregisterFormFactory(0x7b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1271,7 +1263,7 @@ TESShoutFormFactory* ConcreteObjectFormFactory_TESShout_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x7b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1326,7 +1318,7 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -1352,7 +1344,7 @@ public:
 // Allocates and constructs a new TESShout.
 TESForm* TESShoutFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0xB0, 0, false);  // sizeof(TESShout)
+    void* memory = operator new(0xB0);  // sizeof(TESShout)
     if (memory) {
         return static_cast<TESShout*>(memory)->TESShout_ctor();
     }

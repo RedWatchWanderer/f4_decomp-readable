@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
@@ -326,7 +327,7 @@ void* ScalarDeletingDestructor(std::_System_error_category* object, unsigned int
 {
     object->std::_System_error_category::~_System_error_category();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
@@ -48,11 +48,7 @@ public:
 
 NiObject* NiExtraData::CreateObject() {
     AutoMemContext ctx(0x3c);
-    void* mem = MemoryManager::Instance().Allocate(sizeof(NiExtraData), 0, false);
-    if (mem) {
-        return new (mem) NiExtraData();
-    }
-    return nullptr;
+    return new NiExtraData();
 }
 }   // namespace ns_NiExtraData_CreateObject
 

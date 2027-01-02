@@ -770,6 +770,12 @@ void CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGameBu
 }   // namespace ns_CombatBehaviorAvoidThreatBase_LoadGame
 
 // @f4 0x1410e0ad0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:288
+struct CombatBehaviorAvoidThreatBase
+{
+    char pad0[0x8];
+    uint64_t spInterruptedPath; // +0x8
+};
+
 class DispatchInterface_44 {
 public:
 
@@ -778,25 +784,26 @@ public:
 
 void CombatBehaviorAvoidThreatBase_RestartInterruptedPath(uint64_t self, uint64_t arStartLocation, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    CombatBehaviorAvoidThreatBase* pCombatBehaviorAvoidThreatBase = reinterpret_cast<CombatBehaviorAvoidThreatBase*>(self);
+    const uint64_t interruptedPath = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
+    if (interruptedPath == 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value1 + 0x10) = *reinterpret_cast<const uint32_t*>(arStartLocation);
-    *reinterpret_cast<uint32_t*>(value1 + 0x14) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(value1 + 0x18) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x8);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint8_t*>(value8 + 0x3a) = (*reinterpret_cast<const uint8_t*>(value8 + 0x3a) | 2);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value10 == 0) {
+    *reinterpret_cast<uint32_t*>(interruptedPath + 0x10) = *reinterpret_cast<const uint32_t*>(arStartLocation);
+    *reinterpret_cast<uint32_t*>(interruptedPath + 0x14) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x4);
+    *reinterpret_cast<uint32_t*>(interruptedPath + 0x18) = *reinterpret_cast<const uint32_t*>(arStartLocation + 0x8);
+    const uint64_t interruptedPath2 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
+    *reinterpret_cast<uint8_t*>(interruptedPath2 + 0x3a) = (*reinterpret_cast<const uint8_t*>(interruptedPath2 + 0x3a) | 2);
+    const uint64_t interruptedPath3 = pCombatBehaviorAvoidThreatBase->spInterruptedPath;
+    if (interruptedPath3 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
-    const uint32_t atomicValue12 = reinterpret_cast<std::atomic<uint32_t>*>(value10 + 0x8)->fetch_sub(1) - 1;
+    pCombatBehaviorAvoidThreatBase->spInterruptedPath = 0;
+    const uint32_t atomicValue12 = reinterpret_cast<std::atomic<uint32_t>*>(interruptedPath3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue12 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_44*>(value10)->Invoke(1, self, arg4);
+    reinterpret_cast<DispatchInterface_44*>(interruptedPath3)->Invoke(1, self, arg4);
 }
 
 // @f4 0x1410e17a0  game/ai/combat/CombatBehaviorAvoidThreat.cpp:470
@@ -863,10 +870,10 @@ void CombatBehaviorDodgeThreat_SaveGame(uint64_t *self,uint64_t apSaveGameBuffer
 {
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, *self);
   {
-    int64_t value1 [2];
-    PathingStreamSaveGame_ctor((uint64_t)(value1), apSaveGameBuffer);
-    ((PathingStreamSaveGame *)value1)->DoWritePathingRequest((void *)(self + 1));
-    PathingStreamSaveGame_dtor((uint64_t)(value1));
+    int64_t stream [2];
+    PathingStreamSaveGame_ctor((uint64_t)(stream), apSaveGameBuffer);
+    ((PathingStreamSaveGame *)stream)->DoWritePathingRequest((void *)(self + 1));
+    PathingStreamSaveGame_dtor((uint64_t)(stream));
   }
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorDodgeThreat*>(self)->spAimController);
   AITimer_SaveGame((uint64_t)(self + 3), apSaveGameBuffer);
@@ -2132,9 +2139,6 @@ void* CombatBehaviorTree_AddValueNode_CombatBehaviorContextAvoidThreat(void* apT
 
 // @f4 0x1410e5620  game/ai/combat/CombatBehaviorTree.inl:86
 namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAvoidThreat {
-struct Allocator {
-    uint32_t state;
-};
 
 struct Node {
     void* vtable;
@@ -2369,11 +2373,11 @@ uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat(uint64_t);
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextAvoidThreat(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
+    const uint32_t memberSize = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
     const uint32_t size = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
+    CombatBehaviorStack_CheckBuffer(arg1, (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
+    arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
@@ -2410,24 +2414,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_uint(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2502,22 +2489,7 @@ public:
     uint32_t uiSize;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_SetFailed(bool failed);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Ascend();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return (stack.pBuffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
+class CombatBehaviorThread;
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -4955,9 +4927,7 @@ namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatCovere
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_5[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -6061,14 +6031,6 @@ void CombatSharedPathT_CombatPath_ctor_Actor(void* path, void* a, void* b) throw
 void CombatPathRequestFlight_ctor(void* request) throw();
 void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
 
-// src: RTTI (CombatPath)
-class __declspec(novtable) CombatPath {
-public:
-    virtual ~CombatPath();
-    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
-    char data[0x38];
-};
-
 // src: RTTI (CombatCoveredPath)
 class __declspec(novtable) CombatCoveredPath {
 public:
@@ -6518,10 +6480,7 @@ void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorContextAvoidThreat(void* 
 
 // @f4 0x1410e8c60
 namespace ns_CombatBehaviorTreeNodeObject1_dtor {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void CombatBehaviorTreeNode_dtor(Object* obj);
@@ -15958,7 +15917,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -16100,12 +16059,6 @@ public:
 
 protected:
     void SetupSearch();
-};
-
-class CombatPathingGoalPolicyWithdraw {
-public:
-    uint8_t unk00[8];
-    bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
 class CombatPathingGoalPolicyAvoidThreat {
@@ -16195,7 +16148,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -16337,12 +16290,6 @@ public:
 
 protected:
     void SetupSearch();
-};
-
-class CombatPathingGoalPolicyWithdraw {
-public:
-    uint8_t unk00[8];
-    bool GetGoalLocation(NiPoint3&) { return false; }
 };
 
 class CombatPathingGoalPolicyAvoidThreat {

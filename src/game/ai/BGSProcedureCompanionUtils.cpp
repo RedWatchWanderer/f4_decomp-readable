@@ -18,6 +18,7 @@
 #include "types/MovementControllerNPC.h"
 #include "Actor.h"
 #include "types/TESObjectCELL.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140837480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureCompanionUtils_lambda_3917b636_operator_call {
@@ -260,7 +261,7 @@ float CompanionWarpUtil::CalculatePathToStraightLineRatio(const Actor& aActor, c
     if (apDistanceToGoal) *apDistanceToGoal = distance;
     NiPoint3A subjectLocation(aActor.GetLocationOnActor());
     float straightLineDistToGoal = subjectLocation.Distance(aGoalPoint);
-    if (!(straightLineDistToGoal > 10.0f)) straightLineDistToGoal = 10.0f;
+    straightLineDistToGoal = BSMAX(straightLineDistToGoal, 10.0f);
     if (apDirectDistanceToGoal) *apDirectDistanceToGoal = straightLineDistToGoal;
     return distance > 0.0f ? distance / straightLineDistToGoal : 0.0f;
 }
@@ -467,7 +468,7 @@ void* MakeRearOffsetVector(NiPoint3A* ret, void* aWarpToTarget, float aDistanceB
     __m128 nz2 = _mm_cmpneq_ps(DirectX_g_XMInfinity, len);
     __m128 result = _mm_and_ps(_mm_and_ps(inv, nz1), nz2);
     _mm_store_ps(&ret->x, result);
-    float dist = aDistanceBehind > 4e+02f ? aDistanceBehind : 4e+02f;
+    float dist = BSMAX(aDistanceBehind, 4e+02f);
     dist = -dist;
     __m128 cur = _mm_load_ps(&ret->x);
     __m128 factor = _mm_set1_ps(dist);

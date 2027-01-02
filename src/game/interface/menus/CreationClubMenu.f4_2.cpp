@@ -3,6 +3,7 @@
 #include <functional>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/ScrapHeap.h"
@@ -175,7 +176,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
             pString = 0;
         }
     }
@@ -230,8 +231,6 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name and layout)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         virtual ~AsyncModRequest();
 
         uint64_t _ID;
@@ -573,8 +572,6 @@ public:
 class BSFile;
 class TESFile {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     // src: PC_PDB_2019 (bound names)
     TESFile(const char* path, const char* name, unsigned int flags, NiFile::OpenMode mode, TESFile* parent);
     void SetChecked(bool checked);
@@ -780,14 +777,6 @@ namespace CreationClub
         virtual ~CreationListRequest();
 
         BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;
-    };
-
-    struct CategorySearchRequest : public CreationListRequest
-    {
-        CategorySearchRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent);
-        virtual ~CategorySearchRequest();
-
-        unsigned int _QueriedCategory;
     };
 
     CreationListRequest::CreationListRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char* aAffectedContent)

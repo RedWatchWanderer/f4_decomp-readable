@@ -64,12 +64,10 @@ template<class T, class B = T> class List
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -201,9 +199,7 @@ class HashSetLH : public HashSet<C, HashF, AltHashF, AllocatorLH<C, SID>, Entry>
 };
 }
 namespace Scaleform {
-class AllocAddr
-{
-};
+class AllocAddr;
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -305,9 +301,6 @@ enum ImageStorage
 };
 class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
-{
-};
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
 struct ImageFillMode

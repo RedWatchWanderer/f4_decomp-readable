@@ -410,7 +410,7 @@ struct Functor {
 };
 
 void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
-    LocalBSTArray* pArray = (LocalBSTArray*)((char*)pThis + 0x140);
+    LocalBSTArray* pArray = (LocalBSTArray*)&((BSMasterParticleSystem*)pThis)->lEmitterObjList;
     uint32_t foundIdx = 0xFFFFFFFF;
     uint32_t size = pArray->m_o10;
     for (uint32_t i = 0; i < size; ++i) {
@@ -461,12 +461,12 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -487,16 +487,16 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
     if (sub->m0 != 0)
     {
         Object3* value8 = (Object3*)sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object3* cur = (Object3*)sub->m0;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -508,7 +508,7 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value10 = value8;
     }
 }

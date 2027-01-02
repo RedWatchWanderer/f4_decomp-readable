@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BaseFormComponent.h"
@@ -409,12 +410,7 @@ namespace ns_TESObjectWEAP_InstanceData_operator_assign {
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-static inline void HeapFree(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
+    return operator new(size);
 }
 
 class TESFileArray;
@@ -642,7 +638,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
     if (arData.unk98) {
         SetupBowData(arData.unk98);
     } else {
-        HeapFree(unk98);
+        operator delete(unk98);
         unk98 = 0;
     }
 
@@ -678,7 +674,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
             }
             BSTArrayBase_dtor(a);
             BSTArrayHeapAllocator_dtor(a);
-            HeapFree(a);
+            operator delete(a);
         }
         unka0 = 0;
     }
@@ -704,7 +700,7 @@ InstanceData& InstanceData::TESObjectWEAP_InstanceData_operator_assign(const Ins
             }
             BSTArrayBase_dtor(a);
             BSTArrayHeapAllocator_dtor(a);
-            HeapFree(a);
+            operator delete(a);
         }
         unka8 = 0;
     }
@@ -832,7 +828,7 @@ void BGSTypedFormValuePair_Clear(void*);
 void InstanceData::Clear()
 {
 	unsigned __int64 u982 = pRangedData;
-	MemoryManager::Instance().Deallocate((void*)u982, false);
+	operator delete((void*)u982);
 	pRangedData = 0;
 	DeleteKeywordData();
 	V8();
@@ -905,7 +901,7 @@ unsigned __int64 BGSKeywordForm_ctor(unsigned __int64);
 void TESObjectWEAP_InstanceData_CreateKeywordData(InstanceData* apThis)
 {
 	apThis->DeleteKeywordData();
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x20);
 	if (r2)
 	{
 	unsigned __int64 r3 = BGSKeywordForm_ctor(r2);
@@ -988,7 +984,7 @@ unsigned __int64 BGSBlockBashData_ctor(unsigned __int64);
 void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 {
 	apThis->DeleteBlockBashData();
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x18);
 	if (r2)
 	{
 	unsigned __int64 r3 = BGSBlockBashData_ctor(r2);
@@ -1001,9 +997,6 @@ void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 
 // @f4 0x140349430  shared/tesforms/objects/TESObjectWEAP.cpp:2774
 namespace ns_TESObjectWEAP_InstanceData_DeleteBlockBashData {
-struct BGSBlockBashData {
-    virtual ~BGSBlockBashData();
-};
 
 struct InstanceData {
     uint64_t unk00;
@@ -1049,7 +1042,7 @@ struct InstanceData {
 extern "C" void TESObjectWEAP_InstanceData_CreateEnchantmentArray(InstanceData* self)
 {
     reinterpret_cast<TBO_InstanceData*>(self)->DeleteEnchantmentArray();
-    void* mem = MemoryManager::Instance().Allocate(0x18, false, false);
+    void* mem = operator new(0x18);
     if (mem != nullptr) {
         BSTArrayHeapAllocator_ctor(mem);
         BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(mem) + 0x10);
@@ -1153,7 +1146,7 @@ namespace TESObjectWEAP {
 void TESObjectWEAP::InstanceData::CreateMaterialSwapArray()
 {
     DeleteMaterialSwapArray();
-    BSTArray<BGSMaterialSwap*>* array = (BSTArray<BGSMaterialSwap*>*)MemoryManager::Instance().Allocate(0x18, 0, false);
+    BSTArray<BGSMaterialSwap*>* array = (BSTArray<BGSMaterialSwap*>*)operator new(0x18);
     if (array)
     {
         BSTArrayHeapAllocator_ctor(array);
@@ -2267,7 +2260,7 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
     pEmbeddedWeaponMod = apCopy->pEmbeddedWeaponMod;
     if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         if (!p1stPersonModel) {
-            void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+            void* memory = operator new(0x40);
             p1stPersonModel = memory ? BGSModelMaterialSwap_ctor(memory) : nullptr;
         }
     } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
@@ -2426,7 +2419,7 @@ TBO_InstanceData* TESObjectWEAP::CreateInstanceData(TBO_InstanceData const* apCo
 {
     TESObjectWEAP_InstanceData* pretdata;
 
-    void* memory = MemoryManager::Instance().Allocate(0x138, 0, false);
+    void* memory = operator new(0x138);
     if (memory)
         pretdata = TESObjectWEAP_InstanceData_ctor((TESObjectWEAP_InstanceData*)memory);
     else
@@ -2791,10 +2784,6 @@ public:
         {
         }
 
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
         static void operator delete(void* block);
 
         BGSProjectile* pOverrideProjectile;   // +0x00
@@ -2958,7 +2947,7 @@ void TESObjectWEAP::Set1stPersonModel(BGSModelMaterialSwap* apModel)
     {
         if (p1stPersonModel == 0)
         {
-            void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+            void* memory = operator new(0x40);
             p1stPersonModel = memory ? (BGSModelMaterialSwap*)BGSModelMaterialSwap_ctor(memory) : 0;
         }
         p1stPersonModel->CopyComponent(apModel);
@@ -5632,10 +5621,6 @@ public:
     BGSZoomData() throw();
     BGSZoomData(const BGSZoomData& other) throw();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     uint8_t pad[0x40 - 0x18];
 };
 
@@ -6308,7 +6293,7 @@ void TESForm_SetTemporary(AimModel* model);
 inline void* AllocateAimModel()
 {
     const size_t aimModelSize = 0x60;
-    return MemoryManager::Instance().Allocate(aimModelSize, 0, false);
+    return operator new(aimModelSize);
 }
 
 struct WeaponAimData
@@ -6372,7 +6357,7 @@ TESObjectWEAP::RangedData* GetOrCreateRangedData(TESObjectWEAP::InstanceData& ar
 {
     TESObjectWEAP::RangedData* pret = arData.pRangedData;
     if (!pret) {
-        pret = static_cast<TESObjectWEAP::RangedData*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+        pret = static_cast<TESObjectWEAP::RangedData*>(operator new(0x30));
         if (pret) {
             pret->pOverrideProjectile = nullptr;
             pret->fFireSeconds = 0;
@@ -16775,7 +16760,7 @@ void SetRangedData_lambda_37800fb6_unsigned_int(SetRangedDataLambda const& arSet
     if (aSetValue != aDefaultValue && arData.pRangedData == 0)
     {
         ScopedMemoryContext context(0x62);
-        TESObjectWEAP_RangedData* ranged = (TESObjectWEAP_RangedData*)MemoryManager::Instance().Allocate(0x30, 0, false);
+        TESObjectWEAP_RangedData* ranged = (TESObjectWEAP_RangedData*)operator new(0x30);
         if (ranged)
         {
             ranged->pad00 = 0;
@@ -16842,11 +16827,6 @@ struct RangedData
     uint8_t cNumProjectiles;            // 0x2c
 };
 
-inline void* AllocateRangedData(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 struct TESObjectWEAP_InstanceData
 {
     char header[0x98];
@@ -16866,8 +16846,7 @@ void SetRangedData_lambda_74d39317_unsigned_char(const SetProjectileCount& arSet
     {
         AllocationContextScope scope;
         scope.Enter(0x62);
-        void* memory = AllocateRangedData(sizeof(RangedData));
-        arData.pRangedData = memory ? new (memory) RangedData : 0;
+        arData.pRangedData = new RangedData;
         scope.Leave();
     }
     if (arData.pRangedData)
@@ -16893,10 +16872,6 @@ struct MemoryContextGuard {
         etMemContextS = previous;
     }
 };
-
-inline void* AllocateGameMemory(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 class BGSProjectile;
 
@@ -16946,7 +16921,7 @@ void SetRangedData_lambda_9a19d451_BGSProjectile(const SetProjectileFunctor& arS
     if (aSetValue != aDefaultValue && !arData.pRangedData) {
         MemoryContextGuard guard;
         guard.Enter(0x62);
-        RangedData* mem = static_cast<RangedData*>(AllocateGameMemory(sizeof(RangedData)));
+        RangedData* mem = static_cast<RangedData*>(operator new(sizeof(RangedData)));
         if (mem) {
             mem->Init();
         } else {
@@ -16997,10 +16972,6 @@ public:
         {
         }
 
-        static void* operator new(size_t size)
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
         static void operator delete(void* block);
 
         BGSProjectile* pOverrideProjectile;   // +0x00
@@ -17902,7 +17873,7 @@ BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* BSTScatterTableEntry_unsig
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -17932,7 +17903,7 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteBoundObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<TESObjectWEAP, 43>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17963,7 +17934,7 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteFormFactory_TESObjectWEAP_43_sca
 {
     object->ConcreteFormFactory<TESObjectWEAP, 43>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -17994,7 +17965,7 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteObjectFormFactory_TESObjectWEAP_
 {
     object->ConcreteFormFactory<TESObjectWEAP, 43>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18033,11 +18004,6 @@ struct Ref
 
 struct Holder
 {
-    static void operator delete(void* p)
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
-
     void* NiPointer_Projectile_scalar_deleting_dtor(uint32_t flags);
 
     Ref ref;
@@ -18064,7 +18030,7 @@ void* DeleteTESObjectWEAPData(void* object, uint32_t flags) {
     TESObjectWEAP_InstanceData_Clear(object);
     TBO_InstanceData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18076,7 +18042,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_SubgraphIdentifier(void* apArg1, un
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -18094,7 +18060,7 @@ void* DeleteTESObjectWEAPInstanceData(void* object, uint32_t flags) {
     TESObjectWEAP_InstanceData_Clear(object);
     TBO_InstanceData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -18110,7 +18076,7 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectWEAP_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -1,6 +1,6 @@
 #define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdio.h>
 #include <string>
 #include <vector>
@@ -27,8 +27,6 @@ inline vector<char>::vector(const vector<char>& _Right)
         this->_Mylast = _Ucopy(_Right.begin(), _Right.end(), this->_Myfirst);
 }
 }
-
-
 
 // src: reasoned (values from the calls in the FutBinaryFileC open functions)
 enum FutErrorCodeE {

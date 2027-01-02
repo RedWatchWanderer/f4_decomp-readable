@@ -7903,21 +7903,7 @@ struct hkcdStaticMeshSection : public hkcdStaticTree::Tree<hkcdStaticTree::Dynam
 	__forceinline int getNumDataRuns() const { return m_dataRuns & 0xff; }
 };
 
-struct hknpCompressedMeshShapeTree
-{
-	hkArray<hkcdStaticTree::Codec3Axis4> m_nodes;
-	hkAabb m_domain;
-	int m_numPrimitiveKeys;
-	int m_bitsPerKey;
-	hkUint32 m_maxKeyValue;
-};
-
-struct hknpCollisionQueryType
-{
-	enum Enum { UNDEFINED, RAY_CAST, SHAPE_CAST, POINT_QUERY, GET_CLOSEST_POINTS, QUERY_AABB };
-};
-
-
+struct hknpCompressedMeshShapeTree;
 
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
@@ -7930,50 +7916,6 @@ class hknpCollisionQueryCollector;
 
 
 
-
-class hknpCollisionFilter : public hkReferencedObject
-{
-	public:
-
-		struct FilterInput
-		{
-			hknpQueryFilterData m_filterData;
-			hkPadSpu<const hknpBody*> m_body;
-			hkPadSpu<const hknpShape*> m_rootShape;
-			hkPadSpu<const hknpShape*> m_parentShape;
-			hkPadSpu<hknpShapeKey> m_shapeKey;
-			hkPadSpu<const hknpShape*> m_shape;
-		};
-
-		virtual int filterBodyPairs(void* pairs, int numPairs, void* world) const;
-		virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-			const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
-};
-
-class hknpShapeTagCodec : public hkReferencedObject
-{
-	public:
-
-		virtual void init();
-		virtual void decode(hkUint16 shapeTag, hknpCollisionQueryType::Enum queryType, const hknpBody* body,
-			const hknpShape* rootShape, const hknpShape* parentShape, hknpShapeKey shapeKey, const hknpShape* shape,
-			hknpQueryFilterData* filterDataInOut) const;
-};
-
-
-struct hknpCollisionQuery
-{
-	hkPadSpu<const hknpCollisionFilter*> m_filter;
-	hknpQueryFilterData m_filterData;
-	hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-struct hknpShapeCastQuery : public hknpCollisionQuery
-{
-	hkPadSpu<const hknpShape*> m_shape;
-	hkVector4f m_origin;
-	hkVector4f m_direction;
-};
 
 class hknpShape : public hkReferencedObject
 {
@@ -8124,17 +8066,6 @@ namespace hkcdTriangleUtil
 }
 
 
-class hknpCollisionQueryDispatcherBase
-{
-	public:
-
-		void castShape(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
-			const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
-			const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
-			const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
-			hknpCollisionQueryCollector* startPointCollector) const;
-};
-
 namespace hknpShapeUtil
 {
 	void calcScalingParameters(hknpShapeType::Enum shapeType, const hkcdVertex* __restrict vertices, int numVertices,
@@ -8165,11 +8096,6 @@ struct SharedCodec
 {
 	static __forceinline int fetchIndex(int i) { return i; }
 	static __forceinline void decode(const hkUint64& packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out) { hkcdSharedVertexCodec::decode(packed, params, out); }
-};
-struct Codec32
-{
-	static __forceinline int fetchIndex(hkUint32 i) { return int((i & ~hkUint32(1)) - (i & 1) + 1); }
-	static __forceinline void decode(const hkUint32& packed, const hkcdStaticMeshTreeBase::VertexDecoder& params, hkVector4f& out) { hkcdPackedVertexCodec::decode(packed, params.m_offset, params.m_scale, out); }
 };
 struct Codec16
 {

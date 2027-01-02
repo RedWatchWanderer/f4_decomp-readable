@@ -21,7 +21,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
 #include "NiPoint4.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -1870,41 +1870,14 @@ void NiPoint4Array::BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14026f680  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisRenderer {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisRenderer_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisRenderer : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisRenderer_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisRenderer_operator_assign::NVFlex::DebrisRenderer>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisRenderer_operator_assign::NVFlex::DebrisRenderer>::operator=(
+        ns_NiPointer_NVFlex_DebrisRenderer_operator_assign::NVFlex::DebrisRenderer*);
 
-struct RefCell42a {
-    NVFlex::DebrisRenderer* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, NVFlex::DebrisRenderer* apObject)
-{
-    NVFlex::DebrisRenderer* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x14026f6c0
 namespace ns_NVFlex_Simulation_Instance_operator_assign {
@@ -1942,12 +1915,12 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
     *reinterpret_cast<uint32_t*>(&arg1->translation.x) = *reinterpret_cast<uint32_t*>(&arg2->translation.x);
     *reinterpret_cast<uint32_t*>(&arg1->translation.y) = *reinterpret_cast<uint32_t*>(&arg2->translation.y);
     *reinterpret_cast<uint32_t*>(&arg1->translation.z) = *reinterpret_cast<uint32_t*>(&arg2->translation.z);
-    const uint32_t value561 = arg2->group;
-    arg1->group = value561;
-    const uint32_t value621 = arg2->particleOffset;
-    arg1->particleOffset = value621;
-    const uint32_t value681 = arg2->sleepCounter;
-    arg1->sleepCounter = value681;
+    const uint32_t group2 = arg2->group;
+    arg1->group = group2;
+    const uint32_t particleOffset2 = arg2->particleOffset;
+    arg1->particleOffset = particleOffset2;
+    const uint32_t sleepCounter2 = arg2->sleepCounter;
+    arg1->sleepCounter = sleepCounter2;
     *reinterpret_cast<uint32_t*>(&arg1->lifetime) = *reinterpret_cast<uint32_t*>(&arg2->lifetime);
     NiAVObject* oldNode = arg1->node.m_pObject;
     NiAVObject* value841 = arg2->node.m_pObject;
@@ -1979,7 +1952,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2008,7 +1981,7 @@ void* NVFlex_Simulation_Instance_scalar_deleting_dtor(Instance* object, unsigned
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

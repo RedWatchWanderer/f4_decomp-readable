@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
@@ -10,6 +12,7 @@
 #include "NiTransform.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
 #include <intrin.h>
@@ -34,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x141cff910  bsmain/BSCombinedTriShape.cpp:57
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -93,14 +97,14 @@ void BSCombinedTriShape::TextureArrayInfo::Initialize(unsigned int auiObjectCoun
             unsigned int* pOld = rDesc.TexIndicesA_pElements;
             if (pOld)
             {
-                MemoryManager::Instance().Deallocate(pOld, false);
+                ourFree(pOld);
                 rDesc.TexIndicesA_pElements = 0;
             }
             rDesc.TexIndicesA_uiNumElements = auiObjectCount;
             if (auiObjectCount > 0)
             {
                 uint64_t uiBytes = static_cast<uint64_t>(auiObjectCount) * sizeof(unsigned int);
-                rDesc.TexIndicesA_pElements = static_cast<unsigned int*>(MemoryManager::Instance().Allocate(uiBytes, 0, false));
+                rDesc.TexIndicesA_pElements = static_cast<unsigned int*>(ourMalloc(uiBytes));
             }
             else
             {
@@ -471,10 +475,6 @@ namespace BSTextureArray
     {
     public:
         StaticTexture(unsigned int auiWidth, unsigned int auiHeight, bool abFlag) throw();
-        static void* operator new(size_t aSize)
-        {
-            return MemoryManager::Instance().Allocate(aSize, 0, false);
-        }
         static void operator delete(void*) throw();
         virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
         virtual void SetData(void* apData, unsigned int auiSize);
@@ -646,12 +646,6 @@ struct NiBound
 extern "C" void NiBound_Update_BSGeometry(NiBound& self, const NiBound& local, const NiTransform& transform);
 extern "C" void NiBound_Merge(NiBound& self, const NiBound* other);
 
-struct NiAVObject
-{
-    uint8_t pad[0x70];
-    NiTransform m_kWorld;
-};
-
 struct WorldData
 {
     uint8_t pad[0xc0];
@@ -721,7 +715,7 @@ CombineObjectsMaterialHandle* BSCombinedTriShapeUtil_CreateLocalMaterialData(uin
 {
     uint64_t count = auiNumObjects;
     Record5C* records = static_cast<Record5C*>(
-        MemoryManager::Instance().Allocate(count * sizeof(Record5C) + sizeof(CombineObjectsMaterialHandle), 0x10, true));
+        ourMemalign(0x10, count * sizeof(Record5C) + sizeof(CombineObjectsMaterialHandle)));
     CombineObjectsMaterialHandle* presult = reinterpret_cast<CombineObjectsMaterialHandle*>(&records[count]);
     presult->uiRefCount = 1;
     presult->Data = records;
@@ -745,7 +739,7 @@ void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* apHandle)
         void* data = apHandle->Data;
         if (data)
         {
-            MemoryManager::Instance().Deallocate(data, true);
+            ourMemalignFree(data);
         }
     }
 }
@@ -1222,15 +1216,13 @@ BSCombinedTriShape::TextureFileNameArray::~TextureFileNameArray()
     while (--count >= 0) {
         (--end)->~BSFixedString();
     }
-    MemoryManager::Instance().Deallocate(allocation, false);
+    operator delete[](allocation);
 }
 }   // namespace ns_BSCombinedTriShape_TextureFileNameArray_dtor
 
 // @f4 0x141d01960  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape {
-struct BSCombinedTriShape_TextureFileNameArray {
-    uint32_t uiRefCount;
-};
+struct BSCombinedTriShape_TextureFileNameArray : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray {
     BSCombinedTriShape_TextureFileNameArray* pPtr;
@@ -1244,9 +1236,7 @@ BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray* BSTSmartPointer_operato
     BSCombinedTriShape_TextureFileNameArray* incoming = aRhs->pPtr;
     BSCombinedTriShape_TextureFileNameArray* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSCombinedTriShape_TextureFileNameArray>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSCombinedTriShape_TextureFileNameArray_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);
@@ -1284,58 +1274,24 @@ void** BSTSmartPointer_operator_assign_BSCombinedTriShape_2(void** self, long* r
 }
 
 // @f4 0x141d01a50  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSTextureArray { class StaticTexture : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign
+template NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign::BSTextureArray::StaticTexture>&
+    NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign::BSTextureArray::StaticTexture>::operator=(
+        const NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign::BSTextureArray::StaticTexture>&);
+
 
 // @f4 0x141d01a90  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSTextureArray_StaticTexture {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSTextureArray_StaticTexture* NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2(NiPointer_BSTextureArray_StaticTexture* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+namespace BSTextureArray { class StaticTexture : public NiRefObject {}; }
 }   // namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2
+template NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2::BSTextureArray::StaticTexture>&
+    NiPointer<ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2::BSTextureArray::StaticTexture>::operator=(
+        ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriShape_2::BSTextureArray::StaticTexture*);
+
 
 // @f4 0x141d01ad0
 namespace vector_record {
@@ -1504,7 +1460,7 @@ void* BSCombinedTriShape_TextureFileNameArray_scalar_deleting_dtor(void* apArg1,
     BSCombinedTriShape_TextureFileNameArray_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1556,7 +1512,7 @@ void BSStaticArray_unsigned_int_AllocateElements(BSStaticArray_unsigned_int* own
     if (count != 0)
     {
         uint64_t uisize = (uint64_t)count << 2;
-        owner->pElements = MemoryManager::Instance().Allocate(uisize, 0, false);
+        owner->pElements = ourMalloc(uisize);
     }
     else
     {
@@ -1632,7 +1588,7 @@ void BSStaticArray_unsigned_int_DeallocateElements(layout::BSStaticArray_unsigne
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -1732,7 +1688,7 @@ void ReleaseReferencedResourceStorage(TextureFileNameArray* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSCombinedTriShape_TextureFileNameArray_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BSCombinedTriShape
@@ -1764,7 +1720,7 @@ void BSStaticArray_unsigned_int_SetSize(BSStaticArray_unsigned_int* apThis, unsi
 	unsigned __int64 oldElements = apThis->pElements;
 	if (oldElements)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldElements, false);
+	ourFree((void*)oldElements);
 	apThis->pElements = 0;
 	}
 	apThis->uiNumElements = aiNumElements;

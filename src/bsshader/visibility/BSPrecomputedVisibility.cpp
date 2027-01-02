@@ -1,8 +1,11 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -45,6 +48,8 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Umbra { class Tome; }
@@ -512,7 +517,6 @@ class MultiCellVisibilityData {
 public:
     class TomeCollectionBuildTask : public IOTask {
     public:
-        static void* operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
         static void operator delete(void*) throw() {}
         TomeCollectionBuildTask() throw() : IOTask(IO_TASK_PRIORITY_3, false) {}
         virtual ~TomeCollectionBuildTask();
@@ -961,7 +965,7 @@ void BSPrecomputedVisibility_DoorStateData_ClearData(void)
 
         void* storage = BSPrecomputedVisibility_DoorStateData_pDoors;
 
-        MemoryManager::Instance().Deallocate(storage, false);
+        operator delete(storage);
 
         BSPrecomputedVisibility_DoorStateData_pDoors = NULL;
         BSPrecomputedVisibility_DoorStateData_uiDoorCount = 0;
@@ -2651,7 +2655,7 @@ BackgroundQuery* BSPrecomputedVisibility_BackgroundQuery_ctor(BackgroundQuery* a
 	Umbra_CameraTransform_ctor_2(&apThis->k19000);
 	apThis->pBitMask = 0;
 	apThis->ObjectCount = 0;
-	unsigned __int64 r3 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10800, 0, false);
+	unsigned __int64 r3 = (unsigned __int64)operator new(0x10800);
 	if (r3)
 	{
 	unsigned __int64 r4 = Umbra_OcclusionBuffer_ctor_2(r3);
@@ -2949,7 +2953,7 @@ void Umbra_Query_dtor(BackgroundQuery*);
 void BSPrecomputedVisibility_BackgroundQuery_dtor(BackgroundQuery* apThis)
 {
 	unsigned __int64 u192082 = apThis->pOcclusionBuffer;
-	MemoryManager::Instance().Deallocate((void*)u192082, false);
+	operator delete((void*)u192082);
 	MemoryManager::Instance().Deallocate((void*)(apThis->pBitMask), true);
 	Umbra_Query_dtor(apThis);
 }
@@ -3031,9 +3035,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
 
 // @f4 0x1427b41b0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPrecomputedVisibility {
-struct BSPrecomputedVisibility_TomeCollection {
-    uint32_t uiRefCount;
-};
+struct BSPrecomputedVisibility_TomeCollection : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSPrecomputedVisibility_TomeCollection {
     BSPrecomputedVisibility_TomeCollection* pPtr;
@@ -3047,9 +3049,7 @@ BSTSmartPointer_BSPrecomputedVisibility_TomeCollection* BSTSmartPointer_operator
     BSPrecomputedVisibility_TomeCollection* incoming = aRhs->pPtr;
     BSPrecomputedVisibility_TomeCollection* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSPrecomputedVisibility_TomeCollection>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);
@@ -3218,7 +3218,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -3247,7 +3247,7 @@ extern "C" CellVisibilityDataRecord* BSPrecomputedVisibility_CellVisibilityDataR
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3264,7 +3264,7 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_scalar_deleting_dtor(void*
 {
     BSPrecomputedVisibility_MultiCellVisibilityData_dtor(self, flags);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3275,7 +3275,7 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjec
 struct PendingDynamicObjectUpdate { layout::NiPointer_NiAVObject spObj; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_dtor(PendingDynamicObjectUpdate* self, uint32_t flags) {
@@ -3299,7 +3299,7 @@ void* Umbra_QueryExt_scalar_deleting_dtor(void* apArg1, int apArg2)
     Umbra_Query_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3314,7 +3314,7 @@ void* BSPrecomputedVisibility_TomeCollection_scalar_deleting_dtor(void* apArg1, 
     BSPrecomputedVisibility_TomeCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3329,7 +3329,7 @@ void* Umbra_TomeCollection_scalar_deleting_dtor(void* apArg1, int apArg2)
     Umbra_TomeCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3344,7 +3344,7 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_sc
     BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3392,16 +3392,16 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spVisData;
-	CellVisibilityData* v3 = aValue->spVisData;
-	if (v3)
+	ploc->p0 = aValue->spVisData;
+	CellVisibilityData* visData = aValue->spVisData;
+	if (visData)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&visData->uiRefCount);
 	}
-	v2->u8 = aValue->CellID;
+	ploc->u8 = aValue->CellID;
 	}
 	}
 	return iindex;
@@ -3483,17 +3483,17 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spObj;
-	NiAVObject* v3 = aValue->spObj;
-	if (v3)
+	ploc->p0 = aValue->spObj;
+	NiAVObject* obj = aValue->spObj;
+	if (obj)
 	{
-	_InterlockedIncrement(&v3->m_uiRefCount);
+	_InterlockedIncrement(&obj->m_uiRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->bIsRemoval;
+	ploc->p0 = obj;
+	ploc->u8 = aValue->bIsRemoval;
 	}
 	}
 	return iindex;
@@ -4071,7 +4071,7 @@ void ReleaseReferencedResourceStorage(TomeCollection* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSPrecomputedVisibility_TomeCollection_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TomeCollection

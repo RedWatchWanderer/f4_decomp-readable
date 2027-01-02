@@ -4254,11 +4254,7 @@ namespace ns_hkcdTreeQueries_UnaryTrampoline_processLeaf_CollideShapeTriangle {
 
 struct hkgpMeshBase
 {
-    struct Vertex
-    {
-        void* m_links[4];
-        hkVector4f m_position;
-    };
+    struct Vertex;
 
     struct Triangle
     {
@@ -4424,11 +4420,7 @@ namespace ns_hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper_processLeaf_Collid
 
 struct hkgpMeshBase
 {
-    struct Vertex
-    {
-        void* m_links[4];
-        hkVector4f m_position;
-    };
+    struct Vertex;
 
     struct Triangle
     {
@@ -4744,7 +4736,6 @@ namespace hkcdDynamicTree
 
 	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -4959,9 +4950,6 @@ namespace hkcdDynamicTree
 		}
 	};
 
-	class DefaultTree48Storage : public Tree<DynamicStorage32>
-	{
-	};
 }
 
 template <typename T>
@@ -5007,18 +4995,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -6380,11 +6358,7 @@ namespace ns_CollideShapeTriangle_processLeaf {
 
 struct hkgpMeshBase
 {
-    struct Vertex
-    {
-        void* m_links[4];
-        hkVector4f m_position;
-    };
+    struct Vertex;
 
     struct Triangle
     {

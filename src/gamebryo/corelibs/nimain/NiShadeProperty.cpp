@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Pointer.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141bcf340  gamebryo/corelibs/nimain/NiShadeProperty.cpp:27
 namespace ns_NiShadeProperty_CreateClone {
@@ -144,7 +146,7 @@ ShadeProperty* NiShadeProperty_CreateObject()
     context.Enter(0x3b);
 
     ShadeProperty* property = static_cast<ShadeProperty*>(
-        MemoryManager::Instance().Allocate(sizeof(ShadeProperty), 0, false));
+        operator new(sizeof(ShadeProperty)));
     if (property)
     {
         NiObjectNET_ctor(property);
@@ -178,7 +180,7 @@ struct NiObjectNET {
 
 extern "C" void NiShadeProperty_SDMInit()
 {
-    NiObjectNET* obj = static_cast<NiObjectNET*>(MemoryManager::Instance().Allocate(0x28, false, false));
+    NiObjectNET* obj = static_cast<NiObjectNET*>(operator new(0x28));
     if (obj != nullptr) {
         NiObjectNET_ctor(obj);
         obj->vtbl = &NiShadeProperty_vftable;
@@ -200,24 +202,12 @@ extern "C" void NiShadeProperty_SDMInit()
 
 // @f4 0x141bcf5d0  gamebryo/corelibs/nimain/NiShadeProperty.cpp:96
 namespace ns_NiShadeProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiShadeProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiShadeProperty_ms_spDefault;
 
 void NiShadeProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiShadeProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiShadeProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiShadeProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiShadeProperty_SDMShutdown
 
@@ -298,7 +288,7 @@ void* ScalarDeletingDestructor(NiShadeProperty* object, unsigned int flags)
 {
     NiObjectNET_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

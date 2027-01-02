@@ -96,17 +96,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -328,12 +318,6 @@ public:
         RS_WaitingResolve,
         RS_NeedsResolve,
         RS_Error
-    };
-    class ResourceSlot : public RefCountBase<ResourceSlot, Stat_Default_Mem>
-    {
-    };
-    class BindHandle
-    {
     };
 };
 class ResourceWeakLib : public ResourceLibBase

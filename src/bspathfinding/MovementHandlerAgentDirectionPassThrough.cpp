@@ -11,6 +11,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "IMovementState.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
@@ -396,7 +397,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentDirectionPas
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -419,7 +420,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -442,7 +443,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -465,7 +466,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentDirectionPassT
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -478,7 +479,7 @@ void* MovementHandlerAgentDirectionPassThrough_scalar_deleting_dtor(void* apArg1
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -503,7 +504,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentDirectionPassThrough* object)
 // src: RTTI (allocates and constructs a MovementHandlerAgentDirectionPassThrough)
 MovementHandlerAgentDirectionPassThrough* CreateMovementHandlerAgentDirectionPassThrough()
 {
-    MovementHandlerAgentDirectionPassThrough* object = static_cast<MovementHandlerAgentDirectionPassThrough*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentDirectionPassThrough), 0, false));
+    MovementHandlerAgentDirectionPassThrough* object = static_cast<MovementHandlerAgentDirectionPassThrough*>(operator new(sizeof(MovementHandlerAgentDirectionPassThrough)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentDirectionPassThrough_vftable_MovementAgent;

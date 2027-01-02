@@ -13,7 +13,7 @@
 #include "shared/BSShader.h"
 #include "types/BSDFPrePassShader.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142861d60  bsshader/shaders/BSDFPrePassShader.cpp:2418
 
@@ -934,7 +934,7 @@ BSDFPrePassShader* BSDFPrePassShader_ScalarDeletingDestructor(BSDFPrePassShader*
     BSDFPrePassShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

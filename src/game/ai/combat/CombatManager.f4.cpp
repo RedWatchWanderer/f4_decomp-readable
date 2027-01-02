@@ -5,7 +5,7 @@
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -234,8 +234,6 @@ class CombatController {
 public:
     CombatController(Actor* apActor, CombatGroup* apGroup);
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned char unknown0[0x40];
     CombatGroup* pCombatGroup;   // 0x40
@@ -1548,7 +1546,7 @@ struct PathingSolution { long refCount; };
 __forceinline void DeleteSolution(PathingSolution *o)
 {
     BSPathingSolution_dtor((uint8_t *)o);
-    MemoryManager::Instance().Deallocate(o, false);
+    operator delete(o);
 }
 struct Tuple2 { void *key; PathingSolution *val; };
 

@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/NiInitOptions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/DispatchObject.h"
@@ -31,7 +31,7 @@ struct NiInitOptions {
 
 NiInitOptions::NiInitOptions()
 {
-    void* pMem = MemoryManager::Instance().Allocate(8, 0, false);
+    void* pMem = operator new(8);
     m_pkAllocator = new (pMem) NiStandardAllocator();
     m_bAllocatedInternally = true;
 }
@@ -134,7 +134,7 @@ void* ScalarDeletingDestructor(NiStandardAllocator* object, unsigned int flags)
 {
     object->NiStandardAllocator::~NiStandardAllocator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

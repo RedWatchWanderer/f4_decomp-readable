@@ -15,7 +15,8 @@
 #include "enums/BSGraphics.h"
 #include "layout/BSGraphics_ShaderMacro.h"
 #include "layout/BSTArray_char.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1428c8290  bsshader/shaders/BSImagespaceShader.cpp:83
 namespace ns_BSImagespaceShader_dtor {
@@ -384,12 +385,10 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
     RenderTargetManager* renderer = &BSGraphics_gRenderTargetManager;
     int32_t uidestTarget = ImageSpaceTexture_GetRenderTarget(images[0]);
     float width = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[uidestTarget].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
-    if (!(width > 1.0f))
-        width = 1.0f;
+    width = BSMAX(width, 1.0f);
     float halfTexelX = 0.5f / width;
     float height = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[uidestTarget].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
-    if (!(height > 1.0f))
-        height = 1.0f;
+    height = BSMAX(height, 1.0f);
     float halfTexelY = 0.5f / height;
 
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
@@ -840,7 +839,7 @@ void* BSImagespaceShader_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

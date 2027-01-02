@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/searches/PathingRequestClosePoint in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -17,6 +20,9 @@
 #include "layout/PathingRequestClosePoint.h"
 #include "fields/PathingRequestClosePoint.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078e5e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:35
 namespace ns_PathingRequestClosePoint_ctor {
@@ -103,7 +109,7 @@ extern "C" void* PathingRequestClosePoint_vftable;
 struct Cls {
     uint8_t unk00[0x140];
     void* spValidGoalFunc;
-    uint8_t unk148[0x30];
+    uint8_t MinDistLoc[0x30];
     float fMinDistance;
     float fMaxDistance;
     uint8_t bPreferredTrisOnly;
@@ -121,7 +127,7 @@ extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_2(&self->unk148, &other->unk148);
+    BSPathingLocation_ctor_2(&self->MinDistLoc, &other->MinDistLoc);
     self->fMinDistance = other->fMinDistance;
     self->fMaxDistance = other->fMaxDistance;
     self->bPreferredTrisOnly = other->bPreferredTrisOnly;
@@ -601,38 +607,13 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
 // @f4 0x14078ebd0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IValidateGoalFunctor {
+struct IValidateGoalFunctor : public BSIntrusiveRefCounted {
     virtual ~IValidateGoalFunctor();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IValidateGoalFunctor {
-    IValidateGoalFunctor* pPtr;
-
-    BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_IValidateGoalFunctor::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& aRhs)
-{
-    IValidateGoalFunctor* newObject = aRhs.pPtr;
-    IValidateGoalFunctor* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint::IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint::IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint::IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14078ec10  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
@@ -667,7 +648,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -685,7 +666,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -703,7 +684,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -727,7 +708,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosePoint_Scalar
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -759,7 +740,7 @@ extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(layout::PathingRe
     PathingRequest_dtor(self);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -789,7 +770,7 @@ PathingRequestClosePoint* BSTDerivedCreator<PathingRequestClosePoint, BSPathingR
     const int initialized = 2;
 
     const size_t objectSize = 0x188;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestClosePoint_ctor(storage);
     }

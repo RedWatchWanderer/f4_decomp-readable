@@ -2201,10 +2201,7 @@ inline void hkVector4f::setW(const hkSimdFloat32& w) {
 }
 
 namespace hkcdAabbTreeQueries {
-    class ClosestPointCollector {
-    public:
-        virtual ~ClosestPointCollector();
-    };
+    class ClosestPointCollector;
 }
 
 namespace hkcdDynamicTree {
@@ -2301,10 +2298,7 @@ public:
 };
 
 namespace hkcdAabbTreeQueries {
-    class AabbCollector {
-    public:
-        virtual ~AabbCollector();
-    };
+    class AabbCollector;
 }
 
 namespace hkcdDynamicTree {
@@ -3932,9 +3926,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -4197,18 +4189,8 @@ struct hkcdTreeQueriesStacks
 class hkcdAabbTreeQueries
 {
 public:
-	class AabbCollector
-	{
-	public:
-		virtual ~AabbCollector() {}
-		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
-	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class AabbCollector;
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -4796,9 +4778,7 @@ namespace hkcdDynamicTree
 	{
 	};
 
-	struct DynamicStoragePtr : DefaultDynamicStorage<CodecRawUlong> {};
 	struct DynamicStorage32 : DefaultDynamicStorage<CodecRawUint> {};
-	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -5067,12 +5047,7 @@ public:
 		virtual ~AabbCollector() {}
 		virtual hkUint32 processLeaf(hkUint32 leafKey, const hkAabb& aabb) = 0;
 	};
-	class ClosestPointCollector
-	{
-	public:
-		virtual ~ClosestPointCollector() {}
-		virtual hkSimdFloat32 processLeaf(hkUint32 leafKey, const hkAabb& aabb, const hkVector4f& point, hkVector4f& closestPointOut, const hkSimdFloat32& maxDistanceSquared) = 0;
-	};
+	class ClosestPointCollector;
 };
 
 template <typename TREE>
@@ -5973,14 +5948,6 @@ namespace hkcdTreeQueriesStacks
 
 struct hkcdAabbTreeQueries
 {
-	class ClosestPointCollector
-	{
-		public:
-
-			virtual ~ClosestPointCollector() {}
-
-			virtual hkSimdReal processLeaf(hkUint32 leafKey, const hkAabb& leafAabb, hkVector4Parameter point, hkVector4& closestPointOut, hkSimdRealParameter maxDistanceSquared) = 0;
-	};
 
 	class RaycastCollector
 	{
@@ -6307,14 +6274,6 @@ namespace hkcdTreeQueriesStacks
 
 struct hkcdAabbTreeQueries
 {
-	class ClosestPointCollector
-	{
-		public:
-
-			virtual ~ClosestPointCollector() {}
-
-			virtual hkSimdReal processLeaf(hkUint32 leafKey, const hkAabb& leafAabb, hkVector4Parameter point, hkVector4& closestPointOut, hkSimdRealParameter maxDistanceSquared) = 0;
-	};
 
 	class RaycastCollector
 	{

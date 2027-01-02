@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <new>
 #include <intrin.h>
@@ -223,7 +223,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         char* text = messtext.data;   // Q14: the formatted text, kept for the bytes (the PDB lists no such local)
         smessage = text ? text : "";
         if (text)
-            MemoryManager::Instance().Deallocate(text, false);
+            operator delete[](text);
     } else {
         LogFormError(apSelf, "contains an invalid message format string and so will not have numbers inserted", apVM, auiStackID, static_cast<BSScript::ErrorLogger::Severity>(::BSScript::ErrorLogger::ERR_ERROR));
     }
@@ -243,8 +243,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         }
         if (needDefault)
             kbuttonText.Add(sOk_uValue_str);
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
-        IMessageBoxCallback* callback = memory ? new (memory) ScriptMessageBoxCallback(apVM, auiStackID) : 0;
+        IMessageBoxCallback* callback = new ScriptMessageBoxCallback(apVM, auiStackID);
         MessageMenuManager* manager = BSTSingletonSDMBase_pinstanceS_MessageMenuManager;   // Q14: the menu manager, kept for the bytes (the PDB lists no such local)
         manager->Create_VariableButtons("", smessage.QString(), callback, static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), kbuttonText, true, false);
     } else {
@@ -466,12 +465,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

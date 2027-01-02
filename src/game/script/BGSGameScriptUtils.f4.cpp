@@ -26,6 +26,7 @@
 #include "shared/HandleManager.h"
 #include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSLocation.h"
 #include "types/BGSStoryEvent.h"
 #include "types/ScrapHeap.h"
@@ -1094,10 +1095,6 @@ bool GameScript::DirectLOSToTarget(const TESObjectREFR* apViewerRefr, const BSFi
 // @f4 0x14135b850  game/script/BGSGameScriptUtils.cpp:936
 namespace ns_GameScript_CheckDetectionLOSValid {
 
-class PlayerCharacter : public Actor
-{
-};
-
 // The player.
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
@@ -2042,7 +2039,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -2170,7 +2167,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -3450,9 +3447,7 @@ class BGSLocation : public TESForm
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
+class BGSKeyword;
 
 // BSScript::Internal::CreateVarFromValue<BGSKeyword>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSKeyword(BGSKeyword* apValue, BSScript::IVirtualMachine& arVM);
@@ -3795,10 +3790,6 @@ class BGSLocation : public TESForm
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
-
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM);
 
@@ -3983,10 +3974,6 @@ class BGSLocation : public TESForm
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
-
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM);
@@ -5241,10 +5228,6 @@ class BGSLocation : public TESForm
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
-
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(TESForm* apValue, BSScript::IVirtualMachine& arVM);

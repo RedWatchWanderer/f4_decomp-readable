@@ -6,6 +6,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -21,6 +22,7 @@
 #include "types/BSMultiBoundSphere.h"
 #include "types/BSFadeNode.h"
 #include "layout/NiPointer_BSFadeNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1401bbb90  shared/misc/BGSPrimitive.cpp:85
 namespace ns_BGSPrimitive_Copy {
@@ -145,10 +147,6 @@ public:
     virtual ~BGSPrimitive();
     virtual void SetColor(const NiColorA& aColor);
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apMemory);
 
     static BGSPrimitivePlane* CreatePlane(const NiPoint2& aSize, const NiColorA& aColor);
@@ -624,39 +622,14 @@ void BSOcclusionShape_operator_delete(void* ptr)
 }   // namespace ns_BSOcclusionShape_operator_delete
 
 // @f4 0x1401bd020  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_BSPortalSharedNode_operator_assign {
+// Only the counted base of the class matters here.
+class BSPortalSharedNode : public NiRefObject {};
+}   // namespace ns_NiPointer_BSPortalSharedNode_operator_assign
+template NiPointer<ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode>&
+    NiPointer<ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode>::operator=(
+        ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401bd090
 namespace ns_BGSPrimitive_scalar_deleting_dtor {
@@ -690,7 +663,7 @@ BGSPrimitive* BGSPrimitive_scalar_deleting_dtor(BGSPrimitive* thisObj, int flags
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(thisObj, false);
+        operator delete(thisObj);
     }
 
     return thisObj;
@@ -726,7 +699,7 @@ BGSPrimitiveBox* BGSPrimitiveBox_scalar_deleting_dtor(BGSPrimitiveBox* primitive
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(primitive, false);
+        operator delete(primitive);
     }
     return primitive;
 }
@@ -759,7 +732,7 @@ extern "C" BGSPrimitive* BGSPrimitiveEllipsoid_scalar_deleting_dtor(BGSPrimitive
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -792,7 +765,7 @@ extern "C" BGSPrimitive* BGSPrimitiveLine_scalar_deleting_dtor(BGSPrimitive* sel
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -825,7 +798,7 @@ extern "C" BGSPrimitive* BGSPrimitivePlane_scalar_deleting_dtor(BGSPrimitive* se
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -858,7 +831,7 @@ extern "C" BGSPrimitive* BGSPrimitiveSphere_scalar_deleting_dtor(BGSPrimitive* s
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -882,7 +855,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_scalar_deleting_dtor(
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

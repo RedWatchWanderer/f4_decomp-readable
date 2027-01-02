@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
@@ -951,7 +952,6 @@ namespace GameScript
 		public:
 			TargetList() {}
 			~TargetList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&kTargets.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddTarget(const ObjectPtr& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&kTargets.kTable, apObject, apObject); }
@@ -1301,11 +1301,6 @@ static inline bool ReadValue(BSStorage* stream, T& out)
     return result == 0;
 }
 
-static inline void* HeapAllocate(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 static inline void HeapFree(void* p)
 {
     MemoryManager::Instance().Deallocate(p, false);
@@ -1375,7 +1370,7 @@ void BSTScatterTableBase_Rehash_Object_BSTSetKeyValuePolicy(TypeSet_BSTScatterTa
     uint32_t oldCap = set->capacity;
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;
     TypeEntry* oldEntries = set->entries;
-    TypeEntry* newEntries = (TypeEntry*)HeapAllocate(sizeof(TypeEntry) * newCap);
+    TypeEntry* newEntries = (TypeEntry*)operator new(sizeof(TypeEntry) * newCap);
     for (uint32_t i = 0; i < newCap; ++i)
         newEntries[i].next = 0;
     set->capacity = newCap;
@@ -1676,7 +1671,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
         }
         if (ok) {
             if (targetSet.base.capacity != targetSet.base.free) {
-                void* memory = HeapAllocate(sizeof(TypeSetHolder));
+                void* memory = operator new(sizeof(TypeSetHolder));
                 TypeSetHolder* holder = memory ? new (memory) TypeSetHolder : 0;
                 TypeSetPtr pnewTargetList(holder);
                 targetSet.base.Swap(pnewTargetList->set.base);
@@ -1691,7 +1686,7 @@ bool GameScript_Internal_CustomEventRelay_Load(BSStorage* aStorage, IVMSaveLoadI
         }
     }
     if (ok && (eventsMap.base.capacity - eventsMap.base.free) != 0) {
-        void* memory = HeapAllocate(sizeof(CustomEventRelay));
+        void* memory = operator new(sizeof(CustomEventRelay));
         CustomEventRelay* holder = memory ? new (memory) CustomEventRelay : 0;
         arpNewRelay->Assign(holder);
         eventsMap.base.Swap(arpNewRelay->ptr->EventsMap.base);

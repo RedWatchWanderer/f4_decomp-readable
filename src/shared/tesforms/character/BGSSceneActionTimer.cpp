@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <memory>
 #include "BSHandleRefObject.h"
@@ -649,8 +650,6 @@ namespace REFREventCallbacks
     public:
         virtual ~IEventCallback() {}
 
-        void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-        void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     };
 }
 
@@ -1258,7 +1257,7 @@ struct BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short
 
 inline void FreeEntries(BSTScatterTableEntry_BGSSceneActionTimer_ptr_unsigned_short* entries)
 {
-    MemoryManager::Instance().Deallocate(entries, false);
+    ourFree(entries);
 }
 
 struct ScatterTable
@@ -1482,7 +1481,7 @@ void BSTScatterTableBase_dtor_BGSSceneActionTimer(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1565,7 +1564,7 @@ extern "C" void SceneActionResultsCallBack_operator_call(Cls* self)
 // @f4 0x14059e0e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionTimer {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionTimer(void** self, uint32_t flags) {
@@ -1589,7 +1588,7 @@ void* DeleteConcreteEventCallbackFactoryOfSceneActionResultsCallBack(void* objec
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1606,7 +1605,7 @@ void* BGSSceneActionTimer_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1623,7 +1622,7 @@ void* SceneActionResultsCallBack_scalar_deleting_dtor(void* object, uint32_t fla
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1636,7 +1635,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BGSSceneActionTimer(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSceneActionTimer
 
@@ -1692,8 +1691,6 @@ class IEventCallback : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IEventCallback();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class IEventCallbackFactory
@@ -1737,7 +1734,7 @@ template class REFREventCallbacks::ConcreteEventCallbackFactory<SceneActionResul
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer {
 void BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer
 
@@ -2144,9 +2141,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorEffectCacheMapTag>::Grow() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     Entry* newEntries = static_cast<Entry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(Entry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -2172,7 +2167,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorEffectCacheMapTag>::Grow() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSceneActionTimer

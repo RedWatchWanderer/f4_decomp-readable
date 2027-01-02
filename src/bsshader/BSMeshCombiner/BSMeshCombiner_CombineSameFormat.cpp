@@ -43,6 +43,7 @@ class ScrapHeap;
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 extern "C" void* NiPoint3_TransformPoint(const NiPoint3* p, const NiTransform& t, NiPoint3& r);
 
 // a point in a 16-byte slot
@@ -202,7 +203,6 @@ public:
     virtual void unknownVirtual138();
 
     NiObject* Clone();
-    static void* operator new(size_t astSize) { return MemoryManager::Instance().Allocate(astSize, 0, false); }
 };
 
 class NiObjectNET : public NiObject

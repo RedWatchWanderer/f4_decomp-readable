@@ -15,7 +15,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140e20ea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMediator_lambda_3917b636_operator_call {
@@ -434,10 +434,6 @@ struct Singleton
 class ActorMediator : public Singleton, public BSTEventSink<BSAnimationGraphEvent>
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* ActorMediator_scalar_deleting_dtor(uint32_t flags);
 };

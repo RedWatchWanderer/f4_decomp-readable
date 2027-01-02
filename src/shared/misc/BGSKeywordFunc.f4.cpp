@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "types/ScrapHeap.h"
 #include "types/NiNode.h"
@@ -306,7 +307,7 @@ void* BSConnectPoint_ChildOrigin_scalar_deleting_dtor(BSConnectPoint::ChildOrigi
 {
     pOrigin->BSConnectPoint::ChildOrigin::~ChildOrigin();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(pOrigin, false);
+        operator delete(pOrigin);
     return pOrigin;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_scalar_deleting_dtor

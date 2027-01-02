@@ -9,7 +9,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "types/BGSAIOperationsMeter.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14070a300  shared/ai/BGSProcedureUseIdleMarker.cpp:283
 namespace ns_BGSProcedureUseIdleMarkerExecState_StartMoving {
@@ -102,7 +102,7 @@ public:
   unsigned formFlags, formID;
   char end[8];
 };
-class TESBoundObject {};
+class TESBoundObject;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0xb8 - 0x30];
@@ -192,7 +192,6 @@ public:
   virtual void DeleteThis(unsigned int auiFlags) throw();
   long refCount;
 };
-class BSPathingSolution : public BSIntrusiveRefCounted {};
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
   char start[0x48 - 0x10];
@@ -317,9 +316,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
                                     HandleManager>::GetSmartPointer(hTarget,
                                                                     sptarget);
     if (sptarget.m_pObject) {
-      void *storage =
-          MemoryManager::Instance().Allocate(sizeof(PathingRequest), 0, false);
-      spPathRequest = new (storage) PathingRequest;
+      spPathRequest = new PathingRequest;
       typedef BSTSmartPointer<BSPathingRequest,
                               BSTSmartPointerIntrusiveRefCount>
           RequestPtr;

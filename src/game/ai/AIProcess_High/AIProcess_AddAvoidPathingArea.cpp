@@ -5,7 +5,7 @@
 #include "AIProcess.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // The description an area is built from: where to keep away from, that point's offset from the
 // actor, its radius and its height above the point.  // src: reasoned
@@ -53,7 +53,7 @@ void AIProcess_AddAvoidPathingArea(AIProcess* this_, Actor* apActor, NiPoint3 co
     if (this_->pHigh == nullptr)
         return;
 
-    AvoidAreaStruct* pavoidstruct = static_cast<AvoidAreaStruct*>(MemoryManager::Instance().Allocate(sizeof(AvoidAreaStruct), 0, false));
+    AvoidAreaStruct* pavoidstruct = static_cast<AvoidAreaStruct*>(operator new(sizeof(AvoidAreaStruct)));
     if (pavoidstruct != nullptr)
     {
         pavoidstruct->fTimeExpire = FLT_MAX;

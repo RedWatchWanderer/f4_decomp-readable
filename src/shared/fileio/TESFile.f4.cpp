@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <string.h>
 #include <stdio.h>
@@ -35,11 +36,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = old; }
     uint32_t old;
 };
-
-inline void FreeMemory(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 class BSFile
 {
@@ -273,7 +269,7 @@ TESFile::TESFile(const char* ppath, const char* pfilename, unsigned int auiBuffe
             }
             ++entry;
         }
-        FreeMemory(ThreadSafeFileMap_pTable[0]);
+        ourFree(ThreadSafeFileMap_pTable[0]);
         ThreadSafeFileMap_uiSize = 0;
         ThreadSafeFileMap_pTable[0] = 0;
     }
@@ -716,9 +712,6 @@ public:
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
   }
-  void *operator new(size_t aSize) {
-    return ::MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
   void operator delete(void *) {}
   void SetAllocSize(unsigned auiNewAllocSize) {
     struct AllocatorFunctor {
@@ -844,7 +837,7 @@ template <class T> static __forceinline void AddTail(BSSimpleList<T> &arList, T 
     node = node->m_pkNext;
   if (node->m_item) {
     typedef BSSimpleList<T> Node;
-    void *storage = ::MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
+    void *storage = operator new(sizeof(Node));
     Node value = {aItem, 0};
     node->m_pkNext = new (storage) Node(value);
   } else {
@@ -895,7 +888,7 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
     }
     case 'ATAD': {
       ULARGE_INTEGER *pData = static_cast<ULARGE_INTEGER *>(
-          ::MemoryManager::Instance().Allocate(sizeof(ULARGE_INTEGER), 0, false));
+          operator new(sizeof(ULARGE_INTEGER)));
       GetChunkData(pData, sizeof(ULARGE_INTEGER));
       if (pData)
         AddTail(listMastersData, pData);
@@ -904,7 +897,7 @@ TES_RETURN_CODE TESFile::LoadTESInfo(TESFile *apParentFile) {
     case 'TSAM': {
       unsigned uiSize = m_actualChunkSize;
       char *pMaster =
-          static_cast<char *>(::MemoryManager::Instance().Allocate(uiSize, 0, false));
+          static_cast<char *>(operator new[](uiSize));
       GetChunkData(pMaster, uiSize);
       if (pMaster)
         AddTail(listMasters, pMaster);
@@ -984,7 +977,7 @@ void TESFile::AddMaster(const char *szMaster) {
   MemoryContext context(97);
   size_t length = strlen(szMaster);
   char *name =
-      static_cast<char *>(MemoryManager::Instance().Allocate(length + 1, 0, false));
+      static_cast<char *>(operator new[](length + 1));
   strcpy_s(name, length + 1, szMaster);
   if (name) {
     BSSimpleList<char *> *node = &listMasters;
@@ -992,7 +985,7 @@ void TESFile::AddMaster(const char *szMaster) {
       node = node->m_pkNext;
     if (node->m_item) {
       typedef BSSimpleList<char *> Node;
-      void *storage = MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
+      void *storage = operator new(sizeof(Node));
       Node value = {name, 0};
       node->m_pkNext = new (storage) Node(value);
     } else {
@@ -1008,7 +1001,7 @@ void TESFile::AddMaster(const char *szMaster) {
   else
     memset(&fdata, 0, sizeof(fdata));
   ULARGE_INTEGER *size = static_cast<ULARGE_INTEGER *>(
-      MemoryManager::Instance().Allocate(sizeof(ULARGE_INTEGER), 0, false));
+      operator new(sizeof(ULARGE_INTEGER)));
   size->LowPart = fdata.nFileSizeLow;
   size->HighPart = fdata.nFileSizeHigh;
   {
@@ -1017,7 +1010,7 @@ void TESFile::AddMaster(const char *szMaster) {
       node = node->m_pkNext;
     if (node->m_item) {
       typedef BSSimpleList<ULARGE_INTEGER *> Node;
-      void *storage = MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
+      void *storage = operator new(sizeof(Node));
       Node value = {size, 0};
       node->m_pkNext = new (storage) Node(value);
     } else {
@@ -1197,8 +1190,8 @@ void TESFile::RemoveMaster(unsigned int aiIndex) {
                 ListRemoveHead(pnamelist);
                 ListRemoveHead(pdatalist);
             }
-            MemoryManager::Instance().Deallocate(pname, false);
-            MemoryManager::Instance().Deallocate(plargeint, false);
+            operator delete(pname);
+            operator delete(plargeint);
             --iMasterCount;
             return;
         }
@@ -1219,7 +1212,7 @@ struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate
 class TESFile{public:void*unk0;void*unk8;void*unk10;void*unk18;void*unk20;void*unk28;void*unk30;void*unk38;void*unk40;void*unk48;void*unk50;void*unk58;void*unk60;void*unk68;void*unk70;void*unk78;void*unk80;void*unk88;void*unk90;void*unk98;void*unka0;void*unka8;void*unkb0;void*unkb8;void*unkc0;void*unkc8;void*unkd0;void*unkd8;void*unke0;void*unke8;void*unkf0;void*unkf8;void*unk100;void*unk108;void*unk110;void*unk118;void*unk120;void*unk128;void*unk130;void*unk138;void*unk140;void*unk148;void*unk150;void*unk158;void*unk160;void*unk168;void*unk170;void*unk178;void*unk180;void*unk188;void*unk190;void*unk198;void*unk1a0;void*unk1a8;void*unk1b0;void*unk1b8;void*unk1c0;void*unk1c8;void*unk1d0;void*unk1d8;void*unk1e0;void*unk1e8;void*unk1f0;void*unk1f8;void*unk200;void*unk208;void*unk210;void*unk218;void*unk220;void*unk228;void*unk230;void*unk238;void*unk240;void*unk248;void*unk250;void*unk258;void*unk260;void*unk268;void*unk270;void*unk278;void*unk280;void*unk288;void*unk290;void*unk298;void*unk2a0;void*unk2a8;void*unk2b0;void*unk2b8;void*unk2c0;void*unk2c8;void*unk2d0;void*unk2d8;void*unk2e0;void*unk2e8;void*unk2f0;void*unk2f8;void*unk300;void*unk308;void*unk310;void*unk318;void*unk320;void*unk328;unsigned fileHeaderInfo;unsigned m_Flags;bool IsActive()const{return(m_Flags>>2)&1;}void AddToDataHandler();};
 struct DataHandler{void*unk0;void*pSinksA_pBuffer;void*unk10;void*unk18;void*pPendingRegistersA_pBuffer;void*unk28;void*unk30;void*pPendingUnregistersA_pBuffer;void*unk40;void*unk48;void*unk50;void*unk58;void*pObjectList;void*unk68;void*unk70;void*unk78;void*unk80;void*unk88;void*unk90;void*unk98;void*unka0;void*unka8;void*unkb0;void*unkb8;void*unkc0;void*unkc8;void*unkd0;void*unkd8;void*unke0;void*unke8;void*unkf0;void*unkf8;void*unk100;void*unk108;void*unk110;void*unk118;void*unk120;void*unk128;void*unk130;void*unk138;void*unk140;void*unk148;void*unk150;void*unk158;void*unk160;void*unk168;void*unk170;void*unk178;void*unk180;void*unk188;void*unk190;void*unk198;void*unk1a0;void*unk1a8;void*unk1b0;void*unk1b8;void*unk1c0;void*unk1c8;void*unk1d0;void*unk1d8;void*unk1e0;void*unk1e8;void*unk1f0;void*unk1f8;void*unk200;void*unk208;void*unk210;void*unk218;void*unk220;void*unk228;void*unk230;void*unk238;void*unk240;void*unk248;void*unk250;void*unk258;void*unk260;void*unk268;void*unk270;void*unk278;void*unk280;void*unk288;void*unk290;void*unk298;void*unk2a0;void*unk2a8;void*unk2b0;void*unk2b8;void*unk2c0;void*unk2c8;void*unk2d0;void*unk2d8;void*unk2e0;void*unk2e8;void*unk2f0;void*unk2f8;void*unk300;void*unk308;void*unk310;void*unk318;void*unk320;void*unk328;void*unk330;void*unk338;void*unk340;void*unk348;void*unk350;void*unk358;void*unk360;void*unk368;void*unk370;void*unk378;void*unk380;void*unk388;void*unk390;void*unk398;void*unk3a0;void*unk3a8;void*unk3b0;void*unk3b8;void*unk3c0;void*unk3c8;void*unk3d0;void*unk3d8;void*unk3e0;void*unk3e8;void*unk3f0;void*unk3f8;void*unk400;void*unk408;void*unk410;void*unk418;void*unk420;void*unk428;void*unk430;void*unk438;void*unk440;void*unk448;void*unk450;void*unk458;void*unk460;void*unk468;void*unk470;void*unk478;void*unk480;void*unk488;void*unk490;void*unk498;void*unk4a0;void*unk4a8;void*unk4b0;void*unk4b8;void*unk4c0;void*unk4c8;void*unk4d0;void*unk4d8;void*unk4e0;void*unk4e8;void*unk4f0;void*unk4f8;void*unk500;void*unk508;void*unk510;void*unk518;void*unk520;void*unk528;void*unk530;void*unk538;void*unk540;void*unk548;void*unk550;void*unk558;void*unk560;void*unk568;void*unk570;void*unk578;void*unk580;void*unk588;void*unk590;void*unk598;void*unk5a0;void*unk5a8;void*unk5b0;void*unk5b8;void*unk5c0;void*unk5c8;void*unk5d0;void*unk5d8;void*unk5e0;void*unk5e8;void*unk5f0;void*unk5f8;void*unk600;void*unk608;void*unk610;void*unk618;void*unk620;void*unk628;void*unk630;void*unk638;void*unk640;void*unk648;void*unk650;void*unk658;void*unk660;void*unk668;void*unk670;void*unk678;void*unk680;void*unk688;void*unk690;void*unk698;void*unk6a0;void*unk6a8;void*unk6b0;void*unk6b8;void*unk6c0;void*unk6c8;void*unk6d0;void*unk6d8;void*unk6e0;void*unk6e8;void*unk6f0;void*unk6f8;void*unk700;void*unk708;void*unk710;void*unk718;void*unk720;void*unk728;void*unk730;void*unk738;void*unk740;void*unk748;void*unk750;void*unk758;void*unk760;void*unk768;void*unk770;void*unk778;void*unk780;void*unk788;void*unk790;void*unk798;void*unk7a0;void*unk7a8;void*unk7b0;void*unk7b8;void*unk7c0;void*unk7c8;void*unk7d0;void*unk7d8;void*unk7e0;void*unk7e8;void*unk7f0;void*unk7f8;void*unk800;void*unk808;void*unk810;void*unk818;void*unk820;void*unk828;void*unk830;void*unk838;void*unk840;void*unk848;void*unk850;void*unk858;void*unk860;void*unk868;void*unk870;void*unk878;void*unk880;void*unk888;void*unk890;void*unk898;void*unk8a0;void*unk8a8;void*unk8b0;void*unk8b8;void*unk8c0;void*unk8c8;void*unk8d0;void*unk8d8;void*unk8e0;void*unk8e8;void*unk8f0;void*unk8f8;void*unk900;void*unk908;void*unk910;void*unk918;void*unk920;void*unk928;void*unk930;void*unk938;void*unk940;void*unk948;void*unk950;void*unk958;void*unk960;void*unk968;void*unk970;void*unk978;void*unk980;void*unk988;void*unk990;void*unk998;void*unk9a0;void*unk9a8;void*unk9b0;void*unk9b8;void*unk9c0;void*unk9c8;void*unk9d0;void*unk9d8;void*unk9e0;void*unk9e8;void*unk9f0;void*unk9f8;void*unka00;void*unka08;void*unka10;void*unka18;void*unka20;void*unka28;void*unka30;void*unka38;void*unka40;void*unka48;void*unka50;void*unka58;void*unka60;void*unka68;void*unka70;void*unka78;void*unka80;void*unka88;void*unka90;void*unka98;void*unkaa0;void*unkaa8;void*unkab0;void*unkab8;void*unkac0;void*unkac8;void*unkad0;void*unkad8;void*unkae0;void*unkae8;void*unkaf0;void*unkaf8;void*unkb00;void*unkb08;void*unkb10;void*unkb18;void*unkb20;void*unkb28;void*unkb30;void*unkb38;void*unkb40;void*unkb48;void*unkb50;void*unkb58;void*unkb60;void*unkb68;void*unkb70;void*unkb78;void*unkb80;void*unkb88;void*unkb90;void*unkb98;void*unkba0;void*unkba8;void*unkbb0;void*unkbb8;void*unkbc0;void*unkbc8;void*unkbd0;void*unkbd8;void*unkbe0;void*unkbe8;void*unkbf0;void*unkbf8;void*unkc00;void*unkc08;void*unkc10;void*unkc18;void*unkc20;void*unkc28;void*unkc30;void*unkc38;void*unkc40;void*unkc48;void*unkc50;void*unkc58;void*unkc60;void*unkc68;void*unkc70;void*unkc78;void*unkc80;void*unkc88;void*unkc90;void*unkc98;void*unkca0;void*unkca8;void*unkcb0;void*unkcb8;void*unkcc0;void*unkcc8;void*unkcd0;void*unkcd8;void*unkce0;void*unkce8;void*unkcf0;void*unkcf8;void*unkd00;void*unkd08;void*unkd10;void*unkd18;void*unkd20;void*unkd28;void*unkd30;void*unkd38;void*unkd40;void*unkd48;void*unkd50;void*unkd58;void*unkd60;void*unkd68;void*unkd70;void*unkd78;void*unkd80;void*unkd88;void*unkd90;void*unkd98;void*unkda0;void*unkda8;void*unkdb0;void*unkdb8;void*unkdc0;void*unkdc8;void*unkdd0;void*unkdd8;void*unkde0;void*unkde8;void*unkdf0;void*unkdf8;void*unke00;void*unke08;void*unke10;void*unke18;void*unke20;void*unke28;void*unke30;void*unke38;void*unke40;void*unke48;void*unke50;void*unke58;void*unke60;void*unke68;void*unke70;void*unke78;void*unke80;void*unke88;void*unke90;void*unke98;void*unkea0;void*unkea8;void*unkeb0;void*unkeb8;void*unkec0;void*unkec8;void*unked0;void*unked8;void*unkee0;void*unkee8;void*unkef0;void*unkef8;void*unkf00;void*unkf08;void*unkf10;void*unkf18;void*unkf20;void*unkf28;void*unkf30;void*unkf38;void*unkf40;void*unkf48;void*pRegionList;void*unkf58;void*arrayInteriorCells_m_pBase;void*unkf68;void*unkf70;void*arrayAddonNodes_m_pBase;void*unkf80;void*listBadForms_m_pkHead;void*listBadForms_m_pkTail;void*unkf98;void*unkfa0;void*pActiveFile;BSSimpleList<TESFile*>listFiles;void TESDataHandler_AddCompiledFile(TESFile*);};extern DataHandler*BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct FileNode:BSSimpleList<TESFile*>{FileNode(TESFile*p){m_item=p;m_pkNext=0;}};
-void TESFile::AddToDataHandler(){MemoryContext context(0x56);BSSimpleList<TESFile*>*list=&BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles;BSSimpleList<TESFile*>*node=list;while(node){if(node->m_item==this)break;node=node->m_pkNext;}if(!node&&this){BSSimpleList<TESFile*>*last=list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item){void*memory=MemoryManager::Instance().Allocate(sizeof(FileNode),0,false);last->m_pkNext=memory?new(memory)FileNode(this):0;}else last->m_item=this;}if(IsActive())BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_AddCompiledFile(this);}
+void TESFile::AddToDataHandler(){MemoryContext context(0x56);BSSimpleList<TESFile*>*list=&BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles;BSSimpleList<TESFile*>*node=list;while(node){if(node->m_item==this)break;node=node->m_pkNext;}if(!node&&this){BSSimpleList<TESFile*>*last=list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item){void*memory=operator new(sizeof(FileNode));last->m_pkNext=memory?new(memory)FileNode(this):0;}else last->m_item=this;}if(IsActive())BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_AddCompiledFile(this);}
 }   // namespace ns_TESFile_AddToDataHandler
 
 // @f4 0x140131a60  shared/fileio/TESFile.cpp:2394
@@ -2206,8 +2199,6 @@ public:
     TESFile(const char* apPath, const char* apFilename, unsigned int auiBufferSize, NiFile::OpenMode aeMode,
             TESFile* apParent);
 
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-
     bool OpenTES(const char* apPath, const char* apFilename, NiFile::OpenMode aeMode, bool abUnknown);
     bool GenIndexTable(BSSimpleList<TESFile*>* apList, bool abUnknown);
     TESFile* GetThreadSafeFileForThread(unsigned int aiThreadID, unsigned int auiBufferSize);
@@ -2350,7 +2341,7 @@ void TESFile_SetTempIDOwnedByFile(unsigned int aiID, TESFile* apFile)
     NiTMapBase* map = (NiTMapBase*)TESFile_pOwnedTempIDMap;
     if ( map == nullptr )
     {
-        map = (NiTMapBase*)MemoryManager::Instance().Allocate(0x20, 0, false);
+        map = (NiTMapBase*)operator new(0x20);
         if ( map != nullptr )
         {
             map->vtable = (void*)NiTMapBase_vftable_uint_TESFile;

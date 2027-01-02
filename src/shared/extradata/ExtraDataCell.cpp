@@ -12,7 +12,7 @@
 #include "types/CellHfCollision.h"
 #include "types/SeenData.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14007f070  shared/extradata/ExtraDataCell.cpp:23
 namespace ns_ExtraCell3D_ctor {
@@ -542,44 +542,12 @@ NiPointer_bhkWorld* NiPointer_bhkWorld_ctor_ExtraDataCell(NiPointer_bhkWorld* se
 void* NiPointer_bhkWorld_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
 
 // @f4 0x14007f560  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_CellHfCollision_dtor {
-struct CellHfCollision {
-    virtual void slot0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+template NiPointer<CellHfCollision>::~NiPointer();
 
-struct NiPointer_CellHfCollision {
-    CellHfCollision* m_pObject;
-};
-
-void NiPointer_CellHfCollision_dtor(NiPointer_CellHfCollision* self)
-{
-    CellHfCollision* p = self->m_pObject;
-    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-        p->DeleteThis();
-}
-}   // namespace ns_NiPointer_CellHfCollision_dtor
 
 // @f4 0x14007f580  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_bhkWorld_dtor {
-struct bhkWorld {
-    virtual void slot0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+template NiPointer<bhkWorld>::~NiPointer();
 
-struct NiPointer_bhkWorld {
-    bhkWorld* m_pObject;
-};
-
-void NiPointer_bhkWorld_dtor(NiPointer_bhkWorld* self)
-{
-    bhkWorld* p = self->m_pObject;
-    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-        p->DeleteThis();
-}
-}   // namespace ns_NiPointer_bhkWorld_dtor
 
 // @f4 0x14007f5a0
 namespace ns_ExtraCellAcousticSpace_dtor {
@@ -752,78 +720,12 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraRegionList_dtor
 
 // @f4 0x14007f640  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_CellHfCollision_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<CellHfCollision>& NiPointer<CellHfCollision>::operator=(CellHfCollision*);
 
-struct NiPointer_CellHfCollision {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CellHfCollision* NiPointer_CellHfCollision_operator_assign(NiPointer_CellHfCollision* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_CellHfCollision_operator_assign
 
 // @f4 0x14007f680  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_bhkWorld_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<bhkWorld>& NiPointer<bhkWorld>::operator=(bhkWorld*);
 
-struct NiPointer_bhkWorld {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_bhkWorld* NiPointer_bhkWorld_operator_assign(NiPointer_bhkWorld* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_bhkWorld_operator_assign
 
 // @f4 0x14007f6c0
 namespace ns_ExtraCell3D_scalar_deleting_dtor {
@@ -839,7 +741,7 @@ ExtraCell3D* ExtraCell3D_scalar_deleting_dtor(ExtraCell3D* self, uint32_t flags)
         ((void (*)(NiNode*))p->vtable[1])(p);
     self->vtbl = BSExtraData_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -860,7 +762,7 @@ BSExtraData* ExtraCellAcousticSpace_scalar_deleting_dtor(BSExtraData* object, un
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -882,7 +784,7 @@ BSExtraData* ExtraCellGodRays_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -904,7 +806,7 @@ BSExtraData* ExtraCellImageSpace_scalar_deleting_dtor(BSExtraData* object, unsig
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -926,7 +828,7 @@ BSExtraData* ExtraCellMusicType_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -948,7 +850,7 @@ BSExtraData* ExtraCellSkyRegion_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -970,7 +872,7 @@ BSExtraData* ExtraCellWaterType_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -992,7 +894,7 @@ BSExtraData* ExtraDetachTime_scalar_deleting_dtor(BSExtraData* object, unsigned 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1012,7 +914,7 @@ void* ExtraHavok::ExtraHavok_scalar_deleting_dtor(unsigned int flags)
 {
     ExtraHavok_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1033,7 +935,7 @@ BSExtraData* ExtraNorthRotation_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1055,7 +957,7 @@ BSExtraData* ExtraProcessMiddleLow_scalar_deleting_dtor(BSExtraData* object, uns
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1077,7 +979,7 @@ BSExtraData* ExtraRegionList_scalar_deleting_dtor(BSExtraData* object, unsigned 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1100,7 +1002,7 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
     }
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

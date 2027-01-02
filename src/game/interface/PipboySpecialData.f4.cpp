@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
 #include "shared/PipboyDataGroup.h"
@@ -80,7 +81,7 @@ public:
   ~BSStringT() {
     T *buffer = pString;
     if (buffer) {
-      MemoryManager::Instance().Deallocate(buffer, false);
+      operator delete[](buffer);
       pString = 0;
     }
   }

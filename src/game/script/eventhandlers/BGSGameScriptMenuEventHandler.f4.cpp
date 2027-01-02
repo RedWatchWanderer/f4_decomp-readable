@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <string.h>
@@ -186,11 +187,7 @@ protected:
 template <class K, class V>
 class BSTHashMap {
 public:
-    struct Entry {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
     static bool IsEndOrValid(const Entry* p, const Entry* e) { return p >= e || p->pNext != 0; }
     unsigned int size() const { return uiCapacity - uiFree; }
 
@@ -1240,7 +1237,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1632,7 +1629,6 @@ namespace GameScript
 		public:
 			EventRegistrationObjectList() {}
 			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
@@ -1982,7 +1978,6 @@ namespace GameScript
 		public:
 			EventRegistrationObjectList() {}
 			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
@@ -2953,7 +2948,6 @@ class EventRegistrationObjectList {
 public:
     EventRegistrationObjectList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool Load(const BSScript::IVMSaveLoadInterface& arSaveLoadInterface, const BSScript::IHandleReaderWriter& arHandleReaderWriter,

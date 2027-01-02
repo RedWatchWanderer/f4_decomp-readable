@@ -3,13 +3,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BGSSceneAction.h"
 #include "types/BGSStoryEvent.h"
-
-// src: PDB 1.10.155 (the game's global new over the memory manager)
-inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };

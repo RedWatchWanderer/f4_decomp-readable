@@ -6,7 +6,7 @@
 #include <math.h>
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSTempEffectParticle.h"
 #include "types/BSTempEffectDebris.h"
@@ -71,7 +71,7 @@ void BGSDebris::SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation,
             if (pdebrisData->flags & 1) {
                 NiMatrix3 debrisRot;
                 NiMatrix3_FromEulerAnglesZXY(&debrisRot, BSRandom_FloatTwoPi(), BSRandom_FloatTwoPi(), BSRandom_FloatTwoPi());
-                void *storage = MemoryManager::Instance().Allocate(72, 0, false);
+                void *storage = operator new(72);
                 if (storage)
                     BSTempEffectDebris_ctor_TESObjectCELL(storage, apCell, 90.0f, pdebrisData->filename, apSourceRef, arLocation,
                         debrisRot, NiPoint3_ZERO, NiPoint3_ZERO, afScale, false, false, false);

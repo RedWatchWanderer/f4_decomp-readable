@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/world/BGSEncounterZone in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "types/ENCOUNTER_ZONE_GAME_DATA.h"
@@ -38,7 +38,6 @@ struct ENCOUNTER_ZONE_DATA {
 class BGSEncounterZone : public TESForm {
 public:
     static void CreateNoZone();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     virtual ~BGSEncounterZone();
     BGSEncounterZone() {
         cFormType = ECZN_ID;

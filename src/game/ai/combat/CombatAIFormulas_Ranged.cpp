@@ -72,6 +72,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14123f4d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
@@ -304,7 +305,7 @@ float CombatAIFormulas::CalcRangedGunFireWaitTime(Actor *apActor,
   const TESObjectWEAP::InstanceData *data = arWeapon.spInstanceData;
   float ftime = weapon->AttackDelay(data) / weapon->Speed(data) -
                weapon->ChargeTime(data) / weapon->Speed(data);
-  ftime = ftime > 0.0f ? ftime : 0.0f;
+  ftime = BSMAX(ftime, 0.0f);
   float fbaseMult = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
   float fwaitTime =
       CombatAIFormulas_Interpolate(fbaseMult, fCombatRangedGunFireWaitTimeMax.uValue.f,
@@ -468,7 +469,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
   const TESObjectWEAP::InstanceData *data = arWeapon.spInstanceData;
   float ftime = weapon->AttackDelay(data) / weapon->Speed(data) -
                weapon->ChargeTime(data) / weapon->Speed(data);
-  ftime = ftime > 0.0f ? ftime : 0.0f;
+  ftime = BSMAX(ftime, 0.0f);
   float fbaseMult = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
   float fwaitTime =
       CombatAIFormulas_Interpolate(fbaseMult, fCombatRangedGunSuppressionFireWaitTimeMax.uValue.f,
@@ -512,7 +513,6 @@ class BSPointerHandle : public Handle
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -613,20 +613,6 @@ public:
 
 
 
-
-class TESModel : public BaseFormComponent
-{
-public:
-    const char* cModel;         // 0x08 a BSFixedString in the game
-    void* pTexturesA;           // 0x10
-    void* pMaterialsA;          // 0x18
-    uint32_t* pAddonsA;         // 0x20
-    uint8_t uiNumTextures;      // 0x28
-    uint8_t uiNumTexturesSRGB;  // 0x29
-    uint8_t uiNumAddons;        // 0x2A
-    uint8_t NumMaterials;       // 0x2B
-    uint8_t cFlags;             // 0x2C
-};
 
 // Race record data; only the flags word is named (name is a guess).
 struct RACE_DATA
@@ -898,13 +884,11 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
     float fminDistance = (pData ? pData->fMaxRange
         : static_cast<TESObjectWEAP*>(arWeapon.pObject)->weaponData.fMaxRange)
         * fCombatRangedGunBurstFireTimeMinDistanceMult.uValue.f;
-    fminDistance = fminDistance > fCombatRangedGunBurstFireTimeMinDistance.uValue.f ? fminDistance
-        : fCombatRangedGunBurstFireTimeMinDistance.uValue.f;
+    fminDistance = BSMAX(fminDistance, fCombatRangedGunBurstFireTimeMinDistance.uValue.f);
     float fmaxDistance = (pData ? pData->fMaxRange
         : static_cast<TESObjectWEAP*>(arWeapon.pObject)->weaponData.fMaxRange)
         * fCombatRangedGunBurstFireTimeMaxDistanceMult.uValue.f;
-    if (fmaxDistance >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f)
-        fmaxDistance = fCombatRangedGunBurstFireTimeMaxDistance.uValue.f;
+    fmaxDistance = BSMIN(fmaxDistance, fCombatRangedGunBurstFireTimeMaxDistance.uValue.f);
     float fmult = CombatAIFormulas_Interpolate(fdistanceSquared, fminDistance * fminDistance,
         fmaxDistance * fmaxDistance, fCombatRangedGunBurstFireTimeDistanceMult.uValue.f,
         -fCombatRangedGunBurstFireTimeDistanceMult.uValue.f);
@@ -1076,14 +1060,10 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
   float fdistanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apActor, apTarget);
   float fminDistance =
       arWeapon.Range() * fCombatRangedGunBurstFireTimeMinDistanceMult.uValue.f;
-  fminDistance = fminDistance > fCombatRangedGunBurstFireTimeMinDistance.uValue.f
-                  ? fminDistance
-                  : fCombatRangedGunBurstFireTimeMinDistance.uValue.f;
+  fminDistance = BSMAX(fminDistance, fCombatRangedGunBurstFireTimeMinDistance.uValue.f);
   float fmaxDistance =
       arWeapon.Range() * fCombatRangedGunBurstFireTimeMaxDistanceMult.uValue.f;
-  fmaxDistance = fmaxDistance >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f
-                 ? fCombatRangedGunBurstFireTimeMaxDistance.uValue.f
-                 : fmaxDistance;
+  fmaxDistance = BSMIN(fmaxDistance, fCombatRangedGunBurstFireTimeMaxDistance.uValue.f);
   float fmult = CombatAIFormulas_Interpolate_2(
       fdistanceSquared, fminDistance * fminDistance, fmaxDistance * fmaxDistance,
       fCombatRangedGunSuppressionBurstFireTimeDistanceMult.uValue.f,
@@ -1669,10 +1649,8 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
       }
       chargeTime /= chargeSpeed;
       attackDelay /= speed;
-      float shotTime = attackDelay > chargeTime ? attackDelay : chargeTime;
-      shotTime = shotTime > fCombatRangedGunShotTime.uValue.f
-                     ? shotTime
-                     : fCombatRangedGunShotTime.uValue.f;
+      float shotTime = BSMAX(attackDelay, chargeTime);
+      shotTime = BSMAX(shotTime, fCombatRangedGunShotTime.uValue.f);
       float fwaitTime = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor),
                                  fCombatRangedGunFireWaitTimeMax.uValue.f,
                                  fCombatRangedGunFireWaitTimeMin.uValue.f);

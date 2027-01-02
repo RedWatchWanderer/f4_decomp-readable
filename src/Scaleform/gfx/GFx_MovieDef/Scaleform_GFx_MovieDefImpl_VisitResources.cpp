@@ -94,9 +94,7 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
 struct AllocInfo
@@ -108,12 +106,8 @@ namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 public:
-    struct HeapDesc
-    {
-    };
-    struct LimitHandler
-    {
-    };
+    struct HeapDesc;
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -140,7 +134,7 @@ public:
     static void* __stdcall Alloc(UPInt size, const AllocInfo& info)                ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -355,9 +349,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -781,16 +772,12 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -880,9 +867,7 @@ public:
     }
     inline Resource*    GetResource(const ResourceBinding* pbindings) const;
 };
-struct ResourceBindData
-{
-};
+struct ResourceBindData;
 class ResourceBinding
 {
     friend class MovieDefImpl;

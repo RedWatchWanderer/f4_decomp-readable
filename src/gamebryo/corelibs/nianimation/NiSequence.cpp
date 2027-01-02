@@ -16,6 +16,8 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
@@ -271,7 +273,7 @@ void NiSequence_ctor(void*, int, int, int);
 
 void NiSequence_CreateObject()
 {
-    void* result = MemoryManager::Instance().Allocate(88, 0, false);
+    void* result = operator new(88);
     if (result != 0) {
         NiSequence_ctor(result, 0, 12, 12);
     }
@@ -677,31 +679,15 @@ NiTPrimitiveArray_char_ptr* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_ch
 }   // namespace ns_NiTPrimitiveArray_char_ctor
 
 // @f4 0x141c457e0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiTransformController>&
+    NiPointer<NiTransformController>::operator=(const NiPointer<NiTransformController>&);
+
 
 // @f4 0x141c45840
 namespace ns_NiPointer_NiTransformController_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -769,7 +755,7 @@ void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_p
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -795,7 +781,7 @@ void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -821,7 +807,7 @@ void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -847,7 +833,7 @@ void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* se
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -863,7 +849,7 @@ void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -897,7 +883,7 @@ void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** it
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate

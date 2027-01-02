@@ -593,17 +593,17 @@ struct File
     uint8_t pad8[0x10];
     void* Source; // +0x18
     uint8_t pad20[0x8];
-    unsigned char m28; // +0x28
+    unsigned char Const_Pool; // +0x28
     uint8_t pad29[0xb7];
-    unsigned char me0; // +0xe0
+    unsigned char Methods; // +0xe0
     uint8_t pade1[0x17];
-    unsigned char mf8; // +0xf8
+    unsigned char Metadata; // +0xf8
     uint8_t padf9[0x17];
-    unsigned char m110; // +0x110
+    unsigned char Traits; // +0x110
     uint8_t pad111[0x17];
-    unsigned char m128; // +0x128
+    unsigned char AS3_Classes; // +0x128
     uint8_t pad129[0x17];
-    unsigned char m140; // +0x140
+    unsigned char Scripts; // +0x140
     uint8_t pad141[0x17];
     unsigned char m158; // +0x158
 };
@@ -647,12 +647,12 @@ void Scaleform_GFx_AS3_Abc_File_dtor(File* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_AS3_Abc_File_vftable;
     Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(&apArg1->m158);
-    Scaleform_GFx_AS3_Abc_ScriptTable_dtor(&apArg1->m140);
-    Scaleform_GFx_AS3_Abc_ClassTable_dtor(&apArg1->m128);
-    Scaleform_GFx_AS3_Abc_TraitTable_dtor(&apArg1->m110);
-    Scaleform_GFx_AS3_Abc_MetadataTable_dtor(&apArg1->mf8);
-    Scaleform_GFx_AS3_Abc_MethodTable_dtor(&apArg1->me0);
-    Scaleform_GFx_AS3_Abc_ConstPool_dtor(&apArg1->m28);
+    Scaleform_GFx_AS3_Abc_ScriptTable_dtor(&apArg1->Scripts);
+    Scaleform_GFx_AS3_Abc_ClassTable_dtor(&apArg1->AS3_Classes);
+    Scaleform_GFx_AS3_Abc_TraitTable_dtor(&apArg1->Traits);
+    Scaleform_GFx_AS3_Abc_MetadataTable_dtor(&apArg1->Metadata);
+    Scaleform_GFx_AS3_Abc_MethodTable_dtor(&apArg1->Methods);
+    Scaleform_GFx_AS3_Abc_ConstPool_dtor(&apArg1->Const_Pool);
     Object2* sub = (Object2*)(((unsigned __int64)apArg1->Source) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
@@ -1367,9 +1367,9 @@ struct ConstPool
     void* ConstUInt_Data_Data; // +0x28
     void* ConstUInt_Data_Size; // +0x30
     unsigned __int64 ConstUInt_Data_Policy_Capacity; // +0x38
-    unsigned char m40; // +0x40
+    unsigned char ConstStr; // +0x40
     uint8_t pad41[0x17];
-    unsigned char m58; // +0x58
+    unsigned char ConstNamespace; // +0x58
     uint8_t pad59[0x17];
     void* const_ns_set_Data_Data; // +0x70
     void* const_ns_set_Data_Size; // +0x78
@@ -1423,8 +1423,8 @@ void ConstPool::Clear()
         (*(void**)&this->ConstUInt_Data_Policy_Capacity) = 0;
     }
     this->ConstUInt_Data_Size = 0;
-    Scaleform_ArrayData_Resize_StringView(&this->m40, 0);
-    Scaleform_ArrayData_Resize_NamespaceInfo(&this->m58, 0);
+    Scaleform_ArrayData_Resize_StringView(&this->ConstStr, 0);
+    Scaleform_ArrayData_Resize_NamespaceInfo(&this->ConstNamespace, 0);
     if (this->const_ns_set_Data_Size > 0 && (this->const_ns_set_Data_Policy_Capacity & -2) > 0)
     {
         if (this->const_ns_set_Data_Data != 0)
@@ -3496,26 +3496,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -3698,26 +3679,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

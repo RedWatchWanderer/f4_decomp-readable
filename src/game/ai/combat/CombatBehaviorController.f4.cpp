@@ -20,6 +20,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410bfd60  game/ai/combat/CombatBehaviorController.cpp:166
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -296,8 +297,6 @@ class CombatBehaviorResource : public NiRefObject
 public:
     CombatBehaviorResource(CombatBehaviorController* apController, const BSFixedString& arResourceID);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     CombatBehaviorController* pController;
     BSFixedString ResourceID;
@@ -524,7 +523,7 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   ThreadMap threadMap;
   if (bhasDefaultThread) {
     void *memory =
-        MemoryManager::Instance().Allocate(sizeof(CombatBehaviorThread), 0, false);
+        operator new(sizeof(CombatBehaviorThread));
     pDefaultThread = memory ? new (memory) CombatBehaviorThread(this, 0) : 0;
     CombatBehaviorThread::Load(apLoadGameBuffer, pDefaultThread);
     BuildThreadMap(&threadMap, pDefaultThread);
@@ -547,8 +546,7 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, resourceID);
     CombatBehaviorResource *resource;
     if (!ResourceMap.kernel.GetAt(resourceID, resource)) {
-      void *memory = MemoryManager::Instance().Allocate(
-          sizeof(CombatBehaviorResource), 0, false);
+      void *memory = operator new(sizeof(CombatBehaviorResource));
       resource =
           memory ? new (memory) CombatBehaviorResource(this, resourceID) : 0;
     }

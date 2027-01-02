@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "TESObjectREFR.h"
 #include "Workshop_ExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
@@ -38,8 +38,6 @@ public:
   float fCapacity, fLoad;
   PowerGrid() : fCapacity(0), fLoad(0) {}
   ~PowerGrid();
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
   bool ContainsNode(TESObjectREFR *);
   void Merge(PowerGrid &);
 };

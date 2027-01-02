@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <Windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/HeapBlock.h"
 
 // @f4 0x141b1a1d0  bscore/MemoryHeap.cpp:57
@@ -539,7 +539,7 @@ extern "C" MemoryHeap* MemoryHeap_scalar_deleting_dtor(MemoryHeap* self, int fla
     self->bDeletingHeap = 1;
     AbstractHeap_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -564,7 +564,7 @@ extern "C" UnitTestMemoryHeap* UnitTestMemoryHeap_scalar_deleting_dtor(UnitTestM
     self->bDeletingHeap = 1;
     AbstractHeap_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

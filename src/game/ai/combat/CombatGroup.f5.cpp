@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -49,6 +50,7 @@
 #include "types/ClusterMember.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/CombatGroupDetectionListener.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141025c00  game/ai/combat/CombatGroup.cpp:682
 namespace ns_CombatGroup_Update {
@@ -280,7 +282,6 @@ class BSPathingAvoidNodeArray : public Private::BSTArray<BSPathingAvoidNode, BST
 public:
     BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     unsigned int m_uiRefCount;
@@ -1651,13 +1652,13 @@ void CombatGroup::ComputeSearchArea()
                 float fdistanceSquared;
                 if (pTarget) {
                     fdistanceSquared = CombatUtilities::CalculateDistanceSquared(pMember, pTarget);
-                    fdistanceSquared = fdistanceSquared < fMaxDistanceSquared ? fdistanceSquared : fMaxDistanceSquared;
+                    fdistanceSquared = BSMIN(fdistanceSquared, fMaxDistanceSquared);
                 } else {
                     fdistanceSquared = fMaxDistanceSquared;
                 }
 
                 float fWeight = (fMaxDistanceSquared - fdistanceSquared) / fMaxDistanceSquared;
-                fWeight = fWeight > 0.01f ? fWeight : 0.01f;
+                fWeight = BSMAX(fWeight, 0.01f);
                 searchLocationArray.Add(fWeight, pMember->GetWorldLocation());
             }
         }
@@ -1721,10 +1722,7 @@ void CombatGroup::ComputeSearchArea()
              fminRadius = fCombatSearchExteriorRadiusMin.uValue.f;
             fmaxRadius = fCombatSearchExteriorRadiusMax.uValue.f;
         }
-        if (fSearchRadius > fmaxRadius)
-            fSearchRadius = fmaxRadius;
-        else if (fSearchRadius < fminRadius)
-            fSearchRadius = fminRadius;
+        BSClamp(fSearchRadius, fminRadius, fmaxRadius);
 
         if (weightedOffset.x * weightedOffset.x + weightedOffset.y * weightedOffset.y + weightedOffset.z * weightedOffset.z > fSearchRadius * fSearchRadius) {
             weightedOffset.Unitize();

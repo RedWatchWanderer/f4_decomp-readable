@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 
@@ -24,7 +24,7 @@ struct AllocationTagScope {
 Object* NiPSysGravityStrengthCtlr_CreateObject()
 {
     AllocationTagScope scope(0x3e);
-    Object* object = static_cast<Object*>(MemoryManager::Instance().Allocate(0x60, 0, false));    Object* result = 0;
+    Object* object = static_cast<Object*>(operator new(0x60));    Object* result = 0;
     if (object) {
         NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysGravityStrengthCtlr_vftable;

@@ -63,6 +63,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "types/BSMultiBound.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5087,6 +5088,12 @@ BSChildLockExtra* BSChildLockExtra_ctor(BSChildLockExtra* p)
 
 // @f4 0x1403e72d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:217
 namespace ns_QueuedAttachData_ctor {
+struct NiAVObject
+{
+    char pad0[0x28];
+    void* m_pkParent; // +0x28
+};
+
 extern "C" void TESObjectREFR_GetHandle(void* self, void* other);
 extern "C" void LockChildAccess(void* self);
 
@@ -5100,7 +5107,7 @@ extern "C" QueuedAttachData* QueuedAttachData_ctor(QueuedAttachData* self, void*
     TESObjectREFR_GetHandle(aChildRef, self);
     self->RunMultiboundTest = aRunMultiboundTest;
     void* result = reinterpret_cast<TESObjectREFR*>(aChildRef)->Get3D();
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x28);
+    void* p = reinterpret_cast<NiAVObject*>(result)->m_pkParent;
     if (p != nullptr) {
         LockChildAccess(p);
     }
@@ -5296,56 +5303,12 @@ uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 }   // namespace ns_QueuedNodeAttaches_dtor
 
 // @f4 0x1403e77a0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSMultiBound>& NiPointer<BSMultiBound>::operator=(const NiPointer<BSMultiBound>&);
+
 
 // @f4 0x1403e77e0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSMultiBoundNode>& NiPointer<BSMultiBoundNode>::operator=(BSMultiBoundNode*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1403e79f0  shared/animation/animationsystemutils_visitor.h:28
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FindUserControlledClipGenerator {
@@ -5453,12 +5416,12 @@ void std_default_delete_QueuedNodeAttaches_operator_call(void*, Arg1* _Ptr)
 	if (_Ptr)
 	{
 	BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&_Ptr->k10);
-	NiRefObject* v0 = _Ptr->spParentNode;
-	if (v0)
+	NiRefObject* ptmp = _Ptr->spParentNode;
+	if (ptmp)
 	{
-	if (!_InterlockedDecrement(&v0->m_uiRefCount))
+	if (!_InterlockedDecrement(&ptmp->m_uiRefCount))
 	{
-	v0->DeleteThis();
+	ptmp->DeleteThis();
 	}
 	}
 	MemoryManager::Instance().Deallocate(_Ptr, false);
@@ -5611,7 +5574,7 @@ struct QueuedCellAttachManager;
 struct QueuedCellAttachManager
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char QueuedAttaches; // +0x8
     uint8_t pad9[0xf];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf];
@@ -5627,9 +5590,9 @@ void* BSTArrayHeapAllocator_dtor(void*);
 void* QueuedCellAttachManager_scalar_deleting_dtor(QueuedCellAttachManager* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(&apArg1->m28, apArg2);
-    BSTArray_Clear_QueuedNodeAttaches(&apArg1->m8, 1);
+    BSTArray_Clear_QueuedNodeAttaches(&apArg1->QueuedAttaches, 1);
     BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArrayHeapAllocator_dtor(&apArg1->QueuedAttaches);
     BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = 0;
     if ((apArg2 & 1) != 0)
     {

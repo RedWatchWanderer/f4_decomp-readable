@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <atomic>
@@ -581,7 +581,7 @@ void* NiPSysModifier_scalar_deleting_dtor(NiPSysModifier* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

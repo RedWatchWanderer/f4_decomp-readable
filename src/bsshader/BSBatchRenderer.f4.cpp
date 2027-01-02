@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "types/BSRenderPass.h"
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
@@ -322,10 +322,6 @@ public:
     explicit BSBatchRenderer(unsigned int auiInitialSize);
     void RegisterPassGeometryGroup(BSRenderPass* apPass, GEOMETRY_GROUP_ENUM aeGroup, bool abAppendPass);
 
-    void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     void operator delete(void* apMem);
 
     class GeometryGroup;

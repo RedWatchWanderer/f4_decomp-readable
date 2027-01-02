@@ -21,6 +21,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CombatObjectBase.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -54,6 +55,7 @@
 #include "layout/NiPointer_CombatThreat.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -964,8 +966,7 @@ void CombatThreatLOF_Initialize(CombatThreatLOF* self, const void* arThreatData)
     uint32_t* tail = &self->Flags;
     CombatThreat_Initialize(self, arThreatData);
     float v = self->fLength;
-    if (v >= fCombatThreatLOFMaxLength_uValue_str)
-        v = fCombatThreatLOFMaxLength_uValue_str;
+    v = BSMIN(v, fCombatThreatLOFMaxLength_uValue_str);
     self->fLength = v;
     union { float f; uint32_t u; } pun;
     pun.f = AITimer_fTimer + fCombatThreatLOFExpireTime_uValue_str;
@@ -1854,13 +1855,7 @@ public:
 
 namespace CombatMathUtilities
 {
-    class Shape
-    {
-    public:
-        uint16_t usID;
-        uint8_t ucType;
-        int8_t Flags;
-    };
+    class Shape;
 }
 
 class CombatThreatHashMap
@@ -1949,12 +1944,7 @@ public:
 
 
 namespace CombatMathUtilities {
-    class Shape {
-    public:
-        uint16_t usID;
-        uint8_t ucType;
-        char Flags;
-    };
+    class Shape;
 }
 
 class CombatThreat {
@@ -3913,26 +3903,11 @@ public:
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
 };
 
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     NiPoint3 P1;
     NiPoint3 P2;
     float fRadius;
-    float fLength;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
     float fLength;
 };
 
@@ -4001,12 +3976,6 @@ class ShapeT : public Shape {
 public:
     ShapeT() {}
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -4093,26 +4062,11 @@ public:
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
 };
 
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
-};
-
 class Capsule : public ShapeT<Capsule> {
 public:
     NiPoint3 P1;
     NiPoint3 P2;
     float fRadius;
-    float fLength;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
     float fLength;
 };
 
@@ -4181,12 +4135,6 @@ class ShapeT : public Shape {
 public:
     ShapeT() {}
     explicit ShapeT(uint32_t a_type) : Shape(a_type) {}
-};
-
-class Sphere : public ShapeT<Sphere> {
-public:
-    NiPoint3 Center;
-    float fRadius;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -4284,15 +4232,6 @@ public:
     NiPoint3 P1;
     NiPoint3 P2;
     float fRadius;
-    float fLength;
-};
-
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
     float fLength;
 };
 
@@ -4981,7 +4920,7 @@ void HashMap::BSTScatterTableBase_KillTable_CombatThreat(void (*aFunctor)(BSTSca
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat* entries = m_entries;
-			MemoryManager::Instance().Deallocate(entries, false);
+			ourFree(entries);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -5637,9 +5576,7 @@ namespace ns_AutoRegisterFactory_ctor_CombatThreatExplosion {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -5883,7 +5820,7 @@ void BSTScatterTableBase_dtor_CombatThreat(BSTScatterTableBase* apThis)
             ++pEntry;
         }
         pEntry = apThis->pTable;
-        MemoryManager::Instance().Deallocate(pEntry, false);
+        ourFree(pEntry);
         apThis->uiSize = 0;
         apThis->uiFree = 0;
         apThis->pTable = 0;
@@ -5964,34 +5901,16 @@ BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat& BSTScatterTableEntry_u
 }   // namespace ns_BSTScatterTableEntry_operator_assign_CombatThreat
 
 // @f4 0x1410ac6d0  bscore/BSTScatterTable.h:137
-struct RefCountedObject {
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
+struct RefCountedObject : public NiRefObject {};
 
 struct RefHandle {
-    RefCountedObject* object;
+    NiPointer<RefCountedObject> object;
 };
 
 bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat(RefHandle** handle, void* unused, RefCountedObject** arValue)
 {
     RefHandle* holder = *handle;
-    RefCountedObject* incoming = *arValue;
-    RefCountedObject* current = holder->object;
-
-    if (current != incoming) {
-        if (incoming != 0) {
-            _InterlockedIncrement(&incoming->m_uiRefCount);
-        }
-        holder->object = incoming;
-        if (current != 0) {
-            if (_InterlockedDecrement(&current->m_uiRefCount) == 0) {
-                current->DeleteThis();
-            }
-        }
-    }
+    holder->object = *arValue;
     return true;
 }
 
@@ -6054,7 +5973,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatThreatExplosion>* 
 {
     object->AutoRegisterCombatObject<CombatThreatExplosion>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6119,7 +6038,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatThreatLOF>* object
 {
     object->AutoRegisterCombatObject<CombatThreatLOF>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6184,7 +6103,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatThreatMelee>* obje
 {
     object->AutoRegisterCombatObject<CombatThreatMelee>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6249,7 +6168,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatThreatProjectile>*
 {
     object->AutoRegisterCombatObject<CombatThreatProjectile>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6305,7 +6224,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatExplosion, BSTCre
 {
     object->AutoRegisterCreator<CombatThreatExplosion, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6361,7 +6280,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatLOF, BSTCreateFac
 {
     object->AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6417,7 +6336,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatMelee, BSTCreateF
 {
     object->AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6473,7 +6392,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatProjectile, BSTCr
 {
     object->AutoRegisterCreator<CombatThreatProjectile, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6520,7 +6439,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatThreatExplosion, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6567,7 +6486,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6614,7 +6533,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6661,7 +6580,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6697,7 +6616,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatExplosion, CombatOb
 {
     object->BSTDerivedCreator<CombatThreatExplosion, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6733,7 +6652,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatLOF, CombatObjectBa
 {
     object->BSTDerivedCreator<CombatThreatLOF, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6769,7 +6688,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatMelee, CombatObject
 {
     object->BSTDerivedCreator<CombatThreatMelee, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6805,7 +6724,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatProjectile, CombatO
 {
     object->BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6814,7 +6733,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatProjectile, CombatO
 // @f4 0x1410acc30
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat(void** self, uint32_t flags) {
@@ -6841,7 +6760,7 @@ void* ScalarDeletingDestructor(CombatThreat* object, unsigned int flags)
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6859,7 +6778,7 @@ void* ScalarDeletingDestructor(CombatThreatExplosion* object, unsigned int flags
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6877,7 +6796,7 @@ void* ScalarDeletingDestructor(CombatThreatLOF* object, unsigned int flags)
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6895,7 +6814,7 @@ void* ScalarDeletingDestructor(CombatThreatMelee* object, unsigned int flags)
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6913,7 +6832,7 @@ void* ScalarDeletingDestructor(CombatThreatProjectile* object, unsigned int flag
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6926,7 +6845,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CombatThreat(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatThreat
 
@@ -6963,11 +6882,6 @@ public:
     {
     }
     virtual ~CombatThreat();
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     uint32_t iThreatID;
     uint32_t hThreatRef_iBits;
@@ -7028,11 +6942,6 @@ public:
     }
     virtual ~CombatThreat();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     uint32_t iThreatID;
     uint32_t hThreatRef_iBits;
     char unknown018[0x30];
@@ -7092,11 +7001,6 @@ public:
     }
     virtual ~CombatThreat();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     uint32_t iThreatID;
     uint32_t hThreatRef_iBits;
     char unknown018[0x30];
@@ -7155,11 +7059,6 @@ public:
     {
     }
     virtual ~CombatThreat();
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     uint32_t iThreatID;
     uint32_t hThreatRef_iBits;
@@ -7354,11 +7253,11 @@ struct TargetObject {
     uint64_t unk_field_2;
     void* field_0x10;
     uint64_t unk_field_3;
-    void* field_0x20;
+    void* pTable;
 };
 
 extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
+    void* base_ptr = this_ptr->pTable;
 
     if (base_ptr != nullptr) {
         uint32_t index = this_ptr->field_0x04;
@@ -7385,11 +7284,11 @@ struct TargetObject {
     uint64_t unk_field_2;
     void* field_0x10;
     uint64_t unk_field_3;
-    void* field_0x20;
+    void* pTable;
 };
 
 extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap_2(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
+    void* base_ptr = this_ptr->pTable;
 
     if (base_ptr != nullptr) {
         uint32_t index = this_ptr->field_0x04;
@@ -7930,9 +7829,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreat() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -7958,7 +7855,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreat() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatThreat

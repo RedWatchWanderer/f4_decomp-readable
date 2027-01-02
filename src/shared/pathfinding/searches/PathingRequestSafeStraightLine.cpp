@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
@@ -315,7 +315,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestSafeStraightLine(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -333,7 +333,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -351,7 +351,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -375,7 +375,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestSafeStraightLine_
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -407,7 +407,7 @@ extern "C" void* PathingRequestSafeStraightLine_scalar_deleting_dtor(layout::Pat
     PathingRequest_dtor(self);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -430,7 +430,7 @@ void PathingRequestClosePoint_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PathingRequestSafeStraightLine_BSPathingRequest_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x190, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x190));
 	if (r1)
 	{
 	PathingRequestClosePoint_ctor(r1);

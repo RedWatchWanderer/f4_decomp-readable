@@ -376,7 +376,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -405,9 +405,6 @@ class RefCountImpl : public RefCountImplCore
 public:
      void    AddRef();
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -686,9 +683,7 @@ class Event : public Waitable, public AcquireInterface
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 class Log : public RefCountBase<Log, Stat_Default_Mem>
@@ -938,9 +933,7 @@ public:
 class KeyboardState : public RefCountBase<KeyboardState, Stat_Default_Mem>
 {
 public:
-    class IListener
-    {
-    };
+    class IListener;
 protected:
     IListener*          pListener;
     class KeyQueue
@@ -2953,7 +2946,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3216,9 +3209,7 @@ class Image;
 class Texture : public RefCountBase<Texture, StatRender_TextureManager_Mem>, public ListNode<Texture>
 {
 };
-class ImageUpdateSync
-{
-};
+class ImageUpdateSync;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 };
@@ -3290,9 +3281,7 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
@@ -5021,12 +5010,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -5037,19 +5021,10 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Scaleform_RefCountImpl_Release();
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
-{
 };
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
@@ -5213,17 +5188,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
-class TreeContainer : public TreeNode
-{
-};
-class TreeRoot : public TreeContainer
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 class AccelerometerInterface : public State
@@ -6549,9 +6513,7 @@ public:
     void OnMouseUp(Movie* pmovie, int buttonsState, InteractiveObject* ptopmost);
 };
 
-class State : public RefCountVImpl
-{
-};
+class State;
 
 class StateBag
 {
@@ -9157,7 +9119,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -9187,9 +9149,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -9648,9 +9607,7 @@ public:
 class KeyboardState : public RefCountBase<KeyboardState, Stat_Default_Mem>
 {
 public:
-    class IListener
-    {
-    };
+    class IListener;
 protected:
     IListener*          pListener;
     class KeyQueue

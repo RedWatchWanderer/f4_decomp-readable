@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSSoundOutput in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "TESForm.h"
@@ -246,32 +247,6 @@ public:
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
@@ -1143,11 +1118,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1158,9 +1133,9 @@ void* BSTObjectArena_ctor_BSISoundOutputModel(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1331,7 +1306,7 @@ ConcreteFormFactory<BGSSoundOutput, 135>* ConcreteFormFactory_BGSSoundOutput_135
 {
     object->ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1362,7 +1337,7 @@ ConcreteFormFactory<BGSSoundOutput, 135>* ConcreteObjectFormFactory_BGSSoundOutp
 {
     object->ConcreteFormFactory<BGSSoundOutput, 135>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1401,7 +1376,7 @@ BGSSoundOutput* BGSSoundOutput::BGSSoundOutput_scalar_deleting_dtor(uint32_t fla
     BSISoundOutputModel_dtor(&model);
     TESForm_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1417,7 +1392,7 @@ void* BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_dtor(voi
     BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1438,7 +1413,7 @@ void* BSISoundOutputModel_scalar_deleting_dtor(void* object, uint32_t flags)
     BSISoundOutputModel_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1453,7 +1428,7 @@ void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_dtor(void
     BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1706,7 +1681,7 @@ void TESForm_ctor(BGSSoundOutput* object);
 // src: RTTI (allocates and constructs a BGSSoundOutput)
 BGSSoundOutput* CreateBGSSoundOutput()
 {
-    BGSSoundOutput* object = static_cast<BGSSoundOutput*>(MemoryManager::Instance().Allocate(sizeof(BGSSoundOutput), 0, false));
+    BGSSoundOutput* object = static_cast<BGSSoundOutput*>(operator new(sizeof(BGSSoundOutput)));
     if (object) {
         TESForm_ctor(object);
         object->cFormType = SOPM_ID;

@@ -655,10 +655,7 @@ public:
     {
     };
 
-    struct PrioritizedTask
-    {
-        uint8_t m_reserved[8];
-    };
+    struct PrioritizedTask;
 
     GetNextTaskResult finishTaskAndGetNextInGraph(PrioritizedTask* nextTask, WaitingMode waitingMode,
                                                  hkHandle<unsigned char, 255, GraphIdDiscriminant> graphId,
@@ -1257,14 +1254,6 @@ template hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator>::~hkArr
 namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x1417634d0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -1399,7 +1388,7 @@ struct hkTaskQueue
     void* m_queueSpu_m_contents_m_data;
     int m_queueSpu_m_contents_m_size;
     int m_queueSpu_m_contents_m_capacityAndFlags;
-    bool m88;
+    bool m_queueLock;
     uint8_t pad89[0x27];
     void* mb0;
     uint8_t padb8[0x10];
@@ -1419,7 +1408,7 @@ struct hkMemoryAllocator
 struct Object4
 {
     uint8_t pad0[0x4c];
-    unsigned char m4c;
+    unsigned char m_pod_m_isEmpty;
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -1458,7 +1447,7 @@ void hkTaskQueue::hkTaskQueue_dtor()
     hkSemaphore_dtor(&apArg1->m_taskAvailableSignal);
     void* vtbl = hkBaseObject_vftable;
     (&apArg1->mb0)[0] = vtbl;
-    DeleteCriticalSection(&apArg1->m88);
+    DeleteCriticalSection(&apArg1->m_queueLock);
     clearAndDeallocate((Object3*)&apArg1->m_queueSpu_m_contents_m_data, 8);
     Object3* rdi = (Object3*)((char*)apArg1 + 0x68);
     clearAndDeallocate(rdi, 8);
@@ -1472,7 +1461,7 @@ void hkTaskQueue::hkTaskQueue_dtor()
     for (int i = 0; i < apArg1->m_graphInfos_m_elements_m_size; ++i)
     {
         Object4* sub2 = (Object4*)((uint8_t*)apArg1->m_graphInfos_m_elements_m_data + (__int64)i * 0x58);
-        if (!sub2->m4c)
+        if (!sub2->m_pod_m_isEmpty)
         {
             hkTaskScheduler_dtor(sub2);
         }
@@ -2139,12 +2128,6 @@ public:
     int m_numRemainingTasks;
 };
 
-class hkTaskQueueEx : public hkTaskQueue
-{
-public:
-    void addAvailableTasksInGraph(GraphId graphId, LockMode lockMode);
-};
-
 template hkTaskQueue::GraphId hkFreeListArray<hkTaskQueue::GraphInfo, hkTaskQueue::GraphId, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::allocate();
 }   // namespace ns_hkFreeListArray_allocate_hkTaskQueue
 
@@ -2263,14 +2246,6 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 namespace ns_hkArray_clearAndDeallocate_PrioritizedTask {
 // src: PC_PDB_2019 0x140060630 (twin 0x141764100)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -2283,14 +2258,6 @@ template struct hkArray<Elem>;
 // @f4 0x141764160  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TaskInfo {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141764160)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

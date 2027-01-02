@@ -27,6 +27,7 @@
 #include "types/ExtraDataList.h"
 #include "types/NiControllerSequence.h"
 #include "types/Main.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14129c770  game/interface/menus/LockpickingMenu.cpp:430
 namespace ns_LockpickingMenu_AdvanceMovie {
@@ -297,11 +298,7 @@ void LockpickingMenu::UpdateAnimations() {
             fCurrLockAnimElapsedSecs += appTimer_fRealTimeDelta;
             float fEnd = poldAnim->m_fEndKeyTime;
             float fBegin = poldAnim->m_fBeginKeyTime;
-            if (fCurrLockAnimElapsedSecs > fEnd) {
-                fCurrLockAnimElapsedSecs = fEnd;
-            } else if (fCurrLockAnimElapsedSecs < fBegin) {
-                fCurrLockAnimElapsedSecs = fBegin;
-            }
+            BSClamp(fCurrLockAnimElapsedSecs, fBegin, fEnd);
         }
     }
     bAnimating = pCurrPickAnim || pCurrLockAnim;
@@ -650,11 +647,7 @@ void LockpickingMenu::DamageLockpick() {
             LockpickingMenu_fPickHealth_S -= (100.0f / fPickBreakSecs) * appTimer_fRealTimeDelta;
         }
 
-        if (LockpickingMenu_fPickHealth_S > 100.0f) {
-            LockpickingMenu_fPickHealth_S = 100.0f;
-        } else if (!(LockpickingMenu_fPickHealth_S >= 0.0f)) {
-            LockpickingMenu_fPickHealth_S = 0.0f;
-        }
+        BSClamp(LockpickingMenu_fPickHealth_S, 0.0f, 100.0f);
     }
 
     Scaleform::GFx::Value param(LockpickingMenu_fPickHealth_S);

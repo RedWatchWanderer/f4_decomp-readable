@@ -18,13 +18,14 @@
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_112.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <atomic>
 #include <emmintrin.h>
 #include "shared/MovementMessage.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14249f730  bspathfinding/BSPathingSolution.cpp:1606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -391,8 +392,7 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
         fMinHeight += factorFloatHeight;
         NiPoint2 navMeshZRange;
         editLoc.GetNavMeshZRange(navMeshZRange);
-        if (navMeshZRange.x + factorFloatHeight > fMinHeight)
-            fMinHeight = navMeshZRange.x + factorFloatHeight;
+        fMinHeight = BSMAX(navMeshZRange.x + factorFloatHeight, fMinHeight);
         float fMaxHeight = navMeshZRange.y;
         if (fMaxHeight < FLT_MAX)
         {
@@ -597,18 +597,6 @@ class BSPathing
 public:
     bool ComputePathTangents(BSPathingSolution& arPath, const bool abLockStartTangent, const bool abLockGoalTangent) const;
 };
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 

@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include "NiRefObject.h"
@@ -333,7 +333,7 @@ void Actor::ConstructorInitialize(bool abAddToProcessList) {
     fVoiceTimer = -1.0f;
     fVoiceLengthTotal = -1.0f;
     pCombatController = 0;
-    AIProcess* pProc = static_cast<AIProcess*>(MemoryManager::Instance().Allocate(sizeof(AIProcess), 0, false));
+    AIProcess* pProc = static_cast<AIProcess*>(operator new(sizeof(AIProcess)));
     pCurrentProcess = pProc ? new (pProc) AIProcess() : 0;
     if (abAddToProcessList) {
         if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bFlag1010 && !pSaveLoadGame->IsFlagBit1Set()) {

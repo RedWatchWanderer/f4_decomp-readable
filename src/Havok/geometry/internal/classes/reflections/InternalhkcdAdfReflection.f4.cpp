@@ -23,23 +23,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapA
 
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-class hkMemoryRouter {
-public:
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-    hkMemoryAllocator& heap() { return *m_heap; }
-    uint64_t unk00;
-    uint64_t m_stack_m_impl;
-    uint64_t unk10;
-    uint64_t m_stack_m_cur;
-    uint64_t m_stack_m_end;
-    uint64_t m_stack_m_firstNonLifoEnd;
-    uint64_t m_stack_m_cachedEmptySlab;
-    uint64_t m_stack_m_slabAllocator;
-    uint64_t m_stack_m_largeAllocator;
-    uint64_t m_stack_m_internalAllocator;
-    uint64_t m_temp;
-    hkMemoryAllocator* m_heap;   // 58
-};
 
 struct hkcdAdf {
     ~hkcdAdf();

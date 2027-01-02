@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class CombatManager;
 class CombatManager {
@@ -44,7 +44,7 @@ void CombatManager::ClearData()
         this_00 = (*(uint8_t ***)(self + 0x10))[i];
         if (this_00 != (uint8_t *)0x0) {
             CombatGroup_dtor(this_00);
-            MemoryManager::Instance().Deallocate((void *)(this_00), false);
+            operator delete((void *)(this_00));
         }
     }
     for (index2 = 0; index2 < *(uint16_t *)(self + 0x1a); index2++) {
@@ -99,13 +99,13 @@ void CombatManager::ClearData()
     v2 = *(uint8_t **)(self + 0x20);
     if (v2 != (uint8_t *)0x0) {
         BSTScatterTableBase_dtor_int64 ((uint8_t *)((int64_t)v2 + 8));
-        MemoryManager::Instance().Deallocate((void *)(v2), false);
+        operator delete((void *)(v2));
     }
     this_01 = *(uint8_t **)(self + 0x28);
     *(uint64_t *)(self + 0x20) = 0;
     if (this_01 != (uint8_t *)0x0) {
         CombatBlackboard_dtor(this_01);
-        MemoryManager::Instance().Deallocate((void *)(this_01), false);
+        operator delete((void *)(this_01));
     }
     *(uint64_t *)(self + 0x28) = 0;
     return;

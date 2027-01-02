@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/NiColor.h"
 #include "types/NiRTTI.h"
@@ -46,7 +47,7 @@ public:
 
     void Deallocate(char* apMemory)
     {
-        MemoryManager::Instance().Deallocate(apMemory, false);
+        operator delete[](apMemory);
     }
 };
 

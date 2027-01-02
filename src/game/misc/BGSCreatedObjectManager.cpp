@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include "Setting.h"
@@ -706,7 +707,7 @@ void BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
         }
       }
       MapEntry *table = Potions.kernel.entries;
-      MemoryManager::Instance().Deallocate(table, false);
+      ourFree(table);
       Potions.kernel.entries = 0;
     }
     Potions.kernel.capacity = 0;
@@ -729,7 +730,7 @@ void BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
         }
       }
       MapEntry *table = Poisons.kernel.entries;
-      MemoryManager::Instance().Deallocate(table, false);
+      ourFree(table);
       Poisons.kernel.entries = 0;
     }
     Poisons.kernel.capacity = 0;
@@ -1095,7 +1096,7 @@ void BGSCreatedObjectManager_SetEffectItemData(BSTArray_EffectItem* arEffectData
             }
         }
 
-        void* storage = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* storage = operator new(0x28);
         void* item;
         if (storage != 0)
         {
@@ -1164,9 +1165,6 @@ struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {
 class EnchantmentItem : public TESForm {
 public:
   EnchantmentItem() throw();
-  static void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
   char magicData[0x98 - 0x20];
   EffectItem **effects;
   unsigned __int64 allocation;
@@ -1433,7 +1431,7 @@ void TESDataHandler_AddFormToDataHandler(unsigned __int64, unsigned __int64);
 
 unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 arEffectDataA, bool abWeapon)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x100, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x100);
 	unsigned __int64 result;
 	if (r1)
 	{
@@ -1515,9 +1513,6 @@ class AlchemyItem : public MagicItem {
 public:
   AlchemyItem() throw();
   char rest[0x1e0 - 0xb0];
-  static void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 
 class BGSDefaultObjectManager {
@@ -2161,7 +2156,7 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void BSTScatterTableBase_KillTable_BGSCreatedObjectManager(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
@@ -2347,7 +2342,7 @@ extern "C" void FreeFunc_RunOn_BSTSet_MagicItem_BSTScatterTableDefaultHashPolicy
             rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
         rbx = *reinterpret_cast<void**>(rbp + 0x20);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        ourFree(rbx);
         *reinterpret_cast<void**>(rbp + 0x20) = nullptr;
     }
     *reinterpret_cast<uint64_t*>(rbp + 4) = 0;
@@ -2608,7 +2603,7 @@ void BSTScatterTableBase_dtor_BGSCreatedObjectManager(BSTScatterTableBase* self)
             entries += 32;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -2763,7 +2758,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCreatedObjectManager(BSTScatt
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -2782,7 +2777,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_BSTSet
     sink->pNext = 0;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2812,7 +2807,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_BGSCreatedObjectManager(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 32;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCreatedObjectManager
 
@@ -2896,7 +2891,7 @@ void EffectItemArray::ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCo
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCreatedObjectManager {
 void BSTScatterTableHeapAllocator_Deallocate_BGSCreatedObjectManager(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSCreatedObjectManager
 
@@ -3277,7 +3272,7 @@ void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(Table_BSTScatterTableBas
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -3306,7 +3301,7 @@ void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(Table_BSTScatterTableBas
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSCreatedObjectManager

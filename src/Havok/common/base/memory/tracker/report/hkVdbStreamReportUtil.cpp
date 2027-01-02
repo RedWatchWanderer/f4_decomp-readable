@@ -138,11 +138,7 @@ template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     hkResult get(KEY key, VAL* out) const;
 

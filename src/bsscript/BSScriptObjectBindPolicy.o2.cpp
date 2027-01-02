@@ -1,4 +1,6 @@
 // Functions of bsscript/BSScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <utility>
@@ -25,6 +27,7 @@
 #include <xutility>
 #include <xmemory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "shared/AlwaysMatch.h"
@@ -49,6 +52,8 @@
 #include "layout/BSScript_MergedBoundScript.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -1919,10 +1924,7 @@ void* std_vector_end_UgcReleaseNote(PointerStruct* src, void* dst)
 
 // @f4 0x1426b2fc0
 namespace ns_std_vector_erase_FixedString_10 {
-struct Entry {
-    void* m_dynamicBuffer__Myfirst;
-    void (*m_dynamicBuffer__Mylast)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -2007,10 +2009,7 @@ Iter Vec::std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_eras
 
 // @f4 0x1426b3120
 namespace ns_std_vector_erase_MediaImageFile {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 
@@ -9508,9 +9507,7 @@ void __cdecl atexit_BSFixedString_QEmptyString_empty();
 
 namespace BSScript {
 
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 class BoundScript {
 public:
@@ -10676,13 +10673,9 @@ namespace BSContainer
 
 namespace BSScript
 {
-    class BSStorage
-    {
-    };
+    class BSStorage;
 
-    class IHandleReaderWriter
-    {
-    };
+    struct IHandleReaderWriter;
 
     class BoundScript
     {
@@ -10886,7 +10879,7 @@ void EntryTable::BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTa
                 {
                     BSScript_BoundScript_ClearProperties(value);
                     BSFixedString_dtor(&value->sType);
-                    MemoryManager::Instance().Deallocate(value, false);
+                    ourFree(value);
                 }
                 BSFixedString_dtor(&pentry->key);
             }
@@ -10997,7 +10990,7 @@ struct EntryView
     uint8_t* occupied;
 };
 
-struct ClearAttachedScriptsFunctor {};
+struct ClearAttachedScriptsFunctor;
 
 static inline void FreeMemory(void* memory)
 {
@@ -12456,9 +12449,8 @@ struct SharedMember
 };
 
 // Shared data with its reference count first.
-struct BSScript_BoundScript
+struct BSScript_BoundScript : public BSIntrusiveRefCounted
 {
-    long uiRefCount;
     uint32_t pad04;
     SharedMember member;  // 0x08
 
@@ -12481,9 +12473,7 @@ SharedDataPointer& SharedDataPointer::BSTSmartPointer_operator_assign_BSScriptOb
     BSScript_BoundScript* ptmp = data;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        data = apRhs;
+        data = BSTSmartPointerIntrusiveRefCount<BSScript_BoundScript>::Acquire(apRhs);
         if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
             delete ptmp;
     }
@@ -12518,7 +12508,7 @@ struct IVMObjectBindInterface;
 struct Object
 {
     IVMObjectBindInterface* m0; // +0x0
-    void* m8; // +0x8
+    void* kEmptyHandle; // +0x8
 };
 
 struct IVMObjectBindInterface
@@ -12535,7 +12525,7 @@ extern __declspec(thread) int etMemContextS;
 
 int BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call(Object* apArg1, void* akHandle)
 {
-    if (akHandle != apArg1->m8)
+    if (akHandle != apArg1->kEmptyHandle)
     {
         int value = etMemContextS;
         etMemContextS = 0x16;
@@ -12796,7 +12786,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSmartPointer(vo
     BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12824,7 +12814,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MergedBoundScript(BSTScatterTabl
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12847,7 +12837,7 @@ namespace BSScript
         this->IFindBoundObjectFunctor::~IFindBoundObjectFunctor();
         if (deleteFlags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -12861,7 +12851,7 @@ extern uint8_t BSScript_IVMObjectBindInterface_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IVMObjectBindInterface_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -12977,16 +12967,16 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	if (v2)
 	{
 	v2->p0 = aValue->pkChildScript;
-	BoundScript* v3 = aValue->pkChildScript;
-	if (v3)
+	BoundScript* childScript = aValue->pkChildScript;
+	if (childScript)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&childScript->uiRefCount);
 	}
 	v2->p8 = aValue->pkParentScript;
-	BSScript_BoundScript* v4 = aValue->pkParentScript;
-	if (v4)
+	BSScript_BoundScript* parentScript = aValue->pkParentScript;
+	if (parentScript)
 	{
-	_InterlockedIncrement(&v4->uiRefCount);
+	_InterlockedIncrement(&parentScript->uiRefCount);
 	}
 	}
 	}
@@ -13028,7 +13018,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 32;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 
 // @f4 0x1426e9ee0  bscore/BSTObjectArena.h:367
@@ -13070,7 +13060,7 @@ void BSTSmallSharedArray_Clear(BSTSmallSharedArray* v)
             }
         }
         BSScript_BoundScript** items = v->items;
-        MemoryManager::Instance().Deallocate(items, false);
+        ourFree(items);
         v->uiSize = 0;
     } else {
         v->uiSize = 0;

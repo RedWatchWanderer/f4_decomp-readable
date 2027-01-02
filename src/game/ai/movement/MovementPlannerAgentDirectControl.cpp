@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -689,7 +689,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentDirectCon
 {
     object->AutoRegisterCreator<MovementPlannerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -738,7 +738,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -805,7 +805,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 {
     object->AutoRegisterMovementAgentCreator<MovementPlannerAgentDirectControl>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -841,7 +841,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentDirectContr
 {
     object->BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -865,7 +865,7 @@ void* IMovementQueryState::IMovementQueryState_scalar_deleting_dtor(unsigned int
 {
 	this->IMovementQueryState::~IMovementQueryState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -883,7 +883,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentDirectControl* object, unsign
 {
     MovementPlannerAgentDirectControl_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -911,7 +911,7 @@ MovementPlannerAgentDirectControl* BSTDerivedCreator<MovementPlannerAgentDirectC
     const int initialized = 2;
 
     const size_t objectSize = 0x80;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementPlannerAgentDirectControl_ctor(storage);
     }

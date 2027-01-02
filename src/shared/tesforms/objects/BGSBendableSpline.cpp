@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
@@ -213,32 +213,6 @@ public:
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class BGSTextureSet;
 
@@ -493,7 +467,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteFormFactory_BGSBendableSplin
 {
     object->ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -524,7 +498,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteObjectFormFactory_scalar_del
 {
     object->ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -549,7 +523,7 @@ void* BGSBendableSpline::BGSBendableSpline_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSBendableSpline::~BGSBendableSpline();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -577,7 +551,7 @@ BGSBendableSpline* ConcreteFormFactory<BGSBendableSpline, static_cast<ENUM_FORM_
     const int initialized = 2;
 
     const size_t formSize = 0x90;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSBendableSpline_ctor(storage);
     }

@@ -15,7 +15,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -561,18 +561,6 @@ namespace ns_AIProcess_ProcessDialogueActivate_High {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e5a200 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -1640,7 +1628,7 @@ class TESObjectREFR;
 class Actor;
 namespace RE {
 __forceinline void free(void *memory) {
-  MemoryManager::Instance().Deallocate(memory, false);
+  operator delete(memory);
 }
 } // namespace RE
 class Crime;

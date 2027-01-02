@@ -799,15 +799,6 @@ public:
 };
 
 
-class CombatGroup
-{
-public:
-    unsigned int uiGroupID;
-    unsigned int uiGroupNum;
-    BSTArray<CombatTarget> TargetArray;
-    BSTArray<CombatMember> MemberArray;
-};
-
 class CombatState
 {
 public:

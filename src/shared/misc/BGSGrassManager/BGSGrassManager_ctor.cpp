@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSNonReentrantSpinLock.h"
@@ -18,8 +19,6 @@ public:
 
 // src: PC_PDB_2019 0x14018faf0
 
-
-inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 class GrassType;
 extern char BSTScatterTableKernel_deadbeef_GrassType[];          // the scatter table's end-of-chain sentinel
@@ -242,7 +241,7 @@ BGSGrassManager::BGSGrassManager()
     GrassTypeMap.uiFree = uiCapacity;
     GrassTypeMap.pTerminator = reinterpret_cast<GrassTypeMapEntry*>(BSTScatterTableKernel_deadbeef_GrassType);
     GrassTypeMap.uiLastFree = uiCapacity;
-    GrassTypeMapEntry* pEntry = static_cast<GrassTypeMapEntry*>(MemoryManager::Instance().Allocate(uiCapacity * sizeof(GrassTypeMapEntry), 0, false));
+    GrassTypeMapEntry* pEntry = static_cast<GrassTypeMapEntry*>(ourMalloc(uiCapacity * sizeof(GrassTypeMapEntry)));
     GrassTypeMap.pTable = pEntry;
     if (pEntry) {
         for (unsigned int i = GrassTypeMap.uiSize; i != 0; --i, ++pEntry)

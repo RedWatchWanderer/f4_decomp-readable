@@ -15,7 +15,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "types/BGSSaveGameBuffer.h"
@@ -890,12 +890,7 @@ void CombatBehaviorGroundAttack::Enter()
 
         spPath->Start();
 
-        void* const pStorage = MemoryManager::Instance().Allocate(
-            sizeof(CombatDisableActionController), 0, false);
-
-        spDisableActionController = pStorage != 0
-            ? new (pStorage) CombatDisableActionController(pAttacker)
-            : 0;
+        spDisableActionController = new CombatDisableActionController(pAttacker);
     }
     else
     {

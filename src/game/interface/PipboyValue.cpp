@@ -1,6 +1,6 @@
 // Functions of game/interface/PipboyValue in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "layout/BSBinarySerializer.h"
 
 // @f4 0x140c47ac0  game/interface/PipboyValue.cpp:32
@@ -185,7 +185,7 @@ void* ScalarDeletingDestructor(PipboyValue* object, unsigned int flags)
 {
     object->PipboyValue::~PipboyValue();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -4,7 +4,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSFixedStringCS.h"
 
 // @f4 0x14055b010  shared/tesforms/character/BGSAssociationType.cpp:25
@@ -282,32 +282,6 @@ public:
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           // looks a form up by its form ID
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // stand-in: BSFixedString (constructor, assignment and destructor not bound yet; called by placeholder)
 struct BSFixedString
 {
@@ -519,7 +493,7 @@ AssociationTypeFactory* AssociationTypeFactory::ConcreteFormFactory_BGSAssociati
     this->ConcreteFormFactory<BGSAssociationType, 0x7f>::~ConcreteFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -544,7 +518,7 @@ BGSAssociationTypeFormFactory* ConcreteObjectFormFactory_BGSAssociationType_Scal
     IFormFactory_UnregisterFormFactory(0x7f);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -584,7 +558,7 @@ BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -613,7 +587,7 @@ BGSAssociationType* ConcreteFormFactory<BGSAssociationType, static_cast<ENUM_FOR
     const int initialized = 2;
 
     const size_t objectSize = 0x48;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAssociationType_ctor(storage);
     }

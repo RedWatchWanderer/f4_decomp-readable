@@ -4,7 +4,7 @@
 #include <wchar.h>
 #include <math.h>
 #include "BSExtraData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ExtraDataList;
 class TESActorBase;
@@ -39,7 +39,7 @@ void ExtraDataList::SetLeveledCreature(::TESActorBase * apOriginalBase, ::TESAct
     if (!((a1 == (uint8_t *)0x0) || (a2 == (uint8_t **)0x0))) {
         v2 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData('-')));
         if (v2 == (uint8_t *)0x0) {
-            this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x88, 0, false)));
+            this_00 = ((uint8_t *)(operator new(0x88)));
             if (this_00 != (uint8_t *)0x0) {
                 v2 = (uint8_t *)ExtraLeveledCreature_ctor(this_00);
             }

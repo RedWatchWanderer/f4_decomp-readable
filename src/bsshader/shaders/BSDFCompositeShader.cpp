@@ -11,7 +11,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142876370  bsshader/shaders/BSDFCompositeShader.cpp:125
 namespace ns_BSDFCompositeShader_dtor {
@@ -1512,7 +1512,7 @@ void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int 
     BSShader_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

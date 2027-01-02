@@ -1866,11 +1866,6 @@ public:
   size_t vertexCapacity, vertexCount;
   BSNavmeshTriangle *Triangles;
 };
-class BSVirtualPathingNode {
-public:
-  BSPathingLocation Location;
-  MovementMessage* spActionAtNode;
-};
 struct BSPathingSolution {
   size_t referenceCount;
   unsigned capacity;

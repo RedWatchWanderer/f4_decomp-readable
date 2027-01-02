@@ -62,6 +62,7 @@
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424d6c20  bspathfinding/BSDynamicNavmesh.cpp:758
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -776,13 +777,11 @@ void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<Nav
                 BSNavmeshObstacleData* pLast = spLast;
                 if (kMin.x >= pLast->BoxMin.x)
                     kMin.x = pLast->BoxMin.x;
-                if (kMin.y >= pLast->BoxMin.y)
-                    kMin.y = pLast->BoxMin.y;
+                kMin.y = BSMIN(kMin.y, pLast->BoxMin.y);
                 kMin.z = pLast->BoxMin.z;
                 if (kMax.x <= pLast->BoxMax.x)
                     kMax.x = pLast->BoxMax.x;
-                if (kMax.y <= pLast->BoxMax.y)
-                    kMax.y = pLast->BoxMax.y;
+                kMax.y = BSMAX(kMax.y, pLast->BoxMax.y);
                 kMax.z = pLast->BoxMax.z;
                 pLast->BoxMin = kMin;
                 pLast->BoxMax = kMax;
@@ -1864,20 +1863,6 @@ struct hknpMaterialIdBaseDiscriminant;
 
 
 
-// src: PDB 1.10.155 (the enumerators)
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        UNDEFINED = 0,
-        RAY_CAST = 1,
-        SHAPE_CAST = 2,
-        POINT_QUERY = 3,
-        GET_CLOSEST_POINTS = 4,
-        QUERY_AABB = 5
-    };
-};
-
 // src: PDB 1.10.155 (the position, normal, fraction and body info members, the trailing gap named by its offset, the size, 0x60)
 struct hknpCollisionResult
 {
@@ -1952,14 +1937,6 @@ public:
 
 private:
     hkInplaceArray<hknpCollisionResult, 10> m_hits;
-};
-
-// src: PDB 1.10.155 (the shape member, the gaps named by their offsets, the size, 0x90)
-struct hknpBody
-{
-    uint8_t unknown000[0x48];
-    const hknpShape* m_shape;
-    uint8_t unknown050[0x90 - 0x50];
 };
 
 // src: PDB 1.10.155 (the bodies member and the body getter, the gaps named by their offsets, the size, 0xc8)

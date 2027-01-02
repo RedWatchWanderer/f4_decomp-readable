@@ -13,6 +13,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c68230  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:310
 namespace ns_NiPSysAirFieldModifier_CreateClone {
@@ -46,7 +47,7 @@ struct ContextSave_NiPSysAirFieldModifier_CreateClone
 NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysAirFieldModifier));
 	NiPSysAirFieldModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysAirFieldModifier_ctor(memory);
@@ -326,7 +327,7 @@ void* NiPSysAirFieldModifier_scalar_deleting_dtor(void* obj, int flags)
     NiPSysModifier_dtor(obj);
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }

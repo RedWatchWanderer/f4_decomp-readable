@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -1288,10 +1289,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct AccumulateSceneFunctor
-{
-    char Renderer[8];
-};
+struct AccumulateSceneFunctor;
 
 class TESObjectCELL
 {
@@ -1349,10 +1347,7 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct BuildOverlayFunctor
-{
-    char pparent[8];
-};
+class BuildOverlayFunctor;
 
 class TESObjectCELL
 {
@@ -1640,77 +1635,17 @@ BSTSmartPointer_TESCameraState* BSTSmartPointer_operator_assign_LocalMap(BSTSmar
 
 // @f4 0x1401df870  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSShaderAccumulator {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_assign(NiPointer_BSShaderAccumulator* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class BSShaderAccumulator : public NiRefObject {};
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_assign
+template NiPointer<ns_NiPointer_BSShaderAccumulator_operator_assign::BSShaderAccumulator>&
+    NiPointer<ns_NiPointer_BSShaderAccumulator_operator_assign::BSShaderAccumulator>::operator=(
+        ns_NiPointer_BSShaderAccumulator_operator_assign::BSShaderAccumulator*);
+
 
 // @f4 0x1401df8b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiCamera_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiCamera>& NiPointer<NiCamera>::operator=(NiCamera*);
 
-struct NiPointer_NiCamera {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiCamera* NiPointer_NiCamera_operator_assign(NiPointer_NiCamera* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiCamera_operator_assign
 
 // @f4 0x1401df900  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator {
@@ -1875,7 +1810,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1893,7 +1828,7 @@ void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1955,7 +1890,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
     TESCamera_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1972,7 +1907,7 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2677,7 +2612,7 @@ EffectManager* BSDistantObjectInstanceRenderer_ctor(void* memory);
 
 inline void* AllocateEffectManager()
 {
-    return MemoryManager::Instance().Allocate(0x80, 0, false);
+    return operator new(0x80);
 }
 
 struct AllocationContextScope

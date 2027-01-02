@@ -1,6 +1,6 @@
 // Functions of shared/tempeffects/BSTempEffectSPG in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
@@ -305,8 +305,6 @@ public:
     BSTempEffectSPG() : BSTempEffect(0, 0.0f), pSPGData(0), fTotalFadeTime(0.0f), fFadeTime(0.0f), bFadeIn(false) {}
     virtual ~BSTempEffectSPG();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     static void FadeInSPG(BGSShaderParticleGeometryData* apData, float afFadeInTime);
 

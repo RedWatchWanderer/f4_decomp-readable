@@ -13,6 +13,7 @@
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c6b550  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:364
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -51,7 +52,7 @@ struct ContextSave_NiPSysBoundUpdateModifier_CreateClone
 NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysBoundUpdateModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysBoundUpdateModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysBoundUpdateModifier));
 	NiPSysBoundUpdateModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -312,7 +313,7 @@ void DestroyNiPSysBoundUpdateModifier(NiPSysBoundUpdateModifier* self)
 {
     void* member = self->m_pkSkipBounds;
     self->vtable = &NiPSysBoundUpdateModifier_vftable;
-    MemoryManager::Instance().Deallocate(member, false);
+    operator delete[](member);
     NiPSysModifier_dtor(self);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_dtor

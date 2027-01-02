@@ -1,7 +1,7 @@
 // Functions of game/ai/combat/CombatBehaviorResource in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410c6370  game/ai/combat/CombatBehaviorResource.cpp:260
 // CombatBehaviorAcquireResource_dtor: releases the two references held by the owner and reports
@@ -30,7 +30,7 @@ void CombatBehaviorAcquireResource_dtor(CombatBehaviorAcquireResource* self)
     void* handle = self->pChildThread;
     if (handle) {
         CombatBehaviorThread_dtor(handle);
-        MemoryManager::Instance().Deallocate(handle, false);
+        operator delete(handle);
     }
     CombatBehaviorResource* resource = self->spResource;
     if (resource) {

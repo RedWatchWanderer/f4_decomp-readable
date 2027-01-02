@@ -961,17 +961,6 @@ namespace ns_hkbnpPhysicsInterface_isRigidBodyInWorld {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
-
-
 struct hknpThreadSafetyCheck
 {
     struct State

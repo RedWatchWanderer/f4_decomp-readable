@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstring>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -242,7 +243,7 @@ public:
     void* pForm;
 };
 
-struct TESObjectREFR { };
+class TESObjectREFR;
 
 struct TESForm
 {
@@ -523,23 +524,23 @@ struct BSTHashMap_TESForm_BGSLoadGameSubBuffer_BSTDefau_85e4
     uint32_t unk0C;   // 0C
     uint32_t unk10;   // 10
     uint32_t unk14;   // 14
-    void* unk18;   // 18
+    void* QueuedSubBuffers_0_pTerminator;   // 18
     uint8_t pad20[0x8];
-    uint64_t unk28;   // 28
+    uint64_t QueuedSubBuffers_0_pTable;   // 28
     uint8_t pad30[0xc];
     uint32_t unk3C;   // 3C
     uint32_t unk40;   // 40
-    uint32_t unk44;   // 44
-    void* unk48;   // 48
+    uint32_t QueuedSubBuffers_1_uiLastFree;   // 44
+    void* QueuedSubBuffers_1_pTerminator;   // 48
     uint8_t pad50[0x8];
-    uint64_t unk58;   // 58
+    uint64_t QueuedSubBuffers_1_pTable;   // 58
     uint8_t pad60[0xc];
     uint32_t unk6C;   // 6C
     uint32_t unk70;   // 70
-    uint32_t unk74;   // 74
-    void* unk78;   // 78
+    uint32_t QueuedSubBuffers_2_uiLastFree;   // 74
+    void* QueuedSubBuffers_2_pTerminator;   // 78
     uint8_t pad80[0x8];
-    uint64_t unk88;   // 88
+    uint64_t QueuedSubBuffers_2_pTable;   // 88
 };
 
 class BGSSaveLoadQueuedSubBufferMap
@@ -555,18 +556,18 @@ BGSSaveLoadQueuedSubBufferMap::BGSSaveLoadQueuedSubBufferMap()
     QueuedSubBuffers.unk0C = 0;
     QueuedSubBuffers.unk10 = 0;
     QueuedSubBuffers.unk14 = 0;
-    QueuedSubBuffers.unk18 = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
-    QueuedSubBuffers.unk28 = 0;
+    QueuedSubBuffers.QueuedSubBuffers_0_pTerminator = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.QueuedSubBuffers_0_pTable = 0;
     QueuedSubBuffers.unk3C = 0;
     QueuedSubBuffers.unk40 = 0;
-    (&QueuedSubBuffers.unk44)[0] = 0;
-    QueuedSubBuffers.unk48 = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
-    QueuedSubBuffers.unk58 = 0;
+    (&QueuedSubBuffers.QueuedSubBuffers_1_uiLastFree)[0] = 0;
+    QueuedSubBuffers.QueuedSubBuffers_1_pTerminator = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.QueuedSubBuffers_1_pTable = 0;
     QueuedSubBuffers.unk6C = 0;
     QueuedSubBuffers.unk70 = 0;
-    QueuedSubBuffers.unk74 = 0;
-    (&QueuedSubBuffers.unk78)[0] = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
-    QueuedSubBuffers.unk88 = 0;
+    QueuedSubBuffers.QueuedSubBuffers_2_uiLastFree = 0;
+    (&QueuedSubBuffers.QueuedSubBuffers_2_pTerminator)[0] = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.QueuedSubBuffers_2_pTable = 0;
 }
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_ctor
 
@@ -583,7 +584,7 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
     int64_t *v5;
 
     uint8_t *v2 = self + 0x14;
-    int64_t v3 = 3;
+    int64_t i = 3;
     do {
         if (*(int64_t *)(v2 + 0x14) != 0) {
             v4 = *(int *)(v2 - 8);
@@ -593,7 +594,7 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
                     --v4;
                     if (*v5 != 0) {
                         w_v1.v = (uint8_t *)v5[-1];
-                        MemoryManager::Instance().Deallocate((void *)(w_v1.v), false);
+                        operator delete[]((void *)(w_v1.v));
                         *v5 = 0;
                     }
                     v5 += 3;
@@ -605,9 +606,9 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
         }
         *(uint32_t *)(v2 - 4) = *(uint32_t *)(v2 - 8);
         *(uint32_t *)v2 = *(uint32_t *)(v2 - 8);
-        --v3;
+        --i;
         v2 += 0x30;
-    } while (v3 != 0);
+    } while (i != 0);
     v4 = 2;
     v2 = self + 0x98;
     do {
@@ -707,7 +708,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(TESForm* apForm) {
             if (entry->Key == apForm) {
                 BGSLoadGameSubBuffer buffer;
                 table.Remove(entry, previous, buffer);
-                MemoryManager::Instance().Deallocate(buffer.Buffer, false);
+                operator delete[](buffer.Buffer);
                 break;
             }
             previous = entry;
@@ -951,11 +952,6 @@ template void BSTDefaultScatterTable<TESForm*, BGSLoadGameSubBuffer>::TableBase:
 
 // @f4 0x140d08450  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor {
-inline void __cdecl operator delete[](void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
-
 class BGSLoadGameSubBuffer
 {
 public:
@@ -990,7 +986,7 @@ struct BSTScatterTableHeapAllocator
 {
     void Deallocate(Entry* memory) const
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
     }
 };
 
@@ -1099,7 +1095,7 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(BSTScatterTableBas
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate(entry, false);
+            ourFree(entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -1135,7 +1131,7 @@ struct Allocator
 
 void Allocator::QueuedSubBufferClearFunctor_operator_call(Count count, void* aBuffer)
 {
-    MemoryManager::Instance().Deallocate(aBuffer, false);
+    operator delete[](aBuffer);
 }
 }   // namespace ns_QueuedSubBufferClearFunctor_operator_call
 
@@ -1236,7 +1232,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer {
 struct BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer { char pad00[0x10]; BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer(BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* self, uint32_t flags) {

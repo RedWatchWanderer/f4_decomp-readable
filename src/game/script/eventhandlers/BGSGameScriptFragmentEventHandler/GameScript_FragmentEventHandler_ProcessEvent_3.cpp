@@ -83,17 +83,6 @@ namespace BSScript
     class Variable;
     class Object;
     class IVirtualMachine;
-    class IStackCallbackFunctor
-    {
-    public:
-        virtual ~IStackCallbackFunctor();
-        void DecRef()
-        {
-            if (_InterlockedDecrement(&iRefCount) == 0)
-                delete this;
-        }
-        volatile long iRefCount;
-    };
     bool ZeroFunctionArguments(BSScrapArray<Variable>& arArgs);
 }
 

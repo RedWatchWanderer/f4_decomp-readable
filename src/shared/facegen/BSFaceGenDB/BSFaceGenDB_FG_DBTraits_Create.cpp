@@ -1,8 +1,7 @@
-#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "Setting.h"
 #include <string>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "GameOperatorNew.h"
 
 namespace BSResource { class Stream; }
@@ -26,7 +25,6 @@ public:
 
     uint32_t uiPrevious;
 };
-
 
 // BSFaceGenDB::`anonymous namespace'::CreateData<CoordData> (name not bound in the symbols).
 BSFaceGenDB::FG::CoordData* BSFaceGenDB_CreateData_BSFaceGenDB_FG_CoordData(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream, const char* apNameText, std::string& arMagic);

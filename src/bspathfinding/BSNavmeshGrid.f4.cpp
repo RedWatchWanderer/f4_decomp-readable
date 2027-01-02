@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 
 // @f4 0x14250c970  bspathfinding/BSNavmeshGrid.cpp:258
@@ -24,10 +24,6 @@ struct GridCell {
     {
     }
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class BSNavmeshGrid {
@@ -105,14 +101,6 @@ public:
         }
         BSTArrayBase_dtor(reinterpret_cast<BSTArrayBase*>(&size));
         BSTArrayHeapAllocator_dtor(this);
-    }
-
-    void* operator new[](size_t a_size) {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    void operator delete[](void* a_ptr) {
-        MemoryManager::Instance().Deallocate(a_ptr, false);
     }
 
     bool SetSize(unsigned int a_size);
@@ -200,10 +188,6 @@ public:
 
     void BSTArray_CopyTo_ushort(CellList* target) const;   // copies this list into target
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete[](void* memory);
 };
 

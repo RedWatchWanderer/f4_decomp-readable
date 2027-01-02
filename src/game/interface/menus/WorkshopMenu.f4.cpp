@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <memory>
@@ -383,8 +384,6 @@ class WorkshopMenuGeometry
 public:
     WorkshopMenuGeometry();
     virtual ~WorkshopMenuGeometry();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSAnimationGraphManager* pGeometry;             // 0x08
     SimpleAnimationGraphManagerLoadingTask* pOwner;                // 0x10
@@ -860,7 +859,6 @@ public:
 class BSInputEnableLayer {
 public:
     unsigned int DecRef();
-    void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 class BSInputEnableManager {
 public:
@@ -1212,15 +1210,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -2050,7 +2040,7 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 
     MemoryContextScope ctx0(0x42);
     if (aAllowReentry) {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x28)));
         v2 = nullptr;
         nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != nullptr ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }
@@ -3276,7 +3266,7 @@ public:
         char* pOld = pString;
         if (pOld)
         {
-            MemoryManager::Instance().Deallocate(pOld, false);
+            operator delete[](pOld);
             pString = 0;
         }
     }

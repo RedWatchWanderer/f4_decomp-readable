@@ -329,7 +329,7 @@ struct hkDefaultError
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_disabledAssertIds; // +0x10
     uint8_t pad11[0xf];
     void* m_sectionIds_m_data; // +0x20
     int m_sectionIds_m_size; // +0x28
@@ -360,8 +360,8 @@ void* hkDefaultError_dtor(hkDefaultError* apArg1)
     }
     apArg1->m_sectionIds_m_data = 0;
     apArg1->m_sectionIds_m_capacityAndFlags = 0x80000000;
-    hkMapBase_clearAndDeallocate_uint64(&apArg1->m10, &hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_uint64(&apArg1->m10);
+    hkMapBase_clearAndDeallocate_uint64(&apArg1->m_disabledAssertIds, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_uint64(&apArg1->m_disabledAssertIds);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

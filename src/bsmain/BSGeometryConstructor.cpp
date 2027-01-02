@@ -14,7 +14,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/ArrayCount.h"
@@ -291,12 +291,7 @@ extern "C" void* BSCapsuleConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddWireShape(void* self, void* desc, void* a, void* b, void* c);
 extern "C" void BSShapeConstructor_dtor(void* self);
 
-struct BSCapsuleConstructor {
-    void* vtable;
-    float fRadius;
-    float fHeight;
-    uint32_t uiSlices;
-};
+class BSCapsuleConstructor;
 
 extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self, float afRadius, float afHeight, void* arCenter, void* arColor, void* arOrientation, void* p4)
 {
@@ -928,7 +923,7 @@ ManagedObject* BSSupportedShapeConstructor_scalar_deleting_dtor(ManagedObject* o
     BSShapeConstructor_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -944,7 +939,7 @@ void *BSArrowConstructor_scalar_deleting_dtor(void *thisPtr, int shouldDeallocat
     BSShapeConstructor_dtor(thisPtr);
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -959,7 +954,7 @@ void* BSBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -974,7 +969,7 @@ void* BSCapsuleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -989,7 +984,7 @@ void* BSCircleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1003,7 +998,7 @@ void* BSCylinderConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1017,7 +1012,7 @@ void* BSDiskConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1032,7 +1027,7 @@ void* BSFlatQuadConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1047,7 +1042,7 @@ void* BSOrientedBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1062,7 +1057,7 @@ void* BSRingConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1077,7 +1072,7 @@ void* BSShapeConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1088,7 +1083,7 @@ namespace ns_BSSphereConstructor_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Builds bounding spheres; its destructor runs out of line.

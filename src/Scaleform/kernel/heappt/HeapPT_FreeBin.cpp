@@ -587,9 +587,7 @@ struct ListNode
 namespace Scaleform {
 namespace Heap {
 typedef UInt32 UPIntHalf;
-struct HeapSegment : ListNode<HeapSegment>
-{
-};
+struct HeapSegment;
 }}
 namespace Scaleform {
 namespace HeapPT {
@@ -601,9 +599,7 @@ struct BinLNode
     HeapSegment*    pSegment;
     UPIntHalf       ShortSize;
 };
-struct BinTNode : BinLNode
-{
-};
+struct BinTNode;
 struct ListBin
 {
     enum { BinSize = 8*sizeof(UPInt) };

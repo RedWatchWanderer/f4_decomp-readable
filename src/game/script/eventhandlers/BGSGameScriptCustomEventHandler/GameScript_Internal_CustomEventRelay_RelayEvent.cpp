@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -23,12 +24,6 @@ namespace BSStringPool
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
 {
     return aLhs.pData == aRhs.pData;
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
 namespace BSCRC32

@@ -1,6 +1,6 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <string.h>
@@ -101,9 +101,6 @@ enum COMPILER_NAME { ScriptCompilerName, ConsoleCompilerName };
 class ScriptLocals {
 public:
   ~ScriptLocals() throw();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 class Script : public TESForm {
 public:

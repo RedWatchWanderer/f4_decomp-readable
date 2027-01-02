@@ -514,25 +514,7 @@ public:
     // the target is a member template instance: hkTaskQueue::GetNextTaskResult finishTaskAndGetNextImpl<1>(hkTaskQueue::PrioritizedTask * nextTask, hkTaskQueue::WaitingMode waitingMode, hkHandle<unsigned char,255,hkTaskQueue::GraphIdDiscriminant> groupId, hkTaskQueue::PrioritizedTask const * finishedTask)
     template<int V0> hkTaskQueue::GetNextTaskResult finishTaskAndGetNextImpl(hkTaskQueue::PrioritizedTask * nextTask, hkTaskQueue::WaitingMode waitingMode, hkHandle<unsigned char,255,hkTaskQueue::GraphIdDiscriminant> groupId, hkTaskQueue::PrioritizedTask const * finishedTask);   // the target (member template declaration)
 };
-// winnt.h:993  (size 0x10)
-struct _LIST_ENTRY
-{
-    _LIST_ENTRY* Flink;   // 0x0
-    _LIST_ENTRY* Blink;   // 0x8
-};
-// winnt.h:17198  (size 0x30)
-struct _RTL_CRITICAL_SECTION_DEBUG
-{
-    unsigned short Type;   // 0x0
-    unsigned short CreatorBackTraceIndex;   // 0x2
-    _RTL_CRITICAL_SECTION* CriticalSection;   // 0x8
-    _LIST_ENTRY ProcessLocksList;   // 0x10
-    unsigned long EntryCount;   // 0x20
-    unsigned long ContentionCount;   // 0x24
-    unsigned long Flags;   // 0x28
-    unsigned short CreatorBackTraceIndexHigh;   // 0x2c
-    unsigned short SpareWORD;   // 0x2e
-};
+struct _RTL_CRITICAL_SECTION_DEBUG;
 extern "C" void hkSemaphore_acquire_hkWin32Semaphore(hkSemaphore* self);   // hkSemaphore::acquire (PDB 1.10.155; no decorated name in the symbol map, so the call binds by address)
 
 

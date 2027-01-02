@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "shared/RefBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
@@ -18,6 +19,7 @@
 #include "NiBound.h"
 #include "types/NiTimeController.h"
 #include "types/BSGeometry.h"
+#include "NiPointer.h"
 
 // @f4 0x1428dc1a0  bsshader/DebrisInstanceData.cpp:18
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -29,7 +31,7 @@ struct DebrisInstanceData
     void* m0; // +0x0
     int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_array; // +0x10
     uint8_t pad11[0x17];
     void* m_owner; // +0x28
 };
@@ -62,8 +64,8 @@ void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = NVFlex_DebrisInstanceData_vftable;
-    BSTAlignedHeapArrayAllocatorBase_ctor(&apArg1->m10);
-    Object2* sub = (Object2*)&apArg1->m10;
+    BSTAlignedHeapArrayAllocatorBase_ctor(&apArg1->m_array);
+    Object2* sub = (Object2*)&apArg1->m_array;
     BSTArrayBase_ctor(&sub->m10);
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     tmp.m8 = sub;
@@ -194,6 +196,15 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
 
 // @f4 0x1428dc3c0  bsshader/DebrisInstanceData.cpp:66
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {
+namespace NVFlex
+{
+struct DebrisInstanceData
+{
+    char pad0[0x20];
+    unsigned int m_array_iSize; // +0x20
+};
+}
+
 class DebrisInstanceData {
 public:
 
@@ -217,7 +228,7 @@ void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value);
         const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (buffer != 0) {
-            *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+            reinterpret_cast<NVFlex::DebrisInstanceData*>(self)->m_array_iSize = 0;
         }
         NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(oldOwner, self);
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value));
@@ -383,7 +394,7 @@ NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateIns
         instance = m_instanceDataPool.Back();
         m_instanceDataPool.PopBack();
     } else {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(DebrisInstanceData), 0, false);
+        void* storage = operator new(sizeof(DebrisInstanceData));
         instance = storage ? NVFlex_DebrisInstanceData_ctor(storage) : 0;
     }
 
@@ -620,41 +631,14 @@ void BSTArray_NiPointer_NVFlex_DebrisInstanceData::BSTArray_NiPointer_NVFlex_Deb
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1428dc8b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisInstanceDataOwner {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceDataOwner : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign::NVFlex::DebrisInstanceDataOwner>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign::NVFlex::DebrisInstanceDataOwner>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign::NVFlex::DebrisInstanceDataOwner*);
 
-struct RefCell42a {
-    NVFlex::DebrisInstanceDataOwner* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceDataOwner* apObject)
-{
-    NVFlex::DebrisInstanceDataOwner* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1428dc910  VC/functional:515
 namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData {
@@ -722,7 +706,7 @@ NiPointer_NVFlex_DebrisInstanceData* NiPointer_NVFlex_DebrisInstanceData_scalar_
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -737,7 +721,7 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NVFlex_DebrisInstanceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -24,7 +24,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/BGSSceneActionConversationBase.h"
 #include "types/ExtraDataList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSContainer.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/SCENE_ACTION_TYPE.h"
@@ -934,7 +934,7 @@ public:
   ~BSStringT() throw() {
     Char *mem = pString;
     if (mem) {
-      MemoryManager::Instance().Deallocate(mem, false);
+      operator delete[](mem);
     }
   }
   Char *pString;
@@ -1390,7 +1390,7 @@ BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

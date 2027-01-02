@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -31,6 +32,11 @@
 #include "shared/BGSLocalizedString.h"
 #include "BSSoundHandle.h"
 #include "NiPointer.h"
+#include "types/ContainerObject.h"
+#include "types/GameMenuBase.h"
+#include "types/IMenu.h"
+#include "types/TESObject.h"
+#include "types/UIMessageQueue.h"
 
 // @f4 0x140bc6dd0  game/interface/menus/TerminalMenu.cpp:1326
 namespace ns_TerminalMenu_ctor {
@@ -203,8 +209,6 @@ class TerminalRunResultsCallback : public IStackCallbackFunctor
 public:
     TerminalRunResultsCallback() : terminalHandle(0xFFFFFFFF), menu(nullptr) {}
     virtual ~TerminalRunResultsCallback();
-
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint32_t terminalHandle;  // 10
     void* menu;               // 18
@@ -586,11 +590,6 @@ private:
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PDB 1.10.155 (class TESObject: base; the size, 0x20)
-class TESObject : public TESForm
-{
-};
-
 // src: PDB 1.10.155 (class TESBoundObject: base; the size, 0x68)
 class TESBoundObject : public TESObject
 {
@@ -610,10 +609,8 @@ class TESKey : public TESObjectMISC
 {
 };
 
-class ContainerItemExtra;
 class ExtraDataList;
 class BGSTerminal;
-class NiTexture;
 
 // src: PDB 1.10.155 (struct REFR_LOCK: the members and IsLocked)
 struct REFR_LOCK
@@ -651,15 +648,6 @@ public:
 private:
     TESBoundObject* pObject;
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
-};
-
-// src: PDB 1.10.155 (class ContainerObject: the members)
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
 };
 
 template <class TFunctor>
@@ -1009,30 +997,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10; its Scaleform FunctionHandler base is left out)
-class SWFToCodeFunctionHandler
-{
-public:
-    virtual ~SWFToCodeFunctionHandler();
-
-    unsigned char unknown008[0x8];
-};
-
-
-// src: PDB 1.10.155 (bases; the size, 0x70)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
-public:
-    unsigned char unknown020[0x50];
-};
-
-// src: PDB 1.10.155 (base; the size, 0xE0)
-class GameMenuBase : public IMenu
-{
-public:
-    unsigned char unknown070[0x70];
-};
-
 // src: PC_PDB_2019 0x140bc7460, 0x140bc87c0, 0x140bc94d0, 0x140bca4c0, 0x140bcac60 (Call, SetMode, SetHeaderText, OnMenuItemPress,
 // OnHolotapeActivate); src: PDB 1.10.155 (base, the mode enumeration up to the last mode the code sets, CurrentModeIs,
 // HackingIsActive, members; the size, 0x268)
@@ -1257,7 +1221,7 @@ public:
     static void Free(void* memory)
     {
         if (memory)
-            ::MemoryManager::Instance().Deallocate(memory, false);
+            operator delete[](memory);
     }
 };
 
@@ -1460,10 +1424,6 @@ public:
 };
 
 enum UI_MESSAGE_TYPE { kHide = 3 };
-class UIMessageQueue {
-public:
-    void AddMessage(const BSFixedString& menuName, UI_MESSAGE_TYPE type);
-};
 
 namespace InterfaceStrings {
 const BSFixedString& QTerminalMenu();

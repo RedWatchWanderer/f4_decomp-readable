@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiBoxBV.h"
@@ -193,7 +193,7 @@ void* ScalarDeletingDestructor(NiBoxCapsuleIntersector* object, unsigned int fla
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

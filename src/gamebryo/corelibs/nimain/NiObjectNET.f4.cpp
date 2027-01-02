@@ -30,11 +30,7 @@ namespace BSCRC32 {
 template <class K, class V>
 class BSTHashMap {
 public:
-    struct Entry {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
 
     bool GetAt(K akKey, V& arValue) const
     {

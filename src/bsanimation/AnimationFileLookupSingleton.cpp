@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -38,6 +38,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTScatterTable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1416e8770  bsanimation/AnimationFileLookupSingleton.cpp:197
 namespace ns_AnimationFileLookupSingleton_InitSDM {
@@ -58,16 +59,12 @@ void AnimationFileLookupSingleton_InitSDM()
 namespace ns_AnimationFileLookupSingleton_KillSDM {
 class AnimationFileLookupSingletonHelper {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~AnimationFileLookupSingletonHelper();
 };
-extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationFileLookupSingleton_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = nullptr;
-    }
+    BSTSingletonSDM<AnimationFileLookupSingletonHelper, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_AnimationFileLookupSingleton_KillSDM
 
@@ -878,7 +875,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashT
         if (abFreeMemory)
         {
             BSTScatterTableEntry* block = table->buckets;
-            MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
+            ourFree((OwnedObject*)block);
             table->count = 0;
             table->buckets = 0;
         }
@@ -926,11 +923,6 @@ struct StringTable {
     void BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter(void*, bool releaseBuckets);
 };
 
-inline void ReleaseBuckets(BSTScatterTableEntry* buckets)
-{
-    MemoryManager::Instance().Deallocate(buckets, false);
-}
-
 void StringTable::BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter(void*, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = buckets;
@@ -944,7 +936,7 @@ void StringTable::BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContain
         }
         if (abFreeMemory)
         {
-            ReleaseBuckets(buckets);
+            ourFree(buckets);
             capacity = 0;
             buckets = 0;
         }
@@ -1080,7 +1072,7 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1089,7 +1081,7 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
 // @f4 0x1416ea5e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray(void** self, uint32_t flags) {
@@ -1111,7 +1103,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray(void* apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1126,7 +1118,7 @@ void* AnimationFileLookupSingletonHelper_scalar_deleting_dtor(void* apArg1, int 
     AnimationFileLookupSingletonHelper_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

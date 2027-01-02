@@ -19,7 +19,7 @@
 #include "types/HUDModeType.h"
 #include "Actor.h"
 #include "types/MenuCursor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b38060  game/interface/menus/LevelUpMenu.cpp:155
 namespace ns_LevelUpMenu_ctor {
@@ -131,12 +131,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -922,20 +917,6 @@ public:
 
 class Movie;
 
-// A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
-class FunctionHandler {
-public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
-};
-
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -952,7 +933,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
         }
     }
     // src: PC_PDB_2019 (bound name)

@@ -54,9 +54,9 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
     BSShadowParabolicLight* pThis = reinterpret_cast<BSShadowParabolicLight*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowParabolicLight_vftable);
     const uint64_t value191 = pThis->lShadowMapData_pBuffer;
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
-    if (value261 != 0) {
-        reinterpret_cast<BSCullingProcess*>(value261)->Invoke(1);
+    const uint64_t cullingProcess = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
+    if (cullingProcess != 0) {
+        reinterpret_cast<BSCullingProcess*>(cullingProcess)->Invoke(1);
     }
     const uint64_t value521 = pThis->lShadowMapData_pBuffer;
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);

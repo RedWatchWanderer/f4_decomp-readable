@@ -1,12 +1,9 @@
-#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string.h>
 #include <vector>
 #include <string>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "GameOperatorNew.h"
-
-
 
 template <class T>
 class FR2MatrixVTC

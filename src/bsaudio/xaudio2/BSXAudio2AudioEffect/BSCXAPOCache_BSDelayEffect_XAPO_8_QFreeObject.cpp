@@ -1,11 +1,9 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <xapobase.h>
 #include "BSFixedString.h"
 #include "shared/BSIAudioEffectParameters.h"
-
-inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
 
 // src: PC_PDB_2019 (the effect's XAPO registration properties)

@@ -2040,7 +2040,7 @@ struct Object3
 
 struct Object4
 {
-    RefCountVImpl* m0; // +0x0
+    RefCountVImpl* pObject; // +0x0
 };
 
 struct RefCountVImpl
@@ -2103,9 +2103,9 @@ ComplexMesh::~ComplexMesh()
     Object4* cur = (Object4*)value6;
     for (unsigned __int64 cur2 = this->GradientImages_Data_Size; (cur2) != 0; --cur2)
     {
-        if (cur->m0 != 0)
+        if (cur->pObject != 0)
         {
-            cur->m0->Release();
+            cur->pObject->Release();
         }
         cur = (Object4*)((uint8_t*)cur - 0x8);
     }
@@ -2870,8 +2870,8 @@ void Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Render_Primitiv
 struct HashInput {
     uint32_t Type;   // +0x00
     uint32_t SolidColor;   // +0x04
-    uint8_t  field8;   // +0x08
-    uint8_t  field9;   // +0x09
+    uint8_t  FillModes_0;   // +0x08
+    uint8_t  FillModes_1;   // +0x09
     uint64_t field10;  // +0x10
     uint64_t field18;  // +0x18
     uint32_t* pFormat; // +0x20
@@ -2881,7 +2881,7 @@ struct HashInput {
 // The first argument is unused; the input lives in the second argument.
 uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData(uint64_t /*unused*/, const HashInput* p)
 {
-    uint32_t t = ((uint32_t)p->field8 ^ ((uint32_t)p->field9 << 2)) << 2;
+    uint32_t t = ((uint32_t)p->FillModes_0 ^ ((uint32_t)p->FillModes_1 << 2)) << 2;
     uint64_t r = t;
     r ^= (uint64_t)*p->pFormat;
     r ^= p->field10 >> 2;
@@ -2899,7 +2899,7 @@ struct HashState
     uint32_t unk10;
     uint32_t Data_SolidColor;
     uint8_t unk18;
-    uint8_t unk19;
+    uint8_t Data_FillModes_1;
     uint64_t unk20;
     uint64_t unk28;
     uint32_t* Data_pFormat;
@@ -2907,7 +2907,7 @@ struct HashState
 
 uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call(void* unused, const HashState* state)
 {
-    uint32_t mixed = (state->unk19 << 2) ^ state->unk18;
+    uint32_t mixed = (state->Data_FillModes_1 << 2) ^ state->unk18;
     uint64_t hash = (uint64_t)(mixed << 2);
     hash ^= *state->Data_pFormat;
     hash ^= state->unk20 >> 2;
@@ -4299,7 +4299,7 @@ namespace Render {
 
 struct PrimitiveFill : RefCountNTSImpl {};
 
-struct VertexFormat {};
+struct VertexFormat;
 
 namespace ComplexMesh {
 
@@ -5128,7 +5128,7 @@ struct PrimitiveFillData {
     uint32_t Type;
     uint32_t SolidColor;
     uint8_t unk08;
-    uint8_t unk09;
+    uint8_t FillModes_1;
     uint16_t unk0a;
     uint32_t unk0c;
     uint64_t unk10;
@@ -5139,7 +5139,7 @@ struct PrimitiveFillData {
 extern "C" uint64_t Scaleform_Render_PrimitiveFillData_GetHashValue(PrimitiveFillData* self)
 {
     uint32_t a = self->unk08;
-    uint32_t b = self->unk09;
+    uint32_t b = self->FillModes_1;
     uint64_t* p20 = self->pFormat;
     uint32_t v20 = *p20;
     uint64_t v = (uint64_t)((a ^ (b << 2)) << 2);
@@ -6494,10 +6494,7 @@ struct ArrayDefaultPolicy
 namespace Render {
 namespace MatrixPoolImpl {
 
-struct DataHeader
-{
-    void Release();
-};
+class DataHeader;
 
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(DataHeader* self);
 
@@ -7497,12 +7494,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
 template <class C>
 class Ptr
 {
@@ -7870,12 +7861,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -8039,20 +8025,9 @@ class HAL;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-struct AttributeType
-{
-};
-struct VertexElement
-{
-};
-struct VertexFormat
-{
-};
+struct VertexFormat;
 }}
 namespace Scaleform { namespace Render {
 class MeshCacheItem;

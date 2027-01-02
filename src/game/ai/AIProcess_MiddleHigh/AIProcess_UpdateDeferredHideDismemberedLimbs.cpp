@@ -1,7 +1,7 @@
 // src: PC_PDB_2019 0x140e78710 (function name)
 // src: PDB 1.10.155 (class, base, member, method, parameter and enumeration names, layouts)
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "types/NiNode.h"
@@ -12,21 +12,8 @@
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (the game's global delete over the memory manager)
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 
-
-namespace BGSBodyPartDefs
-{
-enum LIMB_ENUM
-{
-    LIMB_NONE = -1
-};
-}
 
 
 

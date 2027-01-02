@@ -127,12 +127,6 @@ struct hknpCdBodyBase {
   unsigned m_shapeKey;
 };
 
-struct hknpMotionProperties {
-  unsigned m_isExclusive;
-  hknpCollisionFlags m_flags;
-  char m_parameters[56];
-};
-
 class hknpModifierSharedData;
 class hknpSimulationThreadContext;
 struct hknpCollisionCacheDestructReason {

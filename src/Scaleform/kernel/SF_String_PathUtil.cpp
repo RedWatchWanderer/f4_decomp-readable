@@ -15,24 +15,6 @@ namespace Scaleform
 
     struct AllocInfo;
 
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
-
     namespace UTF8Util
     {
         UInt32 DecodeNextChar_Advance0(const char** putf8Buffer);
@@ -133,24 +115,6 @@ namespace Scaleform
     typedef unsigned long UInt32;
 
     struct AllocInfo;
-
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
 
     namespace UTF8Util
     {
@@ -279,24 +243,6 @@ namespace Scaleform
     typedef unsigned long UInt32;
 
     struct AllocInfo;
-
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
 
     namespace UTF8Util
     {
@@ -498,24 +444,6 @@ namespace Scaleform
 
     struct AllocInfo;
 
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
-
     namespace UTF8Util
     {
         UInt32 DecodeNextChar_Advance0(const char** putf8Buffer);
@@ -530,36 +458,6 @@ namespace Scaleform
     }
 
     const char* ScanPathProtocol(const char* url);
-
-    class String
-    {
-    public:
-        enum FlagConstants
-        {
-            HeapTypeMask = 3
-        };
-
-        struct DataDesc
-        {
-            void AddRef() { _InterlockedExchangeAdd(reinterpret_cast<long*>(const_cast<SInt32*>(&RefCount)), 1); }
-
-            UPInt Size;
-            volatile SInt32 RefCount;
-            char Data[1];
-        };
-
-        String(const char* data);
-        String(const char* data, UPInt buflen);
-
-        DataDesc* GetData() const { return reinterpret_cast<DataDesc*>(HeapTypeBits & ~UPInt(HeapTypeMask)); }
-        const char* ToCStr() const { return GetData()->Data; }
-
-        union
-        {
-            DataDesc* pData;
-            UPInt HeapTypeBits;
-        };
-    };
 
     // src: PC_PDB_2019 0x142126310
     // Finds where the file name and its extension (the last dot after the last slash) begin.
@@ -602,24 +500,6 @@ namespace Scaleform
 
     struct AllocInfo;
 
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
-
     namespace UTF8Util
     {
         UInt32 DecodeNextChar_Advance0(const char** putf8Buffer);
@@ -636,35 +516,6 @@ namespace Scaleform
     void ScanFilePath(const char* url, const char** pfilename, const char** pext);
     const char* ScanPathProtocol(const char* url);
 
-    class String
-    {
-    public:
-        enum FlagConstants
-        {
-            HeapTypeMask = 3
-        };
-
-        struct DataDesc
-        {
-            void AddRef() { _InterlockedExchangeAdd(reinterpret_cast<long*>(const_cast<SInt32*>(&RefCount)), 1); }
-
-            UPInt Size;
-            volatile SInt32 RefCount;
-            char Data[1];
-        };
-
-        String(const char* data);
-        String(const char* data, UPInt buflen);
-
-        DataDesc* GetData() const { return reinterpret_cast<DataDesc*>(HeapTypeBits & ~UPInt(HeapTypeMask)); }
-        const char* ToCStr() const { return GetData()->Data; }
-
-        union
-        {
-            DataDesc* pData;
-            UPInt HeapTypeBits;
-        };
-    };
 }
 
 // Returns the position just past "://" ending the protocol, or 0.

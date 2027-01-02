@@ -184,10 +184,7 @@ struct BSTObjectArenaScrapAllocBase {
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:
-  struct Page {
-    T values[N];
-    Page *next;
-  };
+  struct Page;
   Page *pHead;
   Page **ppTail;
   Page *pCurr;

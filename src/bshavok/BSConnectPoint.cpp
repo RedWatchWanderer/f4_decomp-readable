@@ -58,6 +58,7 @@
 #include "BSTScatterTable.h"
 #include "types/NiStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141d66700  bshavok/BSConnectPoint.cpp:215
 void* BSConnectPoint_Children_CreateClone(void* value)
@@ -532,7 +533,7 @@ public:
 // src: PC_PDB_2019 0x141d66970
 NiObject* BSConnectPoint::Children::CreateObject()
 {
-    Children* node = (Children*)MemoryManager::Instance().Allocate(sizeof(Children), 0, false);
+    Children* node = (Children*)operator new(sizeof(Children));
     if (node) {
         NiExtraData_ctor_BSFixedString(node, &BSConnectPoint_Children_TagS);
         node->vtable = BSConnectPoint_Children_vftable;
@@ -1163,11 +1164,7 @@ namespace BSConnectPoint
         bool bRec;
     };
 
-    class Children
-    {
-    public:
-        char unk00;
-    };
+    class Children;
 
     bool Connect(const ConnectData& arData);
     bool ConnectToParent(const ConnectData& arData, const Children& arChildren);
@@ -1695,17 +1692,6 @@ class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
-
-
-// src: PDB 1.10.155
-class NiTimeController : public NiObject
-{
-};
-
-// src: PDB 1.10.155
-class NiCollisionObject : public NiObject
-{
-};
 
 
 // src: PDB 1.10.155
@@ -2851,7 +2837,7 @@ struct InnerItem;
 
 struct SystemIndexData {
     bhkPhysicsSystem* pOldSystem;
-    uint8_t unk08[0x20];
+    uint8_t BodyIdxA[0x20];
 };
 
 template <class T>
@@ -2967,7 +2953,7 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_67436ce3(BSScrapArray<SystemI
 {
     for (SystemIndexData& element : *apArray)
     {
-        CallbackResult* pFound = element.pOldSystem->GetResult(element.unk08);
+        CallbackResult* pFound = element.pOldSystem->GetResult(element.BodyIdxA);
         if (pFound)
         {
             *functor.bsuccess = 1;
@@ -5349,41 +5335,14 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 }
 
 // @f4 0x141d6b170  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace BSConnectPoint {
-struct ChildOrigin {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSConnectPoint { class ChildOrigin : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign
+template NiPointer<ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign::BSConnectPoint::ChildOrigin>&
+    NiPointer<ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign::BSConnectPoint::ChildOrigin>::operator=(
+        ns_NiPointer_BSConnectPoint_ChildOrigin_operator_assign::BSConnectPoint::ChildOrigin*);
 
-struct RefCell42a {
-    BSConnectPoint::ChildOrigin* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, BSConnectPoint::ChildOrigin* apObject)
-{
-    BSConnectPoint::ChildOrigin* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141d6b1c0  bshavok/BSConnectPoint.cpp:147
 namespace BSConnectPoint {
@@ -5455,7 +5414,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(BSTScatterTab
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5470,7 +5429,7 @@ void* BSConnectPoint_Children_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSConnectPoint_Children_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5501,7 +5460,7 @@ void* BSConnectPoint_Parents_scalar_deleting_dtor(Parents* apArg1, int apArg2)
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

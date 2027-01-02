@@ -1,7 +1,7 @@
 // Functions of bsmain/BSMultiBound in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
@@ -44,7 +44,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);    // slot 26 (+0xd0)
 
     void CopyMembers(NiObject* apDest, NiCloningProcess& arCloneData); // 0x141b949a0
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 };
 
 
@@ -111,9 +110,6 @@ public:
 
 BSMultiBound* BSMultiBound_CreateObject()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
-    if (memory)
-        return new (memory) BSMultiBound;
-    return 0;
+    return new BSMultiBound;
 }
 }   // namespace ns_BSMultiBound_CreateObject

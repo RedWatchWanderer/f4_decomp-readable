@@ -13,14 +13,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 class TESObjectARMO;
 class TESBoundObject;
 
-namespace BSContainer
-{
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
-}
 
 
 bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiStackIndex);
@@ -136,7 +128,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
             BSAutoReadLock kLock(&pList->RWLock);
             for (BGSInventoryItem& rItem : pList->data)
             {
-                if (BGSInventoryItem_IsEquipped(&rItem, 0) && PowerArmor_lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
+                if (BGSInventoryItem_IsEquipped(&rItem, 0) && PowerArmor_lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::Continue)
                     break;
             }
         }
@@ -145,7 +137,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
         MoveArmorToFurnitureFunctor kMove = { arWearer, apArmorFurniture };
         for (BGSInventoryItem& rItem : aarmorToRemove)
         {
-            if (PowerArmor_lambda_6da538b7_operator_call(&kMove, &rItem) != BSContainer::FER_CONTINUE)
+            if (PowerArmor_lambda_6da538b7_operator_call(&kMove, &rItem) != BSContainer::Continue)
                 break;
         }
     }

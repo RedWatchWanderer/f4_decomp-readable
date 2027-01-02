@@ -277,17 +277,7 @@ public:
 class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc>
 {
 public:
-    struct StreamPacket : public BSIntrusiveRefCounted
-    {
-        unsigned int uiPlaybackBufferUtilization; // 04
-        unsigned int uiDataOffset;                // 08
-        unsigned int uiFlags;                     // 0c
-        unsigned int uiReleasesQueued;            // 10
-        unsigned int uiSubmitOrdinal;             // 14
-        unsigned int pDPDSPackets[70];            // 18
-        unsigned char pPlaybackBuffer[65536];     // 130
-        unsigned char unknown10130[0x28];         // 10130 (the packet aligned buffer)
-    };
+    struct StreamPacket;
 
     virtual ~BSXAudio2DataSrc();
     virtual unsigned int GetStorageSize() const;

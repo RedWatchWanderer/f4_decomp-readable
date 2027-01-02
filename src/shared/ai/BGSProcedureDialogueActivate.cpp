@@ -27,7 +27,7 @@
 #include "AIProcess.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BSPathingRequest.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/BGSProcedureDialogueActivateExecState.h"
 #include "types/TESPackage.h"
 #include "types/BGSProcedureDialogueExecState.h"
@@ -1395,7 +1395,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureDialogueActivate_Scalar
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1412,7 +1412,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureDialogueActivate(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1430,7 +1430,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataLocation(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1446,7 +1446,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureDialogueActivateParamType
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1462,7 +1462,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureDialogueActivateExecState(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1482,7 +1482,7 @@ public:
         this->IBSTCreator::~IBSTCreator();
         if (deletionFlags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -1509,7 +1509,7 @@ void* BGSProcedureDialogueActivate::BGSProcedureDialogueActivate_scalar_deleting
 {
 	this->BGSProcedureDialogueActivate::~BGSProcedureDialogueActivate();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1557,7 +1557,7 @@ void* BGSProcedureDialogueActivateExecState_scalar_deleting_dtor(BGSProcedureDia
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

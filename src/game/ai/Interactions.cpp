@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -1336,7 +1336,7 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterCreator_scalar_deleting_dtor_Mou
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1361,7 +1361,7 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterFactory_scalar_deleting_dtor_Mou
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1375,7 +1375,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_int(void** self, uint32_t flags) {
@@ -1395,7 +1395,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_float_ActorCopyGraphVariableChannel(void** self, uint32_t flags) {
@@ -1437,7 +1437,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MountInteraction, RefrInteracti
 {
     object->BSTDerivedCreator<MountInteraction, RefrInteraction>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1468,7 +1468,7 @@ MountInteraction* MountInteraction::MountInteraction_scalar_deleting_dtor(unsign
     data.BSTArray_dtor_Interactions();
     RefrInteraction_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1548,7 +1548,7 @@ MountInteraction* BSTDerivedCreator<MountInteraction, RefrInteraction>::Create()
     const int initialized = 2;
 
     const size_t objectSize = 0x38;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MountInteraction_ctor_Interactions(storage);
     }

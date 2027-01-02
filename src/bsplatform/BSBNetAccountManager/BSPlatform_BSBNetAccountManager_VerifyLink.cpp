@@ -2,9 +2,8 @@
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <functional>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "GameOperatorNew.h"
-
 
 namespace BSPlatform {
 

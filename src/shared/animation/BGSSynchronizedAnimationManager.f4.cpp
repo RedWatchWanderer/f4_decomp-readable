@@ -35,6 +35,7 @@
 #include "havok_base.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -4287,9 +4288,6 @@ public:
     void* EventToSceneDataLookup[6];
     unsigned EventToSceneCRC;
     explicit SyncData(const SceneEvents& events);
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 struct EventWords {
@@ -4572,9 +4570,6 @@ public:
     offset.z = 0.0f;
     EventToSceneDataLookup_pTerminator = BSTScatterTableKernel_deadbeef_BGSSynchronizedAnimationManager;
     EventToSceneDataLookup_pTable = 0;
-  }
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
 

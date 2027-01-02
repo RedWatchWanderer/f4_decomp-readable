@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "shared/IFormFactory.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402e0990  shared/tesforms/gameplay/BGSTransform.cpp:25
 namespace ns_BGSTransform_ctor {
@@ -214,7 +214,7 @@ ConcreteFormFactory<BGSTransform, 7>* ConcreteFormFactory_BGSTransform_7_scalar_
 {
     object->ConcreteFormFactory<BGSTransform, 7>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -245,7 +245,7 @@ ConcreteFormFactory<BGSTransform, 7>* ConcreteObjectFormFactory_BGSTransform_7_1
 {
     object->ConcreteFormFactory<BGSTransform, 7>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -262,7 +262,7 @@ void* BGSTransform_scalar_deleting_dtor(void* object, uint32_t flags)
     TESForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -290,7 +290,7 @@ BGSTransform* ConcreteFormFactory<BGSTransform, static_cast<ENUM_FORM_ID>(7)>::D
     const int initialized = 2;
 
     const size_t objectSize = 0x48;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSTransform_ctor(storage);
     }

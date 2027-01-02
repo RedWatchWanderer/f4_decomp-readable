@@ -170,18 +170,6 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         unsigned char m_index;   // 0x2
         unsigned char m_count;   // 0x3
     };
-    // Havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h:86  (size 0x20)
-    struct CodecParameters
-    {
-        hkVector4f m_origin;   // 0x0
-        hkVector4f m_scale;   // 0x10
-        __forceinline void load(const float* p)
-        {
-            m_origin.load<4, HK_IO_NATIVE_ALIGNED>(p);
-            m_scale.load<3, HK_IO_NATIVE_ALIGNED>(p + 3);
-            m_scale.zeroComponent<3>();
-        }
-    };
     bool getSectionFilter(const hkArray<unsigned int,hkContainerHeapAllocator>& filter, int section) const;
     bool commitFilterChanges(hkArray<unsigned int,hkContainerHeapAllocator>& filter) const;
     int m_numPrimitiveKeys;   // 0x30

@@ -1255,14 +1255,7 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 struct BSStringPool { struct Entry; };
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString name;   // field names inferred
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 
-class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;

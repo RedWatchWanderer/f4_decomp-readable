@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "IMovementInterface.h"
@@ -15,18 +15,6 @@
 #include "types/RACE_DATA.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 extern const float DEG_TO_RAD_ActorMover;  // DEG_TO_RAD
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;  // NiPoint3::INFINITY_POINT3

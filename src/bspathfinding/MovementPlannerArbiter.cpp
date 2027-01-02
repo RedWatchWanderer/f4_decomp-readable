@@ -6,6 +6,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
@@ -16,7 +19,7 @@
 #include <float.h>
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementArbiter.h"
@@ -32,6 +35,8 @@
 #include "shared/BSPathingStreamRead.h"
 #include "layout/VelocityObstacle_ObstaclePolygon.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -279,12 +284,6 @@ struct RefObject
     long refCount;
 };
 
-struct IMovementState
-{
-    virtual void unk00();
-    virtual uint32_t DoGetNumericID();
-};
-
 struct Embedded
 {
     virtual void unk00();
@@ -305,10 +304,10 @@ struct MovementPlannerArbiter
 
 struct Globals
 {
-    RefObject* field00;
+    RefObject* spVectorAdd;
     void* field08;
-    RefObject* field10;
-    RefObject* field18;
+    RefObject* spVectorMaxWeight;
+    RefObject* spParametersMaxWeight;
 };
 
 extern Globals* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;
@@ -331,17 +330,17 @@ void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
     context->MyID = context->pMovementState->DoGetNumericID();
 
     RefObject* ref1;
-    retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);
+    retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spVectorAdd);
     context->embedded.SetTranslationArbitration(&ref1);
     releaseRef(ref1);
 
     RefObject* ref2;
-    retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field10);
+    retain(&ref2, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spVectorMaxWeight);
     context->embedded.SetAngleArbitration(&ref2);
     releaseRef(ref2);
 
     RefObject* ref3;
-    retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field18);
+    retain(&ref3, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->spParametersMaxWeight);
     context->embedded.SetMovementParametersArbitration(&ref3);
     releaseRef(ref3);
 }
@@ -1764,110 +1763,35 @@ void SmallArray::BSTSmallArray_VelocitySample_10_dtor()
 // @f4 0x14253de00  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct MovementArbitrationScheme {
+struct MovementArbitrationScheme : public BSIntrusiveRefCounted {
     virtual ~MovementArbitrationScheme();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer {
-    MovementArbitrationScheme* pPtr;
-
-    BSTSmartPointer* BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters(const BSTSmartPointer& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters(const BSTSmartPointer& aRhs)
-{
-    MovementArbitrationScheme* newObject = aRhs.pPtr;
-    MovementArbitrationScheme* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters::MovementArbitrationScheme, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters::MovementArbitrationScheme, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementArbitrationScheme_IMovementParameters::MovementArbitrationScheme, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14253de40  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_MovementVector {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct MovementArbitrationScheme_MovementVector {
+struct MovementArbitrationScheme_MovementVector : public BSIntrusiveRefCounted {
     virtual ~MovementArbitrationScheme_MovementVector();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_MovementArbitrationScheme_MovementVector {
-    MovementArbitrationScheme_MovementVector* pPtr;
-
-    BSTSmartPointer_MovementArbitrationScheme_MovementVector* BSTSmartPointer_operator_assign_MovementVector(const BSTSmartPointer_MovementArbitrationScheme_MovementVector& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_MovementArbitrationScheme_MovementVector* BSTSmartPointer_MovementArbitrationScheme_MovementVector::BSTSmartPointer_operator_assign_MovementVector(const BSTSmartPointer_MovementArbitrationScheme_MovementVector& aRhs)
-{
-    MovementArbitrationScheme_MovementVector* newObject = aRhs.pPtr;
-    MovementArbitrationScheme_MovementVector* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementVector
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementVector::MovementArbitrationScheme_MovementVector, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementVector::MovementArbitrationScheme_MovementVector, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementVector::MovementArbitrationScheme_MovementVector, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14253de80  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NiPoint3 {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct MovementArbitrationScheme_NiPoint3 {
+struct MovementArbitrationScheme_NiPoint3 : public BSIntrusiveRefCounted {
     virtual ~MovementArbitrationScheme_NiPoint3();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_MovementArbitrationScheme_NiPoint3 {
-    MovementArbitrationScheme_NiPoint3* pPtr;
-
-    BSTSmartPointer_MovementArbitrationScheme_NiPoint3* BSTSmartPointer_operator_assign_NiPoint3(const BSTSmartPointer_MovementArbitrationScheme_NiPoint3& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_MovementArbitrationScheme_NiPoint3* BSTSmartPointer_MovementArbitrationScheme_NiPoint3::BSTSmartPointer_operator_assign_NiPoint3(const BSTSmartPointer_MovementArbitrationScheme_NiPoint3& aRhs)
-{
-    MovementArbitrationScheme_NiPoint3* newObject = aRhs.pPtr;
-    MovementArbitrationScheme_NiPoint3* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_NiPoint3
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NiPoint3::MovementArbitrationScheme_NiPoint3, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NiPoint3::MovementArbitrationScheme_NiPoint3, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NiPoint3::MovementArbitrationScheme_NiPoint3, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14253e08c
 namespace ns_MovementPlannerAgent_vector_deleting_dtor {
@@ -1935,7 +1859,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1958,7 +1882,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1981,7 +1905,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2004,7 +1928,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPlannerArbiter_ScalarDel
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2025,7 +1949,7 @@ void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPlannerAgent(Trigg
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2038,7 +1962,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_IMovementPlannerAgent[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementAgentNullTracker_scalar_deleting_dtor_IMovementPlannerAgent(void** self, uint32_t flags) {
@@ -2057,7 +1981,7 @@ extern uint8_t WeightedModifierVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* VisitReturnData_scalar_deleting_dtor_BSTSmartPointer(void** self, uint32_t flags) {
@@ -2088,7 +2012,7 @@ void* WeightedModifierVisitor<MovementVector>::VisitReturnData_scalar_deleting_d
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2113,7 +2037,7 @@ void* WeightedModifierVisitor<NiPoint3>::VisitReturnData_scalar_deleting_dtor_Ni
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2137,7 +2061,7 @@ EventSink* EventSink::WeightedModifierVisitor_scalar_deleting_dtor(uint32_t flag
     vftable = WeightedModifierVisitor_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2162,7 +2086,7 @@ void* WeightedModifierVisitor<MovementVector>::WeightedModifierVisitor_MovementV
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2187,7 +2111,7 @@ void* WeightedModifierVisitor<NiPoint3>::WeightedModifierVisitor_NiPoint3_scalar
 {
 	this->WeightedModifierVisitor::~WeightedModifierVisitor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2211,7 +2135,7 @@ void* IMovementPlannerSetArbitration::IMovementPlannerSetArbitration_scalar_dele
 {
 	this->IMovementPlannerSetArbitration::~IMovementPlannerSetArbitration();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2241,7 +2165,7 @@ MovementPlannerAgent* MovementPlannerAgent_ScalarDeletingDestructor(MovementPlan
     IPipelineStageInterface_dtor(&object->vtableIMovementPlannerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2277,7 +2201,7 @@ void* MovementPlannerAgentReturnDataSmallDelta_scalar_deleting_dtor(MovementPlan
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2292,7 +2216,7 @@ void* MovementPlannerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPlannerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2556,7 +2480,7 @@ MovementArbiter* MovementPlannerArbiter_ctor(void* memory);  // MovementPlannerA
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
+    void* memory = operator new(0x70);
     if (memory) {
         return MovementPlannerArbiter_ctor(memory);
     }

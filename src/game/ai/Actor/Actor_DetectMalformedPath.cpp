@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/BSPathingStreamRead.h"
@@ -69,10 +69,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase

@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -66,10 +66,6 @@ class DebrisRenderer : public NiRefObject {
 
 public:
   DebrisRenderer(Simulation &);
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 };
 class Simulation {
   struct Explosion;

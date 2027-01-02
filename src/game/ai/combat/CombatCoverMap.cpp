@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -338,9 +339,6 @@ class CombatCoverLocation {
 public:
     CombatCoverLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment,
                         const CombatCoverSearchData& arSearchData, float afCoverOffset) throw();
-    static void* operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     static void operator delete(void*) throw();
     char data[0xc0];
 };
@@ -903,29 +901,29 @@ struct CombatCoverSegment;
 
 __int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegment *arCoverSegment, CombatCoverSegment* a2)
 {
-    layout::CombatCoverLocation* v2 = a2->pCoverLocation;
+    layout::CombatCoverLocation* coverLocation = a2->pCoverLocation;
     if (a2->pCoverLocation != 0)
     {
         __int64 pCoverLocation = *(__int64 *)arCoverSegment;
-        v2->CoverEdge.hEdge.pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(*(__int64 *)pCoverLocation);
-        v2->CoverEdge.hEdge.usTriangle = *(uint16_t *)(pCoverLocation + 8);
-        v2->CoverEdge.hEdge.iEdgeIndex = *(uint32_t *)(pCoverLocation + 0x10);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].x) = *(uint32_t *)(pCoverLocation + 0x18);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].y) = *(uint32_t *)(pCoverLocation + 0x1C);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].z) = *(uint32_t *)(pCoverLocation + 0x20);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].x) = *(uint32_t *)(pCoverLocation + 0x24);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].y) = *(uint32_t *)(pCoverLocation + 0x28);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].z) = *(uint32_t *)(pCoverLocation + 0x2C);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.x) = *(uint32_t *)(pCoverLocation + 0x30);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.y) = *(uint32_t *)(pCoverLocation + 0x34);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.z) = *(uint32_t *)(pCoverLocation + 0x38);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.x) = *(uint32_t *)(pCoverLocation + 0x3C);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.y) = *(uint32_t *)(pCoverLocation + 0x40);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.z) = *(uint32_t *)(pCoverLocation + 0x44);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.fLength) = *(uint32_t *)(pCoverLocation + 0x48);
-        v2->CoverEdge.uiCoverKey = *(uint32_t *)(pCoverLocation + 0x4C);
-        v2->CoverEdge.usCoverEdgeIndexArray[0] = *(uint16_t *)(pCoverLocation + 0x50);
-        v2->CoverEdge.usCoverEdgeIndexArray[1] = *(uint16_t *)(pCoverLocation + 0x52);
+        coverLocation->CoverEdge.hEdge.pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(*(__int64 *)pCoverLocation);
+        coverLocation->CoverEdge.hEdge.usTriangle = *(uint16_t *)(pCoverLocation + 8);
+        coverLocation->CoverEdge.hEdge.iEdgeIndex = *(uint32_t *)(pCoverLocation + 0x10);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[0].x) = *(uint32_t *)(pCoverLocation + 0x18);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[0].y) = *(uint32_t *)(pCoverLocation + 0x1C);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[0].z) = *(uint32_t *)(pCoverLocation + 0x20);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[1].x) = *(uint32_t *)(pCoverLocation + 0x24);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[1].y) = *(uint32_t *)(pCoverLocation + 0x28);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[1].z) = *(uint32_t *)(pCoverLocation + 0x2C);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.Normal.x) = *(uint32_t *)(pCoverLocation + 0x30);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.Normal.y) = *(uint32_t *)(pCoverLocation + 0x34);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.Normal.z) = *(uint32_t *)(pCoverLocation + 0x38);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.EdgeVector.x) = *(uint32_t *)(pCoverLocation + 0x3C);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.EdgeVector.y) = *(uint32_t *)(pCoverLocation + 0x40);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.EdgeVector.z) = *(uint32_t *)(pCoverLocation + 0x44);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.fLength) = *(uint32_t *)(pCoverLocation + 0x48);
+        coverLocation->CoverEdge.uiCoverKey = *(uint32_t *)(pCoverLocation + 0x4C);
+        coverLocation->CoverEdge.usCoverEdgeIndexArray[0] = *(uint16_t *)(pCoverLocation + 0x50);
+        coverLocation->CoverEdge.usCoverEdgeIndexArray[1] = *(uint16_t *)(pCoverLocation + 0x52);
     }
     return BSContainer::Continue;
 }
@@ -1453,8 +1451,6 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Record {
-    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
-
     uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
@@ -1492,7 +1488,7 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 {
     self->pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1538,7 +1534,7 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

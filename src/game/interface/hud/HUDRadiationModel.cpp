@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <cstdint>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEvent.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -49,6 +49,7 @@
 #include "layout/PlayerRadiationDamageData.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct CurrentRadiationSourceCount;
@@ -1014,7 +1015,7 @@ struct HUDRadiationModel
 
 struct Object4
 {
-    float m0;
+    float AlignedBuffer;
     unsigned char m4;
     uint8_t pad5[0x3];
     void* m8;
@@ -1030,7 +1031,7 @@ struct Object5
 
 struct Object6
 {
-    float m0;
+    float AlignedBuffer;
     unsigned char m4;
     uint8_t pad5[0x3];
     void* m8;
@@ -1057,14 +1058,14 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         if (apArg1->instantDamageValue->m4 == 0)
         {
             Object4* value4 = apArg1->instantDamageValue;
-            value4->m0 = HUDRadiationModel_CalculateIngestionDamage(apArg1->instantDamageValue->m8, value3);
+            value4->AlignedBuffer = HUDRadiationModel_CalculateIngestionDamage(apArg1->instantDamageValue->m8, value3);
             if (value4->m4 == 0)
             {
                 value4->m4 = 1;
             }
             value5 = value4;
         }
-        value6 = value5->m0;
+        value6 = value5->AlignedBuffer;
     }
     Object5* value8 = apArg1->showEnvironmentalDamage;
     if (apArg1->showEnvironmentalDamage->hasValue == 0)
@@ -1085,14 +1086,14 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         if (apArg1->environmentalDamage->m4 == 0)
         {
             Object6* value9 = apArg1->environmentalDamage;
-            value9->m0 = HUDRadiationModel_CalculateEnvironmentalDamage(apArg1->environmentalDamage->m8);
+            value9->AlignedBuffer = HUDRadiationModel_CalculateEnvironmentalDamage(apArg1->environmentalDamage->m8);
             if (value9->m4 == 0)
             {
                 value9->m4 = 1;
             }
             value10 = value9;
         }
-        result = value6 + value10->m0;
+        result = value6 + value10->AlignedBuffer;
         value12 = value10;
     }
     return result;
@@ -3362,7 +3363,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_104(void** self, uint32_t flags) {
@@ -3392,7 +3393,7 @@ EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArra
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3405,7 +3406,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount_vft
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadiationSourceCount(void** self, uint32_t flags) {
@@ -3423,7 +3424,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_vft
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadsDisplayMagnitude(void** self, uint32_t flags) {
@@ -3441,7 +3442,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal_vfta
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_CurrentRadsPercentOfLethal(void** self, uint32_t flags) {
@@ -3462,7 +3463,7 @@ void* BSTValueEventSource_CurrentRadiationSourceCount_scalar_deleting_dtor(void*
     BSTValueEventSource_CurrentRadiationSourceCount_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3477,7 +3478,7 @@ void* BSTValueEventSource_CurrentRadsDisplayMagnitude_scalar_deleting_dtor(void*
     BSTValueEventSource_CurrentRadsDisplayMagnitude_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3492,7 +3493,7 @@ void* BSTValueEventSource_CurrentRadsPercentOfLethal_scalar_deleting_dtor(void* 
     BSTValueEventSource_CurrentRadsPercentOfLethal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3510,7 +3511,7 @@ void* DeleteEventSourceOfCurrentRadiationSourceCount(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3528,7 +3529,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadiationSourceC
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3543,7 +3544,7 @@ void* HUDRadiationModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDRadiationModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3575,7 +3576,7 @@ PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(Player
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -5048,7 +5049,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<CurrentRadiationSourceCount >* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5056,10 +5056,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CurrentRadiationSourceCount >::
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<CurrentRadiationSourceCount>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadiationSourceCount_ProcessEvent
@@ -5106,7 +5103,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5114,10 +5110,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadiationSourceCount> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadiationSourceCount

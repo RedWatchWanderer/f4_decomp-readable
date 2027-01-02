@@ -3,16 +3,12 @@
 #include "f4_common.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPoint2.h"
 #include "NiPointer.h"
 
-// The engine's global operators route every heap allocation through the memory manager (no shared header has them yet).
-inline void *operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void *operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void operator delete(void *pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
-inline void operator delete[](void *pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 
 class NiColorA {
 public:

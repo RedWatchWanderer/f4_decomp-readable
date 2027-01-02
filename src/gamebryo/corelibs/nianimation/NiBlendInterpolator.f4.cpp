@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -43,9 +43,6 @@ struct InterpArrayItem {
     InterpArrayItem() : m_spInterpolator(0), m_fWeight(0), m_fNormalizedWeight(0),
         m_cPriority(0), m_fEaseSpinner(0), m_fUpdateTime(-FLT_MAX) {}
     ~InterpArrayItem();
-    static void* operator new[](size_t bytes) {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
 };
 void NiBlendInterpolator_InterpArrayItem_LoadBinary(InterpArrayItem*, NiStream&);
 NiInterpolator* NiStream_ResolveLinkID(NiStream*);
@@ -129,8 +126,6 @@ public:
     public:
         InterpArrayItem() : m_spInterpolator(0), m_fWeight(0.0f), m_fNormalizedWeight(0.0f), m_cPriority(0),
             m_fEaseSpinner(0.0f), m_fUpdateTime(-3.402823466e+38f) {}
-        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-        static void operator delete[](void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
         NiPointer<NiInterpolator> m_spInterpolator;
         float m_fWeight;
@@ -182,15 +177,7 @@ namespace ns_NiBlendInterpolator_ReallocateArrays {
 class NiMemObject
 {
 public:
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete[](void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 

@@ -173,7 +173,7 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
 {
-  int64_t value3;
+  int64_t i;
 
   uint64_t *value1 = *(uint64_t * *)&((fields::hknpHybridBroadPhaseTaskContext *)self)->m_updateDirtyBodiesTask;
   if (value1 != nullptr) {
@@ -184,7 +184,7 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
   int64_t *value2 = (int64_t *)(self + 0x30);
-  for (value3 = 8; value3 != 0; --value3) {
+  for (i = 8; i != 0; --i) {
     value1 = (uint64_t *)*value2;
     if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
@@ -192,7 +192,7 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
     ++value2;
   }
   value2 = (int64_t *)(self + 0x70);
-  for (value3 = 0x10; value3 != 0; --value3) {
+  for (i = 0x10; i != 0; --i) {
     value1 = (uint64_t *)*value2;
     if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
@@ -309,6 +309,12 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
 // @f4 0x14191b6a0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseTasks.cpp:80
 
 
+struct hknpHybridBroadPhaseTaskContext
+{
+    char pad0[0x10];
+    void* m_bodies; // +0x10
+};
+
 struct Object;
 struct Object2;
 
@@ -372,13 +378,13 @@ void hknpHBPUpdateTreeTask::process()
     {
         if (*(bp + index + 0x50) != 0)
         {
-            hknpHybridBroadPhase_updateVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index);
+            hknpHybridBroadPhase_updateVolatileTree(bp, reinterpret_cast<hknpHybridBroadPhaseTaskContext*>(tree)->m_bodies, index);
         }
         else
         {
             if (*(bp + index + 0x58) != 0)
             {
-                hknpHybridBroadPhase_updateNonVolatileTree(bp, *(void**)((uint8_t*)tree + 0x10), index, 0);
+                hknpHybridBroadPhase_updateNonVolatileTree(bp, reinterpret_cast<hknpHybridBroadPhaseTaskContext*>(tree)->m_bodies, index, 0);
             }
         }
     }
@@ -917,71 +923,21 @@ loop:
 
 // @f4 0x14191c170  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTask_hkContainerTempAllocator_dtor {
-// src: PC_PDB_2019 0x140060630 (twin 0x14191c170)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
+class hkTask;
 }   // namespace ns_hkArray_hkTask_hkContainerTempAllocator_dtor
+template hkArray<ns_hkArray_hkTask_hkContainerTempAllocator_dtor::hkTask*, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x14191c1d0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor {
-// The heap every buffer's block comes from: an object with a virtual free entry.
-class hkMemoryAllocator {
-public:
-    virtual void Entry00();
-    virtual void Entry08();
-    virtual void Entry10();
-    virtual void Entry18();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-
-// Frees the buffer's block and marks the buffer empty.
-void hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor(ValueBuffer* buffer)
+// hkTaskGraph::Dependency
+struct Dependency
 {
-    int32_t count = buffer->m_capacityAndFlags;
-    buffer->m_size = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
-        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(buffer->m_data, bytes);
-    }
-    buffer->m_data = 0;
-    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
+    char unknown[0x4];
+};
 }   // namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor
+template hkArray<ns_hkArray_hkTaskGraph_Dependency_hkContainerTempAllocator_dtor::Dependency, hkContainerTempAllocator>::~hkArray();
+
 
 // @f4 0x14191c230  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_TreePairState_hkContainerTempAllocator_dtor {

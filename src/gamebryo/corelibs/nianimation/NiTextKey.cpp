@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTextKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -80,11 +80,6 @@ class NiTextKey
 {
 public:
     NiTextKey* Copy();
-
-    static void* operator new(size_t aSize) throw()
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     float m_fTime;              // 0x00
     BSFixedString m_kText;      // 0x08

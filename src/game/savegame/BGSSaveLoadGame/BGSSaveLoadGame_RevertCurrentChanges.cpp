@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSSaveLoadBuffer.h"
 
 class Actor;
@@ -217,8 +217,6 @@ public:
 
     BGSSaveLoadChangesMap();
     ~BGSSaveLoadChangesMap();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     bool RemoveChanges(unsigned int aiFormID);
     void AddChangeFlags(unsigned int aiFormID, BGSChangeFlags aiChangeFlags);
     BGSUnloadedFormBuffer GetChangeBuffer(unsigned int aiFormID) const;

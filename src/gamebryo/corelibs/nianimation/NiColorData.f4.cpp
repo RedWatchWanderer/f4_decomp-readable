@@ -3,7 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiColorKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c1e750  gamebryo/corelibs/nianimation/NiColorData.cpp:104
 namespace ns_NiColorData_CreateObject {
@@ -49,11 +49,7 @@ public:
 NiObject* NiColorData::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiColorData), 0, false);
-    if (memory) {
-        return new (memory) NiColorData;
-    }
-    return 0;
+    return new NiColorData;
 }
 }   // namespace ns_NiColorData_CreateObject
 

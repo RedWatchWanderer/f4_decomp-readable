@@ -3,7 +3,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiQuaternion.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiCloningProcess.h"
@@ -19,8 +19,6 @@ void NiFree(void* data);
 class NiMemObject
 {
 public:
-    static void* operator new[](size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
-    static void operator delete[](void* data) { MemoryManager::Instance().Deallocate(data, false); }
 };
 
 class NiPoint3 : public NiMemObject
@@ -222,9 +220,6 @@ namespace ns_NiPSysData_LoadBinary {
 extern void *NiMalloc_uint64(size_t stSizeInBytes);
 class NiMemObject {
 public:
-    static void *operator new[](size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 class NiPoint3 : public NiMemObject {
 public:
@@ -292,9 +287,6 @@ void* NiMalloc(size_t size);
 class NiParticleInfo {
 public:
     NiParticleInfo();
-    static void* operator new[](size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
 private:
     NiPoint3 m_kVelocity;

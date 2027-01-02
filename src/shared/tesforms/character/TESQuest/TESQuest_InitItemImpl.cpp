@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/QUEST_DATA.h"
@@ -12,12 +12,6 @@
 #include "types/QUEST_STAGE_DATA.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/QUEST_TYPE.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x1405d57f0 (function name and the locals)
 // src: PDB 1.10.155 (enum, class, struct, member, method and layout names of the stand-in types; untouched ranges

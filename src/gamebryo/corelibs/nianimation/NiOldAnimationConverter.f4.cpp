@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiOldAnimationConverter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSFixedString.h"
@@ -102,8 +102,6 @@ public:
         return false;
     }
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 class NiTimeController;
@@ -497,8 +495,6 @@ public:
         return false;
     }
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 };
 
 class NiTimeController;
@@ -702,15 +698,6 @@ public:
 
 class NiObject : public NiRefObject {
 public:
-    void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
-    void operator delete(void* apMem)
-    {
-        MemoryManager::Instance().Deallocate(apMem, false);
-    }
 
     virtual const NiRTTI* GetRTTI() const; // 2 (+0x10)
     virtual void VSlot03();

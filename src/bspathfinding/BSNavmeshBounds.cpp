@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -314,8 +315,8 @@ struct BSPathingStreamWrite {
 
 struct NavMeshBoundsTriangle {
     uint16_t unk00;
-    uint16_t unk02;
-    uint16_t unk04;
+    uint16_t Vertices_1;
+    uint16_t Vertices_2;
 };
 
 extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangle* src, BSPathingStreamWrite& aStream)
@@ -323,9 +324,9 @@ extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangl
     VTable* vt = aStream.vtable;
     vt->DoWrite(&aStream, src->unk00);
     vt = aStream.vtable;
-    vt->DoWrite(&aStream, src->unk02);
+    vt->DoWrite(&aStream, src->Vertices_1);
     vt = aStream.vtable;
-    vt->DoWrite(&aStream, src->unk04);
+    vt->DoWrite(&aStream, src->Vertices_2);
 }
 }   // namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Write
 
@@ -378,10 +379,10 @@ namespace ns_BSCompressedNavmeshBounds_dtor {
 void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
 {
     void* block = self->pTriangles;
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
 
     void* second = self->pVertices;
-    MemoryManager::Instance().Deallocate(second, false);
+    operator delete[](second);
 }
 }   // namespace ns_BSCompressedNavmeshBounds_dtor
 
@@ -457,7 +458,7 @@ void BSCompressedNavmeshBounds_ToBSNavmeshBounds(BSCompressedNavmeshBounds* pack
 namespace ns_BSCompressedNavmeshBounds_CopyTo {
 static inline void* AllocateArray(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new[](size);
 }
 
 struct Element {
@@ -2071,7 +2072,7 @@ void* EditorNavMeshBoundsVertex_scalar_deleting_dtor(EditorNavMeshBoundsVertex* 
 {
     p->EditorNavMeshBoundsVertex::~EditorNavMeshBoundsVertex();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_EditorNavMeshBoundsVertex_scalar_deleting_dtor

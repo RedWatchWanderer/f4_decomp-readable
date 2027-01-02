@@ -98,10 +98,7 @@ struct in_addr {
     unsigned int S_un;
 };
 
-struct sockaddr {
-    unsigned short sa_family;
-    char sa_data[14];
-};
+struct sockaddr;
 
 struct sockaddr_in {
     short sin_family;

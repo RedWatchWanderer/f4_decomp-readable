@@ -58,7 +58,6 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   return spSmartPointerOut.ptr != nullptr;
 }
 
-enum BIPED_OBJECT { BO_NONE = -1 };
 
 
 class BSTriShape {

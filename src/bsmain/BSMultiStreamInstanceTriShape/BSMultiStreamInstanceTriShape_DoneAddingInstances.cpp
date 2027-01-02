@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -29,12 +30,6 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "shared/NiRect.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x141cc4870, 0x141cc34a0 (function names and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -326,24 +321,7 @@ struct BSMultiStreamInstanceTriShape::InstanceGroup
 
 
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, the members used, at their offsets, static members, the size, 0x1a0, gaps named by their offset)
-class NiCamera : public NiAVObject
-{
-public:
-    NiCamera();
-
-    virtual ~NiCamera();
-
-    static const NiRTTI ms_RTTI;
-
-    float m_aafWorldToCam[4][4];
-    NiFrustum m_kViewFrustum;
-    float m_fMinNearPlaneDist;
-    float m_fMaxFarNearRatio;
-    NiRect<float> m_kPort;
-    float m_fLODAdjust;
-    unsigned char unknown198[0x8];
-};
+class NiCamera;
 
 
 // BSMultiStreamInstanceTriShape::bQueuedGroupAttach (src: PDB 1.10.155), read through its placeholder

@@ -7,7 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d4c0  bssystemutilities/BSSystemUtilitiesStrings.cpp:33
 namespace ns_BSSystemUtilitiesStrings_QInstance {
@@ -76,7 +76,7 @@ void BSSystemUtilitiesStrings_Destroy(BSSystemUtilitiesStrings* array)
         void* item = array->pcStrings[i];
         if (item != nullptr)
         {
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete[](item);
             array->pcStrings[i] = nullptr;
         }
     }
@@ -98,12 +98,12 @@ void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
     char*& slot = strings[aeType];
     char* old = slot;
     if (old) {
-        MemoryManager::Instance().Deallocate(old, false);
+        operator delete[](old);
         slot = 0;
     }
     if (apcString) {
         size_t isize = strlen(apcString) + 1;
-        slot = static_cast<char*>(MemoryManager::Instance().Allocate(isize, 0, false));
+        slot = static_cast<char*>(operator new[](isize));
         memset(slot, 0, isize);
         strcpy_s(slot, isize, apcString);
     }
@@ -136,7 +136,7 @@ void* BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_scalar_deleting_dtor(un
 {
 	this->BSSystemUtilitiesStrings::~BSSystemUtilitiesStrings();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

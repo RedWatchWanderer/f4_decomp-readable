@@ -4,7 +4,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSTArray_inst.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/EntryManager.h"
@@ -263,7 +263,7 @@ void* HUDCriticalMeter_scalar_deleting_dtor(HUDCriticalMeter* object, unsigned i
     BSGFxShaderFXTarget_dtor(object->member);
     HUDMeterBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

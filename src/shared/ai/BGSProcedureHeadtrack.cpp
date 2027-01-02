@@ -26,6 +26,7 @@
 #include "shared/BGSProcedureParamInfo.h"
 #include "shared/RefCountedObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSEquipSlot.h"
 #include "types/TBO_InstanceData.h"
 #include "types/EquippedItemData.h"
@@ -266,7 +267,7 @@ namespace ns_BGSProcedureHeadtrackExecState_LoadGame {
 extern "C" void AITimeStamp_LoadGame(void*);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-struct BGSProcedureHeadtrackExecState { char pad[0xc]; uint8_t val; };
+class BGSProcedureHeadtrackExecState;
 
 void BGSProcedureHeadtrackExecState_LoadGame(BGSProcedureHeadtrackExecState* src, void* apLoadGameBuffer)
 {
@@ -1473,7 +1474,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHe
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1497,7 +1498,7 @@ IBSTCreator<IProcedure>* AutoRegisterFactory_BSTDerivedCreator_BGSProcedureHeadt
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1514,7 +1515,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataBool(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1533,7 +1534,7 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDa
     typeCheck->IPackageDataTypeCheck::~IPackageDataTypeCheck();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(typeCheck, false);
+        operator delete(typeCheck);
     }
     return typeCheck;
 }
@@ -1549,7 +1550,7 @@ void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1566,7 +1567,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHeadtrackParamTypes(void*
     BGSProcedureBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1583,7 +1584,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHeadtrackExecState(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1601,7 +1602,7 @@ void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_scalar_deleting_dtor(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1625,7 +1626,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureHeadtrack_ScalarDeletingD
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1641,7 +1642,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IProcedure(void* apArg1, int apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1657,7 +1658,7 @@ void* BSResource_Entry_scalar_deleting_dtor_LipSynchAnim(void* object, uint32_t 
     BSResource_EntryBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1679,7 +1680,7 @@ IBSTCreator<IProcedure>* IBSTCreator_IProcedure_ScalarDeletingDestructor(IBSTCre
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1695,7 +1696,7 @@ void* BGSProcedureBase_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSProcedureBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1719,7 +1720,7 @@ void* BGSProcedureHeadtrack::BGSProcedureHeadtrack_scalar_deleting_dtor(unsigned
 {
 	this->BGSProcedureHeadtrack::~BGSProcedureHeadtrack();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1736,7 +1737,7 @@ void* BGSProcedureHeadtrackExecState_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1754,7 +1755,7 @@ void* BSTArrayBase_IAllocatorFunctor_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1772,7 +1773,7 @@ void* IPackageDataTypeCheck_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1790,7 +1791,7 @@ void* IProcedure_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1808,7 +1809,7 @@ void* IProcedureTreeExecState_scalar_deleting_dtor(PolymorphicObject* object, ui
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2136,8 +2137,7 @@ struct BGSProcedureHeadtrack : BGSProcedureBase
 
 BGSProcedureHeadtrack* BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Create(void*)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSProcedureHeadtrack), 0, false);
-    return storage ? new (storage) BGSProcedureHeadtrack : 0;
+    return new BGSProcedureHeadtrack;
 }
 }   // namespace ns_BSTDerivedCreator_BGSProcedureHeadtrack_IProcedure_Create
 
@@ -2220,7 +2220,7 @@ void BSResource_REntryCache_Destroy_LipSynchAnim(void* unused, void* apEntry)
 
     BSResource_EntryBase_dtor(apEntry);
 
-    MemoryManager::Instance().Deallocate(apEntry, false);
+    operator delete(apEntry);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_LipSynchAnim
 

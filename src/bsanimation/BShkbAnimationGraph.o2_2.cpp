@@ -2998,6 +2998,12 @@ void BSTScatterTableEntry_SetValue_SavedStateMachineData(BSTScatterTableEntry* c
 
 // @f4 0x141647ce0  bsanimation/BShkbAnimationGraph.cpp:443
 namespace ns_SynchronizedClipNameVisitor_Visit {
+struct hkbBehaviorGraph
+{
+    char pad0[0xE0];
+    int64_t* m_activeNodes; // +0xE0
+};
+
 class hkbNode;
 namespace BShkbUtils {
 class GraphTraverser;
@@ -3047,7 +3053,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
         BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor (traverser);
     }
     else {
-        v2 = *(int64_t **)(v8 + 0xe0);
+        v2 = reinterpret_cast<hkbBehaviorGraph*>(v8)->m_activeNodes;
         v1 = *(uint32_t *)(v2 + 1);
         if (v1 != 0) {
             v9 = (uint64_t)v1;
@@ -4574,19 +4580,12 @@ namespace ns_hkQueue_hkbEvent_releaseMemory {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Unknown00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* memory, int bytes);
-};
-
 struct hkMemoryRouter {
     char pad00[0x58];
     hkMemoryAllocator* heap;
 };
 
-struct hkbEvent { char b[24]; };
+class hkbEvent;
 
 struct hkQueue_hkbEvent {
     hkbEvent* m_data;
@@ -4941,12 +4940,6 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
 // @f4 0x14164a9d0  Havok/common/base/container/queue/hkqueue.inl:94
 namespace ns_hkQueue_hkbEvent_setCapacity {
 class hkbNode;
-
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void* blockAlloc(int bytes);
-    virtual void blockFree(void* ptr, int bytes);
-};
 
 struct ThreadContext {
     uint8_t unk00[0x58];
@@ -5312,7 +5305,7 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
         __int64 v1036;
         __int64 v1037;
         __int64 v1039;
-        unsigned char bShkbAnimationGraph;
+        unsigned char inserted;
         __int64 v1068;
         __int64 v1069;
         __int64 v1070;
@@ -5328,8 +5321,8 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
         v1036 = (__int64)&v_lh0;
         v1037 = (__int64)BShkbAnimationGraph_GraphTypeName;
         v1039 = (__int64)&v_lh2;
-        bShkbAnimationGraph = BSTScatterTableKernel_SetAt_BShkbAnimationGraph(v1020, v1035, (int)(v1034), v1037, v1039, v1036);
-        if (bShkbAnimationGraph == (unsigned char)0) {
+        inserted = BSTScatterTableKernel_SetAt_BShkbAnimationGraph(v1020, v1035, (int)(v1034), v1037, v1039, v1036);
+        if (inserted == (unsigned char)0) {
             do {
                 BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrapper(v1020);
                 v1068 = *(__int64*)((char*)(v1020) + 216);

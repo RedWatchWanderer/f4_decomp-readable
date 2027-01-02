@@ -333,12 +333,7 @@ private:
   void initBasic(ValueType type, bool allocated = false);
   Value& resolveReference(const char* key);
   Value& resolveReference(const char* key, const char* end);
-  struct CommentInfo {
-    CommentInfo();
-    ~CommentInfo();
-    void setComment(const char* text, size_t len);
-    char* comment_;
-  };
+  struct CommentInfo;
   union ValueHolder {
     LargestInt int_;
     LargestUInt uint_;

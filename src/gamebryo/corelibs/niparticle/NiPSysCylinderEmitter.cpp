@@ -7,7 +7,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c62270  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:72
 struct Object;
@@ -17,7 +17,7 @@ struct Object
 {
 	char pad00[0x78];
 	unsigned int m_fEmitterRadius;
-	unsigned int u7c;
+	unsigned int m_fEmitterHeight;
 };
 
 struct NiPSysCylinderEmitter
@@ -33,7 +33,7 @@ void NiPSysCylinderEmitter_CopyMembers(Object* apThis, NiPSysCylinderEmitter* ap
 {
 	NiPSysVolumeEmitter_CopyMembers();
 	apArg1->m_fEmitterRadius = apThis->m_fEmitterRadius;
-	unsigned int u7c2 = apThis->u7c;
+	unsigned int u7c2 = apThis->m_fEmitterHeight;
 	apArg1->m_fEmitterHeight = u7c2;
 }
 
@@ -260,7 +260,7 @@ void* NiPSysCylinderEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

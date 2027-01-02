@@ -159,9 +159,9 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
         }
         BSFixedString_dtor(tmp);
     }
-    NiTexture* value10 = apArg1->m_pObject;
+    NiTexture* texture = apArg1->m_pObject;
     void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, 0, 0, aeUsage);
-    value10->pRendererTexture = result8;
+    texture->pRendererTexture = result8;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget);
 }

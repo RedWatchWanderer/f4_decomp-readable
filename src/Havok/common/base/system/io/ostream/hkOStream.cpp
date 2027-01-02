@@ -166,7 +166,7 @@ struct hkOstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -205,7 +205,7 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
     (&apArg1->m0)[0] = hkOstream_vftable;
     apArg1->m_writer = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, buf);
-    void* memory = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m_heap->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (memory != 0)
     {
@@ -1190,13 +1190,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1219,13 +1212,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

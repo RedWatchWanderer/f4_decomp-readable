@@ -274,20 +274,11 @@ class BGSExplosion;
 
 
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class TESBoundObject : public TESForm {};
@@ -587,7 +578,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionDamage(TESObjectREFR
     float fcurrentHealth;
 
     float v3 = 3.402823466e+38f;
-    if ((((a1 != nullptr) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && ((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != nullptr && (v1 = *(uint32_t **)(self + 8), v1 != nullptr)) && ((*(uint8_t *)((int64_t)v1 + 5) & 0x80) > 0))) {
+    if ((((a1 != nullptr) && (bit_24(*(uint32_t *)(a1 + 0x10)))) && (!bit_23(*(uint32_t *)(a1 + 0x10)))) && ((self = ((uint8_t *)(BGSDestructibleObjectForm::GetDestructionForm((TESForm *)(*(uint8_t **)(a1 + 0xe0))))), self != nullptr && (v1 = *(uint32_t **)(self + 8), v1 != nullptr)) && ((reinterpret_cast<DestructibleObjectData*>(v1)->cFlags & 0x80) > 0))) {
         fcurrentHealth = ((ExtraDataList *)(*(uint8_t **)(a1 + 0x100)))->GetObjectHealth();
         if (fcurrentHealth == -1.0f) {
             fcurrentHealth = (float)*v1;

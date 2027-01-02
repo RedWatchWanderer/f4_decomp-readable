@@ -8,7 +8,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdexcept>
 #include <stdlib.h>
 #include <xmmintrin.h>
@@ -139,6 +139,12 @@ void expandPredictedAabb(NiPoint3 &lower, NiPoint3 &upper, float pad, const NiPo
 }   // namespace ns_NVFlex_expandPredictedAabb
 
 // @f4 0x140274b10  shared/nvflex/utility.cpp:202
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" layout::bhkWorld* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void* pPlayer;
 
@@ -148,7 +154,7 @@ extern "C" void* NVFlex_getHavokWorld()
     if (global == nullptr) {
         return nullptr;
     }
-    void* parentCell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xB8);
+    void* parentCell = reinterpret_cast<PlayerCharacter*>(global)->pParentCell;
     if (parentCell == nullptr) {
         return nullptr;
     }
@@ -685,7 +691,7 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
         }
         if (releaseStorage) {
             unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -919,7 +925,7 @@ struct Element
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Value;
     void* ptr10;
 };
 
@@ -945,14 +951,14 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
         {
             if (element->ptr10)
             {
-                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->unk0c);
+                BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(element, &element->Value);
                 element->ptr10 = nullptr;
             }
             element = reinterpret_cast<Element*>(reinterpret_cast<char*>(element) + 0x18);
         }
 
         Element* base = owner->pTable;
-        MemoryManager::Instance().Deallocate(base, false);
+        ourFree(base);
 
         owner->uiSize = 0;
         owner->uiFree = 0;
@@ -968,81 +974,12 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
 }   // namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint
 
 // @f4 0x14027e450  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator {
-public:
-    // Slot order: src: reasoned (bufFree is slot 4)
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* block, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* buffer, int numBytes);
-};
+template hkArray<unsigned char, hkContainerHeapAllocator>::~hkArray();
 
-
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator ~hkArray frees through)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    ~hkArray();
-};
-
-// Frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-hkArray<uint8_t, hkContainerHeapAllocator>::~hkArray()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(uint8_t)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_dtor_utility
 
 // @f4 0x14027e4b0  Havok/common/base/container/array/hkarray.inl:533
-namespace ns_hkArray_int_hkContainerHeapAllocator_dtor {
-struct hkMemoryAllocator
-{
-    virtual ~hkMemoryAllocator();
-    virtual void* AllocateBlock(int32_t bytes);
-    virtual void FreeBlock(void* block, int32_t bytes);
-    virtual void* AllocateBuffer(int32_t& bytes);
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
+template hkArray<int, hkContainerHeapAllocator>::~hkArray();
 
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_int
-{
-    uint32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArray_int_hkContainerHeapAllocator_dtor(hkArray_int* array)
-{
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        const int32_t capacity = capacityAndFlags & 0x3fffffff;
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->m_data, capacity * sizeof(*array->m_data));
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_dtor
 
 // @f4 0x14027e510  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor {
@@ -1103,25 +1040,13 @@ void hkArray::hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_dtor()
 
 // @f4 0x14027e570  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor {
-struct hkArray_hkVector4f {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkVector4f
+{
+    char unknown[0x10];
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkVector4f_hkContainerHeapAllocator_dtor(hkArray_hkVector4f* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkVector4f_hkContainerHeapAllocator_dtor::hkVector4f, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x14027e610
 namespace ns_hkGeometry_dtor {
@@ -1178,7 +1103,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiPoint3_BSTScatterTableDefaultK
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1393,7 +1318,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefau
 // src: memory manager allocation with a 24-byte element stride.
 void* Allocate24ByteEntries(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 24, 0, false);
+    return ourMalloc(static_cast<size_t>(auiCount) * 24);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefaultKVStorage
 
@@ -1440,7 +1365,7 @@ void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArr
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint {
 void BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint
 
@@ -1594,7 +1519,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
     BSTScatterTableEntry_NiPoint3_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int), 0, false);
+    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1623,7 +1548,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint

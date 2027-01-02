@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
@@ -21,9 +21,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-// The engine's heap operators, which the game's code inlines.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 
 

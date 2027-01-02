@@ -29,6 +29,7 @@
 #include "types/NavmeshSearchTraversalData.h"
 #include "shared/NavmeshSearchLedgeFilter.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14078a0b0  shared/pathfinding/searches/NavMeshSearchHide.cpp:158
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -562,11 +563,7 @@ bool NavMeshSearchHide::BuildNodePath(const BSFastNavmeshTriLocation& arStartNod
     startNode.Location = center * 0.333333f;
     float fDistanceToCenter = (startNode.Location - AvoidNodeCenter).Length();
     float fcost = fDistanceUpperBound - fDistanceToCenter;
-    if (fcost > fDistanceUpperBound) {
-        fcost = fDistanceUpperBound;
-    } else if (fcost < 0.0f) {
-        fcost = 0.0f;
-    }
+    BSClamp(fcost, 0.0f, fDistanceUpperBound);
 
     uint32_t uiKey = (pNavMesh->QNavmeshID() << 16) | usTriangle;
     AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* pNode = AddNode(uiKey, startNode, 0.0f, fcost);

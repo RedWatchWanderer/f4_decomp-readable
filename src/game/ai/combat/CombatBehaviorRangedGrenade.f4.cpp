@@ -8,7 +8,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <float.h>
 #include "BSSpinLock.h"
@@ -292,7 +292,7 @@ CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventory
   BGSProjectile* pprojectile = Weapon.GetObject()->GetProjectile(
       pammo, Weapon.GetInstanceData());
   if (pprojectile) {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(CombatProjectileAimController), 0, false);
+    void* memory = operator new(sizeof(CombatProjectileAimController));
     CombatProjectileAimController* aim;
     if (memory) {
       CombatController* owner = CombatBehaviorController_pCurrentThread->pController->pCombatController;
@@ -1746,7 +1746,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextGrenade(con
 	condition.m_argument = *arChance;
 
 	GrenadeConstRandomConditionalNode* node =
-		static_cast<GrenadeConstRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(GrenadeConstRandomConditionalNode), 0, false));
+		static_cast<GrenadeConstRandomConditionalNode*>(operator new(sizeof(GrenadeConstRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);

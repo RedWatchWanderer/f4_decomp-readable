@@ -367,15 +367,15 @@ struct hknpWorld
 struct hknpCollisionCacheManager
 {
     uint8_t pad0[0x400];
-    unsigned char m400; // +0x400
+    unsigned char m_newCacheStream; // +0x400
     uint8_t pad401[0xff];
-    unsigned char m500; // +0x500
+    unsigned char m_newChildCacheStream; // +0x500
     uint8_t pad501[0x4ff];
-    unsigned char ma00; // +0xa00
+    unsigned char m_crossGridCacheStream; // +0xa00
     uint8_t pada01[0x7];
     int m_crossGridCacheStream_m_numTotalElements; // +0xa08
     uint8_t pada0c[0xf4];
-    unsigned char mb00; // +0xb00
+    unsigned char m_crossGridChildCacheStream; // +0xb00
 };
 
 struct hkMemoryAllocator
@@ -418,10 +418,10 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationT
     hknpThreadSafetyCheck_releaseReadAccess(world->m_threadSafetyCheck);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
     {
-        hkBlockStreamBase_Stream_append(&value4->m400, threadContext.m_heapAllocator, &value4->ma00);
-        hkBlockStreamBase_Stream_append(&value4->m500, threadContext.m_heapAllocator, &value4->mb00);
-        hkBlockStreamBase_Stream_reset(&value4->ma00, threadContext.m_heapAllocator);
-        hkBlockStreamBase_Stream_reset(&value4->mb00, threadContext.m_heapAllocator);
+        hkBlockStreamBase_Stream_append(&value4->m_newCacheStream, threadContext.m_heapAllocator, &value4->m_crossGridCacheStream);
+        hkBlockStreamBase_Stream_append(&value4->m_newChildCacheStream, threadContext.m_heapAllocator, &value4->m_crossGridChildCacheStream);
+        hkBlockStreamBase_Stream_reset(&value4->m_crossGridCacheStream, threadContext.m_heapAllocator);
+        hkBlockStreamBase_Stream_reset(&value4->m_crossGridChildCacheStream, threadContext.m_heapAllocator);
     }
     hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&m110);
     int value14 = m_activeConstraintGroups_m_capacityAndFlags;
@@ -1437,13 +1437,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1466,13 +1459,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1497,13 +1483,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1526,13 +1505,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1557,13 +1529,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1586,13 +1551,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1617,12 +1575,7 @@ struct ThreadContext
     void* unk58;
 };
 
-struct Object
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* object, uint32_t size);
-};
+struct Object;
 
 void hknpNarrowPhaseTask_ThreadOutput_operator_delete(void* p)
 {
@@ -1791,13 +1744,6 @@ namespace ns_hknpMultithreadedSimulation_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hknpMultithreadedSimulation_dtor(void* object);
-
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* object, uint32_t size);
-};
 
 struct ThreadData
 {
@@ -2527,12 +2473,6 @@ template ns_hkArray_hkTaskGraph_Dependency_hkContainerHeapAllocator_expandOne::D
 
 // @f4 0x14177e0d0  Havok/physics/physics/dynamics/world/hknpWorld.inl:77
 namespace ns_hknpWorld_getStepCount {
-
-class hknpBodyQualityLibrary
-{
-public:
-    unsigned char m_pad_0000[544];
-};
 
 class hknpWorld
 {

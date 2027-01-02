@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd5be0  gamebryo/corelibs/nimain/NiTriShapeData.cpp:200
 namespace ns_NiTriShapeData_LoadBinary {
@@ -598,14 +598,6 @@ public:
     unsigned int m_uiTriListLength;
     unsigned short* m_pusTriList;
 };
-class NiTriStripsData : public NiTriBasedGeomData {
-public:
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
-    unsigned short m_usStrips;
-    unsigned short* m_pusStripLengths;
-    unsigned short* m_pusStripLists;
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
-};
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned int auiTriangles, unsigned short* pusTriList)
     : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NBT_METHOD_NONE, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
@@ -636,14 +628,6 @@ public:
     unsigned int m_uiTriListLength;
     unsigned short* m_pusTriList;
 };
-class NiTriStripsData : public NiTriBasedGeomData {
-public:
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
-    unsigned short m_usStrips;
-    unsigned short* m_pusStripLengths;
-    unsigned short* m_pusStripLists;
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
-};
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::DataFlags eNBTMethod, unsigned int auiTriangles, unsigned short* pusTriList)
     : NiTriBasedGeomData(usVertices, pkVertex, pkNormal, NiGeometryData::TPtrAllocation<NiColorA>(), NiGeometryData::TPtrAllocation<NiPoint2>(), 0, eNBTMethod, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
@@ -673,14 +657,6 @@ public:
     NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned int auiTriangles, unsigned short* pusTriList);
     unsigned int m_uiTriListLength;
     unsigned short* m_pusTriList;
-};
-class NiTriStripsData : public NiTriBasedGeomData {
-public:
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
-    unsigned short m_usStrips;
-    unsigned short* m_pusStripLengths;
-    unsigned short* m_pusStripLists;
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned short usTriangles, unsigned short usStrips, unsigned short* pusStripLengths, unsigned short* pusStripLists);
 };
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned int auiTriangles, unsigned short* pusTriList)
     : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), NiGeometryData::TPtrAllocation<NiColorA>(), NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NBT_METHOD_NONE, auiTriangles)
@@ -848,7 +824,7 @@ void* NiTriShapeData_scalar_deleting_dtor(NiTriShapeData* apArg1, int apArg2)
     NiTriBasedGeomData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

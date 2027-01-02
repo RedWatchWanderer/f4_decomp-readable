@@ -2,6 +2,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
@@ -22,12 +24,14 @@
 #include "BSPathingLocation.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "types/BSNavmeshMath.h"
 #include "types/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/NavmeshBoundsBuildObstacleOperation.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x142548fc0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:57
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -495,8 +499,8 @@ struct MovementPlannerAgentNavmeshBounds {
     float fNormalizedDeceleration;              // 44
     float fTimeSinceLastRequest;              // 48
     uint8_t unk04C[0xc];
-    uint8_t unk058[0x2b0];    // 58
-    uint8_t unk308[8];        // 308 (a handle)
+    uint8_t CurrentObstacles[0x2b0];    // 58
+    uint8_t spPath[8];        // 308 (a handle)
     float fNormalizedPathSpeed;             // 310
 };
 
@@ -509,8 +513,8 @@ void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBound
     arStream->WriteUInt32(agent->eState);
     arStream->WriteFloat(agent->fNormalizedDeceleration);
     arStream->WriteFloat(agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->unk058);
-    arStream->DoWritePathingSolution(agent->unk308);
+    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->CurrentObstacles);
+    arStream->DoWritePathingSolution(agent->spPath);
     arStream->WriteFloat(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
@@ -545,8 +549,8 @@ struct MovementPlannerAgentNavmeshBounds {
     float fNormalizedDeceleration;              // 44
     float fTimeSinceLastRequest;              // 48
     uint8_t unk04C[0xc];
-    uint8_t unk058[0x2b0];    // 58
-    uint8_t unk308[8];        // 308 (a handle)
+    uint8_t CurrentObstacles[0x2b0];    // 58
+    uint8_t spPath[8];        // 308 (a handle)
     float fNormalizedPathSpeed;             // 310
 };
 
@@ -563,8 +567,8 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
     }
     arStream.ReadFloat(&agent->fNormalizedDeceleration);
     arStream.ReadFloat(&agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->unk058);
-    arStream.DoReadPathingSolution(agent->unk308);
+    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->CurrentObstacles);
+    arStream.DoReadPathingSolution(agent->spPath);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }
@@ -1473,10 +1477,8 @@ void CheckPathAgainstPolygonFunctor::CheckPathAgainstPolygonFunctor_dtor()
 
 // @f4 0x14254a7c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation {
-struct NavmeshBoundsBuildObstacleOperation
-{
-    long uiRefCount;
-};
+struct NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted
+{};
 
 void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* buffer);
 
@@ -1492,9 +1494,7 @@ BufferReference& BufferReference::BSTSmartPointer_operator_assign_NavmeshBoundsB
     NavmeshBoundsBuildObstacleOperation* ptmp = buffer;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        buffer = apRhs;
+        buffer = BSTSmartPointerIntrusiveRefCount<NavmeshBoundsBuildObstacleOperation>::Acquire(apRhs);
         BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(ptmp);
     }
     return *this;
@@ -1645,7 +1645,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1668,7 +1668,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1691,7 +1691,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1715,7 +1715,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1730,7 +1730,7 @@ void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int a
     MovementPlannerAgentNavmeshBounds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1816,7 +1816,7 @@ void* MovementPlannerAgentNavmeshBounds_ctor(void* self);
 
 void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
 {
-    void* mem = MemoryManager::Instance().Allocate(0x318, 0, false);
+    void* mem = operator new(0x318);
     if (mem)
         return MovementPlannerAgentNavmeshBounds_ctor(mem);
     return nullptr;

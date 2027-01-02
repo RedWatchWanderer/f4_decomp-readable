@@ -46,6 +46,7 @@
 #include "layout/BSShaderAccumulator.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427cc240  bsshader/shaders/BSLightingShaderProperty.cpp:708
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -912,12 +913,7 @@ void BSLightingShaderProperty::LoadTextureSet(uint32_t apcfilename)
 namespace ns_BSLightingShaderProperty_FindPerPixelLighting {
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
 
-class NiRTTI
-{
-public:
-	const char* m_pcName;
-	const NiRTTI* m_pkBaseRTTI;
-};
+class NiRTTI;
 
 class NiAVObject;
 class NiNode;
@@ -1507,7 +1503,7 @@ struct BSShaderMaterial {
 
 struct MainObject {
     uint8_t unk00[0x58];
-    BSShaderMaterial* unk58;
+    BSShaderMaterial* pMaterial;
     uint8_t unk60[0x10];
     NiColorA kProjectedUVParams;
     NiColorA kProjectedUVColor;
@@ -1563,7 +1559,7 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
     db.kProjectedUVColor_a = 0.0f;
 
     MainObject* self = (MainObject*)this;
-    BSShaderMaterial* vobj = self->unk58;
+    BSShaderMaterial* vobj = self->pMaterial;
     uint32_t CRC = vobj->ComputeCRC32(vobj->uiUniqueCode, false);
     NiColorA* source = self->pEmitColor;
 
@@ -1599,7 +1595,6 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
 
 // @f4 0x1427cfb40  bsshader/shaders/BSLightingShaderProperty.cpp:2996
 namespace ns_BSLightingShaderProperty_DoClearRenderPasses {
-struct RenderPassArray { char pad00[0x8]; };   // the members used here
 
 uint64_t BSShaderProperty_RenderPassArray_Clear(uint64_t);
 uint64_t BSRenderPass_dtor(uint64_t);
@@ -1714,7 +1709,7 @@ void* BSLightingShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

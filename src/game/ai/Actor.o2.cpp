@@ -7,6 +7,7 @@
 #include "NiMatrix3.h"
 #include "BSExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <emmintrin.h>
 #include "NiRefObject.h"
@@ -156,6 +157,7 @@
 #include "layout/EquippedWeapon.h"
 #include "layout/NiPointer_EquippedItemData.h"
 #include "layout/OBJ_REFR.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140da6680  game/ai/Actor.cpp:34087
 namespace ns_Actor_HasPerkEntries {
@@ -1110,7 +1112,7 @@ class TESRace;
 
 struct Actor_IsImmobile_Data {
     uint8_t unk00[0x1a0];
-    uint32_t unk1a0;
+    uint32_t Data_iFlags;
 };
 
 extern "C" uint32_t Actor_IsImmobile(const Actor* self)
@@ -1120,7 +1122,7 @@ extern "C" uint32_t Actor_IsImmobile(const Actor* self)
     if (prace != nullptr)
     {
         Actor_IsImmobile_Data* data = (Actor_IsImmobile_Data*)prace;
-        return (data->unk1a0 >> 9) & 1;
+        return (data->Data_iFlags >> 9) & 1;
     }
 
     return 0;
@@ -2215,8 +2217,8 @@ void Actor::UpdatePackageStartLocation()
     void* result = ExtraDataList_GetPackageStartLocation(spExtraList);
     if (result != 0 && pCurrentProcess != 0)
     {
-        void* result2 = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
-        if (0 != result2)
+        void* ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
+        if (0 != ppack)
         {
             void* parentCell = pParentCell;
             TESObjectREFR_SetPackageStartLocation(this, (TESObjectREFR_GetWorldSpace(this)), parentCell, &md0, data_Angle_z);
@@ -2282,12 +2284,18 @@ extern "C" void Actor_CreateActorKnowledge(Actor* rcx, Actor* apTarget)
 
 // @f4 0x140daa310  game/ai/Actor.cpp:29140
 namespace ns_Actor_GetDetectionState {
+struct Actor
+{
+    char pad0[0x300];
+    char* pCurrentProcess; // +0x300
+};
+
 char* AIProcess_GetActorKnowledge(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetDetectionState(char* self)
 {
-    char* currentProcess = *reinterpret_cast<char**>((self + 0x300));
+    char* currentProcess = reinterpret_cast<Actor*>(self)->pCurrentProcess;
     if (currentProcess != 0) {
         char* actorKnowledge = AIProcess_GetActorKnowledge(currentProcess);
         if (actorKnowledge != 0) {
@@ -2629,7 +2637,7 @@ struct Request {
     DetectionState* GetResult(int index);
 };
 
-class ActorKnowledge {};
+class ActorKnowledge;
 class Actor;
 
 class AIProcess {
@@ -2680,9 +2688,6 @@ struct AITimeStamp {
 
 class DetectionState {
 public:
-  static void *operator new(size_t aSize) throw() {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
   DetectionState() throw();
   void SetDetectionData(DetectionLevels aDetectionLevel,
                         DETECTION_TYPE aeDetectionType, bool abLOS,
@@ -3705,8 +3710,7 @@ float Actor::CalculateNormalizedLightLevel() const
         }
 
         const float maxLightLevel = static_cast<float>(iLightLevelMax.uValue.i);
-        if (lightLevel >= maxLightLevel)
-            lightLevel = maxLightLevel;
+        lightLevel = BSMIN(lightLevel, maxLightLevel);
 
         const float lightMultiplier = exterior ? fSneakLightExteriorMult.uValue.f : fSneakLightMult.uValue.f;
         lightLevel *= lightMultiplier;
@@ -3821,7 +3825,7 @@ bool Actor::IsTargetInAggroRadius(Actor* apTarget, ACTOR_AGGRO_RADIUS aeRadius) 
             if (aeRadius == kAllRadii) {
                 for (unsigned int i = ACTOR_AGGRO_RADIUS_WARN; i < kAllRadii; ++i) {
                     const unsigned int limit = data_pObjectReference->aiData.GetAggroRadius(i);
-                    uiaggroRadius = uiaggroRadius > limit ? uiaggroRadius : limit;
+                    uiaggroRadius = BSMAX(uiaggroRadius, limit);
                 }
             } else {
                 uiaggroRadius = data_pObjectReference->aiData.GetAggroRadius(aeRadius);
@@ -5686,7 +5690,7 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 {
     const MemoryContext memoryContext(74);
     MovementParameters* movement = static_cast<MovementParameters*>(
-        MemoryManager::Instance().Allocate(sizeof(MovementParameters), 0, false));
+        operator new(sizeof(MovementParameters)));
     if (movement) {
         const TESRace* movementRace = pRace;
         const __m128 one = _mm_set_ss(1.0f);
@@ -6503,10 +6507,7 @@ bool Actor::ComputePathLookAtPoint(float afMinDist, float afMaxDist, float afTim
     bool bret = ppathFollowing != nullptr;
     if (bret) {
         float fdistance = actorState.DoGetMovementSpeed() * afTimeAhead;
-        if (fdistance > afMaxDist)
-            fdistance = afMaxDist;
-        else if (!(fdistance >= afMinDist))
-            fdistance = afMinDist;
+        BSClamp(fdistance, afMinDist, afMaxDist);
 
         struct {
             float goalRadius;
@@ -6768,12 +6769,12 @@ float Actor::CalculateCachedRadius() const {
     reinterpret_cast<GetBound>(vtable[0x94])(this, &boundMax);
     vtable = *reinterpret_cast<const void* const* const*>(this);
     reinterpret_cast<GetBound>(const_cast<void*>(vtable[0x93]))(this, &boundMin);
-    float width = (boundMax.x > -boundMin.x ? boundMax.x : -boundMin.x) * 2.0f;
-    float flength = (boundMax.y > -boundMin.y ? boundMax.y : -boundMin.y) * 2.0f;
-    float radius = width > flength ? width : flength;
+    float width = (BSMAX(boundMax.x, -boundMin.x)) * 2.0f;
+    float flength = (BSMAX(boundMax.y, -boundMin.y)) * 2.0f;
+    float radius = BSMAX(width, flength);
     if (radius > 0.0f) {
         radius = GetScale() * radius * 0.5f;
-        radius = radius > 16.0f ? radius : 16.0f;
+        radius = BSMAX(radius, 16.0f);
         CachedValues* cache = pCurrentProcess ? pCurrentProcess->QCachedValues() : 0;
         if (cache) {
             cache->fCachedRadius = radius;
@@ -6804,7 +6805,7 @@ float Actor::CalculateCachedWidth()
     ((void (*)(Actor*, NiPoint3*))vtable[147])(this, &boundMin);
 
     float negX = -boundMin.x;
-    float w = (boundMax.x > negX) ? boundMax.x : negX;
+    float w = BSMAX(boundMax.x, negX);
     w *= 2.0f;
     float fresult = 32.0f;
     if (w > 0.0f) {
@@ -6853,7 +6854,7 @@ float Actor::Actor_CalculateCachedLength()
     ((void (*)(Actor*, Vec3*))this->vtable[147])(this, &v2);
 
     float negX = -v2.x;
-    float w = (boundMax.x > negX) ? boundMax.x : negX;
+    float w = BSMAX(boundMax.x, negX);
     w *= 2.0f;
     float fresult = 32.0f;
     if (w > 0.0f) {
@@ -8574,11 +8575,6 @@ bool Actor::IsBeingRiddenBy(Actor* apActor) const
 namespace ns_Actor_MoveMountToMarker {
 struct TESObjectREFR;
 
-struct NiPoint3A
-{
-	char data[0x8];
-};
-
 struct TESObjectREFR
 {
 	char pad00[0xb8];
@@ -9842,7 +9838,7 @@ public:
 struct Type
 {
 	char pad00[0x360];
-	unsigned int u360;
+	unsigned int iGlobalFlags;
 };
 
 extern Type* pSaveLoadGame;
@@ -9855,7 +9851,7 @@ void Actor::NotifyActorLoaded(unsigned __int64 apActor)
 	unsigned __int64 r0 = V140();
 	if (r0)
 	{
-	if (!((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	AIProcess_UpdateDetection_AIProcess_High_2(pCurrentProcess, this, apActor);
 	}
@@ -10786,7 +10782,7 @@ struct SubObject_140db7530;
 struct ResultObject_140db7530
 {
     uint8_t unk00[0x70];
-    uint8_t unk70[8];
+    uint8_t m_kWorld[8];
 };
 
 struct Actor
@@ -10856,7 +10852,7 @@ float Actor::GetActualAimHeading()
         void* context = unk510();
         ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
         if (pweaponBone) {
-            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
+            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->m_kWorld, &fresult, &fignore, &fignore);
             return fresult;
         }
     }
@@ -13485,7 +13481,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void Actor_DeletePerks(Actor* self) {
@@ -16108,7 +16104,7 @@ void Actor_CreateActorMover(Actor* apThis)
 	{
 	delete p3082;
 	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	unsigned __int64 r3 = ActorMover_ctor(r2, apThis);
@@ -16896,7 +16892,7 @@ bool Actor::DoMakeDefaultMovementParameters(BSTSmartPointer_IMovementParameters&
     float f6 = DefaultMovementParametersS_MaxRotationSpeedMult_x;
     float f7 = DefaultMovementParametersS_MaxRotationSpeedMult_y;
     float f8 = DefaultMovementParametersS_MaxRotationSpeedMult_z;
-    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* mem = operator new(0x30);
     MovementParameters* p = (MovementParameters*)mem;
     if (p != 0)
     {
@@ -19680,11 +19676,7 @@ namespace ns_AddLevItemToActor {
 // the actor's level and adds every resulting bound object to the actor's inventory, with its extra data.
 
 inline void* MemoryManagerAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void MemoryManagerFree(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
+    return operator new(size);
 }
 
 class ExtraDataList {
@@ -19709,7 +19701,7 @@ public:
     void Release() {
         if (pPtr && _InterlockedExchangeAdd(&pPtr->uiRefCount, -1) - 1 == 0) {
             ExtraDataList_dtor(pPtr);
-            MemoryManagerFree(pPtr);
+            operator delete(pPtr);
         }
     }
 
@@ -20641,7 +20633,7 @@ unsigned int Actor_lambda_765c7404_operator_call(Object* apThis, EquippedWeapon*
 	unsigned __int64 v1 = apThis->object->u0;
 	if (pweaponData->u10 == v1)
 	{
-	unsigned int v2 = pweaponData->u18 < apThis->uiinventoryCount->u0 ? pweaponData->u18 : apThis->uiinventoryCount->u0;
+	unsigned int v2 = BSMIN(pweaponData->u18, apThis->uiinventoryCount->u0);
 	pweaponData->u18 = v2;
 	apThis->uiinventoryCount->u0 -= v2;
 	unsigned int u182 = arEquippedWeapon->EquipIndex;

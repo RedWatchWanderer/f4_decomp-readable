@@ -393,10 +393,6 @@ public:
     BSReadWriteLock RWLock;
 };
 
-namespace BSContainer
-{
-enum ForEachResult { kStop, kContinue };
-}
 
 namespace ActorUtils
 {
@@ -567,7 +563,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
         const auto last = pInventory->DataA.end();
         for (; item != last; ++item)
         {
-            if (visitor(*item, 0xFFFFFFFFu) != BSContainer::kContinue)
+            if (visitor(*item, 0xFFFFFFFFu) != BSContainer::Continue)
                 break;
         }
     }

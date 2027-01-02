@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSTEventSource.h"
 #include "shared/BSSemaphore.h"
@@ -8,16 +8,6 @@
 #include "types/BSSemaphoreBase.h"
 
 
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 struct BINK;
 

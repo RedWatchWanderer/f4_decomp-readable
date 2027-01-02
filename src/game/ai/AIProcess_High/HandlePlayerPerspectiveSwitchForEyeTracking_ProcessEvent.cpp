@@ -1,4 +1,5 @@
 #include "Actor.h"
+#include "enums/BSEventNotifyControl.h"
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
 #include "AIProcess.h"
@@ -114,7 +115,6 @@ struct Event {
   unsigned perspective;
 };
 } // namespace FirstThirdPersonSwitch
-enum BSEventNotifyControl { Continue };
 namespace {
 class HandlePlayerPerspectiveSwitchForEyeTracking {
 public:

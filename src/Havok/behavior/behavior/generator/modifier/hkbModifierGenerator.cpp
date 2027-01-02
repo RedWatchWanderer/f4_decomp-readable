@@ -27,7 +27,7 @@ struct hkbModifierGenerator
     uint8_t pad8[0x28];
     __int64 m_userData;
     uint8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char m_partitionInfo;
     uint8_t pad51[0x27];
     void* m_syncInfo;
     uint8_t pad80[0x8];
@@ -59,7 +59,7 @@ void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, hkbMod
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_MODIFIER_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m_syncInfo = 0;
     apArg1->m0 = hkbModifierGenerator_vftable;
     if (modifier != 0)
@@ -247,6 +247,12 @@ uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t er
 
 // @f4 0x141eefb60  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:116
 namespace ns_hkbModifierGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
@@ -254,7 +260,7 @@ extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
 void hkbModifierGenerator_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }
@@ -287,9 +293,7 @@ struct TraceOwner
 };
 
 
-class hkbModifier
-{
-};
+class hkbModifier;
 
 class hkbModifierGenerator
 {
@@ -406,7 +410,7 @@ struct hkbModifierGenerator
 struct Object4
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -488,7 +492,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     if (apArg1->m_syncInfo == 0)
     {
         result = (Object4*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        memory = result->m58->blockAlloc(0xa8);
+        memory = result->m_heap->blockAlloc(0xa8);
         value5 = memory;
         if (memory != 0)
         {
@@ -826,13 +830,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

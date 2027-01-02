@@ -1,22 +1,11 @@
 // src: PC_PDB_2019 0x141d09da0 (function name, parameters and local names)
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <d3d11.h>
 #include <dxgi.h>
 #include <windows.h>
 #include <new>
-
-// src: PC_PDB_2019 0x1400030d0 (the global allocation over the memory manager, with its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // Stand-in types. The kit ships MemoryManager; the pool, cache and renderer
 // types below follow the PDB layouts.

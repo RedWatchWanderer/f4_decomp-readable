@@ -220,17 +220,7 @@ public:
 static_assert(sizeof(hkLocalArray<void*>) == 32, "local array size");
 
 class hkMeshBoneIndexMapping;
-struct hkIndexedTransformSetCinfo
-{
-    const hkMatrix4f* m_inverseMatrices;
-    const hkMatrix4f* m_matrices;
-    const short* m_matricesOrder;
-    const hkStringPtr* m_matricesNames;
-    int m_numMatrices;
-    hkBool m_allTransformsAreAffine;
-    const hkMeshBoneIndexMapping* m_indexMappings;
-    int m_numIndexMappings;
-};
+struct hkIndexedTransformSetCinfo;
 class hkIndexedTransformSet : public hkReferencedObject
 {
 public:
@@ -253,7 +243,7 @@ class __declspec(novtable) hkMeshBody : public hkReferencedObject
 public:
     virtual ~hkMeshBody();
 };
-class hkMeshSystem : public hkReferencedObject {};
+class hkMeshSystem;
 class __declspec(novtable) hkMeshVertexBuffer : public hkReferencedObject
 {
 public:

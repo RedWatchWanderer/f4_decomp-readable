@@ -4,13 +4,14 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
     extern const char str_empty[];
 }
 
+void __cdecl operator delete(void* p) throw();
 
 #include <functional>
 #include "f4_common.h"

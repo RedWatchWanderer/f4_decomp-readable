@@ -18,7 +18,7 @@
 #include "TESObjectREFR.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/ReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/HUDExplosiveIndicatorData.h"
@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ExplosiveIndicatorResultEvent;
@@ -138,7 +139,7 @@ extern "C" void* HUDExplosivesDataModel_vftable;
 struct HUDExplosivesDataModel {
     void* vftable;
     uint8_t unk08[0x30];
-    uint8_t unk38[0x8];
+    uint8_t ValidHUDModes[0x8];
 };
 
 extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
@@ -146,7 +147,7 @@ extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
     self->vftable = &HUDExplosivesDataModel_vftable;
     BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor(&self->unk08);
     void* r = nsHUDModes_QExplosiveIndicatorsModesA();
-    HUDModes_ctor(&self->unk38, r);
+    HUDModes_ctor(&self->ValidHUDModes, r);
     void* ev = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
     if (ev == nullptr) {
         ev = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -1614,7 +1615,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_v
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(void** self, uint32_t flags) {
@@ -1634,7 +1635,7 @@ void* BSTValueEventSource_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(voi
     BSTValueEventSource_ExplosiveIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1646,7 +1647,7 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEven
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class BSTGlobalEvent
@@ -1703,7 +1704,7 @@ void* DeleteEventSourceOfExplosiveIndicatorResultEvent(void* object, uint32_t fl
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1731,7 +1732,7 @@ void* HUDExplosiveIndicatorDataArray_scalar_deleting_dtor(HUDExplosiveIndicatorD
     BSTArrayBase_dtor(&object->ActiveExplosivesA_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1746,7 +1747,7 @@ void* HUDExplosivesDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDExplosivesDataModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2268,7 +2269,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2276,10 +2276,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent
@@ -2328,7 +2325,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2336,10 +2332,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent

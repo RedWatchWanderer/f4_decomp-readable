@@ -593,13 +593,6 @@ void hkaSkeletonUtils::getAncestors(const hkaSkeleton& skeleton, short startBone
 
 // @f4 0x141886fd0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:364
 namespace ns_hkaSkeletonUtils_markDescendants {
-// hkaSkeleton layout from the PC development build's symbols (m_name at 16,
-// m_parentIndices at 24, m_bones at 40; hkArray's size at offset 8).
-struct hkaBone
-{
-    hkStringPtr m_name;
-    hkBool m_lockTranslation;
-};
 
 class hkaSkeleton : public hkReferencedObject
 {

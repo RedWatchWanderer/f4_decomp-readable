@@ -1,15 +1,10 @@
 // src: PC_PDB_2019 0x141d3be10
 // src: DirectXTex (MIT, Microsoft) DirectXTexTGA.cpp, 2012 release: SaveToTGAFile
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <memory>
 #include <dxgiformat.h>
-
-// the game's array delete goes to its memory manager
-inline void operator delete[](void* apMemory) {
-  MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 struct Image {
   size_t width;
@@ -36,17 +31,6 @@ struct TGA_HEADER {
 };
 
 namespace DirectX {
-
-struct TexMetadata {
-  size_t width;
-  size_t height;
-  size_t depth;
-  size_t arraySize;
-  size_t mipLevels;
-  uint32_t miscFlags;
-  DXGI_FORMAT format;
-  int dimension;
-};
 
 struct Image {
   size_t width;

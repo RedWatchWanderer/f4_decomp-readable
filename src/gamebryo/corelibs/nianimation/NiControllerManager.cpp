@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiObject.h"
@@ -71,7 +72,7 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
     guard.saved = etMemContextS;
     etMemContextS = 0x74;
 
-    void* memory = MemoryManager::Instance().Allocate(0xc8, 0, false);
+    void* memory = operator new(0xc8);
     void* pkObject = memory ? NiControllerManager_ctor(memory) : NULL;
 
     NiControllerManager_CopyMembers(self, pkObject, kCloning);
@@ -299,7 +300,7 @@ struct NiControllerManager;
 struct NiControllerManager
 {
     uint8_t pad0[0x48];
-    unsigned char m48; // +0x48
+    unsigned char m_kSequenceArray; // +0x48
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -317,7 +318,7 @@ void NiControllerManager_LinkObject(NiControllerManager* apArg1, void* kStream)
 {
     NiTimeController_LinkObject(apArg1, kStream);
     int result2 = NiStream_GetNumberOfLinkIDs(kStream);
-    NiTArray_SetSize_NiControllerSequence(&apArg1->m48, result2);
+    NiTArray_SetSize_NiControllerSequence(&apArg1->m_kSequenceArray, result2);
     unsigned __int64 value9 = result2;
     if (result2 != 0)
     {
@@ -425,7 +426,7 @@ struct AutoTag {
 void* AllocWithTag()
 {
     AutoTag guard(0x74);
-    void* obj = MemoryManager::Instance().Allocate(0xc8, 0, false);
+    void* obj = operator new(0xc8);
     if (obj) {
         return NiControllerManager_ctor(obj);
     }
@@ -644,13 +645,13 @@ void NiControllerManager::RemoveSequence(const BSFixedString& kName, NiPointer_N
 	NiControllerManager_RemoveSequence_NiPointer(this, hv0, aspControllerSequence);
 	return;
 	}
-	NiControllerSequence* v0 = aspControllerSequence->m_pObject;
-	if (v0)
+	NiControllerSequence* controllerSequence = aspControllerSequence->m_pObject;
+	if (controllerSequence)
 	{
 	aspControllerSequence->m_pObject = 0;
-	if (!_InterlockedDecrement(&v0->m_uiRefCount))
+	if (!_InterlockedDecrement(&controllerSequence->m_uiRefCount))
 	{
-	v0->DeleteThis();
+	controllerSequence->DeleteThis();
 	}
 	}
 }
@@ -2823,10 +2824,7 @@ struct SequenceVTable {
     void* reserved[40];
     bool (*Deactivate)(NiControllerSequence*, float, bool);
 };
-class NiControllerSequence {
-public:
-    SequenceVTable* vtable;
-};
+class NiControllerSequence;
 
 namespace BSCRC32
 {
@@ -3188,9 +3186,9 @@ struct RefCounted {
 
 struct Inner {
     uint8_t unk00[0x18];
-    uint32_t unk18;
+    uint32_t m_uiArraySize;
     uint8_t unk1c[4];
-    uint8_t* unk20;
+    uint8_t* m_pkInterpArray;
     uint8_t unk28[0x40];
     uint32_t unk68;
 };
@@ -3217,10 +3215,10 @@ extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager*
             }
             if (!skip) {
                 Inner* inner = reinterpret_cast<Inner*>(rbx);
-                uint32_t count = inner->unk18;
+                uint32_t count = inner->m_uiArraySize;
                 uint32_t i = 0;
                 if (count != 0) {
-                    uint8_t* rax = inner->unk20;
+                    uint8_t* rax = inner->m_pkInterpArray;
                     do {
                         void* pint = *reinterpret_cast<void**>(rax);
                         if (pint != nullptr) {
@@ -3573,7 +3571,7 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
     thisObj->m_kTempBlendSeqs.Construct();
     thisObj->m_spObjectPalette = nullptr;
 
-    BSAnimNoteListener* listener = (BSAnimNoteListener*)MemoryManager::Instance().Allocate(0x18, 0, false);
+    BSAnimNoteListener* listener = (BSAnimNoteListener*)operator new(0x18);
     if (listener != nullptr)
         thisObj->pListener = BSAnimNoteListener_ctor(listener);
     else
@@ -3662,7 +3660,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 v1015;
     unsigned int ui;
     __int64 v1017;
-    __int64 v1018;
+    __int64 controllerSequence;
     unsigned char v1019;
     __int64 allocate;
     unsigned int v1052;
@@ -3676,7 +3674,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 v1118;
     __int64 v1120;
     unsigned int v1121;
-    __int64 v1122;
+    __int64 controllerSequence2;
     __int64 v1137;
     unsigned int v1152;
     __int64 v1154;
@@ -3703,13 +3701,13 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     if (tempBlendSeqsUsed != (unsigned int)0) {
         v1017 = reinterpret_cast<__int64&>(reinterpret_cast<fields::NiControllerManager *>(self)->m_kTempBlendSeqs_m_pBase);
         LocalL:;
-        v1018 = *(__int64*)((char*)(v1017));
-        if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
+        controllerSequence = *(__int64*)((char*)(v1017));
+        if (*(int*)((char*)(controllerSequence) + 104) != (int)((unsigned int)(v1015))) {
             ui = ui + (unsigned int)1;
             v1017 = v1017 + (__int64)8;
             if (ui < tempBlendSeqsUsed) goto LocalL;
         } else {
-            v1015 = v1018;
+            v1015 = controllerSequence;
         }
     }
     v1019 = (unsigned char)0;
@@ -3751,18 +3749,18 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
         v1120 = v1118 + t32;
         v1121 = (unsigned int)(v1117) + (unsigned int)1;
         *(int*)((char*)(v1100) + 12) = (int)(v1121);
-        v1122 = *(__int64*)((char*)(v1120));
-        if (v1122 != v1015) {
+        controllerSequence2 = *(__int64*)((char*)(v1120));
+        if (controllerSequence2 != v1015) {
             if (v1015 != (__int64)0) {
                 t35 = (__int64)&*(int*)((char*)(v1015) + 8);
                 t37 = (int)_InterlockedIncrement((long*)(t35));
             }
             *(__int64*)((char*)(v1120)) = v1015;
-            if (v1122 != (__int64)0) {
-                t39 = (__int64)&*(int*)((char*)(v1122) + 8);
+            if (controllerSequence2 != (__int64)0) {
+                t39 = (__int64)&*(int*)((char*)(controllerSequence2) + 8);
                 t41 = (int)_InterlockedDecrement((long*)(t39));
                 if (t41 == 0) {
-                    ((NiRefObject*)(v1122))->DeleteThis(v1120);
+                    ((NiRefObject*)(controllerSequence2))->DeleteThis(v1120);
                 }
             }
         }
@@ -4022,66 +4020,19 @@ template BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase
 template const BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>& BSTScatterTableEntry<BSFixedString, NiControllerSequence*, BSTScatterTableDefaultKVStorage>::operator=(const BSTScatterTableEntry&);
 
 // @f4 0x141c104c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiControllerSequence_operator_assign_NiControllerManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiControllerSequence>&
+    NiPointer<NiControllerSequence>::operator=(const NiPointer<NiControllerSequence>&);
+
 
 // @f4 0x141c10500  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiControllerSequence>& NiPointer<NiControllerSequence>::operator=(NiControllerSequence*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c10640
 namespace ns_NiPointer_NiControllerSequence_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -4142,7 +4093,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiControllerSequence(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4166,7 +4117,7 @@ void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4192,7 +4143,7 @@ void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4208,7 +4159,7 @@ void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNoteListener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4225,7 +4176,7 @@ void* NiControllerManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4246,7 +4197,7 @@ struct NiTSet
 
 struct Object2
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiPointer_NiControllerSequence
@@ -4274,20 +4225,20 @@ void NiTSet_Add(NiTSet* apArg1, NiPointer_NiControllerSequence* element)
     Object2* value4 = (Object2*)((int8_t*)apArg1->m_pBase + ((unsigned __int64)(unsigned int)apArg1->m_uiUsed) * 8);
     auto t1 = apArg1->m_uiUsed;
     apArg1->m_uiUsed = t1 + 1;
-    if ((void*)value4->m0 != element->m_pObject)
+    if ((void*)value4->m_pObject != element->m_pObject)
     {
         void* value7 = (&element->m_pObject)[0];
 
-        NiRefObject* value8 = value4->m0;
+        NiRefObject* value8 = value4->m_pObject;
         if (element->m_pObject != 0)
         {
-            void* value5 = value4->m0;
+            void* value5 = value4->m_pObject;
             void* value6 = element->m_pObject;
             _InterlockedIncrement((long*)&element->m_pObject->m_uiRefCount);
             value7 = value6;
             value8 = (NiRefObject*)value5;
         }
-        value4->m0 = (NiRefObject*)value7;
+        value4->m_pObject = (NiRefObject*)value7;
         if (0 != value8)
         {
             unsigned long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
@@ -4494,7 +4445,7 @@ void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** ite
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate

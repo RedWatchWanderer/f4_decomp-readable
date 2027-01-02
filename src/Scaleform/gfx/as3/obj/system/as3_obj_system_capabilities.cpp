@@ -3033,6 +3033,21 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeInstan
 // @f4 0x1422aa770  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:132
 // src: PC_PDB_2019 0x1422aa770 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VMAppDomain
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 uint8_t* Scaleform_GFx_AS3_VM_GetFrameAppDomain(uint8_t*);
@@ -3056,7 +3071,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_system_ApplicationDomain_MakeObject(uin
         frameAppDomain = Scaleform_GFx_AS3_VM_GetFrameAppDomain((uint8_t*)t2);
         *(uint64_t*)(alloc + 0x40) = (uint64_t)frameAppDomain;
         if ((uint64_t)frameAppDomain != (uint64_t)0) {
-            *(uint32_t*)(frameAppDomain + 0x20) = ((*(uint32_t*)(frameAppDomain + 0x20) + 1) & 0x8fbfffffu);
+            reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(frameAppDomain)->RefCount = ((reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(frameAppDomain)->RefCount + 1) & 0x8fbfffffu);
             v0 = frameAppDomain;
         } else {
             v0 = 0;
@@ -3182,18 +3197,18 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* self, uint64_t p)
 {
-    uint64_t value1;
+    uint64_t ptmp;
     if (p != *self) {
         if (p != 0) {
             *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *self;
-        if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                --*(uint32_t*)(value1 + 0x20);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        ptmp = *self;
+        if (ptmp != 0) {
+            if ((ptmp & 1) != 0) {
+                *self = ptmp - 1;
+            } else if ((*(uint32_t*)(ptmp + 0x20) & 0x3fffff) != 0) {
+                --*(uint32_t*)(ptmp + 0x20);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptmp);
             }
         }
         *self = p;
@@ -3309,7 +3324,7 @@ void Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet(uint
         frameAppDomain = Scaleform_GFx_AS3_VM_GetFrameAppDomain((uint8_t*)t4);
         *(uint64_t*)(alloc + 0x40) = (uint64_t)frameAppDomain;
         if ((uint64_t)frameAppDomain != (uint64_t)0) {
-            *(uint32_t*)(frameAppDomain + 0x20) = ((*(uint32_t*)(frameAppDomain + 0x20) + 1) & 0x8fbfffffu);
+            reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(frameAppDomain)->RefCount = ((reinterpret_cast<Scaleform::GFx::AS3::VMAppDomain*>(frameAppDomain)->RefCount + 1) & 0x8fbfffffu);
             v0 = frameAppDomain;
         } else {
             v0 = 0;
@@ -3690,9 +3705,6 @@ void Capabilities::hasAudioGet(bool&)
 
 // @f4 0x1422ab100  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:78
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_hasDefinition {
-struct ASStringNode {
-    const char* pData;
-};
 
 struct ASString {
     ASStringNode* pNode;

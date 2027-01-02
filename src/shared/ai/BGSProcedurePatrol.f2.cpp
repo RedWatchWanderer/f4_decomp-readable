@@ -20,6 +20,7 @@
 #include "NiPoint3A.h"
 #include "types/PatrolActorPackageData.h"
 #include "enums/FLY_STATE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1406ecdc0  shared/ai/BGSProcedurePatrol.cpp:838
 namespace ns_BGSProcedurePatrol_StartTravelToRef {
@@ -1344,8 +1345,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
             fradius = BSPathingRequest_fDefaultActorRadiusC;
         else if (fradius == 0.0f || base->IsHeadingMarker())
         {
-            if (!(fradius > BSPathingRequest_fDefaultActorRadiusC))
-                fradius = BSPathingRequest_fDefaultActorRadiusC;
+            fradius = BSMAX(fradius, BSPathingRequest_fDefaultActorRadiusC);
         }
         NiRefObject* o = &refr->handleRefObject;
         if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)

@@ -30,6 +30,7 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/ChainTarget.h"
 #include "shared/CombatPathController.h"
@@ -104,6 +105,7 @@
 #include "layout/NiPointer_Actor.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1368,16 +1370,12 @@ void CombatController::RemoveTargetSelector(void* apTargetSelector)
 // @f4 0x14089ea20  game/ai/combat/CombatController.cpp:903
 namespace ns_CombatController_SetDefaultTargetSelector {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct CombatTargetSelector {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct CombatTargetSelector : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
-    CombatTargetSelector* spDefaultTargetSelector;
+    NiPointer<CombatTargetSelector> spDefaultTargetSelector;
 
     void CombatController_SetDefaultTargetSelector(CombatTargetSelector* other);
 };
@@ -1385,14 +1383,7 @@ struct CombatController {
 // Takes a reference to the new object and releases the old one.
 void CombatController::CombatController_SetDefaultTargetSelector(CombatTargetSelector* apTargetSelector)
 {
-    CombatTargetSelector* old = spDefaultTargetSelector;
-    if (old != apTargetSelector) {
-        if (apTargetSelector)
-            _InterlockedIncrement(&apTargetSelector->m_uiRefCount);
-        spDefaultTargetSelector = apTargetSelector;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spDefaultTargetSelector = apTargetSelector;
 }
 }   // namespace ns_CombatController_SetDefaultTargetSelector
 
@@ -2376,7 +2367,7 @@ struct Vtable
     void* unk18;
     void* unk20;
     void* unk28;
-    bool (*unk30)(void* component, void* data, float value);
+    bool (*CheckLocation)(void* component, void* data, float value);
 };
 
 struct CombatArea
@@ -2404,7 +2395,7 @@ bool CombatController::CheckCombatArea(Actor* apActor)
         float value = Actor_GetRadius(apActor);
         Local local;
         void* data = TESObjectREFR_GetWorldLocation(apActor, &local);
-        if (!vtable->unk30(pActiveCombatArea, data, value))
+        if (!vtable->CheckLocation(pActiveCombatArea, data, value))
             bresult = false;
     }
     return bresult;
@@ -2567,12 +2558,12 @@ void CombatController::AddDebugCombatArea(TESObjectREFR *apRef, const BGSWorldLo
     DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, arWorldLocation.Point, afRadius};
     CombatArea *area = 0;
     if (apRef) {
-        void *storage = MemoryManager::Instance().Allocate(232, 0, false);
+        void *storage = operator new(232);
         if (storage) {
             area = CombatAreaReference_ctor(storage, this, apRef, sphere);
         }
     } else {
-        void *storage = MemoryManager::Instance().Allocate(216, 0, false);
+        void *storage = operator new(216);
         if (storage) {
             area = CombatAreaShape_ctor(storage, this, arWorldLocation.pSpace, sphere);
         }
@@ -3375,7 +3366,7 @@ bool CombatController::PreferSecondDirection(const NiPoint3& arDirection1,
         CombatCluster_GetPosition(pcluster, attackerPosition, reference->position);
         const float absY = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&attackerPosition.y), xmm_7fffffff7fffffff7fffffff7fffffff));
         const float absX = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&attackerPosition.x), xmm_7fffffff7fffffff7fffffff7fffffff));
-        if ((absX > absY ? absX : absY) > fCombatClusterChooseDirectionThreshold_uValue_str)
+        if ((BSMAX(absX, absY)) > fCombatClusterChooseDirectionThreshold_uValue_str)
         {
             __m128 originPosition;
             originPosition.m128_f32[0] = pcluster->position.x;
@@ -6723,8 +6714,8 @@ template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateB
 namespace ns_BSTScatterTableBase_KillTable_CombatController {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -6745,16 +6736,16 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -6770,8 +6761,8 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
 namespace ns_BSTScatterTableBase_KillTable_CombatController_2 {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -6792,16 +6783,16 @@ void BSTScatterTableBase_KillTable_CombatController_2(BSTScatterTableBase* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -8081,7 +8072,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -8160,7 +8151,7 @@ void BSTScatterTableBase_dtor_CombatController_2(BSTScatterTableBase* thisTable)
             }
         }
         BSTScatterTableEntry* pAllocated = thisTable->pTable;
-        MemoryManager::Instance().Deallocate(pAllocated, false);
+        ourFree(pAllocated);
         thisTable->uiSize = 0;
         thisTable->uiFree = 0;
         thisTable->pTable = nullptr;
@@ -8228,105 +8219,33 @@ void CombatEventSource_dtor(void* apArg1)
 
 // @f4 0x1408a7b30  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatArea_operator_assign_CombatController {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatArea_operator_assign_CombatController(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatArea : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatArea_operator_assign_CombatController
+template NiPointer<ns_NiPointer_CombatArea_operator_assign_CombatController::CombatArea>&
+    NiPointer<ns_NiPointer_CombatArea_operator_assign_CombatController::CombatArea>::operator=(
+        ns_NiPointer_CombatArea_operator_assign_CombatController::CombatArea*);
+
 
 // @f4 0x1408a7b70  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatObject_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatObject_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatObject : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatObject_operator_assign
+template NiPointer<ns_NiPointer_CombatObject_operator_assign::CombatObject>&
+    NiPointer<ns_NiPointer_CombatObject_operator_assign::CombatObject>::operator=(
+        ns_NiPointer_CombatObject_operator_assign::CombatObject*);
+
 
 // @f4 0x1408a7bb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatTargetSelector_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatTargetSelector_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatTargetSelector : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatTargetSelector_operator_assign
+template NiPointer<ns_NiPointer_CombatTargetSelector_operator_assign::CombatTargetSelector>&
+    NiPointer<ns_NiPointer_CombatTargetSelector_operator_assign::CombatTargetSelector>::operator=(
+        ns_NiPointer_CombatTargetSelector_operator_assign::CombatTargetSelector*);
+
 
 // @f4 0x1408a7fb0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSmallArray {
@@ -8369,7 +8288,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* u
 
         BSTArrayBase_dtor(&apItem->iSize);
 
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
 
     return BSContainer::Continue;
@@ -8387,7 +8306,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8404,7 +8323,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController(void* apArg1, i
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8420,7 +8339,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController_2(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8452,7 +8371,7 @@ NiPointer* NiPointer_CombatArea_scalar_deleting_dtor(NiPointer* holder, uint32_t
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -8484,7 +8403,7 @@ NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -8499,7 +8418,7 @@ void* BSPathingStart_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8520,7 +8439,7 @@ CombatArea* CombatArea::CombatArea_scalar_deleting_dtor(uint32_t deletionFlags)
     CombatArea_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8534,7 +8453,7 @@ void* CombatAreaShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatArea_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8548,7 +8467,7 @@ void* CombatBehaviorController_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8570,7 +8489,7 @@ CombatBlackboard* CombatBlackboard::CombatBlackboard_scalar_deleting_dtor(uint32
     CombatBlackboard_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8585,7 +8504,7 @@ void* CombatInventory_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatInventory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8602,7 +8521,7 @@ CombatState *CombatState_scalar_deleting_dtor(CombatState *thisPtr, int isDeallo
     CombatState_dtor(thisPtr);
     if (isDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }

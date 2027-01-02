@@ -8,7 +8,7 @@ namespace BSPlatform
 	{
 		BNET_SUCCESS = 0
 	};
-	class BSUserContent { public: int x; };
+	class BSUserContent;
 	class BSModsManager
 	{
 	public:

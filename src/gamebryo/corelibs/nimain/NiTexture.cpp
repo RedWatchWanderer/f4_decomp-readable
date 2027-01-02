@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -92,7 +93,6 @@ public:
 class NiObject
 {
 public:
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     virtual ~NiObject();
@@ -586,7 +586,7 @@ void* ScalarDeletingDestructor(NiTexture* object, unsigned int flags)
 {
     NiTexture_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

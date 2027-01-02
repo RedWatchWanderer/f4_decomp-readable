@@ -25,6 +25,7 @@
 #include "shared/SetEntry.h"
 #include "types/hknpCharacterState.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d96170  bshavok/bhkCharacterController.cpp:587
 #pragma push_macro("g_vectorfConstants")
@@ -971,7 +972,7 @@ bool bhkCharacterController::CheckGoodPos(const NiPoint3& arPosition, const Chec
         fRadius = spShapes[0]->m_convexRadius;
     const float fNearDistance = -0.9f * fRadius;
     const float fClearance = fNearDistance > -fGoodPosCheckDepthS_uValue_str ? fNearDistance : -fGoodPosCheckDepthS_uValue_str;
-    const float fTolerance = -fNearDistance > fGoodPosCastCheckDepthS_uValue_str ? -fNearDistance : fGoodPosCastCheckDepthS_uValue_str;
+    const float fTolerance = BSMAX(-fNearDistance, fGoodPosCastCheckDepthS_uValue_str);
     hknpBSWorld* pphysicsWorld = GetWorldImpl() ? GetWorldImpl()->spWorldNP.val() : 0;
     hknpShape* pShape = GetShape();
     if (pphysicsWorld && pShape)

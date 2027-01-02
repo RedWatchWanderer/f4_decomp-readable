@@ -123,13 +123,7 @@ public:
 class hkDefaultMemoryTracker : public hkMemoryTracker
 {
 public:
-    struct ClassAlloc
-    {
-        const char* m_typeName;
-        hk_size_t m_size;
-        void* m_ptr;
-        int m_flags;
-    };
+    struct ClassAlloc;
     typedef hkPointerMap<void*, ClassAlloc*, hkDefaultMemoryTrackerAllocator> ClassAllocMapType;
     typedef hkPointerMap<void*, int, hkDefaultMemoryTrackerAllocator> DeletedMap;
     typedef hkPointerMap<void*, ClassAlloc*, hkDefaultMemoryTrackerAllocator> CreatedMap;
@@ -200,10 +194,6 @@ public:
 };
 // hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // Stack blocks for n elements, in 128-byte steps.  src: modding community (Havok headers)
@@ -237,26 +227,6 @@ struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTyp
 
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    // src: PC_PDB_2019 (bound name)
-    hkStringPtr();
-    // src: PC_PDB_2019 (bound name)
-    hkStringPtr& operator=(const char* s);
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
 
 
 // The allocator the memory tracker's own maps use.  src: PC_PDB_2019 (type name)

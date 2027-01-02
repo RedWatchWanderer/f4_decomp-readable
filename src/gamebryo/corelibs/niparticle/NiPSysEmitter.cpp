@@ -9,7 +9,7 @@
 #include "types/NiParticleInfo.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c62c90  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:187
 namespace ns_NiPSysEmitter_CopyMembers {
@@ -363,7 +363,7 @@ void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

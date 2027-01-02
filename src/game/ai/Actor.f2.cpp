@@ -112,6 +112,7 @@
 #include "types/BGSAwakeSoundData.h"
 #include "types/BGSSaveLoadGame.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d6e4c0  game/ai/Actor.cpp:35810
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -3253,10 +3254,7 @@ void Actor::SetBanking(float afAngle)
     v *= DEG_TO_RAD_Actor;
 
     float lo = -v;
-    if (afAngle > v)
-        afAngle = v;
-    else if (afAngle < lo)
-        afAngle = lo;
+    BSClamp(afAngle, lo, v);
 
     TESObjectREFR_SetAngleOnReferenceY(this, afAngle);
 }
@@ -5430,7 +5428,7 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x1e0];
-    unsigned int m1e0; // +0x1e0
+    unsigned int uiMenuMode; // +0x1e0
 };
 
 extern Object3* BSTSingletonSDMBase_pinstanceS_VATS;
@@ -5472,7 +5470,7 @@ void Actor::DoTriggerPain(bool abVoice, bool abBlur)
                     {
                         ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetGetHit(), fGetHitPainMult_uValue_str, 0);
                     }
-                    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
+                    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0)
                     {
                         Rumble_AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumblePainStrength_uValue_str, fRumblePainTime_uValue_str);
                     }
@@ -8306,13 +8304,6 @@ public:
 
 	volatile long	m_uiRefCount;	// 0x08
 	long			unk0C;
-};
-
-// The keyword interface a form exposes; HasKeyword is its second virtual slot.
-struct IKeywordFormBase
-{
-	virtual ~IKeywordFormBase();
-	virtual bool HasKeyword(const BGSKeyword *keyword, void *unk);
 };
 
 struct Actor

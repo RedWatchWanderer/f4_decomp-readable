@@ -38,7 +38,8 @@
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14000b220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -227,12 +228,12 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
     bPreferSoftPathing = true;
     if (pBase->IsHeadingMarker() || pBase == pXMarker)
     {
-        fRadius = afRadius > fAIMarkerDestinationRadius_uValue_str ? afRadius : fAIMarkerDestinationRadius_uValue_str;
+        fRadius = BSMAX(afRadius, fAIMarkerDestinationRadius_uValue_str);
         fAngleTolerance = DEG_TO_RAD_BGSAIWorldLocationRefRadius * fHeadingMarkerAngleTolerance_uValue_str;
     }
     else if (aspRef->IsFurniture())
     {
-        fRadius = afRadius > fAIFurnitureDestinationRadius_uValue_str ? afRadius : fAIFurnitureDestinationRadius_uValue_str;
+        fRadius = BSMAX(afRadius, fAIFurnitureDestinationRadius_uValue_str);
         fAngleTolerance = fFurnitureMarkerAngleTolerance_uValue_str * DEG_TO_RAD_BGSAIWorldLocationRefRadius;
         bPreferSoftPathing = fAIFurnitureDestinationRadius_uValue_str >= afRadius;
     }
@@ -310,7 +311,7 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
     TESBoundObject* pbound = aspRef->pObjectReference;
     if (!pbound->IsHeadingMarker() && pbound != pXMarker) {
         if (aspRef->IsFurniture()) {
-            fRadius = afRadius > fAIFurnitureDestinationRadius.uValue.f ? afRadius : fAIFurnitureDestinationRadius.uValue.f;
+            fRadius = BSMAX(afRadius, fAIFurnitureDestinationRadius.uValue.f);
             fAngleTolerance = fFurnitureMarkerAngleTolerance.uValue.f * 0.017453292f;
             bPreferSoftPathing = fAIFurnitureDestinationRadius.uValue.f >= afRadius;
         } else {
@@ -322,7 +323,7 @@ BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius(const NiPointer<TESObje
             bPreferSoftPathing = bpadRadius;
         }
     } else {
-        fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;
+        fRadius = BSMAX(afRadius, fAIMarkerDestinationRadius.uValue.f);
         fAngleTolerance = fHeadingMarkerAngleTolerance.uValue.f * 0.017453292f;
         bPreferSoftPathing = true;
     }
@@ -335,15 +336,6 @@ namespace ns_BGSAIWorldLocationRefRadius_Clone {
 // src: RTTI, PC_PDB_2019 0x14000b560
 
 extern __declspec(thread) int etMemContextS;
-
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
-
-
 
 struct BGSAIWorldLocationRefRadius;
 
@@ -617,6 +609,12 @@ void* BGSAIWorldLocationRefRadius_GetLocationCoord(void* self)
 
 // @f4 0x14000b8c0  shared/ai/BGSAIWorldLocationRefRadius.cpp:263
 namespace ns_BGSAIWorldLocationRefRadius_GetParentCell {
+struct TESObjectREFR
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
 struct Cls {
@@ -631,7 +629,7 @@ extern "C" void* BGSAIWorldLocationRefRadius_GetParentCell(Cls* self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk08, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
+        void* rbx = reinterpret_cast<TESObjectREFR*>(ptr)->pParentCell;
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;
@@ -1040,8 +1038,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const NiPointe
 
     TESBoundObject* pbound = aspRef.m_pObject->data_pObjectReference;
     if (!(!pbound->IsHeadingMarker() && pbound != pXMarker)) {
-        if (!(afRadius > fAIMarkerDestinationRadius_uValue_str))
-            afRadius = fAIMarkerDestinationRadius_uValue_str;
+        afRadius = BSMAX(afRadius, fAIMarkerDestinationRadius_uValue_str);
         presult->fRadius = afRadius;
         float angleTolerance = DEG_TO_RAD_BGSAIWorldLocationRefRadius * fHeadingMarkerAngleTolerance_uValue_str;
         auto* __restrict fieldPtr1 = &presult->bPreferSoftPathing;
@@ -1199,18 +1196,18 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Allocate(
 {
     BGSAIWorldLocationRefRadius* presult = static_cast<BGSAIWorldLocationRefRadius*>(BGSAIWorldLocationRefRadius_LocFactory->Create());
     presult->hRef = aspRef->GetHandle();
-    presult->fHeight = afHeight > fAIMinLocationHeight.uValue.f ? afHeight : fAIMinLocationHeight.uValue.f;
+    presult->fHeight = BSMAX(afHeight, fAIMinLocationHeight.uValue.f);
 
     TESBoundObject* pbound = aspRef->data.pObjectReference;
     if (pbound->IsHeadingMarker() || pbound == pXMarker)
     {
-        presult->fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;
+        presult->fRadius = BSMAX(afRadius, fAIMarkerDestinationRadius.uValue.f);
         presult->fAngleTolerance = fHeadingMarkerAngleTolerance.uValue.f * DEG_TO_RAD;
         presult->bPreferSoftPathing = true;
     }
     else if (aspRef->IsFurniture())
     {
-        presult->fRadius = afRadius > fAIFurnitureDestinationRadius.uValue.f ? afRadius : fAIFurnitureDestinationRadius.uValue.f;
+        presult->fRadius = BSMAX(afRadius, fAIFurnitureDestinationRadius.uValue.f);
         presult->fAngleTolerance = fFurnitureMarkerAngleTolerance.uValue.f * DEG_TO_RAD;
         presult->bPreferSoftPathing = afRadius <= fAIFurnitureDestinationRadius.uValue.f;
     }
@@ -1330,7 +1327,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationRefRadius(void* object
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1346,7 +1343,7 @@ void* BGSAIWorldLocationRefRadius_scalar_deleting_dtor(void* object, uint32_t fl
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

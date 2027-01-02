@@ -9,6 +9,7 @@
 #include <chrono>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425b2070  bsplatform/BSBNetEnvironment.cpp:337
 namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting {
@@ -28,10 +29,10 @@ struct BSBNetEnvironment {
     uint32_t eEnvironment;
     uint32_t unk04;
     uint8_t unk08[0x10];
-    uint8_t unk18[0x10];
+    uint8_t sOAuthId[0x10];
     uint32_t iEntitlementsProductId;
     uint32_t iMotdProductId;
-    uint8_t unk30[0x10];
+    uint8_t sLoggingKey[0x10];
     uint32_t iLoggingProductId;
     uint8_t bEnableLogging;
     uint8_t unk45[0x3];
@@ -39,8 +40,8 @@ struct BSBNetEnvironment {
     uint8_t bEnableEventLogging;
     uint8_t bIsLiveEventLogging;
     uint8_t unk4e[0x2];
-    uint8_t unk50[0x10];
-    uint8_t unk60[0x10];
+    uint8_t sAccountsURL[0x10];
+    uint8_t sModsURL[0x10];
 };
 
 extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* self, bool abEditor)
@@ -51,17 +52,17 @@ extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* sel
         str = szTestingEditorKey;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk08, str, false);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk18, szTestingOAuthId, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sOAuthId, szTestingOAuthId, false);
     self->iEntitlementsProductId = 5;
     self->iMotdProductId = 8;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk30, szTestingLoggingKey, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sLoggingKey, szTestingLoggingKey, false);
     self->iLoggingProductId = 0x61;
     self->bEnableLogging = bTestingEnableLogging;
     self->iMinHttpResonseStatusToLog = iTestingMinHttpResonseStatusToLog;
     self->bEnableEventLogging = bTestingEnableEventLogging;
     self->bIsLiveEventLogging = bTestingIsLiveEventLogging;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk50, szTestingAccountsURL, false);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk60, szTestingModsURL, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sAccountsURL, szTestingAccountsURL, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sModsURL, szTestingModsURL, false);
 }
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting
 
@@ -210,7 +211,7 @@ protected:
     }
     void Deallocate(T*& buffer) {
         T* allocation = buffer;
-        MemoryManager::Instance().Deallocate(allocation, false);
+        operator delete[](allocation);
         buffer = 0;
     }
 };

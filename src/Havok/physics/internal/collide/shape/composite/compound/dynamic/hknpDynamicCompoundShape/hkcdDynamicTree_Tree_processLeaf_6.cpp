@@ -278,9 +278,6 @@ public:
 
 template <typename STORAGE>
 struct Tree {
-    struct Slot {
-        hkUint32 m_data;
-    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -311,8 +308,6 @@ struct Tree {
 };
 }
 
-struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
-struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>

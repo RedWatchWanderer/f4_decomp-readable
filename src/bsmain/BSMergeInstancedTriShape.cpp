@@ -36,11 +36,11 @@ void BSMergeInstancedTriShape_CopyMembers(BSMergeInstancedTriShape* self, uint64
     }
     const uint64_t callResult2 = BSGraphics_Renderer_IncRef_StructuredBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), shapeDataBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x170) = reinterpret_cast<uint64_t>(self->pShapeDataBuffer);
-    const uint64_t value6 = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
-    if (value6 == 0) {
+    const uint64_t lookupTableBuffer = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
+    if (lookupTableBuffer == 0) {
         return;
     }
-    BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value6);
+    BSGraphics_Renderer_IncRef_ByteBuffer(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), lookupTableBuffer);
     *reinterpret_cast<uint64_t*>(pkDest + 0x178) = reinterpret_cast<uint64_t>(self->pLookupTableBuffer);
 }
 }   // namespace ns_BSMergeInstancedTriShape_CopyMembers
@@ -296,12 +296,12 @@ unsigned int BSMergeInstancedTriShape::GetNumPrimitivesAtLodMode(unsigned int au
 // @f4 0x141cd80d0  bsmain/BSMergeInstancedTriShape.cpp:114
 struct Settings_141cd80d0 {
     uint8_t unk000[0x180];
-    uint32_t unk180;
-    uint32_t unk184;
-    uint32_t unk188;
-    uint32_t unk18c;
+    uint32_t pVertexShaderConstants_0;
+    uint32_t pVertexShaderConstants_1;
+    uint32_t pVertexShaderConstants_2;
+    uint32_t pVertexShaderConstants_3;
     uint32_t unk190;
-    uint32_t unk194;
+    uint32_t pVertexShaderConstants_5;
     uint64_t unk198;
 };
 
@@ -309,23 +309,23 @@ void BSMergeInstancedTriShape_SetupVertexShaderConstants(Settings_141cd80d0* sel
 {
     uint64_t zero = 0;
     if (aVertexDesc & 0x200800000000000ULL)
-        self->unk180 = (uint32_t)(aVertexDesc >> 14) & 0x3c;
+        self->pVertexShaderConstants_0 = (uint32_t)(aVertexDesc >> 14) & 0x3c;
     else
-        self->unk180 = (uint32_t)zero;
+        self->pVertexShaderConstants_0 = (uint32_t)zero;
     if (aVertexDesc & 0x401000000000000ULL)
-        self->unk184 = (uint32_t)(aVertexDesc >> 18) & 0x3c;
+        self->pVertexShaderConstants_1 = (uint32_t)(aVertexDesc >> 18) & 0x3c;
     else
-        self->unk184 = (uint32_t)zero;
+        self->pVertexShaderConstants_1 = (uint32_t)zero;
     if (aVertexDesc & 0x80200000000000ULL)
-        self->unk188 = (uint32_t)(aVertexDesc >> 6) & 0x3c;
+        self->pVertexShaderConstants_2 = (uint32_t)(aVertexDesc >> 6) & 0x3c;
     else
-        self->unk188 = (uint32_t)zero;
+        self->pVertexShaderConstants_2 = (uint32_t)zero;
     if (aVertexDesc & 0x802000000000000ULL)
-        self->unk18c = (uint32_t)(aVertexDesc >> 22) & 0x3c;
+        self->pVertexShaderConstants_3 = (uint32_t)(aVertexDesc >> 22) & 0x3c;
     else
-        self->unk18c = (uint32_t)zero;
+        self->pVertexShaderConstants_3 = (uint32_t)zero;
     self->unk190 = (uint32_t)(aVertexDesc << 2) & 0x3c;
-    self->unk194 = aIndexAlignment;
+    self->pVertexShaderConstants_5 = aIndexAlignment;
     self->unk198 = zero;
 }
 

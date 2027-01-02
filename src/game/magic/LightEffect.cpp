@@ -572,6 +572,12 @@ void LightEffect::AttachLight() {
 
 // @f4 0x140c61d70  game/magic/LightEffect.cpp:234
 namespace ns_LightEffect_DetachLight {
+struct NiLight
+{
+    char pad0[0x28];
+    __int64 m_pkParent; // +0x28
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -606,7 +612,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
             ShadowSceneNode_RemoveLight_NiLight(pnode, spPointLight_m_pObject2);
         }
         ptr = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
-        if (*(__int64*)(ptr + 0x28) != 0) {
+        if (reinterpret_cast<NiLight*>(ptr)->m_pkParent != 0) {
             TaskQueueInterface_QueueNodeDetach(*(__int64*)TaskQueueInterface_pInstance, ptr);
         }
         if (ptargetActor != 0) {
@@ -847,10 +853,7 @@ struct BSPointerHandle {
     uint32_t iBits;
 };
 
-struct MagicItem {
-    virtual void V000();
-    char pad[1];
-};
+class MagicItem;
 
 struct MagicItemVtbl {
     void* slots[0x6b];

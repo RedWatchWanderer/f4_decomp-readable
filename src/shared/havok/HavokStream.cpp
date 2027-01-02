@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <windows.h>
 #include "BSSpinLock.h"
@@ -389,7 +389,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     inStream.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
-        MemoryManager::Instance().Deallocate(tableA, false);
+        operator delete(tableA);
     }
     rootA = inStream.spNodeReferences;
     inStream.pObjectRefMap = 0;
@@ -581,7 +581,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->bOwned = 1;
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x1b0, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x1b0);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, NiFile::WRITE_ONLY, 0x2800, 0);
@@ -994,43 +994,14 @@ uint64_t hkMap_ctor_HavokStream(layout::hkMap_unsigned_int64* self, uint64_t nel
 
 // @f4 0x140634650  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor {
-// The Havok container heap allocator; slot 4 frees a buffer.
-struct hkMemoryAllocator {
-    virtual void Slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
-// The allocator instance (hkContainerHeapAllocator::s_alloc).
-extern char hkContainerHeapAllocator_s_alloc[];
-
-// A 16-byte element.
-struct hkFileLine {
-    float v[4];
-};
-
-// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct hkArray_HavokError_hkFileLine {
-    hkFileLine* m_data;  // 00
-    int32_t m_size;         // 08
-    int32_t m_capacityAndFlags;     // 0C
-
-    void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor();
-};
-
-// hkArray::clearAndDeallocate.
-void hkArray_HavokError_hkFileLine::hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor()
+// HavokError::hkFileLine
+struct hkFileLine
 {
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkFileLine)));
-    }
-    m_data = NULL;
-    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
-}
+    char unknown[0x10];
+};
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor::hkFileLine, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x1406346c0  Havok/common/base/container/pointermap/hkMap.h:232
 namespace ns_hkMap_dtor_uint64_hkMapOperations {

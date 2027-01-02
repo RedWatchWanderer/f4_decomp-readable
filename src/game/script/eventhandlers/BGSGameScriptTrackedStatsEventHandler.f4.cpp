@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -94,7 +95,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            MemoryManager::Instance().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -567,11 +568,6 @@ namespace GameScript
         {
         public:
             StatsEventList() {}
-
-            static void* operator new(size_t auiSize)
-            {
-                return MemoryManager::Instance().Allocate(auiSize, 0, false);
-            }
 
             StatsEventEntryArray Objects;
         };

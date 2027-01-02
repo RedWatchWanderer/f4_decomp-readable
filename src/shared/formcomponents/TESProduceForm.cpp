@@ -31,7 +31,8 @@
 #include "types/TESBoundObject.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace TESHarvestEvent { struct ItemHarvested; }
@@ -1584,7 +1585,7 @@ void* DeleteEventSourceOfPickRefStateChangedEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1601,7 +1602,7 @@ void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1754,7 +1755,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PickRefStateChangedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1762,10 +1762,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PickRefStateChangedEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent

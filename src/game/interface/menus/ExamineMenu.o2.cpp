@@ -288,22 +288,11 @@ public:
     uint8_t unknown020[0x48];
 };
 
-class TESObjectMISC : public TESBoundObject
-{
-};
-
 // src: PDB 1.10.155 (members, the member at 0x0 and the nested class Stack)
 class BGSInventoryItem
 {
 public:
-    class Stack
-    {
-    public:
-        ExtraDataList& QExtra() const { return *spExtra.pPtr; }
-
-        uint8_t unknown000[0x18];
-        BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
-    };
+    class Stack;
 
     TESBoundObject* pObject;  // 00
     uint8_t unknown008[0x8];
