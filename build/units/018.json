@@ -169243,11 +169243,14 @@
 }
 ],
 "symbols":{
+"??0BSTArrayBase@@QEAA@XZ":"0x141b10d00",
+"??1BSTArrayBase@@IEAA@XZ":"0x141b10fc0",
 "??2@YAPEAX_K@Z":"0x1400030d0",
 "??3@YAXPEAX@Z":"0x140003110",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?BGSEquipIndex_DEFAULT@@3VBGSEquipIndex@@B":"0x1458e2998",
 "?BGSInventoryItem_IsEquipped@@YA_NPEBXI@Z":"0x1401a6c20",
+"?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ":"0x141b11be0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?GetBestAmmo@TESObjectREFR@@QEBAPEAVTESAmmo@@PEAI@Z":"0x1403ff5c0",
 "?GetBestWeapon@TESObjectREFR@@QEBA?AV?$BGSObjectInstanceT@VTESObjectWEAP@@@@W4COMBAT_WEAPON_TYPE@@W4WEAPON_TYPE@@_NPEAM@Z":"0x1403ff8a0",

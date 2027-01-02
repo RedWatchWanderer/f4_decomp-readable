@@ -36,6 +36,14 @@ class MagicEffectApplyFilter;
 class MagicEffectApplyFilterSet
 {
 public:
+    ~MagicEffectApplyFilterSet()
+    {
+        if (Filters.QBuffer())
+        {
+            Filters.Deallocate();
+            Filters.size = 0;
+        }
+    }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned int IncRef() { return _InterlockedIncrement(&uiRefCount); }

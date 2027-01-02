@@ -170,6 +170,9 @@ public:
     {
         if (QBuffer())
         {
+            T0* pItem = static_cast<T0*>(QBuffer());
+            for (uint32_t i = 0; i < size; ++i, ++pItem)
+                pItem->~T0();
             if (abFreeMemory)
                 Deallocate();
             size = 0;

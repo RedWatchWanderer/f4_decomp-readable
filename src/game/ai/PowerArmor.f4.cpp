@@ -1392,12 +1392,27 @@ public:
 };
 
 // The mods one walk collects.
-struct CollectedMods
+class CollectedMods : public BSScrapArrayAllocator, public BSTArrayBase
 {
-    CollectedMods() : uiCount(0) {}
+public:
+    explicit CollectedMods(unsigned int auiReserve)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        InitialReserve(functor, auiReserve, sizeof(BGSMod::Attachment::Mod*));
+    }
+    ~CollectedMods()
+    {
+        if (QBuffer())
+        {
+            Deallocate();
+            size = 0;
+        }
+    }
 
-    BGSMod::Attachment::Mod* apMods[8];
-    unsigned int uiCount;
+    typedef BSTArrayIterator<BGSMod::Attachment::Mod*> iterator;
+    BGSMod::Attachment::Mod** QMods() { return static_cast<BGSMod::Attachment::Mod**>(QBuffer()); }
+    iterator begin() { return iterator(size == 0 ? 0 : QMods()); }
+    iterator end() { return iterator(size == 0 ? 0 : QMods() + size); }
 };
 
 // src: reasoned names (the extra data type of BGSObjectInstanceExtra; the form types of a recipe and of an object mod)
@@ -1411,13 +1426,67 @@ enum
 // src: reasoned name (the scene graph update the body ends with)
 void UpdateNode(NiNode* apNode);
 
-// The inner walks the closure's body runs: other functions of the game's file, declared here by what they are given
-// rather than with the closures the game passes them.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanceExtra* apExtra, BGSConstructibleObject*& arpRecipe, CollectedMods& arMods);
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(TESObjectREFR& arRef, BGSMod::Attachment::Mod*& arpMod, bool& arbAttaches);
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(BGSObjectInstanceExtra* apExtra, BGSMod::Attachment::Mod*& arpMod, TESBoundObject& arItem, bool& arbAddedFusionCore,
-                   TESObjectREFR& arRef, bool& arbAdd, CollectedMods& arMods);
-BSContainer::ForEachResult PowerArmor_lambda_c8558838_operator_call(NiNode*& arpRoot, BGSMod::Attachment::Mod* apMod);
+// What the inner walks are given. A walk over the mods of an instance takes a closure around a closure: the outer one holds
+// a flag and the inner one, as the game's objects at 0x1409db130 and 0x1409db310 are laid out.
+struct AttachKeywordFunctor
+{
+    BGSMod::Attachment::Mod** ppMod;
+    bool* pattachesToArmor;
+};
+
+struct CollectRecipeModsFunctor
+{
+    CollectRecipeModsFunctor(BGSConstructibleObject** appRecipe, CollectedMods* apMods) : ppRecipe(appRecipe), pMods(apMods) {}
+
+    BGSConstructibleObject** ppRecipe;
+    CollectedMods* pMods;
+};
+
+struct CollectReplacedModsFunctor
+{
+    CollectReplacedModsFunctor(BGSMod::Attachment::Mod** appMod, bool* apFoundMatch, TESBoundObject* apItem, bool* apAddedFusionCore,
+                               TESObjectREFR* apArmorFurniture, bool* apNeedToAddMod, CollectedMods* apMods) :
+        ppMod(appMod), pfoundMatch(apFoundMatch), pItem(apItem), paddedFusionCore(apAddedFusionCore), pArmorFurniture(apArmorFurniture),
+        pneedToAddMod(apNeedToAddMod), pMods(apMods)
+    {
+    }
+
+    BGSMod::Attachment::Mod** ppMod;
+    bool* pfoundMatch;
+    TESBoundObject* pItem;
+    bool* paddedFusionCore;
+    TESObjectREFR* pArmorFurniture;
+    bool* pneedToAddMod;
+    CollectedMods* pMods;
+};
+
+template <class F>
+struct ModIndexDataFunctor
+{
+    ModIndexDataFunctor(bool* apIgnoreCollections, const F& arFunctor) : pignoreCollections(apIgnoreCollections), pFunctor(&arFunctor) {}
+
+    bool* pignoreCollections;
+    const F* pFunctor;
+};
+
+template <class F>
+struct ModIndexDataWalk
+{
+    explicit ModIndexDataWalk(const ModIndexDataFunctor<F>& arFunctor) : pFunctor(&arFunctor) {}
+
+    const ModIndexDataFunctor<F>* pFunctor;
+};
+
+struct RemoveVisualFunctor
+{
+    NiNode** ppRoot;
+};
+
+// The inner walks the closure's body runs: other functions of the game's file.
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(BGSObjectInstanceExtra* apExtra, const ModIndexDataWalk<CollectRecipeModsFunctor>& arWalk);
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(void* apFurnitureKeywords, AttachKeywordFunctor* apFunctor);
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(BGSObjectInstanceExtra* apExtra, const ModIndexDataWalk<CollectReplacedModsFunctor>& arWalk);
+BSContainer::ForEachResult PowerArmor_lambda_c8558838_operator_call(RemoveVisualFunctor* apFunctor, BGSMod::Attachment::Mod* apMod);
 
 namespace PowerArmor
 {
@@ -1446,17 +1515,22 @@ BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operato
                 {
                     if (pInstanceExtra)
                     {
-                        CollectedMods mods;
-                        BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(pInstanceExtra, pRecipe, mods);
-                        if (mods.uiCount)
+                        CollectedMods mods(1);
+                        bool bignoreCollections = false;
+                        BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(pInstanceExtra,
+                            ModIndexDataWalk<CollectRecipeModsFunctor>(ModIndexDataFunctor<CollectRecipeModsFunctor>(&bignoreCollections,
+                                CollectRecipeModsFunctor(&pRecipe, &mods))));
+                        if (mods.size > 0)
                         {
-                            pInstanceExtra->RemoveMod(mods.apMods[0], 0xff);
+                            pInstanceExtra->RemoveMod(mods.QMods()[0], 0xff);
                             NiNode* pRoot = arArmorFurniture.Get3D();
                             if (pRoot)
                             {
-                                for (unsigned int i = 0; i < mods.uiCount; ++i)
+                                NiNode* pVisualRoot = pRoot;
+                                RemoveVisualFunctor removeVisual = {&pVisualRoot};
+                                for (CollectedMods::iterator it = mods.begin(), last = mods.end(); it != last; ++it)
                                 {
-                                    if (PowerArmor_lambda_c8558838_operator_call(pRoot, mods.apMods[i]) != BSContainer::Continue)
+                                    if (PowerArmor_lambda_c8558838_operator_call(&removeVisual, *it) != BSContainer::Continue)
                                         break;
                                 }
                                 UpdateNode(pRoot);
@@ -1470,27 +1544,35 @@ BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operato
                     if (pMod->cTargetFormType == ARMO_ID)
                     {
                         if (arArmorFurniture.pObjectReference && arArmorFurniture.IsFurniture())
-                            BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(arArmorFurniture, pMod, battachesToArmor);
+                        {
+                            AttachKeywordFunctor attachKeyword = {&pMod, &battachesToArmor};
+                            BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(reinterpret_cast<unsigned char*>(arArmorFurniture.pObjectReference) + 0x168, &attachKeyword);   // the furniture's keywords
+                        }
                         if (battachesToArmor)
                         {
                             bool bAdd = true;
                             if (pInstanceExtra)
                             {
-                                CollectedMods mods;
-                                BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(pInstanceExtra, pMod, arItem, baddedFusionCore, arArmorFurniture, bAdd, mods);
-                                if (mods.uiCount)
+                                bool bfoundMatch = false;
+                                CollectedMods mods(1);
+                                bool bignoreCollections = false;
+                                BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(pInstanceExtra,
+                                    ModIndexDataWalk<CollectReplacedModsFunctor>(ModIndexDataFunctor<CollectReplacedModsFunctor>(&bignoreCollections,
+                                        CollectReplacedModsFunctor(&pMod, &bfoundMatch, &arItem, &baddedFusionCore, &arArmorFurniture, &bAdd, &mods))));
+                                if (mods.size)
                                 {
                                     NiNode* pRoot = arArmorFurniture.Get3D();
                                     if (pRoot)
                                     {
-                                        for (unsigned int i = 0; i < mods.uiCount; ++i)
+                                        RemoveVisualFunctor removeVisual = {&pRoot};
+                                        for (CollectedMods::iterator it = mods.begin(), last = mods.end(); it != last; ++it)
                                         {
-                                            if (PowerArmor_lambda_c8558838_operator_call(pRoot, mods.apMods[i]) != BSContainer::Continue)
+                                            if (PowerArmor_lambda_c8558838_operator_call(&removeVisual, *it) != BSContainer::Continue)
                                                 break;
                                         }
                                     }
-                                    for (unsigned int i = 0; i < mods.uiCount; ++i)
-                                        pInstanceExtra->RemoveMod(mods.apMods[i], 0xff);
+                                    for (CollectedMods::iterator it = mods.begin(), last = mods.end(); it != last; ++it)
+                                        pInstanceExtra->RemoveMod(*it, 0xff);
                                 }
                             }
                             else
